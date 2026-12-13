@@ -1,0 +1,1390 @@
+{
+ "orpha": "90033",
+ "slug": "autoimmune-hemolytic-anemia-warm-type",
+ "name": "Autoimmune hemolytic anemia, warm type",
+ "synonyms": [
+  "Warm AIHA",
+  "wAHA",
+  "wAIHA"
+ ],
+ "generated": "2026-12-13",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:90033",
+   "url": "https://www.orpha.net/en/disease/detail/90033",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Sudulagunta 2017: Warm Autoimmune Hemolytic Anemia: Clinical Profile and Management",
+   "url": "https://doi.org/10.14740/jh303w",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Cheekati 2024: Anti-B-Cell-Activating Factor (BAFF) Therapy: A Novel Addition to Autoimmune Disease Management and Potential for Immunomodulatory Therapy in Warm Autoimmune Hemolytic Anemia",
+   "url": "https://doi.org/10.3390/biomedicines12071597",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Smith 2023: Management of Mixed Warm/Cold Autoimmune Hemolytic Anemia: A Case Report and Review of Current Literature",
+   "url": "https://doi.org/10.1155/2023/1381861",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Yui 2022: Updates in the Management of Warm Autoimmune Hemolytic Anemia",
+   "url": "https://doi.org/10.1016/j.hoc.2021.11.005",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Barros 2025: Literature review of occurrence, effectiveness, safety, and hospitalization burden of blood transfusion in the management of warm autoimmune hemolytic anemia",
+   "url": "https://doi.org/10.1080/16078454.2025.2472489",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Wada 2025: [Future directions in the management of warm autoimmune hemolytic anemia]",
+   "url": "https://doi.org/10.11406/rinketsu.66.766",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Egbaria 2025: Splenic artery embolization for the management of severe life-threatening warm autoimmune hemolytic anemia",
+   "url": "https://doi.org/10.1080/16078454.2025.2487365",
+   "kind": "guideline"
+  },
+  "S9": {
+   "label": "Barcellini 2021: How I treat warm autoimmune hemolytic anemia",
+   "url": "https://doi.org/10.1182/blood.2019003808",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Kalfa 2016: Warm antibody autoimmune hemolytic anemia",
+   "url": "https://doi.org/10.1182/asheducation-2016.1.690",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Murakhovskaya 2020: Rituximab Use in Warm and Cold Autoimmune Hemolytic Anemia",
+   "url": "https://doi.org/10.3390/jcm9124034",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Fattizzo 2022: New Therapies for the Treatment of Warm Autoimmune Hemolytic Anemia",
+   "url": "https://doi.org/10.1016/j.tmrv.2022.08.001",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Dei 2025: Development and consequences of red blood cell autoantibodies: warm autoimmune hemolytic anemia",
+   "url": "https://doi.org/10.1016/j.coi.2025.102604",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Branch 2023: Warm autoimmune hemolytic anemia: new insights and hypotheses",
+   "url": "https://doi.org/10.1097/moh.0000000000000779",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Kuter 2024: Fostamatinib for warm antibody autoimmune hemolytic anemia: Phase 3, randomized, double-blind, placebo-controlled, global study (FORWARD)",
+   "url": "https://doi.org/10.1002/ajh.27144",
+   "kind": "study"
+  },
+  "S18": {
+   "label": "Roman 2025: Safety and efficacy of pegcetacoplan treatment for cold agglutinin disease and warm antibody autoimmune hemolytic anemia",
+   "url": "https://doi.org/10.1182/blood.2023022549",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Laužikienė 2015: Pregnancy Induced Autoimmune Warm Antibodies Hemolytic Anemia: A Case Report",
+   "url": "https://doi.org/10.1055/s-0035-1558131",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Suzuki 2019: A Case of Pregnancy Complicated with Evans Syndrome with Sequential Development of Autoimmune Warm Antibody Hemolytic Anemia and Idiopathic Thrombocytopenic Purpura",
+   "url": "https://doi.org/10.1155/2019/2093612",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Abdallah 2021: Systemic corticosteroids in the treatment of warm autoimmune hemolytic anemia: A clinical setting perspective",
+   "url": "https://doi.org/10.1016/j.bcmd.2021.102621",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Li 2022: Type O blood, the MCHC, and the reticulocyte count impact the early recurrence of primary warm-antibody autoimmune hemolytic anemia in children: A retrospective cohort analysis",
+   "url": "https://doi.org/10.3389/fped.2022.881064",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Fattizzo 2026: Nipocalimab for warm autoimmune hemolytic anemia: results from the phase 2/3 randomized, double-blind ENERGY study",
+   "url": "https://doi.org/10.1182/blood.2026034036",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Wang 2026: Sirolimus for refractory/relapsed warm autoimmune hemolytic anemia and Evans syndrome: a prospective study",
+   "url": "https://doi.org/10.1182/bloodadvances.2026019844",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Yue 2026: Clinical features, treatment and outcomes of adult warm autoimmune hemolytic anemia: A multicenter retrospective cohort study",
+   "url": "https://doi.org/10.1177/20406207261491919",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "FDA label: IMAAVY",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8886274c-f2b2-48af-85c1-2f90bfe304b8",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Warm autoimmune haemolytic anaemia (warm AIHA) is a rare condition in which the immune system makes antibodies that attack the body's own red blood cells, so they are destroyed too early. This causes anaemia, with tiredness, pale skin and breathlessness. It can start at any age, and about half of cases are linked to another condition.",
+  "evidence": [
+   {
+    "src": "S9",
+    "quote": "Warm autoimmune hemolytic anemia (wAIHA) is caused by increased erythrocyte destruction by immunoglobulin G (IgG) autoantibodies, with or without complement activation."
+   },
+   {
+    "src": "S10",
+    "quote": "Autoimmune hemolytic anemia (AIHA) is a rare and heterogeneous disease that affects 1 to 3/100 000 patients per year."
+   },
+   {
+    "src": "S1",
+    "quote": "Age of onset: All ages."
+   },
+   {
+    "src": "S1",
+    "quote": "Pallor: Very frequent (99-80%)."
+   },
+   {
+    "src": "S1",
+    "quote": "Fatigue: Very frequent (99-80%)."
+   },
+   {
+    "src": "S1",
+    "quote": "Exertional dyspnea: Very frequent (99-80%)."
+   },
+   {
+    "src": "S5",
+    "quote": "a search for underlying conditions associated with secondary wAIHA, which comprise 50% of cases"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Warm AIHA is caused by IgG autoantibodies against red cells, with or without complement activation. Antibody-coated red cells are destroyed mainly in the spleen (extravascular haemolysis). Band 3 is the main target antigen. How severe the anaemia is depends on how well the bone marrow can compensate.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Warm autoimmune hemolytic anemia (wAIHA) is caused by increased erythrocyte destruction by immunoglobulin G (IgG) autoantibodies, with or without complement activation."
+    },
+    {
+     "src": "S11",
+     "quote": "Destruction of IgG-coated red blood cells (RBC) takes place in the spleen via Fcγ receptor-mediated phagocytosis by splenic macrophages, antibody-dependent cell-mediated cytotoxicity, and complement-mediated hemolysis"
+    },
+    {
+     "src": "S15",
+     "quote": "It is now well established that band 3 on the red blood cell is the main target of autoantibodies in wAIHA."
+    },
+    {
+     "src": "S9",
+     "quote": "The ability of the bone marrow (BM) to compensate determines clinical severity."
+    }
+   ]
+  },
+  {
+   "text": "Warm AIHA is the most common type of AIHA. It makes up about 70 to 80% of adult cases and about 50% of paediatric cases. About half of cases are secondary. Associated conditions include lymphoproliferative neoplasms, autoimmune and infectious diseases, immunodeficiencies, solid tumours, transplants and drugs.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "AIHA caused by warm autoantibodies (w-AIHA), ie, antibodies that react with their antigens on the red blood cell optimally at 37°C, is the most common type, comprising ∼70% to 80% of all adult cases and ∼50% of pediatric cases."
+    },
+    {
+     "src": "S9",
+     "quote": "The disease may be primary, drug induced, or associated with lymphoproliferative neoplasms, autoimmune and infectious diseases, immunodeficiencies, solid tumors, or transplants."
+    },
+    {
+     "src": "S5",
+     "quote": "a search for underlying conditions associated with secondary wAIHA, which comprise 50% of cases"
+    }
+   ]
+  },
+  {
+   "text": "Initial evaluation should include the DAT, which is typically IgG positive with or without C3. A search for underlying conditions linked to secondary wAIHA is also needed. The DAT can be negative in about 5% of cases.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Initial evaluation should involve the DAT, with wAIHA typically IgG positive with or without C3 positivity, and a search for underlying conditions associated with secondary wAIHA, which comprise 50% of cases."
+    },
+    {
+     "src": "S11",
+     "quote": "a direct antiglobulin test (DAT) is positive for presence of IgG and in some cases C3d on the red cell surface, although it can be negative in 5% of cases"
+    }
+   ]
+  },
+  {
+   "text": "First-line treatment is glucocorticoids, increasingly given with rituximab, but the course is typically chronic and relapsing. Rituximab and splenectomy are effective second-line options. There is no consensus on the best approach for disease that is refractory to second-line treatment.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "First-line therapy involves glucocorticoids, increasingly with rituximab, though a chronic relapsing course is typical."
+    },
+    {
+     "src": "S7",
+     "quote": "Rituximab and splenectomy are effective second-line treatments; however, there is no consensus on the optimal therapeutic approach for patients with wAIHA that is refractory to second-line therapy."
+    }
+   ]
+  },
+  {
+   "text": "In the US, the neonatal Fc receptor (FcRn) blocker nipocalimab (IMAAVY) is now labelled for warm AIHA in people aged 12 and over who are currently or were previously treated with corticosteroids. Other agents under study include SYK inhibitors, BTK inhibitors, anti-CD38 antibodies, complement inhibitors and BAFF-directed therapies.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "IMAAVY is a neonatal Fc receptor blocker indicated for the treatment of"
+    },
+    {
+     "src": "S25",
+     "quote": "Nipocalimab, an immunoselective neonatal Fc receptor blocker, reduces circulating immunoglobulin G levels, including autoantibodies implicated in wAIHA."
+    },
+    {
+     "src": "S28",
+     "quote": "IMAAVY is indicated for the treatment of warm autoimmune hemolytic anemia (wAIHA) in adult and pediatric patients 12 years of age and older currently or previously treated with corticosteroids."
+    },
+    {
+     "src": "S5",
+     "quote": "Newer investigational targets include spleen tyrosine kinase inhibitors, monoclonal antibodies targeting CD38, Bruton's tyrosine kinase inhibitors, complement inhibitors, and antibodies against neonatal Fc receptors."
+    },
+    {
+     "src": "S3",
+     "quote": "BAFF inhibitors are a novel class of agents that address potential mechanisms of B-cell escape and are under investigation in WAIHA for their potential to reduce the risk of relapse."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "In Europe, between 1 and 9 in every hundred thousand people are living with warm AIHA at any one time.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "How common: Point prevalence, Europe: 1-9 / 100 000. Annual incidence, France: 1-9 / 100 000."
+    }
+   ],
+   "value": "Rare"
+  },
+  {
+   "text": "Warm AIHA is the most common type of autoimmune haemolytic anaemia. It makes up about 70 to 80% of adult cases and about half of cases in children.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "AIHA caused by warm autoantibodies (w-AIHA), ie, antibodies that react with their antigens on the red blood cell optimally at 37°C, is the most common type, comprising ∼70% to 80% of all adult cases and ∼50% of pediatric cases."
+    }
+   ],
+   "value": "70 to 80%"
+  },
+  {
+   "text": "About half of cases are 'secondary', meaning they are linked to another condition. Doctors therefore look for an underlying cause.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "a search for underlying conditions associated with secondary wAIHA, which comprise 50% of cases"
+    }
+   ],
+   "value": "About 50%"
+  },
+  {
+   "text": "Up to 20 to 40% of people have a lasting remission after their first treatment. For the rest, the condition tends to come and go and needs further treatment.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Up to 20-40% of patients have a durable remission after initial therapy, but the rest have a chronic, relapsing course"
+    }
+   ],
+   "value": "20 to 40%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Treatments such as steroids and newer medicines can raise the risk of infection, including serious infection (sepsis). Tell the care team promptly so the infection can be treated.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "IMAAVY may increase the risk of infection"
+    },
+    {
+     "src": "S28",
+     "quote": "If serious infection occurs, administer appropriate treatment and consider withholding IMAAVY until the infection has resolved."
+    },
+    {
+     "src": "S2",
+     "quote": "Reducing the cumulative dose of corticosteroids with second-line treatment whenever possible and therefore reducing the risk of sepsis, specifically in older patients with comorbidities will reduce morbidity and mortality."
+    }
+   ],
+   "sign": "Fever or other signs of infection while on treatment that dampens the immune system"
+  }
+ ],
+ "how": [
+  {
+   "text": "The immune system loses its normal tolerance of the body's own red blood cells and starts making antibodies against them (autoantibodies).",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Autoimmune hemolytic anemia (AIHA) is a rare disorder caused by loss of tolerance to red blood cell (RBC) antigens, leading to their destruction by autoantibodies."
+    }
+   ]
+  },
+  {
+   "text": "These 'warm' antibodies stick to red blood cells best at normal body temperature (37°C).",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "AIHA caused by warm autoantibodies (w-AIHA), ie, antibodies that react with their antigens on the red blood cell optimally at 37°C, is the most common type"
+    }
+   ]
+  },
+  {
+   "text": "Red blood cells coated with antibody are taken out of the blood and destroyed, mainly in the spleen.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Destruction of IgG-coated red blood cells (RBC) takes place in the spleen via Fcγ receptor-mediated phagocytosis by splenic macrophages, antibody-dependent cell-mediated cytotoxicity, and complement-mediated hemolysis"
+    }
+   ]
+  },
+  {
+   "text": "The bone marrow tries to make new red cells to replace them. If it cannot keep up, anaemia develops.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "A hemolytic anemia will develop if erythrocyte loss cannot be compensated by bone marrow."
+    },
+    {
+     "src": "S9",
+     "quote": "The ability of the bone marrow (BM) to compensate determines clinical severity."
+    }
+   ]
+  },
+  {
+   "text": "Anaemia causes tiredness, pale skin, headaches and breathlessness when active. The breakdown of red cells can also cause yellowing of the skin (jaundice) and dark urine.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormal urinary color: Occasional (29-5%). Elevated jugular venous pressure: Occasional (29-5%). Chest pain: Occasional (29-5%). Pallor: Very frequent (99-80%). Autoimmune hemolytic anemia: Very frequent (99-80%). Headache: Very frequent (99-80%). Exertional dyspnea: Very frequent (99-80%). Autoimmunity: Very frequent (99-80%). Fatigue: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Reduced haptoglobin level: Frequent (79-30%). Increased circulating lactate dehydrogenase concentration: Frequent (79-30%). Positive direct antiglobulin test: Frequent (79-30%). Jaundice: Occasional (29-5%). Congestive heart failure: Occasional (29-5%). Tachycardia: Occasional (29-5%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Splenomegaly: Frequent (79-30%). Reticulocytosis: Frequent (79-30%). Palpitations: Frequent (79-30%). Arthralgia: Frequent (79-30%). Hemoglobinuria: Frequent (79-30%). Microspherocytosis: Frequent (79-30%)."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "AIHA can affect children, usually under the age of 5. In children, about half of AIHA cases are the warm type. In one hospital study of 62 children with warm AIHA that had no other cause, 18 had the condition come back within a year of diagnosis.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "AIHA can affect children (usually below age of 5) and adults"
+    },
+    {
+     "src": "S10",
+     "quote": "∼50% of pediatric cases"
+    },
+    {
+     "src": "S24",
+     "quote": "This study included 62 children with primary w-AIHA. Of which, 18 experienced recurrence 1 year after the initial diagnosis."
+    }
+   ],
+   "age": "Childhood",
+   "title": "Young children"
+  },
+  {
+   "text": "AIHA can start at any age, but it is more common in adults. It is most often diagnosed between the ages of 50 and 70.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "AIHA can present at any age but it is more common in adults with a peak incidence between 50 and 70 years"
+    }
+   ],
+   "age": "Adulthood",
+   "title": "Most common in later adult life"
+  },
+  {
+   "text": "In a study of 75 people, the 18 whose warm AIHA was linked to lymphoma (a blood cancer) were older when it started: 69.7 years on average, against 54.3 years for the others.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Data of 75 patients admitted with wAIHA or presented to outpatient department (previous medical records) with wAIHA between January 2003 and January 2016 were analyzed."
+    },
+    {
+     "src": "S2",
+     "quote": "Secondary to lymphoma (N = 18)"
+    },
+    {
+     "src": "S2",
+     "quote": "Mean age of wAIHA onset was 69.7 ± 21.5 years in wAIHA group secondary to lymphoma and 54.3 ± 25.7 years in other wAIHA group, which is statistically significant."
+    }
+   ],
+   "age": "Older adults",
+   "title": "When linked to lymphoma"
+  }
+ ],
+ "body": [
+  {
+   "text": "Most people have anaemia (a lack of red blood cells). Many have a raised count of young red cells (reticulocytes) and small round red cells (spherocytes).",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormal urinary color: Occasional (29-5%). Elevated jugular venous pressure: Occasional (29-5%). Chest pain: Occasional (29-5%). Pallor: Very frequent (99-80%). Autoimmune hemolytic anemia: Very frequent (99-80%). Headache: Very frequent (99-80%). Exertional dyspnea: Very frequent (99-80%). Autoimmunity: Very frequent (99-80%). Fatigue: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Splenomegaly: Frequent (79-30%). Reticulocytosis: Frequent (79-30%). Palpitations: Frequent (79-30%). Arthralgia: Frequent (79-30%). Hemoglobinuria: Frequent (79-30%). Microspherocytosis: Frequent (79-30%)."
+    }
+   ],
+   "part": "Blood",
+   "name": "Anaemia"
+  },
+  {
+   "text": "People often feel short of breath when active and have palpitations (being aware of their heartbeat). Some develop a fast heart rate, chest pain or heart failure.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormal urinary color: Occasional (29-5%). Elevated jugular venous pressure: Occasional (29-5%). Chest pain: Occasional (29-5%). Pallor: Very frequent (99-80%). Autoimmune hemolytic anemia: Very frequent (99-80%). Headache: Very frequent (99-80%). Exertional dyspnea: Very frequent (99-80%). Autoimmunity: Very frequent (99-80%). Fatigue: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Splenomegaly: Frequent (79-30%). Reticulocytosis: Frequent (79-30%). Palpitations: Frequent (79-30%). Arthralgia: Frequent (79-30%). Hemoglobinuria: Frequent (79-30%). Microspherocytosis: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Reduced haptoglobin level: Frequent (79-30%). Increased circulating lactate dehydrogenase concentration: Frequent (79-30%). Positive direct antiglobulin test: Frequent (79-30%). Jaundice: Occasional (29-5%). Congestive heart failure: Occasional (29-5%). Tachycardia: Occasional (29-5%)."
+    }
+   ],
+   "part": "Heart and lungs",
+   "name": "Strain from anaemia"
+  },
+  {
+   "text": "The breakdown of red cells can cause yellowing of the skin (jaundice) and dark or unusually coloured urine.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Reduced haptoglobin level: Frequent (79-30%). Increased circulating lactate dehydrogenase concentration: Frequent (79-30%). Positive direct antiglobulin test: Frequent (79-30%). Jaundice: Occasional (29-5%). Congestive heart failure: Occasional (29-5%). Tachycardia: Occasional (29-5%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Abnormal urinary color: Occasional (29-5%). Elevated jugular venous pressure: Occasional (29-5%). Chest pain: Occasional (29-5%). Pallor: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Splenomegaly: Frequent (79-30%). Reticulocytosis: Frequent (79-30%). Palpitations: Frequent (79-30%). Arthralgia: Frequent (79-30%). Hemoglobinuria: Frequent (79-30%). Microspherocytosis: Frequent (79-30%)."
+    }
+   ],
+   "part": "Skin, eyes and urine",
+   "name": "Jaundice and dark urine"
+  },
+  {
+   "text": "The spleen, where many red cells are destroyed, is often enlarged.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Splenomegaly: Frequent (79-30%). Reticulocytosis: Frequent (79-30%). Palpitations: Frequent (79-30%). Arthralgia: Frequent (79-30%). Hemoglobinuria: Frequent (79-30%). Microspherocytosis: Frequent (79-30%)."
+    },
+    {
+     "src": "S2",
+     "quote": "Autoimmune hemolytic anemia (AIHA) and hereditary spherocytosis are due to extravascular hemolysis because the RBCs are destroyed in the spleen and other reticuloendothelial tissues"
+    }
+   ],
+   "part": "Spleen",
+   "name": "Enlarged spleen"
+  },
+  {
+   "text": "The risk of blood clots is higher in warm AIHA, especially while the disease is active. In a study of 75 people, clots in the veins happened in 4 people with no known cause and in 11 people with a linked condition.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The risk of thrombosis is increased in warm AIHA, particularly during the active phase of the disease"
+    },
+    {
+     "src": "S2",
+     "quote": "Venous thrombosis was observed in four (13.79%) patients of primary wAIHA group and 11 (23.91%) patients of secondary wAIHA group"
+    },
+    {
+     "src": "S2",
+     "quote": "Data of 75 patients admitted with wAIHA or presented to outpatient department (previous medical records) with wAIHA between January 2003 and January 2016 were analyzed."
+    }
+   ],
+   "part": "Blood vessels",
+   "name": "Blood clots"
+  },
+  {
+   "text": "Some people also develop a low platelet count caused by the immune system (ITP). Having both conditions is called Evans syndrome.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "The simultaneous or sequential development of autoimmune hemolytic anemia (AIHA) and idiopathic thrombocytopenic purpura (ITP) is known as Evans syndrome."
+    }
+   ],
+   "part": "Platelets",
+   "name": "Evans syndrome"
+  },
+  {
+   "text": "Headaches are very common, and joint pain is common.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Abnormal urinary color: Occasional (29-5%). Elevated jugular venous pressure: Occasional (29-5%). Chest pain: Occasional (29-5%). Pallor: Very frequent (99-80%). Autoimmune hemolytic anemia: Very frequent (99-80%). Headache: Very frequent (99-80%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Splenomegaly: Frequent (79-30%). Reticulocytosis: Frequent (79-30%). Palpitations: Frequent (79-30%). Arthralgia: Frequent (79-30%). Hemoglobinuria: Frequent (79-30%). Microspherocytosis: Frequent (79-30%)."
+    }
+   ],
+   "part": "Joints and head",
+   "name": "Aches and headaches"
+  }
+ ],
+ "checks": [
+  {
+   "text": "The first assessment should include a search for other conditions that can cause warm AIHA, because these lie behind about half of cases.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Initial evaluation should involve the DAT, with wAIHA typically IgG positive with or without C3 positivity, and a search for underlying conditions associated with secondary wAIHA, which comprise 50% of cases."
+    }
+   ],
+   "organ": "Possible underlying cause",
+   "test": "Search for conditions linked to warm AIHA",
+   "who": "Everyone newly diagnosed",
+   "start": "At first evaluation",
+   "repeat": "At first evaluation"
+  },
+  {
+   "text": "Steroid doses are lowered slowly, with blood levels and young red cell counts checked along the way.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Further dose of PDN is tapered slowly (by 2.5 - 5 mg/day per month) with monitoring of Hb and reticulocyte counts."
+    }
+   ],
+   "organ": "Blood",
+   "test": "Haemoglobin and reticulocyte counts",
+   "who": "People reducing their steroid (prednisone) dose",
+   "start": "When the steroid dose is being reduced",
+   "repeat": "During the slow taper, as the dose is reduced each month"
+  },
+  {
+   "text": "The label advises checking whether any age-appropriate vaccines are needed before nipocalimab is started. Live vaccines are not recommended during treatment.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "Evaluate the need to administer age-appropriate vaccines according to immunization guidelines before initiation of treatment with IMAAVY."
+    },
+    {
+     "src": "S28",
+     "quote": "Because IMAAVY causes a reduction in IgG levels, vaccination with live vaccines is not recommended during treatment with IMAAVY."
+    }
+   ],
+   "organ": "Immune system",
+   "test": "Review of vaccines",
+   "who": "People about to start nipocalimab (IMAAVY)",
+   "start": "Before starting treatment",
+   "repeat": "Before starting treatment"
+  },
+  {
+   "text": "The care team should watch for signs and symptoms of infection throughout treatment.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "During treatment with IMAAVY, monitor for clinical signs and symptoms of infection."
+    }
+   ],
+   "organ": "Whole body",
+   "test": "Watching for signs of infection",
+   "who": "People taking nipocalimab (IMAAVY)",
+   "start": "From the start of treatment",
+   "repeat": "During treatment"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Diagnosis rests on blood tests that show anaemia, more young red cells, low haptoglobin, raised LDH and raised bilirubin (all signs of red cells breaking down). A positive direct antiglobulin test (DAT, also called the Coombs test) shows that antibodies are stuck to the red cells.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The diagnosis of AIHA is based on the following laboratory findings: normocytic or macrocytic anemia, reticulocytosis, low serum haptoglobin levels, elevated lactate dehydrogenase (LDH) level, increased indirect bilirubin level, and a positive direct antiglobulin test (DAT) with a broad-spectrum antibody against immunoglobulin and complement"
+    }
+   ]
+  },
+  {
+   "text": "The DAT result helps tell warm from cold types. When red cells are coated with IgG, or with IgG plus C3d, the antibody is usually a warm one.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "When the RBCs are coated with IgG or IgG plus C3d, the antibody is mostly a warm antibody (wAIHA)."
+    }
+   ]
+  },
+  {
+   "text": "The condition can be missed. The DAT is negative in about 5% of cases, and diagnosis can be hard in some unusual antibody patterns. When the condition is linked to another illness, not all the usual blood test changes may be present.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "although it can be negative in 5% of cases"
+    },
+    {
+     "src": "S2",
+     "quote": "Diagnosis may be difficult in some patients with IgM warm antibodies, cold antibodies with low titers, DAT negativity, or Donath-Landsteiner antibodies."
+    },
+    {
+     "src": "S2",
+     "quote": "Secondary cases may not have all of the typical laboratory findings of AIHA"
+    }
+   ]
+  },
+  {
+   "text": "DAT-negative cases can be dangerous because diagnosis and treatment may be delayed.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "report on the rare cases of direct antiglobulin test-negative AIHA, which are even more likely to be fatal because of inherent characteristics of the causative antibodies, as well as because of delays in diagnosis and initiation of appropriate treatment"
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "When red cells are coated with IgG, with or without complement (C3d), the antibody is mostly a warm one. When they are coated with C3d only, the antibody is often, but not always, a cold one. A definite diagnosis of cold AIHA needs a raised cold agglutinin level in the blood.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "When the RBCs are coated with IgG or IgG plus C3d, the antibody is mostly a warm antibody (wAIHA). When the RBCs are coated with C3d only, the antibody is often, but not always a cold antibody. For definite diagnosis of a cold antibody AIHA (cAIHA), the cold agglutinin titer should be elevated (> 1:512)."
+    }
+   ],
+   "name": "Cold agglutinin disease (cold AIHA)"
+  },
+  {
+   "text": "Some people have both a warm IgG antibody and a significant cold antibody. This mixed type is hard to diagnose and tends to respond less well to steroids.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "In some cases of AIHA, both pathogenic IgG antibody and clinically significant cold agglutinin are present. Those are referred to as “mixed” AIHA."
+    },
+    {
+     "src": "S4",
+     "quote": "Previous literature has described the diagnostic difficulty in this pathology and the limited response rates to corticosteroids."
+    }
+   ],
+   "name": "Mixed warm and cold AIHA"
+  },
+  {
+   "text": "This uses a different IgG antibody that binds to red cells in the cold and then causes breakdown once the cells warm to body temperature.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Paroxysmal cold hemoglobinuria is characterized by a biphasic cold-reacting IgG, which binds to patient RBCs in the cold; fixes complement; and dissociates at body temperature, causing hemolysis"
+    }
+   ],
+   "name": "Paroxysmal cold haemoglobinuria"
+  },
+  {
+   "text": "This inherited condition also destroys red cells in the spleen. Before warm AIHA is diagnosed, other inherited or acquired causes of red cell breakdown are ruled out.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Autoimmune hemolytic anemia (AIHA) and hereditary spherocytosis are due to extravascular hemolysis because the RBCs are destroyed in the spleen and other reticuloendothelial tissues"
+    },
+    {
+     "src": "S2",
+     "quote": "absence of any other cause of hereditary or acquired hemolytic anemia"
+    }
+   ],
+   "name": "Hereditary spherocytosis"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Nipocalimab lowers IgG antibody levels, including the antibodies that attack red cells. In the ENERGY trial, a lasting rise in haemoglobin happened in 9 of 38 people on the monthly 30 mg/kg dose, compared with 3 of 39 on placebo (dummy treatment).",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "IMAAVY is indicated for the treatment of warm autoimmune hemolytic anemia (wAIHA) in adult and pediatric patients 12 years of age and older currently or previously treated with corticosteroids."
+    },
+    {
+     "src": "S25",
+     "quote": "Nipocalimab, an immunoselective neonatal Fc receptor blocker, reduces circulating immunoglobulin G levels, including autoantibodies implicated in wAIHA."
+    },
+    {
+     "src": "S25",
+     "quote": "The primary end point, durable hemoglobin response (hemoglobin ≥10 g/dL and ≥2 g/dL increase from baseline at 3 consecutive visits [≥28 days] starting by week 16, without rescue therapy), achieved statistical significance for nipocalimab 30 mg/kg every 4 weeks (9/38 [23.7%]; 1-sided P = .015) but not 15 mg/kg every 2 weeks (8/38 [21.1%]; P = .044; not significant) vs placebo (3/39 [7.7%])."
+    },
+    {
+     "src": "S28",
+     "quote": "IMAAVY may increase the risk of infection"
+    },
+    {
+     "src": "S28",
+     "quote": "Because IMAAVY causes a reduction in IgG levels, vaccination with live vaccines is not recommended during treatment with IMAAVY."
+    },
+    {
+     "src": "S28",
+     "quote": "The most common adverse reactions (≥10%) in patients with wAIHA treated with IMAAVY were peripheral edema, diarrhea and pyrexia."
+    },
+    {
+     "src": "S28",
+     "quote": "There are limited data on the use of IMAAVY in pregnant women to inform a drug-associated risk of major birth defects, miscarriage, or adverse maternal or fetal outcomes."
+    }
+   ],
+   "name": "Nipocalimab (IMAAVY)",
+   "use": "Warm AIHA in adults and children aged 12 and over who are taking, or have taken, steroids",
+   "watch": "It can raise the risk of infection, and live vaccines are not recommended during treatment. The most common side effects in warm AIHA were swelling of the legs or feet, diarrhoea and fever. There is little information on use in pregnancy.",
+   "standing": "Approved"
+  },
+  {
+   "text": "Steroids are the usual first treatment. About 70 to 80% of people respond at first, most within 2 to 3 weeks. The dose has to be reduced slowly, because reducing it quickly raises the chance of the condition coming back.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "The first line of treatment of newly diagnosed primary wAIHA is glucocorticoids. An initial dose of 1 mg/kg/day prednisone (PDN) is given orally or methylprednisolone intravenously."
+    },
+    {
+     "src": "S11",
+     "quote": "Steroids have been used as a first line therapy with initial response rate of 70–80%"
+    },
+    {
+     "src": "S3",
+     "quote": "Steroids are the first line of therapy, and while most patients respond in 2–3 weeks, prolonged taper is necessary due to the increased risk of relapse with rapid taper"
+    },
+    {
+     "src": "S3",
+     "quote": "-Weight gain -Hypertension -Diabetes -Peptic ulcer -Adrenal insufficiency -Psychosis -Myopathy -Insomnia"
+    },
+    {
+     "src": "S2",
+     "quote": "All patients on steroid therapy should receive vitamin D, bisphosphonates, and calcium from the beginning according to the recommendation of the American College of Rheumatology (ACR)."
+    }
+   ],
+   "name": "Corticosteroids (prednisone, methylprednisolone)",
+   "use": "First treatment for newly diagnosed warm AIHA",
+   "watch": "Side effects can include weight gain, high blood pressure, diabetes, stomach ulcers, muscle weakness, sleep problems and mental health effects. Calcium, vitamin D and bone-protecting medicines are recommended from the start.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one study of 156 newly diagnosed adults, more people had responded at three weeks when steroids were started through a vein than with prednisolone tablets alone (81.6% compared with 41.7%). Side effects were similar.",
+   "evidence": [
+    {
+     "src": "S23",
+     "quote": "We aimed to describe the initial response rate and the safety profile of different regimens and forms of parenteral corticosteroids versus the solo oral prednisolone as first-line strategies for newly diagnosed adult WAIHA."
+    },
+    {
+     "src": "S23",
+     "quote": "We recruited 156 patients"
+    },
+    {
+     "src": "S23",
+     "quote": "The primary outcome was the rate of response at the end of the third-week post treatment. The rate of response was more in the group started the treatment intravenously (81.6% versus 41.7% and p = 0.0001)."
+    },
+    {
+     "src": "S23",
+     "quote": "The safety profile of the different forms and regimens of corticosteroids were comparable. Therefore, parenteral regimens can be used as a rescue treatment in severe cases of WAIHA."
+    }
+   ],
+   "name": "Steroids given into a vein (intravenous)",
+   "use": "A first treatment option, or rescue treatment in severe cases",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Rituximab removes B cells, a type of immune cell. An international consensus group recommends considering it. In a Danish trial of 64 newly diagnosed people, adding rituximab to prednisolone gave more responses at 12 months (75% compared with 36%). A trial in 32 adults showed similar results.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Rituximab is an anti-CD20 monoclonal antibody that non-specifically depletes B-cells, leading to generalized immunosuppressive effects."
+    },
+    {
+     "src": "S3",
+     "quote": "Although rituximab is not specifically approved for the treatment of warm autoimmune hemolytic anemia (WAIHA), the First International Consensus Group recommends considering its use as part of the initial therapy for patients with severe disease and as a second-line therapy for primary WAIHA."
+    },
+    {
+     "src": "S11",
+     "quote": "A Danish open-label randomized study compared rituximab with prednisolone with prednisolone monotherapy in 64 newly diagnosed primary wAIHA patients."
+    },
+    {
+     "src": "S11",
+     "quote": "Addition of rituximab to prednisolone resulted in significantly higher response rates at 12 months (75% vs. 36%)"
+    },
+    {
+     "src": "S11",
+     "quote": "A more recent randomized double-blind placebo-controlled trial in 32 adults with newly diagnosed primary wAIHA demonstrated similar results"
+    },
+    {
+     "src": "S3",
+     "quote": "However, toxicities are not uncommon, with an increased risk of infections, infusion reactions, and impaired vaccine responses"
+    },
+    {
+     "src": "S11",
+     "quote": "Pre-treatment screening with hepatitis B serologies and prophylactic antiviral therapy for carriers is recommended in patients who are treated with anti-CD20 therapy"
+    }
+   ],
+   "name": "Rituximab",
+   "use": "Second-line treatment, or part of first treatment in severe disease. It is not specifically approved for warm AIHA.",
+   "watch": "Infections, reactions during the infusion, and weaker responses to vaccines. Testing for hepatitis B is recommended before starting.",
+   "standing": "In use"
+  },
+  {
+   "text": "Removing the spleen has led to an initial response in 60 to 70% of people.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Splenectomy has been used traditionally as a second-line therapy for wAIHA with initial response rates of 60–70%"
+    },
+    {
+     "src": "S11",
+     "quote": "with associated risk of infections due to encapsulated bacteria of 3.3–5%"
+    },
+    {
+     "src": "S3",
+     "quote": "While splenectomy is effective in most patients, the drawback is the chronically increased infection risk, reserving this option for third-line therapy"
+    },
+    {
+     "src": "S3",
+     "quote": "Surgical risk is higher in older patients."
+    }
+   ],
+   "name": "Splenectomy (removing the spleen)",
+   "use": "Disease that does not respond to, or comes back after, other treatments",
+   "watch": "It brings a long-term higher risk of infection, so it is usually kept for later in treatment. Surgery carries more risk in older people.",
+   "standing": "In use"
+  },
+  {
+   "text": "Splenic embolisation is an alternative to removing the spleen for people who are unfit for surgery. In one reported 21-year-old woman, haemoglobin rose from 2.3 to 4.9 g/dL within 24 hours. A search of medical reports found eight other reports of its use in severe warm AIHA.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Urgent splenectomy is recommended for the management of highly transfusion-dependent life-threatening warm autoimmune hemolytic anemia, while for individuals unfit for surgery, splenic embolization is an alternative treatment option."
+    },
+    {
+     "src": "S8",
+     "quote": "A 21-year-old female patient presented with severe transfusion-dependent, life-threatening, warm autoimmune hemolytic anemia that was unresponsive to steroids and rituximab, reaching a nadir of 2.3 g/dL."
+    },
+    {
+     "src": "S8",
+     "quote": "Within 24 h after embolization, her hemoglobin level increased to 4.9 g/dL."
+    },
+    {
+     "src": "S8",
+     "quote": "A literature search yielded eight other reports describing the use of splenic embolization in severe warm autoimmune hemolytic anemia."
+    },
+    {
+     "src": "S8",
+     "quote": "While some complications may require invasive interventions (e.g. splenic abscess drainage, splenectomy)"
+    }
+   ],
+   "name": "Splenic artery embolisation",
+   "use": "Severe, life-threatening disease in people too unwell for surgery",
+   "watch": "Some complications, such as an abscess in the spleen, may need further procedures.",
+   "standing": "In use"
+  },
+  {
+   "text": "A review of 17 studies found that haemoglobin was usually about 6 g/dL before a transfusion and rose by about 1.2 g/dL afterwards.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Of the 1478 articles screened, 17 observational studies and reviews were included."
+    },
+    {
+     "src": "S6",
+     "quote": "In general, pre-transfusion hemoglobin levels were 6 g/dL and increased by an average 1.2 g/dL following a transfusion."
+    },
+    {
+     "src": "S6",
+     "quote": "Five studies found no increase in hemolysis or serious adverse reactions following transfusions and two studies reported mild transfusion-related adverse effects."
+    }
+   ],
+   "name": "Red blood cell transfusion",
+   "use": "Supportive treatment for dangerously low haemoglobin",
+   "watch": "Two studies reported mild transfusion reactions. Five studies found no increase in red cell breakdown or serious reactions.",
+   "standing": "In use"
+  },
+  {
+   "text": "Responses to azathioprine and cyclophosphamide have been reported in about one-third of people. These figures come from studies that looked back at past cases and from case reports, so they may be less reliable.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In patients who do not respond to rituximab or who relapse after treatment, non-specific immunosuppressants such as azathioprine, cyclosporine, cyclophosphamide, mycophenolate, and danazol or splenectomy are used"
+    },
+    {
+     "src": "S11",
+     "quote": "Azathioprine and cyclophosphamide have been used in relapsed setting with overall responses reported in one-third of patients"
+    },
+    {
+     "src": "S11",
+     "quote": "These response rates are based on the retrospective studies and case reports and are subject to selection and publication bias."
+    },
+    {
+     "src": "S3",
+     "quote": "However, these options have a long time to response, less favorable side effect profile, and are associated with an increased infection risk due to immunosuppression and various organ toxicities"
+    }
+   ],
+   "name": "Immunosuppressants (azathioprine, cyclosporine, cyclophosphamide, mycophenolate) and danazol",
+   "use": "Disease that does not respond to rituximab or comes back afterwards",
+   "watch": "They take a long time to work, have more side effects, and raise the risk of infection and of organ damage.",
+   "standing": "In use"
+  },
+  {
+   "text": "Erythropoietin, a hormone that boosts red cell production, has been used successfully in some people whose disease is hard to treat.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Administration of erythropoietin has been successfully used in patients with refractory AIHA, particularly in the presence of reticulocytopenia"
+    }
+   ],
+   "name": "Erythropoietin",
+   "use": "Disease that is hard to treat, especially when the marrow is not making enough young red cells",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Taking folic acid as a supplement is recommended.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Supplementation of folic acid is also recommended."
+    }
+   ],
+   "name": "Folic acid",
+   "use": "Supplement alongside treatment",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In one hospital's open-label study of seventy-eight people (63 with warm AIHA), 81.0% of those with warm AIHA responded by 6 months.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "We conducted a prospective, single-center, open-label clinical trial to evaluate the efficacy and safety of sirolimus."
+    },
+    {
+     "src": "S26",
+     "quote": "Seventy-eight consecutive patients were enrolled (median age, 52 years [interquartile range (IQR), 38-65]), including 63 (80.8%) with wAIHA"
+    },
+    {
+     "src": "S26",
+     "quote": "sirolimus achieved a 6-month ORR of 80.7% (81.0% for wAIHA and 80.0% for ES)"
+    },
+    {
+     "src": "S26",
+     "quote": "Treatment-emergent adverse events occurred in 28.2% of patients and were predominantly mild and reversible."
+    }
+   ],
+   "name": "Sirolimus",
+   "use": "Warm AIHA or Evans syndrome that has come back or not responded to treatment",
+   "watch": "Side effects affected 28.2% of people and were mostly mild and reversible.",
+   "standing": "In trials"
+  },
+  {
+   "text": "In a phase 3 trial with 45 people in each group, 35.6% on fostamatinib had a lasting rise in haemoglobin, compared with 26.7% on placebo. The difference was not statistically significant overall. In North America, Australia and Western Europe, more people benefited on fostamatinib than on placebo.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "Fostamatinib is an oral spleen tyrosine kinase inhibitor approved in the US and Europe for treatment of adults with chronic immune thrombocytopenia."
+    },
+    {
+     "src": "S16",
+     "quote": "In this phase 3 study, patients with an insufficient response to ≥1 prior wAIHA treatment were randomized to fostamatinib or placebo."
+    },
+    {
+     "src": "S16",
+     "quote": "Ninety patients were randomized, 45 to each arm. Of the fostamatinib-treated patients, 35.6% achieved a durable Hgb response versus 26.7% on placebo (p = .398)."
+    },
+    {
+     "src": "S16",
+     "quote": "Significantly more patients on fostamatinib from North America, Australia and Western Europe exhibited a durable Hgb response compared to placebo (36% vs. 10.7%, p = .030)."
+    },
+    {
+     "src": "S16",
+     "quote": "The most common AEs in the fostamatinib group were diarrhea (26.7%), hypertension (24.4%), and fatigue (15.6%)."
+    }
+   ],
+   "name": "Fostamatinib",
+   "use": "Warm AIHA that has not responded well enough to earlier treatment. It is approved for chronic ITP, not for warm AIHA.",
+   "watch": "Diarrhoea, high blood pressure and tiredness were the most common side effects.",
+   "standing": "In trials"
+  },
+  {
+   "text": "In a small phase 2 study that included 11 people with warm AIHA, haemoglobin rose by a median of 1.7 g/dL at 48 weeks.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "Pegcetacoplan is a subcutaneously administered C3-targeted therapy, which may be suitable for treating CAD and wAIHA."
+    },
+    {
+     "src": "S18",
+     "quote": "Cold agglutinin disease (CAD) and warm antibody autoimmune hemolytic anemia (wAIHA) are rare autoimmune hemolytic anemias characterized by red blood cell destruction, largely attributable to complement activation resulting in intravascular and extravascular hemolysis."
+    },
+    {
+     "src": "S18",
+     "quote": "In this open-label phase 2 study, analyses were conducted in 2 cohorts, 1 for patients with CAD and the other for those with wAIHA."
+    },
+    {
+     "src": "S18",
+     "quote": "Thirteen of 13 (100%) and 10 of 11 (91%) patients with CAD and wAIHA, respectively, experienced at least 1 TEAE."
+    },
+    {
+     "src": "S18",
+     "quote": "at week 48 the median (interquartile range) change from baseline Hb for the CAD and wAIHA total groups was 2.4 (0.90-3.00) and 1.7 g/dL (-1.40 to 2.90), respectively"
+    },
+    {
+     "src": "S18",
+     "quote": "The only treatment-related AESIs were injection site reactions."
+    }
+   ],
+   "name": "Pegcetacoplan",
+   "use": "Targets C3, part of the complement system (part of the immune system), which plays a part in red cell destruction",
+   "watch": "The only treatment-related side effects of special interest were reactions where the injection was given.",
+   "standing": "In trials"
+  },
+  {
+   "text": "A phase 2 trial comparing it with placebo showed it worked.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "The efficacy of Sovleplenib, another SyK inhibitor, was also demonstrated in a randomized, double-blind, placebo-controlled phase 2 trial."
+    }
+   ],
+   "name": "Sovleplenib",
+   "use": "Another SYK inhibitor studied in warm AIHA",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "Ianalumab is being tested in a late-stage (phase III) trial in people with warm AIHA for whom at least one earlier treatment did not work. Povetacicept is being studied in autoimmune blood conditions, including AIHA.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "BAFF inhibitors are a novel class of agents that address potential mechanisms of B-cell escape and are under investigation in WAIHA for their potential to reduce the risk of relapse."
+    },
+    {
+     "src": "S3",
+     "quote": "The efficacy of ianalumab in WAIHA patients who failed at least one prior therapy is being evaluated in a phase III RCT VAYHIA"
+    },
+    {
+     "src": "S3",
+     "quote": "the other evaluating povetacicept in autoimmune cytopenias, including AIHA, ITP, and CAD (RUBY-4)"
+    }
+   ],
+   "name": "BAFF-targeting medicines (ianalumab, povetacicept)",
+   "use": "Aim to lower the chance of the condition coming back",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "These medicines are being tested in ongoing trials.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Ongoing trials include new B-cell/plasma-cell targeting agents such as the Bruton tyrosine kinase inhibitors ibrutinib and rilzabrutinib, and the anti-CD38 MoAbs daratumumab and its analogue isatuximab."
+    }
+   ],
+   "name": "Other medicines in trials (ibrutinib, rilzabrutinib, daratumumab, isatuximab)",
+   "use": "Target the B cells and plasma cells that make antibodies",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "Warm AIHA is not caused by a single faulty gene. It is thought to come from a mix of several genes and other factors.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: All ages. Inheritance: Multigenic/multifactorial."
+    }
+   ],
+   "q": "Is warm AIHA inherited?"
+  },
+  {
+   "text": "In some people, warm AIHA is linked to inherited conditions that affect how the immune system is controlled. These need special thought when planning treatment.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "the characteristics of w-AIHA associated with genetically defined immune dysregulation disorders and special considerations on its management will be discussed"
+    }
+   ],
+   "q": "Could there be a genetic immune condition behind it?"
+  },
+  {
+   "text": "About half of cases are linked to another condition, such as lupus, rheumatoid arthritis, lymphoma or immune deficiency, or to certain medicines.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Initial evaluation should involve the DAT, with wAIHA typically IgG positive with or without C3 positivity, and a search for underlying conditions associated with secondary wAIHA, which comprise 50% of cases."
+    },
+    {
+     "src": "S2",
+     "quote": "The most common causes of secondary wAIHA are B-cell lymphoma, systemic lupus erythematosus, rheumatoid arthritis, chronic lymphocytic leukemia (CLL), common variable immune deficiency, renal cell carcinoma and secondary to drug usage (alpha methyldopa and carbamazepine), respectively."
+    }
+   ],
+   "q": "Can it be linked to another illness in the family member?"
+  }
+ ],
+ "living": [
+  {
+   "text": "AIHA in pregnancy is rarely reported but can be dangerous for both mother and baby, so close care is needed. In one reported woman, the anaemia settled by itself several weeks after the birth. Another case report advises long-term follow-up after AIHA in pregnancy, because ITP (low platelets) can develop later.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "Autoimmune haemolytic anaemia is rarely reported in literature, but can be dangerous for both fetus and mother."
+    },
+    {
+     "src": "S19",
+     "quote": "The anaemia went into spontaneous remission of the disease several weeks after delivery."
+    },
+    {
+     "src": "S22",
+     "quote": "When AIHA occurs during pregnancy, long-term follow-up is needed because ITP can develop sequentially."
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "Nipocalimab lowers the mother's antibody levels and blocks antibodies from passing across the placenta to the baby. A baby exposed before birth may have less natural protection against infection for 6 months or more.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "Because IMAAVY reduces maternal serum IgG concentration and impedes placental IgG transfer to the fetus, passive immunity in the infant may be reduced for 6 months or more"
+    }
+   ],
+   "title": "Pregnancy and nipocalimab"
+  },
+  {
+   "text": "Tiredness is very common. In one study, pegcetacoplan improved fatigue scores in the first weeks.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Autoimmune hemolytic anemia: Very frequent (99-80%). Headache: Very frequent (99-80%). Exertional dyspnea: Very frequent (99-80%). Autoimmunity: Very frequent (99-80%). Fatigue: Very frequent (99-80%)."
+    },
+    {
+     "src": "S18",
+     "quote": "Pegcetacoplan increased Hb levels, reduced hemolysis, and increased FACIT-fatigue scale scores in the first weeks"
+    }
+   ],
+   "title": "Tiredness and energy"
+  },
+  {
+   "text": "Long courses of steroids can affect sleep and mental health and can weaken muscles. Calcium, vitamin D and bone-protecting medicines are recommended from the start of steroid treatment.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "-Weight gain -Hypertension -Diabetes -Peptic ulcer -Adrenal insufficiency -Psychosis -Myopathy -Insomnia"
+    },
+    {
+     "src": "S2",
+     "quote": "All patients on steroid therapy should receive vitamin D, bisphosphonates, and calcium from the beginning according to the recommendation of the American College of Rheumatology (ACR)."
+    }
+   ],
+   "title": "Mood, sleep and bones on steroids"
+  },
+  {
+   "text": "The condition rarely goes away on its own and often comes back. In one study, of 56 people who had responded to treatment and had information on relapse, 53.6% relapsed at least once. In that study, people took steroids for a median of 20 months.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Spontaneous remission is rare"
+    },
+    {
+     "src": "S27",
+     "quote": "Among 56 responders with available relapse information, 53.6% experienced at least one relapse."
+    },
+    {
+     "src": "S27",
+     "quote": "The median duration of corticosteroids use was 20.0 months"
+    }
+   ],
+   "title": "A long-term condition"
+  },
+  {
+   "text": "Infection is a particular concern for older people with other health problems. Doctors aim to keep the total steroid dose down in this group, and surgery carries more risk.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Reducing the cumulative dose of corticosteroids with second-line treatment whenever possible and therefore reducing the risk of sepsis, specifically in older patients with comorbidities will reduce morbidity and mortality."
+    },
+    {
+     "src": "S3",
+     "quote": "Surgical risk is higher in older patients."
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Is there an approved medicine for warm AIHA?",
+   "a": {
+    "text": "A review and a trial report both said that, at the time they were written, no treatment was approved for warm AIHA.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "There is currently no approved therapy for WAIHA."
+     },
+     {
+      "src": "S16",
+      "quote": "Warm antibody autoimmune hemolytic anemia (wAIHA) is characterized by hemolysis and symptomatic anemia with no approved treatment options."
+     }
+    ]
+   },
+   "b": {
+    "text": "The newer US label for nipocalimab (IMAAVY) lists warm AIHA as an approved use for people aged 12 and over who are taking, or have taken, steroids.",
+    "evidence": [
+     {
+      "src": "S28",
+      "quote": "IMAAVY is indicated for the treatment of warm autoimmune hemolytic anemia (wAIHA) in adult and pediatric patients 12 years of age and older currently or previously treated with corticosteroids."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Did fostamatinib work better than placebo?",
+   "a": {
+    "text": "One review says the phase 3 FORWARD trial showed significantly more lasting haemoglobin responses with fostamatinib than with placebo.",
+    "evidence": [
+     {
+      "src": "S7",
+      "quote": "Fostamatinib, an SyK inhibitor approved for the treatment of chronic immune thrombocytopenia in adults, demonstrated a significantly higher rate of sustained hemoglobin responses compared to placebo in the global, randomized, double-blind, placebo-controlled phase 3 FORWARD trial."
+     }
+    ]
+   },
+   "b": {
+    "text": "The full report of the main fostamatinib trial, with 45 people in each group, found the main result was not statistically significant overall. A benefit was seen only in some regions, or after the results were analysed again.",
+    "evidence": [
+     {
+      "src": "S16",
+      "quote": "Ninety patients were randomized, 45 to each arm. Of the fostamatinib-treated patients, 35.6% achieved a durable Hgb response versus 26.7% on placebo (p = .398)."
+     },
+     {
+      "src": "S16",
+      "quote": "Significantly more patients on fostamatinib from North America, Australia and Western Europe exhibited a durable Hgb response compared to placebo (36% vs. 10.7%, p = .030)."
+     },
+     {
+      "src": "S16",
+      "quote": "After censoring for Hgb values impacted by steroid rescue received during screening and excluding 2 placebo patients found to likely not have wAIHA, a reanalysis demonstrated a difference in durable Hgb response between fostamatinib and placebo (15/45 [33.3%] vs. 6/43 [14.0%], p = .0395)."
+     }
+    ]
+   }
+  },
+  {
+   "q": "When should the spleen be removed?",
+   "a": {
+    "text": "One study suggests that removing the spleen helps when warm AIHA is linked to lymphoma, and should be considered whenever possible.",
+    "evidence": [
+     {
+      "src": "S2",
+      "quote": "Splenectomy is useful in wAIHA secondary to lymphoma and should be considered whenever possible."
+     }
+    ]
+   },
+   "b": {
+    "text": "A review says that, because of the long-term risk of infection, removing the spleen is kept as a third-line option.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "While splenectomy is effective in most patients, the drawback is the chronically increased infection risk, reserving this option for third-line therapy"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Soon after diagnosis",
+   "qs": [
+    "Is this warm AIHA on its own, or could it be linked to another condition?",
+    "What tests are being done to look for a cause, and when will we have the results?",
+    "Which signs mean we should seek help straight away?",
+    "How severe is the anaemia right now?"
+   ]
+  },
+  {
+   "when": "When choosing treatment",
+   "qs": [
+    "Why is this treatment the right first step for us?",
+    "How long will steroids be needed, and how will the dose be reduced?",
+    "What side effects should we watch for, and what can help prevent them?",
+    "Are there any clinical trials we could consider?"
+   ]
+  },
+  {
+   "when": "For the longer term",
+   "qs": [
+    "How often will blood tests be needed, and what will they check?",
+    "What happens if the condition comes back?",
+    "Are there any vaccines or infection precautions we should think about?",
+    "What should we plan for if pregnancy is being considered?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "The best choice and order of treatments after steroids is not known.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "While splenectomy and a number of immunosuppressive therapies have been used in the setting of relapsed and refractory disease, the optimal choice and sequence of therapies is unknown, and clinical trials should be offered when available."
+    }
+   ]
+  },
+  {
+   "text": "There is no agreed approach for warm AIHA that does not respond to second-line treatment.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "there is no consensus on the optimal therapeutic approach for patients with wAIHA that is refractory to second-line therapy"
+    }
+   ]
+  },
+  {
+   "text": "Whether ongoing 'maintenance' rituximab helps has not been tested in planned studies.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Rituximab maintenance therapy has not been prospectively studied in autoimmune hemolytic anemia"
+    }
+   ]
+  },
+  {
+   "text": "Several newer treatments look promising but need confirming in larger trials with longer follow-up.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "All studies highlighted a good efficacy although to be confirmed in larger trials and with limitations due to the heterogeneity of wAIHA patients enrolled, the small number of subjects, the concomitant medications allowed, and the short follow-up."
+    }
+   ]
+  },
+  {
+   "text": "How safe live vaccines are, and how well vaccines work, during nipocalimab treatment is not known.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "The safety of immunization with live vaccines and the immune response to vaccination during treatment with IMAAVY are unknown."
+    }
+   ]
+  },
+  {
+   "text": "Very little is known about AIHA that starts in pregnancy, including how to manage it when steroids do not work.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "There is especially little information on coping with cases that are not responsive to glucocorticoid treatment, monitoring a fetal condition, and identifying fetal haemolytic anaemia as early as possible."
+    }
+   ]
+  },
+  {
+   "text": "The best treatment for the mixed warm and cold type is not yet established.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Mixed AIHA represents a complex diagnosis and optimal management is not well established."
+    }
+   ]
+  }
+ ]
+}

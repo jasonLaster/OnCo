@@ -1,0 +1,1107 @@
+{
+ "orpha": "822",
+ "slug": "hereditary-spherocytosis",
+ "name": "Hereditary spherocytosis",
+ "synonyms": [
+  "Minkowski-Chauffard disease"
+ ],
+ "generated": "2026-12-13",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:822",
+   "url": "https://www.orpha.net/en/disease/detail/822",
+   "kind": "orphanet"
+  },
+  "S2": {
+   "label": "Bolton-Maggs 2012: Guidelines for the diagnosis and management of hereditary spherocytosis--2011 update",
+   "url": "https://doi.org/10.1111/j.1365-2141.2011.08921.x",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Bolton-Maggs 2004: Guidelines for the diagnosis and management of hereditary spherocytosis",
+   "url": "https://doi.org/10.1111/j.1365-2141.2004.05052.x",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Bader-Meunier 2001: Long-term evaluation of the beneficial effect of subtotal splenectomy for management of hereditary spherocytosis",
+   "url": "https://doi.org/10.1182/blood.v97.2.399",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Stoehr 2005: Near-total splenectomy: a new technique for the management of hereditary spherocytosis",
+   "url": "https://doi.org/10.1097/01.sla.0000150070.69769.39",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Patton 1997: Concomitant laparoscopic cholecystectomy and splenectomy for surgical management of hereditary spherocytosis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9168768/",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "He 2018: Molecular Genetic Mechanisms of Hereditary Spherocytosis: Current Perspectives",
+   "url": "https://doi.org/10.1159/000486229",
+   "kind": "review"
+  },
+  "S9": {
+   "label": "Wu 2021: The diagnostic protocol for hereditary spherocytosis-2021 update",
+   "url": "https://doi.org/10.1002/jcla.24034",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Manciu 2017: Hereditary Spherocytosis - Diagnosis, Surgical Treatment and Outcomes. A Literature Review",
+   "url": "https://doi.org/10.21614/chirurgia.112.2.110",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Ciepiela 2018: Old and new insights into the diagnosis of hereditary spherocytosis",
+   "url": "https://doi.org/10.21037/atm.2018.07.35",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Farias 2017: Advances in laboratory diagnosis of hereditary spherocytosis",
+   "url": "https://doi.org/10.1515/cclm-2016-0738",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Guizzetti 2016: Total versus partial splenectomy in pediatric hereditary spherocytosis: A systematic review and meta-analysis",
+   "url": "https://doi.org/10.1002/pbc.26106",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Yang 2022: Literature review on genotype-phenotype correlation in patients with hereditary spherocytosis",
+   "url": "https://doi.org/10.1111/cge.14223",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Wang 2024: A novel variant in the SPTB gene underlying hereditary spherocytosis and a literature review of previous variants",
+   "url": "https://doi.org/10.1186/s12920-024-01973-w",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Polizzi 2025: Overview on Hereditary Spherocytosis Diagnosis",
+   "url": "https://doi.org/10.1111/ijlh.14376",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Neamţu 2022: Fetal-maternal incompatibility in the Rh system. Rh isoimmunization associated with hereditary spherocytosis: case presentation and review of the literature",
+   "url": "https://doi.org/10.47162/rjme.63.1.26",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Llaudet-Planas 2018: Osmotic gradient ektacytometry: A valuable screening test for hereditary spherocytosis and other red blood cell membrane disorders",
+   "url": "https://doi.org/10.1111/ijlh.12746",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "van 2019: The Complexity of Genotype-Phenotype Correlations in Hereditary Spherocytosis: A Cohort of 95 Patients: Genotype-Phenotype Correlation in Hereditary Spherocytosis",
+   "url": "https://doi.org/10.1097/hs9.0000000000000276",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Delhommeau 2000: Natural history of hereditary spherocytosis during the first year of life",
+   "url": "https://doi.org/10.1182/blood.v95.2.393",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Aggarwal 2020: Deciphering molecular heterogeneity of Indian families with hereditary spherocytosis using targeted next-generation sequencing: First South Asian study",
+   "url": "https://doi.org/10.1111/bjh.16244",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Qin 2020: Identification of new mutations in patients with hereditary spherocytosis by next-generation sequencing",
+   "url": "https://doi.org/10.1038/s10038-020-0724-z",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Joshi 2016: A comparative evaluation of Eosin-5'-maleimide flow cytometry reveals a high diagnostic efficacy for hereditary spherocytosis",
+   "url": "https://doi.org/10.1111/ijlh.12533",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Ghoti 2011: Oxidative stress contributes to hemolysis in patients with hereditary spherocytosis and can be ameliorated by fermented papaya preparation",
+   "url": "https://doi.org/10.1007/s00277-010-1110-2",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Pajor 1993: Pregnancy and hereditary spherocytosis. Report of 8 patients and a review",
+   "url": "https://doi.org/10.1007/bf02770632",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "Pratl 2008: Partial splenic embolization in children with hereditary spherocytosis",
+   "url": "https://doi.org/10.1111/j.1600-0609.2007.00979.x",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Maberry 1992: Pregnancy complicated by hereditary spherocytosis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/1565358/",
+   "kind": "study"
+  },
+  "S31": {
+   "label": "NCT07842718: New CBC Parameters in Diagnosis of Hereditary Spherocytosis",
+   "url": "https://clinicaltrials.gov/study/NCT07842718",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "Hereditary spherocytosis is an inherited condition in which red blood cells are round instead of their usual shape, and the spleen breaks them down too early. This can cause anaemia, yellow skin or eyes, a large spleen and gallstones. Most people with it have mild or moderate disease.",
+  "evidence": [
+   {
+    "src": "S17",
+    "quote": "It leads to the synthesis of deformed, spherical red blood cells (RBCs), characterized by low osmotic resistance, splenic sequestration and increased autohemolysis"
+   },
+   {
+    "src": "S23",
+    "quote": "Hereditary spherocytosis (HS) is the most common inherited hemolytic anemia characterized by the presence of spherical-shaped erythrocytes on the peripheral blood smear, hemolysis, splenomegaly, jaundice, and gallstones."
+   },
+   {
+    "src": "S3",
+    "quote": "most affected individuals have mild or only moderate haemolysis"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "Hereditary spherocytosis (HS) is a congenital haemolytic anaemia. It is caused by a lack or faulty working of red cell membrane proteins: alpha and beta spectrin, ankyrin, band 3, protein 4.1 and protein 4.2. The genes most often involved are ANK1, SPTB, SLC4A1, SPTA1 and EPB42. Severity, the protein defect and the way it is inherited all vary. Most patients have mild or moderate haemolysis.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "HS results from the deficiency or dysfunction of red blood cell membrane proteins, such as α spectrin, β spectrin, ankyrin, anion channel protein (Band-3 protein), protein 4.1 and protein 4.2."
+    },
+    {
+     "src": "S14",
+     "quote": "HS commonly originates from variants in ANK1, SPTB, SLC4A1, SPTA1, and EPB42."
+    },
+    {
+     "src": "S3",
+     "quote": "Hereditary spherocytosis (HS) is a heterogeneous group of disorders with regard to clinical severity, protein defects and mode of inheritance. It is relatively common in Caucasian populations; most affected individuals have mild or only moderate haemolysis."
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis is often straightforward when there is a family history and a typical clinical and laboratory picture. Useful tests include the blood count, reticulocyte count, EMA binding test and AGLT. Guidelines recommend EMA flow cytometry as a screening test. The classic osmotic fragility test is labour-intensive and has low sensitivity and specificity. Membrane protein studies or genetic analysis may rarely be needed in atypical cases, and other causes of spherocytes must be excluded.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "There is usually a family history, and a typical clinical and laboratory picture so that the diagnosis is often easily made without additional laboratory tests."
+    },
+    {
+     "src": "S10",
+     "quote": "The diagnosis can be based on the physical examination, complete red blood cell count, reticulocytes count, medical history and specific tests, preferentially the EMA test (eosin-5-maleimide binding) test and AGLT (Acidified Glycerol Lysis Time)."
+    },
+    {
+     "src": "S12",
+     "quote": "The most traditional method is the osmotic fragility (OF) test, which is labor-intensive and time-consuming to perform and presents low sensitivity and specificity values."
+    },
+    {
+     "src": "S12",
+     "quote": "Current guidelines recommend the use of flow cytometry as a screening test for HS diagnosis using the eosin-5'-maleimide (EMA) binding test."
+    },
+    {
+     "src": "S2",
+     "quote": "Biochemical assays of membranes proteins and genetic analysis may be indicated (rarely) to diagnose atypical cases."
+    },
+    {
+     "src": "S12",
+     "quote": "who should take into account the family history and the exclusion of other causes of secondary spherocytosis"
+    }
+   ]
+  },
+  {
+   "text": "Genotype and phenotype are linked, but not simply. A review of 13 studies found that SPTA1 variants were linked with more severe anaemia and SLC4A1 variants with milder anaemia. It found no clear difference between ANK1 and SPTB. In a cohort of 95 patients, a pathogenic variant was found in 85. In that cohort, moderate or severe HS was more frequent with SPTB or ANK1 variants. Variants affecting spectrin association domains gave more severe phenotypes.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "This review is focused on 13 previous clinical studies on genotype-phenotype correlation"
+    },
+    {
+     "src": "S14",
+     "quote": "patients with variants in SPTA1 and SLC4A1 were reported to have more severe and milder anemia, respectively. ANK1 and SPTB are the most common variants in patients with HS, and no significant difference in phenotypes was observed between patients with variants in ANK1 versus SPTB."
+    },
+    {
+     "src": "S19",
+     "quote": "In 85/95 (89%) of patients a pathogenic mutation was identified, including 56 novel mutations."
+    },
+    {
+     "src": "S19",
+     "quote": "Moderate or severe HS was more frequent in patients with SPTB or ANK1 mutations, reflected by lower hemoglobin concentrations and higher reticulocyte counts. Interestingly, mutations affecting spectrin association domains of ANK1 , SPTA1 and SPTB resulted in more severe phenotypes."
+    }
+   ]
+  },
+  {
+   "text": "Management depends on severity. Guidelines say mild HS can be managed without folate and does not need splenectomy. Moderately and severely affected patients are likely to benefit from splenectomy after the age of 6 years, with counselling about infection risk. Stomatocytosis must be excluded first, because splenectomy is contraindicated there owing to thrombotic risk. A meta-analysis of 14 observational paediatric studies found that total splenectomy raised haemoglobin more than partial splenectomy at 1 year. Partial splenectomy results were stable for at least 6 years.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Mild HS can be managed without folate supplements and does not require splenectomy. Moderately and severely affected individuals are likely to benefit from splenectomy, which should be performed after the age of 6 years and with appropriate counselling about the infection risk."
+    },
+    {
+     "src": "S3",
+     "quote": "It is particularly important to rule out stomatocytosis where splenectomy is contraindicated because of the thrombotic risk."
+    },
+    {
+     "src": "S13",
+     "quote": "There were 14 observational studies comparing pre- and postoperative hematologic parameters."
+    },
+    {
+     "src": "S13",
+     "quote": "TS is more effective than PS to increase hemoglobin (3.6 g/dl vs. 2.2 g/dl) and reduce reticulocytes (12.5% vs. 6.5%) after 1 year; outcomes following PS are stable for at least 6 years."
+    }
+   ]
+  },
+  {
+   "text": "Infancy needs close attention. In a cohort of 34 infants with HS, haemoglobin was usually normal at birth but fell sharply over the next 20 days, and 26 needed transfusion. The authors advise careful monitoring for the first 6 months. In pregnancy, a series of 50 pregnancies in 23 women found maternal complications other than anaemia were uncommon, and perinatal outcomes were generally good.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "Hemoglobin values are usually normal at birth but decrease sharply during the subsequent 20 days, which leads, in many cases, to a transient and severe anemia. The anemia is severe enough to warrant blood transfusions in a large number of infants with HS (26 of 34 in our series)."
+    },
+    {
+     "src": "S21",
+     "quote": "These findings indicate that careful monitoring of infants with HS during the first 6 months of life is important for appropriate clinical management."
+    },
+    {
+     "src": "S29",
+     "quote": "Among 50 pregnancies in 23 women with spherocytosis, maternal complications were infrequent except for anemia, and perinatal outcomes were generally good."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "In Europe, Germany and the United States, between 1 and 5 in every 10 000 people have hereditary spherocytosis.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Germany: 1-5 / 10 000. Prevalence at birth, United States: 1-5 / 10 000. Point prevalence, Europe: 1-5 / 10 000."
+    }
+   ],
+   "value": "1-5 in 10 000"
+  },
+  {
+   "text": "Changes in 5 genes are linked with it. The condition comes from problems with proteins in the outer skin (membrane) of red blood cells.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "many novel mutations have been identified in hereditary spherocytosis (HS)-related genes, including SPTA1, SPTB, ANK1, SLC4A1, and EPB42"
+    },
+    {
+     "src": "S8",
+     "quote": "It is necessary to provide the molecular and genetic characteristics of these 5 genes for clinicians to examine HS."
+    },
+    {
+     "src": "S12",
+     "quote": "HS results from the deficiency or dysfunction of red blood cell membrane proteins"
+    }
+   ],
+   "value": "5 genes"
+  },
+  {
+   "text": "In about 75% of cases it is passed on in a dominant way. This means one changed copy of the gene, from one parent, is enough to cause it.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "a condition in which genetic mutations are transmitted autosomal dominantly in 75% of cases"
+    }
+   ],
+   "value": "75%"
+  },
+  {
+   "text": "Not everyone has a family history. In one study of 94 families, about 23.4% of cases came from a new gene change that neither parent had.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "a study that investigated 94 HS pedigrees revealed that de novo variants accounted for approximately 23.4% of the cases, indicating that family history may not always be the primary diagnostic criterion for this condition"
+    }
+   ],
+   "value": "About 23.4%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "Jaundice is the main sign of hereditary spherocytosis in newborns. When red cells break down very fast, a yellow substance called bilirubin builds up in the body. At high levels it can harm the brain. The sources do not give a timescale, but this is a danger the medical team needs to know about.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "in newborns, jaundice is the main symptom"
+    },
+    {
+     "src": "S17",
+     "quote": "Severe hemolysis leads to hypoxia and the accumulation of large amount of bilirubin, which can cause jaundice, brain damage, paralysis, blindness, deafness, and intellectual development disorder."
+    }
+   ],
+   "sign": "A newborn baby with strong or worsening yellow skin (jaundice)"
+  },
+  {
+   "text": "Babies with this condition often have normal blood levels at birth, but these can drop sharply over the next 20 days. In one study, 26 of 34 babies needed a blood transfusion. The researchers advise careful checks in the first 6 months.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "Hemoglobin values are usually normal at birth but decrease sharply during the subsequent 20 days, which leads, in many cases, to a transient and severe anemia. The anemia is severe enough to warrant blood transfusions in a large number of infants with HS (26 of 34 in our series)."
+    },
+    {
+     "src": "S21",
+     "quote": "These findings indicate that careful monitoring of infants with HS during the first 6 months of life is important for appropriate clinical management."
+    }
+   ],
+   "sign": "A baby with hereditary spherocytosis who becomes paler in the first weeks of life"
+  },
+  {
+   "text": "Removing the whole spleen leaves a lifelong risk of serious, potentially life-threatening infections. Your team can explain what to look out for and what to do.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Total splenectomy exposes the patient to a life - long risk of potentially lethal infections and thus, its usage was reconsidered."
+    }
+   ],
+   "sign": "Signs of infection in someone who has had their spleen removed"
+  }
+ ],
+ "how": [
+  {
+   "text": "A change in one of the genes for red blood cell membrane proteins means one of these proteins is missing or does not work properly.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "HS results from the deficiency or dysfunction of red blood cell membrane proteins, such as α spectrin, β spectrin, ankyrin, anion channel protein (Band-3 protein), protein 4.1 and protein 4.2."
+    }
+   ]
+  },
+  {
+   "text": "The red cells become round (spherical) instead of their usual shape. The spleen recognises these cells and destroys them.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "leading to the synthesis of deformed, spherical RBCs, which have low resistance to deformation, increased membrane permeability to sodium and water, that are being recognized by the spleen and passively destroyed"
+    }
+   ]
+  },
+  {
+   "text": "The spleen spots these round cells and destroys them early. This early breakdown is called haemolysis, and it can lead to anaemia (too few red cells).",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "that are being recognized by the spleen and passively destroyed"
+    },
+    {
+     "src": "S16",
+     "quote": "Typical pathological signs are anemia, jaundice, and splenomegaly"
+    }
+   ]
+  },
+  {
+   "text": "The broken-down cells release bilirubin, which makes the skin and eyes yellow. Ongoing breakdown can also cause gallstones.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "Hemolysis led to the accumulation of large amounts of bilirubin, with the onset of severe jaundice in the newborn."
+    },
+    {
+     "src": "S4",
+     "quote": "mild-to-moderate hemolysis was persistent and accounted for secondary gallstone formation"
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "In newborns, the main sign is jaundice (yellow skin).",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "in newborns, jaundice is the main symptom"
+    }
+   ],
+   "age": "Newborn",
+   "title": "Jaundice"
+  },
+  {
+   "text": "Blood levels are usually normal at birth but can fall sharply over the next 20 days. In one study, 26 of 34 babies needed a transfusion. Careful checks in the first 6 months are advised.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "Hemoglobin values are usually normal at birth but decrease sharply during the subsequent 20 days, which leads, in many cases, to a transient and severe anemia. The anemia is severe enough to warrant blood transfusions in a large number of infants with HS (26 of 34 in our series)."
+    },
+    {
+     "src": "S21",
+     "quote": "These findings indicate that careful monitoring of infants with HS during the first 6 months of life is important for appropriate clinical management."
+    }
+   ],
+   "age": "First weeks to 6 months",
+   "title": "Anaemia in early infancy"
+  },
+  {
+   "text": "Guidelines say people with moderate or severe disease are likely to benefit from having the spleen removed. If it is done, it should be after the age of 6 years, with advice about the risk of infection.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Moderately and severely affected individuals are likely to benefit from splenectomy, which should be performed after the age of 6 years and with appropriate counselling about the infection risk."
+    }
+   ],
+   "age": "Childhood",
+   "title": "Decisions about the spleen"
+  },
+  {
+   "text": "Symptoms can start at any age. Diagnosis that comes too late carries a risk of gallstones and severe anaemia.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: All ages."
+    },
+    {
+     "src": "S11",
+     "quote": "When diagnosed too late, HS bares the risk of long-term complications including gall stones and severe anemia."
+    }
+   ],
+   "age": "Any age",
+   "title": "Can show at any age"
+  },
+  {
+   "text": "Pregnancy may set off faster red cell breakdown and anaemia.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "It would appear that pregnancy may precipitate hemolytic anemia"
+    }
+   ],
+   "age": "Adulthood",
+   "title": "Pregnancy"
+  }
+ ],
+ "body": [
+  {
+   "text": "Anaemia (too few red cells) and paleness are frequent. Raised numbers of young red cells, called reticulocytes, are also frequent.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Signs and how often they occur: Increased red cell osmotic fragility: Very frequent (99-80%). Jaundice: Frequent (79-30%). Pallor: Frequent (79-30%). Cholelithiasis: Frequent (79-30%). Muscle weakness: Frequent (79-30%). Splenomegaly: Frequent (79-30%). Anemia: Frequent (79-30%). Reticulocytosis: Frequent (79-30%). Hepatomegaly: Frequent (79-30%)."
+    }
+   ],
+   "part": "Blood",
+   "name": "Anaemia"
+  },
+  {
+   "text": "The skin and the whites of the eyes can turn yellow.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "typical manifestations of yellow discoloration of the sclera and skin, anemia, and hepatosplenomegaly"
+    }
+   ],
+   "part": "Skin and eyes",
+   "name": "Jaundice"
+  },
+  {
+   "text": "The spleen, and sometimes the liver, can become larger than usual.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Signs and how often they occur: Increased red cell osmotic fragility: Very frequent (99-80%). Jaundice: Frequent (79-30%). Pallor: Frequent (79-30%). Cholelithiasis: Frequent (79-30%). Muscle weakness: Frequent (79-30%). Splenomegaly: Frequent (79-30%). Anemia: Frequent (79-30%). Reticulocytosis: Frequent (79-30%). Hepatomegaly: Frequent (79-30%)."
+    }
+   ],
+   "part": "Spleen and liver",
+   "name": "Enlarged spleen and liver"
+  },
+  {
+   "text": "Gallstones are common. They are among the long-term problems when the condition is diagnosed late.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Signs and how often they occur: Increased red cell osmotic fragility: Very frequent (99-80%). Jaundice: Frequent (79-30%). Pallor: Frequent (79-30%). Cholelithiasis: Frequent (79-30%)."
+    },
+    {
+     "src": "S11",
+     "quote": "When diagnosed too late, HS bares the risk of long-term complications including gall stones and severe anemia."
+    }
+   ],
+   "part": "Gallbladder",
+   "name": "Gallstones"
+  },
+  {
+   "text": "Some children have episodes called aplastic crises. In one small study, 4 of 8 children with moderate to severe disease had had them.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "HS-related complications before PSE included gallstones in six and aplastic crises in four children."
+    },
+    {
+     "src": "S28",
+     "quote": "We performed PSE via retrograde transfemoral access in eight children (four female, four male) with moderate to severe HS"
+    }
+   ],
+   "part": "Blood",
+   "name": "Aplastic crises"
+  },
+  {
+   "text": "The Orphanet database lists muscle weakness as frequent, and muscle aches as occasional.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Signs and how often they occur: Increased red cell osmotic fragility: Very frequent (99-80%). Jaundice: Frequent (79-30%). Pallor: Frequent (79-30%). Cholelithiasis: Frequent (79-30%). Muscle weakness: Frequent (79-30%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Ataxia: Occasional (29-5%). Restrictive cardiomyopathy: Occasional (29-5%). Fever: Occasional (29-5%). Extramedullary hematopoiesis: Occasional (29-5%). Abdominal pain: Occasional (29-5%). Myalgia: Occasional (29-5%)."
+    }
+   ],
+   "part": "Muscles",
+   "name": "Muscle weakness"
+  }
+ ],
+ "checks": [],
+ "diagnosis": [
+  {
+   "text": "There is usually a family history and typical test results, so the diagnosis is often easy to make without extra tests.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "There is usually a family history, and a typical clinical and laboratory picture so that the diagnosis is often easily made without additional laboratory tests."
+    }
+   ]
+  },
+  {
+   "text": "Doctors use an examination, the medical history, a full blood count, a reticulocyte count and special tests. The preferred special tests are the EMA binding test and the AGLT (acidified glycerol lysis time).",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The diagnosis can be based on the physical examination, complete red blood cell count, reticulocytes count, medical history and specific tests, preferentially the EMA test (eosin-5-maleimide binding) test and AGLT (Acidified Glycerol Lysis Time)."
+    }
+   ]
+  },
+  {
+   "text": "Guidelines recommend the EMA test, done with a machine called a flow cytometer, as a screening test. The older osmotic fragility test is slow and less accurate.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Current guidelines recommend the use of flow cytometry as a screening test for HS diagnosis using the eosin-5'-maleimide (EMA) binding test."
+    },
+    {
+     "src": "S12",
+     "quote": "The most traditional method is the osmotic fragility (OF) test, which is labor-intensive and time-consuming to perform and presents low sensitivity and specificity values."
+    }
+   ]
+  },
+  {
+   "text": "Another test measures how well red cells bend (osmotic gradient ektacytometry). In a study of 65 people with the condition, it picked up 93.85% of cases.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "A total of 65 cases of hereditary spherocytosis, 7 hereditary elliptocytosis, 3 hereditary xerocytosis, and 171 normal controls were analyzed"
+    },
+    {
+     "src": "S18",
+     "quote": "osmotic gradient ektacytometry reported a sensitivity of 93.85% and a specificity of 98.38% for the diagnosis of hereditary spherocytosis"
+    }
+   ]
+  },
+  {
+   "text": "Genetic testing can confirm the diagnosis. In one study of 95 patients, it found a cause in 85. Many gene changes found are of uncertain meaning, which can make results hard to interpret.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "A positive result from genetic sequencing can be regarded as a diagnostic basis for HS"
+    },
+    {
+     "src": "S19",
+     "quote": "In 85/95 (89%) of patients a pathogenic mutation was identified"
+    },
+    {
+     "src": "S15",
+     "quote": "most of these variants are likely pathogenic or variants of uncertain significance, thus making the interpretation and prediction of pathogenicity for such variant sites challenging for clinicians as well as researchers"
+    }
+   ]
+  },
+  {
+   "text": "It can be missed. Children with no family history, few symptoms and red cell breakdown only during infections or stress are more likely to be misdiagnosed or missed.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "Children with no family history of HS, who exhibit no apparent clinical symptoms, and who experience hemolysis only during episodes of infection or stress are at a significantly increased risk of being either clinically misdiagnosed or missed entirely"
+    }
+   ]
+  },
+  {
+   "text": "In newborns, the typical round cells are seen less often, and the reticulocyte count can be low for the degree of anaemia, which can make diagnosis harder.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "the typically aspect is less observing of these cells together with sluggish erythropoietic response of neonates often renders the reticulocyte count low relative to the degree of anemia"
+    }
+   ]
+  },
+  {
+   "text": "A study planned in children aged 1 month to 18 years will look at whether newer measures from the routine blood count help with diagnosis. It is not yet recruiting.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "Status: NOT_YET_RECRUITING. Phase: not a drug trial. Tests: . Ages: 1 Month to 18 Years. This cross-sectional study aims to evaluate the diagnostic performance of selected automated complete blood count-derived erythrocytic and reticulocytic parameters in children with hereditary spherocytosis."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "This is another red cell condition. It is especially important to rule it out, because removing the spleen is not advised in it owing to a risk of blood clots.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "It is particularly important to rule out stomatocytosis where splenectomy is contraindicated because of the thrombotic risk."
+    }
+   ],
+   "name": "Stomatocytosis"
+  },
+  {
+   "text": "These are other types of anaemia caused by red cell breakdown, and they need to be told apart from hereditary spherocytosis.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "its differential diagnosis with different types of hemolytic anemia such as thalassemia (THAL), autoimmune hemolytic anemia (AIHA), and glucose-6-phosphate dehydrogenase (G6PD) deficiency"
+    }
+   ],
+   "name": "Thalassaemia, autoimmune haemolytic anaemia and G6PD deficiency"
+  },
+  {
+   "text": "In a study of 55 people with hereditary spherocytosis, the EMA test results did not overlap with those of people with these conditions.",
+   "evidence": [
+    {
+     "src": "S25",
+     "quote": "EMA binding test using flow cytometry was performed on 55 HS (40 families), 26 iron deficiency anemia (IDA), 32 β-thalassemia trait (βTT), and 10 autoimmune hemolytic anemia (AIHA) cases and 121 normals."
+    },
+    {
+     "src": "S25",
+     "quote": "EMA assay was efficient to diagnose cases of HS including postsplenectomy cases and shows no overlap with IDA, βTT, and AIHA."
+    }
+   ],
+   "name": "Iron deficiency, beta-thalassaemia trait and autoimmune haemolytic anaemia"
+  },
+  {
+   "text": "These are other red cell membrane conditions. Osmotic gradient ektacytometry can help tell them apart from hereditary spherocytosis by their different patterns.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "Osmotic gradient ektacytometry is an effective diagnostic test for hereditary spherocytosis and enables its differential diagnosis with other red blood cell membrane diseases based on specific pathology profiles."
+    }
+   ],
+   "name": "Hereditary elliptocytosis and xerocytosis"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "Removing the spleen can stop the signs of the condition. Guidelines say people with moderate or severe disease are likely to benefit, and that it should be done after age 6 years.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "Clinical manifestations of hereditary spherocytosis (HS) can be abrogated by splenectomy. However, concerns exist regarding exposure of patients to a lifelong risk for overwhelming infections and, to a lesser extent, to vascular complications after total splenectomy."
+    },
+    {
+     "src": "S3",
+     "quote": "Moderately and severely affected individuals are likely to benefit from splenectomy, which should be performed after the age of 6 years and with appropriate counselling about the infection risk."
+    }
+   ],
+   "name": "Total splenectomy (removing the spleen)",
+   "use": "Moderate or severe hereditary spherocytosis",
+   "watch": "A lifelong risk of overwhelming infections and, less often, problems with blood vessels. Counselling about infection risk is advised.",
+   "standing": "In use"
+  },
+  {
+   "text": "When done by experienced surgeons, keyhole surgery can mean a shorter hospital stay and less pain.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Laparoscopic surgery, when performed by experienced surgeons, can result in a shorter hospital stay and less pain."
+    }
+   ],
+   "name": "Keyhole (laparoscopic) surgery",
+   "use": "A way of doing spleen surgery",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In 40 people followed for 1 to 14 years, it gave a lasting fall in red cell breakdown and the remaining spleen kept working. A review of 14 studies in children found total removal raised blood levels more than partial removal at 1 year. Results after partial removal lasted at least 6 years.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "we evaluated the clinical and biologic features of 40 patients with HS who underwent subtotal splenectomy and were monitored for periods ranging from 1 to 14 years. The beneficial effect of subtotal splenectomy included a sustained decrease in hemolytic rate and a continued maintenance of phagocytic function of the splenic remnant."
+    },
+    {
+     "src": "S13",
+     "quote": "There were 14 observational studies comparing pre- and postoperative hematologic parameters."
+    },
+    {
+     "src": "S13",
+     "quote": "TS is more effective than PS to increase hemoglobin (3.6 g/dl vs. 2.2 g/dl) and reduce reticulocytes (12.5% vs. 6.5%) after 1 year; outcomes following PS are stable for at least 6 years."
+    },
+    {
+     "src": "S4",
+     "quote": "However, mild-to-moderate hemolysis was persistent and accounted for secondary gallstone formation and aplastic crisis in a small subset of patients."
+    }
+   ],
+   "name": "Partial or subtotal splenectomy",
+   "use": "Lowering red cell breakdown while keeping some spleen function",
+   "watch": "Mild to moderate red cell breakdown can continue, which caused gallstones and aplastic crises in a small number of patients.",
+   "standing": "In use"
+  },
+  {
+   "text": "In 42 patients, 22 had follow-up data. In 21 of those 22, the remaining piece of spleen kept working. None of the 22 needed transfusions or developed gallstones.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "This longitudinal cohort study included 42 patients with moderate to severe hereditary spherocytosis who underwent NTS"
+    },
+    {
+     "src": "S5",
+     "quote": "Six-month to 6-year follow-up data was available on 22 patients; 21 of 22 showed preserved phagocytosis and normal blood circulation of the remnant; 1 of 22 experienced secondary remnant necrosis."
+    },
+    {
+     "src": "S5",
+     "quote": "No patients required transfusions, developed gallstones, or symptomatic hemolysis."
+    },
+    {
+     "src": "S5",
+     "quote": "A surgical complication (loss of spleen) occurred in 1 patient."
+    },
+    {
+     "src": "S5",
+     "quote": "On average, the remnant spleen grew back to four and a half times its postoperative size."
+    }
+   ],
+   "name": "Near-total splenectomy",
+   "use": "Moderate to severe disease, keeping a small piece of spleen",
+   "watch": "In 1 patient the whole spleen was lost during surgery. On average, the remaining piece grew back to about four and a half times its size after surgery.",
+   "standing": "In use"
+  },
+  {
+   "text": "Part of the spleen's blood supply is blocked through a tube put in at the groin. In a small study of 8 children, blood levels rose, the spleen got smaller and there were no immediate side effects.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "We performed PSE via retrograde transfemoral access in eight children (four female, four male) with moderate to severe HS at a median age of 8 yr."
+    },
+    {
+     "src": "S28",
+     "quote": "No acute side effects were seen during or after PSE. Median hemoglobin increased significantly"
+    },
+    {
+     "src": "S28",
+     "quote": "Median splenic sizes before PSE ranged from 9.7 cm/m2 to 19.0 cm/m2 and significantly decreased"
+    }
+   ],
+   "name": "Partial splenic embolisation",
+   "use": "Children with moderate to severe disease",
+   "watch": "Only a very small study of 8 children.",
+   "standing": "In use"
+  },
+  {
+   "text": "Guidelines discuss when to remove the gallbladder at the same time as the spleen. One report describes doing both by keyhole surgery in one teenager.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "particularly the indications for concomitant splenectomy with cholecystectomy in children with mild HS, and concomitant cholecystectomy with splenectomy in those with asymptomatic gallstones"
+    },
+    {
+     "src": "S6",
+     "quote": "In conclusion, we present a combined laparoscopic cholecystectomy and splenectomy for hereditary spherocytosis associated with splenomegaly, cholelithiasis, and cholecystitis."
+    }
+   ],
+   "name": "Gallbladder removal (cholecystectomy)",
+   "use": "Gallstones",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Many babies need transfusions in early infancy, and some people need them during pregnancy.",
+   "evidence": [
+    {
+     "src": "S21",
+     "quote": "The anemia is severe enough to warrant blood transfusions in a large number of infants with HS (26 of 34 in our series)."
+    },
+    {
+     "src": "S27",
+     "quote": "Transfusion was required in 4 pregnancies."
+    }
+   ],
+   "name": "Blood transfusion",
+   "use": "Severe anaemia",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Guidelines say mild disease can be managed without folate supplements.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Mild HS can be managed without folate supplements and does not require splenectomy."
+    }
+   ],
+   "name": "Folate supplements",
+   "use": "Vitamin support",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small study of 10 adults over 3 months, blood levels rose by more than 1 g/dl and markers of red cell breakdown fell. More trials are needed.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "Similar results were obtained following treatment with FPP for 3 months of 10 adult HS patients, as well as decreased tendency to undergo hemolysis. The hemoglobin levels increased by >1 g/dl"
+    },
+    {
+     "src": "S26",
+     "quote": "Additional clinical trials with FPP and other antioxidants are warranted."
+    }
+   ],
+   "name": "Fermented papaya preparation (an antioxidant)",
+   "use": "Reducing oxidative stress and red cell breakdown",
+   "watch": "Only a very small study; more trials are needed.",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "It is mostly passed on in a dominant way, where one changed gene copy from one parent is enough. Some forms are recessive, which means a changed copy is needed from each parent.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "Hereditary spherocytosis (HS), a commonly encountered hereditary hemolytic disease, is mostly inherited in an autosomal dominant manner."
+    },
+    {
+     "src": "S1",
+     "quote": "Inheritance: Autosomal dominant, Autosomal recessive."
+    }
+   ],
+   "q": "How is it inherited?"
+  },
+  {
+   "text": "Changes in the SPTA1 gene were found mainly in recessive forms. Changes in ANK1 and SPTB were usually dominant or new.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "SPTA1 mutations were most frequently encountered (36%, 31/85 patients), primarily in patients with autosomal recessive forms of HS."
+    },
+    {
+     "src": "S22",
+     "quote": "The variants detected included sporadic and dominantly-inherited defects in ANK1 (53·2%), SPTB (36·2%) and SLC4A1 (4·2%). Compound heterozygous variants in SPTA1 (6·4%) showed autosomal recessive inheritance."
+    }
+   ],
+   "q": "Does the gene involved matter for inheritance?"
+  },
+  {
+   "text": "Yes. Sometimes the gene change is new in the child. In one study of 94 families, about 23.4% of cases were new.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "a study that investigated 94 HS pedigrees revealed that de novo variants accounted for approximately 23.4% of the cases"
+    }
+   ],
+   "q": "Can a child have it if neither parent does?"
+  },
+  {
+   "text": "In a study of Indian families, 15% also had G6PD deficiency, which meant more transfusions in males. People who also had Gilbert syndrome had higher bilirubin and more gallstones.",
+   "evidence": [
+    {
+     "src": "S22",
+     "quote": "Co-inherited glucose-6-phosphate dehydrogenase (G6PD) deficiency was found in 15%. G6PD variants (n = 5) led to greater transfusion requirements (1-8 times) in males with HS."
+    },
+    {
+     "src": "S22",
+     "quote": "Homozygosity (41%) for the promoter variant of UGT1A1 (Gilbert syndrome) led to a significantly higher mean bilirubin level (126·54 µmol/l) with a higher frequency of cholelithiasis (30%) (P < 0·001)."
+    }
+   ],
+   "q": "Can other inherited conditions make it worse?"
+  },
+  {
+   "text": "Knowing the gene change helps with genetic counselling and with testing family members who have no symptoms.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "which would be particularly helpful for genetic counseling and screening of asymptomatic family members"
+    }
+   ],
+   "q": "Can relatives be tested?"
+  }
+ ],
+ "living": [
+  {
+   "text": "Guidelines say mild disease does not need the spleen removed and can be managed without folate.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Mild HS can be managed without folate supplements and does not require splenectomy."
+    }
+   ],
+   "title": "Mild disease"
+  },
+  {
+   "text": "In 50 pregnancies in 23 women, complications other than anaemia were uncommon and outcomes for babies were generally good. In a smaller series of 19 pregnancies, anaemia happened only in women who still had their spleen.",
+   "evidence": [
+    {
+     "src": "S29",
+     "quote": "Among 50 pregnancies in 23 women with spherocytosis, maternal complications were infrequent except for anemia, and perinatal outcomes were generally good."
+    },
+    {
+     "src": "S27",
+     "quote": "Of the 19 pregnancies, 8 were complicated by anemia and all were in patients without splenectomy."
+    }
+   ],
+   "title": "Pregnancy"
+  },
+  {
+   "text": "Guidelines stress careful talk between doctor, patient and family, and say treatment choices should be confirmed with the patient.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In all cases careful dialogue between doctor, patient and the family is essential."
+    },
+    {
+     "src": "S10",
+     "quote": "Despite the well known advantages of conservative surgery, the optimal choice of treatment and outcomes should be confirmed with the patient."
+    }
+   ],
+   "title": "Talking with your team"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Does regrowth of the spleen after partial removal matter?",
+   "a": {
+    "text": "A study of 40 people with the condition who had part of the spleen removed (subtotal splenectomy) found that regrowth of the remaining spleen did not seem to affect the benefits much.",
+    "evidence": [
+     {
+      "src": "S4",
+      "quote": "we evaluated the clinical and biologic features of 40 patients with HS who underwent subtotal splenectomy"
+     },
+     {
+      "src": "S4",
+      "quote": "Surprisingly, regrowth of the remnant spleen did not seem to have a major impact on the beneficial outcomes of these individuals."
+     }
+    ]
+   },
+   "b": {
+    "text": "Another group says the remaining spleen can regrow too much, leading many patients to need full removal later.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "Studies have shown that partial or subtotal parenchymal resections can lead to excessive regeneration of the residual parenchyma. The resulting onset of hemolysis requires total splenectomy in a significant portion of patients."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Which gene is most often involved?",
+   "a": {
+    "text": "A review of 13 studies, mostly in children and in Asian countries, found that changes in the ANK1 and SPTB genes were the most common.",
+    "evidence": [
+     {
+      "src": "S14",
+      "quote": "This review is focused on 13 previous clinical studies on genotype-phenotype correlation"
+     },
+     {
+      "src": "S14",
+      "quote": "Most studies have focused on the pediatric population and Asian countries."
+     },
+     {
+      "src": "S14",
+      "quote": "ANK1 and SPTB are the most common variants in patients with HS"
+     }
+    ]
+   },
+   "b": {
+    "text": "In one study of 85 patients with a gene change found, SPTA1 was the most common gene involved (31 of 85).",
+    "evidence": [
+     {
+      "src": "S19",
+      "quote": "SPTA1 mutations were most frequently encountered (36%, 31/85 patients)"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Is diagnosis easy?",
+   "a": {
+    "text": "Guidelines say diagnosis is often easy from the family history and typical tests.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "There is usually a family history, and a typical clinical and laboratory picture so that the diagnosis is often easily made without additional laboratory tests."
+     }
+    ]
+   },
+   "b": {
+    "text": "A later review says some tests are not accurate enough and can lead to wrong or missed diagnoses.",
+    "evidence": [
+     {
+      "src": "S9",
+      "quote": "the sensitivity or specificity of some HS diagnostic tests are not ideal and may easily result in misdiagnosis or missed diagnosis in some patients"
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "After diagnosis",
+   "qs": [
+    "How mild or severe is our child's condition?",
+    "Which tests were used, and do we need genetic testing?",
+    "Should other family members be tested?",
+    "What signs should make us contact you?"
+   ]
+  },
+  {
+   "when": "When thinking about surgery",
+   "qs": [
+    "Would removing all or part of the spleen help in our case?",
+    "What are the risks of each option?",
+    "Which vaccines or other protection would be needed afterwards?",
+    "Should the gallbladder be looked at too?"
+   ]
+  },
+  {
+   "when": "Planning ahead",
+   "qs": [
+    "How often should check-ups happen?",
+    "What should we know before a pregnancy?",
+    "Who should we call if our child seems unwell?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "The long-term results of total or partial spleen removal are still not clear.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The long - term outcomes of patients with total or subtotal splenectomy for congenital hemolytic anemia, still remain unclear"
+    }
+   ]
+  },
+  {
+   "text": "A registry of patients is needed to follow people over many years.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "A population-based patient registry is needed for long-term follow-up."
+    }
+   ]
+  },
+  {
+   "text": "How other genes and the origin of gene changes affect severity needs more research.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "the roles of concomitant pathogenic genes and the source of variants deserve further investigation"
+    }
+   ]
+  },
+  {
+   "text": "Little is known about the role of the immune system in this condition.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "Although few data are reported on the role of the immune system in these sanguine disorders"
+    }
+   ]
+  }
+ ]
+}

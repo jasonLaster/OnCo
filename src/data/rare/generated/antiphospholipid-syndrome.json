@@ -1,0 +1,1604 @@
+{
+ "orpha": "80",
+ "slug": "antiphospholipid-syndrome",
+ "name": "Antiphospholipid syndrome",
+ "synonyms": [
+  "APLS",
+  "Antiphospholipid antibody syndrome",
+  "Classic APLS",
+  "Classic antiphospholipid syndrome",
+  "Hughes syndrome"
+ ],
+ "generated": "2026-12-13",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:80",
+   "url": "https://www.orpha.net/en/disease/detail/80",
+   "kind": "orphanet"
+  },
+  "S3": {
+   "label": "Tektonidou 2019: EULAR recommendations for the management of antiphospholipid syndrome in adults",
+   "url": "https://doi.org/10.1136/annrheumdis-2019-215213",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Khamashta 1995: The management of thrombosis in the antiphospholipid-antibody syndrome",
+   "url": "https://doi.org/10.1056/nejm199504133321504",
+   "kind": "guideline"
+  },
+  "S5": {
+   "label": "Andreoli 2017: EULAR recommendations for women's health and the management of family planning, assisted reproduction, pregnancy and menopause in patients with systemic lupus erythematosus and/or antiphospholipid syndrome",
+   "url": "https://doi.org/10.1136/annrheumdis-2016-209770",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Asherson 2003: Catastrophic antiphospholipid syndrome: international consensus statement on classification criteria and treatment guidelines",
+   "url": "https://doi.org/10.1191/0961203303lu394oa",
+   "kind": "guideline"
+  },
+  "S7": {
+   "label": "Schreiber 2018: Antiphospholipid syndrome",
+   "url": "https://doi.org/10.1038/nrdp.2017.103",
+   "kind": "review"
+  },
+  "S8": {
+   "label": "Knight 2023: Antiphospholipid syndrome: advances in diagnosis, pathogenesis, and management",
+   "url": "https://doi.org/10.1136/bmj-2021-069717",
+   "kind": "review"
+  },
+  "S9": {
+   "label": "Rodríguez-Pintó 2016: Catastrophic antiphospholipid syndrome (CAPS): Descriptive analysis of 500 patients from the International CAPS Registry",
+   "url": "https://doi.org/10.1016/j.autrev.2016.09.010",
+   "kind": "review"
+  },
+  "S10": {
+   "label": "Cervera 2017: Antiphospholipid syndrome",
+   "url": "https://doi.org/10.1016/s0049-3848(17)30066-x",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Dabit 2022: Epidemiology of Antiphospholipid Syndrome in the General Population",
+   "url": "https://doi.org/10.1007/s11926-021-01038-2",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Sciascia 2017: Diagnosing antiphospholipid syndrome: 'extra-criteria' manifestations and technical advances",
+   "url": "https://doi.org/10.1038/nrrheum.2017.124",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Knight 2022: Mechanisms of immunothrombosis and vasculopathy in antiphospholipid syndrome",
+   "url": "https://doi.org/10.1007/s00281-022-00916-w",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Cervera 2018: The diagnosis and clinical management of the catastrophic antiphospholipid syndrome: A comprehensive review",
+   "url": "https://doi.org/10.1016/j.jaut.2018.05.007",
+   "kind": "review"
+  },
+  "S15": {
+   "label": "Cervera 2002: Antiphospholipid syndrome: clinical and immunologic manifestations and patterns of disease expression in a cohort of 1,000 patients",
+   "url": "https://doi.org/10.1002/art.10187",
+   "kind": "study"
+  },
+  "S16": {
+   "label": "Pengo 2018: Rivaroxaban vs warfarin in high-risk patients with antiphospholipid syndrome",
+   "url": "https://doi.org/10.1182/blood-2018-04-848333",
+   "kind": "study"
+  },
+  "S17": {
+   "label": "Crowther 2003: A comparison of two intensities of warfarin for the prevention of recurrent thrombosis in patients with the antiphospholipid antibody syndrome",
+   "url": "https://doi.org/10.1056/nejmoa035241",
+   "kind": "study"
+  },
+  "S18": {
+   "label": "Finazzi 2005: A randomized clinical trial of high-intensity warfarin vs. conventional antithrombotic therapy for the prevention of recurrent thrombosis in patients with the antiphospholipid syndrome (WAPS)",
+   "url": "https://doi.org/10.1111/j.1538-7836.2005.01340.x",
+   "kind": "study"
+  },
+  "S19": {
+   "label": "Cohen 2016: Rivaroxaban versus warfarin to treat patients with thrombotic antiphospholipid syndrome, with or without systemic lupus erythematosus (RAPS): a randomised, controlled, open-label, phase 2/3, non-inferiority trial",
+   "url": "https://doi.org/10.1016/s2352-3026(16)30079-5",
+   "kind": "study"
+  },
+  "S20": {
+   "label": "Rand 1997: Pregnancy loss in the antiphospholipid-antibody syndrome--a possible thrombogenic mechanism",
+   "url": "https://doi.org/10.1056/nejm199707173370303",
+   "kind": "study"
+  },
+  "S21": {
+   "label": "Erkan 2007: Aspirin for primary thrombosis prevention in the antiphospholipid syndrome: a randomized, double-blind, placebo-controlled trial in asymptomatic antiphospholipid antibody-positive individuals",
+   "url": "https://doi.org/10.1002/art.22663",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "Cervera 2009: Catastrophic antiphospholipid syndrome (CAPS): descriptive analysis of a series of 280 patients from the \"CAPS Registry\"",
+   "url": "https://doi.org/10.1016/j.jaut.2009.02.008",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Erkan 2013: A pilot open-label phase II trial of rituximab for non-criteria manifestations of antiphospholipid syndrome",
+   "url": "https://doi.org/10.1002/art.37759",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Farquharson 2002: Antiphospholipid syndrome in pregnancy: a randomized, controlled trial of treatment",
+   "url": "https://doi.org/10.1016/s0029-7844(02)02165-8",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Branch 2000: A multicenter, placebo-controlled pilot study of intravenous immune globulin treatment of antiphospholipid syndrome during pregnancy. The Pregnancy Loss Study Group",
+   "url": "https://doi.org/10.1016/s0002-9378(00)70500-x",
+   "kind": "study"
+  },
+  "S26": {
+   "label": "Berman 2013: Rituximab use in the catastrophic antiphospholipid syndrome: descriptive analysis of the CAPS registry patients receiving rituximab",
+   "url": "https://doi.org/10.1016/j.autrev.2013.05.004",
+   "kind": "study"
+  },
+  "S28": {
+   "label": "NCT06614270: Anti-CD19 IL-10/IL15 CAR-NK Cells in Refractory/Relapsed Autoimmune Diseases",
+   "url": "https://clinicaltrials.gov/study/NCT06614270",
+   "kind": "trial"
+  },
+  "S30": {
+   "label": "NCT06747312: Effect of Belimumab on Antibody Titers in Primary APS Patients",
+   "url": "https://clinicaltrials.gov/study/NCT06747312",
+   "kind": "trial"
+  },
+  "S31": {
+   "label": "NCT07632976: A Phase I, Dose Escalation, Open-label, Multicenter Study of EA5 Injection in Adults With APS and Recurrent Thrombosis",
+   "url": "https://clinicaltrials.gov/study/NCT07632976",
+   "kind": "trial"
+  },
+  "S33": {
+   "label": "NCT06371417: Phase 1b Trial of RAY121 in Immunological Diseases (RAINBOW Trial)",
+   "url": "https://clinicaltrials.gov/study/NCT06371417",
+   "kind": "trial"
+  },
+  "S36": {
+   "label": "NCT05995600: Comparison of Clopidogrel-based Antiplatelet Therapy Versus Warfarin as Secondary Prevention Strategy for AntiPhospholipid Syndrome-related STROKE",
+   "url": "https://clinicaltrials.gov/study/NCT05995600",
+   "kind": "trial"
+  },
+  "S37": {
+   "label": "NCT07372170: Observational Study to Evaluate the Effectiveness of DOACS for Secondary Thrombosis Prevention in Low-risk Thrombotic APS Patients",
+   "url": "https://clinicaltrials.gov/study/NCT07372170",
+   "kind": "trial"
+  },
+  "S42": {
+   "label": "NCT06884384: DOAC Versus VKA in Patients With Non-high-risk APS : Prospective Cohort Study",
+   "url": "https://clinicaltrials.gov/study/NCT06884384",
+   "kind": "trial"
+  },
+  "S44": {
+   "label": "NCT06504420: The Safety and Efficiency of Sirolimus in Primary Antiphospholipid Syndrome: a Randomized Control Study",
+   "url": "https://clinicaltrials.gov/study/NCT06504420",
+   "kind": "trial"
+  }
+ },
+ "tldr": {
+  "text": "Antiphospholipid syndrome (APS) is an autoimmune condition. The immune system makes antibodies that can cause blood clots and problems in pregnancy. Clots can happen in veins and arteries. Treatment is mainly with blood-thinning medicines, and aspirin and heparin during pregnancy.",
+  "evidence": [
+   {
+    "src": "S7",
+    "quote": "Antiphospholipid syndrome (APS) is an autoimmune disease characterized by the presence of antiphospholipid antibodies, such as lupus anticoagulant, anticardiolipin antibodies and anti-β2-glycoprotein 1 antibodies."
+   },
+   {
+    "src": "S13",
+    "quote": "APS is propelled by circulating antiphospholipid antibodies ( aPL ) that cause vascular thrombosis and obstetrical complications"
+   },
+   {
+    "src": "S7",
+    "quote": "APS can present with a variety of clinical phenotypes, including thrombosis in the veins, arteries and microvasculature as well as obstetrical complications."
+   },
+   {
+    "src": "S10",
+    "quote": "Currently, there is consensus in treating APS patients with thrombosis with long-term oral anticoagulation and to prevent obstetric manifestations with the use of aspirin and heparin."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "APS is an acquired autoimmune thrombophilia. To be classified as APS, a person needs at least one clinical criterion (vascular thrombosis or pregnancy morbidity) and at least one laboratory criterion (lupus anticoagulant, anticardiolipin or anti-β2-glycoprotein I antibodies). The antibodies must be found on 2 or more occasions at least 12 weeks apart.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "At least one clinical (vascular thrombosis or pregnancy morbidity) and one lab-based (positive test result for lupus anticoagulant, anticardiolipin antibodies and/or anti-β2-glycoprotein 1 antibodies) criterion have to be met for a patient to be classified as having APS."
+    },
+    {
+     "src": "S13",
+     "quote": "The presence of antiphospholipid antibodies on ≥ 2 occasions ≥ 12 weeks apart"
+    },
+    {
+     "src": "S12",
+     "quote": "a unique form of acquired autoimmune thrombophilia"
+    }
+   ]
+  },
+  {
+   "text": "In a European cohort of 1,000 patients, 53.1% had primary APS and 36.2% had APS associated with SLE. APS may affect any organ. Extra-criteria features include thrombocytopenia, haemolytic anaemia, nephropathy, valvular heart disease, livedo reticularis and neurological features such as chorea, myelitis and migraine.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "\"Primary\" APS was present in 53.1% of the patients; APS was associated with systemic lupus erythematosus (SLE) in 36.2%, with lupus-like syndrome in 5.0%, and with other diseases in 5.9%."
+    },
+    {
+     "src": "S15",
+     "quote": "The clinical and serologic features of APS (Sapporo preliminary criteria) in 1,000 patients from 13 European countries were analyzed using a computerized database."
+    },
+    {
+     "src": "S15",
+     "quote": "APS may affect any organ of the body and display a broad spectrum of manifestations."
+    },
+    {
+     "src": "S12",
+     "quote": "clinical manifestations not listed in the classification criteria (known as extra-criteria manifestations) include neurologic manifestations (chorea, myelitis and migraine), haematologic manifestations (thrombocytopenia and haemolytic anaemia), livedo reticularis, nephropathy and valvular heart disease"
+    }
+   ]
+  },
+  {
+   "text": "European (EULAR) guidance recommends long-term vitamin K antagonist (VKA) treatment with a target INR of 2-3 after a first unprovoked venous thrombosis. After a first arterial thrombosis, it recommends an INR of 2-3 or 3-4, depending on the person's bleeding and thrombosis risk. Rivaroxaban should not be used in triple-positive patients. A randomised trial in 120 triple-positive patients was stopped early because of excess events with rivaroxaban.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Patients with APS and first unprovoked venous thrombosis should receive long-term treatment with vitamin K antagonists (VKA) with a target international normalised ratio (INR) of 2-3."
+    },
+    {
+     "src": "S3",
+     "quote": "In patients with APS with first arterial thrombosis, treatment with VKA with INR 2-3 or INR 3-4 is recommended, considering the individual's bleeding/thrombosis risk. Rivaroxaban should not be used in patients with APS with triple aPL positivity."
+    },
+    {
+     "src": "S16",
+     "quote": "This is a randomized open-label multicenter noninferiority study with blinded end point adjudication."
+    },
+    {
+     "src": "S16",
+     "quote": "Only high-risk patients triple positive for lupus anticoagulant, anti-cardiolipin, and anti-β2-glycoprotein I antibodies of the same isotype (triple positivity) were included in the study."
+    },
+    {
+     "src": "S16",
+     "quote": "The trial was terminated prematurely after the enrollment of 120 patients (59 randomized to rivaroxaban and 61 to warfarin) because of an excess of events among patients in the rivaroxaban arm."
+    }
+   ]
+  },
+  {
+   "text": "For obstetric APS, EULAR recommends low-dose aspirin plus prophylactic-dose heparin during pregnancy. For recurrent pregnancy complications, options that may be considered are therapeutic-dose heparin, hydroxychloroquine, or low-dose prednisolone in the first trimester. Current treatment achieves live birth in more than 70% of pregnancies.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In women with prior obstetric APS, combination treatment with LDA and prophylactic dosage heparin during pregnancy is recommended. In patients with recurrent pregnancy complications, increase of heparin to therapeutic dose, addition of hydroxychloroquine or addition of low-dose prednisolone in the first trimester may be considered."
+    },
+    {
+     "src": "S7",
+     "quote": "Current treatment to prevent obstetrical morbidity is based on low-dose aspirin and/or low-molecular-weight heparin and has improved pregnancy outcomes to achieve successful live birth in >70% of pregnancies."
+    }
+   ]
+  },
+  {
+   "text": "Anticoagulation does not address many extra-criteria manifestations or the chronic occlusive vasculopathy. Catastrophic APS (CAPS) affects less than 1% of patients and results in multiorgan failure. First-line treatment for CAPS is anticoagulation plus corticosteroids plus plasma exchange and/or IVIG.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "they do not combat many extra-criteria manifestations such as livedoid vasculopathy, seizures, cognitive decline, alveolar hemorrhage, and thrombocytopenia. Furthermore, anticoagulants do not mitigate the chronic occlusive vasculopathy and progressive organ deterioration that afflict many patients over time."
+    },
+    {
+     "src": "S6",
+     "quote": "The term 'catastrophic' antiphospholipid syndrome (APS) is used to define an accelerated form of APS resulting in multiorgan failure."
+    },
+    {
+     "src": "S6",
+     "quote": "Although catastrophic APS patients represent less than 1% of all patients with APS, they are usually in a life-threatening medical situation that requires high clinical awareness."
+    },
+    {
+     "src": "S26",
+     "quote": "First-line treatment for the catastrophic APS is the combination of anticoagulation plus corticosteroids plus plasma exchange and/or intravenous immunoglobulin."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "Orphanet estimates that about 1-5 in every 10 000 people worldwide have APS at any one time. Another review says it affects at least one in 2000 people.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Point prevalence, Worldwide: 1-5 / 10 000."
+    },
+    {
+     "src": "S8",
+     "quote": "Overall, the diagnosis appears to affect at least one in 2000 people."
+    }
+   ],
+   "value": "1-5 in 10 000"
+  },
+  {
+   "text": "APS can occur on its own (called primary APS) or alongside another autoimmune disease, most often lupus. In a large European group of patients, just over half had APS on its own.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "\"Primary\" APS was present in 53.1% of the patients; APS was associated with systemic lupus erythematosus (SLE) in 36.2%, with lupus-like syndrome in 5.0%, and with other diseases in 5.9%."
+    }
+   ],
+   "value": "53.1% primary"
+  },
+  {
+   "text": "To meet the classification criteria, blood tests for the antibodies must be positive on at least 2 occasions, at least 12 weeks apart.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Laboratory criteria The presence of antiphospholipid antibodies on ≥ 2 occasions ≥ 12 weeks apart"
+    }
+   ],
+   "value": "12 weeks"
+  },
+  {
+   "text": "A rare, very serious form called catastrophic APS affects less than 1% of people with APS.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "Although catastrophic APS patients represent less than 1% of all patients with APS, they are usually in a life-threatening medical situation that requires high clinical awareness."
+    }
+   ],
+   "value": "Less than 1%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "This may be catastrophic APS, where clots form in many organs within a short time, usually under a week. It is life-threatening and needs emergency hospital care straight away. Breathing problems are often the first sign, and brain or kidney problems are also common early signs.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "The term 'catastrophic' antiphospholipid syndrome (APS) is used to define an accelerated form of APS resulting in multiorgan failure."
+    },
+    {
+     "src": "S13",
+     "quote": "A minority of patients develop catastrophic APS (CAPS), characterized by microvascular thrombosis in at least three organs, typically all emerging within 1 week"
+    },
+    {
+     "src": "S22",
+     "quote": "The first clinical manifestation at the time of the catastrophic episode was a pulmonary complication in 24% of the cases, a neurologic feature in 18% and a renal feature in 18%."
+    },
+    {
+     "src": "S6",
+     "quote": "they are usually in a life-threatening medical situation that requires high clinical awareness"
+    }
+   ],
+   "sign": "Someone with APS becomes very unwell quickly, with problems in several parts of the body at once, such as breathing trouble, confusion or other changes in the brain, or kidney problems"
+  },
+  {
+   "text": "Infection is the most common trigger of catastrophic APS. Experts advise prompt antibiotics if an infection is suspected, so seek medical advice quickly.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "The majority of CAPS episodes were triggered by a precipitating factor (65%), mostly infections (49%)."
+    },
+    {
+     "src": "S6",
+     "quote": "prompt use of antibiotics if infection is suspected"
+    }
+   ],
+   "sign": "Signs of infection in someone with APS, especially if they are getting more unwell"
+  },
+  {
+   "text": "Clots in arteries can be life-threatening. In APS, the arteries of the brain are the ones most often affected. Get emergency help at once.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Arterial thromboembolism (ATE) is less common than VTE but can be life-threatening. The cerebral arteries are the most frequently involved in APS."
+    }
+   ],
+   "sign": "Sudden symptoms that could be a stroke or a heart attack"
+  }
+ ],
+ "how": [
+  {
+   "text": "The immune system makes antibodies (called antiphospholipid antibodies) that stick to certain proteins in the blood. They are not just a sign of the disease; they help cause it.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Antiphospholipid antibodies recognize phospholipids and phospholipid-binding proteins and are not only markers of disease but also key drivers of APS pathophysiology."
+    }
+   ]
+  },
+  {
+   "text": "These antibodies switch on blood cells, immune cells, and part of the immune system called complement. This makes the blood more likely to clot and causes inflammation.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "a key role of aPL (arguably the key role) is to induce activation of various blood and immune cells, as well as the complement system, with procoagulant and proinflammatory consequences"
+    }
+   ]
+  },
+  {
+   "text": "Experts describe a 'two-hit' idea. The antibodies make the blood ready to clot, and then a second event, such as an injury to a blood vessel or inflammation, tips it into forming a clot.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "The “two-hit” concept of APS (in animal models as well as in patients) posits that aPL provide the first hit, creating a generalized procoagulant state. Subsequently, a second hit (sometimes cryptic) such as a vascular injury or inflammatory stimulus then tips circulating blood toward coagulation."
+    }
+   ]
+  },
+  {
+   "text": "A small laboratory study used antibodies from three patients on cells grown in the lab, including placental cells and blood vessel cells. The antibodies lowered a natural anti-clotting protein called annexin V on these cells. The researchers suggest this may help explain clots and pregnancy loss.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "Levels of annexin V, a phospholipid-binding protein with potent anticoagulant activity, are markedly reduced on placental villi from women with this syndrome."
+    },
+    {
+     "src": "S20",
+     "quote": "We isolated IgG fractions from three patients with the antiphospholipid-antibody syndrome and from normal controls."
+    },
+    {
+     "src": "S20",
+     "quote": "These antibodies were incubated with cultured BeWo cells (a placental-trophoblast cell line), primary cultured trophoblasts, and human umbilical-vein endothelial cells."
+    },
+    {
+     "src": "S20",
+     "quote": "Antiphospholipid antibodies reduce the levels of annexin V and accelerate the coagulation of plasma on cultured trophoblasts and endothelial cells."
+    },
+    {
+     "src": "S20",
+     "quote": "The reduction of annexin V levels on vascular cells may be an important mechanism of thrombosis and pregnancy loss in the antiphospholipid-antibody syndrome."
+    }
+   ]
+  },
+  {
+   "text": "Over time, some people also develop slow thickening of the walls of blood vessels. This can narrow them and damage organs.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Beyond acute thrombosis, patients with APS can also develop an occlusive vasculopathy, a long-term consequence of APS characterized by cell proliferation and infiltration that progressively expands the intima and leads to organ damage."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "APS in children has not been studied much. Registries report an average age at diagnosis of 10 years. In a large group of patients, those whose illness started before age 15 more often had chorea (jerky movements) and clots in the jugular vein in the neck. Many healthy children briefly test positive for these antibodies after infections or vaccines, and most never develop symptoms.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Childhood APS remains largely uninvestigated. The International Pediatric APS registry and several pediatric APS cohorts have reported a mean diagnosis age of 10 years"
+    },
+    {
+     "src": "S15",
+     "quote": "In 28 patients (2.8%), disease onset occurred before age 15; these patients had more episodes of chorea and jugular vein thrombosis than the remaining patients."
+    },
+    {
+     "src": "S11",
+     "quote": "Previous reports showed a positivity rate of up to 25% in asymptomatic healthy children which is usually transient and secondary to infections or vaccination, and most children with positive aPL do not develop symptoms"
+    }
+   ],
+   "age": "Childhood",
+   "title": "APS in children"
+  },
+  {
+   "text": "APS mostly affects women of childbearing age. In UK data, new cases in women peaked between ages 35 and 39. In men they peaked between 55 and 59.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Systemic lupus erythematosus (SLE) and the antiphospholipid syndrome (APS), SLE-associated or primary APS, affect mostly women of childbearing age."
+    },
+    {
+     "src": "S11",
+     "quote": "The peak APS incidence was 7.5 per 100,000 women between ages 35 and 39, while the peak APS incidence for men was 2.2 per 100,000 between ages 55 and 59."
+    }
+   ],
+   "age": "Young and middle adulthood",
+   "title": "Childbearing years"
+  },
+  {
+   "text": "In recent population studies, the average age at diagnosis is around 50 years.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The mean age of APS diagnosis reported in recent population-based studies is around 50 years"
+    }
+   ],
+   "age": "Around 50",
+   "title": "Average age at diagnosis"
+  },
+  {
+   "text": "When APS started after age 50, most patients were men. They more often had stroke and angina (chest pain from the heart) and less often had the skin pattern livedo reticularis.",
+   "evidence": [
+    {
+     "src": "S15",
+     "quote": "In 127 patients (12.7%), disease onset occurred after age 50; most of these patients were men. These patients had a higher frequency of stroke and angina pectoris, but a lower frequency of livedo reticularis, than the remaining patients."
+    }
+   ],
+   "age": "Over 50",
+   "title": "Later onset"
+  }
+ ],
+ "body": [
+  {
+   "text": "Clots in veins are the most common problem in APS. They are most often in the deep veins of the legs.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Among all the manifestations of APS, venous thromboembolism (VTE) is the most frequent."
+    },
+    {
+     "src": "S13",
+     "quote": "Lower extremity deep veins and cerebral arteries are the most frequent sites of venous and arterial thrombosis, respectively"
+    }
+   ],
+   "part": "Veins",
+   "name": "Deep vein clots"
+  },
+  {
+   "text": "Stroke and mini-strokes (transient ischaemic attacks) are frequent. Other possible effects are memory and thinking problems, seizures, chorea (jerky movements) and migraine.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Ischemic stroke: Frequent (79-30%). Transient ischemic attack: Frequent (79-30%)."
+    },
+    {
+     "src": "S13",
+     "quote": "neurologic pathology (cognitive dysfunction, choreiform movements, seizures)"
+    },
+    {
+     "src": "S12",
+     "quote": "neurologic manifestations (chorea, myelitis and migraine)"
+    }
+   ],
+   "part": "Brain and nerves",
+   "name": "Stroke and other brain effects"
+  },
+  {
+   "text": "APS can affect the heart valves. A smaller number of people, 1 to 5.6%, have a heart attack.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Beyond thrombosis and pregnancy loss, APS is also associated with a variety of extra-criteria manifestations, including livedo reticularis and racemosa, neurologic pathology (cognitive dysfunction, choreiform movements, seizures), valvular heart disease, occlusive vasculopathy, pulmonary hypertension, nephropathy, and thrombocytopenia, among others"
+    },
+    {
+     "src": "S11",
+     "quote": "Less frequently, MI is seen in 1–5.6% of APS patients"
+    }
+   ],
+   "part": "Heart",
+   "name": "Heart valves and heart attack"
+  },
+  {
+   "text": "APS can cause repeated early miscarriage, loss of the baby later in pregnancy, pre-eclampsia (high blood pressure in pregnancy), early birth, and a baby that grows poorly because the placenta is not working well.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Pregnancy morbidity includes unexplained recurrent early miscarriage, fetal death and late obstetrical manifestation such as pre-eclampsia, premature birth or fetal growth restriction associated with placental insufficiency."
+    }
+   ],
+   "part": "Pregnancy",
+   "name": "Pregnancy complications"
+  },
+  {
+   "text": "Skin changes called livedo reticularis and livedo racemosa are frequent. Skin ulcers can also occur.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Livedo racemosa: Frequent (79-30%). Livedo reticularis: Frequent (79-30%)."
+    },
+    {
+     "src": "S23",
+     "quote": "adult aPL-positive patients with thrombocytopenia, cardiac valve disease, skin ulcer, aPL nephropathy, and/or cognitive dysfunction"
+    }
+   ],
+   "part": "Skin",
+   "name": "Livedo"
+  },
+  {
+   "text": "Some people have a low platelet count (thrombocytopenia) or haemolytic anaemia, where red blood cells are broken down.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "clinical manifestations not listed in the classification criteria (known as extra-criteria manifestations) include neurologic manifestations (chorea, myelitis and migraine), haematologic manifestations (thrombocytopenia and haemolytic anaemia), livedo reticularis, nephropathy and valvular heart disease"
+    }
+   ],
+   "part": "Blood",
+   "name": "Low platelets"
+  },
+  {
+   "text": "APS can cause a slow, long-term narrowing of blood vessels. This is best described in the small blood vessels of the kidneys.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "the chronic occlusive vasculopathy of APS is characterized by cell proliferation and infiltration that progressively expands the intima"
+    },
+    {
+     "src": "S13",
+     "quote": "Although this pathology was initially reported—and is still best defined—in the small vessels of APS kidneys"
+    }
+   ],
+   "part": "Kidneys",
+   "name": "APS nephropathy"
+  },
+  {
+   "text": "High blood pressure in the lungs is occasional. Bleeding into the lungs is very rare.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Pulmonary arterial hypertension: Occasional (29-5%)."
+    },
+    {
+     "src": "S1",
+     "quote": "Diffuse alveolar hemorrhage: Very rare (<4-1%)."
+    }
+   ],
+   "part": "Lungs",
+   "name": "Lung problems"
+  },
+  {
+   "text": "Tiredness and pain are frequent.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Fatigue: Frequent (79-30%). Pain: Frequent (79-30%)."
+    }
+   ],
+   "part": "Whole body",
+   "name": "Tiredness and pain"
+  }
+ ],
+ "checks": [
+  {
+   "text": "European experts recommend extra scans in pregnancy to look for problems with the placenta and a baby who is small for their age.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Box 1 Ultrasonographic fetal surveillance recommended for pregnant women with systemic lupus erythematosus and/or antiphospholipid syndrome Routine ultrasonographic screening First trimester (11–14 weeks of gestation). Second trimester (with Doppler, preferably at 20–24 weeks of gestation). Supplementary fetal surveillance in the third trimester at monthly intervals"
+    },
+    {
+     "src": "S5",
+     "quote": "Fetal monitoring includes Doppler ultrasonography and fetal biometry, particularly in the third trimester, to screen for placental insufficiency and small for gestational age fetuses."
+    }
+   ],
+   "organ": "Baby and placenta",
+   "test": "Ultrasound scans, including Doppler scans of blood flow",
+   "who": "Pregnant women with APS",
+   "start": "First trimester (11 to 14 weeks of pregnancy)",
+   "repeat": "First trimester (11 to 14 weeks); second trimester with Doppler, preferably at 20 to 24 weeks; then extra scans at monthly intervals in the third trimester"
+  },
+  {
+   "text": "European experts say blood pressure monitoring is of fundamental importance for women with APS.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "1.2 In women with APS (primary or SLE-APS) , risk factors include high-risk aPL profile (lupus anticoagulant, multiple aPL, moderate to high titre aPL) (1/A), coexisting SLE (2/B), history of vascular/thrombotic APS (2/B) and of previous adverse pregnancy complications (2/B) . 1.2.1 Blood pressure monitoring (3/C) and use of antiplatelet and/or anticoagulant therapy ( rated at statement 9 ) are of fundamental importance."
+    }
+   ],
+   "organ": "Blood pressure",
+   "test": "Blood pressure monitoring",
+   "who": "Women with APS",
+   "start": "Not stated in the sources",
+   "repeat": "Not stated in the sources"
+  },
+  {
+   "text": "European guidance recommends checking for, and managing, other things that raise the risk of heart disease and clots. It also recommends education about taking treatment as prescribed, and advice on lifestyle.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Risk modification includes screening for and management of cardiovascular and venous thrombosis risk factors, patient education about treatment adherence, and lifestyle counselling."
+    }
+   ],
+   "organ": "Heart and blood vessels",
+   "test": "Screening for risk factors for heart disease and clots",
+   "who": "Adults with APS",
+   "start": "Not stated in the sources",
+   "repeat": "Not stated in the sources"
+  },
+  {
+   "text": "Women with APS should have cancer screening in the same way as the general population.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Women with SLE and/or APS should undergo screening for malignancies similar to the general population (–/D) ."
+    },
+    {
+     "src": "S5",
+     "quote": "The suggested timing for Papanicolaou (PAP) smear examination would be once a year in heavily immunosuppressed patients or according to the local screening programme in low-risk patients."
+    }
+   ],
+   "organ": "Cervix and other cancer screening",
+   "test": "Cancer screening, including cervical smear tests",
+   "who": "Women with APS",
+   "start": "As in the general population",
+   "repeat": "Smear tests once a year if heavily immunosuppressed; otherwise according to the local screening programme"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "APS is found when a person has had a clot or certain pregnancy problems AND has positive blood tests for at least one of three antibodies: lupus anticoagulant, anticardiolipin or anti-beta-2 glycoprotein I. The tests must be positive on 2 or more occasions at least 12 weeks apart.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "At least one clinical (vascular thrombosis or pregnancy morbidity) and one lab-based (positive test result for lupus anticoagulant, anticardiolipin antibodies and/or anti-β2-glycoprotein 1 antibodies) criterion have to be met for a patient to be classified as having APS."
+    },
+    {
+     "src": "S13",
+     "quote": "The presence of antiphospholipid antibodies on ≥ 2 occasions ≥ 12 weeks apart"
+    }
+   ]
+  },
+  {
+   "text": "The pregnancy problems that count include unexplained loss of a normally formed baby at 10 weeks or later, an early birth before 34 weeks due to severe pre-eclampsia or a failing placenta, or 3 or more unexplained miscarriages in a row before 10 weeks.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "a) ≥ 1 unexplained death of a morphologically normal fetus at ≥ 10 weeks of gestation b) ≥ 1 premature delivery of a morphologically normal fetus at < 34 weeks’ gestation because of: i) Severe preeclampsia or eclampsia defined according to standard definition ii) Recognized features of placental insufficiency c) ≥ 3 unexplained consecutive miscarriages at < 10-week gestation, with maternal and paternal factors (anatomic, hormonal, or chromosomal abnormalities) excluded"
+    }
+   ]
+  },
+  {
+   "text": "APS can be missed. The current criteria do not capture all its features, so some people may not be recognised. Some features, such as low platelets, kidney problems, heart valve disease and memory problems, are not in the criteria. Doctors also discuss harder cases where the standard tests are negative, called 'seronegative' APS.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The clinical heterogeneity of APS is not fully captured by the current criteria, which can lead to underestimation of the true burden of the disease in the population."
+    },
+    {
+     "src": "S11",
+     "quote": "These manifestations include thrombocytopenia, APS-associated nephropathy, valvular heart disease, livedo reticularis, cognitive impairment, and others"
+    },
+    {
+     "src": "S12",
+     "quote": "Diagnostic approaches to difficult cases, including so-called seronegative APS, are also discussed."
+    }
+   ]
+  },
+  {
+   "text": "Test results need careful reading. One antibody can make all three tests positive. Lupus anticoagulant results can be misleading in very ill people or in people already on blood thinners.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "It should therefore be recognized that a single antibody can potentially turn all three criteria lab tests positive"
+    },
+    {
+     "src": "S13",
+     "quote": "functional assays such as lupus anticoagulant should be interpreted with caution in severely ill patients due to potential confounding by high levels of C-reactive protein and administration of anticoagulation"
+    }
+   ]
+  },
+  {
+   "text": "The antibodies are found in about 13% of people who have had a stroke, 11% of those who have had a heart attack, 9.5% of those with deep vein clots and 6% of those with pregnancy problems.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The aPL are positive in approximately 13% of patients with stroke, 11% with myocardial infarction, 9.5% of patients with deep vein thrombosis and 6% of patients with pregnancy morbidity."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Infections such as HIV, Epstein-Barr virus, hepatitis, syphilis and COVID-19 can make these antibody tests positive. In children this is usually temporary. Repeating the tests at least 12 weeks apart helps show whether the antibodies last, as APS requires.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "In a meta-analysis of studies reporting frequency of aPL following viral infections, patients with HIV and Epstein-Barr virus were 10 times more likely to develop elevated aCL antibodies compared to healthy controls, while those with hepatitis C virus (HCV) and hepatitis B had 6 and 4 times the risk, respectively."
+    },
+    {
+     "src": "S11",
+     "quote": "Bacterial infections have been associated with positive aCL, in particular, syphilis and leprosy."
+    },
+    {
+     "src": "S11",
+     "quote": "Recently, coronavirus disease 2019 (COVID-19) infection has been reported to be associated with positive aPL."
+    },
+    {
+     "src": "S11",
+     "quote": "Previous reports showed a positivity rate of up to 25% in asymptomatic healthy children which is usually transient and secondary to infections or vaccination"
+    },
+    {
+     "src": "S13",
+     "quote": "The presence of antiphospholipid antibodies on ≥ 2 occasions ≥ 12 weeks apart"
+    }
+   ],
+   "name": "Short-lived antibodies after infection"
+  },
+  {
+   "text": "Catastrophic APS mostly affects small blood vessels and can look like TTP, another clotting illness. Laboratory confirmation of antiphospholipid antibodies is one of the criteria for catastrophic APS.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "in the majority of cases it affects small vessels, leading to a disseminated microangiopathic syndrome resembling thrombotic thrombocytopenic purpura"
+    },
+    {
+     "src": "S13",
+     "quote": "4. Laboratory confirmation of antiphospholipid antibodies (lupus anticoagulant, anticardiolipin antibodies, and/or anti-β 2 GPI antibodies)"
+    }
+   ],
+   "name": "Thrombotic thrombocytopenic purpura (TTP)"
+  },
+  {
+   "text": "Pregnancy problems such as miscarriage are common in the general population and usually have several causes. Clots and pregnancy problems often have more than one cause, so it can be hard to say whether APS is the cause, especially in older people or in those with infections or cancer.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "these obstetric manifestations are also common in the general population and are usually multifactorial"
+    },
+    {
+     "src": "S11",
+     "quote": "Thrombosis and obstetric morbidity are often multifactorial; therefore, attribution of these clinical manifestations to APS can be challenging in some cases, particularly in advanced age, or in the presence of infections and/or malignancy."
+    }
+   ],
+   "name": "Other causes of clots and pregnancy loss"
+  },
+  {
+   "text": "Anticardiolipin antibodies can be found in up to 50% of healthy older people. These antibodies have also been linked with cancer. So a positive test on its own does not mean APS.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "aCL has been reported to be positive in as many as 50% in healthy elderly subjects"
+    },
+    {
+     "src": "S11",
+     "quote": "aPL have also been associated with malignancy."
+    }
+   ],
+   "name": "Antibodies in healthy older people and in cancer"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "European guidance recommends long-term VKA after a first unprovoked clot in a vein, with an INR (a blood clotting test) target of 2-3. After a first clot in an artery, the target is 2-3 or 3-4, depending on the person's risks. VKAs remain the main treatment for most people with clotting APS.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Patients with APS and first unprovoked venous thrombosis should receive long-term treatment with vitamin K antagonists (VKA) with a target international normalised ratio (INR) of 2-3."
+    },
+    {
+     "src": "S3",
+     "quote": "In patients with APS with first arterial thrombosis, treatment with VKA with INR 2-3 or INR 3-4 is recommended, considering the individual's bleeding/thrombosis risk."
+    },
+    {
+     "src": "S8",
+     "quote": "Vitamin K antagonists remain the mainstay of treatment for most patients with thrombotic antiphospholipid syndrome"
+    },
+    {
+     "src": "S42",
+     "quote": "VKA have the disadvantage of numerous food and drug interactions, and therefore require close monitoring of INR, at least once a month."
+    },
+    {
+     "src": "S17",
+     "quote": "Major bleeding occurred in three patients assigned to receive high-intensity warfarin and four patients assigned to receive moderate-intensity warfarin"
+    }
+   ],
+   "name": "Warfarin and other vitamin K antagonists (VKA)",
+   "use": "Preventing further clots after a clot",
+   "watch": "Bleeding. VKAs interact with many foods and medicines, so the INR needs close monitoring, at least once a month.",
+   "standing": "In use"
+  },
+  {
+   "text": "If clots recur despite proper treatment, doctors may consider adding low-dose aspirin, aiming for a higher INR of 3-4, or switching to low molecular weight heparin injections.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "For patients with recurrent arterial or venous thrombosis despite adequate treatment, addition of LDA, increase of INR target to 3-4 or switch to low molecular weight heparin may be considered."
+    }
+   ],
+   "name": "Options for clots that keep coming back",
+   "use": "Clots that recur despite proper treatment",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "European guidance recommends low-dose aspirin for people with a high-risk antibody profile who have not had a clot, and for some women who have had pregnancy problems only. A trial of 98 people with positive antibodies but no symptoms found no benefit from aspirin in preventing a first clot.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Low-dose aspirin (LDA) is recommended for asymptomatic aPL carriers, patients with systemic lupus erythematosus without prior thrombotic or obstetric APS, and non-pregnant women with a history of obstetric APS only, all with high-risk aPL profiles."
+    },
+    {
+     "src": "S21",
+     "quote": "In the APLASA study, 98 individuals were randomized to receive aspirin or placebo (mean +/- SD followup period 2.30 +/- 0.95 years), of whom 48 received aspirin and 50 received placebo."
+    },
+    {
+     "src": "S21",
+     "quote": "Our results suggest that asymptomatic, persistently aPL-positive individuals do not benefit from low-dose aspirin for primary thrombosis prophylaxis, have a low overall annual incidence rate of acute thrombosis, and develop vascular events when additional thrombosis risk factors are present."
+    }
+   ],
+   "name": "Low-dose aspirin",
+   "use": "Preventing a first clot in people with high-risk antibody results; pregnancy care",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "European guidance recommends low-dose aspirin plus a preventive dose of heparin during pregnancy for women who have had pregnancy problems from APS. With current treatment, more than 70% of pregnancies end in a live birth.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In women with prior obstetric APS, combination treatment with LDA and prophylactic dosage heparin during pregnancy is recommended."
+    },
+    {
+     "src": "S7",
+     "quote": "Current treatment to prevent obstetrical morbidity is based on low-dose aspirin and/or low-molecular-weight heparin and has improved pregnancy outcomes to achieve successful live birth in >70% of pregnancies."
+    },
+    {
+     "src": "S5",
+     "quote": "As recommended in the general population, supplementation with calcium, vitamin D and folic acid should be offered to patients with SLE and/or APS, with particular consideration to those with low circulating levels of 25-OH vitamin D in the first trimester of gestation and receiving glucocorticoids and/or heparin for their detrimental effects on bone mass."
+    }
+   ],
+   "name": "Heparin with low-dose aspirin in pregnancy",
+   "use": "Preventing pregnancy complications in women who have had obstetric APS",
+   "watch": "Heparin, like steroids, can harm bone strength, so calcium and vitamin D supplements are given special consideration.",
+   "standing": "In use"
+  },
+  {
+   "text": "European guidance says rivaroxaban should not be used in people who test positive for all three antibodies. In a trial in this group, stopped early after 120 patients, more people on rivaroxaban had clots, such as strokes and heart attacks, than people on warfarin. In a separate trial in people with past vein clots on standard warfarin, rivaroxaban did not raise clot risk and might be an alternative.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Rivaroxaban should not be used in patients with APS with triple aPL positivity."
+    },
+    {
+     "src": "S16",
+     "quote": "Only high-risk patients triple positive for lupus anticoagulant, anti-cardiolipin, and anti-β2-glycoprotein I antibodies of the same isotype (triple positivity) were included in the study."
+    },
+    {
+     "src": "S16",
+     "quote": "The trial was terminated prematurely after the enrollment of 120 patients (59 randomized to rivaroxaban and 61 to warfarin) because of an excess of events among patients in the rivaroxaban arm."
+    },
+    {
+     "src": "S16",
+     "quote": "Thromboembolic events occurred in 7 (12%) patients randomized to rivaroxaban (4 ischemic stroke and 3 myocardial infarction), whereas no event was recorded in those randomized to warfarin."
+    },
+    {
+     "src": "S19",
+     "quote": "ETP for rivaroxaban did not reach the non-inferiority threshold, but as there was no increase in thrombotic risk compared with standard-intensity warfarin, this drug could be an effective and safe alternative in patients with antiphospholipid syndrome and previous venous thromboembolism."
+    }
+   ],
+   "name": "Rivaroxaban and other direct oral anticoagulants (DOACs)",
+   "use": "Preventing further clots",
+   "watch": "More clots than with warfarin in people positive for all three antibodies.",
+   "standing": "In use"
+  },
+  {
+   "text": "European guidance says hydroxychloroquine may be considered when pregnancy problems keep happening. It might improve pregnancy outcomes, but trials are still needed to confirm this.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In patients with recurrent pregnancy complications, increase of heparin to therapeutic dose, addition of hydroxychloroquine or addition of low-dose prednisolone in the first trimester may be considered."
+    },
+    {
+     "src": "S7",
+     "quote": "Although hydroxychloroquine and pravastatin might further improve pregnancy outcomes, prospective clinical trials are required to confirm these findings."
+    },
+    {
+     "src": "S5",
+     "quote": "A beneficial role has also been suggested for APS pregnancies, but at present there is insufficient data to recommend its routine use in these patients."
+    }
+   ],
+   "name": "Hydroxychloroquine",
+   "use": "Repeated pregnancy problems despite standard treatment",
+   "watch": "There is not yet enough evidence to recommend it routinely in APS pregnancies.",
+   "standing": "In use"
+  },
+  {
+   "text": "Low-dose prednisolone, such as 10 mg a day in the first trimester, may be considered for selected women.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In patients with recurrent pregnancy complications, increase of heparin to therapeutic dose, addition of hydroxychloroquine or addition of low-dose prednisolone in the first trimester may be considered."
+    },
+    {
+     "src": "S5",
+     "quote": "In addition, other regimens such as prednisolone 10 mg/day in the first trimester, intravenous immunoglobulin or plasmapheresis can be considered for selected patients with APS"
+    },
+    {
+     "src": "S5",
+     "quote": "receiving glucocorticoids and/or heparin for their detrimental effects on bone mass"
+    }
+   ],
+   "name": "Low-dose prednisolone (a steroid)",
+   "use": "Repeated pregnancy problems despite standard treatment",
+   "watch": "Steroids can harm bone strength.",
+   "standing": "In use"
+  },
+  {
+   "text": "IVIG can be considered for selected women. In a very small pilot trial (7 women given IVIG and 9 given a dummy treatment), IVIG did not improve outcomes beyond heparin and aspirin.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In addition, other regimens such as prednisolone 10 mg/day in the first trimester, intravenous immunoglobulin or plasmapheresis can be considered for selected patients with APS"
+    },
+    {
+     "src": "S25",
+     "quote": "Sixteen women were enrolled during a 2-year period; 7 received intravenous immune globulin and 9 were given placebo."
+    },
+    {
+     "src": "S25",
+     "quote": "In this pilot study intravenous immune globulin did not improve obstetric or neonatal outcomes beyond those achieved with a heparin and low-dose aspirin regimen."
+    }
+   ],
+   "name": "Intravenous immunoglobulin (IVIG) in pregnancy",
+   "use": "Selected women with hard-to-treat pregnancy problems",
+   "watch": "Evidence of benefit is weak.",
+   "standing": "In use"
+  },
+  {
+   "text": "First-line treatment is blood thinners plus steroids plus plasma exchange (filtering the blood) and/or IVIG. Any trigger, such as infection, is also treated. Cyclophosphamide is recommended when catastrophic APS is linked to lupus.",
+   "evidence": [
+    {
+     "src": "S26",
+     "quote": "First-line treatment for the catastrophic APS is the combination of anticoagulation plus corticosteroids plus plasma exchange and/or intravenous immunoglobulin."
+    },
+    {
+     "src": "S6",
+     "quote": "to treat any precipitating factors (prompt use of antibiotics if infection is suspected, amputation for any necrotic organ, high awareness in patients with APS who undergo an operation or an invasive procedure)"
+    },
+    {
+     "src": "S14",
+     "quote": "Cyclophosphamide is recommended in those CAPS cases associated to systemic lupus erythematosus."
+    }
+   ],
+   "name": "Combined treatment for catastrophic APS",
+   "use": "Catastrophic APS",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Rituximab has been used in catastrophic APS that does not respond to usual treatment. A small pilot study without a comparison group included 19 people with antibody-related problems that fall outside the main criteria, such as low platelets, skin ulcers and problems with memory and thinking. It suggested rituximab may help with some of these problems, but not all. It did not much change antibody levels.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "Additionally, rituximab and eculizumab have been used in refractory cases."
+    },
+    {
+     "src": "S23",
+     "quote": "In this 12-month, phase II pilot study, adult aPL-positive patients with thrombocytopenia, cardiac valve disease, skin ulcer, aPL nephropathy, and/or cognitive dysfunction received 2 doses of rituximab (1,000 mg) on days 1 and 15."
+    },
+    {
+     "src": "S23",
+     "quote": "Two of 19 patients experienced infusion reactions, resulting in early termination."
+    },
+    {
+     "src": "S23",
+     "quote": "The results of this uncontrolled and nonrandomized pilot study suggest that the safety of rituximab in aPL-positive patients is consistent with the safety profile of rituximab."
+    },
+    {
+     "src": "S23",
+     "quote": "Despite causing no substantial change in aPL profiles, rituximab may be effective in controlling some but not all non-criteria manifestations of APS."
+    }
+   ],
+   "name": "Rituximab",
+   "use": "Catastrophic APS that does not respond to usual treatment; problems outside the main criteria",
+   "watch": "In the pilot study, 2 of the 19 people had reactions to the drip and stopped early.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one series, 5 of 11 people with catastrophic APS responded to eculizumab. Proper trials are still needed.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "One series reported that 5 of 11 patients with CAPS responded to treatment with eculizumab []; individuals who had a response were more likely to have microangiopathic hemolytic anemia and thrombocytopenia, while those who already had dialysis-dependent kidney failure were less likely to respond."
+    },
+    {
+     "src": "S13",
+     "quote": "well-designed, randomized clinical trials are needed to develop a stronger evidence basis for complement inhibition and appropriate patient selection in APS"
+    },
+    {
+     "src": "S7",
+     "quote": "Immunosuppression and anticomplement therapy have been used anecdotally but have not been adequately tested."
+    }
+   ],
+   "name": "Eculizumab (complement blocker)",
+   "use": "Hard-to-treat catastrophic APS",
+   "watch": "People who already needed dialysis were less likely to respond. The evidence comes from reports, not randomised trials.",
+   "standing": "In use"
+  },
+  {
+   "text": "In one report that has not yet been repeated, people with APS kidney disease who had a transplant and took sirolimus had little return of blood vessel damage. A placebo-controlled trial in primary APS will look at its safety and effect at weeks 24 and 48.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Furthermore, patients with aPL-associated nephropathy who required transplantation and were receiving sirolimus had minimal recurrence of vascular lesions, which contrasted with matched patients with aPL who were not receiving sirolimus []"
+    },
+    {
+     "src": "S13",
+     "quote": "one yet-to-be-reproduced report posited that the mTOR/Akt pathway is an important mediator of APS nephropathy"
+    },
+    {
+     "src": "S44",
+     "quote": "This study is an Investigator initiated, randomized, multicenter, double-blind, placebo-control study."
+    },
+    {
+     "src": "S44",
+     "quote": "The aim of this study is to evaluate the safety and efficiency of Sirolimus for primaty antiphospholipid syndrome patients at week 24 and week 48."
+    }
+   ],
+   "name": "Sirolimus",
+   "use": "APS kidney disease; primary APS",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A trial is testing whether belimumab changes antibody levels in people with primary APS.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "The purpose of this study is to evaluate the regulatory effect of Belimumab on the antiphospholipid antibody (aPL) as well as to observe related past and new clinical events in primary antiphospholipid syndrome patients."
+    }
+   ],
+   "name": "Belimumab",
+   "use": "Lowering antibody levels in primary APS",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "Early trials are testing the safety of an injection called EA5 in about 12 adults with APS and repeated clots. Another early trial is testing RAY121, which blocks part of the complement system.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "This is a Phase I, open-label, dose escalation, multicenter study to evaluate the safety, tolerability, preliminary efficacy, pharmacodynamics (PD), and pharmacokinetics (PK) of EA5 injection in adult participants with Antiphospholipid Syndrome (APS) and recurrent thrombosis who are receiving standard-of-care antithrombotic therapy."
+    },
+    {
+     "src": "S31",
+     "quote": "Approximately 12 participants will be enrolled."
+    },
+    {
+     "src": "S33",
+     "quote": "This Phase 1b basket trial will investigate the safety, tolerability, pharmacokinetics, pharmacodynamics, immunogenicity and preliminary efficacy of RAY121, a inhibitor of classical complement pathway, after multiple dose administration in patients with immunological diseases such as antiphospholipid syndrome (APS)"
+    }
+   ],
+   "name": "New complement-targeting and experimental medicines (EA5, RAY121)",
+   "use": "APS, including repeated clots",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A study is testing the safety and effect of a cell therapy in several hard-to-treat autoimmune diseases, including APS.",
+   "evidence": [
+    {
+     "src": "S28",
+     "quote": "The aim of this study is to investigate the safety and efficacy of Anti-CD19 IL-10/IL15 CAR-NK cells in patients with refractory/relapsed autoimmune diseases, including systemic lupus erythematosus, systemic sclerosis, idiopathic inflammatory myositis, ANCA associated vasculitis, sjogren syndrome, and antiphospholipid syndrome."
+    }
+   ],
+   "name": "CAR-NK cell therapy",
+   "use": "Autoimmune diseases, including APS, that have not responded to treatment or have come back",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "The best treatment after APS-related stroke has not been settled. A trial is comparing clopidogrel-based treatment with warfarin to prevent another stroke.",
+   "evidence": [
+    {
+     "src": "S36",
+     "quote": "Antiphospholipid syndrome (APS) has a close association with ischemic stroke; however, the optimal treatment strategy for APS-related stroke has yet to be established."
+    },
+    {
+     "src": "S36",
+     "quote": "Thus, the investigators aim to compare clopidogrel-based antiplatelet therapy and warfarin as a secondary preventive medication for patients with APS-related stroke."
+    }
+   ],
+   "name": "Clopidogrel compared with warfarin after stroke",
+   "use": "Preventing another stroke in APS",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "An observational study is comparing DOACs with VKAs for preventing further clots in people with lower-risk APS who have had clots.",
+   "evidence": [
+    {
+     "src": "S37",
+     "quote": "This is an observational study designed to evaluate the effectiveness and safety of direct oral anticoagulants (DOACs) compared with vitamin K antagonists (VKAs) for the secondary prevention of thrombosis in patients with low-risk thrombotic antiphospholipid syndrome."
+    }
+   ],
+   "name": "DOACs in lower-risk APS",
+   "use": "Preventing further clots in people with lower-risk APS",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "One review describes APS as an 'acquired' autoimmune clotting condition. It is driven by antibodies the body makes.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "a unique form of acquired autoimmune thrombophilia"
+    }
+   ],
+   "q": "Is APS something you are born with?"
+  },
+  {
+   "text": "European experts say most women can have successful pregnancies, and steps can be taken to lower the risks. Family planning should be discussed as early as possible after diagnosis.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Family planning should be discussed as early as possible after diagnosis. Most women can have successful pregnancies and measures can be taken to reduce the risks of adverse maternal or fetal outcomes."
+    }
+   ],
+   "q": "Can I have a successful pregnancy?"
+  },
+  {
+   "text": "There are few long-term reports, but they are reassuring about the children's health. A few cases of differences in development need more study before they can be linked to the mother's illness.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Reports on the long-term follow-up of SLE and/or APS offspring are few, showing a reassuring picture on the health conditions of the children, with the exception of some cases of neurodevelopmental alterations that need further confirmation before they are linked to maternal disease."
+    }
+   ],
+   "q": "How are children born to mothers with APS doing?"
+  },
+  {
+   "text": "Yes. APS complicates up to one-third of cases of lupus (systemic lupus erythematosus), but APS on its own is even more common.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Antiphospholipid syndrome ( APS ) is a thrombo-inflammatory disease that complicates up to one-third of cases of systemic lupus erythematosus"
+    },
+    {
+     "src": "S13",
+     "quote": "Meanwhile, the standalone form of APS (primary APS) is even more common"
+    }
+   ],
+   "q": "Is APS linked with lupus?"
+  }
+ ],
+ "living": [
+  {
+   "text": "For women with these antibodies, the combined pill, vaginal ring and patch are discouraged because of clot risk. An intrauterine device (coil) can be offered to most women.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "In women with positive aPL ( with or without definite APS ), contraception with combined hormones (oral pill, vaginal ring, transdermal patch) should be discouraged."
+    },
+    {
+     "src": "S5",
+     "quote": "The intrauterine device (IUD) can be offered to all patients unless there is a gynaecological contraindication."
+    }
+   ],
+   "title": "Contraception"
+  },
+  {
+   "text": "Other things can add to clot risk. These include smoking, high blood pressure, high cholesterol, obesity, oestrogen-containing contraceptives and being immobile after surgery. Guidance includes advice on lifestyle.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Some potential factors include a concomitant diagnosis of lupus, pregnancy, receipt of estrogen-containing contraceptives, immobilization after surgery, active cancer, heritable thrombophilias, and traditional cardiovascular risk factors such as smoking, hypertension, hypercholesterolemia, and obesity."
+    },
+    {
+     "src": "S3",
+     "quote": "Risk modification includes screening for and management of cardiovascular and venous thrombosis risk factors, patient education about treatment adherence, and lifestyle counselling."
+    }
+   ],
+   "title": "Lifestyle and clot risk"
+  },
+  {
+   "text": "Teams need to be especially alert when someone with APS has an operation or invasive procedure.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "high awareness in patients with APS who undergo an operation or an invasive procedure"
+    }
+   ],
+   "title": "Operations and procedures"
+  },
+  {
+   "text": "Women with APS having fertility treatment (assisted reproduction) should receive blood thinners and/or low-dose aspirin, at the doses used in pregnancy.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Assisted reproduction techniques can be safely used in patients with stable/inactive disease; patients with positive antiphospholipid antibodies/APS should receive anticoagulation and/or low-dose aspirin."
+    },
+    {
+     "src": "S5",
+     "quote": "5.2 Patients with positive aPL/APS should receive anticoagulation (at the dosage as would be recommended during pregnancy) and/or low-dose aspirin (3/D) ."
+    }
+   ],
+   "title": "Fertility treatment"
+  },
+  {
+   "text": "In an international group of more than 800 people with these antibodies, 56% had at least one problem other than clots or pregnancy problems. These included white matter changes in the brain and early problems with memory and thinking.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "This unmet need is emphasized by an international cohort of more than 800 aPL-positive patients in which 56% of patients had at least one non-thrombotic/non-obstetric manifestation of APS []"
+    },
+    {
+     "src": "S13",
+     "quote": "Notably, more than 25% of these patients were identified as having either white matter brain lesions or premature cognitive dysfunction"
+    }
+   ],
+   "title": "Memory and thinking"
+  },
+  {
+   "text": "For women with these antibodies, hormone replacement therapy (HRT) should be carefully weighed against the risk of clots and heart disease.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "The use of HRT in patients with positive aPL should be carefully weighed against the risk of thrombosis and cardiovascular disease (–/D)."
+    }
+   ],
+   "title": "Menopause"
+  },
+  {
+   "text": "European experts recommend offering the HPV vaccine to young women whose condition is stable, with particular caution in those with a high-risk antibody profile.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "we recommend that HPV vaccination be offered to young women with stable/inactive SLE and/or APS, according to local protocols, with particular caution in those with high-risk aPL profile"
+    }
+   ],
+   "title": "Vaccines"
+  },
+  {
+   "text": "Both these antibodies and clots become more common with age.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The prevalence of aPL and the incidence of thrombotic events increase with age"
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Should warfarin be given at a higher intensity (INR 3 or above)?",
+   "a": {
+    "text": "An older study looked back at the records of a hundred and forty-seven people with APS who had had clots before. It concluded that keeping the INR (a blood test measure of how thin the blood is) at or above 3 for the long term is advisable.",
+    "evidence": [
+     {
+      "src": "S4",
+      "quote": "One hundred forty-seven patients (124 [84 percent] of whom were female) with the antiphospholipid-antibody syndrome and a history of thrombosis were studied retrospectively."
+     },
+     {
+      "src": "S4",
+      "quote": "Long-term anticoagulation therapy in which the international normalized ratio is maintained at or above 3 is advisable in these patients."
+     }
+    ]
+   },
+   "b": {
+    "text": "Two later randomised trials tested high-intensity warfarin. In the first, with 114 patients, it was no better than moderate intensity (an INR of 2 to 3). In the second, with 109 patients, it was no better than standard treatment and caused more minor bleeding. Current European guidance uses an INR of 2-3 after a first unprovoked clot in a vein.",
+    "evidence": [
+     {
+      "src": "S17",
+      "quote": "We performed a randomized, double-blind trial in which patients with antiphospholipid antibodies and previous thrombosis were assigned to receive enough warfarin to achieve an INR of 2.0 to 3.0 (moderate intensity) or 3.1 to 4.0 (high intensity)."
+     },
+     {
+      "src": "S17",
+      "quote": "A total of 114 patients were enrolled in the study and followed for a mean of 2.7 years."
+     },
+     {
+      "src": "S17",
+      "quote": "High-intensity warfarin was not superior to moderate-intensity warfarin for thromboprophylaxis in patients with antiphospholipid antibodies and previous thrombosis."
+     },
+     {
+      "src": "S18",
+      "quote": "We conducted a randomized trial in which 109 patients with antiphospholipid syndrome (APS) and previous thrombosis were given either high-intensity warfarin (INR range 3.0-4.5, 54 patients) or standard antithrombotic therapy"
+     },
+     {
+      "src": "S18",
+      "quote": "High-intensity warfarin was not superior to standard treatment in preventing recurrent thrombosis in patients with APS and was associated with an increased rate of minor hemorrhagic complications."
+     },
+     {
+      "src": "S3",
+      "quote": "Patients with APS and first unprovoked venous thrombosis should receive long-term treatment with vitamin K antagonists (VKA) with a target international normalised ratio (INR) of 2-3."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does aspirin help people with the antibodies who have never had a clot?",
+   "a": {
+    "text": "European guidance (the newer source) recommends low-dose aspirin for people with a high-risk antibody profile who have no symptoms.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "Low-dose aspirin (LDA) is recommended for asymptomatic aPL carriers, patients with systemic lupus erythematosus without prior thrombotic or obstetric APS, and non-pregnant women with a history of obstetric APS only, all with high-risk aPL profiles."
+     }
+    ]
+   },
+   "b": {
+    "text": "A trial of 98 people with positive antibodies but no symptoms found no benefit from aspirin.",
+    "evidence": [
+     {
+      "src": "S21",
+      "quote": "In the APLASA study, 98 individuals were randomized to receive aspirin or placebo (mean +/- SD followup period 2.30 +/- 0.95 years), of whom 48 received aspirin and 50 received placebo."
+     },
+     {
+      "src": "S21",
+      "quote": "Our results suggest that asymptomatic, persistently aPL-positive individuals do not benefit from low-dose aspirin for primary thrombosis prophylaxis"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does adding heparin to aspirin help in pregnancy?",
+   "a": {
+    "text": "European guidance recommends aspirin plus heparin during pregnancy for women who have had obstetric APS.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "In women with prior obstetric APS, combination treatment with LDA and prophylactic dosage heparin during pregnancy is recommended."
+     },
+     {
+      "src": "S5",
+      "quote": "In women with definite obstetric APS, combination treatment with LDA and heparin is recommended to decrease the risk of adverse pregnancy outcomes."
+     }
+    ]
+   },
+   "b": {
+    "text": "One randomised trial looked at pregnant women with APS and repeated miscarriage. Forty-seven took low-dose aspirin alone and 51 took aspirin plus heparin. Live-birth rates were 72% and 78%. Adding heparin did not make a significant difference.",
+    "evidence": [
+     {
+      "src": "S24",
+      "quote": "To compare the efficacy of low-dose aspirin alone versus low-dose aspirin plus low molecular weight heparin in pregnant women with antiphospholipid syndrome and recurrent miscarriage as prophylaxis against pregnancy loss."
+     },
+     {
+      "src": "S24",
+      "quote": "Forty-seven received low-dose aspirin 75 mg daily (group A), and 51 received low-dose aspirin plus low molecular weight heparin 5000 U subcutaneously daily (group B) throughout pregnancy."
+     },
+     {
+      "src": "S24",
+      "quote": "The live-birth rate was 72% in group A and 78% in group B (odds ratio 1.39, 95% confidence interval 0.55, 3.47)."
+     },
+     {
+      "src": "S24",
+      "quote": "The addition of low molecular weight heparin does not significantly improve pregnancy outcome."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Does APS reduce fertility?",
+   "a": {
+    "text": "Orphanet lists female infertility as a frequent feature.",
+    "evidence": [
+     {
+      "src": "S1",
+      "quote": "Female infertility: Frequent (79-30%)."
+     }
+    ]
+   },
+   "b": {
+    "text": "European guidance says there is no concrete evidence that the disease itself reduces fertility.",
+    "evidence": [
+     {
+      "src": "S5",
+      "quote": "There is no concrete evidence that the disease per se decreases fertility."
+     }
+    ]
+   }
+  },
+  {
+   "q": "How many people with APS are women?",
+   "a": {
+    "text": "In a large European group of 1,000 patients, 82% were women.",
+    "evidence": [
+     {
+      "src": "S15",
+      "quote": "The clinical and serologic features of APS (Sapporo preliminary criteria) in 1,000 patients from 13 European countries were analyzed using a computerized database."
+     },
+     {
+      "src": "S15",
+      "quote": "The cohort consisted of 820 female patients (82.0%) and 180 male patients (18.0%) with a mean +/- SD age of 42 +/- 14 years at study entry."
+     }
+    ]
+   },
+   "b": {
+    "text": "More recent population studies found 55-67% were women. Without lupus and pregnancy-related APS, the numbers of women and men are close to equal.",
+    "evidence": [
+     {
+      "src": "S11",
+      "quote": "However, in recent population-based studies, the proportion of female patients has been found to be between 55 and 67% and the female to male ratio decreases after exclusion of patients with SLE and obstetric APS, reaching close to 1:1"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How many new cases are there each year?",
+   "a": {
+    "text": "One review estimates about 5 new cases per 100,000 people per year.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "Some estimates indicate that the incidence of the APS is around 5 new cases per 100,000 persons per year and the prevalence around 40-50 cases per 100,000 persons."
+     }
+    ]
+   },
+   "b": {
+    "text": "A later review of population studies found 1 to 2 new cases per 100,000 per year.",
+    "evidence": [
+     {
+      "src": "S11",
+      "quote": "The estimated incidence and prevalence among most these studies ranged between 1 and 2 cases per 100,000 and 40 and 50 cases per 100,000 respectively."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "When first diagnosed",
+   "qs": [
+    "Which antibodies did my tests show, and is my antibody profile thought to be high-risk?",
+    "When will the tests be repeated to confirm the result?",
+    "Do I also have lupus or another autoimmune condition?",
+    "What signs should make us seek urgent help?"
+   ]
+  },
+  {
+   "when": "About treatment and daily life",
+   "qs": [
+    "Which blood thinner is right for me, and why?",
+    "How often will I need blood tests to check my treatment?",
+    "What should I tell other doctors, dentists or surgeons before a procedure?",
+    "Which contraception or hormone treatments are safe for me?"
+   ]
+  },
+  {
+   "when": "Before or during pregnancy",
+   "qs": [
+    "What should we plan before trying for a baby?",
+    "Which medicines will I take during pregnancy, and will any of my current ones need to change?",
+    "How often will I have scans and blood pressure checks?",
+    "Who will be in my pregnancy care team?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "High-quality evidence for treatment is limited, and more research is needed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "High-quality evidence is limited, indicating a need for more research."
+    }
+   ]
+  },
+  {
+   "text": "It is not yet known how to treat the long-term features that blood thinners do not prevent.",
+   "evidence": [
+    {
+     "src": "S13",
+     "quote": "Strategies to combat the long-term, anticoagulant-resistant manifestations of APS are unknown and will likely require new immunomodulatory approaches."
+    }
+   ]
+  },
+  {
+   "text": "Treatments that calm the immune system have been used now and then but have not been properly tested.",
+   "evidence": [
+    {
+     "src": "S7",
+     "quote": "Immunosuppression and anticomplement therapy have been used anecdotally but have not been adequately tested."
+    }
+   ]
+  },
+  {
+   "text": "The best way to prevent another stroke in APS has not been established.",
+   "evidence": [
+    {
+     "src": "S36",
+     "quote": "the optimal treatment strategy for APS-related stroke has yet to be established"
+    }
+   ]
+  },
+  {
+   "text": "APS in children has hardly been studied, and it is not known whether APS is more common in some ethnic groups.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "Childhood APS remains largely uninvestigated."
+    },
+    {
+     "src": "S11",
+     "quote": "Moreover, it remains to be elucidated if the frequency of APS among different racial and ethnic groups is different as is in the case of SLE."
+    }
+   ]
+  },
+  {
+   "text": "More data are needed to show whether hydroxychloroquine helps in APS pregnancies.",
+   "evidence": [
+    {
+     "src": "S5",
+     "quote": "Hydroxychloroquine is beneficial during pregnancy to reduce the risk of SLE flares and of poor obstetrical outcomes. More data are needed to support its benefit in APS pregnancies."
+    }
+   ]
+  }
+ ]
+}

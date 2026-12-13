@@ -1,0 +1,1583 @@
+{
+ "orpha": "379",
+ "slug": "chronic-granulomatous-disease",
+ "name": "Chronic granulomatous disease",
+ "synonyms": [
+  "CGD",
+  "Chronic septic granulomatosis"
+ ],
+ "generated": "2026-12-13",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S2": {
+   "label": "Seger 2008: Modern management of chronic granulomatous disease",
+   "url": "https://doi.org/10.1111/j.1365-2141.2007.06880.x",
+   "kind": "guideline"
+  },
+  "S3": {
+   "label": "Margolis 1990: Trimethoprim-sulfamethoxazole prophylaxis in the management of chronic granulomatous disease",
+   "url": "https://doi.org/10.1093/infdis/162.3.723",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Falcone 2012: Invasive fungal infection in chronic granulomatous disease: insights into pathogenesis and management",
+   "url": "https://doi.org/10.1097/qco.0b013e328358b0a4",
+   "kind": "guideline"
+  },
+  "S8": {
+   "label": "Thomsen 2016: A Comprehensive Approach to the Management of Children and Adults with Chronic Granulomatous Disease",
+   "url": "https://doi.org/10.1016/j.jaip.2016.03.021",
+   "kind": "guideline"
+  },
+  "S10": {
+   "label": "Arnold 2017: A Review of Chronic Granulomatous Disease",
+   "url": "https://doi.org/10.1007/s12325-017-0636-2",
+   "kind": "review"
+  },
+  "S11": {
+   "label": "Yu 2021: Chronic Granulomatous Disease: a Comprehensive Review",
+   "url": "https://doi.org/10.1007/s12016-020-08800-x",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Roos 2016: Chronic granulomatous disease",
+   "url": "https://doi.org/10.1093/bmb/ldw009",
+   "kind": "review"
+  },
+  "S13": {
+   "label": "Chiriaco 2016: Chronic granulomatous disease: Clinical, molecular, and therapeutic aspects",
+   "url": "https://doi.org/10.1111/pai.12527",
+   "kind": "review"
+  },
+  "S14": {
+   "label": "Uzzan 2016: Gastrointestinal Disorders Associated with Common Variable Immune Deficiency (CVID) and Chronic Granulomatous Disease (CGD)",
+   "url": "https://doi.org/10.1007/s11894-016-0491-3",
+   "kind": "review"
+  },
+  "S17": {
+   "label": "Henrickson 2018: Noninfectious Manifestations and Complications of Chronic Granulomatous Disease",
+   "url": "https://doi.org/10.1093/jpids/piy014",
+   "kind": "review"
+  },
+  "S18": {
+   "label": "Rider 2018: Chronic Granulomatous Disease: Epidemiology, Pathophysiology, and Genetic Basis of Disease",
+   "url": "https://doi.org/10.1093/jpids/piy008",
+   "kind": "review"
+  },
+  "S19": {
+   "label": "King 2016: Aspergillosis in Chronic Granulomatous Disease",
+   "url": "https://doi.org/10.3390/jof2020015",
+   "kind": "review"
+  },
+  "S20": {
+   "label": "Winkelstein 2000: Chronic granulomatous disease. Report on a national registry of 368 patients",
+   "url": "https://doi.org/10.1097/00005792-200005000-00003",
+   "kind": "study"
+  },
+  "S22": {
+   "label": "International 1991: A controlled trial of interferon gamma to prevent infection in chronic granulomatous disease",
+   "url": "https://doi.org/10.1056/nejm199102213240801",
+   "kind": "study"
+  },
+  "S23": {
+   "label": "Güngör 2014: Reduced-intensity conditioning and HLA-matched haemopoietic stem-cell transplantation in patients with chronic granulomatous disease: a prospective multicentre study",
+   "url": "https://doi.org/10.1016/s0140-6736(13)62069-3",
+   "kind": "study"
+  },
+  "S24": {
+   "label": "Martire 2008: Clinical features, long-term follow-up and outcome of a large cohort of patients with Chronic Granulomatous Disease: an Italian multicenter study",
+   "url": "https://doi.org/10.1016/j.clim.2007.09.008",
+   "kind": "study"
+  },
+  "S25": {
+   "label": "Gallin 2003: Itraconazole to prevent fungal infections in chronic granulomatous disease",
+   "url": "https://doi.org/10.1056/nejmoa021931",
+   "kind": "study"
+  },
+  "S27": {
+   "label": "Kohn 2020: Lentiviral gene therapy for X-linked chronic granulomatous disease",
+   "url": "https://doi.org/10.1038/s41591-019-0735-5",
+   "kind": "study"
+  },
+  "S29": {
+   "label": "Marciano 2004: Long-term interferon-gamma therapy for patients with chronic granulomatous disease",
+   "url": "https://doi.org/10.1086/422993",
+   "kind": "study"
+  },
+  "S30": {
+   "label": "Jones 2008: Special article: chronic granulomatous disease in the United Kingdom and Ireland: a comprehensive national patient-based registry",
+   "url": "https://doi.org/10.1111/j.1365-2249.2008.03644.x",
+   "kind": "study"
+  },
+  "S31": {
+   "label": "Magnani 2014: Inflammatory manifestations in a single-center cohort of patients with chronic granulomatous disease",
+   "url": "https://doi.org/10.1016/j.jaci.2014.04.014",
+   "kind": "study"
+  },
+  "S33": {
+   "label": "Morillo-Gutierrez 2016: Treosulfan-based conditioning for allogeneic HSCT in children with chronic granulomatous disease: a multicenter experience",
+   "url": "https://doi.org/10.1182/blood-2016-03-704015",
+   "kind": "study"
+  },
+  "S35": {
+   "label": "NCT05333471: Fecal Microbiota Transplantation for Chronic Granulomatous Disease-Associated Colitis",
+   "url": "https://clinicaltrials.gov/study/NCT05333471",
+   "kind": "trial"
+  },
+  "S37": {
+   "label": "NCT06325709: Base Editing for Mutation Repair in Hematopoietic Stem & Progenitor Cells for X-Linked Chronic Granulomatous Disease",
+   "url": "https://clinicaltrials.gov/study/NCT06325709",
+   "kind": "trial"
+  },
+  "S39": {
+   "label": "NCT07826767: Open-label Gene Therapy Study in p47-CGD",
+   "url": "https://clinicaltrials.gov/study/NCT07826767",
+   "kind": "trial"
+  },
+  "S41": {
+   "label": "NCT06876363: Study of EN-374 Gene Therapy in Participants With X-Linked Chronic Granulomatous Disease",
+   "url": "https://clinicaltrials.gov/study/NCT06876363",
+   "kind": "trial"
+  },
+  "S45": {
+   "label": "NCT03910452: Haploidentical Transplant for People With Chronic Granulomatous Disease (CGD) Using Alemtuzumab, Busulfan and TBI With Post-Transplant Cyclophosphamide",
+   "url": "https://clinicaltrials.gov/study/NCT03910452",
+   "kind": "trial"
+  },
+  "S50": {
+   "label": "FDA label: ACTIMMUNE",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1145af19-824f-4701-9620-ee1c76a892b5",
+   "kind": "label"
+  },
+  "S51": {
+   "label": "FDA label: ACTIMMUNE",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5d0b1256-1981-4519-94f4-a4a2f98bd8a3",
+   "kind": "label"
+  }
+ },
+ "tldr": {
+  "text": "Chronic granulomatous disease (CGD) is a rare inherited immune condition. Some white blood cells cannot kill certain bacteria and fungi, which leads to serious infections and to clumps of inflammation called granulomas. Lifelong preventive medicines help, and a stem cell transplant is the only proven cure.",
+  "evidence": [
+   {
+    "src": "S2",
+    "quote": "Chronic granulomatous disease (CGD) is a rare primary immunodeficiency disorder of phagocytic cells resulting in failure to kill a characteristic spectrum of bacteria and fungi and in defective degradation of inflammatory mediators with concomitant granuloma formation."
+   },
+   {
+    "src": "S13",
+    "quote": "To prevent infections, CGD patients should receive lifelong antibiotics and antifungal prophylaxis."
+   },
+   {
+    "src": "S2",
+    "quote": "Allogeneic haematopoietic stem cell transplantation from a human leucocyte antigen identical donor is currently the only proven curative treatment for CGD"
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "CGD is a primary immunodeficiency caused by faults in any of the five subunits of the phagocyte NADPH oxidase. CYBB (gp91phox, X-linked) accounts for about two-thirds of cases. NCF1 (autosomal recessive) accounts for about 20%, and CYBA and NCF2 for about 5% each. CYBA, NCF2 and NCF4 defects are also inherited in an autosomal recessive manner. CYBC1/Eros deficiency is a newly described rare form.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Chronic granulomatous disease (CGD) is a primary immunodeficiency caused by defects in any of the five subunits of the NADPH oxidase complex responsible for the respiratory burst in phagocytic leukocytes."
+    },
+    {
+     "src": "S10",
+     "quote": "The transmembrane glycoprotein gp91 phox is encoded by CYBB on the X chromosome and accounts for approximately two-thirds of cases of CGD."
+    },
+    {
+     "src": "S10",
+     "quote": "Autosomal recessive mutations in NCF1 (p47 phox ) account for about 20% of cases, and mutations in CYBA (p22 phox ) and NCF2 (p67 phox ) each account for about 5% of cases"
+    },
+    {
+     "src": "S18",
+     "quote": "The remaining cases, also inherited in an autosomal recessive manner, include genetic defects in any of a second membrane-bound component, p22 phox ( CYBA , 16q24.3), or in 2 additional cytosolic components, p67 phox ( NCF2 ) and p40 phox ( NCF4 )"
+    },
+    {
+     "src": "S11",
+     "quote": "Patients with CYBC1/Eros deficiency, a new and rare form of CGD, present as loss of respiratory burst and gp91 phox expression in phagocytes."
+    }
+   ]
+  },
+  {
+   "text": "Infections are mainly with catalase-positive organisms and mostly affect the lungs, skin, lymph nodes and liver. In North America and Europe the commonest causes are Aspergillus, S. aureus, B. cepacia, S. marcescens, Nocardia and Salmonella. Invasive fungal infection affects 20 to 40% of patients.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Infections are primarily with a subset of catalase-positive microorganisms, and the most common sites of infection are the lungs, skin, lymph nodes, and liver."
+    },
+    {
+     "src": "S10",
+     "quote": "In North America and Europe, the most frequent pathogens are Aspergillus spp., Staphylococcus aureus , Burkholderia cepacia , Serratia marcescens , Nocardia spp., and Salmonella"
+    },
+    {
+     "src": "S10",
+     "quote": "CGD has the highest prevalence of invasive fungal infections among all primary immunodeficiencies, affecting 20–40% of CGD patients"
+    }
+   ]
+  },
+  {
+   "text": "Dysregulated inflammation is common. In a French cohort of 98 patients, 69.4% had inflammatory manifestations, most often in the GI tract. X-linked disease carries about twice the risk of inflammatory episodes and a more severe course overall. Residual oxidase activity is linked to milder disease.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "A recent study on a French cohort of 98 patients reported inflammatory manifestations in 69.4% of patients, and the most commonly affected organs were the GI tract (88.2% of patients), lungs (26.4%), urogenital tract (17.6%), and eyes (8.85%)"
+    },
+    {
+     "src": "S31",
+     "quote": "The risk of inflammatory episodes was 2-fold higher in patients with XL-CGD than in patients with AR-CGD"
+    },
+    {
+     "src": "S20",
+     "quote": "Patients with the X-linked recessive form of the disease appear to have a more serious clinical phenotype than patients with the autosomal recessive forms of the disease"
+    },
+    {
+     "src": "S18",
+     "quote": "patients with a less severe mutation in NADPH oxidase–encoded genes have greater residual ROI production and less severe disease"
+    }
+   ]
+  },
+  {
+   "text": "Conventional management is mainly lifelong antibacterial and antifungal prophylaxis. Trimethoprim-sulfamethoxazole and itraconazole are recommended. Use of interferon gamma prophylaxis varies. Treating inflammatory complications means balancing immunosuppression against the higher risk of severe infection. TNF-α inhibitors should be strictly avoided.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Conventional management is predominantly with lifelong antibiotic and antifungal prophylaxis."
+    },
+    {
+     "src": "S10",
+     "quote": "As such, lifelong prophylaxis with trimethroprim-sulfamethoxazole (5 mg/kg/d div BID up to 320 mg trimethoprim a day) and itraconazole (5 mg/kg/d up to 200 mg daily) is recommended."
+    },
+    {
+     "src": "S10",
+     "quote": "The prophylactic use of IFN-γ remains variable."
+    },
+    {
+     "src": "S17",
+     "quote": "The treatment of inflammatory disease in patients with CGD requires a difficult balance between therapeutic immunosuppression and the augmented risk of severe infection."
+    },
+    {
+     "src": "S10",
+     "quote": "As such, TNF-α inhibitors should be strictly avoided."
+    }
+   ]
+  },
+  {
+   "text": "Allogeneic haematopoietic stem cell transplantation is the only curative treatment. It may reverse both infectious and inflammatory complications. The best conditioning regimen is still debated. Gene therapy has been proposed as an alternative for patients without an HLA-matched donor. Regulated SIN-lentiviral vectors are being studied to make it safer and more effective.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Allogeneic HCT is the only curative treatment for CGD and may reverse both infectious and inflammatory complications."
+    },
+    {
+     "src": "S11",
+     "quote": "there are debates about designing optimal conditioning protocols using myeloablative or reduced-intensity regimens"
+    },
+    {
+     "src": "S10",
+     "quote": "In recent years, gene therapy has been proposed as an alternative to HCT for patients without an HLA-matched donor."
+    },
+    {
+     "src": "S13",
+     "quote": "some groups have proposed the use of regulated SIN-lentiviral vectors targeting gp91(phox) expression in myeloid cells to increase the safety and efficacy of the GT protocols"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "This is roughly how many babies are born with CGD in the United States and Europe.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The incidence of CGD in the United States and Europe is around 1 in 200,000 to 1 in 250,000 live births"
+    }
+   ],
+   "value": "1 in 200,000 to 250,000"
+  },
+  {
+   "text": "About two-thirds of people with CGD have a change in the CYBB gene, which sits on the X chromosome.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The transmembrane glycoprotein gp91 phox is encoded by CYBB on the X chromosome and accounts for approximately two-thirds of cases of CGD."
+    }
+   ],
+   "value": "About two-thirds"
+  },
+  {
+   "text": "CGD can show itself at any age, but most people are diagnosed before the age of 5.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "CGD may present at any age from infancy to late adulthood; however, the vast majority of patients are diagnosed at less than 5 years of age"
+    }
+   ],
+   "value": "Under 5 years"
+  },
+  {
+   "text": "Between 20% and 40% of people with CGD get a serious fungal infection, a higher rate than in any other inherited immune condition.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "CGD has the highest prevalence of invasive fungal infections among all primary immunodeficiencies, affecting 20–40% of CGD patients"
+    }
+   ],
+   "value": "20 to 40%"
+  }
+ ],
+ "urgent": [
+  {
+   "text": "This can be 'mulch pneumonitis', a severe lung reaction to breathed-in fungal spores. It can start 1 to 10 days after exposure. It needs treatment straight away to lower the risk of serious harm.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "This syndrome presents with acute-onset hypoxia, dyspnea, fever, and bilateral infiltrates 1 to 10 days after inhalation of fungal spores and hyphae (typically Aspergillus spp), such as those that can be found in mulch, hay, peat moss, or dirt"
+    },
+    {
+     "src": "S17",
+     "quote": "Appropriate treatment for mulch pneumonitis with both glucocorticoids and antifungal agents must be initiated in a timely manner to minimize morbidity and risk of death"
+    }
+   ],
+   "sign": "Sudden breathlessness and fever in the days after being around garden mulch, hay, compost or soil"
+  },
+  {
+   "text": "In CGD, infections should be treated early and strongly. With chest symptoms or an unexplained fever, doctors usually start treatment for fungal infection as well. Contact your team promptly. Serious fungal infections do not always cause a fever.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Infections should be treated early and aggressively"
+    },
+    {
+     "src": "S10",
+     "quote": "In patients with pulmonary symptoms and/or fever of uncertain origin, antifungal therapy should be initiated as part of the initial empiric therapy."
+    },
+    {
+     "src": "S19",
+     "quote": "Fever is common in A. fumigatus infection, reported in 61%, but it is not a universal presenting feature and the absence of fever does not preclude infection"
+    }
+   ],
+   "sign": "Fever, cough or other chest symptoms"
+  }
+ ],
+ "how": [
+  {
+   "text": "A change in one of the genes that make up an enzyme called NADPH oxidase stops it from working properly.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Mutations in any of the five structural subunits of the NADPH oxidase complex result in defective ROS production and the syndrome of CGD."
+    }
+   ]
+  },
+  {
+   "text": "This enzyme normally makes reactive oxygen chemicals that white blood cells use to kill bacteria and fungi.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "produce reactive oxygen species (ROS) essential for the normal killing of bacteria and fungi"
+    }
+   ]
+  },
+  {
+   "text": "The white blood cells can still swallow germs, but they cannot kill them inside the cell.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "phagocytosis and intracellular killing are uncoupled in patients with CGD; only intracellular killing is affected."
+    }
+   ]
+  },
+  {
+   "text": "This causes infections with a particular group of germs, such as Staphylococcus aureus and Aspergillus.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "Catalase-positive organisms (eg, Staphylococcus aureus , Pseudomonas , Aspergillus fumigatus , Candida albicans , and Enterobacteriaceae such as Klebsiella spp and Serratia spp) can degrade host-produced hydrogen peroxide"
+    }
+   ]
+  },
+  {
+   "text": "The cells also keep sending out inflammation signals for too long. This leads to granulomas (clumps of inflamed tissue) and bowel inflammation.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "The hyper-activation of NF-ĸB and inflammasome in CGD phagocytes also lead to long-lasting production of pro-inflammatory cytokines and inflammatory manifestations, such as granuloma formation and inflammatory bowel disease-like colitis."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "Most children are diagnosed in their first 1 to 3 years. Common first signs are swollen, infected lymph glands, repeated skin or chest infections, and poor growth.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "the disease is diagnosed in most children in the first 1 to 3 years of life."
+    },
+    {
+     "src": "S18",
+     "quote": "Children typically present with acute bacterial infection, such as suppurative lymphadenitis (classically caused by Serratia marcescens infection), recurrent staphylococcal infection, failure to thrive, or recurrent lower respiratory tract infection"
+    }
+   ],
+   "age": "Babies and toddlers",
+   "title": "First signs and diagnosis"
+  },
+  {
+   "text": "In a US registry, people with the X-linked form were diagnosed at an average age of 3.01 years. People with the autosomal recessive forms were diagnosed at an average age of 7.81 years.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "A registry of United States residents with chronic granulomatous disease (CGD) was established in 1993"
+    },
+    {
+     "src": "S20",
+     "quote": "Patients with the X-linked recessive form of the disease appear to have a more serious clinical phenotype than patients with the autosomal recessive forms of the disease, based on the fact that they are diagnosed significantly earlier (mean, 3.01 years of age versus 7.81 years of age, respectively)"
+    }
+   ],
+   "age": "Early childhood",
+   "title": "Earlier diagnosis in the X-linked form"
+  },
+  {
+   "text": "Bowel symptoms most often start in the first ten years of life. In one series, the middle age at which they began was 5 years.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "The median age of GI symptom presentation was 5 years, and most symptoms present in the first decade of life."
+    }
+   ],
+   "age": "Childhood",
+   "title": "Bowel problems"
+  },
+  {
+   "text": "In teenagers and adults, inflammation problems become more common, especially in the lungs and bowel. At least half of people with CGD will have lung problems at some point, often in adulthood.",
+   "evidence": [
+    {
+     "src": "S2",
+     "quote": "Adolescent and adult CGD is increasingly characterized by inflammatory complications, such as granulomatous lung and inflammatory bowel disease, requiring immunosupressive therapy."
+    },
+    {
+     "src": "S17",
+     "quote": "Current estimates indicate that at least half of all patients with CGD will develop pulmonary manifestations of CGD in their lifetime, particularly during adulthood"
+    }
+   ],
+   "age": "Teenagers and adults",
+   "title": "More inflammation"
+  },
+  {
+   "text": "CGD can first show itself at any age, from infancy to late adulthood.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "CGD may present at any age from infancy to late adulthood"
+    }
+   ],
+   "age": "Any age",
+   "title": "Can appear late"
+  }
+ ],
+ "body": [
+  {
+   "text": "In a US registry of 368 people, pneumonia was the most common infection (79%), most often caused by Aspergillus. In a UK registry, twenty-three of 30 people who had detailed chest scans had long-term lung disease.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "To date, 368 patients have been registered"
+    },
+    {
+     "src": "S20",
+     "quote": "Pneumonia was the most prevalent infection (79% of patients; Aspergillus most prevalent cause)"
+    },
+    {
+     "src": "S30",
+     "quote": "Twenty-three of 30 patients who underwent high resolution computerized tomography had chronic respiratory disease."
+    }
+   ],
+   "part": "Lungs",
+   "name": "Pneumonia and lung inflammation"
+  },
+  {
+   "text": "In the same registry, about half of people (53%) had infected, pus-filled lymph glands and 42% had abscesses under the skin, mostly caused by Staphylococcus.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "followed by suppurative adenitis (53% of patients; Staphylococcus most prevalent cause), subcutaneous abscess (42% of patients; Staphylococcus most prevalent cause)"
+    }
+   ],
+   "part": "Lymph glands and skin",
+   "name": "Infected glands and skin abscesses"
+  },
+  {
+   "text": "About a third of people get liver abscesses, which often come back. The liver and spleen can also become enlarged, and pressure can build up in the liver's blood vessels.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Liver abscesses affect about one-third of patients with CGD, and they are often recurrent"
+    },
+    {
+     "src": "S10",
+     "quote": "Patients with CGD may develop nodular regenerative hyperplasia, non-cirrhotic portal hypertension, hepatosplenomegaly, and splenic sequestration"
+    }
+   ],
+   "part": "Liver",
+   "name": "Liver abscesses and other liver changes"
+  },
+  {
+   "text": "Bone infection (osteomyelitis) affected 25% of people in the US registry. Bone is the second most common place for Aspergillus infection, often the spine bones and ribs.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "osteomyelitis (25% of patients; Serratia most prevalent cause)"
+    },
+    {
+     "src": "S19",
+     "quote": "The second most common site of Aspergillus infection in CGD is the skeleton."
+    },
+    {
+     "src": "S19",
+     "quote": "Bony lesions are typically multifocal and thoracic vertebrae and ribs are the most commonly affected sites"
+    }
+   ],
+   "part": "Bones",
+   "name": "Bone infection"
+  },
+  {
+   "text": "Bowel problems affect between a third and over half of people with CGD. The large bowel (colon) is most often affected, and problems around the bottom, such as fistulas and abscesses, are common. In the US registry, fifteen percent had a blockage where the stomach empties.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "GI tract manifestations are common, with a reported incidence ranging from 33% to 60% of patients with CGD"
+    },
+    {
+     "src": "S10",
+     "quote": "The colon is the most frequently affected site, and patients with CGD are particularly prone to developing perianal disease with high rates of anal fistulae and perirectal abscesses"
+    },
+    {
+     "src": "S20",
+     "quote": "Fifteen percent of patients had gastric outlet obstruction, 10% urinary tract obstruction, and 17% colitis/enteritis."
+    }
+   ],
+   "part": "Gut",
+   "name": "Bowel inflammation and blockage"
+  },
+  {
+   "text": "Lumps of inflamed tissue called granulomas can form in the bladder. The tubes that carry urine from the kidneys (ureters) can become blocked. Urinary infections can also happen. In the US registry, 10% of people had a blockage of the urinary tract.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Genitourinary tract manifestations are common and include bladder granulomata, ureteral obstruction, and urinary tract infections"
+    },
+    {
+     "src": "S20",
+     "quote": "Fifteen percent of patients had gastric outlet obstruction, 10% urinary tract obstruction, and 17% colitis/enteritis."
+    }
+   ],
+   "part": "Bladder and kidneys",
+   "name": "Urinary blockage and granulomas"
+  },
+  {
+   "text": "Inflammation at the back of the eye (chorioretinitis) is less common. It affected 2% of 368 people in a US registry.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "In a US registry, 8 (2%) of 368 patients had chorioretinitis"
+    }
+   ],
+   "part": "Eyes",
+   "name": "Eye inflammation"
+  },
+  {
+   "text": "In a European study of 429 people, 7% had at least one brain abscess. Signs can range from mild fever and headache to seizures.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "the study by van den Berg et al. , looking at 429 European CGD patients, found that 7% had at least one episode of brain abscess, 38% of which were due to Aspergillus spp."
+    },
+    {
+     "src": "S19",
+     "quote": "Clinical features vary from mild fever and headaches to seizures and localizing signs mimicking intracranial tumour"
+    }
+   ],
+   "part": "Brain",
+   "name": "Brain abscess"
+  },
+  {
+   "text": "Some people develop autoimmune conditions, such as lupus or arthritis. In one hospital study of 98 people, this happened to 10.3% of them.",
+   "evidence": [
+    {
+     "src": "S31",
+     "quote": "In a study population of 98 patients"
+    },
+    {
+     "src": "S31",
+     "quote": "Inflammation at other sites (the skin, central nervous system, and tympanum) and autoimmune manifestations (lupus, arthritis, etc) were recorded in 19.1% and 10.3% of the patients, respectively."
+    }
+   ],
+   "part": "Immune system",
+   "name": "Autoimmune conditions"
+  },
+  {
+   "text": "Poor growth is common. In a UK registry, 75% of the people who were measured were below the average for the population.",
+   "evidence": [
+    {
+     "src": "S30",
+     "quote": "Growth failure was common; 75% of those measured were below the population mean."
+    }
+   ],
+   "part": "Growth",
+   "name": "Poor growth"
+  },
+  {
+   "text": "Wounds can heal poorly or reopen. A small study of 10 children found impaired healing in 30%.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "CGD also has been associated with increased risks of wound dehiscence, poor wound healing"
+    },
+    {
+     "src": "S17",
+     "quote": "A small (n = 10) pediatric study found a 30% rate of impaired wound healing"
+    }
+   ],
+   "part": "Skin",
+   "name": "Slow wound healing"
+  }
+ ],
+ "checks": [
+  {
+   "text": "The medicine label advises monthly liver tests for babies who start ACTIMMUNE before age one. Rises in liver enzymes appeared more common in this age group than in older children.",
+   "evidence": [
+    {
+     "src": "S51",
+     "quote": "Patients begun on ACTIMMUNE before age one year should receive monthly assessments of liver function."
+    },
+    {
+     "src": "S51",
+     "quote": "Elevations of aspartate transaminase (AST) and/or alanine transaminase (ALT) (up to 25-fold) have been observed during ACTIMMUNE therapy. The incidence appeared to be higher in patients less than 1 year of age compared to older children."
+    }
+   ],
+   "organ": "Liver",
+   "test": "Liver function blood tests",
+   "who": "Babies who start interferon gamma (ACTIMMUNE) before their first birthday",
+   "start": "When ACTIMMUNE is started before age one",
+   "repeat": "monthly"
+  },
+  {
+   "text": "The label advises regular kidney checks for people with severe kidney problems while they are being given ACTIMMUNE.",
+   "evidence": [
+    {
+     "src": "S51",
+     "quote": "Monitor renal function regularly when administering ACTIMMUNE to patients with severe renal insufficiency"
+    }
+   ],
+   "organ": "Kidneys",
+   "test": "Kidney function tests",
+   "who": "People with severe kidney problems who are being given ACTIMMUNE",
+   "start": "While ACTIMMUNE is being given to someone with severe kidney problems",
+   "repeat": "regularly"
+  },
+  {
+   "text": "Low white cell and platelet counts have been seen during ACTIMMUNE treatment. These can be severe but are reversible. The label advises checking these counts in people whose bone marrow is already suppressed.",
+   "evidence": [
+    {
+     "src": "S51",
+     "quote": "Reversible neutropenia and thrombocytopenia that can be severe and may be dose related have been observed during ACTIMMUNE therapy."
+    },
+    {
+     "src": "S51",
+     "quote": "Monitor neutrophil and platelet counts in patients with myelosuppression during treatment with ACTIMMUNE."
+    }
+   ],
+   "organ": "Blood",
+   "test": "White cell (neutrophil) and platelet counts",
+   "who": "People on ACTIMMUNE whose bone marrow is already suppressed",
+   "start": "During ACTIMMUNE treatment",
+   "repeat": "During treatment (no set interval given)"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "A mild, unusual form (NCF4/p40phox) does not cause invasive bacterial or fungal infections. It can be diagnosed with a blood test called the DHR test, using E. coli bacteria coated with serum as the trigger.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "NCF4/p40 phox deficiency is a mild and atypical form of CGD without invasive bacterial or fungal infections. It can be diagnosed using serum-opsonized E.coli as a stimulus in dihydrorhodamine (DHR) assay."
+    }
+   ]
+  },
+  {
+   "text": "Certain unusual germs are almost only seen in CGD. Finding one of them should lead doctors to test for CGD.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "There are a number of unusual bacteria that have been reported over the last few decades that are virtually pathognomonic for CGD."
+    },
+    {
+     "src": "S10",
+     "quote": "Infection with any of these microorganisms should prompt evaluation for CGD."
+    }
+   ]
+  },
+  {
+   "text": "Bowel inflammation can appear before CGD is diagnosed and before any infections. CGD should be considered in everyone with inflammatory bowel disease that starts early in life.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Importantly, GI manifestations may precede the diagnosis of CGD and the development of infectious complications. As such, CGD should be considered in all patients who present with early onset inflammatory bowel disease."
+    }
+   ]
+  },
+  {
+   "text": "A serious Aspergillus infection in someone who was otherwise healthy is often the first sign of CGD.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "invasive aspergillosis in a previously healthy host is often the first presenting feature of this primary immunodeficiency."
+    }
+   ]
+  },
+  {
+   "text": "Fungal infections in CGD can be quiet, with few symptoms, and may only be found on routine scans. Common blood tests for fungus are of limited use in CGD, so a negative result does not rule out infection.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "The clinical presentation of IA in CGD can be highly variable, is often indolent with minimal symptoms, and may only be detected during routine screening"
+    },
+    {
+     "src": "S4",
+     "quote": "Most IFIs are diagnosed on routine chest imaging, and serum markers such as galactomannan and 1,3-β-D-glucan are of limited value in CGD."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "CGD bowel inflammation can look very like Crohn disease, sometimes before any infections. Being wrongly diagnosed can be dangerous, because usual bowel treatments weaken the immune system. Certain features in bowel tissue samples can point to CGD.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "GI manifestations of CGD can precede the onset of infectious symptoms and can mimic symptoms of IBD, particularly Crohn disease"
+    },
+    {
+     "src": "S17",
+     "quote": "Misdiagnosis of CGD colitis as ulcerative colitis or Crohn disease can delay the diagnosis of CGD significantly and can be life-threatening, because the treatment for IBD often involves immunosuppressant agents"
+    },
+    {
+     "src": "S17",
+     "quote": "Pigment-laden macrophages within the lamina propria, tissue eosinophilia, and sharply defined histiocyte aggregates in granulomata have been associated with CGD"
+    }
+   ],
+   "name": "Crohn disease and other inflammatory bowel disease"
+  },
+  {
+   "text": "Lung changes caused by CGD can look like a tumour on scans. CGD should be considered when masses or granulomas show up on chest imaging.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "The radiographic appearance of CGD-associated pulmonary lesions can mimic neoplasm of the lung."
+    },
+    {
+     "src": "S17",
+     "quote": "CGD, therefore, should be included in the differential diagnosis when abnormal radiologic findings, such as granulomas or masses, are found on chest imaging to minimize diagnostic delay and/or inappropriate therapy"
+    }
+   ],
+   "name": "Lung cancer"
+  },
+  {
+   "text": "A brain abscess caused by fungus can look like a brain tumour.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "Clinical features vary from mild fever and headaches to seizures and localizing signs mimicking intracranial tumour"
+    }
+   ],
+   "name": "Brain tumour"
+  },
+  {
+   "text": "Mulch pneumonitis can look like other allergic lung reactions to dust or spores, such as farmer's lung.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "The clinical and radiographic findings can overlap with other hypersensitivity pneumonitis syndromes (eg, farmer’s lung)."
+    }
+   ],
+   "name": "Farmer's lung and similar lung reactions"
+  },
+  {
+   "text": "Mouth ulcers and skin sores in CGD can look like Behçet disease. CGD should be considered in people with unusual inflammation in several parts of the body.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "aphthous ulcers with cutaneous lesions that mimic Behçet disease"
+    },
+    {
+     "src": "S18",
+     "quote": "it is important to consider the diagnosis of CGD in patients with atypical inflammatory disease or multisystem inflammation (eg, Behçet disease)"
+    }
+   ],
+   "name": "Behçet disease"
+  },
+  {
+   "text": "Gut problems in CGD can resemble coeliac disease.",
+   "evidence": [
+    {
+     "src": "S14",
+     "quote": "often resembling inflammatory bowel disease (IBD) or celiac disease"
+    }
+   ],
+   "name": "Coeliac disease"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "This medicine is FDA-approved for CGD and is given as injections three times a week. In a trial of 128 people, 14 of 63 on the medicine had a serious infection, compared with 30 of 65 on a dummy treatment. The label says safety and effectiveness are established from age 1.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "IFN-γ is a FDA-approved agent to reduce the frequency and severity of infections in CGD patients."
+    },
+    {
+     "src": "S50",
+     "quote": "ACTIMMUNE is indicated for reducing the frequency and severity of serious infections associated with Chronic Granulomatous Disease."
+    },
+    {
+     "src": "S22",
+     "quote": "We conducted a randomized, double-blind, placebo-controlled study in 128 patients with chronic granulomatous disease (median age, 15 years). Patients received interferon gamma (50 micrograms per square meter of body-surface area) or placebo subcutaneously, three times a week for up to a year."
+    },
+    {
+     "src": "S22",
+     "quote": "Of the 63 patients assigned to interferon, 14 had serious infections, as compared with 30 of the 65 patients assigned to placebo (P = 0.002)."
+    },
+    {
+     "src": "S51",
+     "quote": "The safety and effectiveness of ACTIMMUNE has been established in pediatric patients aged 1 year and older in CGD patients"
+    },
+    {
+     "src": "S51",
+     "quote": "Common adverse reactions (incidence rate 2% or greater) for ACTIMMUNE include fever, headache, rash, chills, injection site erythema or tenderness, fatigue, diarrhea."
+    },
+    {
+     "src": "S51",
+     "quote": "Elevations of aspartate transaminase (AST) and/or alanine transaminase (ALT) (up to 25-fold) have been observed during ACTIMMUNE therapy. The incidence appeared to be higher in patients less than 1 year of age compared to older children."
+    },
+    {
+     "src": "S24",
+     "quote": "No evidence justifying long-term prophylaxis with IFNgamma was obtained."
+    }
+   ],
+   "name": "Interferon gamma-1b (ACTIMMUNE)",
+   "use": "To reduce how often serious infections happen and how bad they are",
+   "watch": "Fever, headache, rash and chills are common. Liver blood tests can rise, more often in babies under 1. Other sources disagree about long-term benefit.",
+   "standing": "Approved"
+  },
+  {
+   "text": "A review of patients at the US National Institutes of Health (NIH) looked at this antibiotic. In autosomal CGD, it cut non-fungal infections from 7.1 to 2.4 per 100 patient-months. In X-linked CGD, the fall was from 15.8 to 6.9. It did not increase fungal infections.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "prompted a review of the NIH experience to examine the incidence of nonfungal and fungal infections in CGD patients with and without TMP-SMX prophylaxis"
+    },
+    {
+     "src": "S3",
+     "quote": "Prophylaxis decreased the incidence of nonfungal infections from 7.1 to 2.4 per 100 patient-months in patients with autosomal CGD (P less than .01) and from 15.8 to 6.9 infections per 100 patient-months (P = .06) in X-linked CGD patients."
+    },
+    {
+     "src": "S3",
+     "quote": "TMP-SMX prophylaxis is indicated for the management of patients with CGD and decreases the incidence of non-fungal infections without increasing the incidence of fungal infections."
+    },
+    {
+     "src": "S10",
+     "quote": "Dicloxacillin and ciprofloxacin are options for patients with sulfamethoxazole allergy or G6PD deficiency."
+    }
+   ],
+   "name": "Trimethoprim-sulfamethoxazole (co-trimoxazole)",
+   "use": "Prevention of bacterial infections",
+   "watch": "Other antibiotics are options for people with a sulfamethoxazole allergy or G6PD deficiency.",
+   "standing": "In use"
+  },
+  {
+   "text": "In a small trial of thirty-nine people, one person had a serious fungal infection while on itraconazole, compared with seven while on a dummy treatment. The one person had not been taking it as prescribed.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "As such, lifelong prophylaxis with trimethroprim-sulfamethoxazole (5 mg/kg/d div BID up to 320 mg trimethoprim a day) and itraconazole (5 mg/kg/d up to 200 mg daily) is recommended."
+    },
+    {
+     "src": "S25",
+     "quote": "Thirty-nine patients at least 5 years old (6 female and 33 male; mean age, 14.9 years) were enrolled in a randomized, double-blind, placebo-controlled study."
+    },
+    {
+     "src": "S25",
+     "quote": "One patient (who had not been compliant with the treatment) had a serious fungal infection while receiving itraconazole, as compared with seven who had a serious fungal infection while receiving placebo (P=0.10)."
+    },
+    {
+     "src": "S25",
+     "quote": "No serious toxic effects were noted, although one patient had a rash and another had elevated results on liver-function tests; both of these effects resolved with the discontinuation of itraconazole."
+    },
+    {
+     "src": "S10",
+     "quote": "Notably, the incidence of A. nidulans infections has increased since widespread implementation of itraconazole prophylaxis."
+    }
+   ],
+   "name": "Itraconazole",
+   "use": "Daily, lifelong prevention of fungal infections",
+   "watch": "In the trial, one person got a rash and one had raised liver test results. Both cleared up after stopping the medicine. One less common fungus, A. nidulans, has become more frequent since itraconazole came into wide use.",
+   "standing": "In use"
+  },
+  {
+   "text": "Posaconazole has been shown to be safe and effective for people who cannot take itraconazole. It has also worked in fungal infections that did not respond to other treatment.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "For those unable to tolerate itraconazole, posaconazole has been shown to be safe and effective"
+    },
+    {
+     "src": "S19",
+     "quote": "Posaconazole has been shown to be safe and effective in CGD patients with IA refractory to conventional antifungal therapy"
+    },
+    {
+     "src": "S19",
+     "quote": "Optimum paediatric dosages for treatment with posaconazole have not been well established, in particular in young infants"
+    }
+   ],
+   "name": "Posaconazole",
+   "use": "Preventing fungal infections when itraconazole is not tolerated, and treating hard-to-treat fungal infections",
+   "watch": "The best doses for children, especially young infants, are not well established.",
+   "standing": "In use"
+  },
+  {
+   "text": "Voriconazole is recommended as the first treatment for Aspergillus fungal infections.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Voriconazole is recommend as first-line therapy for its activity against Aspergillus spp."
+    },
+    {
+     "src": "S19",
+     "quote": "necessitating therapeutic drug monitoring (TDM); short and long-term side-effects including visual disturbances; significant drug interactions; solar hypersensitivity and the risk of skin malignancy"
+    }
+   ],
+   "name": "Voriconazole",
+   "use": "First-choice treatment for Aspergillus infection",
+   "watch": "Levels need blood monitoring. Side effects include eyesight changes, sun sensitivity and a risk of skin cancer. It also interacts with many medicines.",
+   "standing": "In use"
+  },
+  {
+   "text": "People with CGD colitis usually respond to steroids, but it often comes back. In nine NIH patients with hard-to-treat Staphylococcus liver abscesses, adding steroids cleared the abscesses without surgery.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Treatment of CGD colitis is often long-term and difficult. Patients typically respond to steroids, but relapse is common"
+    },
+    {
+     "src": "S10",
+     "quote": "in a case series of nine patients at the NIH with Staphylococcal liver abscesses refractory to conventional therapy, the addition of corticosteroids led to the successful resolution of liver abscesses without need for surgical intervention"
+    },
+    {
+     "src": "S10",
+     "quote": "Corticosteroids have also been shown to play a role in the treatment of respiratory infections, including Nocardia pneumonia and mulch pneumonitis"
+    },
+    {
+     "src": "S17",
+     "quote": "Prolonged corticosteroid use in patients with CGD colitis can be associated also with invasive superinfection"
+    }
+   ],
+   "name": "Corticosteroids (steroids)",
+   "use": "Calming inflammation, including colitis, some liver abscesses and mulch pneumonitis",
+   "watch": "Long-term steroid use for colitis can be linked to serious new infections.",
+   "standing": "In use"
+  },
+  {
+   "text": "Colitis is often managed with mesalamine plus low-dose steroids. Azathioprine or methotrexate can help when colitis keeps coming back. Infection prevention continues alongside.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "CGD-associated enteritis or colitis management often requires a combination of luminal anti-inflammatory therapy (eg, mesalamine) and low-dose corticosteroids. Antimetabolites, such as methotrexate or azathioprine (while the patient remains on optimal antimicrobial prophylaxis), are also helpful for recurrent cases."
+    },
+    {
+     "src": "S17",
+     "quote": "The treatment of inflammatory disease in patients with CGD requires a difficult balance between therapeutic immunosuppression and the augmented risk of severe infection."
+    }
+   ],
+   "name": "Mesalamine, azathioprine and methotrexate",
+   "use": "Bowel inflammation (colitis): mesalamine with low-dose steroids, and azathioprine or methotrexate when it keeps coming back",
+   "watch": "Treatments that dampen the immune system have to be balanced against a higher risk of serious infection.",
+   "standing": "In use"
+  },
+  {
+   "text": "Infliximab improves colitis quickly. However, in CGD it has been linked to more infections and to deaths, so these medicines should be avoided.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Treatment with infliximab also leads to rapid improvement; however, it is associated with increased infections and death in patients with CGD"
+    },
+    {
+     "src": "S10",
+     "quote": "As such, TNF-α inhibitors should be strictly avoided."
+    }
+   ],
+   "name": "TNF-blocking medicines (such as infliximab)",
+   "use": "Bowel inflammation",
+   "watch": "Serious infections; generally not to be used in CGD.",
+   "standing": "Stopped"
+  },
+  {
+   "text": "This medicine blocks an inflammation signal called IL-1. It led to quick and lasting improvement of colitis, but this was reported in only two people.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "IL-1R blockade using Anakinra resulted in rapid and sustained improvement of colitis in two patients with CGD"
+    }
+   ],
+   "name": "Anakinra",
+   "use": "Bowel inflammation",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "These medicines, along with steroids and methotrexate, have cleared some inflamed areas in the lungs. They have not helped lung scarring (interstitial lung disease).",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "the use of immunomodulators, such as corticosteroids, thalidomide, hydroxychloroquine, and methotrexate, has been found to resolve consolidation but not interstitial lung disease"
+    },
+    {
+     "src": "S17",
+     "quote": "The optimal management of these pulmonary complications, however, remains unknown."
+    }
+   ],
+   "name": "Thalidomide, hydroxychloroquine and similar medicines",
+   "use": "Lung inflammation",
+   "watch": "The best treatment for these lung problems is not known.",
+   "standing": "In use"
+  },
+  {
+   "text": "Surgery is often needed. In a review of Aspergillus bone infection, where people with CGD made up 15% of all cases, infections came back less often with medicine plus surgery (8%) than with medicine alone (30%).",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Surgical intervention is often necessary, and patients generally require prolonged treatment courses."
+    },
+    {
+     "src": "S19",
+     "quote": "in a review of Aspergillus osteomyelitis by Gamaletsou et al. where CGD patients represented 15% of all cases and 73% of paediatric cases, a significantly reduced rate of relapse in those treated with a combination of medical and surgical therapy vs. medical therapy alone (8% vs. 30% respectively, p = 0.006) was observed"
+    }
+   ],
+   "name": "Surgery for fungal infections",
+   "use": "Removing infected tissue alongside antifungal medicine",
+   "watch": "",
+   "standing": "In use"
+  },
+  {
+   "text": "Donated white cells have been used for some severe fungal infections, but how well they work is poorly documented.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "22% of the 116 probable and proven invasive fungal infections were treated with granulocyte transfusion"
+    },
+    {
+     "src": "S19",
+     "quote": "However, the efficacy of granulocyte transfusions is poorly documented"
+    },
+    {
+     "src": "S19",
+     "quote": "Allo-immunization to both human leucocyte antigens (HLA) and neutrophil-specific epitopes occurs in up to 70% of CGD patients who have received granulocyte transfusions, and these antibodies have been shown to destroy transfused granulocytes"
+    },
+    {
+     "src": "S19",
+     "quote": "It should be kept in mind that allo-immunization prior to HSCT might prove detrimental to neutrophil recovery."
+    }
+   ],
+   "name": "Granulocyte (white cell) transfusions",
+   "use": "Added help during severe fungal infections",
+   "watch": "Up to 70% of people who receive them make antibodies against the donor cells. These antibodies can destroy the transfused cells and may affect recovery after a later transplant.",
+   "standing": "In use"
+  },
+  {
+   "text": "A transplant from a matched donor is the only curative treatment. It can reverse both infections and inflammation. In a study of 56 people, many of them high-risk, donor cells took hold stably in 93% of survivors, and the graft failed in three.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Allogeneic HCT is the only curative treatment for CGD and may reverse both infectious and inflammatory complications. However, patients with CGD are prone to graft failure, and prior infections and organ dysfunction may increase transplant-related complications."
+    },
+    {
+     "src": "S23",
+     "quote": "Graft-failure occurred in 5% (three of 56) of patients."
+    },
+    {
+     "src": "S23",
+     "quote": "Stable (≥90%) myeloid donor chimerism was documented in 52 (93%) surviving patients."
+    },
+    {
+     "src": "S23",
+     "quote": "42 patients (75%) had high-risk features (ie, intractable infections and autoinflammation)"
+    },
+    {
+     "src": "S10",
+     "quote": "HCT is also associated with risk of developing graft-versus-host disease (GVHD)."
+    }
+   ],
+   "name": "Stem cell (bone marrow) transplant",
+   "use": "Curing CGD",
+   "watch": "The graft can fail, and graft-versus-host disease can occur (donor cells attacking the body). Earlier infections and organ damage add to the risks.",
+   "standing": "In use"
+  },
+  {
+   "text": "In first studies of nine people with severe X-linked CGD, six of the seven survivors still had working, corrected white cells at 12 months. Survivors had no new CGD infections, and six could stop preventive antibiotics. Trials are ongoing, including EN-374 for X-linked CGD and SGX-001 for the p47 form.",
+   "evidence": [
+    {
+     "src": "S27",
+     "quote": "We report the initial results of nine severely affected X-linked CGD (X-CGD) patients who received ex vivo autologous CD34 + hematopoietic stem and progenitor cell-based lentiviral gene therapy following myeloablative conditioning"
+    },
+    {
+     "src": "S27",
+     "quote": "At 12 months, six of the seven surviving patients demonstrated stable vector copy numbers (0.4-1.8 copies per neutrophil) and the persistence of 16-46% oxidase-positive neutrophils."
+    },
+    {
+     "src": "S27",
+     "quote": "Surviving patients have had no new CGD-related infections, and six have been able to discontinue CGD-related antibiotic prophylaxis."
+    },
+    {
+     "src": "S27",
+     "quote": "Two enrolled patients died within 3 months of treatment from pre-existing comorbidities."
+    },
+    {
+     "src": "S10",
+     "quote": "In recent years, gene therapy has been proposed as an alternative to HCT for patients without an HLA-matched donor."
+    },
+    {
+     "src": "S10",
+     "quote": "In total, five phase I/II clinical trials were performed in Germany, London, the NIH, and Seoul with 12 patients transplanted using γ-retroviral vectors and RIC"
+    },
+    {
+     "src": "S10",
+     "quote": "However, cell engraftment progressively decreased with time in all patients, and several patients developed MDS."
+    },
+    {
+     "src": "S41",
+     "quote": "Study of EN-374 Gene Therapy in Participants With X-Linked Chronic Granulomatous Disease. Status: ACTIVE_NOT_RECRUITING. Phase: PHASE1/PHASE2."
+    },
+    {
+     "src": "S39",
+     "quote": "Open-label Gene Therapy Study in p47-CGD. Status: RECRUITING. Phase: PHASE1/PHASE2. Tests: SGX-001."
+    }
+   ],
+   "name": "Lentiviral gene therapy",
+   "use": "Correcting a person's own stem cells, proposed as an alternative to transplant for people without a matched donor",
+   "watch": "Two people in that study died within 3 months from illnesses they already had. Earlier trials in 12 people used an older type of vector (gamma-retroviral). In those trials, the corrected cells faded over time and several people developed a bone marrow disorder (MDS).",
+   "standing": "In trials"
+  },
+  {
+   "text": "A recruiting early trial is testing base-edited stem cells in men aged 18 and over with X-linked CGD.",
+   "evidence": [
+    {
+     "src": "S37",
+     "quote": "Base Editing for Mutation Repair in Hematopoietic Stem & Progenitor Cells for X-Linked Chronic Granulomatous Disease. Status: RECRUITING. Phase: PHASE1/PHASE2."
+    },
+    {
+     "src": "S37",
+     "quote": "Eligibility: Males aged 18 years and older with X-linked CGD."
+    }
+   ],
+   "name": "Base editing of stem cells",
+   "use": "Repairing the gene change in a person's own stem cells",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A recruiting trial for people aged 10 to 60 is testing whether placing good bacteria from donor stool into the bowel can reduce colitis.",
+   "evidence": [
+    {
+     "src": "S35",
+     "quote": "Fecal Microbiota Transplantation for Chronic Granulomatous Disease-Associated Colitis. Status: RECRUITING. Phase: PHASE1/PHASE2. Tests: MTP 101-LF. Ages: 10 Years to 60 Years."
+    },
+    {
+     "src": "S35",
+     "quote": "Objective: To see if FMT can reduce inflammation in the colon."
+    },
+    {
+     "src": "S35",
+     "quote": "Eligibility: People aged 10-60 who have CGD and colitis, and the treatments they have tried are not helping or have side effects."
+    }
+   ],
+   "name": "Faecal microbiota transplant",
+   "use": "Colitis where the treatments tried are not helping or cause side effects",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "A study is testing whether using a family donor who is only a partial match can be made safer.",
+   "evidence": [
+    {
+     "src": "S45",
+     "quote": "Researchers want to see if they can lower the risks of using a mismatched donor."
+    }
+   ],
+   "name": "Partly matched (haploidentical) family donor transplant",
+   "use": "Transplant for people without a fully matched donor",
+   "watch": "",
+   "standing": "In trials"
+  },
+  {
+   "text": "These medicines are being studied as new ways to calm CGD inflammation.",
+   "evidence": [
+    {
+     "src": "S11",
+     "quote": "New therapeutic approaches using immunomodulators for CGD-related inflammatory manifestations are under investigation, including pioglitazone, tamoxifen, and rapamycin."
+    }
+   ],
+   "name": "Pioglitazone, tamoxifen and rapamycin",
+   "use": "Inflammation in CGD",
+   "watch": "",
+   "standing": "In trials"
+  }
+ ],
+ "family": [
+  {
+   "text": "The most common form is caused by the CYBB gene on the X chromosome and is passed on in an X-linked way. Because of this, about twice as many males as females are affected.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "CYBB-related CGD is inherited in an X-linked recessive manner"
+    },
+    {
+     "src": "S18",
+     "quote": "males are affected more commonly than females (~2:1) because of the predominant mode of genetic transmission."
+    }
+   ],
+   "q": "Why are boys affected more often?"
+  },
+  {
+   "text": "Yes. In the NCF1 form, which is autosomal recessive, both parents are usually carriers of one changed gene and have no symptoms. In the X-linked form, an estimated 10% to 15% of gene changes are new and not inherited.",
+   "evidence": [
+    {
+     "src": "S18",
+     "quote": "NCF1 -related CGD is inherited in an autosomal recessive fashion; in this scenario, typically both parents are asymptomatic carriers of a single NCF1 mutation"
+    },
+    {
+     "src": "S18",
+     "quote": "it is estimated that 10% to 15% of gp91 phox mutations are the result of new germline mutations"
+    }
+   ],
+   "q": "Can it happen when neither parent knew they carried it?"
+  },
+  {
+   "text": "Yes, more than was once thought. In a UK survey of 94 carriers, 63 women reported skin symptoms, most often sensitivity to sunlight. In an NIH study of 162 carriers, women with less than 20% normally working white cells had more infections.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "A recent UK survey of 94 female carriers of X-linked CGD demonstrated that these individuals may be more symptomatic than previously thought"
+    },
+    {
+     "src": "S10",
+     "quote": "Cutaneous symptoms were reported by 63 (79%) women, most frequently photosensitivity but also malar-like lupus rash and eczema"
+    },
+    {
+     "src": "S10",
+     "quote": "Another recent study from the NIH of 162 female carriers of X-linked CGD again showed greater symptomatology than previously recognized"
+    },
+    {
+     "src": "S10",
+     "quote": "Women with less that 20% normal neutrophil oxidative capacity had increased infections, and less than 10% was highly associated with severe infection."
+    }
+   ],
+   "q": "Can female carriers have symptoms?"
+  },
+  {
+   "text": "Yes. The balance of working and non-working cells can shift with age, so carriers who were well can develop signs of CGD later in life.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "females might have progressive XCI skewing with aging, and previously healthy carriers can develop manifestations of CGD later in life"
+    }
+   ],
+   "q": "Can a carrier's health change over time?"
+  },
+  {
+   "text": "Whether a carrier should be a stem cell donor is debated, because carriers can have their own symptoms, which may increase with age.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "The issue of X-linked carriers as potential MSD is controversial due to increasing evidence of CGD disease burden in carriers that can increase with age"
+    }
+   ],
+   "q": "Can a carrier sister donate stem cells?"
+  },
+  {
+   "text": "In a US registry, 10% of families with the X-linked form and 3% with the autosomal recessive forms had relatives with lupus.",
+   "evidence": [
+    {
+     "src": "S20",
+     "quote": "Ten percent of X-linked recessive kindreds and 3% of autosomal recessive kindreds had family members with lupus."
+    }
+   ],
+   "q": "Does lupus run in these families?"
+  },
+  {
+   "text": "Where marriage between relatives is common, the autosomal recessive form is more frequent than the X-linked form.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "in countries with high rates of consanguinity, the rate of autosomal recessive CGD exceeds that of X-linked CGD"
+    }
+   ],
+   "q": "Is the recessive form more common anywhere?"
+  }
+ ],
+ "living": [
+  {
+   "text": "To lower the risk of fungal infection, avoid mulch, hay, wood chips, compost heaps, caves, stables, sheds and building work, as well as gardening.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "Exposure to mulch, hay, wood chips and rotting plants (compost heaps), visiting caves, stables, sheds and areas of construction and/or renovation, and activities such as gardening should be avoided"
+    }
+   ],
+   "title": "Avoiding mould at home and outdoors"
+  },
+  {
+   "text": "Children with CGD should have all routine childhood vaccines except the BCG (tuberculosis) vaccine.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Patients with CGD should receive all routine childhood immunizations except for the BCG vaccine."
+    }
+   ],
+   "title": "Vaccines"
+  },
+  {
+   "text": "An Italian study found that close follow-up and checking that people take their infection-prevention medicines may improve quality of life.",
+   "evidence": [
+    {
+     "src": "S24",
+     "quote": "Our data provide clear evidence that protocols of continuing intensive surveillance and monitoring of compliance with anti-infective regimens may significantly improve the quality of life and long-term survival in patients with CGD."
+    }
+   ],
+   "title": "Taking preventive medicines every day"
+  },
+  {
+   "text": "Children who had a transplant had fewer infections and grew better than those on standard treatment. They also had a higher quality of life than children who had not had a transplant. Their quality of life was similar to that of healthy children.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Cole et al. found that pediatric patients who underwent HCT had fewer infections (0.15 episodes of infection/admission/surgery per year vs. 0.71 episodes infection/admission/surgery per year) and improved growth parameters (height and BMT) compared to those treated conventionally"
+    },
+    {
+     "src": "S10",
+     "quote": "The same group also demonstrated that quality of life (QOL) was significantly higher in transplanted children versus non-transplanted children"
+    },
+    {
+     "src": "S10",
+     "quote": "In fact, parent-reported and patient-reported QOL in transplanted children were comparable to levels reported from healthy children."
+    }
+   ],
+   "title": "Quality of life after transplant"
+  },
+  {
+   "text": "There are no good studies of ACTIMMUNE in pregnancy. The label says it should only be used if the benefit justifies the possible risk to the baby.",
+   "evidence": [
+    {
+     "src": "S51",
+     "quote": "There are no adequate and well-controlled studies in pregnant women. ACTIMMUNE should be used during pregnancy only if the potential benefit justifies the potential risk to the fetus."
+    }
+   ],
+   "title": "Pregnancy and interferon gamma"
+  },
+  {
+   "text": "Caring for adults with CGD brings its own challenges. A team of different specialists working together is important.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The management of CGD in adults includes unique challenges and potential disease manifestations."
+    },
+    {
+     "src": "S8",
+     "quote": "This includes a focus on the importance of a comprehensive multidisciplinary approach in the care of CGD and its potential complications."
+    }
+   ],
+   "title": "Growing up with CGD"
+  },
+  {
+   "text": "If an operation is planned, it helps to know that wounds can heal slowly in CGD.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "CGD also has been associated with increased risks of wound dehiscence, poor wound healing"
+    }
+   ],
+   "title": "Surgery and healing"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Should everyone take interferon gamma long-term to prevent infections?",
+   "a": {
+    "text": "A trial of 128 people found fewer serious infections with interferon gamma than with a dummy treatment. A later follow-up of seventy-six people, with no comparison group, lasted up to 9 years and found it still seemed to work and was well tolerated.",
+    "evidence": [
+     {
+      "src": "S22",
+      "quote": "We conducted a randomized, double-blind, placebo-controlled study in 128 patients with chronic granulomatous disease (median age, 15 years)."
+     },
+     {
+      "src": "S22",
+      "quote": "Of the 63 patients assigned to interferon, 14 had serious infections, as compared with 30 of the 65 patients assigned to placebo (P = 0.002)."
+     },
+     {
+      "src": "S29",
+      "quote": "Seventy-six patients with CGD were enrolled in an uncontrolled, open-label follow-up study to assess the long-term clinical safety and efficacy of IFN-gamma therapy."
+     },
+     {
+      "src": "S29",
+      "quote": "We observed patients for up to 9 years"
+     },
+     {
+      "src": "S29",
+      "quote": "IFN-gamma prophylaxis for CGD appears to be effective and well tolerated over a prolonged period of time."
+     }
+    ]
+   },
+   "b": {
+    "text": "An Italian study of 60 people found that long-term interferon gamma did not significantly change infection rates, and found no evidence to justify routine long-term use.",
+    "evidence": [
+     {
+      "src": "S24",
+      "quote": "A retrospective clinical and immunological survey was conducted in 60 patients with Chronic Granulomatous Disease."
+     },
+     {
+      "src": "S24",
+      "quote": "Long term prophylaxis with IFNgamma did not significantly change the rate of total infection per patient-year compared to controls (p=0.07)."
+     },
+     {
+      "src": "S24",
+      "quote": "No evidence justifying long-term prophylaxis with IFNgamma was obtained."
+     }
+    ]
+   }
+  },
+  {
+   "q": "Should the treatment given before a transplant (conditioning) be gentler or stronger?",
+   "a": {
+    "text": "A study across 16 centres found a gentler (reduced-intensity) regimen safe and effective in high-risk patients.",
+    "evidence": [
+     {
+      "src": "S23",
+      "quote": "This prospective study was done at 16 centres in ten countries worldwide."
+     },
+     {
+      "src": "S23",
+      "quote": "This reduced-intensity conditioning regimen is safe and efficacious in high-risk patients with chronic granulomatous disease."
+     }
+    ]
+   },
+   "b": {
+    "text": "Before a transplant, people are given treatment to prepare the bone marrow, called conditioning. At one centre, three people who had gentler (reduced-intensity) conditioning all had poor take-up of donor cells and needed more treatment. That centre now uses stronger (myeloablative) conditioning for everyone with CGD. Current evidence suggests stronger conditioning gives more lasting take-up of donor cells, but it is harsher and often causes graft-versus-host disease, where donor cells attack the body.",
+    "evidence": [
+     {
+      "src": "S10",
+      "quote": "The results at our own institution using RIC have also not been successful."
+     },
+     {
+      "src": "S10",
+      "quote": "Three patients who underwent HCT with RIC all had poor engraftment and needed further intervention with either donor lymphocyte infusions or repeat HCT"
+     },
+     {
+      "src": "S10",
+      "quote": "As such, we currently use MAC in all patients with CGD at our institution."
+     },
+     {
+      "src": "S10",
+      "quote": "The current evidence suggests that myeloablative conditioning results is more durable myeloid engraftment but with increased toxicity and high rates of graft-versus-host disease."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "Soon after diagnosis",
+   "qs": [
+    "Which gene is involved for our child, and what does that mean for their care?",
+    "Which preventive medicines will our child take, and what side effects should we look out for?",
+    "Who should we call, day or night, if our child gets a fever or a cough?",
+    "Should other family members, such as sisters or the mother, be tested?"
+   ]
+  },
+  {
+   "when": "Thinking about treatment choices",
+   "qs": [
+    "Is a stem cell transplant something we should consider, and when would be the best time?",
+    "Has a donor search been started, and what are our options if there is no full match?",
+    "Would interferon gamma injections help our child?",
+    "Are there gene therapy or other clinical trials our child could join?"
+   ]
+  },
+  {
+   "when": "Everyday life and growing up",
+   "qs": [
+    "What should we avoid at home, at school and outdoors to lower the risk of fungal infection?",
+    "Which vaccines should our child have or skip?",
+    "How will you check for lung, bowel or other inflammation problems as our child grows?",
+    "How will care move from children's to adult services?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "What causes the inflammation in CGD, and the best way to treat it, is not yet clear.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "Neither the cause of these inflammatory reactions nor the way to treat them is clear."
+    }
+   ]
+  },
+  {
+   "text": "There are no evidence-based guidelines yet on how to check for and manage the non-infection problems of CGD.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "No specific evidence-based guidelines regarding the monitoring and management of noninfectious complications of patients with CGD currently exist"
+    }
+   ]
+  },
+  {
+   "text": "It is not known whether interferon gamma adds protection against fungal infection for people already taking modern antifungal medicines.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "it remains to be seen if IFN-γ has an additive role in the prevention of IA next to prophylaxis with antifungals"
+    }
+   ]
+  },
+  {
+   "text": "There are no evidence-based guidelines yet for the care of female carriers.",
+   "evidence": [
+    {
+     "src": "S17",
+     "quote": "no evidence-based guidelines are currently available for the short- and long-term management of carriers"
+    }
+   ]
+  },
+  {
+   "text": "More research is needed on the long-term effects of transplant, including on fertility.",
+   "evidence": [
+    {
+     "src": "S10",
+     "quote": "Further study specifically aimed to address late effects and durability of immune reconstitution are needed."
+    },
+    {
+     "src": "S33",
+     "quote": "Further studies are needed to compare with other regimens and evaluate the long-term outcome, particularly on fertility."
+    }
+   ]
+  },
+  {
+   "text": "Why some fungal infections still happen while people are taking preventive medicine is not well understood.",
+   "evidence": [
+    {
+     "src": "S19",
+     "quote": "More work is needed to better understand breakthrough infections in CGD."
+    }
+   ]
+  }
+ ]
+}

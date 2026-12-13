@@ -1,0 +1,903 @@
+{
+ "orpha": "75563",
+ "slug": "x-linked-sideroblastic-anemia",
+ "name": "X-linked sideroblastic anemia",
+ "synonyms": [
+  "XLSA"
+ ],
+ "generated": "2026-12-13",
+ "model": "claude-opus-5-5",
+ "sources": {
+  "S1": {
+   "label": "Orphanet ORPHA:75563",
+   "url": "https://www.orpha.net/en/disease/detail/75563",
+   "kind": "orphanet"
+  },
+  "S3": {
+   "label": "Rekaya 2025: Sideroblastic anemia in children: challenges in diagnosis and management in three cases",
+   "url": "https://doi.org/10.1007/s00277-025-06266-5",
+   "kind": "guideline"
+  },
+  "S4": {
+   "label": "Lindemeyer 2007: Dental management of a child with congenital sideroblastic anemia: a case report",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17867397/",
+   "kind": "guideline"
+  },
+  "S6": {
+   "label": "Yin 2025: X-Linked Sideroblastic Anemia Induced by a Novel ALAS2 Nonsense Mutation: A Case Report and Literature Review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41253474/",
+   "kind": "review"
+  },
+  "S8": {
+   "label": "Abu-Zeinah 2020: Understanding Sideroblastic Anemia: An Overview of Genetics, Epidemiology, Pathophysiology and Current Therapeutic Options",
+   "url": "https://doi.org/10.2147/jbm.s232644",
+   "kind": "review"
+  },
+  "S9": {
+   "label": "Fujiwara 2019: Molecular pathophysiology and genetic mutations in congenital sideroblastic anemia",
+   "url": "https://doi.org/10.1016/j.freeradbiomed.2018.08.008",
+   "kind": "review"
+  },
+  "S12": {
+   "label": "Rodriguez-Sevilla 2022: Causes and Pathophysiology of Acquired Sideroblastic Anemia",
+   "url": "https://doi.org/10.3390/genes13091562",
+   "kind": "review"
+  },
+  "S16": {
+   "label": "Kaneko 2014: Identification of a novel erythroid-specific enhancer for the ALAS2 gene and its loss-of-function mutation which is associated with congenital sideroblastic anemia",
+   "url": "https://doi.org/10.3324/haematol.2013.085449",
+   "kind": "study"
+  }
+ },
+ "tldr": {
+  "text": "X-linked sideroblastic anaemia (XLSA) is a rare inherited blood condition. It is usually caused by a change in the ALAS2 gene on the X chromosome, which red blood cells need to make haem. This leads to anaemia and a build-up of iron. About two in three cases start in boys in childhood or the teenage years, and about one in three in women.",
+  "evidence": [
+   {
+    "src": "S9",
+    "quote": "Congenital sideroblastic anemia (CSA) is a rare disease caused by mutations in genes involved in the heme biosynthesis, iron-sulfur [Fe-S] cluster biosynthesis, and mitochondrial protein synthesis."
+   },
+   {
+    "src": "S9",
+    "quote": "The most prevalent form of CSA is X-linked sideroblastic anemia, caused by mutations in the erythroid-specific δ-aminolevulinate synthase (ALAS2), which is the first enzyme of the heme biosynthesis pathway in erythroid cells."
+   },
+   {
+    "src": "S8",
+    "quote": "XLSA is most often due to mutations in the δ-aminolevulinic acid synthase 2 ( ALAS2 ) gene on Xp11.21 that encodes 5-aminolevulinate synthase, – the first enzyme in the heme biosynthesis pathway in erythroid precursors."
+   },
+   {
+    "src": "S12",
+    "quote": "This enzyme is encoded by a gene on the X chromosome (Xp11.21), and its expression is restricted to the erythroid lineage"
+   },
+   {
+    "src": "S3",
+    "quote": "Its defect results in heme deficiency leading to ineffective erythropoiesis and ultimately causes microcytic hypochromic sideroblastic anemia and iron overload."
+   },
+   {
+    "src": "S8",
+    "quote": "Approximately two-thirds of cases present in males during early childhood or adolescence and a third in young to middle-aged females."
+   }
+  ]
+ },
+ "summary": [
+  {
+   "text": "XLSA is the most common non-syndromic congenital sideroblastic anaemia. It is caused by changes in ALAS2, which makes the first enzyme of haem biosynthesis in erythroid precursors. ALAS2 deficiency accounts for about 40% of congenital sideroblastic anaemia cases.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Among non-syndromic forms, X linked sideroblastic anemia (XLSA) in relation with mutation in the 5-aminolevulinic acid synthase gene (ALAS2), is the most common subcategory"
+    },
+    {
+     "src": "S8",
+     "quote": "the first enzyme in the heme biosynthesis pathway in erythroid precursors"
+    },
+    {
+     "src": "S8",
+     "quote": "Deficiency of ALAS2 enzyme constitutes approximately 40% of all CSA cases."
+    }
+   ]
+  },
+  {
+   "text": "Inheritance is X-linked recessive, and XLSA typically affects younger males. About two-thirds of cases present in males in early childhood or adolescence, and one-third in young to middle-aged females. Female carriers may present late as a result of skewed X-inactivation. Presentation ranges from infancy to adulthood, and anaemia ranges from mild to severe. Iron overload occurs even without transfusions.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Due to an X-linked recessive pattern of inheritance, XLSA typically affects younger males"
+    },
+    {
+     "src": "S8",
+     "quote": "Approximately two-thirds of cases present in males during early childhood or adolescence and a third in young to middle-aged females."
+    },
+    {
+     "src": "S8",
+     "quote": "Female carriers of ALAS2 mutations may have a late presentation of CSA as a result of familial-skewed inactivation of the normal X-chromosome"
+    },
+    {
+     "src": "S12",
+     "quote": "XLSA X ALAS2 (* 301300) No Infancy to adulthood Mild to severe ↓ N/↑ Iron overload in the absence of transfusions"
+    }
+   ]
+  },
+  {
+   "text": "By definition, diagnosis needs ring sideroblasts on an iron-stained bone marrow aspirate. Reversible acquired causes and MDS should be excluded first, then genetic assessment follows. A small case series says marrow staining is not mandatory when genetic testing is available. A review says a mutation does not preclude marrow evaluation.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The diagnosis of all forms of SA by definition requires the detection of RS in the bone marrow aspirate by iron staining"
+    },
+    {
+     "src": "S8",
+     "quote": "Reversible causes of SA and MDS must be excluded first and then a clinical and genetic assessment for congenital SA should be performed"
+    },
+    {
+     "src": "S3",
+     "quote": "Bone marrow smears with PERLS’ stain is required to confirm the diagnosis of sideroblastic anemia, although it is not mandatory in the presence of genetic testing"
+    },
+    {
+     "src": "S8",
+     "quote": "Next-generation sequencing for acquired mutations in MDS or inherited mutations in CSA is necessary once reversible causes have been ruled out, but detecting a mutation does not preclude a bone marrow evaluation."
+    }
+   ]
+  },
+  {
+   "text": "Management is mainly supportive. One review recommends a 3-month trial of oral pyridoxine at 50 to 100 mg daily, with maintenance therapy for people who respond. About two-thirds respond. Iron chelation should be strongly considered for iron overload; taking blood off (phlebotomy) is considered when anaemia is mild or moderate, or after a response to pyridoxine. Transfusion is limited to symptomatic anaemia or haemoglobin below 7 g/dL. There is no cure, but anecdotal reports describe remission after HSCT in non-syndromic CSA.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The management of SA remains primarily supportive rather than definitive."
+    },
+    {
+     "src": "S8",
+     "quote": "we recommend that patients with genetically defined or suspected XLSA receive a 3-month trial of oral vitamin B6 therapy at a dose of 50–100 mg daily prior to determining responsiveness to vitamin B6."
+    },
+    {
+     "src": "S8",
+     "quote": "Responders should be treated with maintenance therapy to preserve an adequate pool of pyridoxal phosphate."
+    },
+    {
+     "src": "S3",
+     "quote": "Pyridoxine improves hemoglobin levels in approximately two-thirds of ALAS2 deficiency patients."
+    },
+    {
+     "src": "S8",
+     "quote": "Thus, in cases of sideroblastic anemia with iron overload, iron chelation should be strongly considered."
+    },
+    {
+     "src": "S8",
+     "quote": "Iron depletion by phlebotomy is considered when the anemia is mild or moderate (hemoglobin ≥ 9 g/dL), or when a patient with XLSA has responded to pyridoxine."
+    },
+    {
+     "src": "S8",
+     "quote": "Red cell transfusions should therefore be limited to patients with symptomatic anemia or hemoglobin levels less than 7 g/dL."
+    },
+    {
+     "src": "S8",
+     "quote": "There is currently no cure for inherited sideroblastic anemias. However, anecdotal reports of hematopoietic stem cell transplant (HSCT) in non-syndromic CSA describe an effective remission."
+    }
+   ]
+  },
+  {
+   "text": "Iron overload should be screened for even in patients who do not need transfusions. Cirrhosis and hepatic fibrosis have been seen in adults with XLSA who had no symptoms.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Iron overload should be screened for, even in non-transfusion-dependent patients with sideroblastic anemias."
+    },
+    {
+     "src": "S8",
+     "quote": "Significant iron overload causing micronodular cirrhosis and hepatic fibrosis has been demonstrated in asymptomatic individuals with XLSA later in adulthood."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "text": "The condition is usually caused by changes in the ALAS2 gene, which sits on the X chromosome.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "XLSA is most often due to mutations in the δ-aminolevulinic acid synthase 2 ( ALAS2 ) gene on Xp11.21"
+    },
+    {
+     "src": "S12",
+     "quote": "This enzyme is encoded by a gene on the X chromosome (Xp11.21), and its expression is restricted to the erythroid lineage"
+    }
+   ],
+   "value": "ALAS2"
+  },
+  {
+   "text": "Problems with ALAS2 are behind about 40% of cases of inherited (congenital) sideroblastic anaemia.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Deficiency of ALAS2 enzyme constitutes approximately 40% of all CSA cases."
+    }
+   ],
+   "value": "About 40%"
+  },
+  {
+   "text": "It is rare. One review counted about 200 cases described in medical papers, from fewer than 100 unrelated families. How common it really is has not been worked out.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The prevalence is undetermined but approximately 200 cases with less than 100 unrelated probands are described in the literature."
+    }
+   ],
+   "value": "About 200 reported cases"
+  },
+  {
+   "text": "About two in three people with ALAS2-related anaemia have better haemoglobin levels when they take vitamin B6 (pyridoxine).",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Pyridoxine improves hemoglobin levels in approximately two-thirds of ALAS2 deficiency patients."
+    }
+   ],
+   "value": "About two-thirds"
+  }
+ ],
+ "urgent": [],
+ "how": [
+  {
+   "text": "A change in the ALAS2 gene weakens an enzyme. This enzyme does the first step in making haem inside developing red blood cells.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "the first enzyme in the heme biosynthesis pathway in erythroid precursors"
+    },
+    {
+     "src": "S3",
+     "quote": "Its defect results in heme deficiency"
+    }
+   ]
+  },
+  {
+   "text": "Without enough haem, iron cannot be used properly. It builds up in the cell's energy-making parts (mitochondria) and forms 'ring sideroblasts'.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "These mechanisms culminate in the build-up of iron granules rather than the normal incorporation of iron into protoporphyrin IX (PPIX) in the mitochondrion."
+    },
+    {
+     "src": "S8",
+     "quote": "The ensuing deficiency in cellular heme available to form hemoglobin results in red cell maturation arrest and accumulation of sideroblasts."
+    }
+   ]
+  },
+  {
+   "text": "Many red cells never finish developing. The ones that do are small and pale. This causes anaemia, which brings paleness and tiredness.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Its defect results in heme deficiency leading to ineffective erythropoiesis and ultimately causes microcytic hypochromic sideroblastic anemia and iron overload."
+    },
+    {
+     "src": "S1",
+     "quote": "Pallor: Very frequent (99-80%). Muscle weakness: Very frequent (99-80%). Anemia: Very frequent (99-80%). Abnormality of iron homeostasis: Very frequent (99-80%). Fatigue: Very frequent (99-80%)."
+    }
+   ]
+  },
+  {
+   "text": "The body also takes in more iron from food than it needs. Over time, iron can build up in the body, even without blood transfusions.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "This is partly attributed to reduced hepcidin levels because of ineffective erythropoiesis which promotes increased intestinal absorption of iron."
+    },
+    {
+     "src": "S8",
+     "quote": "Patients with SA are prone to iron overload, regardless of red blood cell transfusions."
+    }
+   ]
+  }
+ ],
+ "ages": [
+  {
+   "text": "It can show up at any age, from babyhood to adulthood.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Age of onset: All ages."
+    },
+    {
+     "src": "S12",
+     "quote": "XLSA X ALAS2 (* 301300) No Infancy to adulthood Mild to severe"
+    }
+   ],
+   "age": "Infancy onwards",
+   "title": "Babies and young children"
+  },
+  {
+   "text": "About two in three cases show up in boys, during early childhood or the teenage years.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Approximately two-thirds of cases present in males during early childhood or adolescence and a third in young to middle-aged females."
+    }
+   ],
+   "age": "Childhood to adolescence",
+   "title": "Childhood and teenage years"
+  },
+  {
+   "text": "About one in three cases show up in women, often in young or middle adulthood. Doctors are reminded to think of XLSA in women of any age who have anaemia and too much iron.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Approximately two-thirds of cases present in males during early childhood or adolescence and a third in young to middle-aged females."
+    },
+    {
+     "src": "S8",
+     "quote": "we have emphasized the importance of maintaining diagnostic acumen for XLSA in young or older females with anemia and iron overload."
+    }
+   ],
+   "age": "Adulthood",
+   "title": "Young and middle-aged women"
+  },
+  {
+   "text": "Some people are only diagnosed as adults. In some adults, iron overload has caused liver scarring even before they had any symptoms.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "However, some of the congenital sideroblastic anemias show variable expression and may be diagnosed in adulthood"
+    },
+    {
+     "src": "S8",
+     "quote": "Significant iron overload causing micronodular cirrhosis and hepatic fibrosis has been demonstrated in asymptomatic individuals with XLSA later in adulthood."
+    }
+   ],
+   "age": "Adulthood",
+   "title": "Later adulthood"
+  }
+ ],
+ "body": [
+  {
+   "text": "Most people have anaemia (too few healthy red blood cells), paleness and tiredness. The anaemia can be mild or severe.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Pallor: Very frequent (99-80%). Muscle weakness: Very frequent (99-80%). Anemia: Very frequent (99-80%). Abnormality of iron homeostasis: Very frequent (99-80%). Fatigue: Very frequent (99-80%)."
+    },
+    {
+     "src": "S12",
+     "quote": "XLSA X ALAS2 (* 301300) No Infancy to adulthood Mild to severe"
+    }
+   ],
+   "part": "Blood",
+   "name": "Anaemia"
+  },
+  {
+   "text": "Muscle weakness is listed as very common.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Muscle weakness: Very frequent (99-80%)."
+    }
+   ],
+   "part": "Muscles",
+   "name": "Muscle weakness"
+  },
+  {
+   "text": "Iron can build up in the liver and, over time, cause scarring (cirrhosis). Some people have raised liver enzymes on blood tests.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Significant iron overload causing micronodular cirrhosis and hepatic fibrosis has been demonstrated in asymptomatic individuals with XLSA later in adulthood."
+    },
+    {
+     "src": "S1",
+     "quote": "Elevated circulating hepatic transaminase concentration: Occasional (29-5%)."
+    }
+   ],
+   "part": "Liver",
+   "name": "Iron build-up and liver strain"
+  },
+  {
+   "text": "Some people have an enlarged spleen.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Hyperpigmentation of the skin: Occasional (29-5%). Splenomegaly: Occasional (29-5%)."
+    }
+   ],
+   "part": "Spleen",
+   "name": "Enlarged spleen"
+  },
+  {
+   "text": "Some people develop darker patches of skin.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Hyperpigmentation of the skin: Occasional (29-5%)."
+    }
+   ],
+   "part": "Skin",
+   "name": "Darker skin"
+  },
+  {
+   "text": "Some people feel short of breath.",
+   "evidence": [
+    {
+     "src": "S1",
+     "quote": "Glucose intolerance: Occasional (29-5%). Dyspnea: Occasional (29-5%). Elevated circulating hepatic transaminase concentration: Occasional (29-5%)."
+    }
+   ],
+   "part": "Breathing",
+   "name": "Breathlessness"
+  }
+ ],
+ "checks": [
+  {
+   "text": "A small report says iron overload should be checked for even in people who do not need blood transfusions. One review recommends routine liver and heart MRI scans to look for iron.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Iron overload should be screened for, even in non-transfusion-dependent patients with sideroblastic anemias."
+    },
+    {
+     "src": "S8",
+     "quote": "Therefore, monitoring for significant iron overload should be done routinely by hepatic and cardiac magnetic resonance imaging."
+    }
+   ],
+   "organ": "Body iron, especially the liver",
+   "test": "Screening for iron overload. One review suggests liver and heart MRI scans",
+   "who": "People with sideroblastic anaemia, including those who do not need transfusions",
+   "start": "Not stated in the sources",
+   "repeat": "Not stated in the guideline. One review says routinely"
+  }
+ ],
+ "diagnosis": [
+  {
+   "text": "Blood tests often show anaemia with small red cells. Iron levels, ferritin (stored iron) and transferrin saturation are often high, even before any transfusion.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "most congenital sideroblastic anemias are microcytic"
+    },
+    {
+     "src": "S12",
+     "quote": "In most patients with congenital sideroblastic anemias and with MDS-RS, the study of iron parameters reveals an increase in serum iron, ferritin, and transferrin saturation at diagnosis, even before the patient has required transfusion support"
+    }
+   ]
+  },
+  {
+   "text": "Diagnosis needs 'ring sideroblasts' to be found when a bone marrow sample is stained for iron. These cells show up in the liquid marrow sample (aspirate), not in the solid marrow sample (biopsy).",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The diagnosis of all forms of SA by definition requires the detection of RS in the bone marrow aspirate by iron staining"
+    },
+    {
+     "src": "S12",
+     "quote": "Sideroblasts are visible in bone marrow aspirate smears but not in bone marrow biopsy sections since erythroblastic iron is lost in bone marrow biopsy processing"
+    }
+   ]
+  },
+  {
+   "text": "A genetic test looks for a change in ALAS2. One case report says next-generation sequencing, checked with Sanger sequencing, can make the diagnosis more accurate. One study proposes that a control region of ALAS2 (an enhancer in the first intron) be checked in people whose gene cause has not been found.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "integrating next-generation sequencing (NGS) with Sanger validation into diagnostic workflows can significantly improve the diagnostic accuracy of XLSA"
+    },
+    {
+     "src": "S16",
+     "quote": "We propose that the 130-base pair enhancer region located in the first intron of the ALAS2 gene should be examined in patients with congenital sideroblastic anemia in whom the gene responsible is unknown."
+    }
+   ]
+  },
+  {
+   "text": "It can be missed. In one child, iron was given for years without improvement. A review notes that an inherited cause cannot be ruled out by age alone. A small report suggests the condition may be underdiagnosed.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "Irregular iron supplementation was prescribed until the age of 4 years but without improvement."
+    },
+    {
+     "src": "S8",
+     "quote": "This case highlights that congenital causes cannot be excluded based solely on the age of presentation."
+    },
+    {
+     "src": "S3",
+     "quote": "This low incidence underscores the rarity of the condition and may also suggest a possible underdiagnosis."
+    }
+   ]
+  },
+  {
+   "text": "Testing family members can help. In one family, the mother's blood showed anaemia and a mixed population of red cells, which supported the diagnosis in her child.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "The diagnosis of X-linked sideroblastic anaemia caused by ALAS2 deficiency was considered the most plausible. This was corroborated by the mother's assessment revealing a moderate microcytic anemia"
+    },
+    {
+     "src": "S3",
+     "quote": "The presence of dimorphic red blood cell populations in the blood smear of mother’s patient is also indicative of ALAS2 deficiency"
+    },
+    {
+     "src": "S8",
+     "quote": "In patients with a known family history of SA, testing can be limited to the inherited gene."
+    }
+   ]
+  }
+ ],
+ "alike": [
+  {
+   "text": "Both cause small red cells. Under the microscope, sideroblastic anaemia shows dots in the red cells (basophilic stippling), and iron levels are usually high rather than low.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "However, they are morphologically distinguished from iron deficient red cells on a Wright-Giemsa stain of a blood smear by the presence of basophilic stippling"
+    },
+    {
+     "src": "S12",
+     "quote": "the study of iron parameters reveals an increase in serum iron, ferritin, and transferrin saturation at diagnosis"
+    }
+   ],
+   "name": "Iron deficiency anaemia"
+  },
+  {
+   "text": "In children with small-cell anaemia, iron deficiency and haemoglobin disorders are usually checked first. If these are ruled out, doctors then think of rarer causes such as sideroblastic anaemia.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "In pediatric cases of microcytic anaemia where iron deficiency and hemoglobinopathies have been excluded, monogenic microcytic anemias, including iron metabolism defects and sideroblastic anemias, should be considered as potential underlying causes."
+    }
+   ],
+   "name": "Inherited haemoglobin disorders"
+  },
+  {
+   "text": "This is an acquired bone marrow disorder. Acquired forms are usually found in older people, while inherited forms are usually found in childhood or youth. MDS-RS usually causes large red cells rather than small ones. In MDS, ring sideroblasts appear at every stage of red cell development.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "The most common acquired sideroblastic anemias are MDS-RS."
+    },
+    {
+     "src": "S12",
+     "quote": "Congenital sideroblastic anemias’ forms are usually diagnosed in childhood or youth and acquired forms in the elderly."
+    },
+    {
+     "src": "S12",
+     "quote": "most congenital sideroblastic anemias are microcytic, unlike myelodysplastic syndromes with ring sideroblasts, which usually present with macrocytic anemia"
+    },
+    {
+     "src": "S12",
+     "quote": "In congenital sideroblastic anemias, it is more common for ring sideroblasts to occur in late-stage erythroblasts, while in myelodysplastic syndromes, they are evident in all stages of erythroid maturation"
+    }
+   ],
+   "name": "Myelodysplastic syndrome with ring sideroblasts (MDS-RS)"
+  },
+  {
+   "text": "Alcohol, some medicines, lead or zinc, or a lack of copper or vitamin B6 can cause similar findings. These causes are often reversible, so they are checked first.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Acquired SA is a heterogenous category that also includes heavy metal poisoning (Lead, Arsenic), overdose (Zinc), or deficiency (Copper); Vitamin B6 deficiency and alcohol abuse; and treatment with drugs such as Isoniazid (INH), chloramphenicol, or linezolid that interfere with heme biosynthesis."
+    },
+    {
+     "src": "S8",
+     "quote": "Reversible causes of SA and MDS must be excluded first"
+    }
+   ],
+   "name": "Acquired, reversible sideroblastic anaemia"
+  },
+  {
+   "text": "SLC25A38 sideroblastic anaemia is a different inherited form, passed on in an autosomal recessive way. Unlike the ALAS2 form, it usually starts at birth or in infancy and often needs regular blood transfusions. One report says that none of 20 people given vitamin B6 (pyridoxine) had a better haemoglobin level.",
+   "evidence": [
+    {
+     "src": "S3",
+     "quote": "SLC25A38 gene mutation is the second cause of CSA with autosomal recessive transmission. SLC25A38 is a mitochondrial glycine transporter, its absence has been impeded aminolevulinate (ALA) synthesis despite normal ALAS2 enzymatic activity []. Around a hundred cases were reported: unlike to ALAS deficiency patients presented early in the life at birth or in infant with non-syndromic hypochromic microcytic anaemia, that usually require chronic transfusion"
+    },
+    {
+     "src": "S3",
+     "quote": "In all 20 patients for whom oral pyridoxine was prescribed, no improvement of the Hb level was observed"
+    }
+   ],
+   "name": "SLC25A38 sideroblastic anaemia"
+  },
+  {
+   "text": "This is also X-linked, but it comes with problems of balance and coordination (ataxia). Children with ataxia are tested for the ABCB7 gene instead.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "This includes sequencing ABCB7 in children with spinocerebellar ataxia to establish the diagnosis of XLSA/A"
+    }
+   ],
+   "name": "X-linked sideroblastic anaemia with ataxia (ABCB7)"
+  }
+ ],
+ "treatments": [
+  {
+   "text": "About two in three people with ALAS2-related anaemia improve on vitamin B6, and some then rarely need transfusions. One review recommends a 3-month trial of 50 to 100 mg daily to see whether it works. People who respond keep taking it.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "In approximately two-thirds of XLSA due to ALAS2 mutations, supplementation with vitamin B6 is sufficient to treat the anemia at variable degrees with an infrequent need for red cell transfusions."
+    },
+    {
+     "src": "S8",
+     "quote": "we recommend that patients with genetically defined or suspected XLSA receive a 3-month trial of oral vitamin B6 therapy at a dose of 50–100 mg daily prior to determining responsiveness to vitamin B6."
+    },
+    {
+     "src": "S8",
+     "quote": "Responders should be treated with maintenance therapy to preserve an adequate pool of pyridoxal phosphate."
+    },
+    {
+     "src": "S8",
+     "quote": "It has been reported that iron overload may suppress pyridoxine responsiveness"
+    }
+   ],
+   "name": "Vitamin B6 (pyridoxine)",
+   "use": "To improve the anaemia",
+   "watch": "Not everyone responds. Too much iron in the body may weaken the response.",
+   "standing": "In use"
+  },
+  {
+   "text": "These medicines bind extra iron so the body can get rid of it. Deferoxamine is given by injection; deferasirox and deferiprone are taken by mouth. They can be combined when iron overload is severe. One review suggests starting after at least 10 transfusions, or when ferritin is above 1000 mcg/L.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Available chelators in the United States are parenteral deferoxamine (Desferal), or oral agents deferasirox (Exjade, Jadenu) and deferiprone (Ferriprox). Combinations of these drugs can be used in severe iron overload."
+    },
+    {
+     "src": "S8",
+     "quote": "Iron chelation should be initiated in patients requiring transfusions after at least 10 transfusions or if serum ferritin is over 1000 mcg/L."
+    },
+    {
+     "src": "S3",
+     "quote": "Hemochromatosis must be managed to prevent organ damage, as iron overload can aggravate anemia."
+    },
+    {
+     "src": "S3",
+     "quote": "iron chelation therapy was initiated and subsequently adjusted based on availability and tolerance of iron chelators"
+    }
+   ],
+   "name": "Iron chelation (deferoxamine, deferasirox, deferiprone)",
+   "use": "To remove extra iron and protect the organs",
+   "watch": "Treatment may need changing depending on which medicines are available and how well they are tolerated.",
+   "standing": "In use"
+  },
+  {
+   "text": "Taking off blood regularly removes iron. It is considered when the anaemia is mild or moderate, or when a person has responded to vitamin B6. Lowering iron this way has been linked to higher haemoglobin or a better response to vitamin B6.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Iron depletion by phlebotomy is considered when the anemia is mild or moderate (hemoglobin ≥ 9 g/dL), or when a patient with XLSA has responded to pyridoxine. Maintenance phlebotomies are ultimately continued for life to control iron re-accumulation."
+    },
+    {
+     "src": "S8",
+     "quote": "iron depletion by phlebotomy results in higher hemoglobin concentrations or improved pyridoxine response"
+    }
+   ],
+   "name": "Phlebotomy (removing blood)",
+   "use": "To lower body iron",
+   "watch": "Ongoing sessions are usually needed for life to stop iron building up again.",
+   "standing": "In use"
+  },
+  {
+   "text": "Transfusions can help when anaemia is severe and causes symptoms. One review suggests limiting them to people with symptoms or a haemoglobin below 7 g/dL.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Red cell transfusions should therefore be limited to patients with symptomatic anemia or hemoglobin levels less than 7 g/dL."
+    },
+    {
+     "src": "S8",
+     "quote": "Supportive care with red cell transfusions can be considered for those with severe and symptomatic anemia but the risk of worsening iron overload on the long term is high."
+    }
+   ],
+   "name": "Red blood cell transfusion",
+   "use": "For severe anaemia that causes symptoms",
+   "watch": "Over the long term there is a high risk of making iron overload worse.",
+   "standing": "In use"
+  },
+  {
+   "text": "There is no standard cure. Individual case reports describe remission after a stem cell transplant. A small report says it should be considered for people who depend on transfusions.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "There is currently no cure for inherited sideroblastic anemias. However, anecdotal reports of hematopoietic stem cell transplant (HSCT) in non-syndromic CSA describe an effective remission."
+    },
+    {
+     "src": "S3",
+     "quote": "Hematopoietic stem cell transplantation is to be considered in non-syndromic transfusion-dependent sideroblastic anemias."
+    }
+   ],
+   "name": "Stem cell (bone marrow) transplant",
+   "use": "For people with non-syndromic inherited sideroblastic anaemia who depend on transfusions",
+   "watch": "The evidence comes only from individual case reports.",
+   "standing": "In use"
+  }
+ ],
+ "family": [
+  {
+   "text": "It is inherited in an X-linked recessive way. The gene is on the X chromosome, so it mostly affects boys and young men.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Due to an X-linked recessive pattern of inheritance, XLSA typically affects younger males"
+    },
+    {
+     "src": "S12",
+     "quote": "This enzyme is encoded by a gene on the X chromosome (Xp11.21), and its expression is restricted to the erythroid lineage"
+    }
+   ],
+   "q": "How is it passed on?"
+  },
+  {
+   "text": "Yes. Women who carry the gene change may develop the condition, sometimes later in life. This can happen when the healthy X chromosome is switched off in more cells than usual. Some women have gene changes that cause more severe disease.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Female carriers of ALAS2 mutations may have a late presentation of CSA as a result of familial-skewed inactivation of the normal X-chromosome"
+    },
+    {
+     "src": "S8",
+     "quote": "Unlike males, females may have null mutations that prematurely truncate the ALAS2 enzyme leading to a complete loss-of-function and more severe disease than partial loss-of-function mutations observed in males or less symptomatic females."
+    }
+   ],
+   "q": "Can girls and women be affected?"
+  },
+  {
+   "text": "Yes. In one reported person, the gene change was new (de novo) and had not been passed on by a parent.",
+   "evidence": [
+    {
+     "src": "S6",
+     "quote": "identified a de novo heterozygous nonsense mutation in ALAS2 (c.224C>A)"
+    }
+   ],
+   "q": "Can it happen with no family history?"
+  },
+  {
+   "text": "When the gene change in a family is already known, testing can look at that one gene. When it is not known, a family tree can show how the condition is passed on, and testing can then be planned to match.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "In patients with a known family history of SA, testing can be limited to the inherited gene. When this is unknown, a family pedigree can help narrow the mode of inheritance to X-linked, autosomal recessive or maternal and testing can be tailored accordingly."
+    }
+   ],
+   "q": "Should other relatives be tested?"
+  }
+ ],
+ "living": [
+  {
+   "text": "In inherited forms, haemoglobin tends to stay steady for long periods. In one person, haemoglobin stayed around 7 g/dl until age 15 and did not affect growth. That is a single case.",
+   "evidence": [
+    {
+     "src": "S12",
+     "quote": "in inherited forms, hemoglobin tends to remain stable for long periods of time"
+    },
+    {
+     "src": "S3",
+     "quote": "hemoglobin level was maintained around 7 g/dl until the age of 15 years, with no impact on growth"
+    }
+   ],
+   "title": "Day-to-day course"
+  },
+  {
+   "text": "A report on a child with inherited sideroblastic anaemia says dentists should know about the blood results before treatment. It also says dental visits should be planned around transfusions, with a focus on preventing problems.",
+   "evidence": [
+    {
+     "src": "S4",
+     "quote": "to emphasize how important it is for pediatric dentists to be cognizant of a patient's hematologic profile before attempting to perform any dental procedure"
+    },
+    {
+     "src": "S4",
+     "quote": "The timing of the patient's transfusions regarding the scheduling of dental care is crucial for successful management and anticipation of possible complications."
+    },
+    {
+     "src": "S4",
+     "quote": "Preventive dentistry should be a hallmark of dental management for these children."
+    }
+   ],
+   "title": "Dental care"
+  },
+  {
+   "text": "Iron can quietly build up over the years. Liver scarring has been found in adults who had no symptoms, so checking iron levels matters throughout life.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Significant iron overload causing micronodular cirrhosis and hepatic fibrosis has been demonstrated in asymptomatic individuals with XLSA later in adulthood."
+    },
+    {
+     "src": "S3",
+     "quote": "Iron overload should be screened for, even in non-transfusion-dependent patients with sideroblastic anemias."
+    }
+   ],
+   "title": "Getting older"
+  }
+ ],
+ "differ": [
+  {
+   "q": "Is a bone marrow test still needed once a gene change is found?",
+   "a": {
+    "text": "One small report says bone marrow staining is not essential when genetic testing is available.",
+    "evidence": [
+     {
+      "src": "S3",
+      "quote": "Bone marrow smears with PERLS’ stain is required to confirm the diagnosis of sideroblastic anemia, although it is not mandatory in the presence of genetic testing"
+     }
+    ]
+   },
+   "b": {
+    "text": "One review says finding a gene change does not remove the need for a bone marrow check.",
+    "evidence": [
+     {
+      "src": "S8",
+      "quote": "Next-generation sequencing for acquired mutations in MDS or inherited mutations in CSA is necessary once reversible causes have been ruled out, but detecting a mutation does not preclude a bone marrow evaluation."
+     }
+    ]
+   }
+  }
+ ],
+ "ask": [
+  {
+   "when": "At diagnosis",
+   "qs": [
+    "How was the diagnosis confirmed, and do we need a bone marrow test or a genetic test?",
+    "Which gene change was found, and what does it mean for our child?",
+    "Should other family members, including mothers and sisters, be tested?",
+    "Could anything else be causing the anaemia that should be ruled out?"
+   ]
+  },
+  {
+   "when": "About treatment",
+   "qs": [
+    "Should we try vitamin B6, and how will we know if it is working?",
+    "How will you check for iron build-up, and how often?",
+    "If iron needs removing, which method would suit us best, and why?",
+    "When would a transfusion or a stem cell transplant be considered?"
+   ]
+  },
+  {
+   "when": "Looking ahead",
+   "qs": [
+    "What signs should make us contact you sooner than planned?",
+    "How might this affect school, sport and everyday life?",
+    "What should we tell the dentist or other doctors?",
+    "How will care change as our child grows into an adult?"
+   ]
+  }
+ ],
+ "unknowns": [
+  {
+   "text": "How common XLSA is has not been worked out.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "The prevalence is undetermined but approximately 200 cases with less than 100 unrelated probands are described in the literature."
+    }
+   ]
+  },
+  {
+   "text": "Researchers still do not fully understand how these gene changes lead to iron building up in the cells, or how ring sideroblasts form.",
+   "evidence": [
+    {
+     "src": "S9",
+     "quote": "in most instances, the detailed molecular mechanisms of how defects of each gene result in the abnormal mitochondrial iron accumulation remain unclear"
+    },
+    {
+     "src": "S12",
+     "quote": "Nevertheless, our understanding of how ring sideroblasts arise is limited."
+    }
+   ]
+  },
+  {
+   "text": "In some people with inherited sideroblastic anaemia, no responsible gene is found.",
+   "evidence": [
+    {
+     "src": "S16",
+     "quote": "However, the gene responsible for this form of anemia remains unclear in about 40% of patients."
+    }
+   ]
+  },
+  {
+   "text": "It is not yet known whether newer medicines such as luspatercept, or gene therapy, would help people with inherited sideroblastic anaemia.",
+   "evidence": [
+    {
+     "src": "S8",
+     "quote": "Preclinical studies and clinical trials are essential to determine whether novel agents such as luspatercept or approaches involving gene therapy for CSA would be beneficial in the treatment of SA."
+    }
+   ]
+  }
+ ]
+}

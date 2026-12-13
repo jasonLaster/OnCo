@@ -420,7 +420,7 @@ describe("probe 10: the regulatory chain", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, SNAPSHOT, TODAY);
     const revised = [
       "fda-nubeqa-label-2026-09-28", "fda-vinorelbine-label-2026-09-28", "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "fda-xospata-label-2026-10-01", "fda-jaypirca-label-2026-10-02",
-      "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-matulane-label-2026-10-09", "fda-busulfex-label-2026-10-14", "nice-ta1199-2026-10-14",
+      "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-tucatinib-maintenance-2026-10-07", "fda-matulane-label-2026-10-09", "fda-busulfex-label-2026-10-14", "nice-ta1199-2026-10-14",
       "fda-keytruda-label-2026-10-16", "fda-keytruda-qlex-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-sprycel-label-2026-10-16",
       "fda-tivdak-label-2026-10-16", "fda-cytarabine-label-2026-10-19", "fda-jemperli-label-2026-10-19",
       "fda-ayvakit-label-2026-10-20", "fda-inlexzo-label-2026-10-26", "fda-kymriah-label-2026-10-26", "fda-tabrecta-label-2026-10-26", "fda-anktiva-label-2026-10-27", "fda-carmustine-label-2026-10-27", "fda-talzenna-label-2026-10-28", "fda-methotrexate-injection-label-2026-10-29",
@@ -759,6 +759,53 @@ describe("probe 10: the regulatory chain", () => {
     ]);
   });
 
+  it("keeps the NICE restrictions on myelofibrosis treatments specific to each drug", () => {
+    const eu = registry.claimsById.get("mpn-reg-eu-fedratinib")!;
+    const nice = registry.claimsById.get("mpn-reg-nice-fedratinib")!;
+    expect(eu.evidence[0]!.quote!.text).toContain("inhibitor naïve or have been treated with ruxolitinib");
+    expect(nice.situation.mfPriorJak).toEqual(["exposed"]);
+    expect(nice.evidence[0]!.quote!.text).toContain("they have had ruxolitinib, and momelotinib is unsuitable");
+    expect(registry.claimsById.get("mpn-reg-nice-momelotinib")!.situation).toMatchObject({
+      mfRisk: ["intermediate-2", "high"], mfAnaemia: ["anaemic"],
+    });
+  });
+
+  it("distinguishes a terminated AML appraisal from a negative recommendation and EU authorisation", () => {
+    const terminated = byId.get("nice-ta646-2020-09-02")!;
+    expect(replayRegulatoryAsOf([terminated], "2020-09-01", "2020-09-02").transitions).toMatchObject([
+      { kind: "terminated", precision: "day", affectedClaims: ["aml-reg-nice-glasdegib"] },
+    ]);
+    expect(statementsOfRecord(registry, terminated)[0]!.text).toContain("did not provide an evidence submission");
+    expect(byId.get("ema-daurismo-epar")).toMatchObject({ status: "active-label", affectedClaims: ["aml-reg-eu-glasdegib"] });
+    expect(byId.get("nice-ta399-2016-07-27")).toMatchObject({ status: "not-recommended", affectedClaims: ["aml-reg-nice-azacitidine-over-30-blasts"] });
+  });
+
+  it("separates marginal zone and follicular lymphoma treatment histories", () => {
+    const mzl = registry.claimsById.get("iml-reg-nice-zanubrutinib-mzl")!;
+    expect(mzl.situation.cancer).toBe("marginal-zone-lymphoma");
+    expect(mzl.evidence[0]!.quote!.text).toContain("at least 1 anti‑CD20-based treatment");
+    expect(registry.claimsById.get("iml-reg-fda-zanubrutinib-obinutuzumab")).toMatchObject({
+      situation: { cancer: "follicular-lymphoma", flSetting: ["relapsed-after-two-or-more-lines"] },
+      intervention: ["zanubrutinib", "obinutuzumab"],
+    });
+    expect(registry.claimsById.get("iml-reg-fda-liso-cel-mzl")!.evidence[0]!.quote!.text).toContain("at least two prior lines of systemic therapy");
+  });
+
+  it("keeps tucatinib maintenance distinct from later breast and colorectal regimens", () => {
+    expect(registry.claimsById.get("mher2-reg-fda-tucatinib-maintenance")).toMatchObject({
+      situation: { phase: ["metastatic-maintenance"] }, intervention: ["tucatinib", "trastuzumab", "pertuzumab"],
+    });
+    for (const region of ["eu", "nice"]) {
+      expect(registry.claimsById.get(`mher2-reg-${region}-tucatinib`)).toMatchObject({
+        situation: { cancer: "breast-cancer", phase: ["metastatic-later-line"] },
+        intervention: ["tucatinib", "trastuzumab", "capecitabine"],
+      });
+    }
+    expect(registry.claimsById.get("mcrc-reg-fda-tucatinib-trastuzumab")).toMatchObject({
+      situation: { cancer: "colorectal", rasStatus: ["wild-type"] }, intervention: ["tucatinib", "trastuzumab"],
+    });
+  });
+
   it("replays a year of supersession and termination, carrying the superseded record's claims and cards to the successor", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, "2024-12-31", "2025-12-31");
     expect(replay.transitions.map(t => `${t.recordId}:${t.kind}:${t.certainty}`).sort()).toEqual([
@@ -797,6 +844,7 @@ describe("probe 10: the regulatory chain", () => {
       "fda-sunvozertinib-2025-07-02:published:certain", "fda-taletrectinib-2025-06-11:published:certain", "fda-telisotuzumab-vedotin-2025-05-14:published:certain",
       "fda-datopotamab-deruxtecan-nsclc-2025-06-23:published:certain", "fda-tarlatamab-2025-11-19:published:certain", "fda-imlunestrant-2025-09-25:published:certain",
       "fda-datopotamab-deruxtecan-breast-2025-01-17:published:certain", "fda-durvalumab-flot-2025-11-25:published:certain",
+      "fda-liso-cel-mzl-2025-12-04:published:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");

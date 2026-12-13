@@ -79,6 +79,12 @@ brief or let a pool choose its own papers.
 
 ## Traps that have already cost a round
 
+- A parser or model may find a row; only a text layer may verify it. A supplement table can be quoted when its text
+  is in the PDF's own text layer (`pdftotext -layout`). A number read by OCR or a vision model (Mistral, marker,
+  docling) from an image, a figure or a scan is a lead until a person compares it with the image: Mistral read 26 of
+  54 numbers at risk correctly on one Kaplan-Meier page and repeated one panel's numbers for another
+  (`docs/ingestion/PARSERS.md`).
+
 - A result quotes the paper it is keyed under. A figure found only in a meeting abstract is not a result of the later
   paper that restates it, and a sentence from a search snippet is not a verified quote: if no reachable page shows the
   raw text, name the gap rather than record it (APHINITY, December 2026).

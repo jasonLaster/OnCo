@@ -195,6 +195,9 @@ async function main() {
   kept.differ = draft.differ.filter((d) => !bad.has(d.a) && !bad.has(d.b));
   const used = new Set(claims.filter((c) => !bad.has(c)).flatMap((c) => c.evidence.map((e) => e.src)));
   const sources = Object.fromEntries(pack.sources.filter((s) => used.has(s.id)).map((s) => [s.id, { label: s.label, url: s.url, kind: s.kind }]));
+  // Three papers can be found and none be about the disease: "Hemoglobin C disease" drew papers on haemoglobin SC, the
+  // writer rightly used none, and the page said only what Orphanet says (13 December 2026). Such a page is held back.
+  if (Object.values(sources).filter((s) => s.kind !== "orphanet").length < 2) throw new Error("the page rests on Orphanet alone: fewer than two other sources survived the checks");
   const hub = await existing(pack.name, pack.synonyms, pack.slug);
   if (hub) console.log(`builds on the existing record ${hub}`);
   const page = { ...(hub ? { hub } : {}), orpha: code, slug: pack.slug, name: pack.name, synonyms: pack.synonyms, generated: pack.gathered, model: MODEL, sources, ...kept };

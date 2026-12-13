@@ -85,7 +85,7 @@ export const VN_DIVE: CountryDive = {
           plain:
             "In Hanoi the rate of breast cancer more than doubled between 1991 and 2020. Head and neck cancer peaked in 2006 to 2010; among men, nasopharyngeal and sinonasal cancers fell from 68% to 21% of cases while mouth cancers took a larger share. In Ho Chi Minh City the rate of bowel cancer rose 1.7 times between 1996 and 2015.",
           detail:
-            "The Hanoi Cancer Registry counted 28,298 breast cancers in women from 1991 to 2020; the age-standardised rate rose from 15.2 per 100,000 to 40.6, an average of 4.1% a year, fastest in women aged 70 and over, and women born in 1976 to 1980 had higher rates than earlier generations. The authors note that the 2012 expansion of K Hospital, which they call Vietnam's largest cancer centre, likely improved diagnosis and reporting. For head and neck cancer the same registry counted 19,589 cases (74% in men); the rate went from 10.9 per 100,000 in 1991 to 1995 to 18.8 in 2006 to 2010 and 11.8 in 2016 to 2020, and nasopharyngeal and sinonasal cancers fell from 68% to 21% of men's cases. In Ho Chi Minh City's registry the age-standardised rate of colorectal cancer rose from 10.5 to 17.9 per 100,000 over 1996 to 2015, faster in men (4.7% a year) than in women (2.6%), with rectal cancer rising fastest.",
+            "The Hanoi analysis included 28,298 breast cancers in women from 1991 to 2020, including 5,396 estimated cases for areas added to the registry. The annual age-standardised rate rose from 15.2 per 100,000 in 1991 to 1995 to 40.6 in 2016 to 2020. The estimated annual increase was greatest in women aged 70 and over. The authors note that the 2012 expansion of K Hospital, which they call Vietnam's largest cancer centre, likely improved diagnosis and reporting. For head and neck cancer the same registry counted 19,589 cases (74% in men); the rate went from 10.9 per 100,000 in 1991 to 1995 to 18.8 in 2006 to 2010 and 11.8 in 2016 to 2020, and nasopharyngeal and sinonasal cancers fell from 68% to 21% of men's cases. In Ho Chi Minh City's registry the age-standardised rate of colorectal cancer rose from 10.5 to 17.9 per 100,000 over 1996 to 2015, faster in men (4.7% a year) than in women (2.6%), with rectal cancer rising fastest.",
           links: [
             { label: "Huong et al. (JCO Global Oncology 2025)", url: HANOI_BREAST },
             { label: "Liu et al., Hanoi head and neck cancer trends 1991 to 2020 (JCO Global Oncology 2026)", url: HANOI_HN },
@@ -97,7 +97,7 @@ export const VN_DIVE: CountryDive = {
         {
           id: "hanoi-breast-registry",
           title: "Breast cancer in women in Hanoi, 1991 to 2020, by five-year period",
-          caption: "New breast cancers in women resident in Hanoi registered by the Hanoi Cancer Registry, with crude and age-standardised rates per 100,000 women, from the registry's 30-year analysis (Table 1).",
+          caption: "New breast cancers in women living in Hanoi, with annual crude and age-standardised rates per 100,000 women (Table 1). The totals include 5,396 estimated cases for areas added when the city expanded in 2008.",
           columns: [
             { key: "period", label: "Period" },
             { key: "cases", label: "New cases", numeric: true },

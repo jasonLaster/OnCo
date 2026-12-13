@@ -85,15 +85,19 @@ const institutions: InstitutionInput[] = [
 const papers: PaperInput[] = [
   p({ id: "paper-huong-hanoi-breast-incidence-trends-jco-go-2025", name: "Thirty-Year Trends (1991-2020) in Breast Cancer Incidence Rates: Hanoi, Vietnam",
     journal: "JCO Global Oncology", year: 2025, doi: "10.1200/go-24-00570", pmid: "40403196", authors: "Huong GN, Nguyen HL, Goldberg RJ, Epstein MM, Allison JJ, et al.", paperType: "observational", participants: 28298,
-    tldr: "In the Hanoi Cancer Registry, the age-standardised rate of breast cancer in women rose from 15.2 per 100,000 in 1991 to 40.6 in 2020, more than doubling over three decades.",
-    summary: "The authors analysed 28,298 breast cancers in women registered by the Hanoi Cancer Registry from 1991 to 2020, using joinpoint regression for the average annual percent change and an age-period-cohort analysis. The registry, set up in 1987 following International Agency for Research on Cancer guidelines, is described by the authors as the first population-based cancer registry in Vietnam; it collects cases from 46 public and private hospitals in Hanoi and cross-checks new cases against health insurance identifiers.\n\nThe age-standardised rate was 15.2 per 100,000 in 1991 to 1995 and 40.6 in 2016 to 2020, with the highest number of cases in women aged 50 to 59.",
+    tldr: "In Hanoi, the annual rate of new breast cancers in women more than doubled after accounting for age, from 15.2 per 100,000 in 1991 to 1995 to 40.6 in 2016 to 2020.",
+    summary: "The authors analysed 28,298 breast cancer cases in women in Hanoi from 1991 to 2020. This total includes 5,396 cases estimated for 1991 to 2008 in areas that joined the registry when the city expanded. The authors studied changes over time and the roles of age, calendar period and birth cohort. The registry, set up in 1987 following International Agency for Research on Cancer guidelines, is described by the authors as the first population-based cancer registry in Vietnam; it collects cases from 46 public and private hospitals in Hanoi and cross-checks new cases against health insurance identifiers.\n\nWomen aged 50 to 59 accounted for the largest share of cases (8,447 of 28,298). The incidence rates use the female population of Hanoi as the denominator.",
     findings: [
-      "Age-standardised incidence rose from 15.2 per 100,000 in 1991 to 40.6 in 2020; average annual percent change 4.1% (95% CI 2.9 to 5.4).",
-      "Women aged 70 and over had the fastest rise (6.4% a year), against 2.6% a year at ages 40 to 49.",
-      "Rates in 2016 to 2020 were 1.6 times those in 2001 to 2005, and women born in 1976 to 1980 had higher rates than earlier cohorts.",
+      "Age-standardised incidence rose by an average of 4.12% a year (95% confidence interval 2.90 to 5.36). The estimate for 2007 to 2012 was a decline, but the interval also allowed for an increase.",
+      "The estimated annual rise was largest for women aged 70 and over (6.37%) and smallest at ages 40 to 49 (2.60%). The estimate for the oldest group was less precise.",
+      "In the analysis of women aged 40 and over, the rate in 2016 to 2020 was 1.59 times the rate in 2001 to 2005 (95% confidence interval 1.44 to 1.76). Women born in 1976 to 1980 or later had higher rates than earlier generations.",
     ],
     whatItMeans: "Viet Nam's first population-based registry, as its authors describe it, shows breast cancer becoming much commoner in the capital, which is the background to the 2026 national plan's targets for breast screening in women aged 40 to 70.",
-    caveats: ["One city's registry, not a national count.", "The authors note that the 2012 expansion of K Hospital may have improved diagnosis and reporting, so part of the rise may be better counting."],
+    caveats: [
+      "The registry covers one city. The study excluded men and records missing age, sex or year of diagnosis. It gives no count for those exclusions.",
+      "Including the estimated cases and population gave an incidence rate 1.08 times the rate without imputation (95% confidence interval 1.06 to 1.10). The estimates assume similar diagnostic practices across areas.",
+      "Table 1 and the Results give five-year periods for the rates that the abstract labels as single years. The expansion of K Hospital in 2012 may have improved diagnosis and reporting.",
+    ],
     cancers: ["breast-cancer"], institutions: ["k-hospital-hanoi"], technologies: ["cancer-registries-surveillance"],
     links: [doi("10.1200/go-24-00570", "JCO Global Oncology 2025"), pubmed("40403196")] }),
 

@@ -106,7 +106,10 @@ describe("Eval v12 end-state architecture and full-text rigor", () => {
     expect(report.unexpectedFailures).toBe(0);
     expect(report.staleGaps).toBe(0);
     expect(report.knownGaps).toBe(report.probes.filter(p => p.knownGap).length);
-    expect(report.passed + report.knownGaps).toBe(15);
+    expect(report.knownGaps).toBe(0);
+    expect(report.passed).toBe(15);
+    expect(report.observations).toBeGreaterThanOrEqual(89);
+    expect(report.observationsPassed).toBe(report.observations);
     expect(report.compositePct).toBe(100 * report.passed / 15);
     for (const p of report.probes.filter(p => p.knownGap)) expect(p.knownGap!.trim().length, p.id).toBeGreaterThan(40);
   });

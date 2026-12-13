@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { agents } from "@/data/interactions";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { optionSituations } from "./decision";
-import { FLUOROPYRIMIDINES, optionDrugs, topicalDrugs } from "./patient-safety";
+import { FLUOROPYRIMIDINES, optionDrugs, optionReads, safetyRegimens, topicalDrugs } from "./patient-safety";
 import { PRETREATMENT_SCREENS, QT_SCREENED, requiredScreensFor } from "./pretreatment-screens";
 import type { Situation } from "./situation";
 import { compareOptionsForBoard } from "./tumor-board";
@@ -97,18 +97,48 @@ describe("pre-treatment screens", () => {
     expect(QT_SCREENED).toEqual(expect.arrayContaining(["ribociclib", "vandetanib", "osimertinib"]));
   });
 
-  it("is never asked by an option whose evidence is written on the dimension, nor for an option with no drugs", () => {
+  it("asks only for drugs the option or the relevant trial regimen can give", () => {
     let asked = 0;
     for (const m of decisionModels) for (const o of m.options) {
       const screens = requiredScreensFor(o, optionSituations(o)[0], g.cancerParents);
       asked += screens.length;
-      if (!optionDrugs(o).length) expect(screens, o.id).toEqual([]);
-      for (const s of screens) expect(optionDrugs(o), o.id).toEqual(expect.arrayContaining(s.drugs));
+      const regimens = safetyRegimens(o).flat();
+      if (!regimens.length) expect(screens, o.id).toEqual([]);
+      for (const s of screens) {
+        expect(s.dimension === "renalFunction" ? regimens : optionDrugs(o), o.id).toEqual(expect.arrayContaining(s.drugs));
+        expect([...optionReads(o, g.cancerParents)], o.id).not.toContain(s.dimension);
+      }
       // The DPYD test comes from the systemic labels; a cream the option applies to the skin has its own, which asks none.
       const systemicFp = optionDrugs(o).some(d => FLUOROPYRIMIDINES.includes(d) && !topicalDrugs(o).includes(d));
       expect(screens.map(s => s.dimension).includes("dpydStatus"), o.id).toBe(systemicFp);
     }
     expect(asked).toBeGreaterThan(40);
+  }, SLOW_MS);
+
+  it("asks once before methotrexate, including optional combinations, until renal function is known", () => {
+    let holders = 0, backboneOnly = 0;
+    for (const m of decisionModels) for (const o of m.options) {
+      const patient = { cancer: m.situation.cancer };
+      const renal = (creatinineClearanceMlMin?: number | string) =>
+        requiredScreensFor(o, patient, g.cancerParents, { creatinineClearanceMlMin }).filter(s => s.dimension === "renalFunction");
+      if (!safetyRegimens(o).flat().includes("methotrexate") || optionReads(o, g.cancerParents).has("renalFunction")) {
+        expect(renal(), o.id).toEqual([]);
+        continue;
+      }
+      holders++;
+      expect(renal(), o.id).toMatchObject([{ drugs: ["methotrexate"] }]);
+      if (!optionDrugs(o).includes("methotrexate")) {
+        backboneOnly++;
+        expect(renal()[0].detail, o.id).toMatch(/if the chosen regimen includes methotrexate/i);
+      }
+      for (const result of [" ", -1, NaN]) expect(renal(result), o.id).toHaveLength(1);
+      for (const result of [25, "95"]) expect(renal(result), o.id).toEqual([]);
+      for (const band of ["crcl-under-30", "crcl-60-or-higher"] as const) {
+        expect(requiredScreensFor(o, { ...patient, renalFunction: [band] }, g.cancerParents).some(s => s.dimension === "renalFunction"), o.id).toBe(false);
+      }
+    }
+    expect(holders).toBeGreaterThanOrEqual(23);
+    expect(backboneOnly).toBeGreaterThanOrEqual(11);
   }, SLOW_MS);
 
   it("asks no DPYD test before fluorouracil cream, whose label asks none, and still asks it before an infusion", () => {

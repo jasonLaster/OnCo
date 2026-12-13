@@ -314,6 +314,12 @@ export const ASK_INDICATIONS = {
       url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=16edd46e-28b8-f06d-e063-6394a90ae31b",
       summary: "The US label retains accelerated approval of pralsetinib from age 12 for advanced or metastatic RET fusion-positive thyroid cancer requiring systemic treatment. If radioactive iodine is appropriate, the cancer must be resistant to it." },
   },
+  "ema-grastofil-withdrawn-2025-01-13": {
+    drug: "filgrastim", cancer: "cancer-of-unknown-primary",
+    decision: { authority: "EMA", status: "withdrawn", effectiveDate: "2025-01-13",
+      url: "https://www.ema.europa.eu/en/medicines/human/EPAR/grastofil",
+      summary: "The European Commission withdrew the EU authorisation for Grastofil at the holder’s request for commercial reasons." },
+  },
 } as const;
 
 /** Questions of these kinds are about a record, not about evidence; the reasoning card stays out of them. */
@@ -900,12 +906,12 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     // rests on, is shown beside the absence claim and is not crowded out by it.
     const combining = wantAbsence || sequence;
     if (c.kind === "absence") score += allDrugs ? (combining ? 3.5 : 2.5) : combining ? 2 : topicOk ? (wantAbsence || omission ? 1.5 : 0) : -0.5;
-    else if (c.kind === "safety") score += allDrugs ? (combining ? 1 : 2) : 0;
+    else if (c.kind === "safety") score += allDrugs && (!trialHit || safetyAsked) ? (combining ? 1 : 2) : 0;
     else if (c.kind === "effect") score += wantAbsence ? 0 : 0.5;
-    // For a named trial, explicit efficacy takes precedence over the generic combination safety bonus.
-    // Prefer the trial's updated estimates when the question leaves the endpoint open.
-    if (trialHit && efficacyAsked && c.kind === "effect") {
-      score += 2;
+    // For a named trial, efficacy takes precedence over the generic combination safety bonus unless safety was asked.
+    // Prefer the trial's model-cited and updated estimates when the question leaves the endpoint open.
+    if (trialHit && !safetyAsked && c.kind === "effect") {
+      score += (efficacyAsked ? 2 : 1.5) + (c.modelCited ? 1 : 0);
       if (c.heads.some(id => T.includes(p.superByHead.get(id)?.trialId ?? ""))) score += 0.5;
     }
     if (neoOriented && c.phase?.includes("neoadjuvant")) score += c.phase.includes("post-neoadjuvant") ? -0.25 : 0.75;

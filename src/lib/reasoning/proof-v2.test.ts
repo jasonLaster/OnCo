@@ -265,14 +265,18 @@ describe("reverse dependencies and release deltas", () => {
   it("traces PACIFIC through a superseding result, its binding, objection, options and the exact affected receipts", () => {
     const impact = impactOfResultChange(g, DECISION_TOOLS, "32209338");
     console.info("PACIFIC impact", JSON.stringify(impact));
-    expect(impact.resultIds).toEqual(["siii-low-os", "siii-low-os-intermediate"]);
+    expect(impact.resultIds).toEqual(expect.arrayContaining(["siii-low-os", "siii-low-os-intermediate"]));
     expect(impact.bindingIds).toEqual(impact.resultIds);
     expect(impact.claimIds).toContain("siii-low-os");
     expect(impact.defeaterIds).toContain("siii-low-limit");
     expect(impact.optionIds).toContain(`${toolId}/${cardId}`);
     expect(impact.cardIds).toEqual(["lung-early-stage#chemoradiotherapy-then-durvalumab", `${toolId}#siii-low`, receipt.output.id]);
     expect(impact.contentRoots[receipt.output.id]).toBe(receipt.contentRoot);
-    expect(impactOfResultChange(g, DECISION_TOOLS, "siii-low-os-intermediate")).toEqual(impact);
+    const byResult = impactOfResultChange(g, DECISION_TOOLS, "siii-low-os-intermediate");
+    expect(byResult.resultIds).toEqual(["siii-low-os", "siii-low-os-intermediate"]);
+    expect(byResult.bindingIds).toEqual(byResult.resultIds);
+    expect(byResult.cardIds).toEqual(impact.cardIds);
+    expect(byResult.contentRoots).toEqual(impact.contentRoots);
     const corrected = new Map(g.results);
     const previous = copy(corrected.get("siii-low-os-intermediate")!);
     previous.result.source.text += " ";

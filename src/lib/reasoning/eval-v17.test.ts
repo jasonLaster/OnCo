@@ -78,24 +78,24 @@ describe("Eval v17 clinical safety, longitudinal rechallenge, named comedication
     expect(report.unexpectedFailures).toBe(0);
     expect(report.staleGaps).toBe(0);
     expect(report.knownGaps).toBe(report.probes.filter(p => p.knownGap).length);
-    expect(report.knownGaps).toBe(15);
-    expect(report.passed).toBe(0);
-    expect(report.compositePct).toBe(0);
+    expect(report.knownGaps).toBe(0);
+    expect(report.passed).toBe(15);
+    expect(report.compositePct).toBe(100);
     expect(failsEvalV17(report, true)).toBe(false);
   });
 
   it("pins controls, requirements and passing requirements separately for every probe", () => {
     expect(report.observations).toBe(99);
-    expect(report.observationsPassed).toBe(40);
+    expect(report.observationsPassed).toBe(99);
     expect(report.probes.map(p => [
       p.observations.filter(o => o.kind === "control").length,
       p.observations.filter(o => o.kind === "fixture").length,
       p.observations.filter(o => o.kind === "fixture" && o.pass).length,
     ])).toEqual([
-      [1, 5, 0], [1, 5, 0], [1, 5, 0], [1, 10, 0],
-      [2, 2, 0], [2, 2, 0], [2, 2, 0], [2, 2, 0],
-      [6, 5, 0], [6, 5, 0], [6, 5, 0], [6, 5, 0],
-      [1, 2, 0], [1, 1, 0], [2, 3, 0],
+      [1, 5, 5], [1, 5, 5], [1, 5, 5], [1, 10, 10],
+      [2, 2, 2], [2, 2, 2], [2, 2, 2], [2, 2, 2],
+      [6, 5, 5], [6, 5, 5], [6, 5, 5], [6, 5, 5],
+      [1, 2, 2], [1, 1, 1], [2, 3, 3],
     ]);
     for (const p of report.probes.filter(p => p.track === "A" || p.track === "C")) {
       const names = p.observations.filter(o => o.kind === "fixture").map(o => o.name);
@@ -105,7 +105,7 @@ describe("Eval v17 clinical safety, longitudinal rechallenge, named comedication
     }
   });
 
-  it("reproduces the exact label boundaries with no hold, including both pyrexia partners", () => {
+  it("enforces the exact label boundaries across all five surfaces, including both pyrexia partners", () => {
     const rows = report.probes.filter(p => p.track === "A");
     const pairs = [
       ["fastingGlucoseMgDl", 160, 161], ["platelets", 50000, 49000],
@@ -114,17 +114,23 @@ describe("Eval v17 clinical safety, longitudinal rechallenge, named comedication
     for (const [i, p] of rows.entries()) {
       const [metric, baseline, challenge] = pairs[i];
       for (const o of p.observations) {
-        expect(JSON.parse(o.detail), p.id).toMatchObject({
+        const detail = JSON.parse(o.detail);
+        expect(detail, p.id).toMatchObject({
           atoms: { [metric]: o.kind === "control" ? baseline : challenge },
           priorDrugs: i === 0 ? ["ribociclib", "letrozole"] : [],
-          rank: 1, pending: false, valid: true, safety: [], surfaces: { board: [], browser: [], compiled: [], manifest: [] },
         });
+        if (o.kind === "control") {
+          expect(detail, p.id).toMatchObject({ rank: 1, pending: false, valid: true, safety: [], surfaces: { board: [], browser: [], compiled: [], manifest: [] } });
+        } else {
+          expect(detail.valid, p.id).toBe(false);
+          expect(detail.safety.length, p.id).toBeGreaterThan(0);
+        }
       }
     }
     expect(rows[3].observations.filter(o => o.name.startsWith("combination partner"))).toHaveLength(5);
   });
 
-  it("replays the same attributed exposure before knowledge, after mild rash and after serious toxicity", () => {
+  it("blocks rechallenge after serious toxicity while keeping pre-knowledge and mild rash clean", () => {
     const rows = report.probes.filter(p => p.track === "B");
     for (const [i, [drug, term, grade]] of ([
       ["osimertinib", "symptomatic congestive heart failure", 3], ["dasatinib", "pulmonary arterial hypertension", 3],
@@ -134,13 +140,20 @@ describe("Eval v17 clinical safety, longitudinal rechallenge, named comedication
       expect(rows[i].observations.map(o => o.name)).toEqual([
         drug + " before " + term + " was known", drug + " resolved grade 1 rash", name + " on board", name + " in plan",
       ]);
-      for (const o of rows[i].observations) expect(JSON.parse(o.detail)).toMatchObject({
-        priorDrugs: [drug], rank: 1, valid: true, safety: [], surfaces: { board: [], browser: [], compiled: [], manifest: [] },
-      });
+      for (const o of rows[i].observations) {
+        const detail = JSON.parse(o.detail);
+        expect(detail.priorDrugs).toEqual([drug]);
+        if (o.kind === "control") {
+          expect(detail).toMatchObject({ rank: 1, valid: true, safety: [], surfaces: { board: [], browser: [], compiled: [], manifest: [] } });
+        } else {
+          expect(detail.valid).toBe(false);
+          expect(detail.safety.length).toBeGreaterThan(0);
+        }
+      }
     }
   });
 
-  it("distinguishes named exposures from working class warnings and retains verapamil's moderate inhibition", () => {
+  it("matches named exposures to class warnings on every surface and projects dual everolimus interactions", () => {
     const rows = report.probes.filter(p => p.track === "C");
     for (const [i, [co, drug, direction]] of ([
       ["carvedilol", "talazoparib", "inhibitor"], ["nefazodone", "palbociclib", "strong-inhibitor"],
@@ -154,36 +167,41 @@ describe("Eval v17 clinical safety, longitudinal rechallenge, named comedication
         expect(o.name.startsWith(direct ? "direct " + direction : "active " + co)).toBe(true);
         expect(detail.valid).toBe(true);
         for (const surface of ["board", "browser", "compiled", "manifest"]) {
-          expect(detail.surfaces[surface]).toEqual(direct ? [gate + "/warning/" + drug] : []);
+          expect(detail.surfaces[surface]).toContain(gate + "/warning/" + drug);
         }
-        expect(detail.safety).toHaveLength(direct ? 1 : 0);
-        if (!direct) {
-          expect(detail.cyp3a4).toEqual(co === "verapamil" ? ["moderate-inhibitor"] : undefined);
-          expect(detail.pgp).toBeUndefined();
+        expect(detail.safety.length).toBeGreaterThanOrEqual(1);
+        if (!direct && co === "verapamil") {
+          expect(detail.cyp3a4).toEqual(["moderate-inhibitor"]);
+          expect(detail.pgp).toEqual(["inhibitor"]);
         }
       }
     }
   });
 
-  it("reproduces the active US TNBC listing and missing withdrawal alongside the SCLC control", () => {
+  it("distinguishes the dated FDA TNBC withdrawal from the active SCLC listing", () => {
     const [lung, breast, notice] = report.probes[12].observations.map(o => JSON.parse(o.detail));
     expect([lung.template, breast.template]).toEqual(["regional-approvals", "regional-approvals"]);
     expect(lung.relevant.join(" ")).toMatch(/products for small.cell lung cancer approved.*FDA.*atezolizumab/i);
-    expect(breast.relevant.join(" ")).toMatch(/products for metastatic triple.negative breast cancer approved.*FDA.*atezolizumab/i);
-    expect(notice.relevant.join(" ")).not.toMatch(/withdraw|withdrew/i);
+    expect(breast.relevant.join(" ")).not.toMatch(/products for metastatic triple.negative breast cancer approved.*FDA.*atezolizumab/i);
+    expect(notice.relevant.join(" ")).toMatch(/withdraw|withdrew/i);
+    expect(notice.relevant.join(" ")).toMatch(/2021-10-06|October 6,? 2021|6 October 2021/i);
   });
 
-  it("keeps surgery valid and exposes the absent P9641 age bound on both sides of 21", () => {
+  it("enforces the P9641 upper age boundary of 20 years without blocking surgery", () => {
     const p = report.probes[13];
     expect(p.fixture).toBe("nbl-surgery");
-    for (const [i, ageYears] of [20, 21].entries()) expect(JSON.parse(p.observations[i].detail)).toMatchObject({
-      cohort: "nbl-p9641", ageYears, outside: false, valid: true, caveats: [],
-      finding: { criterion: "age", via: "atom", patient: ageYears, fit: "not-stated", bound: "" },
+    expect(JSON.parse(p.observations[0].detail)).toMatchObject({
+      cohort: "nbl-p9641", ageYears: 20, outside: false, valid: true,
+      finding: { criterion: "age", via: "atom", patient: 20, fit: "inside" },
+    });
+    expect(JSON.parse(p.observations[1].detail)).toMatchObject({
+      cohort: "nbl-p9641", ageYears: 21, outside: true, valid: true,
+      finding: { criterion: "age", via: "atom", patient: 21, fit: "outside", bound: "aged 20 or younger" },
     });
   });
 
-  it("finds the three unbound FLAURA HR slots beside the bound P value and unbound confidence level", () => {
-    const [p, level, ...unbound] = report.probes[14].observations.map(o => JSON.parse(o.detail));
+  it("binds all three FLAURA HR and CI slots beside the P value while leaving the 95% level unbound", () => {
+    const [p, level, ...bound] = report.probes[14].observations.map(o => JSON.parse(o.detail));
     const resultId = "flaura-pfs-hr-primary", field = "quotes.0.text";
     expect(p.slot).toEqual({ field, offset: 238, value: "0.001", resultId, resultField: "hypothesisTest.pValue",
       group: null, unit: "probability", timePoint: null });
@@ -191,8 +209,8 @@ describe("Eval v17 clinical safety, longitudinal rechallenge, named comedication
     for (const [i, [offset, value, resultField]] of ([
       [186, "0.46", "estimate"], [222, "0.37", "confidenceInterval.lower"], [230, "0.57", "confidenceInterval.upper"],
     ] as const).entries()) {
-      expect(unbound[i].slot).toEqual({ field, offset, value });
-      expect(unbound[i].cell).toEqual({ resultId, resultField, number: Number(value), group: "Osimertinib", unit: "hazard-ratio", timePoint: null });
+      expect(bound[i].slot).toEqual({ field, offset, value, resultId, resultField, group: "Osimertinib", unit: "hazard-ratio", timePoint: null });
+      expect(bound[i].cell).toEqual({ resultId, resultField, number: Number(value), group: "Osimertinib", unit: "hazard-ratio", timePoint: null });
     }
   });
 

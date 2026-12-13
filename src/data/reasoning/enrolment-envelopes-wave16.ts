@@ -34,6 +34,23 @@ const ascentProtocol = {
 
 export const enrolmentEnvelopesWave16: Wave16Envelope[] = [
   {
+    cohortId: "cup-enrolled",
+    nctId: "NCT03498521",
+    ageMin: 18,
+    ecogMax: 1,
+    cns: "excluded",
+    enrolled: {},
+    notes: { cns: "The protocol also excluded a history or known presence of leptomeningeal disease." },
+    unverified: { lvefMin: "The registry excludes significant cardiovascular disease without stating an ejection fraction threshold." },
+    sources: [
+      registry("NCT03498521", "inclusion", ["ageMin"], "18 Years", "minimum age field"),
+      registry("NCT03498521", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1"),
+      registry("NCT03498521", "exclusion", ["cns"], "Known presence of brain or spinal cord metastasis (including metastases that have been irradiated only)"),
+      registry("NCT03498521", "exclusion", ["notes.cns"], "History or known presence of leptomeningeal disease"),
+      registry("NCT03498521", "exclusion", ["unverified.lvefMin"], "Significant cardiovascular disease"),
+    ],
+  },
+  {
     cohortId: "cm214-itt",
     nctId: "NCT02231749",
     ageMin: 18,

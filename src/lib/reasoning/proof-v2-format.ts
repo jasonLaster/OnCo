@@ -159,6 +159,28 @@ function labelledArm(before: string, cells: ResultCell[]): string | undefined {
   return arm;
 }
 
+// In "X (rate; confidence interval) of Y patients" the parenthesis qualifies X.
+// Bind the two counts together, never across results, arms or analysis units.
+function patientCounts(text: string, cells: ResultCell[]) {
+  // Null reserves both offsets when the quote lacks a unique matching pair.
+  const counts = new Map<number, ResultCell | null>();
+  if (!cells.length) return counts;
+  const phrase = /(?<![\w.·])(\d+(?:,\d{3})*)(\s+(?:\([^()]*\)\s+)?of\s+)(\d+(?:,\d{3})*)\s+patients?\b/gi;
+  for (const m of text.matchAll(phrase)) {
+    const numeratorOffset = m.index!, denominatorOffset = numeratorOffset + m[1].length + m[2].length;
+    const arm = labelledArm(text.slice(0, numeratorOffset), cells);
+    const numerator = Number(m[1].replaceAll(",", "")), denominator = Number(m[3].replaceAll(",", ""));
+    const pairs = cells.filter(c => c.number === numerator && c.unit === "patients" &&
+      cellRole(c) === "numerator" && (!arm || c.group === arm)).flatMap(n =>
+      cells.filter(d => d.number === denominator && d.unit === n.unit && d.resultId === n.resultId &&
+        d.group === n.group && d.resultField === n.resultField.replace(/numerator$/, "denominator"))
+        .map(d => ({ n, d })));
+    counts.set(numeratorOffset, pairs.length === 1 ? pairs[0].n : null);
+    counts.set(denominatorOffset, pairs.length === 1 ? pairs[0].d : null);
+  }
+  return counts;
+}
+
 /**
  * A receipt covers one card's text and its position among the witness's results. Sibling text belongs to
  * sibling receipts. Preserve numeric spelling, units and position, including repeated values and denominators.
@@ -180,18 +202,20 @@ export function projectRendering({ card, caveats, quoteCells }: Replay, cardIds:
   const slotBindings = fields.flatMap(([field, text]) => {
     const quote = /^quotes\.(\d+)\.text$/.exec(field);
     const cells = quote ? quoteCells[Number(quote[1])] : [];
+    const counts = patientCounts(text, cells);
     // Keep leading decimal points (P=.66) and typographical decimal dots (0·66)
     // in the slot so the verifier never sees an integer fragment of a decimal.
     const tokens = [...text.matchAll(/(?:\d+(?:[.,·]\d+)*|[.·]\d+)%?/g)].map(m => {
       const slot = { field, offset: m.index!, value: m[0] };
-      const role = printedRole(text.slice(0, slot.offset), slot.value, text.slice(slot.offset + slot.value.length));
+      const count = counts.get(slot.offset);
+      const role = count ? cellRole(count) : printedRole(text.slice(0, slot.offset), slot.value, text.slice(slot.offset + slot.value.length));
       const printed = Number(slot.value.replace(/%$/, "").replace(/·/g, ".").replace(/,(?=\d{3}\b)/g, ""));
-      return { slot, role, printed };
+      return { slot, role, printed, count };
     });
-    return tokens.map(({ slot, role, printed }) => {
-      if (!role || !cells.length || tokens.some(t => t.slot !== slot && t.role === role && t.printed === printed)) return slot;
+    return tokens.map(({ slot, role, printed, count }) => {
+      if (count === null || !role || !cells.length || tokens.some(t => t.slot !== slot && t.role === role && t.printed === printed)) return slot;
       const arm = labelledArm(text.slice(0, slot.offset), cells);
-      const matches = cells.filter(c => c.number === printed && cellRole(c) === role && (!arm || c.group === arm));
+      const matches = count ? [count] : cells.filter(c => c.number === printed && cellRole(c) === role && (!arm || c.group === arm));
       if (matches.length !== 1) return slot;
       const { resultId, resultField, group, unit, timePoint } = matches[0];
       return { ...slot, resultId, resultField, group, unit, timePoint };

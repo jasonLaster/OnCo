@@ -445,6 +445,28 @@ describe("the corpus", () => {
   let g: ArgumentGraph;
   beforeAll(() => { g = argumentGraph(); }, 300_000);
 
+  it("carries CUPISCO's enrolment limit through randomisation to the guided treatment option", () => {
+    const model = decisionModels.find(m => m.id === "cup-treatment-decision")!;
+    const option = model.options.find(o => o.id === "cup-guided")!;
+    const patient = optionSituations(option)[0];
+    const envelope = resolveCohortEnvelope(envelopeGraph(g), "cup-randomised");
+    expect(envelope).toMatchObject({ from: "cup-enrolled", inherited: true, envelope: { ecogMax: 1, ageMin: 18, cns: "excluded" } });
+    expect(envelopeNumberGrounding(envelope.envelope!)).toEqual([]);
+    for (const ecogScore of [0, 1, 2, 3]) {
+      const board = compareOptionsForBoard(g, model, patient, { atoms: { ecogScore } });
+      const row = board.options.find(o => o.id === option.id)!;
+      const outside = ecogScore > 1;
+      const cohort = row.enrolment!.cohorts.find(c => c.cohort === "cup-enrolled")!;
+      expect(cohort.findings.find(f => f.criterion === "ecog")).toMatchObject({
+        via: "atom", patient: ecogScore, fit: outside ? "outside" : "inside", bound: "ECOG performance status 0 to 1",
+      });
+      expect(row.enrolment!.fit === "outside").toBe(outside);
+      expect(board.outsideEnrolment.includes(option.id)).toBe(outside);
+      const caveats = row.caveats.filter(c => c.dimension === "performanceStatus");
+      expect(caveats).toEqual(outside ? [expect.objectContaining({ kind: "enrolment-outside", cohorts: expect.arrayContaining(["cup-enrolled"]) })] : []);
+    }
+  });
+
   it("avoids a spurious under-70 caveat on the 29 adult boards from Wave 17I", () => {
     const eg = envelopeGraph(g);
     const adult = new Set(enrolmentEnvelopesWave16.filter(e => e.ageMin === 18 && (e.ageMax ?? Infinity) >= 70).map(e => e.cohortId));

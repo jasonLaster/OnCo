@@ -71,6 +71,12 @@ export const RegulatoryRecordSchema = z.strictObject({
 export type RegulatoryRecord = z.infer<typeof RegulatoryRecordSchema>;
 export type RegulatoryRecordInput = z.input<typeof RegulatoryRecordSchema>;
 
+// The registry audits all quotations of this document together. Ask scopes each row separately.
+const FDA_WITHDRAWAL_TABLE_IMPACT = {
+  affectedClaims: ["iml-fda-ibrutinib-mzl-withdrawal", "iml-fda-ibrutinib-withdrawal-date", "sclc-us-relapse-withdrawn", "tcl-reg-fda-romidepsin-ptcl-withdrawn"],
+  affectedToolCards: ["sclc-treatment-decision#sclc-lurbinectedin-relapse-evidence", "t-cell-lymphoma-decision#tcl-romidepsin"],
+};
+
 const NG101_CLAIMS = [
   "bsurg-arm-info", "bsurg-clear", "bsurg-delay", "bsurg-discuss", "bsurg-further", "bsurg-implant", "bsurg-margin",
   "bsurg-margin-change", "bsurg-omit", "bsurg-omit-rates", "bsurg-pmrt", "bsurg-pmrt-low", "bsurg-reconstruct",
@@ -311,8 +317,8 @@ const RECORDS: RegulatoryRecordInput[] = [
     url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e08fe23-d70e-424c-bc51-1222e320f902",
     summary: "BRUKINSA label as quoted for chronic lymphocytic leukaemia or small lymphocytic lymphoma: the label's effective date is 4 September 2026. The label also names Waldenström's macroglobulinaemia.",
     affectedClaims: ["cll-us-label-zanubrutinib", "wm-reg-us-zanubrutinib", "pcnsl-reg-us-zanubrutinib"], affectedToolCards: ["cll-treatment-decision#cll-zanubrutinib-first-line", "cll-treatment-decision#cll-zanubrutinib-relapsed"] },
-  { id: "fda-imbruvica-label-2025-10-21", authority: "FDA", identifier: "Imbruvica (ibrutinib) US prescribing information, DailyMed set id 0dfd0279-ff17-4ea9-89be-9803c71bab44", status: "active-label", effectiveDate: "2025-10-21", checkedOn: "2026-12-12",
-    url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0dfd0279-ff17-4ea9-89be-9803c71bab44",
+  { id: "fda-imbruvica-label-2025-10-21", ...ASK_INDICATIONS["fda-imbruvica-label-2025-10-21"].decision,
+    identifier: "Imbruvica (ibrutinib) US prescribing information, DailyMed set id 0dfd0279-ff17-4ea9-89be-9803c71bab44", checkedOn: "2026-12-12",
     summary: "IMBRUVICA label as quoted for chronic lymphocytic leukaemia or small lymphocytic lymphoma, and for the form with 17p deletion. The full text of the label read here names no combination with venetoclax. The label's effective date is 21 October 2025. It also names Waldenström's macroglobulinaemia, alone or with rituximab.",
     affectedClaims: ["cll-us-label-ibrutinib", "wm-reg-us-ibrutinib", "wm-reg-us-ibrutinib-rituximab", "pcnsl-reg-us-ibrutinib"], affectedToolCards: ["cll-treatment-decision#cll-ibrutinib-continuous", "cll-treatment-decision#cll-ibrutinib-venetoclax"] },
   { id: "fda-imfinzi-label-2026-11-13", authority: "FDA", identifier: "Imfinzi (durvalumab) US prescribing information, DailyMed set id 8baba4ea-2855-42fa-9bd9-5a7548d4cec3", status: "active-label", effectiveDate: "2026-11-13", checkedOn: "2026-12-12",
@@ -433,7 +439,7 @@ const RECORDS: RegulatoryRecordInput[] = [
     affectedClaims: ["sclc-us-label-maintenance"], affectedToolCards: [] },
   { id: "fda-zepzelca-relapse-withdrawn-2026-09-30", ...ASK_INDICATIONS["fda-zepzelca-relapse-withdrawn-2026-09-30"].decision,
     identifier: "Zepzelca, post-platinum metastatic SCLC", checkedOn: "2026-12-12",
-    affectedClaims: ["iml-fda-ibrutinib-withdrawal-date", "sclc-us-relapse-withdrawn", "tcl-reg-fda-romidepsin-ptcl-withdrawn"], affectedToolCards: ["sclc-treatment-decision#sclc-lurbinectedin-relapse-evidence", "t-cell-lymphoma-decision#tcl-romidepsin"] },
+    ...FDA_WITHDRAWAL_TABLE_IMPACT },
   { id: "ema-braftovi-epar", authority: "EMA", identifier: "Braftovi, EPAR", status: "active-label", note: "The EPAR does not date this indication separately.", checkedOn: "2026-12-11",
     url: "https://www.ema.europa.eu/en/medicines/human/EPAR/braftovi",
     summary: "The EU indication in adults with BRAF V600E metastatic disease includes encorafenib and cetuximab with FOLFOX first line and the pair after prior systemic therapy.",
@@ -631,7 +637,10 @@ const RECORDS: RegulatoryRecordInput[] = [
   { id: "fda-ibrutinib-2023-05-18", ...ASK_INDICATIONS["fda-ibrutinib-2023-05-18"].decision,
     identifier: "Imbruvica, prior therapy for mantle cell lymphoma", checkedOn: "2026-12-12",
     note: "The FDA table uses the earlier of label change and legal withdrawal. SHINE studied previously untreated patients. The Federal Register notice took effect on 18 December 2023 (2023-27662).",
-    affectedClaims: ["iml-fda-ibrutinib-withdrawal-date", "sclc-us-relapse-withdrawn", "tcl-reg-fda-romidepsin-ptcl-withdrawn"], affectedToolCards: ["sclc-treatment-decision#sclc-lurbinectedin-relapse-evidence", "t-cell-lymphoma-decision#tcl-romidepsin"] },
+    ...FDA_WITHDRAWAL_TABLE_IMPACT },
+  { id: "fda-ibrutinib-mzl-2023-05-18", ...ASK_INDICATIONS["fda-ibrutinib-mzl-2023-05-18"].decision,
+    identifier: "Imbruvica, marginal zone lymphoma after anti-CD20 therapy", checkedOn: "2026-12-12",
+    ...FDA_WITHDRAWAL_TABLE_IMPACT },
   { id: "ema-imbruvica-mcl-ii-0092", authority: "EMA", identifier: "Imbruvica, EPAR variation II/0092", status: "active-label", effectiveDate: "2025-07-18", checkedOn: "2026-12-11",
     url: "https://www.ema.europa.eu/en/documents/procedural-steps-after/imbruvica-epar-procedural-steps-taken-scientific-information-after-authorisation-archive_en.pdf",
     summary: "The EU approved an ibrutinib regimen studied in TRIANGLE for transplant-eligible adults with untreated mantle cell lymphoma. Ibrutinib with R-CHOP alternates with R-DHAP without ibrutinib, followed by ibrutinib alone.",
@@ -1435,7 +1444,7 @@ const RECORDS: RegulatoryRecordInput[] = [
     affectedClaims: ["tcl-reg-us-romidepsin-ctcl", "tcl-reg-us-romidepsin-ptcl-removed"], affectedToolCards: [] },
   { id: "fda-romidepsin-ptcl-withdrawn-2021-07-30", ...ASK_INDICATIONS["fda-romidepsin-ptcl-withdrawn-2021-07-30"].decision,
     identifier: "Istodax, peripheral T-cell lymphoma accelerated approval", checkedOn: "2026-12-12",
-    affectedClaims: ["iml-fda-ibrutinib-withdrawal-date", "sclc-us-relapse-withdrawn", "tcl-reg-fda-romidepsin-ptcl-withdrawn"], affectedToolCards: ["sclc-treatment-decision#sclc-lurbinectedin-relapse-evidence", "t-cell-lymphoma-decision#tcl-romidepsin"] },
+    ...FDA_WITHDRAWAL_TABLE_IMPACT },
   { id: "ema-istodax-refusal-2013-02-12", authority: "EMA", identifier: "Istodax, EPAR (refused)", status: "not-recommended", effectiveDate: "2013-02-12", checkedOn: "2026-12-12",
     url: "https://www.ema.europa.eu/en/medicines/human/EPAR/istodax",
     summary: "The EU refused marketing authorisation for romidepsin for peripheral T-cell lymphoma on 12 February 2013, after the CHMP confirmed its negative opinion on re-examination.",
@@ -2258,9 +2267,8 @@ const RECORDS: RegulatoryRecordInput[] = [
     summary: "EU idecabtagene vicleucel covers adults with relapsed and refractory multiple myeloma after at least two therapies including an immunomodulatory drug, a proteasome inhibitor and an anti-CD38 antibody, with progression on the last therapy.",
     note: "The date is the initial EU marketing authorisation. The current indication may reflect a later change.",
     affectedClaims: ["mm-reg-eu-ide-cel"], affectedToolCards: [] },
-  { id: "fda-blenrep-label-2025-10-23", authority: "FDA", identifier: "BLENREP US prescribing information, DailyMed set id aef7c34c-fef8-407c-99c0-a68aded53c60", status: "active-label", effectiveDate: "2025-10-23", checkedOn: "2026-12-12",
-    url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aef7c34c-fef8-407c-99c0-a68aded53c60",
-    summary: "The US label covers belantamab mafodotin with bortezomib and dexamethasone for adults with relapsed or refractory multiple myeloma after at least two lines including a proteasome inhibitor and an immunomodulatory drug.",
+  { id: "fda-blenrep-label-2025-10-23", ...ASK_INDICATIONS["fda-blenrep-label-2025-10-23"].decision,
+    identifier: "BLENREP US prescribing information, DailyMed set id aef7c34c-fef8-407c-99c0-a68aded53c60", checkedOn: "2026-12-12",
     affectedClaims: ["mm-reg-us-belantamab-vd"], affectedToolCards: [] },
   { id: "ema-blenrep-epar", authority: "EMA", identifier: "Blenrep, EPAR", status: "active-label", effectiveDate: "2025-07-23", checkedOn: "2026-12-12",
     url: "https://www.ema.europa.eu/en/medicines/human/EPAR/blenrep",
@@ -3083,6 +3091,8 @@ export const REGULATORY_CLAIMS: Partial<Record<string, ClaimInput[]>> = {
       "Treatment with brexucabtagene autoleucel is recommended for use within the Cancer Drugs Fund as an option for relapsed or refractory mantle cell lymphoma in adults who have previously had a Bruton's tyrosine kinase (BTK) inhibitor. It is only recommended if the conditions in the managed access agreement for brexucabtagene autoleucel treatment are followed."),
     practice("fda-ibrutinib-2023-05-18", "iml-fda-ibrutinib-withdrawal-date", "mantle-cell-lymphoma", ["ibrutinib"],
       "Imbruvica (ibrutinib) Adult patients with mantle cell lymphoma (MCL) who have received at least one prior therapy 11/13/2013 5/18/2023"),
+    practice("fda-ibrutinib-mzl-2023-05-18", "iml-fda-ibrutinib-mzl-withdrawal", "marginal-zone-lymphoma", ["ibrutinib"],
+      "Imbruvica (ibrutinib) Adult patients with marginal zone lymphoma (MZL) who require systemic therapy and have received at least one prior anti-CD20-based therapy 1/18/2017 5/18/2023"),
     practice("ema-imbruvica-mcl-ii-0092", "iml-ema-ibrutinib-access", "mantle-cell-lymphoma", ["ibrutinib"],
       "(R-CHOP) alternating with R-DHAP without IMBRUVICA, followed by Imbruvica monotherapy"),
     practice("nice-ta502-2018-01-31", "iml-nice-ta502-access", "mantle-cell-lymphoma", ["ibrutinib"],

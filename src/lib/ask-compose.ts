@@ -711,12 +711,13 @@ function decisionsFor(cancer: string, region: Region) {
   return indications.filter(x => x.cancer === cancer && regionCode(x.decision.authority) === region);
 }
 
-function citeDecision(c: Ctx, row: typeof indications[number]) {
-  const { authority, effectiveDate, summary, url } = row.decision;
+function citeDecision(c: Ctx, row: typeof indications[number], clarification?: string) {
+  const { authority, effectiveDate, url } = row.decision;
+  const summary = "indication" in row ? row.indication : row.decision.summary;
   const drug = c.lookup(row.drug);
   if (!drug) return;
   const label = `${authority} record for ${drug.name} (${effectiveDate})`;
-  c.b.add(entrySource(drug), `${label}. ${summary}`, "regulatory claims");
+  c.b.add(entrySource(drug), [label + ".", summary, clarification].filter(Boolean).join(" "), "regulatory claims");
   c.readMore.push({ label, href: url });
 }
 
@@ -725,11 +726,19 @@ function tScopedApproval(c: Ctx, r: AskEntityRecord): boolean {
   const region = regionFromQuestion(c.question) ?? c.region;
   if (!region) return false;
   const named = [r, ...c.secondary].map(x => x.entity);
-  const drugs = named.filter(e => e.kind === "drug");
+  const drugs = named.filter(e => e.kind === "drug").map(e => e.id);
   const cancers = named.filter(e => e.kind === "cancer");
-  if (drugs.length !== 1 || cancers.length !== 1) return false;
+  if (cancers.length !== 1) return false;
   for (const row of decisionsFor(cancers[0].id, region)) {
-    if (row.drug === drugs[0].id) citeDecision(c, row);
+    if (!drugs.includes(row.drug)) continue;
+    if (drugs.length === 1) {
+      citeDecision(c, row);
+      continue;
+    }
+    // A combination question can only use a decision that accounts for all named drugs.
+    if (!("partners" in row)) continue;
+    const known = new Set<string>([row.drug, ...row.partners, row.alternative.drug]);
+    if (drugs.every(id => known.has(id))) citeDecision(c, row, drugs.includes(row.alternative.drug) ? row.alternative.text : undefined);
   }
   return c.b.sentences.length > 0;
 }

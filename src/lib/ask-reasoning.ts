@@ -221,11 +221,32 @@ export const ASK_INDICATIONS = {
       url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=632bb50c-3bcb-4c85-9056-fc33410550ae",
       summary: "The US label retains maintenance with atezolizumab for adults with extensive-stage disease without progression after induction with atezolizumab, carboplatin and etoposide." },
   },
+  "fda-imbruvica-label-2025-10-21": {
+    drug: "ibrutinib", cancer: "cll",
+    // The full label summary also covers Waldenström's and a separate combination question.
+    indication: "Ibrutinib is FDA approved for adults with chronic lymphocytic leukaemia (CLL) or small lymphocytic lymphoma (SLL), including those with a 17p deletion.",
+    decision: { authority: "FDA", status: "active-label", effectiveDate: "2025-10-21",
+      url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0dfd0279-ff17-4ea9-89be-9803c71bab44" },
+  },
   "fda-ibrutinib-2023-05-18": {
     drug: "ibrutinib", cancer: "mantle-cell-lymphoma",
     decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2023-05-18",
       url: "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
       summary: "The FDA lists the withdrawal of the accelerated ibrutinib indication for previously treated mantle cell lymphoma. This indication did not cover first-line treatment." },
+  },
+  "fda-ibrutinib-mzl-2023-05-18": {
+    drug: "ibrutinib", cancer: "marginal-zone-lymphoma",
+    decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2023-05-18",
+      url: "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+      summary: "The FDA lists the withdrawal of accelerated approval for ibrutinib in marginal zone lymphoma. It covered adults who needed systemic therapy and had received at least one prior anti-CD20 treatment." },
+  },
+  "fda-blenrep-label-2025-10-23": {
+    drug: "belantamab-mafodotin", cancer: "multiple-myeloma",
+    partners: ["bortezomib", "dexamethasone"],
+    alternative: { drug: "pomalidomide", text: "This US approval does not cover belantamab mafodotin with pomalidomide and dexamethasone." },
+    decision: { authority: "FDA", status: "active-label", effectiveDate: "2025-10-23",
+      url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aef7c34c-fef8-407c-99c0-a68aded53c60",
+      summary: "The US label covers belantamab mafodotin with bortezomib and dexamethasone for adults with relapsed or refractory multiple myeloma after at least two lines including a proteasome inhibitor and an immunomodulatory drug." },
   },
   "ema-vorinostat-msd-withdrawn-2009-02-13": {
     drug: "vorinostat", cancer: "cutaneous-t-cell-lymphoma",

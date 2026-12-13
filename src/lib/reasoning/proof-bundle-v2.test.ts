@@ -15,6 +15,26 @@ function slots(text: string, cells: ResultCell[]): Rendering["slotBindings"] {
 }
 
 describe("semantic roles in proof v2 quote slots", () => {
+  it.each(["39 (41%; 95% CI 30·7-51·1) of 96 patients", "39 of 96 patients"])("binds the two patient counts in %s at their rendered offsets", text => {
+    const counts = [cell(39, "groups.0.numerator", "patients"), cell(96, "groups.0.denominator", "patients")];
+    const rows = slots(text, counts.map(c => ({ ...c, resultId: "nmibc-pembro" })));
+    expect(rows.filter(s => s.resultId)).toMatchObject([
+      { field: "quotes.0.text", offset: 1, value: "39", resultId: "nmibc-pembro", resultField: "groups.0.numerator", unit: "patients" },
+      { field: "quotes.0.text", offset: 1 + text.indexOf("96"), value: "96", resultId: "nmibc-pembro", resultField: "groups.0.denominator", unit: "patients" },
+    ]);
+  });
+
+  it("keeps a patient fraction positional when its counts would cross arms, results or units", () => {
+    const n = cell(7, "groups.0.numerator", "patients");
+    const d = cell(12, "groups.0.denominator", "patients");
+    for (const other of [cell(12, "groups.1.denominator", "patients", "B"), { ...d, unit: "lesions" }, { ...d, resultId: "other" }]) {
+      expect(slots("7 (58%) of 12 patients", [n, other]).map(s => s.resultId)).toEqual([undefined, undefined, undefined]);
+    }
+    const both = [n, d, cell(7, "groups.1.numerator", "patients", "B"), cell(12, "groups.1.denominator", "patients", "B")];
+    expect(slots("7 of 12 patients", both).map(s => s.resultId)).toEqual([undefined, undefined]);
+    expect(slots("B: 7 of 12 patients", both).map(s => s.resultField)).toEqual(["groups.1.numerator", "groups.1.denominator"]);
+  });
+
   it("keeps unsupported patient counts and follow-up positional alongside the other arm's percentage", () => {
     const rows = slots("18 given combination therapy, 18 patients, follow-up of 18 months, 18%", [
       cell(18, "groups.1.percent", "%", "B"), cell(18, "groups.1.median", "months", "B"),

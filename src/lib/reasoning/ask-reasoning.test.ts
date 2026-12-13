@@ -30,6 +30,32 @@ describe("indication-level approval answers", () => {
     expect(lung.sentences.some(s => /pralsetinib/i.test(s.text) && /approved|full approval/i.test(s.text))).toBe(true);
   });
 
+  it("distinguishes the US belantamab regimen from the pomalidomide combination", async () => {
+    for (const partner of ["pomalidomide", "bortezomib"]) {
+      const answer = await askHarness().ask(`Is belantamab mafodotin approved in the US for multiple myeloma with ${partner} and dexamethasone?`);
+      const lines = answer.sentences.map(s => s.text);
+      expect(lines).toEqual([expect.stringMatching(/FDA.*2025-10-23.*belantamab mafodotin with bortezomib and dexamethasone.*at least two lines.*proteasome inhibitor.*immunomodulatory drug/i)]);
+      expect(lines[0]).not.toMatch(/products for .*myeloma.*approved/i);
+      if (partner === "pomalidomide") expect(lines[0]).toContain("does not cover belantamab mafodotin with pomalidomide and dexamethasone");
+      else expect(lines[0]).not.toContain("pomalidomide");
+    }
+  });
+
+  it("excludes ibrutinib for both withdrawn US lymphoma indications while retaining CLL", async () => {
+    const { ask, index, load } = askHarness();
+    const lookup = (id: string) => index.entries.find(e => e.id === id);
+    for (const cancer of ["marginal-zone-lymphoma", "mantle-cell-lymphoma"]) {
+      expect(regionDrugs(load(cancer)!, lookup, "US").map(d => d.id)).not.toContain("ibrutinib");
+      const name = cancer.replaceAll("-", " ");
+      const answer = await ask(`Is ibrutinib approved in the US for ${name}?`);
+      expect(answer.sentences.map(s => s.text)).toEqual([expect.stringMatching(new RegExp("FDA.*2023-05-18.*withdrawal.*ibrutinib.*" + name, "i"))]);
+      expect(answer.readMore.some(x => x.href.endsWith("/withdrawn-cancer-accelerated-approvals"))).toBe(true);
+    }
+    const cll = await ask("Is ibrutinib approved in the US for CLL?");
+    expect(cll.sentences.map(s => s.text)).toEqual([expect.stringMatching(/ibrutinib.*FDA approved.*chronic lymphocytic leukaemia/i)]);
+    expect(cll.sentences[0].text).not.toMatch(/withdraw|mantle cell|marginal zone|2013/i);
+  });
+
   it("filters the regional list and handles drug-first questions with shared FDA source URLs", () => {
     const { index, load } = askHarness();
     const lookup = (id: string) => index.entries.find(e => e.id === id);

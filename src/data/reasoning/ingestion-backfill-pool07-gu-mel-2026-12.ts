@@ -133,7 +133,8 @@ dual(os, subgroup, ["st-abi-enza-os"],
 abi(ae, rate, ["st-abi-ae", "st-abi-ae-hypertension"],
   "Grade 3 or worse events affected 37% with added abiraterone and prednisolone versus 29% with standard care. Grade 3 hypertension was also more frequent.", toxicity);
 dual(ae, rate, ["st-abi-enza-ae", "st-abi-enza-ae-hypertension"],
-  "Grade 3 or worse events affected 57% with added abiraterone, prednisolone and enzalutamide versus 32% with standard care. Grade 3 hypertension was also more frequent.", toxicity);
+  "Grade 3 or worse events affected 58% with added abiraterone, prednisolone and enzalutamide versus 32% with standard care. Grade 3 hypertension was also more frequent.",
+  toxicity + " The abstract percentage agrees with the counts. The Results section gives a different percentage for the same patients.");
 abi(ae, rate, ["st-abi-fatal"],
   "The abiraterone trial recorded three fatal adverse events with added treatment and none with standard care.", fatal);
 dual(ae, rate, ["st-abi-enza-fatal"],

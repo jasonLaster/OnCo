@@ -16,6 +16,7 @@ function claim(kind: NonNullable<ClaimInput["kind"]>, id: string, situation: Cla
 
 const same = "Both results come from the same randomised patients, so together they count once.";
 const pooled = { cancer: "The figure pools astrocytoma and oligodendroglioma; it is not a figure for this tumour type alone." };
+const primaryCut = { ...pooled, superseded: "The main analysis is shown alongside the update with six more months of follow-up." };
 const interim = { immature: "These estimates come from the second interim analysis." };
 const posthoc = {
   analysis: "Exploratory or after the fact, not the trial's primary analysis.",
@@ -26,11 +27,11 @@ const posthoc = {
 const indigo = s.SUBTYPES.flatMap(({ key, cancer, name }) => [
   claim("effect", `indigo-pfs-${key}`, s.canWait(cancer), "indigo", "progression-free-survival",
     `In INDIGO, which pooled astrocytoma and oligodendroglioma, vorasidenib delayed tumour growth compared with placebo in grade 2 IDH-mutant glioma, including ${name}: median progression-free survival was 27.7 against 11.1 months at the main analysis.`,
-    [line("indigo-pfs-hr", "randomized-comparison", pooled), line("indigo-pfs-median", "randomized-comparison", pooled, same),
+    [line("indigo-pfs-hr", "randomized-comparison", primaryCut), line("indigo-pfs-median", "randomized-comparison", pooled, same),
       line("indigo-update-pfs-hr", "randomized-comparison", pooled, same)]),
   claim("effect", `indigo-ttni-${key}`, s.canWait(cancer), "indigo", "treatment-received",
     `Vorasidenib delayed the next anticancer treatment compared with placebo in grade 2 IDH-mutant glioma, including ${name}, in a pooled trial.`,
-    [line("indigo-ttni-hr", "randomized-comparison", pooled), line("indigo-update-ttni-hr", "randomized-comparison", pooled, same)]),
+    [line("indigo-ttni-hr", "randomized-comparison", primaryCut), line("indigo-update-ttni-hr", "randomized-comparison", pooled, same)]),
   claim("safety", `indigo-adverse-events-${key}`, s.canWait(cancer), "indigo", "adverse-event",
     `In INDIGO, serious (grade 3 or higher) side effects occurred in 22.8% with vorasidenib and 13.5% with placebo. A marked rise in the liver enzyme ALT occurred in 9.6% with vorasidenib. The trial pooled astrocytoma and oligodendroglioma, including ${name}.`,
     [line("indigo-ae-grade3", "rate-description", pooled), line("indigo-alt-grade3", "rate-description", pooled, same)]),

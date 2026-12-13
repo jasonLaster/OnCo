@@ -112,7 +112,7 @@ export function matchesFullTextSpan(text: string, normalizedArticle: string): bo
 
 function classify(source: Span["source"], article: ReturnType<typeof parseArticle>): Status {
   const { location = "", text } = source;
-  const appendix = /\b(?:appendix|appendices|supplements?|supplementa(?:ry|l)|(?:tables?|figures?|figs?\.?)\s+S(?:\d+[a-z]?)?)\b/i;
+  const appendix = /\b(?:appendix|appendices|supplements?|supplementa(?:ry|l)|additional files?|extended data|online[- ](?:only|resources?|data)|web[- ]?(?:appendix|tables?|figures?)|e(?:tables?|figures?|figs?|appendix)(?:\d+[a-z]?)?|(?:tables?|figures?|figs?\.?)\s+(?:S|[SE]\d+[a-z]?))\b/i;
   const figure = /\b(?:figures?|figs?)\b/i;
   // "Results, ... Figure 2" can quote actual prose. A primary figure or
   // appendix locator, however, must not match a coincidental value elsewhere.

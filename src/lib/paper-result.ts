@@ -20,6 +20,8 @@ const source = z.strictObject({
   url: z.httpUrl().optional(),
   /** Set when the cited source prints decimals with a comma, such as 117,88. */
   decimalSeparator: z.literal(",").optional(),
+  /** Verbatim arm headings for a detached table row, with pipes between columns and empty cells preserved. */
+  tableHeader: label.max(700).optional(),
   /** Up to 700 characters of prose; a table row block may run to 4,000 when `location` names the table. */
   text: label.max(4000),
 }).refine(s => s.text.length <= 700 || s.location !== undefined, "Text over 700 characters must name its table in location");
@@ -1419,6 +1421,86 @@ export function numericText(text: string, decimalSeparator?: ","): string {
       w => String(NUMBER_WORDS[w.toLowerCase()]));
 }
 
+/** Scope a figure to the printed column, independently of the order used in groups.
+ * Read only unambiguous headings and leading cell values. A CI bound, another
+ * outcome in the same span or a tied estimate cannot establish a transposition. */
+function exchangedArms(result: PaperResult | PaperResultInput): boolean {
+  if (result.kind !== "observed-proportion" && result.kind !== "reported-percentage" && result.kind !== "landmark-rate") return false;
+  const { source, groups } = result;
+  if (groups.length < 2 || !source.text.includes("|")) return false;
+  const labelKey = (s: string) => s.toLowerCase().replace(/\s*\(\s*n\s*=.*$/, "")
+    .replace(/\b(?:plus|with|alone)\b/g, " ").replace(/\bendocrine therapy\b/g, "et").replace(/[^\p{L}\d]+/gu, " ").trim();
+  const arms = groups.map(g => labelKey(g.group));
+  if (arms.includes("") || new Set(arms).size !== arms.length) return false;
+  const values = groups.map(g => "numerator" in g && g.numerator !== undefined ? g.numerator : "percent" in g ? g.percent : undefined);
+  if (values.some(v => typeof v !== "number") || new Set(values).size !== values.length) return false;
+
+  const rows = source.text.split(/[⏎\n]/);
+  const headings = source.tableHeader ? [source.tableHeader] : [...rows, ...(result.context?.text.split(/[⏎\n]/) ?? [])];
+  const leading = /^(\d+(?:\.\d+)?)(?=\s|%|$|\()/;
+  let exchanged = false;
+  for (const header of headings) {
+    const cells = header.split("|").map(s => s.trim());
+    const columns = cells.map(s => arms.indexOf(labelKey(s)));
+    if (!arms.every((_, i) => columns.includes(i))) continue;
+    // An empty heading following an arm extends it over subcolumns (e.g. any grade, severe).
+    for (let i = 1; i < columns.length; i++) if (!cells[i]) columns[i] = columns[i - 1];
+    const first = columns.findIndex(i => i >= 0);
+    const order = columns.slice(first);
+    for (const row of rows) {
+      if (row === header) continue;
+      const data = numericText(row, source.decimalSeparator).split("|").map(s => Number(leading.exec(s.trim())?.[1]));
+      // A flattened excerpt can contain several rows. Anchor each block after its row label.
+      for (let start = 1; start + order.length <= data.length; start++) {
+        if (!Number.isNaN(data[start - 1])) continue;
+        const owners = values.map(value => order.filter((arm, i) => arm >= 0 && data[start + i] === value));
+        if (owners.some(xs => xs.length !== 1) || new Set(owners.flat()).size !== arms.length) continue;
+        // A second row can contain the same values in reverse. Any matching
+        // row makes this evidence ambiguous, so do not raise a swap alarm.
+        if (owners.every(([arm], i) => arm === i)) return false;
+        exchanged = true;
+      }
+    }
+  }
+  return exchanged;
+}
+
+/** Compare structured qualifiers with the scope of the quoted outcome. Do not
+ * promote a nearby grade in a mixed safety paragraph to an all-grade endpoint. */
+function resultConflicts(result: PaperResult | PaperResultInput): string[] {
+  const conflicts: string[] = [];
+  if (exchangedArms(result)) conflicts.push("groups: values under different arm headings");
+  if ((result.kind === "observed-proportion" || result.kind === "reported-percentage") &&
+    result.endpointType === "safety" && /\badverse events?\b/i.test(result.endpoint)) {
+    const range = /\bgrades?\s*([1-5])\s*(?:or|to|[-–/])\s*([1-5])\b/i;
+    const stated = range.exec(result.source.text);
+    const named = range.exec(result.endpoint);
+    const direct = /^(?:treatment-related )?adverse events?$/i.test(result.endpoint) &&
+      /^(?:maximum )?grades?\s*[1-5]\s*(?:or|to|[-–/])\s*[1-5]\s+(?:treatment-related )?adverse events?\b/i.test(result.source.text);
+    if (stated && (direct || (named && named[1] === stated[1] && named[2] === stated[2])) &&
+      (result.adverseEventGrade?.minimum !== Number(stated[1]) || (result.adverseEventGrade?.maximum ?? 5) !== Number(stated[2]))) {
+      conflicts.push("adverseEventGrade: expected " + stated[0]);
+    }
+  }
+  if ("analysisSet" in result && result.analysisSet && "population" in result) {
+    // A treated subset is incompatible with ITT. It need not tell us which
+    // of safety, per-protocol or as-treated the investigators used.
+    const treated = /\b(?:who (?:received|started|began) (?:study )?treatment|treated participants|patients who received (?:at least )?one dose|per[- ]protocol|safety (?:set|population|cohort))\b/i;
+    if (result.analysisSet === "intention-to-treat" && treated.test(result.population)) {
+      conflicts.push("analysisSet: restricted population labelled intention-to-treat");
+    }
+    // Require an explicit scope, not a passing mention of a sensitivity analysis.
+    const scope = /^(?:in|among|for) (?:the )?(safety|per[- ]protocol|as[- ]treated|intent(?:ion)?[- ]to[- ]treat|ITT) (?:population|set|analysis|cohort)\b/i;
+    for (const span of [result.source.text, result.context?.text]) {
+      const match = span && scope.exec(span);
+      if (!match) continue;
+      const expected = /^i/i.test(match[1]) ? "intention-to-treat" : match[1].toLowerCase().replaceAll(" ", "-");
+      if (expected !== result.analysisSet) conflicts.push("analysisSet: " + match[0]);
+    }
+  }
+  return conflicts;
+}
+
 /** Separate unmatched figures from legacy study descriptors that still need
  * a fuller excerpt before their source can be checked at token boundaries. */
 export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
@@ -1467,7 +1549,7 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
     }
     missing.push(n);
   });
-  return { missing, incompleteContext };
+  return { missing, incompleteContext, conflicts: resultConflicts(result) };
 }
 
 /** Unmatched figures for the corpus gate. See reviewResultNumbers for context gaps. */

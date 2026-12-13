@@ -156,6 +156,10 @@ const dimensions = [
   "vulvarHistology", "vulvarSetting", "vulvarEarlyTumour", "vulvarSentinelNode", "vulvarPriorDrugTreatment",
 ];
 
+// Situations are sparse. Visit only stated keys when screening a branch, retaining
+// the schema allow-list here and the schema order at each public output below.
+const dimensionNames = new Set(dimensions);
+
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */
 const EXHAUSTIVE_DOMAIN_SIZE: Record<string, number> = {
   axillaryNodes: 3,
@@ -176,7 +180,8 @@ function hasAncestor(id: string, ancestor: string, parents?: ReadonlyMap<string,
 /** Mirror normalizeSituation from situation.ts without pulling schema libraries into client bundles. */
 function normalizeLite(s: SituationLite, parents?: ReadonlyMap<string, string>): Record<string, readonly string[] | undefined> {
   const out: Record<string, readonly string[] | undefined> = {};
-  for (const d of dimensions) {
+  for (const d of Object.keys(s)) {
+    if (!dimensionNames.has(d)) continue;
     const v = s[d];
     if (!Array.isArray(v)) continue;
     if (EXHAUSTIVE_DOMAIN_SIZE[d] && v.length >= EXHAUSTIVE_DOMAIN_SIZE[d]) continue;
@@ -307,7 +312,7 @@ function branchEligibilityLite(
 
     const implied = normalizeLite(rule, cancerParents);
     const open: string[] = [];
-    for (const d of dimensions) {
+    for (const d of Object.keys(implied)) {
       const allowed = implied[d];
       if (!allowed) continue;
       const known = normPatient[d];
@@ -447,8 +452,9 @@ export function unreadDimensionsLite(
   const read = new Set<string>();
   for (const s of [...(modelSituation ? [modelSituation] : []), ...optionBranches.flat()]) {
     const n = normalizeLite(s, cancerParents);
-    for (const d of dimensions) if (n[d]) read.add(d);
+    for (const d of Object.keys(n)) read.add(d);
   }
   const stated = normalizeLite(patient, cancerParents);
-  return dimensions.filter(d => Array.isArray(patient[d]) && (patient[d] as readonly string[]).length > 0 && stated[d] && !read.has(d));
+  const unread = Object.keys(stated).filter(d => Array.isArray(patient[d]) && (patient[d] as readonly string[]).length > 0 && !read.has(d));
+  return unread.length < 2 ? unread : dimensions.filter(d => unread.includes(d));
 }

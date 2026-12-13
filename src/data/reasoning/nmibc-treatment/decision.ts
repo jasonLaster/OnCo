@@ -65,6 +65,7 @@ export const decisions: DecisionModelInput[] = [{
       id: nm("crest"), label: "Trial evidence for sasanlimab with BCG",
       appliesTo: s.high, intervention: arms.crest,
       argumentsFor: [reason("crest", "Adding sasanlimab to induction and maintenance BCG improved event-free survival. Ask about local availability and what the trial counted as an event.")],
+      argumentsAgainst: [{ claim: "p64-crest-os-claim", summary: "Interim overall survival did not show a clear difference between sasanlimab plus maintenance BCG and maintenance BCG alone (HR 1.13, 95% CI 0.68 to 1.87)." }],
     },
     {
       id: nm("early"), label: "Discuss early radical cystectomy with a specialist",

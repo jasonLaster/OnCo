@@ -27,6 +27,7 @@ export const defeaters: Defeater[] = [
   open("huebner", "design", "The primary endpoint combined treatment delivery and survival. The study did not establish superiority on survival."),
   open("hayashi", "selection", "The efficacy analysis included fewer people than the trial randomised. A non-significant difference cannot establish equivalence."),
   open("fudan", "setting", "One centre used a particular test and set of treatments. This result may differ with another test or different local access to treatment."),
+  open("fudan", "surrogate", "Longer progression-free survival at one centre does not establish an overall survival advantage."),
   { id: cup("primary-selection"), target: { claim: cup("primary") }, status: "open", kind: "undercutting",
     statement: "The trial randomised only people with disease control after induction and good performance status. It cannot establish a benefit from skipping induction or switching after early progression.",
     basis: { quote: { label: "CUPISCO eligibility", checkedOn, url: "https://pubmed.ncbi.nlm.nih.gov/39096924/",

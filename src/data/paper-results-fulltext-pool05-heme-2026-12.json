@@ -1,0 +1,2790 @@
+{
+  "32029509": [
+    {
+      "id": "p05-heme-aaml1031-efs",
+      "kind": "landmark-rate",
+      "cohort": "p05-heme-aaml1031-analysis",
+      "population": "Children and young adults with previously untreated primary AML in the randomised comparison, excluding high allelic ratio FLT3-ITD",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327649/",
+        "location": "Results, outcomes from study entry",
+        "text": "Specifically, the 3-year EFS from study entry for the no bortezomib and bortezomib arms were 44.8%±4.5% versus 47.0%±4.5% (P=0.236) and the 3-year OS from study entry were 63.6%±4.5% versus 67.2%±4.3% (P=0.356)."
+      },
+      "context": {
+        "location": "Results, allocation and follow-up",
+        "text": "Data for this analysis were frozen at December 31, 2017, with a median followup period of 3.0 years (range, 0-6.0 years) for patients alive at last contact. A total of 132 patients were excluded: 32 patients not meeting eligibility criteria, 102 patients with HAR FLT3 ITD who either enrolled (n=60) or did not enroll (n=42) on the phase I sorafenib treatment arm that concluded enrollment on July 31, 2017; this left 1,097 patients eligible for analysis. Figure 1 illustrates the reasons for exclusion and shows that 555 participants were randomized to the bortezomib arm and 542 to the control arm."
+      },
+      "analysis": "primary",
+      "timeOrigin": "registration",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Chemotherapy with bortezomib",
+          "percent": 47,
+          "n": 555
+        },
+        {
+          "group": "Standard chemotherapy",
+          "percent": 44.8,
+          "n": 542
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.236,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "sourceConflict": {
+        "location": "Abstract, comparison order",
+        "text": "Bortezomib failed to improve 3-year event-free survival (44.8±4.5% vs. 47.0±4.5%, P=0.236) or overall survival (63.6±4.5 vs. 67.2±4.3, P=0.356) compared with the control arm.",
+        "note": "The abstract leaves the order ambiguous. The Results explicitly give the control arm first for both estimates."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 3,
+        "unit": "years",
+        "method": "survivors-only"
+      },
+      "nAnalysed": 1097,
+      "endpointDefinition": "Death, refractory disease or relapse from study entry"
+    },
+    {
+      "id": "p05-heme-aaml1031-os",
+      "kind": "landmark-rate",
+      "cohort": "p05-heme-aaml1031-analysis",
+      "population": "Children and young adults with previously untreated primary AML in the randomised comparison, excluding high allelic ratio FLT3-ITD",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327649/",
+        "location": "Results, outcomes from study entry",
+        "text": "Specifically, the 3-year EFS from study entry for the no bortezomib and bortezomib arms were 44.8%±4.5% versus 47.0%±4.5% (P=0.236) and the 3-year OS from study entry were 63.6%±4.5% versus 67.2%±4.3% (P=0.356)."
+      },
+      "context": {
+        "location": "Results, allocation and follow-up",
+        "text": "Data for this analysis were frozen at December 31, 2017, with a median followup period of 3.0 years (range, 0-6.0 years) for patients alive at last contact. A total of 132 patients were excluded: 32 patients not meeting eligibility criteria, 102 patients with HAR FLT3 ITD who either enrolled (n=60) or did not enroll (n=42) on the phase I sorafenib treatment arm that concluded enrollment on July 31, 2017; this left 1,097 patients eligible for analysis. Figure 1 illustrates the reasons for exclusion and shows that 555 participants were randomized to the bortezomib arm and 542 to the control arm."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "registration",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Chemotherapy with bortezomib",
+          "percent": 67.2,
+          "n": 555
+        },
+        {
+          "group": "Standard chemotherapy",
+          "percent": 63.6,
+          "n": 542
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.356,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "sourceConflict": {
+        "location": "Abstract, comparison order",
+        "text": "Bortezomib failed to improve 3-year event-free survival (44.8±4.5% vs. 47.0±4.5%, P=0.236) or overall survival (63.6±4.5 vs. 67.2±4.3, P=0.356) compared with the control arm.",
+        "note": "The abstract leaves the order ambiguous. The Results explicitly give the control arm first for both estimates."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 3,
+        "unit": "years",
+        "method": "survivors-only"
+      },
+      "nAnalysed": 1097,
+      "endpointDefinition": "Death from any cause from study entry"
+    },
+    {
+      "id": "p05-heme-aaml1031-remission",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-aaml1031-induction",
+      "population": "Children and young adults with previously untreated primary AML in the randomised comparison, excluding high allelic ratio FLT3-ITD",
+      "endpoint": "Remission after induction",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327649/",
+        "location": "Results, end of induction",
+        "text": "For the 1,024 patients who initiated the second course of induction therapy and were evaluable at the end of Induction II, the remission rate was 90% and there was no difference between study arms."
+      },
+      "context": {
+        "location": "Abstract, remission by arm",
+        "text": "There was no difference in remission induction rate between the bortezomib and control treatment arms (89% vs. 91%, P=0.531)."
+      },
+      "analysis": "secondary",
+      "nAnalysed": 1024,
+      "assessment": "End of the second induction course",
+      "groups": [
+        {
+          "group": "Chemotherapy with bortezomib",
+          "percent": 89
+        },
+        {
+          "group": "Standard chemotherapy",
+          "percent": 91
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.531,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      }
+    },
+    {
+      "id": "p05-heme-aaml1031-neuropathy",
+      "kind": "comparison-test",
+      "cohort": "p05-heme-aaml1031-analysis",
+      "population": "Children and young adults with previously untreated primary AML in the randomised comparison, excluding high allelic ratio FLT3-ITD",
+      "endpoint": "Peripheral neuropathy",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327649/",
+        "location": "Results, treatment toxicity",
+        "text": "While most toxicity rates did not differ by treatment arm, peripheral neuropathy, dose reductions, and pediatric Intensive Care Unit (PICU) admissions were consistently increased in patients receiving bortezomib in combination with standard chemotherapy."
+      },
+      "context": {
+        "location": "Abstract, first course tests",
+        "text": "However, bortezomib was associated with significantly more peripheral neuropathy (P=0.006) and intensive care unit admissions (P=0.025) during the first course."
+      },
+      "groups": [
+        "Chemotherapy with bortezomib",
+        "Standard chemotherapy"
+      ],
+      "referenceGroup": "Standard chemotherapy",
+      "direction": "More frequent with bortezomib in the first course",
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      }
+    },
+    {
+      "id": "p05-heme-aaml1031-icu",
+      "kind": "comparison-test",
+      "cohort": "p05-heme-aaml1031-analysis",
+      "population": "Children and young adults with previously untreated primary AML in the randomised comparison, excluding high allelic ratio FLT3-ITD",
+      "endpoint": "Paediatric intensive care admission",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327649/",
+        "location": "Results, treatment toxicity",
+        "text": "While most toxicity rates did not differ by treatment arm, peripheral neuropathy, dose reductions, and pediatric Intensive Care Unit (PICU) admissions were consistently increased in patients receiving bortezomib in combination with standard chemotherapy."
+      },
+      "context": {
+        "location": "Abstract, first course tests",
+        "text": "However, bortezomib was associated with significantly more peripheral neuropathy (P=0.006) and intensive care unit admissions (P=0.025) during the first course."
+      },
+      "groups": [
+        "Chemotherapy with bortezomib",
+        "Standard chemotherapy"
+      ],
+      "referenceGroup": "Standard chemotherapy",
+      "direction": "More frequent with bortezomib in the first course",
+      "hypothesisTest": {
+        "pValue": 0.025,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      }
+    },
+    {
+      "id": "p05-heme-aaml1031-dose",
+      "kind": "stated-comparison",
+      "cohort": "p05-heme-aaml1031-analysis",
+      "population": "Children and young adults with previously untreated primary AML in the randomised comparison, excluding high allelic ratio FLT3-ITD",
+      "endpoint": "Dose reduction",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327649/",
+        "location": "Results, toxicity and mortality",
+        "text": "No differences were observed in overall or course-specific TRM. While most toxicity rates did not differ by treatment arm, peripheral neuropathy, dose reductions, and pediatric Intensive Care Unit (PICU) admissions were consistently increased in patients receiving bortezomib in combination with standard chemotherapy."
+      },
+      "context": {
+        "location": "Methods, treatment assignment",
+        "text": "Patients were randomly assigned at enrollment to either standard AML treatment or standard treatment with bortezomib."
+      },
+      "groups": [
+        {
+          "group": "Chemotherapy with bortezomib"
+        },
+        {
+          "group": "Standard chemotherapy"
+        }
+      ],
+      "direction": "More frequent with bortezomib",
+      "numbersIn": "Table 4 and Online Supplementary Table S6"
+    },
+    {
+      "id": "p05-heme-aaml1031-trm",
+      "kind": "stated-comparison",
+      "cohort": "p05-heme-aaml1031-analysis",
+      "population": "Children and young adults with previously untreated primary AML in the randomised comparison, excluding high allelic ratio FLT3-ITD",
+      "endpoint": "Treatment-related mortality",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327649/",
+        "location": "Results, toxicity and mortality",
+        "text": "No differences were observed in overall or course-specific TRM. While most toxicity rates did not differ by treatment arm, peripheral neuropathy, dose reductions, and pediatric Intensive Care Unit (PICU) admissions were consistently increased in patients receiving bortezomib in combination with standard chemotherapy."
+      },
+      "context": {
+        "location": "Methods, treatment assignment",
+        "text": "Patients were randomly assigned at enrollment to either standard AML treatment or standard treatment with bortezomib."
+      },
+      "groups": [
+        {
+          "group": "Chemotherapy with bortezomib"
+        },
+        {
+          "group": "Standard chemotherapy"
+        }
+      ],
+      "direction": "No difference observed",
+      "numbersIn": "Table 4 and Online Supplementary Table S6"
+    },
+    {
+      "id": "p05-heme-aaml1031-risk-dfs",
+      "kind": "landmark-rate",
+      "cohort": "p05-heme-aaml1031-risk",
+      "population": "Children and young adults with previously untreated primary AML in the randomised comparison, excluding high allelic ratio FLT3-ITD",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327649/",
+        "location": "Results, pooled risk groups",
+        "text": "Subgroup analyses by risk group (Online Supplementary Table S2) showed similar outcomes between treatment arms for both low- and high-risk patients. Combining the two arms, 3-year DFS and OS for low-risk patients was 52.9%±3.7% and 74.1%±3.4%, respectively while 3-year DFS and OS for high-risk patients was 27.8%±6.6% and 36.9%±7.6%."
+      },
+      "context": {
+        "location": "Methods, risk classification",
+        "text": "Patients were classified as low- or high-risk after Induction I. Low-risk patients received four courses of chemotherapy and high-risk patients received three courses of chemotherapy followed by allogeneic SCT. High-risk patients without an appropriate donor received four courses of chemotherapy."
+      },
+      "endpointDefinition": "Risk groups after first induction, treatment arms combined",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Low risk",
+          "percent": 52.9
+        },
+        {
+          "group": "High risk",
+          "percent": 27.8
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-aaml1031-risk-os",
+      "kind": "landmark-rate",
+      "cohort": "p05-heme-aaml1031-risk",
+      "population": "Children and young adults with previously untreated primary AML in the randomised comparison, excluding high allelic ratio FLT3-ITD",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327649/",
+        "location": "Results, pooled risk groups",
+        "text": "Subgroup analyses by risk group (Online Supplementary Table S2) showed similar outcomes between treatment arms for both low- and high-risk patients. Combining the two arms, 3-year DFS and OS for low-risk patients was 52.9%±3.7% and 74.1%±3.4%, respectively while 3-year DFS and OS for high-risk patients was 27.8%±6.6% and 36.9%±7.6%."
+      },
+      "context": {
+        "location": "Methods, risk classification",
+        "text": "Patients were classified as low- or high-risk after Induction I. Low-risk patients received four courses of chemotherapy and high-risk patients received three courses of chemotherapy followed by allogeneic SCT. High-risk patients without an appropriate donor received four courses of chemotherapy."
+      },
+      "endpointDefinition": "Risk groups after first induction, treatment arms combined",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Low risk",
+          "percent": 74.1
+        },
+        {
+          "group": "High risk",
+          "percent": 36.9
+        }
+      ]
+    }
+  ],
+  "33382529": [
+    {
+      "id": "p05-heme-reliance-orr",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-efficacy",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Objective response at three months",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Results, investigator response",
+        "text": "Fifty‐eight patients were evaluable for efficacy outcomes, and the primary endpoint of 3 month ORR was 60.3% (95% CI, 46.6–73.0). The null hypothesis of a 3 month ORR ≤20% was rejected (p < 0.001). The excluded patient received product that did not meet potency threshold criterion, but achieved CR at D29 that continued for >1 year. As of data cutoff date, BOR rate was 75.9% (95% CI, 62.8–86.1) with a 51.7% CR rate (95% CI, 38.2–65.1; Figure 3A; Table S4)."
+      },
+      "context": {
+        "location": "Methods, primary analysis",
+        "text": "The primary analysis was conducted based on the data cutoff on 17 June 2020 with 58 patients assessed for 3 month objective response rate (ORR) in the efficacy analysis set. Under the null hypothesis assumption of ORR ≤20% for standard therapy in this setting and an alternative hypothesis assumption of 40% ORR, with the sample size of 58 patients, this study has ≥92% power and one‐sided α of 0.025."
+      },
+      "analysis": "primary",
+      "assessment": "Investigator assessment at three months by Lugano criteria",
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "percent": 60.3,
+          "denominator": 58,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 46.6,
+            "upper": 73
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "one-sided"
+      },
+      "externalComparator": {
+        "basis": "assumed-in-design",
+        "description": "Null response rate at three months",
+        "value": 20,
+        "unit": "percent"
+      }
+    },
+    {
+      "id": "p05-heme-reliance-best",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-efficacy",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Best overall response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Results, investigator response",
+        "text": "Fifty‐eight patients were evaluable for efficacy outcomes, and the primary endpoint of 3 month ORR was 60.3% (95% CI, 46.6–73.0). The null hypothesis of a 3 month ORR ≤20% was rejected (p < 0.001). The excluded patient received product that did not meet potency threshold criterion, but achieved CR at D29 that continued for >1 year. As of data cutoff date, BOR rate was 75.9% (95% CI, 62.8–86.1) with a 51.7% CR rate (95% CI, 38.2–65.1; Figure 3A; Table S4)."
+      },
+      "context": {
+        "location": "Methods, primary analysis",
+        "text": "The primary analysis was conducted based on the data cutoff on 17 June 2020 with 58 patients assessed for 3 month objective response rate (ORR) in the efficacy analysis set. Under the null hypothesis assumption of ORR ≤20% for standard therapy in this setting and an alternative hypothesis assumption of 40% ORR, with the sample size of 58 patients, this study has ≥92% power and one‐sided α of 0.025."
+      },
+      "analysis": "secondary",
+      "assessment": "Best response by investigator assessment",
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "percent": 75.9,
+          "denominator": 58,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 62.8,
+            "upper": 86.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-cr",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-efficacy",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Results, investigator response",
+        "text": "Fifty‐eight patients were evaluable for efficacy outcomes, and the primary endpoint of 3 month ORR was 60.3% (95% CI, 46.6–73.0). The null hypothesis of a 3 month ORR ≤20% was rejected (p < 0.001). The excluded patient received product that did not meet potency threshold criterion, but achieved CR at D29 that continued for >1 year. As of data cutoff date, BOR rate was 75.9% (95% CI, 62.8–86.1) with a 51.7% CR rate (95% CI, 38.2–65.1; Figure 3A; Table S4)."
+      },
+      "context": {
+        "location": "Methods, primary analysis",
+        "text": "The primary analysis was conducted based on the data cutoff on 17 June 2020 with 58 patients assessed for 3 month objective response rate (ORR) in the efficacy analysis set. Under the null hypothesis assumption of ORR ≤20% for standard therapy in this setting and an alternative hypothesis assumption of 40% ORR, with the sample size of 58 patients, this study has ≥92% power and one‐sided α of 0.025."
+      },
+      "analysis": "secondary",
+      "assessment": "Best response by investigator assessment",
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "percent": 51.7,
+          "denominator": 58,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 38.2,
+            "upper": 65.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-os",
+      "kind": "median-time-to-event",
+      "cohort": "p05-heme-reliance-efficacy",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Results, follow-up",
+        "text": "With median follow‐up of 8.9 months, median OS was not reached (95% CI, 10.3 to NA). Median PFS and DOR were 7.0 months (95% CI, 5.5 to NA) and 8.0 months (95% CI, 6.0 to NA), respectively, however, more than half of patients were censored prior to the median OS follow‐up (Figure 3C)."
+      },
+      "context": {
+        "location": "Methods, clocks for time-to-event outcomes",
+        "text": "DOR, PFS, and OS were summarized using Kaplan–Meier methods. 18 DOR was defined as time of first response to progression or death. PFS was defined as the time from infusion to disease progression or death and OS was defined as the time from the infusion to death."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 8.9,
+        "unit": "months"
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "median": "not-reached",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.3,
+            "upper": "not-estimable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-pfs",
+      "kind": "median-time-to-event",
+      "cohort": "p05-heme-reliance-efficacy",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Results, follow-up",
+        "text": "With median follow‐up of 8.9 months, median OS was not reached (95% CI, 10.3 to NA). Median PFS and DOR were 7.0 months (95% CI, 5.5 to NA) and 8.0 months (95% CI, 6.0 to NA), respectively, however, more than half of patients were censored prior to the median OS follow‐up (Figure 3C)."
+      },
+      "context": {
+        "location": "Methods, clocks for time-to-event outcomes",
+        "text": "DOR, PFS, and OS were summarized using Kaplan–Meier methods. 18 DOR was defined as time of first response to progression or death. PFS was defined as the time from infusion to disease progression or death and OS was defined as the time from the infusion to death."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 8.9,
+        "unit": "months"
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "median": 7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.5,
+            "upper": "not-estimable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-serious",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-safety",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Serious adverse event",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Table 3, total column",
+        "text": "SAE, n (%) 5 (18.5) 9 (28.1) 14 (23.7)"
+      },
+      "context": {
+        "location": "Table 3, doses and total",
+        "text": "100 × 106 N = 27 150 × 106 N = 32 Total N = 59"
+      },
+      "assessment": "Treated patients after infusion, both doses pooled",
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "numerator": 14,
+          "denominator": 59,
+          "percent": 23.7
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-crs",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-safety",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Cytokine release syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Table 3, total column",
+        "text": "CRS, n (%) Any 13 (48.1) 15 (46.9) 28 (47.5)"
+      },
+      "context": {
+        "location": "Table 3, doses and total",
+        "text": "100 × 106 N = 27 150 × 106 N = 32 Total N = 59"
+      },
+      "assessment": "Treated patients after infusion, both doses pooled",
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "numerator": 28,
+          "denominator": 59,
+          "percent": 47.5
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-crs-g3",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-safety",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Grade 3 cytokine release syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Table 3, total column",
+        "text": "CRS, n (%) Any 13 (48.1) 15 (46.9) 28 (47.5) 3 0 2 (6.3) 2 (3.4)"
+      },
+      "context": {
+        "location": "Table 3, doses and total",
+        "text": "100 × 106 N = 27 150 × 106 N = 32 Total N = 59"
+      },
+      "assessment": "Treated patients after infusion, both doses pooled",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "numerator": 2,
+          "denominator": 59,
+          "percent": 3.4
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-crs-g4",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-safety",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Grade 4 cytokine release syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Table 3, total column",
+        "text": "CRS, n (%) Any 13 (48.1) 15 (46.9) 28 (47.5) 3 0 2 (6.3) 2 (3.4) 4 0 1 (3.1) 1 (1.7)"
+      },
+      "context": {
+        "location": "Table 3, doses and total",
+        "text": "100 × 106 N = 27 150 × 106 N = 32 Total N = 59"
+      },
+      "assessment": "Treated patients after infusion, both doses pooled",
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "numerator": 1,
+          "denominator": 59,
+          "percent": 1.7
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-neuro",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-safety",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Neurotoxicity",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Table 3, total column",
+        "text": "Neurotoxicity, n (%) Any 3 (11.1) 9 (28.1) 12 (20.3)"
+      },
+      "context": {
+        "location": "Table 3, doses and total",
+        "text": "100 × 106 N = 27 150 × 106 N = 32 Total N = 59"
+      },
+      "assessment": "Treated patients after infusion, both doses pooled",
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "numerator": 12,
+          "denominator": 59,
+          "percent": 20.3
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-neuro-g3",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-safety",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Grade 3 neurotoxicity",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Table 3, total column",
+        "text": "Neurotoxicity, n (%) Any 3 (11.1) 9 (28.1) 12 (20.3) 3 0 3 (9.4) 3 (5.1)"
+      },
+      "context": {
+        "location": "Table 3, doses and total",
+        "text": "100 × 106 N = 27 150 × 106 N = 32 Total N = 59"
+      },
+      "assessment": "Treated patients after infusion, both doses pooled",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "numerator": 3,
+          "denominator": 59,
+          "percent": 5.1
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-infection",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-safety",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Infection",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Table 3, total column",
+        "text": "Infection Any 5 (18.5) 5 (15.6) 10 (17.0)"
+      },
+      "context": {
+        "location": "Table 3, doses and total",
+        "text": "100 × 106 N = 27 150 × 106 N = 32 Total N = 59"
+      },
+      "assessment": "Treated patients after infusion, both doses pooled",
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "numerator": 10,
+          "denominator": 59,
+          "percent": 17
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-febrile",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-safety",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Grade 3 febrile neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Table 3, total column",
+        "text": "Febrile neutropenia, n (%) Any 1 (3.7) 2 (6.3) 3 (5.1) 3 1 (3.7) 2 (6.3) 3 (5.1)"
+      },
+      "context": {
+        "location": "Table 3, doses and total",
+        "text": "100 × 106 N = 27 150 × 106 N = 32 Total N = 59"
+      },
+      "assessment": "Treated patients after infusion, both doses pooled",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "numerator": 3,
+          "denominator": 59,
+          "percent": 5.1
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-fatal",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-safety",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Grade 5 toxicity",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Table 3, total column",
+        "text": "Grade 5 toxicity 0 1 (3.1) 1 (1.7)"
+      },
+      "context": {
+        "location": "Table 3, doses and total",
+        "text": "100 × 106 N = 27 150 × 106 N = 32 Total N = 59"
+      },
+      "assessment": "Treated patients after infusion, both doses pooled",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "groups": [
+        {
+          "group": "Relmacabtagene autoleucel",
+          "numerator": 1,
+          "denominator": 59,
+          "percent": 1.7
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-dose-crs",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-safety",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Cytokine release syndrome by dose",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Table 3, dose columns",
+        "text": "CRS, n (%) Any 13 (48.1) 15 (46.9) 28 (47.5)"
+      },
+      "context": {
+        "location": "Table 3, doses and total",
+        "text": "100 × 106 N = 27 150 × 106 N = 32 Total N = 59"
+      },
+      "assessment": "Any grade after infusion",
+      "groups": [
+        {
+          "group": "Lower dose",
+          "percent": 48.1,
+          "numerator": 13,
+          "denominator": 27
+        },
+        {
+          "group": "Higher dose",
+          "percent": 46.9,
+          "numerator": 15,
+          "denominator": 32
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-reliance-dose-neuro",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-reliance-safety",
+      "population": "Adults with relapsed or refractory large B-cell lymphoma after at least two lines in China",
+      "endpoint": "Neurotoxicity by dose",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7897944/",
+        "location": "Table 3, dose columns",
+        "text": "Neurotoxicity, n (%) Any 3 (11.1) 9 (28.1) 12 (20.3)"
+      },
+      "context": {
+        "location": "Table 3, doses and total",
+        "text": "100 × 106 N = 27 150 × 106 N = 32 Total N = 59"
+      },
+      "assessment": "Any grade after infusion",
+      "groups": [
+        {
+          "group": "Lower dose",
+          "percent": 11.1,
+          "numerator": 3,
+          "denominator": 27
+        },
+        {
+          "group": "Higher dose",
+          "percent": 28.1,
+          "numerator": 9,
+          "denominator": 32
+        }
+      ]
+    }
+  ],
+  "36542826": [
+    {
+      "id": "p05-heme-transform-efs-median",
+      "kind": "median-time-to-event",
+      "cohort": "transform-itt",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, primary analysis",
+        "text": "The median EFS was not reached (NR; 95% CI, 9.5 to NR) for liso-cel vs 2.4 months (95% CI, 2.2-4.9) for SOC (HR, 0.356; 95% CI, 0.243-0.522) (Figure 1A). EFS rates at 18 months were 52.6% (95% CI, 42.3-62.9) for liso-cel vs 20.8% (95% CI, 12.2-29.5) for SOC."
+      },
+      "context": {
+        "location": "Results, primary analysis",
+        "text": "As of the primary analysis data cutoff date of 13 May 2022, the median follow-up was 17.5 months (range, 0.9-37.0). A total of 184 patients were randomly assigned, with 92 patients in each arm."
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.5,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.9,
+          "upper": 37
+        }
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "median": "not-reached",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.5,
+            "upper": "not-reached"
+          }
+        },
+        {
+          "group": "Standard care",
+          "median": 2.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.2,
+            "upper": 4.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-efs-18m",
+      "kind": "landmark-rate",
+      "cohort": "transform-itt",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, primary analysis",
+        "text": "The median EFS was not reached (NR; 95% CI, 9.5 to NR) for liso-cel vs 2.4 months (95% CI, 2.2-4.9) for SOC (HR, 0.356; 95% CI, 0.243-0.522) (Figure 1A). EFS rates at 18 months were 52.6% (95% CI, 42.3-62.9) for liso-cel vs 20.8% (95% CI, 12.2-29.5) for SOC."
+      },
+      "context": {
+        "location": "Results, primary analysis",
+        "text": "As of the primary analysis data cutoff date of 13 May 2022, the median follow-up was 17.5 months (range, 0.9-37.0). A total of 184 patients were randomly assigned, with 92 patients in each arm."
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.5,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.9,
+          "upper": 37
+        }
+      },
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "percent": 52.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 42.3,
+            "upper": 62.9
+          }
+        },
+        {
+          "group": "Standard care",
+          "percent": 20.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.2,
+            "upper": 29.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-pfs-median",
+      "kind": "median-time-to-event",
+      "cohort": "transform-itt",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, primary analysis",
+        "text": "The median PFS was NR (95% CI, 12.6 to NR) for liso-cel vs 6.2 months (95% CI, 4.3-8.6) for SOC (HR, 0.400; 95% CI, 0.261-0.615; P < .0001) (Table 2; Figure 1B). The PFS rates at 18 months were 58.2% (95% CI, 47.7-68.7) for liso-cel vs 28.8% (95% CI, 17.7-40.0) for SOC."
+      },
+      "context": {
+        "location": "Results, primary analysis",
+        "text": "As of the primary analysis data cutoff date of 13 May 2022, the median follow-up was 17.5 months (range, 0.9-37.0). A total of 184 patients were randomly assigned, with 92 patients in each arm."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.5,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.9,
+          "upper": 37
+        }
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "median": "not-reached",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.6,
+            "upper": "not-reached"
+          }
+        },
+        {
+          "group": "Standard care",
+          "median": 6.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.3,
+            "upper": 8.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-pfs-18m",
+      "kind": "landmark-rate",
+      "cohort": "transform-itt",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, primary analysis",
+        "text": "The median PFS was NR (95% CI, 12.6 to NR) for liso-cel vs 6.2 months (95% CI, 4.3-8.6) for SOC (HR, 0.400; 95% CI, 0.261-0.615; P < .0001) (Table 2; Figure 1B). The PFS rates at 18 months were 58.2% (95% CI, 47.7-68.7) for liso-cel vs 28.8% (95% CI, 17.7-40.0) for SOC."
+      },
+      "context": {
+        "location": "Results, primary analysis",
+        "text": "As of the primary analysis data cutoff date of 13 May 2022, the median follow-up was 17.5 months (range, 0.9-37.0). A total of 184 patients were randomly assigned, with 92 patients in each arm."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.5,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.9,
+          "upper": 37
+        }
+      },
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "percent": 58.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 47.7,
+            "upper": 68.7
+          }
+        },
+        {
+          "group": "Standard care",
+          "percent": 28.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.7,
+            "upper": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-pfs-hr",
+      "kind": "relative-effect",
+      "cohort": "transform-itt",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, primary analysis",
+        "text": "The median PFS was NR (95% CI, 12.6 to NR) for liso-cel vs 6.2 months (95% CI, 4.3-8.6) for SOC (HR, 0.400; 95% CI, 0.261-0.615; P < .0001) (Table 2; Figure 1B). The PFS rates at 18 months were 58.2% (95% CI, 47.7-68.7) for liso-cel vs 28.8% (95% CI, 17.7-40.0) for SOC."
+      },
+      "context": {
+        "location": "Results, primary analysis",
+        "text": "As of the primary analysis data cutoff date of 13 May 2022, the median follow-up was 17.5 months (range, 0.9-37.0). A total of 184 patients were randomly assigned, with 92 patients in each arm."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.5,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.9,
+          "upper": 37
+        }
+      },
+      "measure": "hazard-ratio",
+      "group": "Lisocabtagene maraleucel",
+      "referenceGroup": "Standard care",
+      "estimate": 0.4,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.261,
+        "upper": 0.615
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysisMethod": "itt"
+    },
+    {
+      "id": "p05-heme-transform-os-median",
+      "kind": "median-time-to-event",
+      "cohort": "transform-itt",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, primary analysis",
+        "text": "There were 28 deaths in the liso-cel arm and 38 deaths in the SOC arm. The median OS was NR (95% CI, 29.5 to NR) for liso-cel vs 29.9 months (95% CI, 17.9 to NR) for SOC (HR, 0.724; 95% CI, 0.443-1.183; P = .0987) (Figure 1C). OS rates at 18 months were 73.1% (95% CI, 63.9-82.3) for liso-cel vs 60.6% (95% CI, 50.2-71.1) for SOC."
+      },
+      "context": {
+        "location": "Results, primary analysis",
+        "text": "As of the primary analysis data cutoff date of 13 May 2022, the median follow-up was 17.5 months (range, 0.9-37.0). A total of 184 patients were randomly assigned, with 92 patients in each arm."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.5,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.9,
+          "upper": 37
+        }
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "median": "not-reached",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 29.5,
+            "upper": "not-reached"
+          }
+        },
+        {
+          "group": "Standard care",
+          "median": 29.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.9,
+            "upper": "not-reached"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-os-18m",
+      "kind": "landmark-rate",
+      "cohort": "transform-itt",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, primary analysis",
+        "text": "There were 28 deaths in the liso-cel arm and 38 deaths in the SOC arm. The median OS was NR (95% CI, 29.5 to NR) for liso-cel vs 29.9 months (95% CI, 17.9 to NR) for SOC (HR, 0.724; 95% CI, 0.443-1.183; P = .0987) (Figure 1C). OS rates at 18 months were 73.1% (95% CI, 63.9-82.3) for liso-cel vs 60.6% (95% CI, 50.2-71.1) for SOC."
+      },
+      "context": {
+        "location": "Results, primary analysis",
+        "text": "As of the primary analysis data cutoff date of 13 May 2022, the median follow-up was 17.5 months (range, 0.9-37.0). A total of 184 patients were randomly assigned, with 92 patients in each arm."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.5,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.9,
+          "upper": 37
+        }
+      },
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "percent": 73.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 63.9,
+            "upper": 82.3
+          }
+        },
+        {
+          "group": "Standard care",
+          "percent": 60.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 50.2,
+            "upper": 71.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-os-hr",
+      "kind": "relative-effect",
+      "cohort": "transform-itt",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, primary analysis",
+        "text": "There were 28 deaths in the liso-cel arm and 38 deaths in the SOC arm. The median OS was NR (95% CI, 29.5 to NR) for liso-cel vs 29.9 months (95% CI, 17.9 to NR) for SOC (HR, 0.724; 95% CI, 0.443-1.183; P = .0987) (Figure 1C). OS rates at 18 months were 73.1% (95% CI, 63.9-82.3) for liso-cel vs 60.6% (95% CI, 50.2-71.1) for SOC."
+      },
+      "context": {
+        "location": "Results, primary analysis",
+        "text": "As of the primary analysis data cutoff date of 13 May 2022, the median follow-up was 17.5 months (range, 0.9-37.0). A total of 184 patients were randomly assigned, with 92 patients in each arm."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.5,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.9,
+          "upper": 37
+        }
+      },
+      "measure": "hazard-ratio",
+      "group": "Lisocabtagene maraleucel",
+      "referenceGroup": "Standard care",
+      "estimate": 0.724,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.443,
+        "upper": 1.183
+      },
+      "hypothesisTest": {
+        "pValue": 0.0987,
+        "relation": "equal"
+      },
+      "analysisMethod": "itt"
+    },
+    {
+      "id": "p05-heme-transform-os-two-stage",
+      "kind": "relative-effect",
+      "cohort": "transform-itt",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Overall survival adjusted for crossover",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, prespecified supportive analysis",
+        "text": "In a prespecified supportive OS analysis using the 2-stage accelerated failure time model, conducted to adjust for the treatment effect of patients in the SOC arm crossing over to receive liso-cel, the median OS was NR for both liso-cel and SOC (HR, 0.415; 95% CI, 0.251-0.686) (Figure 2), with 18-month OS rates of 73.1% (95% CI, 63.9-82.3) for liso-cel and 54.1% (95% CI, 43.1-65.2) for SOC (supplemental Table 3)."
+      },
+      "context": {
+        "location": "Results, primary analysis",
+        "text": "As of the primary analysis data cutoff date of 13 May 2022, the median follow-up was 17.5 months (range, 0.9-37.0). A total of 184 patients were randomly assigned, with 92 patients in each arm."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.5,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.9,
+          "upper": 37
+        }
+      },
+      "analysis": "secondary",
+      "analysisMethod": "two-stage",
+      "measure": "hazard-ratio",
+      "group": "Lisocabtagene maraleucel",
+      "referenceGroup": "Standard care",
+      "estimate": 0.415,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.251,
+        "upper": 0.686
+      }
+    },
+    {
+      "id": "p05-heme-transform-os-rpsft",
+      "kind": "relative-effect",
+      "cohort": "transform-itt",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Overall survival adjusted for crossover",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, prespecified supportive analysis",
+        "text": "Consistent with results from the 2-stage accelerated failure time model, an additional prespecified OS analysis using the rank-preserving structural failure time model showed an HR of 0.279 (95% CI, 0.145-0.537), also favoring the liso-cel arm (supplemental Table 3)."
+      },
+      "context": {
+        "location": "Results, primary analysis",
+        "text": "As of the primary analysis data cutoff date of 13 May 2022, the median follow-up was 17.5 months (range, 0.9-37.0). A total of 184 patients were randomly assigned, with 92 patients in each arm."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.5,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.9,
+          "upper": 37
+        }
+      },
+      "analysis": "secondary",
+      "analysisMethod": "rpsft",
+      "measure": "hazard-ratio",
+      "group": "Lisocabtagene maraleucel",
+      "referenceGroup": "Standard care",
+      "estimate": 0.279,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.145,
+        "upper": 0.537
+      }
+    },
+    {
+      "id": "p05-heme-transform-orr",
+      "kind": "reported-percentage",
+      "cohort": "transform-itt",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 2, independent review",
+        "text": "Secondary efficacy end points per IRC ORR ORR, n (%); 95% CI‡ 80 (87); 78.3-93.1 45 (49); 38.3-59.6 —"
+      },
+      "context": {
+        "location": "Table 2, randomised arms",
+        "text": "Liso-cel (n = 92) SOC (n = 92) Liso-cel vs SOC"
+      },
+      "analysis": "secondary",
+      "assessment": "Independent review per Lugano criteria",
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 80,
+          "denominator": 92,
+          "percent": 87,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 78.3,
+            "upper": 93.1
+          }
+        },
+        {
+          "group": "Standard care",
+          "numerator": 45,
+          "denominator": 92,
+          "percent": 49,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 38.3,
+            "upper": 59.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-severe",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 3, safety set",
+        "text": "Patients experiencing any TEAE, n (%) 92 (100) 85 (92) 90 (99) 81 (89)"
+      },
+      "context": {
+        "location": "Table 3, treatment and grade columns",
+        "text": "TEAEs∗ Liso-cel (n = 92) SOC (n = 91) Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 85,
+          "denominator": 92,
+          "percent": 92
+        },
+        {
+          "group": "Standard care",
+          "numerator": 81,
+          "denominator": 91,
+          "percent": 89
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-serious",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 3, safety set",
+        "text": "Patients experiencing any serious TEAE, n (%) 44 (48) —† 45 (49) —†"
+      },
+      "context": {
+        "location": "Table 3, treatment and grade columns",
+        "text": "TEAEs∗ Liso-cel (n = 92) SOC (n = 91) Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 44,
+          "denominator": 92,
+          "percent": 48
+        },
+        {
+          "group": "Standard care",
+          "numerator": 45,
+          "denominator": 91,
+          "percent": 49
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-fatal",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Deaths due to treatment-emergent adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 3, safety set",
+        "text": "Deaths due to TEAEs, n (%) 2 (2) 2 (2)"
+      },
+      "context": {
+        "location": "Table 3, treatment and grade columns",
+        "text": "TEAEs∗ Liso-cel (n = 92) SOC (n = 91) Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 2,
+          "denominator": 92,
+          "percent": 2
+        },
+        {
+          "group": "Standard care",
+          "numerator": 2,
+          "denominator": 91,
+          "percent": 2
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-neutropenia",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Grade 3 or higher neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 3, safety set",
+        "text": "Neutropenia 76 (83) 75 (82) 50 (55) 47 (52)"
+      },
+      "context": {
+        "location": "Table 3, treatment and grade columns",
+        "text": "TEAEs∗ Liso-cel (n = 92) SOC (n = 91) Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 75,
+          "denominator": 92,
+          "percent": 82
+        },
+        {
+          "group": "Standard care",
+          "numerator": 47,
+          "denominator": 91,
+          "percent": 52
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-anaemia",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Grade 3 or higher anaemia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 3, safety set",
+        "text": "Anemia 62 (67) 48 (52) 62 (68) 51 (56)"
+      },
+      "context": {
+        "location": "Table 3, treatment and grade columns",
+        "text": "TEAEs∗ Liso-cel (n = 92) SOC (n = 91) Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 48,
+          "denominator": 92,
+          "percent": 52
+        },
+        {
+          "group": "Standard care",
+          "numerator": 51,
+          "denominator": 91,
+          "percent": 56
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-platelets",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Grade 3 or higher thrombocytopenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 3, safety set",
+        "text": "Thrombocytopenia 55 (60) 46 (50) 66 (73) 62 (68)"
+      },
+      "context": {
+        "location": "Table 3, treatment and grade columns",
+        "text": "TEAEs∗ Liso-cel (n = 92) SOC (n = 91) Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 46,
+          "denominator": 92,
+          "percent": 50
+        },
+        {
+          "group": "Standard care",
+          "numerator": 62,
+          "denominator": 91,
+          "percent": 68
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-febrile",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Grade 3 or higher febrile neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 3, safety set",
+        "text": "Febrile neutropenia 15 (16) 11 (12) 24 (26) 21 (23)"
+      },
+      "context": {
+        "location": "Table 3, treatment and grade columns",
+        "text": "TEAEs∗ Liso-cel (n = 92) SOC (n = 91) Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 11,
+          "denominator": 92,
+          "percent": 12
+        },
+        {
+          "group": "Standard care",
+          "numerator": 21,
+          "denominator": 91,
+          "percent": 23
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-infections",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Severe infections",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 4, adverse events of special interest",
+        "text": "Severe infections, n (%) 14 (15) 19 (21)"
+      },
+      "context": {
+        "location": "Table 4, safety groups",
+        "text": "Other AEs of special interest Liso-cel (n = 92) SOC (n = 91)"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 14,
+          "denominator": 92,
+          "percent": 15
+        },
+        {
+          "group": "Standard care",
+          "numerator": 19,
+          "denominator": 91,
+          "percent": 21
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-cytopenia",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Grade 3 or higher cytopenia at study day 64",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 4, adverse events of special interest",
+        "text": "Grade ≥3 cytopenia at study d 64, n (%)‡ 40 (43) 3 (3)"
+      },
+      "context": {
+        "location": "Table 4, safety groups",
+        "text": "Other AEs of special interest Liso-cel (n = 92) SOC (n = 91)"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 40,
+          "denominator": 92,
+          "percent": 43
+        },
+        {
+          "group": "Standard care",
+          "numerator": 3,
+          "denominator": 91,
+          "percent": 3
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-crs",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-liso-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Cytokine release syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 4, liso-cel only",
+        "text": "CRS, n (%)∗ Any grade 45 (49)"
+      },
+      "context": {
+        "location": "Table 4, liso-cel arm",
+        "text": "AEs of special interest of CRS or NEs Liso-cel (n = 92)"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 45,
+          "denominator": 92,
+          "percent": 49
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-crs-g3",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-liso-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Grade 3 cytokine release syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 4, liso-cel only",
+        "text": "CRS, n (%)∗ Any grade 45 (49) Grade 1 34 (37) Grade 2 10 (11) Grade 3 1 (1)"
+      },
+      "context": {
+        "location": "Table 4, liso-cel arm",
+        "text": "AEs of special interest of CRS or NEs Liso-cel (n = 92)"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 1,
+          "denominator": 92,
+          "percent": 1
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-neuro",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-liso-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Neurological events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 4, liso-cel only",
+        "text": "NEs, n (%)† Any grade 10 (11)"
+      },
+      "context": {
+        "location": "Table 4, liso-cel arm",
+        "text": "AEs of special interest of CRS or NEs Liso-cel (n = 92)"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 10,
+          "denominator": 92,
+          "percent": 11
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-neuro-g3",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-liso-safety",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Grade 3 neurological events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Table 4, liso-cel only",
+        "text": "NEs, n (%)† Any grade 10 (11) Grade 1 4 (4) Grade 2 2 (2) Grade 3 4 (4)"
+      },
+      "context": {
+        "location": "Table 4, liso-cel arm",
+        "text": "AEs of special interest of CRS or NEs Liso-cel (n = 92)"
+      },
+      "assessment": "Treatment-emergent adverse events in the primary analysis",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel",
+          "numerator": 4,
+          "denominator": 92,
+          "percent": 4
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-crossover-orr",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-crossover",
+      "population": "Standard-care participants who crossed over and received CAR T cells",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, crossover recipients",
+        "text": "Crossover patients had an ORR of 61%, a CR rate of 53%, and a median EFS of 5.9 months (95% CI, 3.1-15.1) (supplemental Table 7)."
+      },
+      "context": {
+        "location": "Results, crossover disposition",
+        "text": "In the SOC arm, 91 were treated with second-line immunochemotherapy (1 withdrew consent), 43 (47%) received high-dose chemotherapy and ASCT, and 61 (66%) were approved for crossover to receive liso-cel, and of them, 58 were infused (57 with liso-cel and 1 with nonconforming product)."
+      },
+      "analysis": "exploratory",
+      "subgroup": {
+        "basis": "received-treatment",
+        "definition": "Received CAR T cells after crossover",
+        "formedAt": "after-randomization"
+      },
+      "assessment": "After crossover",
+      "groups": [
+        {
+          "group": "Crossover recipients",
+          "percent": 61
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-crossover-cr",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-transform-crossover",
+      "population": "Standard-care participants who crossed over and received CAR T cells",
+      "endpoint": "Complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, crossover recipients",
+        "text": "Crossover patients had an ORR of 61%, a CR rate of 53%, and a median EFS of 5.9 months (95% CI, 3.1-15.1) (supplemental Table 7)."
+      },
+      "context": {
+        "location": "Results, crossover disposition",
+        "text": "In the SOC arm, 91 were treated with second-line immunochemotherapy (1 withdrew consent), 43 (47%) received high-dose chemotherapy and ASCT, and 61 (66%) were approved for crossover to receive liso-cel, and of them, 58 were infused (57 with liso-cel and 1 with nonconforming product)."
+      },
+      "analysis": "exploratory",
+      "subgroup": {
+        "basis": "received-treatment",
+        "definition": "Received CAR T cells after crossover",
+        "formedAt": "after-randomization"
+      },
+      "assessment": "After crossover",
+      "groups": [
+        {
+          "group": "Crossover recipients",
+          "percent": 53
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-crossover-efs",
+      "kind": "median-time-to-event",
+      "cohort": "p05-heme-transform-crossover",
+      "population": "Standard-care participants who crossed over and received CAR T cells",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, crossover recipients",
+        "text": "Crossover patients had an ORR of 61%, a CR rate of 53%, and a median EFS of 5.9 months (95% CI, 3.1-15.1) (supplemental Table 7)."
+      },
+      "context": {
+        "location": "Results, crossover disposition",
+        "text": "In the SOC arm, 91 were treated with second-line immunochemotherapy (1 withdrew consent), 43 (47%) received high-dose chemotherapy and ASCT, and 61 (66%) were approved for crossover to receive liso-cel, and of them, 58 were infused (57 with liso-cel and 1 with nonconforming product)."
+      },
+      "analysis": "exploratory",
+      "subgroup": {
+        "basis": "received-treatment",
+        "definition": "Received CAR T cells after crossover",
+        "formedAt": "after-randomization"
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Crossover recipients",
+          "median": 5.9
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-transform-efs-subgroups",
+      "kind": "stated-comparison",
+      "cohort": "transform-itt",
+      "population": "Transplant-eligible adults with primary refractory or early relapsed large B-cell lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10646768/",
+        "location": "Results, primary analysis",
+        "text": "In subgroup analyses, EFS favored liso-cel across all prespecified subgroups (supplemental Figure 2)."
+      },
+      "context": {
+        "location": "Methods, primary end point",
+        "text": "The primary efficacy end point was event-free survival (EFS) based on the IRC evaluation per Lugano 2014 criteria,10 defined as the time from randomization to death from any cause, progressive disease, failure to achieve CR or PR by 9 weeks after randomization (evaluated after 3 cycles of SOC and 5 weeks after liso-cel infusion), or the start of new antineoplastic therapy because of efficacy concerns, whichever occurred first."
+      },
+      "groups": [
+        {
+          "group": "Lisocabtagene maraleucel"
+        },
+        {
+          "group": "Standard care"
+        }
+      ],
+      "direction": "Favoured liso-cel across prespecified subgroups",
+      "numbersIn": "Supplemental Figure 2"
+    }
+  ],
+  "40706052": [
+    {
+      "id": "p05-heme-agile-deaths",
+      "kind": "event-count",
+      "cohort": "p05-heme-agile-itt",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Results, overall survival events",
+        "text": "At a median follow-up of 28.6 months, median OS was 29.3 months (95% CI, 13.2 to not reached) for ivosidenib-treated patients and 7.9 months (95% CI, 4.1-11.3) for placebo-treated patients (Figure 2A). The difference between treatment arms was significant, with an HR of 0.42 (95% CI, 0.27-0.65) and 1-sided P value of <.0001. There were 95 OS events, 37 in the ivosidenib-azacitidine arm and 58 in the placebo-azacitidine arm, and OS rates over time were consistently higher in the ivosidenib arm (Figure 2B)."
+      },
+      "context": {
+        "location": "Results, updated randomised population",
+        "text": "The ITT population comprised 148 patients, 2 of whom had been randomized after the primary analysis. Of these, 73 patients were randomized to ivosidenib-azacitidine and 75 to placebo-azacitidine; 1 patient in each arm did not receive treatment (Figure 1)."
+      },
+      "timeOrigin": "randomization",
+      "nEvents": 95,
+      "nAnalysed": 148,
+      "followUp": {
+        "statistic": "median",
+        "value": 28.6,
+        "unit": "months"
+      },
+      "analysis": "post-hoc",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "events": 37
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "events": 58
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-agile-anaemia",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Anaemia, grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Table 1, grade ≥3",
+        "text": "Anemia 24 (33.3) 19 (26.4) 23 (31.1) 20 (27.0)"
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 19,
+          "denominator": 72,
+          "percent": 26.4
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 20,
+          "denominator": 74,
+          "percent": 27
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-neutropenia",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Neutropenia, grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Table 1, grade ≥3",
+        "text": "Neutropenia 22 (30.6) 22 (30.6) 16 (21.6) 16 (21.6)"
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 22,
+          "denominator": 72,
+          "percent": 30.6
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 16,
+          "denominator": 74,
+          "percent": 21.6
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-platelets",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Thrombocytopenia, grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Table 1, grade ≥3",
+        "text": "Thrombocytopenia 21 (29.2) 18 (25.0) 14 (18.9) 14 (18.9)"
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 18,
+          "denominator": 72,
+          "percent": 25
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 14,
+          "denominator": 74,
+          "percent": 18.9
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-febrile",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Febrile neutropenia, grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Table 1, grade ≥3",
+        "text": "Febrile neutropenia 20 (27.8) 20 (27.8) 25 (33.8) 25 (33.8)"
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 20,
+          "denominator": 72,
+          "percent": 27.8
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 25,
+          "denominator": 74,
+          "percent": 33.8
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-pneumonia",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Pneumonia, grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Table 1, grade ≥3",
+        "text": "Pneumonia 17 (23.6) 16 (22.2) 24 (32.4) 22 (29.7)"
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 16,
+          "denominator": 72,
+          "percent": 22.2
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 22,
+          "denominator": 74,
+          "percent": 29.7
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-infection",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Any infection, grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Table 1, grade ≥3",
+        "text": "Any infection 25 (34.7) 16 (22.2) 38 (51.4) 23 (31.1)"
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 16,
+          "denominator": 72,
+          "percent": 22.2
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 23,
+          "denominator": 74,
+          "percent": 31.1
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-bleeding",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Bleeding, grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Table 1, grade ≥3",
+        "text": "Any bleeding 31 (43.1) 5 (6.9) 23 (31.1) 6 (8.1)"
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 5,
+          "denominator": 72,
+          "percent": 6.9
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 6,
+          "denominator": 74,
+          "percent": 8.1
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-qt",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "QT prolongation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Table 1, any grade",
+        "text": "QT prolongation 21 (29.2) 9 (12.5) 9 (12.2) 3 (4.1)"
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 21,
+          "denominator": 72,
+          "percent": 29.2
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 9,
+          "denominator": 74,
+          "percent": 12.2
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-qt-severe",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "QT prolongation, grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Table 1, grade ≥3",
+        "text": "QT prolongation 21 (29.2) 9 (12.5) 9 (12.2) 3 (4.1)"
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 9,
+          "denominator": 72,
+          "percent": 12.5
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 3,
+          "denominator": 74,
+          "percent": 4.1
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-differentiation",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Differentiation syndrome",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Table 1, any grade",
+        "text": "Differentiation syndrome 10 (13.9) 3 (4.2) 6 (8.1) 3 (4.1)"
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 10,
+          "denominator": 72,
+          "percent": 13.9
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 6,
+          "denominator": 74,
+          "percent": 8.1
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-differentiation-severe",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Differentiation syndrome, grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Table 1, grade ≥3",
+        "text": "Differentiation syndrome 10 (13.9) 3 (4.2) 6 (8.1) 3 (4.1)"
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 3,
+          "denominator": 72,
+          "percent": 4.2
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 3,
+          "denominator": 74,
+          "percent": 4.1
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-stop",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Treatment discontinuation due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Results, safety",
+        "text": "AEs leading to treatment discontinuation occurred in 19 (26.4%) ivosidenib-treated patients and 19 (25.7%) placebo-treated patients."
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 19,
+          "denominator": 72,
+          "percent": 26.4
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 19,
+          "denominator": 74,
+          "percent": 25.7
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-reduce",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Dose reductions due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Results, safety",
+        "text": "Ivosidenib or placebo dose reductions due to AEs were necessary in 13 (18.1%) and 6 (8.1%) patients, respectively."
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 13,
+          "denominator": 72,
+          "percent": 18.1
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 6,
+          "denominator": 74,
+          "percent": 8.1
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-fatal",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-safety",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Adverse events leading to death",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Results, safety",
+        "text": "In total, 34 patients experienced AEs that led to death, 11 (15.3%) in the ivosidenib-azacitidine arm and 23 (31.1%) in the placebo-azacitidine arm; none were considered related to treatment."
+      },
+      "context": {
+        "location": "Table 1, safety populations and grades",
+        "text": "Event, n (%) Ivosidenib + azacitidine n = 72 Placebo + azacitidine n = 74 Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "assessment": "Long-term safety analysis of treated participants",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 11,
+          "denominator": 72,
+          "percent": 15.3
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 23,
+          "denominator": 74,
+          "percent": 31.1
+        }
+      ],
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p05-heme-agile-conversion",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-conversion",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Transfusion independence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Results, transfusion independence",
+        "text": "At baseline, 53.4% of patients were red blood cell and/or platelet transfusion dependent in the ivosidenib-azacitidine arm and 54.7% in the placebo-azacitidine arm. A greater proportion of these patients became both red blood cell and platelet transfusion independent during treatment with ivosidenib-azacitidine (21/39 [53.8%]) compared with placebo-azacitidine (7/41 [17.1%]; 1-sided P = .0004; Figure 4A). Among patients who were transfusion independent at baseline, the proportion who maintained this was similar between the ivosidenib-azacitidine and placebo-azacitidine arms (24/34 [70.6%] vs 23/34 [67.6%]; Figure 4B)."
+      },
+      "context": {
+        "location": "Methods, definition",
+        "text": "Transfusion independence was defined as ≥56 days without transfusion during study treatment plus 28 days, disease progression, confirmed relapse, death, or data cutoff, whichever occurred first."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "definition": "Dependent on red cell or platelet transfusions at baseline"
+      },
+      "assessment": "At least 56 days without transfusion within the analysis window",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 53.8,
+          "numerator": 21,
+          "denominator": 39
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "percent": 17.1,
+          "numerator": 7,
+          "denominator": 41
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0004,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Stratified Cochran-Mantel-Haenszel"
+      }
+    },
+    {
+      "id": "p05-heme-agile-maintenance",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-maintenance",
+      "population": "Newly diagnosed IDH1-mutated AML ineligible for intensive chemotherapy",
+      "endpoint": "Transfusion independence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Results, transfusion independence",
+        "text": "At baseline, 53.4% of patients were red blood cell and/or platelet transfusion dependent in the ivosidenib-azacitidine arm and 54.7% in the placebo-azacitidine arm. A greater proportion of these patients became both red blood cell and platelet transfusion independent during treatment with ivosidenib-azacitidine (21/39 [53.8%]) compared with placebo-azacitidine (7/41 [17.1%]; 1-sided P = .0004; Figure 4A). Among patients who were transfusion independent at baseline, the proportion who maintained this was similar between the ivosidenib-azacitidine and placebo-azacitidine arms (24/34 [70.6%] vs 23/34 [67.6%]; Figure 4B)."
+      },
+      "context": {
+        "location": "Methods, definition",
+        "text": "Transfusion independence was defined as ≥56 days without transfusion during study treatment plus 28 days, disease progression, confirmed relapse, death, or data cutoff, whichever occurred first."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "definition": "Independent of transfusions at baseline"
+      },
+      "assessment": "At least 56 days without transfusion within the analysis window",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 70.6,
+          "numerator": 24,
+          "denominator": 34
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "percent": 67.6,
+          "numerator": 23,
+          "denominator": 34
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-agile-clearance",
+      "kind": "reported-percentage",
+      "cohort": "p05-heme-agile-mrd",
+      "population": "Ivosidenib plus azacitidine recipients in remission with evaluable marrow samples",
+      "endpoint": "MRD negativity",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Results, molecular response",
+        "text": "Of 33 MRD-evaluable patients in the ivosidenib-azacitidine arm, 10 (30.3%) converted to an MRDneg response by day 1 of cycle 14, all of whom had CR (supplemental Figure 5)."
+      },
+      "context": {
+        "location": "Methods, molecular clearance",
+        "text": "A patient was classified as MRD-negative (MRDneg) and reported to demonstrate deep molecular clearance if a reduction of all baseline non-DTA mutations <0.1% MRD VAF and no new emerging mutations >0.5% MRD VAF were observed. If either criterion was not met, patients were considered to have an MRD-positive (MRDpos) response. Exploratory analyses of DOR, EFS per protocol, alternative EFS, and OS were performed using a 1% MRD VAF threshold for both reduction of baseline and emerging mutations."
+      },
+      "subgroup": {
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "definition": "Responders with on-treatment marrow available"
+      },
+      "analysis": "exploratory",
+      "assessment": "By day 1 of cycle 14",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 10,
+          "denominator": 33,
+          "percent": 30.3
+        }
+      ]
+    },
+    {
+      "id": "p05-heme-agile-mrd-os",
+      "kind": "comparison-test",
+      "cohort": "p05-heme-agile-mrd",
+      "population": "Ivosidenib plus azacitidine recipients in remission with evaluable marrow samples",
+      "endpoint": "Overall survival by molecular response",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Results, survival among responders",
+        "text": "Although no significant differences were observed in estimates of OS (1-sided P = .19; Figure 5A), DOR, EFS, or alternative EFS between MRDneg and MRDpos responders, there was a trend toward longer outcomes in the MRDneg group (supplemental Figures 9A,C and 10A). Although neither group reached the median OS, the OS range for censored patients was 3.1 to 32.5 months among MRDneg responders and 5.4 to 48.9 months among MRDpos responders."
+      },
+      "context": {
+        "location": "Methods, molecular thresholds",
+        "text": "A patient was classified as MRD-negative (MRDneg) and reported to demonstrate deep molecular clearance if a reduction of all baseline non-DTA mutations <0.1% MRD VAF and no new emerging mutations >0.5% MRD VAF were observed. If either criterion was not met, patients were considered to have an MRD-positive (MRDpos) response. Exploratory analyses of DOR, EFS per protocol, alternative EFS, and OS were performed using a 1% MRD VAF threshold for both reduction of baseline and emerging mutations."
+      },
+      "subgroup": {
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "definition": "Responders with on-treatment marrow available"
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "MRD negative",
+        "MRD positive"
+      ],
+      "direction": "No significant difference",
+      "hypothesisTest": {
+        "pValue": 0.19,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Stratified log-rank"
+      }
+    },
+    {
+      "id": "p05-heme-agile-exploratory-os",
+      "kind": "comparison-test",
+      "cohort": "p05-heme-agile-mrd",
+      "population": "Ivosidenib plus azacitidine recipients in remission with evaluable marrow samples",
+      "endpoint": "Overall survival by molecular response",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550153/",
+        "location": "Results, survival among responders",
+        "text": "Of the 33 MRD-evaluable patients, as many as 20 (60.6%) were MRD<1% responders, all having a best overall response of CR. Baseline characteristics were generally similar between MRD<1% and MRD≥1% responders, except more MRD<1% responders had de novo AML (85.0% vs 53.8%; supplemental Table 7). Notably, the OS estimate was significantly longer in MRD<1% than in MRD≥1% responders (1-sided P = .03; Figure 5B), as were the estimates of DOR, EFS, and alternative EFS (supplemental Figures 9B,D and 10B)."
+      },
+      "context": {
+        "location": "Methods, molecular thresholds",
+        "text": "A patient was classified as MRD-negative (MRDneg) and reported to demonstrate deep molecular clearance if a reduction of all baseline non-DTA mutations <0.1% MRD VAF and no new emerging mutations >0.5% MRD VAF were observed. If either criterion was not met, patients were considered to have an MRD-positive (MRDpos) response. Exploratory analyses of DOR, EFS per protocol, alternative EFS, and OS were performed using a 1% MRD VAF threshold for both reduction of baseline and emerging mutations."
+      },
+      "subgroup": {
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "definition": "Responders with on-treatment marrow available"
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "MRD below 1%",
+        "MRD at or above 1%"
+      ],
+      "direction": "Longer in responders below the exploratory threshold",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Stratified log-rank"
+      }
+    }
+  ]
+}

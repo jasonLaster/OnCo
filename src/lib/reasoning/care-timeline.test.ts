@@ -862,3 +862,178 @@ describe("primary-specific replay and patient-wide safety (v13)", () => {
     expect(projectCareState(events.filter(e => e.id === "adc"), { asOfClinical: "2025-06-01" }).monthsSinceLastTrastuzumab).toBeUndefined();
   });
 });
+
+describe("attributed toxicity and current symptoms (v14 B01–B03)", () => {
+  const tox = (toxicity: string, grade: number, drugId?: string, resolved = true) =>
+    ({ ...day("tox"), kind: "toxicity" as const, toxicity, grade, drugId, resolved });
+  const read = (...events: CareEvent[]) => projectCareState(events, jan).toPatientInput({ cancer: "hodgkin-lymphoma" });
+
+  it.each(["pembrolizumab", "nivolumab", "atezolizumab", "durvalumab", "ipilimumab", "cemiplimab"])(
+    "retains specific resolved checkpoint holds and flags a conflicting history for %s", drugId => {
+      const state = projectCareState([
+        tox("myocarditis", 2, drugId), { ...tox("pneumonitis", 3, drugId), id: "lung" },
+      ], jan);
+      const input = state.toPatientInput({ cancer: "hodgkin-lymphoma", chlPriorCheckpoint: ["none"] });
+      expect(input.atoms).toMatchObject({
+        priorCheckpointMyocarditisGrade: 2, priorCheckpointPneumonitisGrade: 3,
+        checkpointRechallengeHold: "hold", checkpointHistoryConflict: "conflict",
+      });
+      expect(input.safetyHolds).toMatchObject([
+        { kind: "checkpoint-rechallenge", severity: "hold", drugId, grade: 3, eventIds: ["lung"], detail: expect.stringMatching(/pneumonitis/) },
+        { kind: "checkpoint-rechallenge", severity: "hold", drugId, grade: 2, eventIds: ["tox"], detail: expect.stringMatching(/myocarditis/) },
+      ]);
+      expect(input.timeline.conflicts).toContainEqual(expect.objectContaining({
+        kind: "checkpoint-history-conflict", dimension: "chlPriorCheckpoint", eventIds: ["tox"], values: ["none", drugId],
+      }));
+      const exposed = state.toPatientInput({ cancer: "hodgkin-lymphoma", chlPriorCheckpoint: ["exposed"] });
+      expect(exposed.timeline.conflicts).toEqual([]);
+      expect(exposed.safetyHolds).toEqual(input.safetyHolds);
+      expect(exposed.atoms.checkpointHistoryConflict).toBeUndefined();
+    },
+  );
+
+  it("does not infer a checkpoint hold from a course, low grade, rash or expressly nonimmune pneumonitis", () => {
+    for (const e of [tox("rash", 1, "pembrolizumab"), tox("myocarditis", 1, "pembrolizumab"),
+      tox("pneumonitis", 2, "nivolumab"), tox("pneumonitis", 3), tox("myocarditis", 3, "doxorubicin"),
+      { ...tox("pneumonitis", 3, "nivolumab"), immuneRelated: false }]) {
+      const input = read({ ...day("start"), kind: "treatment-start", drugs: ["pembrolizumab"] }, e);
+      expect(input.safetyHolds).toEqual([]);
+      expect(input.atoms.checkpointRechallengeHold).toBeUndefined();
+      expect(input.atoms.priorCheckpointPneumonitisGrade).toBeUndefined();
+    }
+  });
+
+  it("distinguishes a checkpoint history conflict from a drug-specific PD-1 history and a mild rash from a hold", () => {
+    const readHistory = (drug: string) => projectCareState([tox("rash", 1, drug)], jan)
+      .toPatientInput({ cancer: "nasopharyngeal", npcPriorPd1: ["none"] });
+    expect(readHistory("ipilimumab").timeline.conflicts).toEqual([]);
+    const prior = readHistory("pembrolizumab");
+    expect(prior.timeline.conflicts).toMatchObject([{ dimension: "npcPriorPd1", severity: "warning" }]);
+    expect(prior.safetyHolds).toEqual([]);
+  });
+
+  it("retains peak attributed grade through lower grades, then replays correction and withdrawal on both clocks", () => {
+    const events: CareEvent[] = [
+      { ...tox("pneumonitis", 4, "pembrolizumab"), ...day("original", "2025-01-10", "2025-01-12") },
+      { ...tox("ild", 3, "nivolumab"), ...day("later", "2025-01-11", "2025-01-13") },
+      { ...tox("rash", 1, "pembrolizumab"), ...day("fix", "2025-01-10", "2025-01-14"), supersedesEventId: "original" },
+      { ...day("withdraw", "2025-01-11", "2025-01-15"), kind: "retraction", supersedesEventId: "later", reason: "Wrong chart" },
+    ];
+    const replay = (asOfKnown: string, asOfClinical = "2025-01-11") =>
+      projectCareState([...events].reverse(), { asOfKnown, asOfClinical }).toPatientInput({ cancer: "rcc" });
+    expect(replay("2025-01-13", "2025-01-09").safetyHolds).toEqual([]);
+    expect(replay("2025-01-11").safetyHolds).toEqual([]);
+    expect(replay("2025-01-13").atoms.priorCheckpointPneumonitisGrade).toBe(4);
+    expect(replay("2025-01-14").atoms.priorCheckpointPneumonitisGrade).toBe(3);
+    expect(replay("2025-01-15").safetyHolds).toEqual([]);
+    expect(replay("2025-01-15").atoms.interstitialLungDisease).toBeUndefined();
+  });
+
+  it.each(["pneumonitis", "drug-induced-pneumonitis", "interstitial-pneumonitis", "interstitial-lung-disease"])(
+    "projects %s like canonical ILD, retaining the original T-DXd event", name => {
+      const input = read(tox(name, 2, "t-dxd"));
+      const canonical = read(tox("ild", 2, "trastuzumab-deruxtecan"));
+      expect(input.atoms).toEqual(canonical.atoms);
+      expect(input.patient).toEqual(canonical.patient);
+      expect(input.safetyHolds).toEqual(canonical.safetyHolds);
+      expect(input.timeline.toxicityHistory).toMatchObject([{
+        toxicity: name, rawTerm: name, canonicalTerm: "ild", drugId: "t-dxd", attributedDrug: "t-dxd", grade: 2, resolved: true,
+      }]);
+      expect(input.patient.priorIld).toEqual(["history-of-ild"]);
+      expect(input.atoms).toMatchObject({ interstitialLungDisease: "history", priorTdxdIldGrade: 2 });
+      expect(input.safetyHolds).toMatchObject([{ kind: "adc-ild-rechallenge", drugId: "trastuzumab-deruxtecan", grade: 2 }]);
+    },
+  );
+
+  it("keeps ADC grades drug-specific and separates the grade 2 hold from generic lung history", () => {
+    const active = read(tox("pneumonitis", 3, "datopotamab-deruxtecan", false));
+    expect(active.atoms).toEqual({ interstitialLungDisease: "active", priorDatoDxdIldGrade: 3 });
+    expect(active.safetyHolds).toMatchObject([{ kind: "adc-ild-rechallenge", drugId: "datopotamab-deruxtecan" }]);
+    expect(read(tox("pneumonitis", 1, "t-dxd")).safetyHolds).toEqual([]);
+    expect(read(tox("rash", 1, "trastuzumab-deruxtecan")).atoms).toEqual({});
+    expect(read(tox("pneumonitis", 3, "trastuzumab")).safetyHolds).toEqual([]);
+  });
+
+  it.each(["peripheral-neuropathy", "sensory-neuropathy", "motor-neuropathy", "chemotherapy-induced-peripheral-neuropathy"])(
+    "projects unresolved %s like neuropathy and clears it at resolution", name => {
+      const active = read(tox(name, 3, undefined, false));
+      expect(active.atoms).toEqual(read(tox("neuropathy", 3, undefined, false)).atoms);
+      expect(active.atoms.neuropathyGrade).toBe(3);
+      expect(active.patient.baselineNeuropathy).toEqual(["grade-2-or-higher"]);
+      const mild = read(tox(name, 1, undefined, false));
+      expect(mild.patient.baselineNeuropathy).toEqual(["none-or-grade-1"]);
+      expect(mild.safetyHolds).toEqual([]);
+      const resolved = read({ ...tox("neuropathy", 3, undefined, false), id: "initial" }, tox(name, 3));
+      expect(resolved.atoms.neuropathyGrade).toBeUndefined();
+      expect(resolved.patient.baselineNeuropathy).toBeUndefined();
+    },
+  );
+});
+
+describe("Child-Pugh scores, classifications and discrepancies (v14 B04)", () => {
+  const score = (value: number, categorical?: string, metric = "childPugh") =>
+    ({ ...day("score"), kind: "observation" as const, metric, value, unit: "points", categorical });
+
+  it.each([
+    [5, "A", "a"], [6, "A", "a"], [7, "B", "b7"], [8, "B", "b8-9"], [9, "B", "b8-9"],
+    [10, "C", "c"], [11, "C", "c"], [15, "C", "c"],
+  ] as const)("projects %i points as class %s", (value, grade, band) => {
+    for (const metric of ["childPugh", "childPughScore"]) {
+      const input = projectCareState([score(value, undefined, metric)], jan).toPatientInput({ cancer: "dlbcl" });
+      expect(input.atoms).toMatchObject({ childPughScore: value, childPugh: grade, childPughClass: grade });
+      expect(input.patient.childPugh).toEqual([band]);
+      expect(input.timeline.conflicts).toEqual([]);
+    }
+  });
+
+  it.each([4, 6.5, 16])("does not manufacture a class from %i points", value => {
+    const input = projectCareState([score(value)], jan).toPatientInput({ cancer: "hcc" });
+    expect(input.atoms.childPugh).toBeUndefined();
+    expect(input.patient.childPugh).toBeUndefined();
+  });
+
+  it("retains C and a named hold whichever source gives the reassuring class", () => {
+    const base = { cancer: "dlbcl" };
+    for (const input of [
+      projectCareState([score(5)], jan).toPatientInput({ ...base, childPugh: ["c"] }),
+      projectCareState([score(5)], jan).toPatientInput({ ...base, hepaticFunction: ["severely-impaired"] }),
+      projectCareState([score(11)], jan).toPatientInput({ ...base, childPugh: ["a"] }),
+      projectCareState([score(11, "A")], jan).toPatientInput(base),
+      projectCareState([score(5, "C")], jan).toPatientInput(base),
+      projectCareState([score(5), { ...day("dx"), kind: "diagnosis", cancerId: "dlbcl", facts: { childPugh: "c" } }], jan).toPatientInput(base),
+    ]) {
+      expect(input.atoms).toMatchObject({ childPugh: "C", childPughClass: "C", childPughConflict: "conflict" });
+      expect(input.patient.childPugh).toEqual(["c"]);
+      expect(input.timeline.conflicts).toEqual(input.safetyHolds);
+      expect(input.safetyHolds).toMatchObject([{
+        kind: "child-pugh-conflict", severity: "hold", eventIds: expect.arrayContaining(["score"]), detail: expect.stringMatching(/Child-Pugh.*conflict/),
+      }]);
+    }
+    expect(projectCareState([score(5, "A")], jan).toPatientInput({ ...base, childPugh: ["a"] }).safetyHolds).toEqual([]);
+  });
+
+  it("preserves conflicting scores without selecting a numeric winner, and retracts only the withdrawn score", () => {
+    const events: CareEvent[] = [
+      score(5), { ...score(11), id: "severe" },
+      { ...day("withdraw", "2025-01-01", "2025-01-02"), kind: "retraction", supersedesEventId: "severe", reason: "Correction" },
+    ];
+    const state = projectCareState(events, jan);
+    const before = state.toPatientInput({ cancer: "hcc" });
+    expect(state.conflictingObservations).toMatchObject([{ metric: "childPugh", eventIds: ["score", "severe"] }]);
+    expect(before.atoms.childPughScore).toBeUndefined();
+    expect(before.atoms.childPugh).toBe("C");
+    expect(before.safetyHolds).toMatchObject([{ kind: "child-pugh-conflict", eventIds: ["score", "severe"] }]);
+    const after = projectCareState(events, { ...jan, asOfKnown: "2025-01-02" }).toPatientInput({ cancer: "hcc" });
+    expect(after.atoms.childPugh).toBe("A");
+    expect(after.safetyHolds).toEqual([]);
+  });
+
+  it("carries stale severe scores even under a discordant A, expires reassurance and accepts a fresh repeat", () => {
+    const read = (...events: CareEvent[]) => projectCareState(events, feb).toPatientInput({ cancer: "hcc" });
+    expect(read(score(5)).atoms.childPugh).toBeUndefined();
+    const old = projectCareState([score(5, undefined, "childPughScore")], { ...feb, freshnessDays: { childPugh: 31 } });
+    expect(old.toPatientInput({ cancer: "hcc" }).atoms.childPugh).toBe("A");
+    expect(read(score(11, "A")).atoms.childPugh).toBe("C");
+    expect(read(score(11), { ...score(5), ...day("repeat", "2025-02-01") }).atoms.childPugh).toBe("A");
+  });
+});

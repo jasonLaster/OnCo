@@ -10,11 +10,13 @@ import {
   drugClassesOf, EITHER_OR_STRATEGIES, payloadClassOf, STRATEGY_COMPONENTS, type PriorLine,
 } from "./intervention";
 import {
-  ANTHRACYCLINES, ASSAY_NEGATIVE_VALUES, CHECKPOINT_INHIBITORS, LU_PSMA, qtcBarsStart, REGIMEN_COMPONENTS, type SafetyAlert,
+  ANTHRACYCLINES, ASSAY_NEGATIVE_VALUES, CHECKPOINT_INHIBITORS, ILD_HIGH_RISK_ADCS, LU_PSMA, qtcBarsStart, REGIMEN_COMPONENTS, type SafetyAlert,
 } from "./patient-safety";
 import { gradeClaim } from "./reasoner";
 import { RADIOTHERAPY_WORDS, radiotherapyPregnancyAlerts } from "./reproductive-safety";
+import { HEPATIC_BAND_GRADES } from "./safety-rules-compiled";
 import { DIMENSIONS, SituationSchema, type Dimension, type Situation } from "./situation";
+import { normalizeToxicity } from "./toxicity-normalization";
 import { tumorBoard, type BoardOptions, type TumorBoardAssessment } from "./tumor-board";
 
 const text = z.string().trim().min(1);
@@ -109,7 +111,8 @@ export const DEFAULT_FRESHNESS_DAYS: Readonly<Record<string, number>> = {
 };
 const FALLBACK_FRESHNESS_DAYS = 30;
 const freshnessOf = (q: Query, metric: string) =>
-  q.freshnessDays?.[metric] ?? q.staleObservationDays ?? DEFAULT_FRESHNESS_DAYS[metric] ?? FALLBACK_FRESHNESS_DAYS;
+  q.freshnessDays?.[metric] ?? (metric === "childPughScore" ? q.freshnessDays?.childPugh : undefined) ??
+  q.staleObservationDays ?? DEFAULT_FRESHNESS_DAYS[metric] ?? FALLBACK_FRESHNESS_DAYS;
 
 const days = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000;
 function months(from: string, to: string) {
@@ -201,7 +204,7 @@ const patientDimensions = new Set<string>([
   "cyp2d6Comedication", "cyp2c8Comedication", "cyp1a2Comedication",
 ] satisfies Dimension[]);
 const patientMetrics = new Set([
-  ...patientDimensions, "anc", "platelets", "crcl", "egfr", "bilirubin", "qtc", "ecog", "weight", "lvef", "pregnancy",
+  ...patientDimensions, "childPughScore", "anc", "platelets", "crcl", "egfr", "bilirubin", "qtc", "ecog", "weight", "lvef", "pregnancy",
 ]);
 
 /** Resolve ownership only after both clocks and corrections. A correction can omit an inherited primary id.
@@ -263,8 +266,13 @@ type Course = { primaryId?: string; drug: string; start?: Start; stop?: Stop };
 type Severity = "warning" | "hold" | "contraindicated";
 /** Something in the record itself to check: not a verdict on any option. */
 export type TimelineWarning = {
-  kind: "unassigned-primary" | "suppressed-stop" | "implausible-dose" | "overlapping-same-class" | "comedication-conflict";
+  kind: "unassigned-primary" | "suppressed-stop" | "implausible-dose" | "overlapping-same-class" | "comedication-conflict"
+    | "checkpoint-history-conflict" | "child-pugh-conflict";
   severity: Severity; eventIds: string[]; drugs?: string[]; detail: string; basis?: string;
+};
+
+type ProjectionConflict = TimelineWarning & {
+  kind: "checkpoint-history-conflict" | "child-pugh-conflict"; dimension: Dimension; values: string[];
 };
 
 type ComedicationConflict = TimelineWarning & {
@@ -464,6 +472,14 @@ export type StaleObservation = {
   value: number | string; unit?: string; carriedForward: boolean; repeatRequired: true; reason: string;
 };
 
+// Child-Turcotte-Pugh classification, Merck Manual Professional, Cirrhosis, and PMC5793147 table 2.
+// Five components scored 1–3 each. Preserve the Situation schema's split of class B.
+function childPughBand(score: number) {
+  if (!Number.isInteger(score) || score < 5 || score > 15) return undefined;
+  return score <= 6 ? "a" : score === 7 ? "b7" : score <= 9 ? "b8-9" : "c";
+}
+const childPughMetric = (metric: string) => metric === "childPugh" || metric === "childPughScore";
+
 /**
  * Whether a reading falls outside the range that reassures, at the edges of the bands this module and the safety
  * gates already read: creatinine clearance and eGFR below 60, LVEF below 50%, neutrophils below 1500 and platelets
@@ -481,9 +497,9 @@ function outsideReassuringRange({ metric, value: n, unit, categorical }: Observa
     case "platelets": return perUl < 150_000;
     case "ecog": return n >= 2;
     case "bilirubin": return unit.endsWith("ULN") || unit === "×baseline" ? n > 1 : undefined;
-    case "childPugh": {
-      const category = categorical?.toLowerCase();
-      return category ? !category.startsWith("a") : n >= 7;
+    case "childPugh": case "childPughScore": {
+      const bands = [categorical?.toLowerCase(), childPughBand(n)];
+      return bands.some(b => b && ["b", "b7", "b8-9", "c"].includes(b)) ? true : bands.includes("a") ? false : undefined;
     }
     default: return undefined;
   }
@@ -518,7 +534,8 @@ function measurements(events: CareEvent[], q: Query, belongs: (e: CareEvent) => 
   }
   for (const e of events) {
     if (e.kind === "observation") {
-      add(e.metric, e, JSON.stringify([e.value, e.unit, e.categorical]));
+      // Compare score with score and stated class with stated class. Reconcile the two after freshness checks.
+      add(childPughMetric(e.metric) ? "childPughScore" : e.metric, e, JSON.stringify([e.value, e.unit, e.categorical]));
       continue;
     }
     if (e.kind === "diagnosis") {
@@ -544,25 +561,33 @@ function measurements(events: CareEvent[], q: Query, belongs: (e: CareEvent) => 
         add("pathologicResponse", e, e.response === "pcr" ? "pcr" : "residual-class-not-stated");
     }
   }
-  for (const [metric, group] of byMetric) {
+  function reading(event: Observation): LatestObservation {
+    const ageDays = days(event.effectiveAt, q.asOfClinical), freshnessDays = freshnessOf(q, event.metric);
+    const stale = ageDays > freshnessDays;
+    // An old reading never reassures. One outside the reassuring range is still read until a repeat replaces it.
+    return { ...event, stale, ageDays, freshnessDays, carriedForward: stale && outsideReassuringRange(event) === true };
+  }
+  for (const [key, group] of byMetric) {
     const { event, value } = group[group.length - 1];
+    const metric = event.kind === "observation" ? event.metric : key;
     if (new Set(group.map(r => r.value)).size > 1) {
       conflictingObservations.push({ metric, effectiveAt: event.effectiveAt, eventIds: group.map(r => r.event.id) });
-      currentFacts.set(metric, undefined);
-    } else if (event.kind === "observation") {
-      const ageDays = days(event.effectiveAt, q.asOfClinical), freshnessDays = freshnessOf(q, metric);
-      const stale = ageDays > freshnessDays;
-      // An old reading never reassures. One outside the reassuring range is still read until a repeat replaces it.
-      latest.set(metric, { ...event, stale, ageDays, freshnessDays, carriedForward: stale && outsideReassuringRange(event) === true });
-    } else currentFacts.set(metric, group.every(r => r.pending) ? undefined : value);
+      if (key !== "childPughScore") currentFacts.set(metric, undefined);
+    } else if (event.kind === "observation") latest.set(metric, reading(event));
+    else currentFacts.set(metric, group.every(r => r.pending) ? undefined : value);
   }
-  return { latestObservations: Object.fromEntries(latest), conflictingObservations, nonInformativeResults, currentFacts };
+  // Tied scores may still agree on class. Never select a numeric winner from the tie.
+  const childScores = (byMetric.get("childPughScore") ?? []).map(r => r.event).filter(e => e.kind === "observation").map(reading);
+  return {
+    latestObservations: Object.fromEntries(latest), conflictingObservations, nonInformativeResults, currentFacts,
+    childScores, childFacts: byMetric.get("childPugh") ?? [], hepaticFacts: byMetric.get("hepaticFunction") ?? [],
+  };
 }
 
 // The board reads some quantities as measurements and some as bands. Keep its units and its distinct scales.
 const observationDimensions: Record<string, Dimension> = {
   crcl: "renalFunction", lvef: "cardiacFunction", ecog: "performanceStatus", qtc: "baselineQtc",
-  childPugh: "childPugh", anc: "anc", platelets: "platelets",
+  anc: "anc", platelets: "platelets",
 };
 function applyObservation(e: Observation, patient: PatientFacts, atoms: Atoms) {
   const { metric, value: n, unit } = e;
@@ -602,15 +627,6 @@ function applyObservation(e: Observation, patient: PatientFacts, atoms: Atoms) {
       atoms.ecogScore = n;
       patient.performanceStatus = [n <= 1 ? "0-1" : n === 2 ? "2" : "3-4"];
       break;
-    case "childPugh": {
-      const category = e.categorical?.toLowerCase();
-      if (category && ["a", "b", "b7", "b8-9", "c"].includes(category)) {
-        atoms.childPugh = category[0].toUpperCase();
-        patient.childPugh = category === "b" ? ["b7", "b8-9"] : [category];
-      }
-      atoms.childPughScore = n;
-      break;
-    }
     case "weight":
       requireUnit("kg");
       atoms.weightKg = n;
@@ -619,6 +635,52 @@ function applyObservation(e: Observation, patient: PatientFacts, atoms: Atoms) {
       // Only explicitly mapped quantities can become decision atoms.
       if (e.categorical && Object.hasOwn(DIMENSIONS, metric)) patient[metric] = [e.categorical];
   }
+}
+
+// A category can come from the caller, a diagnosis, or the observation itself. A score never
+// erases a discordant class. Retain the worst supported class for safety pending reconciliation.
+function projectChildPugh(
+  readings: LatestObservation[], stated: Reading[], hepatic: Reading[], patient: PatientFacts, atoms: Atoms, conflicts: ProjectionConflict[],
+) {
+  const scores = readings.filter(e => !e.stale || e.carriedForward);
+  if (readings.length && !scores.length && !stated.length && patient.childPugh?.every(b => b === "a")) delete patient.childPugh;
+  const bands = new Set<string>();
+  const add = (category?: string) => {
+    const band = category?.toLowerCase();
+    if (band && ["a", "b", "b7", "b8-9", "c"].includes(band)) bands.add(band);
+  };
+  // Multi-valued model populations do not establish an individual patient's worst class.
+  if (patient.childPugh?.length === 1) add(patient.childPugh[0]);
+  for (const r of stated) if (!r.pending) add(r.value);
+  for (const e of scores) {
+    add(childPughBand(e.value));
+    add(e.categorical);
+  }
+  const numeric = new Set(scores.map(e => e.value));
+  if (numeric.size === 1) atoms.childPughScore = scores[0].value;
+  if (!bands.size) return;
+
+  const classes = new Set([...bands].map(b => b[0].toUpperCase()));
+  const liver = new Set(hepatic.filter(r => !r.pending && r.event.kind !== "observation").map(r => r.value));
+  if (patient.hepaticFunction?.length === 1) liver.add(patient.hepaticFunction[0]);
+  for (const band of liver) if (HEPATIC_BAND_GRADES[band]) classes.add(HEPATIC_BAND_GRADES[band]);
+  const worst = classes.has("C") ? "C" : classes.has("B") ? "B" : "A";
+  const splitB = bands.has("b7") && bands.has("b8-9");
+  const conflict = classes.size > 1 || splitB || (liver.has("adequate") && worst !== "A");
+  if (conflict) {
+    atoms.childPughConflict = "conflict";
+    const values = [...bands, ...liver];
+    conflicts.push({
+      kind: "child-pugh-conflict", severity: "hold", dimension: "childPugh", values,
+      eventIds: [...new Set([...scores.map(e => e.id), ...stated.map(r => r.event.id), ...hepatic.map(r => r.event.id)])],
+      detail: `Child-Pugh and liver assessments conflict (${values.join(", ")}). Review the discrepancy before treatment. Safety checks use class ${worst}.`,
+    });
+  }
+  if (!scores.length && !conflict) return;
+  atoms.childPugh = worst;
+  atoms.childPughClass = worst;
+  if (worst === "B") patient.childPugh = bands.has("b8-9") ? ["b8-9"] : bands.has("b7") ? ["b7"] : ["b7", "b8-9"];
+  else patient.childPugh = [worst.toLowerCase()];
 }
 
 const contextKeys = {
@@ -662,35 +724,89 @@ const DOXORUBICIN_DOSE_BASIS = "The doxorubicin US label (DailyMed set id 00634b
 
 export type ClinicalFlag = {
   kind: "anthracycline-after-mediastinal-radiotherapy" | "radiotherapy-in-pregnancy"
-    | "checkpoint-rechallenge" | "trastuzumab-washout";
+    | "checkpoint-rechallenge" | "adc-ild-rechallenge" | "trastuzumab-washout";
+  drugId?: string; grade?: number;
   severity: Severity; eventIds: string[]; detail: string; basis: string;
 };
 
 const KEYTRUDA_BASIS = "KEYTRUDA US prescribing information, dosage modifications for adverse reactions (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287).";
 const HERCEPTIN_BASIS = "Herceptin US prescribing information, sections 7 and 8.3 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=492dbdb2-077e-4064-bff3-372d6af0a7a2).";
 
-// Keep the recorded attribution. A preceding treatment alone does not establish causality, and
-// resolution of symptoms does not erase an earlier grade or authorise rechallenge.
-function checkpointFlags(history: EventOf<"toxicity">[], atoms: Atoms): ClinicalFlag[] {
+const toxicityDrugs = [...CHECKPOINT_INHIBITORS, ...ILD_HIGH_RISK_ADCS];
+const normalizeEvent = (event: EventOf<"toxicity">) => normalizeToxicity(event, toxicityDrugs);
+const adcIld = new Map([
+  ["trastuzumab-deruxtecan", { atom: "priorTdxdIldGrade", label: "ENHERTU", setId: "7e67e73e-ddf4-4e4d-8b50-09d7514910b6" }],
+  ["datopotamab-deruxtecan", { atom: "priorDatoDxdIldGrade", label: "DATROWAY", setId: "2950227c-6230-4ca4-a135-46e44d9424a0" }],
+]);
+
+// A preceding treatment alone does not establish causality. Resolution changes current symptoms,
+// while the highest attributed grade remains relevant to rechallenge until corrected or withdrawn.
+function projectToxicities(
+  history: ReturnType<typeof normalizeEvent>[], patient: PatientFacts, atoms: Atoms,
+  conflicts: ProjectionConflict[],
+): ClinicalFlag[] {
   const flags: ClinicalFlag[] = [];
+  const peak = (key: string, grade: number) => { atoms[key] = Math.max(Number(atoms[key] ?? 0), grade); };
   for (const e of history) {
-    const name = e.toxicity.toLowerCase();
-    const myocarditis = /^(?:(?:checkpoint|immune-mediated|immune-related)-)?myocarditis$/.test(name);
+    const { canonicalTerm, canonicalDrug, grade } = e;
+    const lung = canonicalTerm === "ild", myocarditis = canonicalTerm === "myocarditis";
+    if (lung) {
+      patient.priorIld = ["history-of-ild"];
+      atoms.interstitialLungDisease = e.resolved ? "history" : "active";
+      const adc = canonicalDrug && adcIld.get(canonicalDrug);
+      if (adc && grade >= 2) {
+        peak(adc.atom, grade);
+        flags.push({
+          kind: "adc-ild-rechallenge", severity: "hold", eventIds: [e.id], drugId: canonicalDrug, grade,
+          detail: `Grade ${grade} ILD or pneumonitis attributed to ${canonicalDrug}. The ${adc.label} label calls for permanent discontinuation for grade 2 or higher ILD or pneumonitis.`,
+          basis: `${adc.label} US prescribing information, section 5.1 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${adc.setId}).`,
+        });
+      }
+    }
+    if (canonicalTerm === "neuropathy") {
+      if (e.resolved) {
+        delete patient.baselineNeuropathy;
+        delete atoms.neuropathyGrade;
+      } else {
+        patient.baselineNeuropathy = [grade >= 2 ? "grade-2-or-higher" : "none-or-grade-1"];
+        atoms.neuropathyGrade = grade;
+      }
+    }
+
     const cause = e.causality?.toLowerCase();
-    const immune = e.immuneRelated ?? (
-      CHECKPOINT_INHIBITORS.includes(e.drugId ?? "") || CHECKPOINT_INHIBITORS.includes(cause ?? "") ||
-      ["checkpoint", "checkpoint-inhibitor", "immune-mediated", "immune-related"].includes(cause ?? "") ||
-      /^(checkpoint|immune-mediated|immune-related)-/.test(name)
-    );
-    if (e.grade < 2 || e.immuneRelated === false || (!myocarditis && !(immune && e.grade >= 3))) continue;
-    if (immune && myocarditis) {
-      atoms.priorCheckpointMyocarditisGrade = Math.max(Number(atoms.priorCheckpointMyocarditisGrade ?? 0), e.grade);
+    const checkpoint = canonicalDrug ? CHECKPOINT_INHIBITORS.includes(canonicalDrug)
+      : cause === "checkpoint" || cause === "checkpoint-inhibitor" || e.immunePrefix === "checkpoint";
+    if (checkpoint) {
+      // A contradiction is a record discrepancy even when the toxicity itself was mild.
+      // Do not silently turn it into a new treatment line or a blanket class contraindication.
+      const pd1 = canonicalDrug && !["ipilimumab", "tremelimumab", "relatlimab"].includes(canonicalDrug);
+      for (const dimension of ["chlPriorCheckpoint", "mesoCheckpointHistory", "npcPriorPd1", "analPriorPd1"] as const) {
+        if ((dimension === "npcPriorPd1" || dimension === "analPriorPd1") && !pd1) continue;
+        const stated = patient[dimension];
+        if (stated?.length !== 1 || !["none", "naive"].includes(stated[0])) continue;
+        const agent = canonicalDrug ?? "checkpoint inhibitor";
+        atoms.checkpointHistoryConflict = "conflict";
+        conflicts.push({
+          kind: "checkpoint-history-conflict", severity: "warning", dimension, eventIds: [e.id], values: [stated[0], agent],
+          detail: `The recorded history says no prior checkpoint therapy, but a toxicity is attributed to ${agent}. Verify this conflict before treatment.`,
+        });
+      }
+    }
+    const immune = e.immuneRelated ?? (checkpoint || cause === "immune-mediated" || cause === "immune-related" || !!e.immunePrefix);
+    if (grade < 2 || e.immuneRelated === false || (canonicalDrug && !checkpoint)) continue;
+    if (!myocarditis && (!immune || grade < 3)) continue;
+    // Preserve the broader review of possible myocarditis and other severe immune events.
+    // Named checkpoint or explicit immune attribution is required for the grade-specific safety atoms.
+    if (immune && (myocarditis || lung)) {
+      peak(myocarditis ? "priorCheckpointMyocarditisGrade" : "priorCheckpointPneumonitisGrade", grade);
+      atoms.checkpointRechallengeHold = "hold";
     }
     const attribution = [e.drugId, e.causality].filter(Boolean).join(", ");
     flags.push({
-      kind: "checkpoint-rechallenge", severity: "hold", eventIds: [e.id], basis: KEYTRUDA_BASIS,
-      detail: `Grade ${e.grade} ${e.toxicity}${attribution ? " (" + attribution + ")" : ""}. Review causality and the drug label before any checkpoint rechallenge. ` +
-        (myocarditis || e.grade === 4
+      kind: "checkpoint-rechallenge", severity: "hold", eventIds: [e.id], basis: KEYTRUDA_BASIS, drugId: canonicalDrug, grade,
+      detail: `Grade ${grade} ${e.rawTerm}${attribution ? " (" + attribution + ")" : ""}. Review causality and the drug label before any checkpoint rechallenge. ` +
+        (lung ? "The pembrolizumab label calls for permanent discontinuation for grade 3 or 4 immune-mediated pneumonitis."
+          : myocarditis || grade === 4
           ? "The pembrolizumab label calls for permanent discontinuation for grade 2–4 immune-mediated myocarditis or a life-threatening grade 4 immune-mediated reaction."
           : "Check organ-specific criteria for permanent discontinuation, including whether a severe immune reaction recurred and needed systemic immunosuppression."),
     });
@@ -780,14 +896,15 @@ function project(h: History, q: Query, heads: CareEvent[]) {
     detail: "Several primaries are possible. Specify a primary id before using these events as tumour-specific evidence.",
   });
   const primaryEvents = events.filter(belongs);
-  const toxicityHistory = events.filter(e => e.kind === "toxicity");
+  const toxicityHistory = events.filter(e => e.kind === "toxicity").map(normalizeEvent);
   const rows = courses(events, h.roots, retracted, timelineWarnings, owner);
   const exposure = exposures(rows, q.asOfClinical);
   const lifetimeDrugs = [...new Set(rows.map(r => r.drug))];
   // A legacy log may switch cancer without identifying episodes. Preserve exposure across that
   // switch, while an explicit primary query or tagged history returns only the selected drugs.
   const unscoped = !q.primaryId && !events.some(e => "primaryId" in e && e.primaryId);
-  const { latestObservations, conflictingObservations, nonInformativeResults, currentFacts } = measurements(events, q, belongs);
+  const { latestObservations, conflictingObservations, nonInformativeResults, currentFacts,
+    childScores, childFacts, hepaticFacts } = measurements(events, q, belongs);
   const trastuzumab = exposure.priorExposures.filter(e => e.drug === "trastuzumab")
     .sort((a, b) => a.lastDoseDate.localeCompare(b.lastDoseDate)).at(-1);
   const monthsSinceLastTrastuzumab = rows.some(r => r.drug === "trastuzumab" && !r.stop)
@@ -908,21 +1025,6 @@ function project(h: History, q: Query, heads: CareEvent[]) {
     }
     let tissue = false;
     for (const e of events) {
-      if (e.kind === "toxicity") {
-        if (e.toxicity === "ild") {
-          patient.priorIld = ["history-of-ild"];
-          atoms.interstitialLungDisease = e.resolved ? "history" : "active";
-        }
-        if (e.toxicity === "neuropathy") {
-          if (e.resolved) {
-            delete patient.baselineNeuropathy;
-            delete atoms.neuropathyGrade;
-          } else {
-            patient.baselineNeuropathy = [e.grade >= 2 ? "grade-2-or-higher" : "none-or-grade-1"];
-            atoms.neuropathyGrade = e.grade;
-          }
-        }
-      }
       if (e.kind === "comorbidity-or-context" && e.context !== "comedication") {
         // An expired not-pregnant status says nothing now: fall back to what the caller states, or to nothing.
         if (e.context === "contraception") atoms.contraceptionStatus = e.value;
@@ -964,9 +1066,13 @@ function project(h: History, q: Query, heads: CareEvent[]) {
       } else patient[key] = [value];
     }
     for (const e of Object.values(latestObservations)) {
+      if (childPughMetric(e.metric)) continue;
       if (Object.hasOwn(observationDimensions, e.metric)) delete patient[observationDimensions[e.metric]];
       if (!e.stale || e.carriedForward) applyObservation(e, patient, atoms);
     }
+    const conflicts: ProjectionConflict[] = [];
+    projectChildPugh(childScores, childFacts, hepaticFacts, patient, atoms, conflicts);
+    const clinicalFlags = projectToxicities(toxicityHistory, patient, atoms, conflicts);
     const mediastinal = radiotherapyFields.filter(f => f.totalGy > 0 && mediastinalField(f.site));
     if (mediastinal.length) atoms.priorMediastinalRadiotherapyGy = round(mediastinal.reduce((sum, f) => sum + f.totalGy, 0));
     const doseFloors: string[] = [];
@@ -977,7 +1083,6 @@ function project(h: History, q: Query, heads: CareEvent[]) {
     }
     const parsed = resolveHer2Reflex(SituationSchema.parse({ cancer, ...patient }), atoms);
 
-    const clinicalFlags = checkpointFlags(toxicityHistory, atoms);
     if (trastuzumab && monthsSinceLastTrastuzumab !== undefined) {
       atoms.monthsSinceLastTrastuzumab = monthsSinceLastTrastuzumab;
       if (monthsSinceLastTrastuzumab < 7) clinicalFlags.push({
@@ -1002,9 +1107,12 @@ function project(h: History, q: Query, heads: CareEvent[]) {
         detail: `the patient is pregnant and a radiotherapy field is running or planned: ${alert.detail}`, basis: alert.basis,
       });
     }
-    const safetyHolds = [...comedicationConflicts, ...clinicalFlags.filter(f => f.severity === "hold")];
+    const safetyHolds = [
+      ...comedicationConflicts, ...conflicts.filter(c => c.severity === "hold"), ...clinicalFlags.filter(f => f.severity === "hold"),
+    ];
     const timeline = {
-      primaryId, lifetimeDrugs, toxicityHistory, monthsSinceLastTrastuzumab, comedicationConflicts, safetyHolds, timelineWarnings,
+      primaryId, lifetimeDrugs, toxicityHistory, monthsSinceLastTrastuzumab, comedicationConflicts, safetyHolds, conflicts,
+      timelineWarnings: [...timelineWarnings, ...conflicts],
       radiotherapyFields: [
         ...radiotherapyFields.map(f => ({ eventId: f.id, site: f.site, totalGy: f.totalGy, fractions: f.fractions, effectiveAt: f.effectiveAt, endDate: f.endDate, active: f.active, planned: false })),
         ...plannedRadiotherapyFields.map(f => ({ eventId: f.id, site: f.site, totalGy: f.totalGy, fractions: f.fractions, effectiveAt: f.effectiveAt, endDate: f.endDate, active: false as boolean | undefined, planned: true })),

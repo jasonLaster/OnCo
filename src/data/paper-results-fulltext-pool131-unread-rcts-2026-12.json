@@ -1,0 +1,1534 @@
+{
+  "29949494": [
+    {
+      "id": "p131-pr-mfs",
+      "cohort": "p131-pr",
+      "population": "PROSPER — Men with nonmetastatic castration-resistant prostate cancer and a PSA doubling time of ten months or less continuing androgen deprivation.",
+      "endpoint": "Metastasis-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Enzalutamide",
+      "referenceGroup": "Placebo",
+      "estimate": 0.29,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.24,
+        "upper": 0.35
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "endpointDefinition": "Time from randomisation to the first of centrally reviewed radiographic progression at any time or death from any cause without radiographic progression up to 112 days after stopping the trial regimen.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8288034/",
+        "location": "Results",
+        "text": "Enzalutamide treatment resulted in a 71% lower risk of radiographic progression or death than did placebo (hazard ratio, 0.29; 95% CI, 0.24 to 0.35; P<0.001)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary end point was metastasis-free survival, defined as the time from randomization to radiographic progression, as determined by central review at any time, or as the time to death from any cause during the period from randomization to 112 days after the discontinuation of the trial regimen without evidence of radiographic progression, whichever occurred first."
+      }
+    },
+    {
+      "id": "p131-pr-mfs-median",
+      "cohort": "p131-pr",
+      "population": "PROSPER — Men with nonmetastatic castration-resistant prostate cancer and a PSA doubling time of ten months or less continuing androgen deprivation.",
+      "endpoint": "Metastasis-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Enzalutamide",
+          "median": 36.6
+        },
+        {
+          "group": "Placebo",
+          "median": 14.7
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8288034/",
+        "location": "Results",
+        "text": "The median metastasis-free survival was 36.6 months in the enzalutamide group versus 14.7 months in the placebo group, with a median follow-up of 18.5 months and 15.1 months, respectively."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary end point was metastasis-free survival, defined as the time from randomization to radiographic progression, as determined by central review at any time, or as the time to death from any cause during the period from randomization to 112 days after the discontinuation of the trial regimen without evidence of radiographic progression, whichever occurred first."
+      }
+    },
+    {
+      "id": "p131-pr-mfs-sensitivity",
+      "cohort": "p131-pr",
+      "population": "PROSPER — Men with nonmetastatic castration-resistant prostate cancer and a PSA doubling time of ten months or less continuing androgen deprivation.",
+      "endpoint": "Metastasis-free survival including all deaths",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Enzalutamide",
+      "referenceGroup": "Placebo",
+      "estimate": 0.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.36
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8288034/",
+        "location": "Results",
+        "text": "The results of a prespecified sensitivity analysis in which deaths without radiographic progression were included regardless of timing were consistent with the results of the primary analysis of metastasis-free survival (hazard ratio for radiographic progression or death, 0.30; 95% CI, 0.25 to 0.36)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary end point was metastasis-free survival, defined as the time from randomization to radiographic progression, as determined by central review at any time, or as the time to death from any cause during the period from randomization to 112 days after the discontinuation of the trial regimen without evidence of radiographic progression, whichever occurred first."
+      }
+    },
+    {
+      "id": "p131-pr-os",
+      "cohort": "p131-pr",
+      "population": "PROSPER — Men with nonmetastatic castration-resistant prostate cancer and a PSA doubling time of ten months or less continuing androgen deprivation.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Enzalutamide",
+      "referenceGroup": "Placebo",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 1.09
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.15,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.001
+      },
+      "analysis": "secondary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8288034/",
+        "location": "Table 2, overall survival",
+        "text": "Median survival — mo | NR | NR | 0.80 (0.58–1.09) | 0.15",
+        "tableHeader": "End Point | Enzalutamide Group (N = 933) | Placebo Group (N = 468) | Hazard Ratio (95% CI) | P Value"
+      },
+      "context": {
+        "location": "Methods, statistical analysis",
+        "text": "The first interim analysis for overall survival, the results of which are presented in this article, was conducted at the 0.001 significance level."
+      }
+    },
+    {
+      "id": "p131-pr-os-median",
+      "cohort": "p131-pr",
+      "population": "PROSPER — Men with nonmetastatic castration-resistant prostate cancer and a PSA doubling time of ten months or less continuing androgen deprivation.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Enzalutamide",
+          "median": "not-reached"
+        },
+        {
+          "group": "Placebo",
+          "median": "not-reached"
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8288034/",
+        "location": "Results",
+        "text": "At the first interim analysis of overall survival, 103 patients (11%) in the enzalutamide group and 62 (13%) in the placebo group had died (Table 2). The median overall survival was not reached in either group (Table 2, and Fig. S3 in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The first interim analysis for overall survival, the results of which are presented in this article, was conducted at the 0.001 significance level. The final analysis of overall survival has not yet been performed (see the protocol)."
+      }
+    },
+    {
+      "id": "p131-pr-severe",
+      "cohort": "p131-pr-safe",
+      "population": "PROSPER — Men who took at least one dose of enzalutamide or placebo.",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During trial safety follow-up",
+      "groups": [
+        {
+          "group": "Enzalutamide",
+          "percent": 31,
+          "numerator": 292
+        },
+        {
+          "group": "Placebo",
+          "percent": 23,
+          "numerator": 109
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8288034/",
+        "location": "Table 3",
+        "text": "Any adverse event | 808 (87) | 292 (31) | 360 (77) | 109 (23)",
+        "tableHeader": "Event | Enzalutamide Group (N = 930) | Placebo Group (N = 465) ⏎  | All Grades | Grade ≥3 | All Grades | Grade ≥3"
+      },
+      "context": {
+        "location": "Results, safety",
+        "text": "The median reporting period for adverse events was 18.0 months in the enzalutamide group and 11.1 months in the placebo group. Adverse events of grade 3 or higher were reported in a higher percentage of patients in the enzalutamide group than in the placebo group."
+      }
+    },
+    {
+      "id": "p131-pr-serious",
+      "cohort": "p131-pr-safe",
+      "population": "PROSPER — Men who took at least one dose of enzalutamide or placebo.",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During trial safety follow-up",
+      "groups": [
+        {
+          "group": "Enzalutamide",
+          "percent": 24,
+          "numerator": 226
+        },
+        {
+          "group": "Placebo",
+          "percent": 18,
+          "numerator": 85
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8288034/",
+        "location": "Table 3",
+        "text": "Any serious adverse event* | 226 (24) | — | 85 (18) | —",
+        "tableHeader": "Event | Enzalutamide Group (N = 930) | Placebo Group (N = 465) ⏎  | All Grades | Grade ≥3 | All Grades | Grade ≥3"
+      },
+      "context": {
+        "location": "Results, safety",
+        "text": "The median reporting period for adverse events was 18.0 months in the enzalutamide group and 11.1 months in the placebo group. Adverse events of grade 3 or higher were reported in a higher percentage of patients in the enzalutamide group than in the placebo group."
+      }
+    },
+    {
+      "id": "p131-pr-stop",
+      "cohort": "p131-pr-safe",
+      "population": "PROSPER — Men who took at least one dose of enzalutamide or placebo.",
+      "endpoint": "Discontinuation due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During trial safety follow-up",
+      "groups": [
+        {
+          "group": "Enzalutamide",
+          "percent": 9,
+          "numerator": 87
+        },
+        {
+          "group": "Placebo",
+          "percent": 6,
+          "numerator": 28
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8288034/",
+        "location": "Table 3",
+        "text": "Adverse event leading to discontinuation of trial regimen | 87 (9) | — | 28 (6) | —",
+        "tableHeader": "Event | Enzalutamide Group (N = 930) | Placebo Group (N = 465) ⏎  | All Grades | Grade ≥3 | All Grades | Grade ≥3"
+      },
+      "context": {
+        "location": "Results, safety",
+        "text": "The median reporting period for adverse events was 18.0 months in the enzalutamide group and 11.1 months in the placebo group. Adverse events of grade 3 or higher were reported in a higher percentage of patients in the enzalutamide group than in the placebo group."
+      }
+    }
+  ],
+  "37870973": [
+    {
+      "id": "p131-lib-planned-pfs",
+      "cohort": "p131-lib-p",
+      "population": "LIBRETTO-431 — Patients whose physicians planned pembrolizumab if assigned to control.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Selpercatinib",
+      "referenceGroup": "Platinum, pemetrexed and pembrolizumab",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 0.7
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698285/",
+        "location": "Results",
+        "text": "In this population, median progression-free survival assessed by blinded independent central review was 24.8 months (95% confidence interval [CI], 16.9 to not estimable) with selpercatinib and 11.2 months (95% CI, 8.8 to 16.8) with control treatment, corresponding to a hazard ratio for progression or death of 0.46 (95% CI, 0.31 to 0.70; P<0.001)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary end point — progression-free survival assessed by blinded independent central review — was sequentially tested, first in patients in the intention-to-treat–pembrolizumab population, which consisted of patients who underwent randomization and whose physicians had planned to treat them with pembrolizumab in the event that they were assigned to the control group;"
+      }
+    },
+    {
+      "id": "p131-lib-planned-median",
+      "cohort": "p131-lib-p",
+      "population": "LIBRETTO-431 — Patients whose physicians planned pembrolizumab if assigned to control.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Selpercatinib",
+          "median": 24.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.9,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Platinum, pemetrexed and pembrolizumab",
+          "median": 11.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.8,
+            "upper": 16.8
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698285/",
+        "location": "Results",
+        "text": "In this population, median progression-free survival assessed by blinded independent central review was 24.8 months (95% confidence interval [CI], 16.9 to not estimable) with selpercatinib and 11.2 months (95% CI, 8.8 to 16.8) with control treatment, corresponding to a hazard ratio for progression or death of 0.46 (95% CI, 0.31 to 0.70; P<0.001)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary end point — progression-free survival assessed by blinded independent central review — was sequentially tested, first in patients in the intention-to-treat–pembrolizumab population, which consisted of patients who underwent randomization and whose physicians had planned to treat them with pembrolizumab in the event that they were assigned to the control group;"
+      }
+    },
+    {
+      "id": "p131-lib-response",
+      "cohort": "p131-lib-p",
+      "population": "LIBRETTO-431 — Patients whose physicians planned pembrolizumab if assigned to control.",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "Blinded independent central review at interim analysis",
+      "groups": [
+        {
+          "group": "Selpercatinib",
+          "percent": 84,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 76,
+            "upper": 90
+          }
+        },
+        {
+          "group": "Platinum, pemetrexed and pembrolizumab",
+          "percent": 65,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 54,
+            "upper": 75
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698285/",
+        "location": "Results",
+        "text": "The percentage of patients with an objective response as assessed by blinded independent central review was higher in the selpercatinib group than in the control group (84% [95% CI, 76 to 90] vs. 65% [95% CI, 54 to 75])"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary end point — progression-free survival assessed by blinded independent central review — was sequentially tested, first in patients in the intention-to-treat–pembrolizumab population, which consisted of patients who underwent randomization and whose physicians had planned to treat them with pembrolizumab in the event that they were assigned to the control group;"
+      }
+    },
+    {
+      "id": "p131-lib-subgroups",
+      "cohort": "p131-lib-p",
+      "population": "LIBRETTO-431 — Patients whose physicians planned pembrolizumab if assigned to control.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "effect-modification-claim",
+      "contrast": "Selpercatinib versus chemotherapy plus pembrolizumab",
+      "modifier": "RET fusion partner",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "KIF5B",
+        "CCDC6",
+        "Other"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure S3",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698285/",
+        "location": "Results",
+        "text": "In the preplanned subgroup analyses, progression-free survival assessed by blinded independent central review was longer with selpercatinib than with control treatment across all subgroups, including those based on race, geographic region, ECOG performance-status score, fusion partner (KIF5B, CCDC6, or other), programmed death ligand 1 (PD-L1) status, and status with respect to intracranial disease at baseline (Fig. S3)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary end point — progression-free survival assessed by blinded independent central review — was sequentially tested, first in patients in the intention-to-treat–pembrolizumab population, which consisted of patients who underwent randomization and whose physicians had planned to treat them with pembrolizumab in the event that they were assigned to the control group;"
+      }
+    },
+    {
+      "id": "p131-lib-planned-os",
+      "cohort": "p131-lib-p",
+      "population": "LIBRETTO-431 — Patients whose physicians planned pembrolizumab if assigned to control.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Selpercatinib",
+      "referenceGroup": "Platinum, pemetrexed and pembrolizumab",
+      "estimate": 0.96,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 1.83
+      },
+      "timeOrigin": "randomization",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698285/",
+        "location": "Results",
+        "text": "The hazard ratios for death in the intention-to-treat–pembrolizumab and overall intention-to-treat populations were 0.96 (95% CI, 0.50 to 1.83) and 1.04 (95% CI, 0.58 to 1.87), respectively"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary end point — progression-free survival assessed by blinded independent central review — was sequentially tested, first in patients in the intention-to-treat–pembrolizumab population, which consisted of patients who underwent randomization and whose physicians had planned to treat them with pembrolizumab in the event that they were assigned to the control group;"
+      }
+    },
+    {
+      "id": "p131-lib-pfs",
+      "cohort": "p131-lib",
+      "population": "LIBRETTO-431 — Patients with unresectable stage IIIB, IIIC or IV RET fusion-positive nonsquamous NSCLC and no prior systemic treatment for metastatic disease.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Selpercatinib",
+      "referenceGroup": "Platinum and pemetrexed with or without pembrolizumab",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 0.7
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698285/",
+        "location": "Results",
+        "text": "Median progression-free survival assessed by blinded independent central review was more than 13 months longer in the selpercatinib group than in the control group (24.8 months [95% CI, 17.3 to not estimable] vs. 11.2 months [95% CI, 8.8 to 16.8]; hazard ratio for progression or death, 0.48; 95% CI, 0.33 to 0.70; P<0.001)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "if the results of that analysis were positive, then the primary end point was tested in the overall intention-to-treat population (which included all patients who underwent randomization). Progression-free survival assessed by blinded independent central review was defined as the time from randomization to the occurrence of disease progression or death."
+      }
+    },
+    {
+      "id": "p131-lib-median",
+      "cohort": "p131-lib",
+      "population": "LIBRETTO-431 — Patients with unresectable stage IIIB, IIIC or IV RET fusion-positive nonsquamous NSCLC and no prior systemic treatment for metastatic disease.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Selpercatinib",
+          "median": 24.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.3,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Platinum and pemetrexed with or without pembrolizumab",
+          "median": 11.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.8,
+            "upper": 16.8
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698285/",
+        "location": "Results",
+        "text": "Median progression-free survival assessed by blinded independent central review was more than 13 months longer in the selpercatinib group than in the control group (24.8 months [95% CI, 17.3 to not estimable] vs. 11.2 months [95% CI, 8.8 to 16.8]; hazard ratio for progression or death, 0.48; 95% CI, 0.33 to 0.70; P<0.001)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "if the results of that analysis were positive, then the primary end point was tested in the overall intention-to-treat population (which included all patients who underwent randomization). Progression-free survival assessed by blinded independent central review was defined as the time from randomization to the occurrence of disease progression or death."
+      }
+    },
+    {
+      "id": "p131-lib-os",
+      "cohort": "p131-lib",
+      "population": "LIBRETTO-431 — Patients with unresectable stage IIIB, IIIC or IV RET fusion-positive nonsquamous NSCLC and no prior systemic treatment for metastatic disease.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Selpercatinib",
+      "referenceGroup": "Platinum and pemetrexed with or without pembrolizumab",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 1.87
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false,
+        "eventsObserved": 50,
+        "eventsPlanned": 175
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698285/",
+        "location": "Results",
+        "text": "The hazard ratios for death in the intention-to-treat–pembrolizumab and overall intention-to-treat populations were 0.96 (95% CI, 0.50 to 1.83) and 1.04 (95% CI, 0.58 to 1.87), respectively"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Data on overall survival are not yet mature; the information fraction at this interim analysis is 28.6% (50 deaths), based on the target number of 175 deaths in the intention-to-treat population."
+      }
+    },
+    {
+      "id": "p131-lib-severe",
+      "cohort": "p131-lib-safe",
+      "population": "LIBRETTO-431 — Patients who started treatment, including controls with or without pembrolizumab.",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During trial safety follow-up",
+      "groups": [
+        {
+          "group": "Selpercatinib",
+          "percent": 70
+        },
+        {
+          "group": "Platinum and pemetrexed with or without pembrolizumab",
+          "percent": 57
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698285/",
+        "location": "Results",
+        "text": "Overall, the incidence of grade 3 or higher adverse events was higher with selpercatinib than with control treatment (70% vs. 57%)"
+      },
+      "context": {
+        "location": "Results, patients",
+        "text": "As a result, 256 patients received at least one dose of treatment (158 in the selpercatinib group and 98 in the control group)."
+      }
+    },
+    {
+      "id": "p131-lib-stop",
+      "cohort": "p131-lib-safe",
+      "population": "LIBRETTO-431 — Patients who started treatment, including controls with or without pembrolizumab.",
+      "endpoint": "Discontinuation due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During trial safety follow-up",
+      "groups": [
+        {
+          "group": "Selpercatinib",
+          "percent": 10
+        },
+        {
+          "group": "Platinum and pemetrexed with or without pembrolizumab",
+          "percent": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10698285/",
+        "location": "Results",
+        "text": "Adverse events leading to permanent discontinuation of treatment were reported in 10% of the patients in the selpercatinib group and 2% of the patients in the control group."
+      },
+      "context": {
+        "location": "Results, patients",
+        "text": "As a result, 256 patients received at least one dose of treatment (158 in the selpercatinib group and 98 in the control group)."
+      }
+    }
+  ],
+  "39660834": [
+    {
+      "id": "p131-em-pfs",
+      "cohort": "p131-em-mono",
+      "population": "EMBER-3 — Randomised to imlunestrant or standard endocrine monotherapy.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Imlunestrant",
+      "referenceGroup": "Standard endocrine therapy",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 1.04
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.12,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "co-primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674379/",
+        "location": "Results",
+        "text": "Among all 661 patients in the overall between-group comparison, the median progression-free survival was 5.6 months (95% CI, 5.3 to 7.3) in the imlunestrant group and 5.5 months (95% CI, 4.6 to 5.6) in the standard-therapy group (hazard ratio for progression or death, 0.87; 95% CI, 0.72 to 1.04; P = 0.12)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The three primary end points were investigator-assessed progression-free survival with imlunestrant as compared with standard therapy among patients with ESR1 mutations; with imlunestrant as compared with standard therapy among all patients; and with imlunestrant–abemaciclib as compared with imlunestrant among all patients who had undergone randomization concurrently."
+      }
+    },
+    {
+      "id": "p131-em-median",
+      "cohort": "p131-em-mono",
+      "population": "EMBER-3 — Randomised to imlunestrant or standard endocrine monotherapy.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Imlunestrant",
+          "median": 5.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.3,
+            "upper": 7.3
+          }
+        },
+        {
+          "group": "Standard endocrine therapy",
+          "median": 5.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.6,
+            "upper": 5.6
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674379/",
+        "location": "Results",
+        "text": "Among all 661 patients in the overall between-group comparison, the median progression-free survival was 5.6 months (95% CI, 5.3 to 7.3) in the imlunestrant group and 5.5 months (95% CI, 4.6 to 5.6) in the standard-therapy group (hazard ratio for progression or death, 0.87; 95% CI, 0.72 to 1.04; P = 0.12)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The three primary end points were investigator-assessed progression-free survival with imlunestrant as compared with standard therapy among patients with ESR1 mutations; with imlunestrant as compared with standard therapy among all patients; and with imlunestrant–abemaciclib as compared with imlunestrant among all patients who had undergone randomization concurrently."
+      }
+    },
+    {
+      "id": "p131-em-os",
+      "cohort": "p131-em-mono",
+      "population": "EMBER-3 — Randomised to imlunestrant or standard endocrine monotherapy.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Imlunestrant",
+      "referenceGroup": "Standard endocrine therapy",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.96
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674379/",
+        "location": "Results",
+        "text": "The estimated overall survival at 18 months was 77.0% (95% CI, 67.4 to 84.1) in the imlunestrant group and 58.6% (95% CI, 47.2 to 68.3) in the standard-therapy group among patients with ESR1 mutations (hazard ratio for death, 0.55; 95% CI, 0.35 to 0.86; P = 0.008 [not significant; P-value threshold, 2.2×10−10]) and 78.6% (95% CI, 72.6 to 83.5) in the imlunestrant group and 71.8% (95% CI, 65.4 to 77.2) in the standard-therapy group among all patients (hazard ratio, 0.69; 95% CI, 0.50 to 0.96 [not inferentially tested])"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Overall survival for each between-group comparison was to be tested only if the corresponding end point for progression-free survival was significant."
+      }
+    },
+    {
+      "id": "p131-em-mut-median",
+      "cohort": "p131-em-mut",
+      "population": "EMBER-3 — Patients with ESR1 mutations in the monotherapy comparison.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Imlunestrant",
+          "median": 5.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.9,
+            "upper": 7.4
+          }
+        },
+        {
+          "group": "Standard endocrine therapy",
+          "median": 3.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.7,
+            "upper": 5.5
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "subgroup": {
+        "definition": "Baseline ESR1 mutation",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674379/",
+        "location": "Results",
+        "text": "Among patients with ESR1 mutations, the median progression-free survival was 5.5 months (95% confidence interval [CI], 3.9 to 7.4) in the imlunestrant group, as compared with 3.8 months (95% CI, 3.7 to 5.5) in the standard-therapy group (Fig. 1A and Fig. S4)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The three primary end points were investigator-assessed progression-free survival with imlunestrant as compared with standard therapy among patients with ESR1 mutations; with imlunestrant as compared with standard therapy among all patients; and with imlunestrant–abemaciclib as compared with imlunestrant among all patients who had undergone randomization concurrently. The end point of progression-free survival with imlunestrant as compared with standard therapy among patients with ESR1 mutations was changed from a secondary end point to a primary end point by means of a protocol amendment in August 2022."
+      }
+    },
+    {
+      "id": "p131-em-mut-mean",
+      "cohort": "p131-em-mut",
+      "population": "EMBER-3 — Patients with ESR1 mutations in the monotherapy comparison.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "restricted-mean-time",
+      "timeOrigin": "randomization",
+      "restriction": {
+        "value": 19.4,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Imlunestrant",
+          "mean": 7.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.8,
+            "upper": 9.1
+          }
+        },
+        {
+          "group": "Standard endocrine therapy",
+          "mean": 5.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.6,
+            "upper": 6.2
+          }
+        }
+      ],
+      "difference": {
+        "value": 2.6,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.2,
+          "upper": 3.9
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "analysis": "co-primary",
+      "subgroup": {
+        "definition": "Baseline ESR1 mutation",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674379/",
+        "location": "Results",
+        "text": "Owing to evidence of nonproportional hazards, which make interpretation of the hazard ratio problematic, a restricted mean survival time analysis was conducted. The estimated restricted mean survival time at 19.4 months was 7.9 months (95% CI, 6.8 to 9.1) in the imlunestrant group as compared with 5.4 months (95% CI, 4.6 to 6.2) in the standard-therapy group (difference, 2.6 months; 95% CI, 1.2 to 3.9; P<0.001)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Among patients with ESR1 mutations, the median progression-free survival was 5.5 months (95% confidence interval [CI], 3.9 to 7.4) in the imlunestrant group, as compared with 3.8 months (95% CI, 3.7 to 5.5) in the standard-therapy group (Fig. 1A and Fig. S4)."
+      }
+    },
+    {
+      "id": "p131-em-mut-os",
+      "cohort": "p131-em-mut",
+      "population": "EMBER-3 — Patients with ESR1 mutations in the monotherapy comparison.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Imlunestrant",
+      "referenceGroup": "Standard endocrine therapy",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.86
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal",
+        "prespecifiedAlpha": 2.2e-10,
+        "sidedness": "two-sided"
+      },
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Baseline ESR1 mutation",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674379/",
+        "location": "Results",
+        "text": "The estimated overall survival at 18 months was 77.0% (95% CI, 67.4 to 84.1) in the imlunestrant group and 58.6% (95% CI, 47.2 to 68.3) in the standard-therapy group among patients with ESR1 mutations (hazard ratio for death, 0.55; 95% CI, 0.35 to 0.86; P = 0.008 [not significant; P-value threshold, 2.2×10−10])"
+      },
+      "context": {
+        "location": "Results",
+        "text": "As of the interim overall survival analysis, 31.2% of the patients with ESR1 mutations had died, as had 23.0% of all patients (Fig. 2A and 2B)."
+      }
+    },
+    {
+      "id": "p131-em-combo-pfs",
+      "cohort": "p131-em-combo",
+      "population": "EMBER-3 — Concurrent randomisation to imlunestrant with or without abemaciclib.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Imlunestrant plus abemaciclib",
+      "referenceGroup": "Imlunestrant",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 0.73
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "analysis": "co-primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674379/",
+        "location": "Results",
+        "text": "The primary analysis was conducted after 263 events (progression or death) had occurred (114 in the imlunestrant–abemaciclib group and 149 in the imlunestrant group) among all 426 patients in this between-group comparison who had undergone randomization concurrently (213 patients in each group). The median progression-free survival was 9.4 months (95% CI, 7.5 to 11.9) in the imlunestrant–abemaciclib group, as compared with 5.5 months (95% CI, 3.8 to 5.6) in the imlunestrant group (hazard ratio for progression or death, 0.57; 95% CI, 0.44 to 0.73; P<0.001) (Fig. 3A)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The three primary end points were investigator-assessed progression-free survival with imlunestrant as compared with standard therapy among patients with ESR1 mutations; with imlunestrant as compared with standard therapy among all patients; and with imlunestrant–abemaciclib as compared with imlunestrant among all patients who had undergone randomization concurrently."
+      }
+    },
+    {
+      "id": "p131-em-combo-median",
+      "cohort": "p131-em-combo",
+      "population": "EMBER-3 — Concurrent randomisation to imlunestrant with or without abemaciclib.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Imlunestrant plus abemaciclib",
+          "median": 9.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.5,
+            "upper": 11.9
+          }
+        },
+        {
+          "group": "Imlunestrant",
+          "median": 5.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.8,
+            "upper": 5.6
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674379/",
+        "location": "Results",
+        "text": "The primary analysis was conducted after 263 events (progression or death) had occurred (114 in the imlunestrant–abemaciclib group and 149 in the imlunestrant group) among all 426 patients in this between-group comparison who had undergone randomization concurrently (213 patients in each group). The median progression-free survival was 9.4 months (95% CI, 7.5 to 11.9) in the imlunestrant–abemaciclib group, as compared with 5.5 months (95% CI, 3.8 to 5.6) in the imlunestrant group (hazard ratio for progression or death, 0.57; 95% CI, 0.44 to 0.73; P<0.001) (Fig. 3A)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The three primary end points were investigator-assessed progression-free survival with imlunestrant as compared with standard therapy among patients with ESR1 mutations; with imlunestrant as compared with standard therapy among all patients; and with imlunestrant–abemaciclib as compared with imlunestrant among all patients who had undergone randomization concurrently."
+      }
+    },
+    {
+      "id": "p131-em-combo-os",
+      "cohort": "p131-em-combo",
+      "population": "EMBER-3 — Concurrent randomisation to imlunestrant with or without abemaciclib.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Imlunestrant plus abemaciclib",
+      "referenceGroup": "Imlunestrant",
+      "estimate": 1.34,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.81,
+        "upper": 2.21
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.25,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "secondary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674379/",
+        "location": "Results",
+        "text": "The data regarding overall survival were immature, with 15.0% of the patients having died (hazard ratio for death, 1.34; 95% CI, 0.81 to 2.21; P = 0.25)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "The primary analysis was conducted after 263 events (progression or death) had occurred (114 in the imlunestrant–abemaciclib group and 149 in the imlunestrant group) among all 426 patients in this between-group comparison who had undergone randomization concurrently (213 patients in each group)."
+      }
+    },
+    {
+      "id": "p131-em-combo-subgroups",
+      "cohort": "p131-em-combo",
+      "population": "EMBER-3 — Concurrent randomisation to imlunestrant with or without abemaciclib.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "effect-modification-claim",
+      "contrast": "Imlunestrant plus abemaciclib versus imlunestrant",
+      "modifier": "ESR1 mutation status",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Mutation present",
+        "Mutation absent"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674379/",
+        "location": "Results",
+        "text": "Results in analyses comparing imlunestrant–abemaciclib with imlunestrant were similar across most patient subgroups, regardless of ESR1-mutation status or PI3K pathway–mutation status and also in patients who had received CDK4/6 inhibitor treatment previously (Fig. 3B and Figs. S10, S11, and S12)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Subgroup analyses of progression-free survival and overall survival for all three two-group comparisons were conducted according to prespecified factors, including status with regard to ESR1 mutation (present or absent), and clinically relevant nonprespecified factors."
+      }
+    },
+    {
+      "id": "p131-em-mono-severe",
+      "cohort": "p131-em-safe-mono",
+      "population": "EMBER-3 — Patients who started imlunestrant alone or standard endocrine therapy.",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During trial safety follow-up",
+      "groups": [
+        {
+          "group": "Imlunestrant",
+          "percent": 17.1,
+          "numerator": 56
+        },
+        {
+          "group": "Standard endocrine therapy",
+          "percent": 20.7,
+          "numerator": 67
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674379/",
+        "location": "Table 2",
+        "text": "Any adverse event | 270 (82.6) | 56 (17.1) | 273 (84.3) | 67 (20.7) | 204 (98.1) | 101 (48.6)",
+        "tableHeader": "Event | Imlunestrant(N = 327) | Standard Therapy(N = 324) | Imlunestrant–Abemaciclib(N = 208) ⏎  | Any Grade | Grade ≥3 | Any Grade | Grade ≥3 | Any Grade | Grade ≥3"
+      },
+      "context": {
+        "location": "Results, safety",
+        "text": "Adverse events of grade 3 or higher occurred in 17.1% of the patients who received imlunestrant and in 20.7% of those who received standard therapy — predominantly, anemia (in 2.1% vs. 2.8% of the patients) and neutropenia (in 2.1% vs. 1.9%) (Table 2 and Table S3)."
+      }
+    },
+    {
+      "id": "p131-em-combo-severe",
+      "cohort": "p131-em-safe-combo",
+      "population": "EMBER-3 — Patients who started imlunestrant with or without abemaciclib, including nonconcurrent monotherapy controls.",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During trial safety follow-up",
+      "groups": [
+        {
+          "group": "Imlunestrant plus abemaciclib",
+          "percent": 48.6,
+          "numerator": 101
+        },
+        {
+          "group": "Imlunestrant",
+          "percent": 17.1,
+          "numerator": 56
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674379/",
+        "location": "Table 2",
+        "text": "Any adverse event | 270 (82.6) | 56 (17.1) | 273 (84.3) | 67 (20.7) | 204 (98.1) | 101 (48.6)",
+        "tableHeader": "Event | Imlunestrant(N = 327) | Standard Therapy(N = 324) | Imlunestrant–Abemaciclib(N = 208) ⏎  | Any Grade | Grade ≥3 | Any Grade | Grade ≥3 | Any Grade | Grade ≥3"
+      },
+      "context": {
+        "location": "Results, safety",
+        "text": "The incidence of adverse events was higher in the imlunestrant–abemaciclib group than in the imlunestrant group. The most frequently reported adverse events of any grade were diarrhea (in 86.1% of the patients), nausea (in 48.6%), neutropenia (in 48.1%), and anemia (in 43.8%). Adverse events of grade 3 or higher occurred in 48.6% of the patients — predominantly, neutropenia (in 19.7%), diarrhea (in 8.2%), and anemia (in 7.7%) (Table 2 and Table S7)."
+      }
+    }
+  ],
+  "40454641": [
+    {
+      "id": "p131-in-os",
+      "cohort": "p131-in",
+      "population": "INAVO120 — PIK3CA-mutated, hormone receptor-positive, HER2-negative advanced breast cancer recurring during or within a year after adjuvant endocrine therapy.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Inavolisib plus palbociclib and fulvestrant",
+      "referenceGroup": "Placebo plus palbociclib and fulvestrant",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 0.94
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.0469
+      },
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13496148/",
+        "location": "Results",
+        "text": "In the full analysis population, the median overall survival was 34.0 months (95% confidence interval [CI], 28.4 to 44.8) in the inavolisib group and 27.0 months (95% CI, 22.8 to 38.7) in the placebo group (stratified hazard ratio for death, 0.67; 95% CI, 0.48 to 0.94; P = 0.02)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "A group-sequential design (Lan–DeMets with O’Brien–Fleming stopping boundaries) was used to control for overall type I error in the previous interim analysis21 and the final analysis reported here. Hazard ratios and corresponding 95% confidence intervals were estimated with a Cox proportional-hazards model stratified according to the randomization factors, and median overall survival was estimated by means of the Kaplan–Meier method, with corresponding 95% confidence intervals constructed with the Brookmeyer–Crowley method. The prespecified boundary for statistical significance with respect to overall survival was P<0.0469."
+      }
+    },
+    {
+      "id": "p131-in-os-median",
+      "cohort": "p131-in",
+      "population": "INAVO120 — PIK3CA-mutated, hormone receptor-positive, HER2-negative advanced breast cancer recurring during or within a year after adjuvant endocrine therapy.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Inavolisib plus palbociclib and fulvestrant",
+          "median": 34,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 28.4,
+            "upper": 44.8
+          }
+        },
+        {
+          "group": "Placebo plus palbociclib and fulvestrant",
+          "median": 27,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.8,
+            "upper": 38.7
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13496148/",
+        "location": "Results",
+        "text": "In the full analysis population, the median overall survival was 34.0 months (95% confidence interval [CI], 28.4 to 44.8) in the inavolisib group and 27.0 months (95% CI, 22.8 to 38.7) in the placebo group (stratified hazard ratio for death, 0.67; 95% CI, 0.48 to 0.94; P = 0.02)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median duration of follow-up was 34.2 months in the inavolisib group and 32.3 months in the placebo group (data-cutoff date, November 15, 2024)."
+      }
+    },
+    {
+      "id": "p131-in-os-24",
+      "cohort": "p131-in",
+      "population": "INAVO120 — PIK3CA-mutated, hormone receptor-positive, HER2-negative advanced breast cancer recurring during or within a year after adjuvant endocrine therapy.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Inavolisib plus palbociclib and fulvestrant",
+          "percent": 65.8
+        },
+        {
+          "group": "Placebo plus palbociclib and fulvestrant",
+          "percent": 56.3
+        }
+      ],
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13496148/",
+        "location": "Results",
+        "text": "The survival probability was 96.8% at 6 months, 87.0% at 12 months, 74.3% at 18 months, 65.8% at 24 months, and 56.5% at 30 months in the inavolisib group and 90.1%, 76.7%, 67.2%, 56.3%, and 46.3%, respectively, in the placebo group."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The final analysis of overall survival was event-driven and planned to take place after approximately 153 deaths had occurred. A group-sequential design (Lan–DeMets with O’Brien–Fleming stopping boundaries) was used to control for overall type I error in the previous interim analysis21 and the final analysis reported here."
+      }
+    },
+    {
+      "id": "p131-in-pfs",
+      "cohort": "p131-in",
+      "population": "INAVO120 — PIK3CA-mutated, hormone receptor-positive, HER2-negative advanced breast cancer recurring during or within a year after adjuvant endocrine therapy.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Inavolisib plus palbociclib and fulvestrant",
+      "referenceGroup": "Placebo plus palbociclib and fulvestrant",
+      "estimate": 0.42,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.32,
+        "upper": 0.55
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13496148/",
+        "location": "Results",
+        "text": "In updated analyses, the median progression-free survival was 17.2 months with inavolisib and 7.3 months with placebo (stratified hazard ratio for disease progression or death, 0.42; 95% CI, 0.32 to 0.55)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Updated data on progression-free survival and duration of response (the time from the first occurrence of a complete or partial response to the first occurrence of disease progression or death from any cause) were assessed descriptively."
+      }
+    },
+    {
+      "id": "p131-in-pfs-median",
+      "cohort": "p131-in",
+      "population": "INAVO120 — PIK3CA-mutated, hormone receptor-positive, HER2-negative advanced breast cancer recurring during or within a year after adjuvant endocrine therapy.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Inavolisib plus palbociclib and fulvestrant",
+          "median": 17.2
+        },
+        {
+          "group": "Placebo plus palbociclib and fulvestrant",
+          "median": 7.3
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13496148/",
+        "location": "Results",
+        "text": "In updated analyses, the median progression-free survival was 17.2 months with inavolisib and 7.3 months with placebo (stratified hazard ratio for disease progression or death, 0.42; 95% CI, 0.32 to 0.55)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Updated data on progression-free survival and duration of response (the time from the first occurrence of a complete or partial response to the first occurrence of disease progression or death from any cause) were assessed descriptively."
+      }
+    },
+    {
+      "id": "p131-in-response",
+      "cohort": "p131-in",
+      "population": "INAVO120 — PIK3CA-mutated, hormone receptor-positive, HER2-negative advanced breast cancer recurring during or within a year after adjuvant endocrine therapy.",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "Confirmed investigator assessment",
+      "groups": [
+        {
+          "group": "Inavolisib plus palbociclib and fulvestrant",
+          "percent": 62.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 54.8,
+            "upper": 70.2
+          }
+        },
+        {
+          "group": "Placebo plus palbociclib and fulvestrant",
+          "percent": 28,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 21.3,
+            "upper": 35.6
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "difference": {
+        "percentagePoints": 34.7,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 24.5,
+          "upper": 44.8
+        }
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13496148/",
+        "location": "Results",
+        "text": "An objective response was observed in 62.7% (95% CI, 54.8 to 70.2) of the patients in the inavolisib group and 28.0% (95% CI, 21.3 to 35.6) of those in the placebo group (stratified difference, 34.7 percentage points; 95% CI, 24.5 to 44.8; P<0.001)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Secondary end points were overall survival and confirmed objective response (a complete or partial response on at least two consecutive occasions at least 4 weeks apart, as determined by the investigator according to RECIST, version 1.123), and duration of response."
+      }
+    },
+    {
+      "id": "p131-in-severe",
+      "cohort": "p131-in-safe",
+      "population": "INAVO120 — Patients grouped by treatment received, with 161 on inavolisib and 163 on placebo.",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During trial safety follow-up",
+      "groups": [
+        {
+          "group": "Inavolisib plus palbociclib and fulvestrant",
+          "percent": 90.7
+        },
+        {
+          "group": "Placebo plus palbociclib and fulvestrant",
+          "percent": 84.7
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13496148/",
+        "location": "Results",
+        "text": "Grade 3 or 4 adverse events were reported in a higher percentage of patients in the inavolisib group than in the placebo group (90.7% vs. 84.7%)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Safety analyses were performed in the safety analysis population, which included all the patients who received at least one dose of any trial drug or placebo; patients were assessed according to the actual trial agents received."
+      }
+    },
+    {
+      "id": "p131-in-glucose",
+      "cohort": "p131-in-safe",
+      "population": "INAVO120 — Patients grouped by treatment received, with 161 on inavolisib and 163 on placebo.",
+      "endpoint": "Grade 3 or 4 hyperglycaemia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During trial safety follow-up",
+      "groups": [
+        {
+          "group": "Inavolisib plus palbociclib and fulvestrant",
+          "percent": 6.8
+        },
+        {
+          "group": "Placebo plus palbociclib and fulvestrant",
+          "percent": 0
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13496148/",
+        "location": "Results",
+        "text": "The most common grade 3 or 4 selected nonhematologic adverse events included hyperglycemia (in 6.8% of the patients in the inavolisib group and in 0% of those in the placebo group)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Safety analyses were performed in the safety analysis population, which included all the patients who received at least one dose of any trial drug or placebo; patients were assessed according to the actual trial agents received."
+      }
+    },
+    {
+      "id": "p131-in-serious",
+      "cohort": "p131-in-safe",
+      "population": "INAVO120 — Patients grouped by treatment received, with 161 on inavolisib and 163 on placebo.",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During trial safety follow-up",
+      "groups": [
+        {
+          "group": "Inavolisib plus palbociclib and fulvestrant",
+          "percent": 27.3
+        },
+        {
+          "group": "Placebo plus palbociclib and fulvestrant",
+          "percent": 13.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13496148/",
+        "location": "Results",
+        "text": "The percentage of patients with serious adverse events was higher in the inavolisib group than in the placebo group (in 27.3% vs. 13.5%)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Safety analyses were performed in the safety analysis population, which included all the patients who received at least one dose of any trial drug or placebo; patients were assessed according to the actual trial agents received."
+      }
+    },
+    {
+      "id": "p131-in-stop",
+      "cohort": "p131-in-safe",
+      "population": "INAVO120 — Patients grouped by treatment received, with 161 on inavolisib and 163 on placebo.",
+      "endpoint": "Discontinuation due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During trial safety follow-up",
+      "groups": [
+        {
+          "group": "Inavolisib plus palbociclib and fulvestrant",
+          "percent": 6.8
+        },
+        {
+          "group": "Placebo plus palbociclib and fulvestrant",
+          "percent": 0.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13496148/",
+        "location": "Results",
+        "text": "Adverse events led to the discontinuation of inavolisib in 6.8% of the patients and to the discontinuation of placebo in 0.6%."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Safety analyses were performed in the safety analysis population, which included all the patients who received at least one dose of any trial drug or placebo; patients were assessed according to the actual trial agents received."
+      }
+    }
+  ]
+}

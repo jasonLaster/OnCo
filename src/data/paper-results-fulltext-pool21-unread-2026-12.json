@@ -1,0 +1,3108 @@
+{
+ "37119523": [
+  {
+   "id": "p21-unr-kam-orr",
+   "cohort": "p21-unr-kam-treated",
+   "population": "KAMELEON, treated patients with advanced HER2-positive urothelial bladder cancer",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "Best response during follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab emtansine",
+     "denominator": 13,
+     "confidenceInterval": {
+      "lower": 16.57,
+      "upper": 64.52,
+      "levelPercent": 90
+     },
+     "percent": 38.5
+    }
+   ],
+   "analysis": "primary",
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278525/",
+    "location": "Discussion",
+    "text": "Five of 13 patients with previously treated HER2‐positive metastatic UBC‐administered single‐agent T‐DM1 exhibited a PR, resulting in an ORR of 38.5%."
+   },
+   "context": {
+    "location": "Table 2, overall response rate",
+    "text": "ORR, % (90% CI) b | 38.5 (16.57, 64.52) | 14.3 (0.73, 52.07)"
+   }
+  },
+  {
+   "id": "p21-unr-kam-cr",
+   "cohort": "p21-unr-kam-treated",
+   "population": "KAMELEON, treated patients with advanced HER2-positive urothelial bladder cancer",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Best response during follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab emtansine",
+     "numerator": 0,
+     "denominator": 13
+    }
+   ],
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278525/",
+    "location": "Table 2",
+    "text": "CR | 0 | 0"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "| Urothelial bladder cancer (n = 13) | Pancreatic cancer/cholangiocarcinoma (n = 7)"
+   }
+  },
+  {
+   "id": "p21-unr-kam-pfs",
+   "cohort": "p21-unr-kam-treated",
+   "population": "KAMELEON, treated patients with advanced HER2-positive urothelial bladder cancer",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trastuzumab emtansine",
+     "median": 2.2,
+     "confidenceInterval": {
+      "lower": 1.18,
+      "upper": 4.3,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "timeOrigin": "start-of-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278525/",
+    "location": "Table 2",
+    "text": "Median PFS, months (95% CI) a | 2.20 (1.18, 4.30) | 2.58 (1.31, 9.99)"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "| Urothelial bladder cancer (n = 13) | Pancreatic cancer/cholangiocarcinoma (n = 7)"
+   }
+  },
+  {
+   "id": "p21-unr-kam-os",
+   "cohort": "p21-unr-kam-treated",
+   "population": "KAMELEON, treated patients with advanced HER2-positive urothelial bladder cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Trastuzumab emtansine",
+     "median": 7.03,
+     "confidenceInterval": {
+      "lower": 3.75,
+      "upper": "not-estimable",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "timeOrigin": "start-of-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278525/",
+    "location": "Table 2",
+    "text": "Median OS, months (95% CI) a | 7.03 (3.75, NE) | NE (1.45, NE)"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "| Urothelial bladder cancer (n = 13) | Pancreatic cancer/cholangiocarcinoma (n = 7)"
+   }
+  },
+  {
+   "id": "p21-unr-kam-any",
+   "cohort": "p21-unr-kam-treated",
+   "population": "KAMELEON, treated patients with advanced HER2-positive urothelial bladder cancer",
+   "endpoint": "Any adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab emtansine",
+     "numerator": 11,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278525/",
+    "location": "Table 3",
+    "text": "Any AE a | 11 (84.6) | 7 (100.0)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "| Urothelial bladder cancer (n = 13) | Pancreatic cancer/cholangiocarcinoma (n = 7)"
+   }
+  },
+  {
+   "id": "p21-unr-kam-fever",
+   "cohort": "p21-unr-kam-treated",
+   "population": "KAMELEON, treated patients with advanced HER2-positive urothelial bladder cancer",
+   "endpoint": "Pyrexia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab emtansine",
+     "numerator": 5,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278525/",
+    "location": "Table 3",
+    "text": "Pyrexia | 5 (38.5) | 3 (42.9)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "| Urothelial bladder cancer (n = 13) | Pancreatic cancer/cholangiocarcinoma (n = 7)"
+   }
+  },
+  {
+   "id": "p21-unr-kam-weakness",
+   "cohort": "p21-unr-kam-treated",
+   "population": "KAMELEON, treated patients with advanced HER2-positive urothelial bladder cancer",
+   "endpoint": "Asthenia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab emtansine",
+     "numerator": 4,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278525/",
+    "location": "Table 3",
+    "text": "Asthenia | 4 (30.8) | 2 (28.6)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "| Urothelial bladder cancer (n = 13) | Pancreatic cancer/cholangiocarcinoma (n = 7)"
+   }
+  },
+  {
+   "id": "p21-unr-kam-severe",
+   "cohort": "p21-unr-kam-treated",
+   "population": "KAMELEON, treated patients with advanced HER2-positive urothelial bladder cancer",
+   "endpoint": "Grade ≥3 adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab emtansine",
+     "numerator": 7,
+     "denominator": 13
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278525/",
+    "location": "Table 3",
+    "text": "Grade ≥ 3 AE b | 7 (53.8) | 2 (28.6)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "| Urothelial bladder cancer (n = 13) | Pancreatic cancer/cholangiocarcinoma (n = 7)"
+   }
+  },
+  {
+   "id": "p21-unr-kam-serious",
+   "cohort": "p21-unr-kam-treated",
+   "population": "KAMELEON, treated patients with advanced HER2-positive urothelial bladder cancer",
+   "endpoint": "Serious adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab emtansine",
+     "numerator": 6,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278525/",
+    "location": "Table 3",
+    "text": "Serious AE | 6 (46.2) c | 2 (28.6) d"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "| Urothelial bladder cancer (n = 13) | Pancreatic cancer/cholangiocarcinoma (n = 7)"
+   }
+  },
+  {
+   "id": "p21-unr-kam-related",
+   "cohort": "p21-unr-kam-treated",
+   "population": "KAMELEON, treated patients with advanced HER2-positive urothelial bladder cancer",
+   "endpoint": "Treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab emtansine",
+     "numerator": 11,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278525/",
+    "location": "Table 3",
+    "text": "Treatment‐related AE | 11 (84.6) | 6 (85.7)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "| Urothelial bladder cancer (n = 13) | Pancreatic cancer/cholangiocarcinoma (n = 7)"
+   }
+  },
+  {
+   "id": "p21-unr-kam-stop",
+   "cohort": "p21-unr-kam-treated",
+   "population": "KAMELEON, treated patients with advanced HER2-positive urothelial bladder cancer",
+   "endpoint": "Adverse event leading to discontinuation",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab emtansine",
+     "numerator": 3,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278525/",
+    "location": "Table 3",
+    "text": "AE leading to treatment discontinuation | 3 (23.1) e | 0"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "| Urothelial bladder cancer (n = 13) | Pancreatic cancer/cholangiocarcinoma (n = 7)"
+   }
+  },
+  {
+   "id": "p21-unr-kam-fatal",
+   "cohort": "p21-unr-kam-treated",
+   "population": "KAMELEON, treated patients with advanced HER2-positive urothelial bladder cancer",
+   "endpoint": "Fatal adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab emtansine",
+     "numerator": 3,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278525/",
+    "location": "Table 3",
+    "text": "AE leading to death | 3 (23.1) e | 0"
+   },
+   "context": {
+    "location": "Results, safety",
+    "text": "In total, 84.6% (11/13) of patients in the UBC cohort experienced ≥1 AE, all considered treatment‐related (Table 3). The most common AEs were pyrexia (38.5% [5/13]) and asthenia (30.8% [4/13]). The proportion of patients experiencing grade 3 and grade 4 AEs was 30.8% (n = 4) and 0%, respectively. Three patients (23.1%) experienced fatal AEs (pulmonary sepsis, craniocerebral injury, and urinary tract infection; n = 1 for each AE); all fatal AEs occurred in patients who received T‐DM1 2.4 mg/kg qw (Table S3). No AE leading to death was considered by the investigator to be related to T‐DM1."
+   }
+  }
+ ],
+ "38871975": [
+  {
+   "id": "p21-unr-bot-orr",
+   "cohort": "p21-unr-bot-eff",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Confirmed objective response at data cutoff",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "Best response during follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 17,
+     "denominator": 101,
+     "confidenceInterval": {
+      "lower": 10,
+      "upper": 26,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "Objective responses were observed in 17 of 101 patients (17%; 95% CI, 10–26%), including one CR (Fig. 2a). An additional 45 patients (45%) had SD, and the DCR was 61% (95% CI, 51–71%; Fig. 2b). The clinical benefit rate (CBR, defined as best response of CR, PR or SD for at least 24 weeks) was 28% (95% CI, 19–38%). The median DOR was NR (95% CI, 5.7 months–NR), and the median PFS was 3.5 months (95% CI, 2.7–4.1 months) (Fig. 3a)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-pfs",
+   "cohort": "p21-unr-bot-eff",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "median": 3.5,
+     "confidenceInterval": {
+      "lower": 2.7,
+      "upper": 4.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "Objective responses were observed in 17 of 101 patients (17%; 95% CI, 10–26%), including one CR (Fig. 2a). An additional 45 patients (45%) had SD, and the DCR was 61% (95% CI, 51–71%; Fig. 2b). The clinical benefit rate (CBR, defined as best response of CR, PR or SD for at least 24 weeks) was 28% (95% CI, 19–38%). The median DOR was NR (95% CI, 5.7 months–NR), and the median PFS was 3.5 months (95% CI, 2.7–4.1 months) (Fig. 3a)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-os",
+   "cohort": "p21-unr-bot-eff",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "median": 20.9,
+     "confidenceInterval": {
+      "lower": 10.6,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "The median OS was 20.9 months (95% CI, 10.6 months–NR) (Fig. 3b), and the 12-month OS rate was 60% (95% CI, 49–69%), with a median follow-up of 10.3 months (range, 0.5–42.6 months)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-os-year",
+   "cohort": "p21-unr-bot-eff",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "percent": 60,
+     "confidenceInterval": {
+      "lower": 49,
+      "upper": 69,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "The median OS was 20.9 months (95% CI, 10.6 months–NR) (Fig. 3b), and the 12-month OS rate was 60% (95% CI, 49–69%), with a median follow-up of 10.3 months (range, 0.5–42.6 months)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-orr-nlm",
+   "cohort": "p21-unr-bot-nlm",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Confirmed objective response at data cutoff",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "Best response during follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 17,
+     "denominator": 77,
+     "confidenceInterval": {
+      "lower": 13,
+      "upper": 33,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Patients without active liver metastases",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "In patients with NLM (n = 77), the ORR was 22% (17/77; 95% CI, 13–33%); the DCR was 73% (95% CI, 61–82%); the CBR was 35% (95% CI, 25–47%); the median DOR was NR (95% CI, 5.7 months–NR); and the median PFS was 4.1 months (95% CI, 3.3–5.5 months) (Fig. 3a)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-pfs-nlm",
+   "cohort": "p21-unr-bot-nlm",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "median": 4.1,
+     "confidenceInterval": {
+      "lower": 3.3,
+      "upper": 5.5,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Patients without active liver metastases",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "In patients with NLM (n = 77), the ORR was 22% (17/77; 95% CI, 13–33%); the DCR was 73% (95% CI, 61–82%); the CBR was 35% (95% CI, 25–47%); the median DOR was NR (95% CI, 5.7 months–NR); and the median PFS was 4.1 months (95% CI, 3.3–5.5 months) (Fig. 3a)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-os-nlm",
+   "cohort": "p21-unr-bot-nlm",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "median": 20.9,
+     "confidenceInterval": {
+      "lower": 16.4,
+      "upper": "not-reached",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Patients without active liver metastases",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "The median OS was 20.9 months (95% CI, 16.4 months–NR), and the 12-month OS rate was 69% (95% CI, 56–79%), with a median follow-up of 13.0 months (range, 0.6–42.6 months) (Fig. 3b)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-os-year-nlm",
+   "cohort": "p21-unr-bot-nlm",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "percent": 69,
+     "confidenceInterval": {
+      "lower": 56,
+      "upper": 79,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Patients without active liver metastases",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "The median OS was 20.9 months (95% CI, 16.4 months–NR), and the 12-month OS rate was 69% (95% CI, 56–79%), with a median follow-up of 13.0 months (range, 0.6–42.6 months) (Fig. 3b)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-orr-lm",
+   "cohort": "p21-unr-bot-lm",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Confirmed objective response at data cutoff",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "Best response during follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 0,
+     "denominator": 24,
+     "confidenceInterval": {
+      "lower": 0,
+      "upper": 14,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Patients with active liver metastases",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "In patients with active LM (n = 24), the ORR was 0% (0/24; 95% CI, 0–14%); the DCR was 25% (95% CI, 10–47%); the CBR was 4% (95% CI, 0–21%); and the median PFS was 1.4 months (95% CI, 1.3–1.4 months) (Fig. 3a)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-pfs-lm",
+   "cohort": "p21-unr-bot-lm",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "median": 1.4,
+     "confidenceInterval": {
+      "lower": 1.3,
+      "upper": 1.4,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Patients with active liver metastases",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "In patients with active LM (n = 24), the ORR was 0% (0/24; 95% CI, 0–14%); the DCR was 25% (95% CI, 10–47%); the CBR was 4% (95% CI, 0–21%); and the median PFS was 1.4 months (95% CI, 1.3–1.4 months) (Fig. 3a)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-os-lm",
+   "cohort": "p21-unr-bot-lm",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "median": 7.4,
+     "confidenceInterval": {
+      "lower": 6.1,
+      "upper": 10.3,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Patients with active liver metastases",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "The median OS was 7.4 months (95% CI, 6.1–10.3 months), and the 12-month OS rate was 30% (95% CI, 12–49%), with a median follow-up of 6.2 months (range, 0.5–21.7 months) (Fig. 3b)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-os-year-lm",
+   "cohort": "p21-unr-bot-lm",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "percent": 30,
+     "confidenceInterval": {
+      "lower": 12,
+      "upper": 49,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Patients with active liver metastases",
+    "basis": "measured-characteristic"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "The median OS was 7.4 months (95% CI, 6.1–10.3 months), and the 12-month OS rate was 30% (95% CI, 12–49%), with a median follow-up of 6.2 months (range, 0.5–21.7 months) (Fig. 3b)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-related",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Any treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 131,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Any TRAE1, n (%) | 27 (18) | 56 (38) | 46 (31) | 2 (1) | 131 (89)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-fatigue",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Treatment-related fatigue",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 52,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Fatigue | 27 (18) | 23 (16) | 2 (1) | 0 | 52 (35)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-diarrhea",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Treatment-related diarrhea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 47,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Diarrhea | 18 (12) | 21 (14) | 8 (5) | 0 | 47 (32)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-pyrexia",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Treatment-related pyrexia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 36,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Pyrexia | 17 (11) | 15 (10) | 4 (3) | 0 | 36 (24)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-decreased-appetite",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Treatment-related decreased appetite",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 33,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Decreased appetite | 21 (14) | 12 (8) | 0 | 0 | 33 (22)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-chills",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Treatment-related chills",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 30,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Chills | 29 (20) | 1 (<1) | 0 | 0 | 30 (20)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-itching",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Treatment-related itching",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 28,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Pruritis | 21 (14) | 7 (5) | 0 | 0 | 28 (19)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-nausea",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Treatment-related nausea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 27,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Nausea | 20 (14) | 5 (3) | 2 (1) | 0 | 27 (18)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-colitis",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Treatment-related colitis",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 26,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Colitis | 3 (2) | 18 (12) | 4 (3) | 1 (<1) | 26 (18)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-maculopapular-rash",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Treatment-related maculopapular rash",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 25,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Rash maculopapular | 18 (12) | 7 (5) | 0 | 0 | 25 (17)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-arthralgia",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Treatment-related arthralgia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 21,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Arthralgia | 16 (11) | 5 (3) | 0 | 0 | 21 (14)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-increased-alanine-aminotransferase",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Treatment-related increased alanine aminotransferase",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 19,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Alanine aminotransferase increased | 11 (7) | 6 (4) | 2 (1) | 0 | 19 (13)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-anemia",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Treatment-related anemia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 16,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Table 2",
+    "text": "Anemia | 8 (5) | 8 (5) | 0 | 0 | 16 (11)"
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-hold",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Side effects leading to an interruption of treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 47,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "Fifty-two patients (35%) encountered a serious TRAE (22% grade 3, 1% grade 4); 47 patients (32%) encountered a treatment-related study drug interruption (7% grade 3, <1% grade 4); 42 patients (28%) discontinued any study drug due to a TRAE (16% grade 3, no grade 4); and 18 patients (12%) discontinued both BOT and BAL due to a TRAE."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-stop-any",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Side effects leading to discontinuation of at least one drug",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 42,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "Fifty-two patients (35%) encountered a serious TRAE (22% grade 3, 1% grade 4); 47 patients (32%) encountered a treatment-related study drug interruption (7% grade 3, <1% grade 4); 42 patients (28%) discontinued any study drug due to a TRAE (16% grade 3, no grade 4); and 18 patients (12%) discontinued both BOT and BAL due to a TRAE."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-stop-both",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Side effects leading to discontinuation of both drugs",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 18,
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "Fifty-two patients (35%) encountered a serious TRAE (22% grade 3, 1% grade 4); 47 patients (32%) encountered a treatment-related study drug interruption (7% grade 3, <1% grade 4); 42 patients (28%) discontinued any study drug due to a TRAE (16% grade 3, no grade 4); and 18 patients (12%) discontinued both BOT and BAL due to a TRAE."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "the 148 patients with MSS mCRC treated with BOT at 1 mg kg−1 or 2 mg kg−1 in combination with BAL (including the six patients from the dose-escalation portion of the study and 142 patients from the dose-expansion portion) were evaluable for safety (with fully mature data)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-grade-3",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Grade 3 treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 46,
+     "denominator": 148
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "Grade 3 TRAEs occurred in 31% of patients (46/148) and included eight cases (5%) of diarrhea; six cases of immune-mediated enterocolitis (4%); four cases each (3%) of colitis and pyrexia; three cases of acute kidney injury (2%); and two cases each (1%) of adrenal insufficiency, fatigue, immune-mediated hepatitis and nausea. The grade 3 TRAEs of immune-mediated hypophysitis, immune-mediated myocarditis and pneumonitis were rare, occurring in less than 1% of patients. Grade 4 TRAEs occurred in 1% of patients (2/148) and included one case each (<1%) of colitis and blood creatine phosphokinase increased. There were no treatment-related deaths (grade 5 events)."
+   }
+  },
+  {
+   "id": "p21-unr-bot-grade-4",
+   "cohort": "p21-unr-bot-treated",
+   "population": "Heavily pretreated microsatellite-stable metastatic colorectal cancer",
+   "endpoint": "Grade 4 treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Botensilimab plus balstilimab",
+     "numerator": 2,
+     "denominator": 148
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405281/",
+    "location": "Results",
+    "text": "Grade 3 TRAEs occurred in 31% of patients (46/148) and included eight cases (5%) of diarrhea; six cases of immune-mediated enterocolitis (4%); four cases each (3%) of colitis and pyrexia; three cases of acute kidney injury (2%); and two cases each (1%) of adrenal insufficiency, fatigue, immune-mediated hepatitis and nausea. The grade 3 TRAEs of immune-mediated hypophysitis, immune-mediated myocarditis and pneumonitis were rare, occurring in less than 1% of patients. Grade 4 TRAEs occurred in 1% of patients (2/148) and included one case each (<1%) of colitis and blood creatine phosphokinase increased. There were no treatment-related deaths (grade 5 events)."
+   }
+  }
+ ],
+ "39838117": [
+  {
+   "id": "p21-unr-kn-pcr",
+   "cohort": "p21-unr-kn-eff",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 154,
+     "denominator": 635,
+     "confidenceInterval": {
+      "lower": 21,
+      "upper": 27.8,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 100,
+     "denominator": 643,
+     "confidenceInterval": {
+      "lower": 12.8,
+      "upper": 18.6,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "reader": "local",
+   "endpointDefinition": "ypT0/Tis ypN0",
+   "analysis": "co-primary",
+   "difference": {
+    "percentagePoints": 8.5,
+    "confidenceInterval": {
+     "lower": 4.2,
+     "upper": 12.8,
+     "levelPercent": 95
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.00005,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Results",
+    "text": "A pCR (ypT0/Tis ypN0) was observed in 154 of 635 patients (24.3%) in the pembrolizumab–chemotherapy arm and 100 of 643 patients (15.6%) in the placebo‒chemotherapy arm. The estimated treatment difference in the rate of pCR was 8.5 percentage points (95% confidence interval (CI), 4.2–12.8; P = 0.00005; Table 2)."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Percentage of patients with response (95% CI) | 24.3 (21.0–27.8) | 15.6 (12.8–18.6) | 8.5 (4.2–12.8) | 0.00005"
+   }
+  },
+  {
+   "id": "p21-unr-kn-pcr-strict",
+   "cohort": "p21-unr-kn-eff",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Pathological complete response (ypT0 ypN0)",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "reported-percentage",
+   "assessment": "At surgery",
+   "reader": "local",
+   "endpointDefinition": "ypT0 ypN0",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 21.3,
+     "confidenceInterval": {
+      "lower": 18.1,
+      "upper": 24.7,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 12.8,
+     "confidenceInterval": {
+      "lower": 10.3,
+      "upper": 15.6,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "difference": {
+    "percentagePoints": 8.3,
+    "confidenceInterval": {
+     "lower": 4.2,
+     "upper": 12.4,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 2",
+    "text": "Percentage of patients with response (95% CI) | 21.3 (18.1–24.7) | 12.8 (10.3–15.6) | 8.3 (4.2–12.4) | –"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Endpoint | Pembrolizumab–chemotherapy (n = 635) | Placebo–chemotherapy (n = 643) | Estimated treatment differencea Percentage points (95% CI) | P value"
+   }
+  },
+  {
+   "id": "p21-unr-kn-pcr-breast",
+   "cohort": "p21-unr-kn-eff",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Pathological complete response (ypT0/Tis)",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "reported-percentage",
+   "assessment": "At surgery",
+   "reader": "local",
+   "endpointDefinition": "ypT0/Tis",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 29.4,
+     "confidenceInterval": {
+      "lower": 25.9,
+      "upper": 33.2,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 18.2,
+     "confidenceInterval": {
+      "lower": 15.3,
+      "upper": 21.4,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "difference": {
+    "percentagePoints": 11,
+    "confidenceInterval": {
+     "lower": 6.5,
+     "upper": 15.7,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 2",
+    "text": "Percentage of patients with response (95% CI) | 29.4 (25.9–33.2) | 18.2 (15.3–21.4) | 11.0 (6.5–15.7) | –"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Endpoint | Pembrolizumab–chemotherapy (n = 635) | Placebo–chemotherapy (n = 643) | Estimated treatment differencea Percentage points (95% CI) | P value"
+   }
+  },
+  {
+   "id": "p21-unr-kn-neg",
+   "cohort": "p21-unr-kn-neg",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "continuous-summary",
+   "reader": "local",
+   "endpointDefinition": "ypT0/Tis ypN0",
+   "measure": "Difference in pathological complete response rates",
+   "measureUnit": "percentage points",
+   "timepoint": "At surgery",
+   "nAnalysed": 307,
+   "difference": {
+    "value": 4.5,
+    "comparison": "Pembrolizumab plus chemotherapy minus placebo plus chemotherapy",
+    "confidenceInterval": {
+     "lower": -0.4,
+     "upper": 10.1,
+     "levelPercent": 95
+    }
+   },
+   "subgroup": {
+    "definition": "PD-L1 combined positive score below 1",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Results",
+    "text": "The estimated treatment differences in the prespecified subgroups based on PD-L1 combined positive score (CPS) of <1 (n = 307), ≥1 (n = 971) and ≥10 (n = 512) were 4.5 (95% CI, −0.4 to 10.1), 9.8 (95% CI, 4.4–15.2) and 13.2 (95% CI, 4.9–21.4) percentage points, respectively. The estimated treatment difference was 17.4 (95% CI, 5.1–29.1) percentage points in the post hoc subgroup analysis of pCR based on PD-L1 CPS of ≥20 (n = 254)."
+   },
+   "context": {
+    "location": "Methods, assessments",
+    "text": "PD-L1 expression in new or recent core needle biopsy samples was assessed at a central laboratory using PD-L1 IHC 22C3 pharmDx (Agilent Technologies)."
+   }
+  },
+  {
+   "id": "p21-unr-kn-pos",
+   "cohort": "p21-unr-kn-pos",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "continuous-summary",
+   "reader": "local",
+   "endpointDefinition": "ypT0/Tis ypN0",
+   "measure": "Difference in pathological complete response rates",
+   "measureUnit": "percentage points",
+   "timepoint": "At surgery",
+   "nAnalysed": 971,
+   "difference": {
+    "value": 9.8,
+    "comparison": "Pembrolizumab plus chemotherapy minus placebo plus chemotherapy",
+    "confidenceInterval": {
+     "lower": 4.4,
+     "upper": 15.2,
+     "levelPercent": 95
+    }
+   },
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of at least 1",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Results",
+    "text": "The estimated treatment differences in the prespecified subgroups based on PD-L1 combined positive score (CPS) of <1 (n = 307), ≥1 (n = 971) and ≥10 (n = 512) were 4.5 (95% CI, −0.4 to 10.1), 9.8 (95% CI, 4.4–15.2) and 13.2 (95% CI, 4.9–21.4) percentage points, respectively. The estimated treatment difference was 17.4 (95% CI, 5.1–29.1) percentage points in the post hoc subgroup analysis of pCR based on PD-L1 CPS of ≥20 (n = 254)."
+   },
+   "context": {
+    "location": "Methods, assessments",
+    "text": "PD-L1 expression in new or recent core needle biopsy samples was assessed at a central laboratory using PD-L1 IHC 22C3 pharmDx (Agilent Technologies)."
+   }
+  },
+  {
+   "id": "p21-unr-kn-high",
+   "cohort": "p21-unr-kn-high",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "continuous-summary",
+   "reader": "local",
+   "endpointDefinition": "ypT0/Tis ypN0",
+   "measure": "Difference in pathological complete response rates",
+   "measureUnit": "percentage points",
+   "timepoint": "At surgery",
+   "nAnalysed": 512,
+   "difference": {
+    "value": 13.2,
+    "comparison": "Pembrolizumab plus chemotherapy minus placebo plus chemotherapy",
+    "confidenceInterval": {
+     "lower": 4.9,
+     "upper": 21.4,
+     "levelPercent": 95
+    }
+   },
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of at least 10",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Results",
+    "text": "The estimated treatment differences in the prespecified subgroups based on PD-L1 combined positive score (CPS) of <1 (n = 307), ≥1 (n = 971) and ≥10 (n = 512) were 4.5 (95% CI, −0.4 to 10.1), 9.8 (95% CI, 4.4–15.2) and 13.2 (95% CI, 4.9–21.4) percentage points, respectively. The estimated treatment difference was 17.4 (95% CI, 5.1–29.1) percentage points in the post hoc subgroup analysis of pCR based on PD-L1 CPS of ≥20 (n = 254)."
+   },
+   "context": {
+    "location": "Methods, assessments",
+    "text": "PD-L1 expression in new or recent core needle biopsy samples was assessed at a central laboratory using PD-L1 IHC 22C3 pharmDx (Agilent Technologies)."
+   }
+  },
+  {
+   "id": "p21-unr-kn-very-high",
+   "cohort": "p21-unr-kn-very-high",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "continuous-summary",
+   "reader": "local",
+   "endpointDefinition": "ypT0/Tis ypN0",
+   "measure": "Difference in pathological complete response rates",
+   "measureUnit": "percentage points",
+   "timepoint": "At surgery",
+   "nAnalysed": 254,
+   "difference": {
+    "value": 17.4,
+    "comparison": "Pembrolizumab plus chemotherapy minus placebo plus chemotherapy",
+    "confidenceInterval": {
+     "lower": 5.1,
+     "upper": 29.1,
+     "levelPercent": 95
+    }
+   },
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of at least 20",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization"
+   },
+   "analysis": "post-hoc",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Results",
+    "text": "The estimated treatment differences in the prespecified subgroups based on PD-L1 combined positive score (CPS) of <1 (n = 307), ≥1 (n = 971) and ≥10 (n = 512) were 4.5 (95% CI, −0.4 to 10.1), 9.8 (95% CI, 4.4–15.2) and 13.2 (95% CI, 4.9–21.4) percentage points, respectively. The estimated treatment difference was 17.4 (95% CI, 5.1–29.1) percentage points in the post hoc subgroup analysis of pCR based on PD-L1 CPS of ≥20 (n = 254)."
+   },
+   "context": {
+    "location": "Methods, assessments",
+    "text": "PD-L1 expression in new or recent core needle biopsy samples was assessed at a central laboratory using PD-L1 IHC 22C3 pharmDx (Agilent Technologies)."
+   }
+  },
+  {
+   "id": "p21-unr-kn-er-low",
+   "cohort": "p21-unr-kn-er-low",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 19,
+     "denominator": 34
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 13,
+     "denominator": 43
+    }
+   ],
+   "reader": "local",
+   "endpointDefinition": "ypT0/Tis ypN0",
+   "subgroup": {
+    "definition": "ER positivity below 10%",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "difference": {
+    "percentagePoints": 25.6,
+    "confidenceInterval": {
+     "lower": 3.3,
+     "upper": 45.8,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Results",
+    "text": "Among patients with ER positivity <10%, the pCR rate was 55.9% (19 of 34 patients) in the pembrolizumab‒chemotherapy arm versus 30.2% (13 of 43 patients) in the placebo‒chemotherapy arm (estimated treatment difference, 25.6 percentage points (95% CI, 3.3–45.8%)), whereas among patients with ER positivity ≥10%, the pCR was 22.5% (135 of 601 patients) versus 14.5% (87 of 600 patients; estimated treatment difference, 8.0 percentage points (95% CI, 3.6–12.3%); Fig. 2)."
+   }
+  },
+  {
+   "id": "p21-unr-kn-er-high",
+   "cohort": "p21-unr-kn-er-high",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 135,
+     "denominator": 601
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 87,
+     "denominator": 600
+    }
+   ],
+   "reader": "local",
+   "endpointDefinition": "ypT0/Tis ypN0",
+   "subgroup": {
+    "definition": "ER positivity of at least 10%",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "difference": {
+    "percentagePoints": 8,
+    "confidenceInterval": {
+     "lower": 3.6,
+     "upper": 12.3,
+     "levelPercent": 95
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Results",
+    "text": "Among patients with ER positivity <10%, the pCR rate was 55.9% (19 of 34 patients) in the pembrolizumab‒chemotherapy arm versus 30.2% (13 of 43 patients) in the placebo‒chemotherapy arm (estimated treatment difference, 25.6 percentage points (95% CI, 3.3–45.8%)), whereas among patients with ER positivity ≥10%, the pCR was 22.5% (135 of 601 patients) versus 14.5% (87 of 600 patients; estimated treatment difference, 8.0 percentage points (95% CI, 3.6–12.3%); Fig. 2)."
+   }
+  },
+  {
+   "id": "p21-unr-kn-any",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Any adverse event",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 634,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 638,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Any AE | 634 (100.0) | 381 (60.1) | 638 (99.4) | 350 (54.5)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-related",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 624,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 633,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Treatment-related AEa | 624 (98.4) | 333 (52.5) | 633 (98.6) | 298 (46.4)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-alopecia",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Alopecia",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 406,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 391,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Alopecia | 406 (64.0) | 0 | 391 (60.9) | 0"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-nausea",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Nausea",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 306,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 321,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Nausea | 306 (48.3) | 8 (1.3) | 321 (50.0) | 7 (1.1)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-anaemia",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Anemia",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 205,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 164,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Anemia | 205 (32.3) | 21 (3.3) | 164 (25.5) | 18 (2.8)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-fatigue",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Fatigue",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 190,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 180,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Fatigue | 190 (30.0) | 17 (2.7) | 180 (28.0) | 9 (1.4)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-diarrhoea",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Diarrhea",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 172,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 130,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Diarrhea | 172 (27.1) | 11 (1.7) | 130 (20.2) | 10 (1.6)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-neutropenia",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 146,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 158,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Neutropenia | 146 (23.0) | 85 (13.4) | 158 (24.6) | 101 (15.7)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-neuropathy",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Peripheral neuropathy",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 111,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 130,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Peripheral neuropathy | 111 (17.5) | 4 (0.6) | 130 (20.2) | 5 (0.8)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-immune",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Immune-mediated adverse event",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 208,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 45,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Immune-mediated AEb | 208 (32.8) | 45 (7.1) | 45 (7.0) | 8 (1.2)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-hypothyroidism",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Hypothyroidism",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 111,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 11,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Hypothyroidism | 111 (17.5) | 1 (0.2) | 11 (1.7) | 0"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-hyperthyroidism",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Hyperthyroidism",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 57,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 3,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Hyperthyroidism | 57 (9.0) | 1 (0.2) | 3 (0.5) | 0"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-pneumonitis",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Pneumonitis",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 18,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 9,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Pneumonitis | 18 (2.8) | 9 (1.4) | 9 (1.4) | 2 (0.3)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-adrenal",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Adrenal insufficiency",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 16,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 0,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Adrenal insufficiency | 16 (2.5) | 5 (0.8) | 0 | 0"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-skin",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Severe skin reactions",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 14,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 3,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Severe skin reactions | 14 (2.2) | 8 (1.3) | 3 (0.5) | 2 (0.3)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-hypophysitis",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Hypophysitis",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 12,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 1,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Hypophysitis | 12 (1.9) | 6 (0.9) | 1 (0.2) | 0"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-hepatitis",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Hepatitis",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 8,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 3,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Hepatitis | 8 (1.3) | 7 (1.1) | 3 (0.5) | 0"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-colitis",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Colitis",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 6,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 5,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Table 3",
+    "text": "Colitis | 6 (0.9) | 3 (0.5) | 5 (0.8) | 1 (0.2)"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-severe",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Grade ≥3 treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 333,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 298,
+     "denominator": 642
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Results",
+    "text": "During the neoadjuvant phase, treatment-related adverse events (AEs) of any grade occurred in 624 of 634 patients (98.4%) in the pembrolizumab‒chemotherapy arm and 633 of 642 patients (98.6%) in the placebo‒chemotherapy arm (Table 3). Treatment-related grade ≥3 AEs occurred in 333 (52.5%) and 298 patients (46.4%), respectively."
+   }
+  },
+  {
+   "id": "p21-unr-kn-severe-immune",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Grade 3 or 4 immune-mediated adverse events",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 45,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 8,
+     "denominator": 642
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Results",
+    "text": "Immune-mediated AEs, excluding infusion reactions, of any grade were observed in 208 patients (32.8%) in the pembrolizumab‒chemotherapy arm and 45 patients (7.0%) in the placebo‒chemotherapy arm (Table 3). Grade 3/4 immune-mediated AEs were reported in 45 (7.1%) and 8 patients (1.2%), respectively."
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  },
+  {
+   "id": "p21-unr-kn-stop",
+   "cohort": "p21-unr-kn-treated",
+   "population": "KEYNOTE-756, high-risk early ER-positive, HER2-negative breast cancer",
+   "endpoint": "Discontinuation of any study treatment due to a treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "as-treated",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "numerator": 121,
+     "denominator": 634
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 65,
+     "denominator": 642
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835712/",
+    "location": "Results",
+    "text": "Discontinuation of any study treatment due to treatment-related AEs occurred in 121 patients (19.1%) in the pembrolizumab‒chemotherapy arm and 65 patients (10.1%) in the placebo‒chemotherapy arm."
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Adverse event | Pembrolizumab–chemotherapy (n = 634) | Placebo–chemotherapy (n = 642)"
+   }
+  }
+ ],
+ "41132955": [
+  {
+   "id": "p21-unr-glory-orr",
+   "cohort": "p21-unr-glory-eff",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Objective response by blinded independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "reported-percentage",
+   "assessment": "Best response by RECIST",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "percent": 65.8,
+     "confidenceInterval": {
+      "lower": 54.3,
+      "upper": 76.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "reader": "central",
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Results",
+    "text": "Among patients with locally advanced or metastatic METex14 skipping mutated NSCLC, the primary endpoint of ORR as determined by the BIRC was 65.8% (95% CI: 54.3% to 76.1%) for overall patients and the ORR for the treatment-naïve and pre-treated populations were 70.5% (95% CI: 54.8% to 83.2%) and 60.0% (95% CI: 42.1% to 76.1%), respectively (Table 2)."
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79) | Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-pfs",
+   "cohort": "p21-unr-glory-eff",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Progression-free survival by blinded independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "median": 7.7,
+     "confidenceInterval": {
+      "lower": 7.6,
+      "upper": 9.7,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "reader": "central",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Results",
+    "text": "The median PFS assessed by BIRC was 7.7 (95% CI: 7.6 to 9.7) months, and the median PFS of treatment-naïve and pre-treated populations was 9.7 (95% CI: 7.6 to 21.9) and 7.6 (95% CI: 4.1 to 9.6) months, respectively (Figure 5, Table 2)."
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79) | Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-os",
+   "cohort": "p21-unr-glory-eff",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "median": 19.4,
+     "confidenceInterval": {
+      "lower": 12.1,
+      "upper": 30.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Results",
+    "text": "After a median follow-up period of 35 months, the median OS was 19.4 (95% CI: 12.1 to 30.1) months. Significantly, the treatment-naïve population had a median OS of 25.4 [95% CI: 11.7 to not evaluable (NE)] months. Meanwhile, the pre-treated population’s median OS was 16.3 (95% CI: 8.7 to NE) months (Figure 7, Table 2)."
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79) | Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-orr-naive",
+   "cohort": "p21-unr-glory-naive",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Objective response by blinded independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "reported-percentage",
+   "assessment": "Best response by RECIST",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "percent": 70.5,
+     "confidenceInterval": {
+      "lower": 54.8,
+      "upper": 83.2,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "reader": "central",
+   "subgroup": {
+    "definition": "Treatment-naïve",
+    "basis": "received-treatment"
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Results",
+    "text": "Among patients with locally advanced or metastatic METex14 skipping mutated NSCLC, the primary endpoint of ORR as determined by the BIRC was 65.8% (95% CI: 54.3% to 76.1%) for overall patients and the ORR for the treatment-naïve and pre-treated populations were 70.5% (95% CI: 54.8% to 83.2%) and 60.0% (95% CI: 42.1% to 76.1%), respectively (Table 2)."
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79) | Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-pfs-naive",
+   "cohort": "p21-unr-glory-naive",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Progression-free survival by blinded independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "median": 9.7,
+     "confidenceInterval": {
+      "lower": 7.6,
+      "upper": 21.9,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "reader": "central",
+   "subgroup": {
+    "definition": "Treatment-naïve",
+    "basis": "received-treatment"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Results",
+    "text": "The median PFS assessed by BIRC was 7.7 (95% CI: 7.6 to 9.7) months, and the median PFS of treatment-naïve and pre-treated populations was 9.7 (95% CI: 7.6 to 21.9) and 7.6 (95% CI: 4.1 to 9.6) months, respectively (Figure 5, Table 2)."
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79) | Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-os-naive",
+   "cohort": "p21-unr-glory-naive",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "median": 25.4,
+     "confidenceInterval": {
+      "lower": 11.7,
+      "upper": "not-estimable",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Treatment-naïve",
+    "basis": "received-treatment"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Results",
+    "text": "After a median follow-up period of 35 months, the median OS was 19.4 (95% CI: 12.1 to 30.1) months. Significantly, the treatment-naïve population had a median OS of 25.4 [95% CI: 11.7 to not evaluable (NE)] months. Meanwhile, the pre-treated population’s median OS was 16.3 (95% CI: 8.7 to NE) months (Figure 7, Table 2)."
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79) | Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-orr-prior",
+   "cohort": "p21-unr-glory-prior",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Objective response by blinded independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "reported-percentage",
+   "assessment": "Best response by RECIST",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "percent": 60,
+     "confidenceInterval": {
+      "lower": 42.1,
+      "upper": 76.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "reader": "central",
+   "subgroup": {
+    "definition": "Previously treated",
+    "basis": "received-treatment"
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Results",
+    "text": "Among patients with locally advanced or metastatic METex14 skipping mutated NSCLC, the primary endpoint of ORR as determined by the BIRC was 65.8% (95% CI: 54.3% to 76.1%) for overall patients and the ORR for the treatment-naïve and pre-treated populations were 70.5% (95% CI: 54.8% to 83.2%) and 60.0% (95% CI: 42.1% to 76.1%), respectively (Table 2)."
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79) | Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-pfs-prior",
+   "cohort": "p21-unr-glory-prior",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Progression-free survival by blinded independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "median": 7.6,
+     "confidenceInterval": {
+      "lower": 4.1,
+      "upper": 9.6,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "reader": "central",
+   "subgroup": {
+    "definition": "Previously treated",
+    "basis": "received-treatment"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Results",
+    "text": "The median PFS assessed by BIRC was 7.7 (95% CI: 7.6 to 9.7) months, and the median PFS of treatment-naïve and pre-treated populations was 9.7 (95% CI: 7.6 to 21.9) and 7.6 (95% CI: 4.1 to 9.6) months, respectively (Figure 5, Table 2)."
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79) | Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-os-prior",
+   "cohort": "p21-unr-glory-prior",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "median": 16.3,
+     "confidenceInterval": {
+      "lower": 8.7,
+      "upper": "not-estimable",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Previously treated",
+    "basis": "received-treatment"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Results",
+    "text": "After a median follow-up period of 35 months, the median OS was 19.4 (95% CI: 12.1 to 30.1) months. Significantly, the treatment-naïve population had a median OS of 25.4 [95% CI: 11.7 to not evaluable (NE)] months. Meanwhile, the pre-treated population’s median OS was 16.3 (95% CI: 8.7 to NE) months (Figure 7, Table 2)."
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79) | Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-orr-local",
+   "cohort": "p21-unr-glory-eff",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Investigator-assessed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "Best response during follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 41,
+     "denominator": 79
+    }
+   ],
+   "reader": "local",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Table 2",
+    "text": "ORR (CR + PR), n (%) | 27 (61.4) | 14 (40.0) | 41 (51.9) |  | 31 (70.5) | 21 (60.0) | 52 (65.8)"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79) | Treatment naive (n=44) | Pre-treated (n=35) | Total (n=79)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-any",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Any treatment-emergent adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 84,
+     "denominator": 84
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Table 4",
+    "text": "Any TEAEs | 84 (100.0)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Category | SCC244 300 mg QD (n=84), n (%)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-related",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 82,
+     "denominator": 84
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Table 4",
+    "text": "Treatment-related TEAEs | 82 (97.6)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Category | SCC244 300 mg QD (n=84), n (%)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-severe",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Grade ≥3 treatment-emergent adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 54,
+     "denominator": 84
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Table 4",
+    "text": "Grade ≥3 TEAEs | 54 (64.3)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Category | SCC244 300 mg QD (n=84), n (%)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-related-severe",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Grade ≥3 treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 45,
+     "denominator": 84
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Table 4",
+    "text": "Treatment-related grade ≥3 TEAEs | 45 (53.6)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Category | SCC244 300 mg QD (n=84), n (%)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-serious",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Serious treatment-emergent adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 37,
+     "denominator": 84
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Table 4",
+    "text": "Serious TEAEs | 37 (44.0)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Category | SCC244 300 mg QD (n=84), n (%)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-related-serious",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Serious treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 19,
+     "denominator": 84
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Table 4",
+    "text": "Treatment-related serious TEAEs | 19 (22.6)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Category | SCC244 300 mg QD (n=84), n (%)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-hold",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Interruption due to a treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 30,
+     "denominator": 84
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Table 4",
+    "text": "Treatment-related TEAEs leading to study drug interruption | 30 (35.7)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Category | SCC244 300 mg QD (n=84), n (%)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-reduce",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Dose reduction due to a treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 31,
+     "denominator": 84
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Table 4",
+    "text": "Treatment-related TEAEs leading to study drug dose reduction | 31 (36.9)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Category | SCC244 300 mg QD (n=84), n (%)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-stop",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Discontinuation due to a treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 7,
+     "denominator": 84
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Table 4",
+    "text": "Treatment-related TEAEs leading to study drug discontinuation | 7 (8.3)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Category | SCC244 300 mg QD (n=84), n (%)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-fatal",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Fatal treatment-emergent adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 8,
+     "denominator": 84
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Table 4",
+    "text": "TEAEs leading to death | 8 (9.5)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Category | SCC244 300 mg QD (n=84), n (%)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-related-fatal",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Fatal event considered drug related",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 3,
+     "denominator": 84
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Results",
+    "text": "Eight (9.5%) patients died due to causes other than disease progression during the treatment, of which 3 (3.6%) patients with unknown causes were considered as drug-related (17) (Table 4)."
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Category | SCC244 300 mg QD (n=84), n (%)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-oedema",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Treatment-related oedema",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 67,
+     "denominator": 84
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Table 3",
+    "text": "Oedema | 67 (79.8) | 18 (21.4) | 18 (21.4) | 0 | 0"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Preferred term | SCC244 300 mg QD (n=84)"
+   }
+  },
+  {
+   "id": "p21-unr-glory-oedema-severe",
+   "cohort": "p21-unr-glory-treated",
+   "population": "GLORY, East Asian patients with locally advanced or metastatic NSCLC and MET exon 14 skipping",
+   "endpoint": "Treatment-related oedema of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Gumarontinib",
+     "numerator": 18,
+     "denominator": 84
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12541864/",
+    "location": "Results",
+    "text": "Oedema was the most common TRAE (67/84, 79.8%), with 18 (21.4%) experiencing grade 3 or higher oedema."
+   }
+  }
+ ]
+}

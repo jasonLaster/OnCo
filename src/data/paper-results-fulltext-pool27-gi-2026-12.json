@@ -1,0 +1,2412 @@
+{
+ "37734399": [
+  {
+   "id": "p27-neo-os",
+   "cohort": "oes-neo-treated",
+   "population": "Neo-AEGIS, oesophageal or junctional adenocarcinoma, by assignment among those starting treatment",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "median": 48,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33.6,
+      "upper": 64.8
+     }
+    },
+    {
+     "group": "Trimodality therapy",
+     "median": 49.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34.8,
+      "upper": 74.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Results",
+    "text": "Median overall survival was 48·0 months (95% CI 33·6–64·8) in the perioperative chemotherapy group versus 49·2 months (34·8–74·4) in the trimodality therapy group (figure 2; HR 1·03 [95% CI 0·77–1·38], p=0·82)."
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Overall survival was calculated from randomisation to death from any cause. Disease-free survival was calculated from randomisation to the first event (ie, local recurrence or progression, distant recurrence, or death from any cause)."
+   }
+  },
+  {
+   "id": "p27-neo-os-1y",
+   "cohort": "oes-neo-treated",
+   "population": "Neo-AEGIS, oesophageal or junctional adenocarcinoma, by assignment among those starting treatment",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "percent": 84,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 78,
+      "upper": 89
+     }
+    },
+    {
+     "group": "Trimodality therapy",
+     "percent": 87,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 81,
+      "upper": 91
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Results",
+    "text": "1-year overall survival was 84% (95% CI 78–89) in the perioperative chemotherapy group versus 87% (81–91) in the trimodality therapy group, 2-year overall survival was 67% (59–73) versus 69% (61–75), and 3-year overall survival 55% (47–62) versus 57% (49–64)."
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Overall survival was calculated from randomisation to death from any cause. Disease-free survival was calculated from randomisation to the first event (ie, local recurrence or progression, distant recurrence, or death from any cause)."
+   }
+  },
+  {
+   "id": "p27-neo-os-2y",
+   "cohort": "oes-neo-treated",
+   "population": "Neo-AEGIS, oesophageal or junctional adenocarcinoma, by assignment among those starting treatment",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "percent": 67,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 59,
+      "upper": 73
+     }
+    },
+    {
+     "group": "Trimodality therapy",
+     "percent": 69,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 61,
+      "upper": 75
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Results",
+    "text": "1-year overall survival was 84% (95% CI 78–89) in the perioperative chemotherapy group versus 87% (81–91) in the trimodality therapy group, 2-year overall survival was 67% (59–73) versus 69% (61–75), and 3-year overall survival 55% (47–62) versus 57% (49–64)."
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Overall survival was calculated from randomisation to death from any cause. Disease-free survival was calculated from randomisation to the first event (ie, local recurrence or progression, distant recurrence, or death from any cause)."
+   }
+  },
+  {
+   "id": "p27-neo-os-3y",
+   "cohort": "oes-neo-treated",
+   "population": "Neo-AEGIS, oesophageal or junctional adenocarcinoma, by assignment among those starting treatment",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "percent": 55,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 47,
+      "upper": 62
+     }
+    },
+    {
+     "group": "Trimodality therapy",
+     "percent": 57,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 49,
+      "upper": 64
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Results",
+    "text": "1-year overall survival was 84% (95% CI 78–89) in the perioperative chemotherapy group versus 87% (81–91) in the trimodality therapy group, 2-year overall survival was 67% (59–73) versus 69% (61–75), and 3-year overall survival 55% (47–62) versus 57% (49–64)."
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Overall survival was calculated from randomisation to death from any cause. Disease-free survival was calculated from randomisation to the first event (ie, local recurrence or progression, distant recurrence, or death from any cause)."
+   }
+  },
+  {
+   "id": "p27-neo-dfs",
+   "cohort": "oes-neo-treated",
+   "population": "Neo-AEGIS, oesophageal or junctional adenocarcinoma, by assignment among those starting treatment",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "median": 32.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 22.8,
+      "upper": 64.8
+     }
+    },
+    {
+     "group": "Trimodality therapy",
+     "median": 24,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18,
+      "upper": 40.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Results",
+    "text": "Median disease-free survival was 32·4 months (95% CI 22·8–64·8) in the perioperative chemotherapy group and 24·0 months (18·0–40·8) in the trimodality therapy group (HR 0·89 [95% CI 0·68–1·17], p=0·41)."
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Overall survival was calculated from randomisation to death from any cause. Disease-free survival was calculated from randomisation to the first event (ie, local recurrence or progression, distant recurrence, or death from any cause)."
+   }
+  },
+  {
+   "id": "p27-neo-pcr",
+   "cohort": "p27-neo-surgery",
+   "population": "Neo-AEGIS, patients undergoing surgery for oesophageal or junctional adenocarcinoma",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "endpoint": "Pathological complete response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "At surgery",
+   "endpointDefinition": "ypT0N0",
+   "hypothesisTest": {
+    "pValue": 0.012,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "percent": 4,
+     "numerator": 7,
+     "denominator": 162
+    },
+    {
+     "group": "Trimodality therapy",
+     "percent": 12,
+     "numerator": 20,
+     "denominator": 167
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Table 3",
+    "text": "Pathological complete response | 7 (4%) | 20 (12%) | 0·012",
+    "tableHeader": " |  | Perioperative chemotherapy group (n=162) | Trimodality therapy group (n=167) | p value"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Perioperative chemotherapy group (n=162) Trimodality therapy group (n=167) p value"
+   }
+  },
+  {
+   "id": "p27-neo-sae",
+   "cohort": "oes-neo-safety",
+   "population": "Neo-AEGIS, safety population by treatment received",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or 4 serious adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "percent": 39,
+     "numerator": 71,
+     "denominator": 183
+    },
+    {
+     "group": "Trimodality therapy",
+     "percent": 32,
+     "numerator": 57,
+     "denominator": 178
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Table 2",
+    "text": "At least one serious adverse event | 14 (8%) | 71 (39%) | 6 (3%) | 9 (5%) | 57 (32%) | 8 (4%) | ..",
+    "tableHeader": " | Perioperative chemotherapy group (n=183*) | Trimodality therapy group (n=178) | p value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Perioperative chemotherapy group (n=183*) Trimodality therapy group (n=178) p value Grade 1 or 2 Grade 3 or 4 Grade 5 Grade 1 or 2 Grade 3 or 4 Grade 5"
+   }
+  },
+  {
+   "id": "p27-neo-vomiting",
+   "cohort": "oes-neo-safety",
+   "population": "Neo-AEGIS, safety population by treatment received",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or 4 vomiting",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "percent": 8,
+     "numerator": 14,
+     "denominator": 183
+    },
+    {
+     "group": "Trimodality therapy",
+     "percent": 3,
+     "numerator": 5,
+     "denominator": 178
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Table 2",
+    "text": "Vomiting | 52 (28%) | 14 (8%) | 0 | 34 (19%) | 5 (3%) | 0 | 0·0007",
+    "tableHeader": " | Perioperative chemotherapy group (n=183*) | Trimodality therapy group (n=178) | p value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Perioperative chemotherapy group (n=183*) Trimodality therapy group (n=178) p value Grade 1 or 2 Grade 3 or 4 Grade 5 Grade 1 or 2 Grade 3 or 4 Grade 5"
+   }
+  },
+  {
+   "id": "p27-neo-nausea",
+   "cohort": "oes-neo-safety",
+   "population": "Neo-AEGIS, safety population by treatment received",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or 4 nausea",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "percent": 5,
+     "numerator": 10,
+     "denominator": 183
+    },
+    {
+     "group": "Trimodality therapy",
+     "percent": 4,
+     "numerator": 8,
+     "denominator": 178
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Table 2",
+    "text": "Nausea | 105 (57%) | 10 (5%) | 0 | 96 (54%) | 8 (4%) | 0 | 0·68",
+    "tableHeader": " | Perioperative chemotherapy group (n=183*) | Trimodality therapy group (n=178) | p value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Perioperative chemotherapy group (n=183*) Trimodality therapy group (n=178) p value Grade 1 or 2 Grade 3 or 4 Grade 5 Grade 1 or 2 Grade 3 or 4 Grade 5"
+   }
+  },
+  {
+   "id": "p27-neo-fatigue",
+   "cohort": "oes-neo-safety",
+   "population": "Neo-AEGIS, safety population by treatment received",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or 4 fatigue",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "percent": 3,
+     "numerator": 5,
+     "denominator": 183
+    },
+    {
+     "group": "Trimodality therapy",
+     "percent": 1,
+     "numerator": 2,
+     "denominator": 178
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Table 2",
+    "text": "Fatigue | 114 (62%) | 5 (3%) | 0 | 101 (57%) | 2 (1%) | 0 | 0·25",
+    "tableHeader": " | Perioperative chemotherapy group (n=183*) | Trimodality therapy group (n=178) | p value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Perioperative chemotherapy group (n=183*) Trimodality therapy group (n=178) p value Grade 1 or 2 Grade 3 or 4 Grade 5 Grade 1 or 2 Grade 3 or 4 Grade 5"
+   }
+  },
+  {
+   "id": "p27-neo-sepsis",
+   "cohort": "oes-neo-safety",
+   "population": "Neo-AEGIS, safety population by treatment received",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or 4 neutropenic sepsis",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "percent": 2,
+     "numerator": 4,
+     "denominator": 183
+    },
+    {
+     "group": "Trimodality therapy",
+     "percent": 1,
+     "numerator": 1,
+     "denominator": 178
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Table 2",
+    "text": "Neutropenic sepsis | 0 | 4 (2%) | 0 | 0 | 1 (1%) | 0 | 0·37",
+    "tableHeader": " | Perioperative chemotherapy group (n=183*) | Trimodality therapy group (n=178) | p value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Perioperative chemotherapy group (n=183*) Trimodality therapy group (n=178) p value Grade 1 or 2 Grade 3 or 4 Grade 5 Grade 1 or 2 Grade 3 or 4 Grade 5"
+   }
+  },
+  {
+   "id": "p27-neo-infection",
+   "cohort": "oes-neo-safety",
+   "population": "Neo-AEGIS, safety population by treatment received",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or 4 infections",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "percent": 8,
+     "numerator": 15,
+     "denominator": 183
+    },
+    {
+     "group": "Trimodality therapy",
+     "percent": 9,
+     "numerator": 16,
+     "denominator": 178
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Table 2",
+    "text": "Infections | 33 (18%) | 15 (8%) | 0 | 37 (21%) | 16 (9%) | 0 | 0·85",
+    "tableHeader": " | Perioperative chemotherapy group (n=183*) | Trimodality therapy group (n=178) | p value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Perioperative chemotherapy group (n=183*) Trimodality therapy group (n=178) p value Grade 1 or 2 Grade 3 or 4 Grade 5 Grade 1 or 2 Grade 3 or 4 Grade 5"
+   }
+  },
+  {
+   "id": "p27-neo-embolism",
+   "cohort": "oes-neo-safety",
+   "population": "Neo-AEGIS, safety population by treatment received",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or 4 pulmonary embolism",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "percent": 5,
+     "numerator": 10,
+     "denominator": 183
+    },
+    {
+     "group": "Trimodality therapy",
+     "percent": 5,
+     "numerator": 9,
+     "denominator": 178
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Table 2",
+    "text": "Pulmonary embolism | 2 (1%) | 10 (5%) | 0 | 1 (1%) | 9 (5%) | 1 (1%) | 1",
+    "tableHeader": " | Perioperative chemotherapy group (n=183*) | Trimodality therapy group (n=178) | p value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Perioperative chemotherapy group (n=183*) Trimodality therapy group (n=178) p value Grade 1 or 2 Grade 3 or 4 Grade 5 Grade 1 or 2 Grade 3 or 4 Grade 5"
+   }
+  },
+  {
+   "id": "p27-neo-diarrhoea",
+   "cohort": "oes-neo-safety",
+   "population": "Neo-AEGIS, safety population by treatment received",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or 4 diarrhoea",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "numerator": 20,
+     "denominator": 183
+    },
+    {
+     "group": "Trimodality therapy",
+     "numerator": 0,
+     "denominator": 178
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Table 2",
+    "text": "Diarrhoea | 79 (43%) | 20 (11%) | 0 | 46 (26%) | 0 | 0 | <0·0001",
+    "tableHeader": " | Perioperative chemotherapy group (n=183*) | Trimodality therapy group (n=178) | p value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Perioperative chemotherapy group (n=183*) Trimodality therapy group (n=178) p value Grade 1 or 2 Grade 3 or 4 Grade 5 Grade 1 or 2 Grade 3 or 4 Grade 5"
+   }
+  },
+  {
+   "id": "p27-neo-odynophagia",
+   "cohort": "oes-neo-safety",
+   "population": "Neo-AEGIS, safety population by treatment received",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or 4 odynophagia",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Perioperative chemotherapy",
+     "numerator": 0,
+     "denominator": 183
+    },
+    {
+     "group": "Trimodality therapy",
+     "numerator": 5,
+     "denominator": 178
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567579/",
+    "location": "Table 2",
+    "text": "Odynophagia | 5 (3%) | 0 | 0 | 37 (21%) | 5 (3%) | 0 | <0·0001",
+    "tableHeader": " | Perioperative chemotherapy group (n=183*) | Trimodality therapy group (n=178) | p value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Perioperative chemotherapy group (n=183*) Trimodality therapy group (n=178) p value Grade 1 or 2 Grade 3 or 4 Grade 5 Grade 1 or 2 Grade 3 or 4 Grade 5"
+   }
+  }
+ ],
+ "38838500": [
+  {
+   "id": "p27-fight-fusion-orr",
+   "cohort": "p27-fight-fusion",
+   "population": "FIGHT-202, previously treated cholangiocarcinoma with FGFR2 fusions",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response by independent review",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "subgroup": {
+    "definition": "FGFR2 fusions",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "percent": 36.6,
+     "denominator": 93,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 26.8,
+      "upper": 47.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Results",
+    "text": "Among 93 patients with FGFR2 fusions, ORR (95% CI) was 36.6% (26.8% to 47.2%), including two patients (2.2%) with CR and 32 (34.4%) with PR. ORR (95% CI) among 15 patients with FGFR2 rearrangements was 40.0% (16.3% to 67.7%), including 1 patient (6.7%) with CR and five (33.3%) with PR."
+   },
+   "context": {
+    "location": "Methods, response assessment",
+    "text": "The primary endpoint was ORR in patients with FGFR2 fusions or rearrangements (cohort A) as determined by an independent review committee (IRC). ORR was defined as the percentage of patients with complete (CR) or partial responses (PR) as per RECIST v1.1. Disease was assessed by computed tomography or magnetic resonance imaging every 6 weeks through week 12, and every 9 weeks thereafter for all cohorts; patients who discontinued study treatment for reasons other than disease progression were assessed every 9 weeks during follow-up."
+   }
+  },
+  {
+   "id": "p27-fight-rearranged-orr",
+   "cohort": "p27-fight-rearranged",
+   "population": "FIGHT-202, previously treated cholangiocarcinoma with other FGFR2 rearrangements",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response by independent review",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "subgroup": {
+    "definition": "other FGFR2 rearrangements",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "percent": 40,
+     "denominator": 15,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16.3,
+      "upper": 67.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Results",
+    "text": "Among 93 patients with FGFR2 fusions, ORR (95% CI) was 36.6% (26.8% to 47.2%), including two patients (2.2%) with CR and 32 (34.4%) with PR. ORR (95% CI) among 15 patients with FGFR2 rearrangements was 40.0% (16.3% to 67.7%), including 1 patient (6.7%) with CR and five (33.3%) with PR."
+   },
+   "context": {
+    "location": "Methods, response assessment",
+    "text": "The primary endpoint was ORR in patients with FGFR2 fusions or rearrangements (cohort A) as determined by an independent review committee (IRC). ORR was defined as the percentage of patients with complete (CR) or partial responses (PR) as per RECIST v1.1. Disease was assessed by computed tomography or magnetic resonance imaging every 6 weeks through week 12, and every 9 weeks thereafter for all cohorts; patients who discontinued study treatment for reasons other than disease progression were assessed every 9 weeks during follow-up."
+   }
+  },
+  {
+   "id": "p27-fight-cr",
+   "cohort": "btc-fight",
+   "population": "FIGHT-202, previously treated advanced cholangiocarcinoma with FGFR2 fusions or rearrangements",
+   "groupBasis": "single-group",
+   "endpoint": "Complete response by independent review",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "percent": 2.8,
+     "numerator": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Results",
+    "text": "ORR (95% CI) based on IRC-assessed confirmed tumor responses was 37.0% (27.9% to 46.9%); three patients (2.8%) achieved CR, and 37 (34.3%) had PR (Table 2)."
+   },
+   "context": {
+    "location": "Methods, response assessment",
+    "text": "The primary endpoint was ORR in patients with FGFR2 fusions or rearrangements (cohort A) as determined by an independent review committee (IRC). ORR was defined as the percentage of patients with complete (CR) or partial responses (PR) as per RECIST v1.1. Disease was assessed by computed tomography or magnetic resonance imaging every 6 weeks through week 12, and every 9 weeks thereafter for all cohorts; patients who discontinued study treatment for reasons other than disease progression were assessed every 9 weeks during follow-up."
+   }
+  },
+  {
+   "id": "p27-fight-pfs",
+   "cohort": "btc-fight",
+   "population": "FIGHT-202, previously treated advanced cholangiocarcinoma with FGFR2 fusions or rearrangements",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "median": 7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.1,
+      "upper": 10.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Results",
+    "text": "Median (95% CI) PFS based on IRC assessment in cohort A was 7.0 (6.1-10.5) months; Kaplan–Meier estimate of PFS at 12 months was 32.3% (Table 2; Figure 2A)."
+   },
+   "context": {
+    "location": "Methods, secondary endpoints",
+    "text": "Secondary endpoints were ORR in patients with FGF/FGFR alterations other than FGFR2 fusions or rearrangements (cohort B) and ORR in patients without FGF/FGFR alterations (cohort C). Additional secondary endpoints assessed in all cohorts were progression-free survival [PFS; time from first dose to progressive disease (PD) or death], duration of response (DOR; time from the date of CR or PR until PD), disease control rate (DCR; CR + PR + stable disease), and OS (time from first dose to death due to any cause) for all cohorts."
+   }
+  },
+  {
+   "id": "p27-fight-pfs-6m",
+   "cohort": "btc-fight",
+   "population": "FIGHT-202, previously treated advanced cholangiocarcinoma with FGFR2 fusions or rearrangements",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "timeOrigin": "start-of-treatment",
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "percent": 61.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 51,
+      "upper": 69.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Table 2, Progression-free survival",
+    "text": "6 months | 61.1 (51.0-69.8) | 25.3 (8.1-47.1) | 6.8 (0.4-26.3)",
+    "tableHeader": "Parameter | FGFR2 fusions or rearrangements (n = 108) | Other FGF/FGFR alterations (n = 20) | No FGF/FGFR alterations (n = 17)"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Kaplan–Meier estimate (95% CI)"
+   }
+  },
+  {
+   "id": "p27-fight-pfs-12m",
+   "cohort": "btc-fight",
+   "population": "FIGHT-202, previously treated advanced cholangiocarcinoma with FGFR2 fusions or rearrangements",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "timeOrigin": "start-of-treatment",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "percent": 32.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 22.9,
+      "upper": 42.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Table 2, Progression-free survival",
+    "text": "12 months | 32.3 (22.9-42.1) | 0 (NE-NE) | 0 (NE-NE)",
+    "tableHeader": "Parameter | FGFR2 fusions or rearrangements (n = 108) | Other FGF/FGFR alterations (n = 20) | No FGF/FGFR alterations (n = 17)"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Kaplan–Meier estimate (95% CI)"
+   }
+  },
+  {
+   "id": "p27-fight-os-6m",
+   "cohort": "btc-fight",
+   "population": "FIGHT-202, previously treated advanced cholangiocarcinoma with FGFR2 fusions or rearrangements",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "timeOrigin": "start-of-treatment",
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "percent": 88.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 81,
+      "upper": 93.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Table 2, Overall survival",
+    "text": "6 months | 88.7 (81.0-93.4) | 50.8 (26.6-70.7) | 26.7 (8.3-49.6)",
+    "tableHeader": "Parameter | FGFR2 fusions or rearrangements (n = 108) | Other FGF/FGFR alterations (n = 20) | No FGF/FGFR alterations (n = 17)"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Kaplan–Meier estimate (95% CI)"
+   }
+  },
+  {
+   "id": "p27-fight-os-12m",
+   "cohort": "btc-fight",
+   "population": "FIGHT-202, previously treated advanced cholangiocarcinoma with FGFR2 fusions or rearrangements",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "timeOrigin": "start-of-treatment",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "percent": 67.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 57.7,
+      "upper": 75.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Table 2, Overall survival",
+    "text": "12 months | 67.6 (57.7-75.6) | 22.6 (7.0-43.4) | 13.3 (2.2-34.6)",
+    "tableHeader": "Parameter | FGFR2 fusions or rearrangements (n = 108) | Other FGF/FGFR alterations (n = 20) | No FGF/FGFR alterations (n = 17)"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Kaplan–Meier estimate (95% CI)"
+   }
+  },
+  {
+   "id": "p27-fight-b-orr",
+   "cohort": "p27-fight-b",
+   "population": "FIGHT-202, previously treated cholangiocarcinoma with other FGF/FGFR alterations",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Objective response by independent review",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "Best response during treatment",
+   "subgroup": {
+    "definition": "other FGF/FGFR alterations",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "numerator": 0,
+     "denominator": 20
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Table 2",
+    "text": "ORR, n (%) | 40 (37.0) | 0 | 0",
+    "tableHeader": "Parameter | FGFR2 fusions or rearrangements (n = 108) | Other FGF/FGFR alterations (n = 20) | No FGF/FGFR alterations (n = 17)"
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "At final data cut-off, 147 patients were enrolled, including 108 in cohort A (FGFR2 fusions or rearrangements), 20 in cohort B (other FGF/FGFR alterations), and 17 in cohort C (no FGF/FGFR alterations)."
+   }
+  },
+  {
+   "id": "p27-fight-b-pfs",
+   "cohort": "p27-fight-b",
+   "population": "FIGHT-202, previously treated cholangiocarcinoma with other FGF/FGFR alterations",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "start-of-treatment",
+   "subgroup": {
+    "definition": "other FGF/FGFR alterations",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "median": 2.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.2,
+      "upper": 4.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Table 2, PFS",
+    "text": "Median (95% CI), months | 7.0 (6.1-10.5) | 2.1 (1.2-4.9) | 1.5 (1.4-1.8)",
+    "tableHeader": "Parameter | FGFR2 fusions or rearrangements (n = 108) | Other FGF/FGFR alterations (n = 20) | No FGF/FGFR alterations (n = 17)"
+   },
+   "context": {
+    "location": "Methods, secondary endpoints",
+    "text": "Secondary endpoints were ORR in patients with FGF/FGFR alterations other than FGFR2 fusions or rearrangements (cohort B) and ORR in patients without FGF/FGFR alterations (cohort C). Additional secondary endpoints assessed in all cohorts were progression-free survival [PFS; time from first dose to progressive disease (PD) or death], duration of response (DOR; time from the date of CR or PR until PD), disease control rate (DCR; CR + PR + stable disease), and OS (time from first dose to death due to any cause) for all cohorts."
+   }
+  },
+  {
+   "id": "p27-fight-b-os",
+   "cohort": "p27-fight-b",
+   "population": "FIGHT-202, previously treated cholangiocarcinoma with other FGF/FGFR alterations",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "start-of-treatment",
+   "subgroup": {
+    "definition": "other FGF/FGFR alterations",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "median": 6.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.1,
+      "upper": 10.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Results",
+    "text": "Median (95% CI) OS was 6.7 (2.1-10.6) months for cohort B and 4.0 (2.0-4.6) months for cohort C; Kaplan–Meier estimates of OS were significantly lower than in cohort A."
+   },
+   "context": {
+    "location": "Methods, secondary endpoints",
+    "text": "Secondary endpoints were ORR in patients with FGF/FGFR alterations other than FGFR2 fusions or rearrangements (cohort B) and ORR in patients without FGF/FGFR alterations (cohort C). Additional secondary endpoints assessed in all cohorts were progression-free survival [PFS; time from first dose to progressive disease (PD) or death], duration of response (DOR; time from the date of CR or PR until PD), disease control rate (DCR; CR + PR + stable disease), and OS (time from first dose to death due to any cause) for all cohorts."
+   }
+  },
+  {
+   "id": "p27-fight-c-orr",
+   "cohort": "p27-fight-c",
+   "population": "FIGHT-202, previously treated cholangiocarcinoma with no FGF/FGFR alterations",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Objective response by independent review",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "Best response during treatment",
+   "subgroup": {
+    "definition": "no FGF/FGFR alterations",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "numerator": 0,
+     "denominator": 17
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Table 2",
+    "text": "ORR, n (%) | 40 (37.0) | 0 | 0",
+    "tableHeader": "Parameter | FGFR2 fusions or rearrangements (n = 108) | Other FGF/FGFR alterations (n = 20) | No FGF/FGFR alterations (n = 17)"
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "At final data cut-off, 147 patients were enrolled, including 108 in cohort A (FGFR2 fusions or rearrangements), 20 in cohort B (other FGF/FGFR alterations), and 17 in cohort C (no FGF/FGFR alterations)."
+   }
+  },
+  {
+   "id": "p27-fight-c-pfs",
+   "cohort": "p27-fight-c",
+   "population": "FIGHT-202, previously treated cholangiocarcinoma with no FGF/FGFR alterations",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "start-of-treatment",
+   "subgroup": {
+    "definition": "no FGF/FGFR alterations",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "median": 1.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.4,
+      "upper": 1.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Table 2, PFS",
+    "text": "Median (95% CI), months | 7.0 (6.1-10.5) | 2.1 (1.2-4.9) | 1.5 (1.4-1.8)",
+    "tableHeader": "Parameter | FGFR2 fusions or rearrangements (n = 108) | Other FGF/FGFR alterations (n = 20) | No FGF/FGFR alterations (n = 17)"
+   },
+   "context": {
+    "location": "Methods, secondary endpoints",
+    "text": "Secondary endpoints were ORR in patients with FGF/FGFR alterations other than FGFR2 fusions or rearrangements (cohort B) and ORR in patients without FGF/FGFR alterations (cohort C). Additional secondary endpoints assessed in all cohorts were progression-free survival [PFS; time from first dose to progressive disease (PD) or death], duration of response (DOR; time from the date of CR or PR until PD), disease control rate (DCR; CR + PR + stable disease), and OS (time from first dose to death due to any cause) for all cohorts."
+   }
+  },
+  {
+   "id": "p27-fight-c-os",
+   "cohort": "p27-fight-c",
+   "population": "FIGHT-202, previously treated cholangiocarcinoma with no FGF/FGFR alterations",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "start-of-treatment",
+   "subgroup": {
+    "definition": "no FGF/FGFR alterations",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "median": 4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2,
+      "upper": 4.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Results",
+    "text": "Median (95% CI) OS was 6.7 (2.1-10.6) months for cohort B and 4.0 (2.0-4.6) months for cohort C; Kaplan–Meier estimates of OS were significantly lower than in cohort A."
+   },
+   "context": {
+    "location": "Methods, secondary endpoints",
+    "text": "Secondary endpoints were ORR in patients with FGF/FGFR alterations other than FGFR2 fusions or rearrangements (cohort B) and ORR in patients without FGF/FGFR alterations (cohort C). Additional secondary endpoints assessed in all cohorts were progression-free survival [PFS; time from first dose to progressive disease (PD) or death], duration of response (DOR; time from the date of CR or PR until PD), disease control rate (DCR; CR + PR + stable disease), and OS (time from first dose to death due to any cause) for all cohorts."
+   }
+  },
+  {
+   "id": "p27-fight-severe",
+   "cohort": "btc-fight-all",
+   "population": "FIGHT-202, all patients receiving pemigatinib regardless of molecular findings",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "percent": 68.7,
+     "numerator": 101,
+     "denominator": 147
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Results",
+    "text": "Overall, all patients experienced one or more treatment-emergent AE (TEAE), and 101 (68.7%) had at least one grade ≥3 TEAE."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "At final data cut-off, 147 patients were enrolled, including 108 in cohort A (FGFR2 fusions or rearrangements), 20 in cohort B (other FGF/FGFR alterations), and 17 in cohort C (no FGF/FGFR alterations). Two patients had undetermined FGF/FGFR status as per central review and were excluded from efficacy evaluations."
+   }
+  },
+  {
+   "id": "p27-fight-related",
+   "cohort": "btc-fight-all",
+   "population": "FIGHT-202, all patients receiving pemigatinib regardless of molecular findings",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "percent": 32.7,
+     "numerator": 48,
+     "denominator": 147
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Table 3",
+    "text": "Any treatment-related TEAE, n (%)b | 102 (94.4) | 40 (37.0) | 17 (85.0) | 6 (30.0) | 14 (82.4) | 1 (5.9) | 135 (91.8) | 48 (32.7)",
+    "tableHeader": "Events | FGFR2 fusions or rearrangements (n = 108) | Other FGF/FGFR alterations (n = 20) | No FGF/FGFR alterations (n = 17) | Total (N = 147)a"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "Events FGFR2 fusions or rearrangements (n = 108) Other FGF/FGFR alterations (n = 20) No FGF/FGFR alterations (n = 17) Total (N = 147)a Any grade Grade ≥3 Any grade Grade ≥3 Any grade Grade ≥3 Any grade Grade ≥3"
+   }
+  },
+  {
+   "id": "p27-fight-serious",
+   "cohort": "btc-fight-all",
+   "population": "FIGHT-202, all patients receiving pemigatinib regardless of molecular findings",
+   "groupBasis": "single-group",
+   "endpoint": "Serious adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "percent": 46.3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Results",
+    "text": "Serious AEs (SAEs) occurred in 46.3% of patients overall; the most common SAEs included abdominal pain (4.8%), pyrexia (4.8%), and cholangitis (4.1%)."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "At final data cut-off, 147 patients were enrolled, including 108 in cohort A (FGFR2 fusions or rearrangements), 20 in cohort B (other FGF/FGFR alterations), and 17 in cohort C (no FGF/FGFR alterations). Two patients had undetermined FGF/FGFR status as per central review and were excluded from efficacy evaluations."
+   }
+  },
+  {
+   "id": "p27-fight-fatal",
+   "cohort": "btc-fight-all",
+   "population": "FIGHT-202, all patients receiving pemigatinib regardless of molecular findings",
+   "groupBasis": "single-group",
+   "endpoint": "Fatal treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Pemigatinib",
+     "percent": 4.1,
+     "numerator": 6,
+     "denominator": 147
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190465/",
+    "location": "Results",
+    "text": "Six patients (4.1%) experienced fatal TEAEs, including failure to thrive (n = 2), as well as biliary obstruction, cholangitis, sepsis, and pleural effusion (n = 1 each); none were deemed related to treatment."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "At final data cut-off, 147 patients were enrolled, including 108 in cohort A (FGFR2 fusions or rearrangements), 20 in cohort B (other FGF/FGFR alterations), and 17 in cohort C (no FGF/FGFR alterations). Two patients had undetermined FGF/FGFR status as per central review and were excluded from efficacy evaluations."
+   }
+  }
+ ],
+ "39102634": [
+  {
+   "id": "p27-herb-positive-orr",
+   "cohort": "p27-herb-positive",
+   "population": "HERB, eligible HER2-positive biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "primary",
+   "endpoint": "Confirmed objective response by blinded independent central review",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "subgroup": {
+    "definition": "Central testing, IHC3+ or IHC2+ with positive ISH",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal",
+    "sidedness": "one-sided",
+    "test": "Binomial test against a 15% response threshold"
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 36.4,
+     "numerator": 8,
+     "denominator": 22,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 19.6,
+      "upper": 56.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Results",
+    "text": "The primary end point of the confirmed ORR by BICR in the HER2-positive BTC was 36.4% (90% CI, 19.6 to 56.1; one-sided P = .01 for rejecting threshold response rate of 15%) with eight of 22 patients obtaining a confirmed objective response, including two complete responses."
+   },
+   "context": {
+    "location": "Methods, Study Design and Treatment",
+    "text": "A central pathologic examination consisting of immunohistochemistry (IHC) and in situ hybridization (ISH) of archival tissue confirmed the HER2-expressing status. For IHC, an anti-HER2 antibody (I-VIEW PATHWAY [4B5]; Ventana Medical Systems, West Sussex, United Kingdom) and the PathVysion HER2 DNA Probe Kit (Abbott Laboratories, Abbott Park, IL) were used. HER2 testing and scoring algorithms complied with the ASCO and College of American Pathologists guidelines for gastroesophageal adenocarcinoma.26 HER2-positive was defined as IHC3+ or 2+/ISH +, and HER2-low was defined as IHC/ISH 2+/–, 1+/+, 1+/–, or 0/+."
+   }
+  },
+  {
+   "id": "p27-herb-low-orr",
+   "cohort": "p27-herb-low",
+   "population": "HERB, exploratory HER2-low biliary tract cancer cohort after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Confirmed objective response by blinded independent central review",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "subgroup": {
+    "definition": "Central testing, IHC/ISH 2+/–, 1+/+, 1+/– or 0/+",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 12.5,
+     "numerator": 1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.3,
+      "upper": 52.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Results",
+    "text": "In HER2-low BTC, one patient (IHC2+/ISH–) achieved a partial response by BICR, resulting in a confirmed ORR of 12.5% (95% CI, 0.3 to 52.7)."
+   },
+   "context": {
+    "location": "Methods, Study Design and Treatment",
+    "text": "A central pathologic examination consisting of immunohistochemistry (IHC) and in situ hybridization (ISH) of archival tissue confirmed the HER2-expressing status. For IHC, an anti-HER2 antibody (I-VIEW PATHWAY [4B5]; Ventana Medical Systems, West Sussex, United Kingdom) and the PathVysion HER2 DNA Probe Kit (Abbott Laboratories, Abbott Park, IL) were used. HER2 testing and scoring algorithms complied with the ASCO and College of American Pathologists guidelines for gastroesophageal adenocarcinoma.26 HER2-positive was defined as IHC3+ or 2+/ISH +, and HER2-low was defined as IHC/ISH 2+/–, 1+/+, 1+/–, or 0/+."
+   }
+  },
+  {
+   "id": "p27-herb-positive-pfs",
+   "cohort": "p27-herb-positive",
+   "population": "HERB, eligible HER2-positive biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Progression-free survival by local investigator review",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "subgroup": {
+    "definition": "Central testing, IHC3+ or IHC2+ with positive ISH",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "median": 5.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3,
+      "upper": 7.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Results",
+    "text": "The median PFS by LIR was 5.1 months (95% CI, 3.0 to 7.3) in the HER2-positive BTC and 3.5 months (95% CI, 1.2 to 5.5) in the HER2-low BTC (Figs 3A and 3B)."
+   },
+   "context": {
+    "location": "Methods, Study Design and Treatment",
+    "text": "A central pathologic examination consisting of immunohistochemistry (IHC) and in situ hybridization (ISH) of archival tissue confirmed the HER2-expressing status. For IHC, an anti-HER2 antibody (I-VIEW PATHWAY [4B5]; Ventana Medical Systems, West Sussex, United Kingdom) and the PathVysion HER2 DNA Probe Kit (Abbott Laboratories, Abbott Park, IL) were used. HER2 testing and scoring algorithms complied with the ASCO and College of American Pathologists guidelines for gastroesophageal adenocarcinoma.26 HER2-positive was defined as IHC3+ or 2+/ISH +, and HER2-low was defined as IHC/ISH 2+/–, 1+/+, 1+/–, or 0/+."
+   }
+  },
+  {
+   "id": "p27-herb-positive-os",
+   "cohort": "p27-herb-positive",
+   "population": "HERB, eligible HER2-positive biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "subgroup": {
+    "definition": "Central testing, IHC3+ or IHC2+ with positive ISH",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "median": 7.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.7,
+      "upper": 14.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Results",
+    "text": "The median OS was 7.1 months (95% CI, 4.7 to 14.6) in the HER2-positive BTC and 8.9 months (95% CI, 3.0 to 12.8) in the HER2-low BTC (Figs 3C and 3D)."
+   },
+   "context": {
+    "location": "Methods, Study Design and Treatment",
+    "text": "A central pathologic examination consisting of immunohistochemistry (IHC) and in situ hybridization (ISH) of archival tissue confirmed the HER2-expressing status. For IHC, an anti-HER2 antibody (I-VIEW PATHWAY [4B5]; Ventana Medical Systems, West Sussex, United Kingdom) and the PathVysion HER2 DNA Probe Kit (Abbott Laboratories, Abbott Park, IL) were used. HER2 testing and scoring algorithms complied with the ASCO and College of American Pathologists guidelines for gastroesophageal adenocarcinoma.26 HER2-positive was defined as IHC3+ or 2+/ISH +, and HER2-low was defined as IHC/ISH 2+/–, 1+/+, 1+/–, or 0/+."
+   }
+  },
+  {
+   "id": "p27-herb-low-pfs",
+   "cohort": "p27-herb-low",
+   "population": "HERB, exploratory HER2-low biliary tract cancer cohort after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Progression-free survival by local investigator review",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "subgroup": {
+    "definition": "Central testing, IHC/ISH 2+/–, 1+/+, 1+/– or 0/+",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "median": 3.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.2,
+      "upper": 5.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Results",
+    "text": "The median PFS by LIR was 5.1 months (95% CI, 3.0 to 7.3) in the HER2-positive BTC and 3.5 months (95% CI, 1.2 to 5.5) in the HER2-low BTC (Figs 3A and 3B)."
+   },
+   "context": {
+    "location": "Methods, Study Design and Treatment",
+    "text": "A central pathologic examination consisting of immunohistochemistry (IHC) and in situ hybridization (ISH) of archival tissue confirmed the HER2-expressing status. For IHC, an anti-HER2 antibody (I-VIEW PATHWAY [4B5]; Ventana Medical Systems, West Sussex, United Kingdom) and the PathVysion HER2 DNA Probe Kit (Abbott Laboratories, Abbott Park, IL) were used. HER2 testing and scoring algorithms complied with the ASCO and College of American Pathologists guidelines for gastroesophageal adenocarcinoma.26 HER2-positive was defined as IHC3+ or 2+/ISH +, and HER2-low was defined as IHC/ISH 2+/–, 1+/+, 1+/–, or 0/+."
+   }
+  },
+  {
+   "id": "p27-herb-low-os",
+   "cohort": "p27-herb-low",
+   "population": "HERB, exploratory HER2-low biliary tract cancer cohort after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "subgroup": {
+    "definition": "Central testing, IHC/ISH 2+/–, 1+/+, 1+/– or 0/+",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "median": 8.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3,
+      "upper": 12.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Results",
+    "text": "The median OS was 7.1 months (95% CI, 4.7 to 14.6) in the HER2-positive BTC and 8.9 months (95% CI, 3.0 to 12.8) in the HER2-low BTC (Figs 3C and 3D)."
+   },
+   "context": {
+    "location": "Methods, Study Design and Treatment",
+    "text": "A central pathologic examination consisting of immunohistochemistry (IHC) and in situ hybridization (ISH) of archival tissue confirmed the HER2-expressing status. For IHC, an anti-HER2 antibody (I-VIEW PATHWAY [4B5]; Ventana Medical Systems, West Sussex, United Kingdom) and the PathVysion HER2 DNA Probe Kit (Abbott Laboratories, Abbott Park, IL) were used. HER2 testing and scoring algorithms complied with the ASCO and College of American Pathologists guidelines for gastroesophageal adenocarcinoma.26 HER2-positive was defined as IHC3+ or 2+/ISH +, and HER2-low was defined as IHC/ISH 2+/–, 1+/+, 1+/–, or 0/+."
+   }
+  },
+  {
+   "id": "p27-herb-severe",
+   "cohort": "p27-herb-treated",
+   "population": "HERB, all treated patients with biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 81.3,
+     "numerator": 26,
+     "denominator": 32
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Results",
+    "text": "Treatment-related ≥grade 3 adverse events were observed in 81.3% (26/32) of patients."
+   },
+   "context": {
+    "location": "Methods, Safety",
+    "text": "All adverse events during the study period were recorded and graded according to the National Cancer Institute's Common Terminology Criteria for Adverse Events version 5.0. Cases of ILD were assessed by symptoms, laboratory data, and imaging."
+   }
+  },
+  {
+   "id": "p27-herb-serious",
+   "cohort": "p27-herb-treated",
+   "population": "HERB, all treated patients with biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Serious treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 18.8,
+     "numerator": 6,
+     "denominator": 32
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Table 3",
+    "text": "Serious TRAEs |  | 6 (18.8)",
+    "tableHeader": "Safety Summary |  | SAS (n = 32), No. (%)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "SAS included all enrolled patients (n = 32). Treatment-related adverse events in SAS patients are shown in Table 3."
+   }
+  },
+  {
+   "id": "p27-herb-pause",
+   "cohort": "p27-herb-treated",
+   "population": "HERB, all treated patients with biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Treatment interruption for treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 37.5,
+     "numerator": 12,
+     "denominator": 32
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Table 3",
+    "text": "TRAEs leading to treatment interruption |  | 12 (37.5)",
+    "tableHeader": "Safety Summary |  | SAS (n = 32), No. (%)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "SAS included all enrolled patients (n = 32). Treatment-related adverse events in SAS patients are shown in Table 3."
+   }
+  },
+  {
+   "id": "p27-herb-stop",
+   "cohort": "p27-herb-treated",
+   "population": "HERB, all treated patients with biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Treatment discontinuation for treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 25,
+     "numerator": 8,
+     "denominator": 32
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Table 3",
+    "text": "TRAEs leading to treatment discontinuation |  | 8 (25.0)",
+    "tableHeader": "Safety Summary |  | SAS (n = 32), No. (%)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "SAS included all enrolled patients (n = 32). Treatment-related adverse events in SAS patients are shown in Table 3."
+   }
+  },
+  {
+   "id": "p27-herb-reduce",
+   "cohort": "p27-herb-treated",
+   "population": "HERB, all treated patients with biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Dose reduction for treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 18.8,
+     "numerator": 6,
+     "denominator": 32
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Table 3",
+    "text": "TRAEs leading to dose reduction |  | 6 (18.8)",
+    "tableHeader": "Safety Summary |  | SAS (n = 32), No. (%)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "SAS included all enrolled patients (n = 32). Treatment-related adverse events in SAS patients are shown in Table 3."
+   }
+  },
+  {
+   "id": "p27-herb-anaemia",
+   "cohort": "p27-herb-treated",
+   "population": "HERB, all treated patients with biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or higher treatment-related anaemia",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 53.1,
+     "numerator": 17
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Table 3",
+    "text": "Anemia | 22 (68.8) | 17 (53.1)",
+    "tableHeader": "Event | Any Grade, No. (%) | Grade ≥3, No. (%)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "The most common ≥grade 3 treatment-related adverse events were anemia (53.1%), neutropenia (31.3%), decreased WBC count (31.3%), and decreased lymphocyte count (21.9%)."
+   }
+  },
+  {
+   "id": "p27-herb-neut",
+   "cohort": "p27-herb-treated",
+   "population": "HERB, all treated patients with biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or higher treatment-related decreased neutrophil count",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 31.3,
+     "numerator": 10
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Table 3",
+    "text": "Neutrophil count decreased | 18 (56.3) | 10 (31.3)",
+    "tableHeader": "Event | Any Grade, No. (%) | Grade ≥3, No. (%)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "The most common ≥grade 3 treatment-related adverse events were anemia (53.1%), neutropenia (31.3%), decreased WBC count (31.3%), and decreased lymphocyte count (21.9%)."
+   }
+  },
+  {
+   "id": "p27-herb-wbc",
+   "cohort": "p27-herb-treated",
+   "population": "HERB, all treated patients with biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or higher treatment-related decreased white blood cell count",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 31.3,
+     "numerator": 10
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Table 3",
+    "text": "WBC count decreased | 18 (56.3) | 10 (31.3)",
+    "tableHeader": "Event | Any Grade, No. (%) | Grade ≥3, No. (%)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "The most common ≥grade 3 treatment-related adverse events were anemia (53.1%), neutropenia (31.3%), decreased WBC count (31.3%), and decreased lymphocyte count (21.9%)."
+   }
+  },
+  {
+   "id": "p27-herb-lymph",
+   "cohort": "p27-herb-treated",
+   "population": "HERB, all treated patients with biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or higher treatment-related decreased lymphocyte count",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 21.9,
+     "numerator": 7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Table 3",
+    "text": "Lymphocyte count decreased | 11 (34.4) | 7 (21.9)",
+    "tableHeader": "Event | Any Grade, No. (%) | Grade ≥3, No. (%)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "The most common ≥grade 3 treatment-related adverse events were anemia (53.1%), neutropenia (31.3%), decreased WBC count (31.3%), and decreased lymphocyte count (21.9%)."
+   }
+  },
+  {
+   "id": "p27-herb-ild",
+   "cohort": "p27-herb-treated",
+   "population": "HERB, all treated patients with biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Interstitial lung disease",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 25,
+     "numerator": 8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Results",
+    "text": "Eight patients (25.0%) developed ILD, and four (12.5%) were ≥grade 3, including two grade 5 cases (treatment-related deaths)."
+   },
+   "context": {
+    "location": "Methods, Safety",
+    "text": "All adverse events during the study period were recorded and graded according to the National Cancer Institute's Common Terminology Criteria for Adverse Events version 5.0. Cases of ILD were assessed by symptoms, laboratory data, and imaging."
+   }
+  },
+  {
+   "id": "p27-herb-ild-severe",
+   "cohort": "p27-herb-treated",
+   "population": "HERB, all treated patients with biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 or higher interstitial lung disease",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 12.5,
+     "numerator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Results",
+    "text": "Eight patients (25.0%) developed ILD, and four (12.5%) were ≥grade 3, including two grade 5 cases (treatment-related deaths)."
+   },
+   "context": {
+    "location": "Methods, Safety",
+    "text": "All adverse events during the study period were recorded and graded according to the National Cancer Institute's Common Terminology Criteria for Adverse Events version 5.0. Cases of ILD were assessed by symptoms, laboratory data, and imaging."
+   }
+  },
+  {
+   "id": "p27-herb-ild-fatal",
+   "cohort": "p27-herb-treated",
+   "population": "HERB, all treated patients with biliary tract cancer after gemcitabine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Grade 5 interstitial lung disease",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 6.3,
+     "numerator": 2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404765/",
+    "location": "Results",
+    "text": "Eight patients (25.0%) developed ILD, and four (12.5%) were ≥grade 3, including two grade 5 cases (treatment-related deaths)."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Treatment-related deaths were observed in two patients (6.3%)."
+   }
+  }
+ ],
+ "39475591": [
+  {
+   "id": "p27-onv-orr",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "single-group",
+   "analysis": "primary",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "endpointDefinition": "Investigator assessment by RECIST version 1.1",
+   "groups": [
+    {
+     "group": "Onvansertib with FOLFIRI and bevacizumab",
+     "percent": 26.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.3,
+      "upper": 40.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "The investigator-assessed ORR was 26.4% (95% CI, 15.3 to 40.3), including one CR and 13 PR, and all responses were confirmed (Appendix Fig A1)."
+   },
+   "context": {
+    "location": "Methods, End Points",
+    "text": "The primary end point of the phase II study was the investigator-assessed ORR according to RECIST version 1.1 (v1.1) in patients who received at least one cycle (28 days) of treatment. Secondary efficacy end points included disease control rate (percentage of patients with best overall response being complete response [CR], partial response [PR] or stable disease [SD]), PFS (time from treatment initiation to progression or death, whichever occurs first), duration of response (DOR, time from first response [CR or PR] to progression or death, whichever occurs first), and reduction in KRAS-mutant allelic burden in liquid biopsies."
+   }
+  },
+  {
+   "id": "p27-onv-pfs",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "Onvansertib with FOLFIRI and bevacizumab",
+     "median": 8.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6,
+      "upper": 14.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "The median DOR was 11.7 months (95% CI, 9.4 to not reached), and the median PFS was 8.4 months (95% CI, 6.0 to 14.8; Appendix Fig A1)."
+   },
+   "context": {
+    "location": "Methods, End Points",
+    "text": "The primary end point of the phase II study was the investigator-assessed ORR according to RECIST version 1.1 (v1.1) in patients who received at least one cycle (28 days) of treatment. Secondary efficacy end points included disease control rate (percentage of patients with best overall response being complete response [CR], partial response [PR] or stable disease [SD]), PFS (time from treatment initiation to progression or death, whichever occurs first), duration of response (DOR, time from first response [CR or PR] to progression or death, whichever occurs first), and reduction in KRAS-mutant allelic burden in liquid biopsies."
+   }
+  },
+  {
+   "id": "p27-onv-prior-orr",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "received-treatment",
+   "analysis": "post-hoc",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "subgroup": {
+    "definition": "Bevacizumab exposure during first-line therapy",
+    "basis": "received-treatment",
+    "prespecified": false
+   },
+   "groups": [
+    {
+     "group": "No prior bevacizumab",
+     "percent": 76.9,
+     "denominator": 13,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46.2,
+      "upper": 95
+     }
+    },
+    {
+     "group": "Prior bevacizumab",
+     "percent": 10,
+     "denominator": 40,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.8,
+      "upper": 23.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "Bevacizumab-naïve patients (n = 13) had an ORR of 76.9% (95% CI, 46.2 to 95.0) and a median PFS of 14.9 months (95% CI, 13.5 to not reached), compared with an ORR of 10.0% (95% CI, 2.8 to 23.7) and a median PFS of 6.6 months (95% CI, 5.6 to 9.8) for patients who received bevacizumab in first line (bevacizumab exposed, n = 40; Fig 2)."
+   },
+   "context": {
+    "location": "Results, Association Between Prior Bevacizumab Treatment and Clinical Benefit",
+    "text": "The study was ended early based on the result of this subgroup analysis, showing significantly higher clinical benefit in bevacizumab-naïve patients."
+   }
+  },
+  {
+   "id": "p27-onv-prior-pfs",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "received-treatment",
+   "analysis": "post-hoc",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "subgroup": {
+    "definition": "Bevacizumab exposure during first-line therapy",
+    "basis": "received-treatment",
+    "prespecified": false
+   },
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "No prior bevacizumab",
+     "n": 13,
+     "median": 14.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.5,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Prior bevacizumab",
+     "n": 40,
+     "median": 6.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.6,
+      "upper": 9.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "Bevacizumab-naïve patients (n = 13) had an ORR of 76.9% (95% CI, 46.2 to 95.0) and a median PFS of 14.9 months (95% CI, 13.5 to not reached), compared with an ORR of 10.0% (95% CI, 2.8 to 23.7) and a median PFS of 6.6 months (95% CI, 5.6 to 9.8) for patients who received bevacizumab in first line (bevacizumab exposed, n = 40; Fig 2)."
+   },
+   "context": {
+    "location": "Results, Association Between Prior Bevacizumab Treatment and Clinical Benefit",
+    "text": "The study was ended early based on the result of this subgroup analysis, showing significantly higher clinical benefit in bevacizumab-naïve patients."
+   }
+  },
+  {
+   "id": "p27-onv-dna-orr",
+   "cohort": "p27-onv-dna",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "subgroup": {
+    "definition": "Change in KRAS-mutant circulating tumour DNA after one cycle",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "At least 90% decrease",
+     "percent": 55,
+     "denominator": 20,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 31.5,
+      "upper": 76.9
+     }
+    },
+    {
+     "group": "Less than 90% decrease",
+     "percent": 3.7,
+     "denominator": 27,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.1,
+      "upper": 19
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "Twenty patients had a ≥90% decrease in KRAS-mutant ctDNA and, when compared with those with <90% reduction (n = 27), exhibited a significantly higher ORR of 55.0% (95% CI, 31.5 to 76.9) versus 3.7% (95% CI, 0.1 to 19.0) and a significantly longer median PFS of 12.6 months (95% CI, 10.0 to not reached) versus 5.8 (95% CI, 3.9 to 9.2; Appendix Fig A2)."
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "Blood samples were collected at baseline and after completion of cycle 1 to analyze KRAS-mutant circulating tumor DNA (ctDNA) as described previously.15"
+   }
+  },
+  {
+   "id": "p27-onv-dna-pfs",
+   "cohort": "p27-onv-dna",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "subgroup": {
+    "definition": "Change in KRAS-mutant circulating tumour DNA after one cycle",
+    "basis": "measured-characteristic"
+   },
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "At least 90% decrease",
+     "n": 20,
+     "median": 12.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Less than 90% decrease",
+     "n": 27,
+     "median": 5.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.9,
+      "upper": 9.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "Twenty patients had a ≥90% decrease in KRAS-mutant ctDNA and, when compared with those with <90% reduction (n = 27), exhibited a significantly higher ORR of 55.0% (95% CI, 31.5 to 76.9) versus 3.7% (95% CI, 0.1 to 19.0) and a significantly longer median PFS of 12.6 months (95% CI, 10.0 to not reached) versus 5.8 (95% CI, 3.9 to 9.2; Appendix Fig A2)."
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "Blood samples were collected at baseline and after completion of cycle 1 to analyze KRAS-mutant circulating tumor DNA (ctDNA) as described previously.15"
+   }
+  },
+  {
+   "id": "p27-onv-g3",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Onvansertib with FOLFIRI and bevacizumab",
+     "percent": 62.3,
+     "numerator": 33
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "Grade 3 and 4 TEAEs were reported in 33 (62.3%) and four (7.5%) patients, respectively."
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "Safety assessments in patients who received at least one treatment dose included physical examinations, laboratory test results, electrocardiograms, and monitoring of adverse events (AEs) graded by the National Cancer Institute Common Terminology Criteria for Adverse Events version 5.0."
+   }
+  },
+  {
+   "id": "p27-onv-g4",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 4 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Onvansertib with FOLFIRI and bevacizumab",
+     "percent": 7.5,
+     "numerator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "Grade 3 and 4 TEAEs were reported in 33 (62.3%) and four (7.5%) patients, respectively."
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "Safety assessments in patients who received at least one treatment dose included physical examinations, laboratory test results, electrocardiograms, and monitoring of adverse events (AEs) graded by the National Cancer Institute Common Terminology Criteria for Adverse Events version 5.0."
+   }
+  },
+  {
+   "id": "p27-onv-neut4",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 4 neutropenia",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Onvansertib with FOLFIRI and bevacizumab",
+     "percent": 5.7,
+     "numerator": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "The grade 4 TEAEs were neutropenia in three patients (5.7%) and colonic perforation in one patient (1.9%)."
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "Safety assessments in patients who received at least one treatment dose included physical examinations, laboratory test results, electrocardiograms, and monitoring of adverse events (AEs) graded by the National Cancer Institute Common Terminology Criteria for Adverse Events version 5.0."
+   }
+  },
+  {
+   "id": "p27-onv-perforation",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 4 colonic perforation",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Onvansertib with FOLFIRI and bevacizumab",
+     "percent": 1.9,
+     "numerator": 1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "The grade 4 TEAEs were neutropenia in three patients (5.7%) and colonic perforation in one patient (1.9%)."
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "Safety assessments in patients who received at least one treatment dose included physical examinations, laboratory test results, electrocardiograms, and monitoring of adverse events (AEs) graded by the National Cancer Institute Common Terminology Criteria for Adverse Events version 5.0."
+   }
+  },
+  {
+   "id": "p27-onv-neut3",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 neutropenia",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Onvansertib with FOLFIRI and bevacizumab",
+     "percent": 35.8,
+     "numerator": 19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "The most common grade 3 TEAEs were neutropenia in 19 patients (35.8%), hypertension in five patients (9.4%), and diarrhea and nausea in four patients (7.5%) each."
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "Safety assessments in patients who received at least one treatment dose included physical examinations, laboratory test results, electrocardiograms, and monitoring of adverse events (AEs) graded by the National Cancer Institute Common Terminology Criteria for Adverse Events version 5.0."
+   }
+  },
+  {
+   "id": "p27-onv-bp",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 hypertension",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Onvansertib with FOLFIRI and bevacizumab",
+     "percent": 9.4,
+     "numerator": 5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "The most common grade 3 TEAEs were neutropenia in 19 patients (35.8%), hypertension in five patients (9.4%), and diarrhea and nausea in four patients (7.5%) each."
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "Safety assessments in patients who received at least one treatment dose included physical examinations, laboratory test results, electrocardiograms, and monitoring of adverse events (AEs) graded by the National Cancer Institute Common Terminology Criteria for Adverse Events version 5.0."
+   }
+  },
+  {
+   "id": "p27-onv-diarrhoea",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 diarrhoea",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Onvansertib with FOLFIRI and bevacizumab",
+     "percent": 7.5,
+     "numerator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "The most common grade 3 TEAEs were neutropenia in 19 patients (35.8%), hypertension in five patients (9.4%), and diarrhea and nausea in four patients (7.5%) each."
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "Safety assessments in patients who received at least one treatment dose included physical examinations, laboratory test results, electrocardiograms, and monitoring of adverse events (AEs) graded by the National Cancer Institute Common Terminology Criteria for Adverse Events version 5.0."
+   }
+  },
+  {
+   "id": "p27-onv-nausea",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 nausea",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Onvansertib with FOLFIRI and bevacizumab",
+     "percent": 7.5,
+     "numerator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "The most common grade 3 TEAEs were neutropenia in 19 patients (35.8%), hypertension in five patients (9.4%), and diarrhea and nausea in four patients (7.5%) each."
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "Safety assessments in patients who received at least one treatment dose included physical examinations, laboratory test results, electrocardiograms, and monitoring of adverse events (AEs) graded by the National Cancer Institute Common Terminology Criteria for Adverse Events version 5.0."
+   }
+  },
+  {
+   "id": "p27-onv-stop",
+   "cohort": "p27-onv-treated",
+   "population": "Second-line treatment of KRAS-mutant metastatic colorectal cancer after oxaliplatin and a fluoropyrimidine",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment discontinuation for adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Onvansertib with FOLFIRI and bevacizumab",
+     "percent": 7.5,
+     "numerator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856007/",
+    "location": "Results",
+    "text": "The reasons for discontinuing treatment were disease progression (n = 32, 60.4%), pursued curative surgery (n = 10, 18.9%), patient choice (n = 6, 11.3%), and AEs (n = 4, 7.5%)."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Four patients discontinued treatment because of an AE, but none were related to onvansertib."
+   }
+  }
+ ]
+}

@@ -272,6 +272,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
 export const namedSlices = rawSlices.map(([name, slice]) => [name, extend(name, slice)] as const) as unknown as typeof rawSlices;
 import { appendPool28 } from "./ingestion-backfill-pool28-cns-rare-2026-12"; namedSlices.forEach(appendPool28);
 import { appendPool32Heme } from "./ingestion-backfill-pool32-heme-2026-12"; namedSlices.forEach(([name, slice]) => appendPool32Heme(name, slice));
+import { addPool27Gi } from "./ingestion-backfill-pool27-gi-2026-12"; addPool27Gi(namedSlices);
 
 const slices = namedSlices.map(([, slice]) => slice);
 

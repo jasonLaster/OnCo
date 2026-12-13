@@ -272,6 +272,65 @@ export const NON_SPIKE_FILES = ["index", "gap-cancers",
   // Helpers of the lung-evidence spike, including the resected-NSCLC argument pilot papers.
   "nsclc-resected-adjuvant-papers", "metastatic-nsclc-papers",
   // Closing the census gaps (16 November 2026): protocol-upgrade ideas, same shape.
-  "protocol-upgrades-census-b", "protocol-upgrades-census-d", "protocol-upgrades-census-e", "protocol-upgrades-census-g", "protocol-upgrades-census-h"];
+  "protocol-upgrades-census-b", "protocol-upgrades-census-d", "protocol-upgrades-census-e", "protocol-upgrades-census-g", "protocol-upgrades-census-h",
+  // Reasoning-only supplement to existing breast papers. No new cancer spike.
+  "ingestion-backfill-pool121-breast-2026-12"];
 
 export const spikeSources: Spike[] = Object.values(SPIKE_FILES);
+
+// Reasoning backfills supplement existing papers and have no cancer spike of their own.
+import { pool114Sources } from "../src/data/reasoning/ingestion-backfill-pool114-paed-rt-surg-2026-12";
+import { pool115Sources } from "../src/data/reasoning/ingestion-backfill-pool115-thoracic-gynae-2026-12";
+import { pool123Results } from "../src/data/reasoning/ingestion-backfill-pool123-cns-rare-2026-12";
+
+export const REASONING_SOURCES = {
+  "ingestion-backfill-pool114-paed-rt-surg-2026-12": pool114Sources,
+  "ingestion-backfill-pool115-thoracic-gynae-2026-12": pool115Sources,
+  "ingestion-backfill-pool120-unread-rcts-2026-12": {
+    "34600602": "PMC9377412",
+    "37080223": "PMC11075114",
+    "33592176": "PMC8687736",
+    "27979383": "PMC6886121",
+  },
+  "ingestion-backfill-pool123-cns-rare-2026-12": pool123Results,
+} as const;
+
+export const REASONING_SOURCE_PMIDS = {
+  "ingestion-backfill-pool116-heme-2026-12": ["28885612", "32055000", "34310745", "40353795"],
+} as const;
+
+export const FULLTEXT_SOURCES = {
+  "ingestion-backfill-pool117-prevention-supportive-2026-12": {
+    "30415629": "PMC6425757",
+    "30221595": "PMC6433466",
+    "36477032": "PMC9870590",
+    "39085400": "PMC11291882",
+  },
+} as const;
+
+export const reasoningSources = {
+  "ingestion-backfill-pool118-floor-lifter-2026-12": {
+    "33729863": "paper-igcccg-update-seminoma-beyer-jco-2021",
+    "33822655": "paper-igcccg-update-gillessen-jco-2021",
+    "34862247": "paper-ramaswami-pomalidomide-kaposi-clin-cancer-res-2022",
+    "42229584": "paper-soft-text-final",
+  },
+};
+
+export const REASONING_BACKFILL_SOURCES = {
+  "ingestion-backfill-pool119-floor-lifter-2026-12": {
+    "36657089": "PMC10022855",
+    "38755585": "PMC11100112",
+    "39972124": "PMC11946889",
+    "41037308": "PMC12581501",
+  },
+} as const;
+
+export const backfillSpikeSources = {
+  "ingestion-backfill-pool122-gi-2026-12": {
+    "29449673": "rna-tests",
+    "33535552": "gallbladder-evidence",
+    "33918309": "gallbladder-molecular",
+    "35704792": "pancreatic-evidence",
+  },
+} as const;

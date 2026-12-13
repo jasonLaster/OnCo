@@ -66,6 +66,8 @@ export const decisions: DecisionModelInput[] = [
           { claim: "capecitabine-plus-pembrolizumab-toxicity", summary: "Combined toxicity of concurrent capecitabine and pembrolizumab." },
           { claim: "capecitabine-benefit-non-basal", summary: "Studies disagree on whether basal subtype predicts benefit." },
           { claim: "capecitabine-association-by-lvi-rcb3-risk", summary: "An observational study grouped patients by residual burden and lymphovascular invasion. It cannot establish who benefits after immunotherapy." },
+          { claim: "report-bre-residual-os", summary: "In BRE12-158, non-randomised receipt of capecitabine had an inconclusive survival interval that included no difference." },
+          { claim: "report-tavares-2026-os-hr-capecitabine", summary: "In the retrospective cohort after neoadjuvant chemotherapy, non-randomised capecitabine assignment cannot establish a causal survival gain." },
         ],
         uncertainties: ["no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab"],
       },

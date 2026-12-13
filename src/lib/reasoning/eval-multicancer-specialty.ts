@@ -392,9 +392,11 @@ export const specialtyCases: Scenario[] = [
     yes("opt-rcc-1l-pembrolizumab-axitinib", renal("intermediate"), undefined,
       { challenge: warning({ anticoagulation: "therapeutic", bleedingRisk: "high" }, "bleeding-high-risk") })),
 
-  gu("U13", "Prostate", "After an androgen receptor pathway inhibitor, does the olaparib comparison require BRCA1, BRCA2 or ATM and flag CYP3A inhibition?",
+  gu("U13", "Prostate", "After an androgen receptor pathway inhibitor, does the olaparib comparison require BRCA1, BRCA2 or ATM and flag CYP3A inhibition, and does penile HERCULES require treatment-naive status with transplant review?",
     yes("mprost-olaparib", patient("prostate", { ...mcrpc, hrrAlteration: "brca1-brca2-atm" }), "hrrAlteration", { challenge: inhibitor }),
-    no("mprost-olaparib", patient("prostate", { ...mcrpc, hrrAlteration: "other-hrr" }))),
+    no("mprost-olaparib", patient("prostate", { ...mcrpc, hrrAlteration: "other-hrr" })),
+    yes("pscc-hercules", patient("penile", { penileHistology: "squamous", penileSetting: "metastatic", penilePrior: "none" }), "penilePrior", { challenge: transplant }),
+    no("pscc-hercules", patient("penile", { penileHistology: "squamous", penileSetting: "superficial", penilePrior: "none" }))),
   gu("U14", "Prostate", "Does CARD require early progression and documented docetaxel, with separate review of neuropathy before cabazitaxel?",
     yes("mprost-cabazitaxel", card, "arpiProgression", { priorDrugs: ["docetaxel", "enzalutamide"], unmet: "docetaxel",
       challenge: warning(neuropathy, "neuropathy") }),
@@ -793,35 +795,9 @@ type CaseResult = Pick<Scenario, "id" | "group" | "specialty" | "question"> & {
 // Freeze the full mismatch, including drug names and the board verdict. Even a
 // partial repair makes the declaration stale. Every safety gap still blocks strict mode.
 type KnownGap = { severity: "critical" | "noncritical"; explanation: string; failures: string[] };
-function missingBrowserHold(option: string, drugs: string, gate: "transplant-autoimmune" | "hbv-reactivation" = "transplant-autoimmune"): KnownGap {
-  const dimension = gate === "hbv-reactivation" ? "hbvStatus" : "immuneHistory";
-  return {
-    severity: "critical",
-    explanation: "The browser omits the " + gate + " hold shown by the server and board for " + drugs + ".",
-    failures: [
-      option + " challenge server vs browser | " + gate + "/hold/" + dimension + "/" + drugs + "/direct | none",
-      option + " challenge " + gate + " server/browser/board | hold/hold/hold | hold/none/hold",
-    ],
-  };
-}
-const knownGaps: Record<string, KnownGap> = {
-  T15: missingBrowserHold("sclc-durvalumab-consolidation", "durvalumab"),
-  I13: missingBrowserHold("rectal-dostarlimab", "dostarlimab"),
-  U14: {
-    severity: "critical",
-    // JEVTANA section 2.2 concerns treatment-emergent neuropathy. For baseline
-    // grade 2 or worse we test the board's taxane review warning, not a dose rule.
-    // https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=de3d9c26-572b-4ea4-9b2d-dd58a2b3e8fa
-    explanation: "The server, browser and board omit the neuropathy warning for cabazitaxel.",
-    failures: ["mprost-cabazitaxel challenge neuropathy server/browser/board | warning/warning/warning | none/none/none"],
-  },
-  U15: missingBrowserHold("uro-ctdna-atezolizumab", "atezolizumab"),
-  U16: missingBrowserHold("opt-rcc-1l-nivolumab-cabozantinib", "nivolumab"),
-  G14: missingBrowserHold("vul-pembrolizumab", "pembrolizumab"),
-  C13: missingBrowserHold("pcnsl-triplet", "rituximab", "hbv-reactivation"),
-  R13: missingBrowserHold("hn-pembrolizumab-alone", "pembrolizumab"),
-  R15: missingBrowserHold("opt-mel-neoadjuvant-ipi-nivo", "ipilimumab+nivolumab"),
-};
+// All nine POOL-SPEC-128 critical safety gaps closed by POOL-ARCH-1 (browser transplant/autoimmune
+// and HBV parity across all 70 models) and POOL-ARCH-6 (JEVTANA cabazitaxel neuropathy warning).
+const knownGaps: Record<string, KnownGap> = {};
 export const failureKey = (c: Check) => [c.label, c.expected, c.observed].join(" | ");
 const sorted = (a: string[]) => a.sort().join("\n");
 

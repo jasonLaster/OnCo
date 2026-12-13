@@ -923,7 +923,7 @@ function forgePair(bundle: ProofBundleV2, manifest: ReleaseManifestV2) {
 async function forgedPair({ g }: Run): Promise<V12Observation[]> {
   const { bundle, manifest } = receipt(g), { forged, release, removed } = forgePair(bundle, manifest);
   const both = async (b: ProofBundleV2, m: ReleaseManifestV2) => ({
-    server: verifyProofBundleV2(b, m), browser: await verifyProofBundleLite(structuredClone(b), structuredClone(m)),
+    server: await verifyProofBundleV2(b, m), browser: await verifyProofBundleLite(structuredClone(b), structuredClone(m)),
   });
   const honest = await both(bundle, manifest), mixed = await both(forged, manifest), pair = await both(forged, release);
   const say = (v: { bundleIntegrity: string; renderingReproduced: string }) => v.bundleIntegrity + ", rendering " + v.renderingReproduced;

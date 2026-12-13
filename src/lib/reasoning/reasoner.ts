@@ -1473,14 +1473,36 @@ export type SurrogateClosureGap = {
 export function surrogateClosure(g: ArgumentGraph, models: readonly DecisionModel[]): SurrogateClosureGap[] {
   const out: SurrogateClosureGap[] = [];
   const survival = [...g.claims.values()].filter(c => c.kind === "effect" && c.outcome && HARD_ENDPOINTS.has(c.outcome.endpoint) && c.evidence.some(l => l.result));
+  const coveredResults = (ids: Iterable<string>) => {
+    const seen = new Set<string>();
+    const stack = [...ids];
+    while (stack.length) {
+      const id = stack.pop()!;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const entry = g.results.get(id)?.result;
+      const earlier = entry && "supersedes" in entry ? entry.supersedes : undefined;
+      if (typeof earlier === "string") stack.push(earlier);
+    }
+    return seen;
+  };
   for (const m of models) for (const o of m.options) {
     const cited = new Set([...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim));
+    const citedHard = coveredResults([...cited].flatMap(id => {
+      const c = g.claims.get(id);
+      return c?.outcome && HARD_ENDPOINTS.has(c.outcome.endpoint) ? c.evidence.flatMap(l => l.result ? [l.result] : []) : [];
+    }));
     for (const a of o.argumentsFor) {
       const c = g.claims.get(a.claim);
       if (!c || c.kind !== "effect" || !c.outcome || HARD_ENDPOINTS.has(c.outcome.endpoint) || !c.intervention.length) continue;
       const ki = keySet(c.intervention), kc = keySet(c.comparator);
-      const os = survival.filter(s => !cited.has(s.id) && keySet(s.intervention) === ki && keySet(s.comparator) === kc
-        && cancerRelation(s.situation.cancer, c.situation.cancer, g.cancerParents) !== "differs" && speaksFor(g, s.situation, c.situation)).map(s => s.id);
+      const os = survival.filter(s => {
+        if (cited.has(s.id)) return false;
+        const results = s.evidence.flatMap(l => l.result ? [l.result] : []);
+        if (results.length && results.every(id => citedHard.has(id))) return false;
+        return keySet(s.intervention) === ki && keySet(s.comparator) === kc
+          && cancerRelation(s.situation.cancer, c.situation.cancer, g.cancerParents) !== "differs" && speaksFor(g, s.situation, c.situation);
+      }).map(s => s.id);
       if (os.length) out.push({ model: m.id, option: o.id, claim: c.id, endpoint: c.outcome.endpoint, survivalClaims: os.sort() });
     }
   }

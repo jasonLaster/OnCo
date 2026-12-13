@@ -747,6 +747,8 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
       // After neoadjuvant chemotherapy with the nodes cleared: the claims about that setting, not the ones about surgery first.
       if (nodalResponse && c.phase?.length) score += c.phase.some((v) => /neoadjuvant/.test(v)) ? 2.5 : -2.5;
       // Leaving something out is shown safe, or not, by a result that found no difference or noninferiority.
+      // When the question asks whether radiotherapy can be omitted, fractionation-schedule comparisons rank below omission trials.
+      if (omission && !topics.has("hypofractionated-radiotherapy") && claimTopics.includes("hypofractionated-radiotherapy")) score -= 2;
       if (omission && c.kind === "effect" && /\bnot? (?:significantly )?(?:improv|differ|inferior|reduc|longer|higher|lower)|\bno (?:significant |clear |demonstrated )?(?:benefit|difference|improvement)|\bnon-?inferior|\bwithout it\b/i.test(c.statement)) score += 1;
     }
     // A claim about more drugs than the question named is about something else too.

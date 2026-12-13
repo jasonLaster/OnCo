@@ -37,6 +37,7 @@ const options: DecisionOptionInput[] = [
       { claim: "ovarian-prima-pfs-without-os", summary: "Longer time without progression did not establish longer life." },
       { claim: "ovarian-prima-os", summary: "Final follow-up found no survival gain in PRIMA overall." },
       { claim: "ovarian-prima-os-hrd", summary: "Formal survival testing stopped before the HRD-positive group." },
+      { claim: "report-prime-os", summary: "In PRIME, overall survival remained immature and inconclusive with niraparib versus placebo." },
       { claim: "ovarian-prima-safety", summary: "More grade 3 or higher events and rare marrow disorders." },
     ],
     uncertainties: ["ovarian-no-head-to-head", "ovarian-no-bev-with-niraparib"],

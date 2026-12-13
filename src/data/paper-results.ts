@@ -296,6 +296,8 @@ import supplementPool186 from "./paper-results-fulltext-pool186-pre2020-2026-12.
 // citable versions in place, preserving the order and all existing result ids.
 const { "27604504": quartz186, ...other186 } = supplementPool186;
 batches.push(other186);
+import pool187 from "./paper-results-fulltext-pool187-floor-2026-12.json";
+batches.push(pool187);
 // Every pool registered in reasoning/ingestion-pools.ts, in its order. Add a pool there, not here.
 import { ingestionPools } from "./reasoning/ingestion-pools"; for (const pool of ingestionPools) batches.push(pool.results);
 const byPmid: Record<string, unknown[]> = {};
@@ -357,6 +359,39 @@ bindLegacyResults(byPmid);
 import pool179 from "./paper-results-fulltext-pool179-floor-2026-12.json";
 import { registerPool179 } from "./reasoning/ingestion-backfill-pool179-floor-2026-12";
 registerPool179(byPmid, pool179);
+// Retain the printed intervals and the differences between Figure 3 and the
+// prose. ENZAMET defines deterioration-free survival from random assignment.
+for (const [domain, key] of [
+  ["physical functioning", "physical"], ["overall health and quality of life", "overall"],
+  ["cognitive functioning", "cognitive"], ["fatigue", "fatigue"],
+] as const) {
+  const rows = byPmid["34928708"];
+  const i = rows.findIndex(r => (r as { endpoint?: string }).endpoint === "Deterioration-free survival, " + domain);
+  const row = PaperResultSchema.parse(rows[i]);
+  if (row.kind !== "landmark-rate" || row.id || !row.source.location?.startsWith("Figure 3")) {
+    throw new Error("Check ENZAMET Figure 3, " + domain);
+  }
+  // This is a composite patient-reported outcome. The safety classifier
+  // mistakes "discontinuation" alone for a toxicity endpoint. Keep the full
+  // Methods wording in context, including the threshold for later recovery.
+  rows[i] = {
+    ...row, id: "p187-enza-" + key, cohort: "enzamet-itt", timeOrigin: "randomization",
+    endpointDefinition: "Time from randomisation to a fall of at least 10 points from baseline without later improvement of at least 10 points over baseline, clinical progression, stopping study treatment or death from any cause, whichever came first.",
+    context: {
+      location: "Statistical Considerations",
+      text: "It was defined as the time from random assignment until the earliest of the following events: a 10-point or greater deterioration from baseline in the pertinent aspect of HRQL (without a subsequent 10-point or greater improvement compared with baseline), clinical progression, treatment discontinuation, or death from any cause.",
+    },
+  };
+}
+// NCT01772004, dose expansion secondary outcomes. Both survival clocks
+// start at first administration. Keep the existing results and their claims.
+for (const id of ["acc-avel-mpfs", "acc-avel-mos", "acc-avel-os-year"]) {
+  const rows = byPmid["30348224"];
+  const i = rows.findIndex(r => (r as { id?: string }).id === id);
+  const row = PaperResultSchema.parse(rows[i]);
+  if (!("timeOrigin" in row) || row.timeOrigin !== "not-stated") throw new Error("Check JAVELIN clock for " + id);
+  rows[i] = { ...row, timeOrigin: "start-of-treatment" };
+}
 import { appendPool77Results } from "./reasoning/ingestion-backfill-pool77-thoracic-gynae-2026-12"; appendPool77Results(byPmid);
 import { appendPool78Results } from "./reasoning/ingestion-backfill-pool78-gu-mel-2026-12"; appendPool78Results(byPmid);
 import { supplementPool82 } from "./reasoning/ingestion-backfill-pool82-gi-2026-12"; supplementPool82(byPmid);

@@ -374,6 +374,8 @@ for (const [pmid, rows] of Object.entries(pool115Results)) {
 namedSlices.forEach(([name, slice]) => appendPool115(name, slice));
 import { appendPool143, registerPool143Reports } from "./ingestion-backfill-pool143-floor-2026-12";
 registerPool143Reports(ALL_INPUTS);
+import { appendPool187, registerPool187Reports } from "./ingestion-backfill-pool187-floor-2026-12";
+registerPool187Reports(ALL_INPUTS);
 import { appendPool114, registerPool114 } from "./ingestion-backfill-pool114-paed-rt-surg-2026-12";
 registerPool114(paperResults, graph().kind("paper"));
 namedSlices.forEach(([name, slice]) => appendPool114(name, slice));
@@ -450,6 +452,7 @@ import { appendPool183 } from "./ingestion-backfill-pool183-gu-2026-12"; namedSl
 import { appendPool184 } from "./ingestion-backfill-pool184-breast-heme-2026-12"; namedSlices.forEach(([name, slice]) => appendPool184(name, slice));
 import { appendPool185 } from "./ingestion-backfill-pool185-gi-mel-hnscc-2026-12"; namedSlices.forEach(([name, slice]) => appendPool185(name, slice));
 import { appendPool186 } from "./ingestion-backfill-pool186-pre2020-2026-12"; namedSlices.forEach(([name, slice]) => appendPool186(name, slice));
+namedSlices.forEach(([name, slice]) => appendPool187(name, slice));
 // Every pool registered in ingestion-pools.ts, in its order. Add a pool there, not here.
 import { ingestionPools } from "./ingestion-pools";
 for (const pool of ingestionPools) namedSlices.forEach(([name, slice]) => pool.append(name, slice, paperResults));

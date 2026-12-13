@@ -1,0 +1,3347 @@
+{
+  "39282917": [
+    {
+      "id": "p85-kn-os",
+      "cohort": "gge-k811",
+      "population": "KEYNOTE-811, previously untreated HER2-positive advanced gastric or gastro-oesophageal junction adenocarcinoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus trastuzumab and chemotherapy",
+          "median": 20
+        },
+        {
+          "group": "Placebo plus trastuzumab and chemotherapy",
+          "median": 16.8
+        }
+      ],
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.0201
+      },
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 50.2,
+        "unit": "months"
+      },
+      "context": {
+        "text": "At data cut-off (March 20, 2024), the median follow up was 50.2 months (range, 31.1–64.4).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11620791/",
+        "location": "Results",
+        "text": "At final analysis, a significant improvement in overall survival was observed with pembrolizumab versus placebo (median 20.0 versus 16.8 months; hazard ratio [HR] 0.80; 95% CI, 0.67–0.94; p=0.0040 [ɑ=0.0201 for OS significance])."
+      }
+    },
+    {
+      "id": "p85-kn-positive-os",
+      "cohort": "gge-k811-one",
+      "population": "KEYNOTE-811, previously untreated HER2-positive advanced gastric or gastro-oesophageal junction adenocarcinoma, PD-L1 combined positive score of at least one",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus trastuzumab and chemotherapy",
+          "median": 20.1
+        },
+        {
+          "group": "Placebo plus trastuzumab and chemotherapy",
+          "median": 15.7
+        }
+      ],
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "subgroup": {
+        "definition": "PD-L1 CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 50.2,
+        "unit": "months"
+      },
+      "context": {
+        "text": "At data cut-off (March 20, 2024), the median follow up was 50.2 months (range, 31.1–64.4).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11620791/",
+        "location": "Results",
+        "text": "In participants with PD-L1 CPS ≥1, median overall survival was 20.1 versus 15.7 months; HR 0.79; 95% CI, 0.66–0.95; p=0.0062 [nominal]) (Figure 1 and Table S4)."
+      }
+    },
+    {
+      "id": "p85-kn-positive-hr",
+      "cohort": "gge-k811-one",
+      "population": "KEYNOTE-811, previously untreated HER2-positive advanced gastric or gastro-oesophageal junction adenocarcinoma, PD-L1 combined positive score of at least one",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "group": "Pembrolizumab plus trastuzumab and chemotherapy",
+      "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 0.95
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0062,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "PD-L1 CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 50.2,
+        "unit": "months"
+      },
+      "context": {
+        "text": "At data cut-off (March 20, 2024), the median follow up was 50.2 months (range, 31.1–64.4).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11620791/",
+        "location": "Results",
+        "text": "In participants with PD-L1 CPS ≥1, median overall survival was 20.1 versus 15.7 months; HR 0.79; 95% CI, 0.66–0.95; p=0.0062 [nominal]) (Figure 1 and Table S4)."
+      }
+    },
+    {
+      "id": "p85-kn-cps",
+      "cohort": "gge-k811",
+      "population": "KEYNOTE-811, previously untreated HER2-positive advanced gastric or gastro-oesophageal junction adenocarcinoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "effect-modification-claim",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Pembrolizumab plus trastuzumab and chemotherapy versus Placebo plus trastuzumab and chemotherapy",
+      "modifier": "PD-L1 combined positive score",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "CPS ≥10",
+        "CPS <10"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Table S4",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11620791/",
+        "location": "Results",
+        "text": "The overall survival benefit with PD-L1 CPS ≥10 and PD-L1 CPS <10 (Table S4) was consistent with that of the overall population."
+      }
+    },
+    {
+      "id": "p85-kn-severe",
+      "cohort": "gge-k811-safety",
+      "population": "KEYNOTE-811, previously untreated HER2-positive advanced gastric or gastro-oesophageal junction adenocarcinoma",
+      "endpoint": "Grade 3 to 5 adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus trastuzumab and chemotherapy",
+          "percent": 59
+        },
+        {
+          "group": "Placebo plus trastuzumab and chemotherapy",
+          "percent": 51
+        }
+      ],
+      "assessment": "Final analysis",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11620791/",
+        "location": "Results",
+        "text": "Grade 3–5 adverse events rates were 59% versus 51% with pembrolizumab versus placebo. No new safety concerns were identified (Table S6)."
+      }
+    }
+  ],
+  "42691436": [
+    {
+      "id": "p85-cu-pfs",
+      "cohort": "cup-randomised",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "median": 6.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.7,
+            "upper": 6.5
+          }
+        },
+        {
+          "group": "Continued chemotherapy",
+          "median": 4.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 6.4
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0177,
+        "relation": "equal",
+        "test": "Stratified log-rank"
+      },
+      "analysisSet": "intention-to-treat",
+      "context": {
+        "text": "At data cutoff (December 6, 2024), median follow-up was 37.0 months (range, 0.0-67.8).",
+        "location": "Results"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 37,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true
+      },
+      "sourceConflict": {
+        "text": "Updated median PFS was 6.1 months (95% CI, 4.7 to 6.5) with MGT and 4.4 months (95% CI, 4.2 to 6.4) with chemotherapy (hazard ratio [HR], 0.75 [95% CI, 0.59 to 0.95]; P = .017); median OS was 15.2 months (95% CI, 13.9 to 18.4) and 12.8 months (95% CI, 9.8 to 15.4), respectively (HR, 0.79 [95% CI, 0.61 to 1.02]; P = .0689).",
+        "location": "Abstract",
+        "note": "The Results give P = .0177. The abstract gives .017."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Results",
+        "text": "Updated median PFS was 6.1 months (95% CI, 4.7 to 6.5) in the experimental arm and 4.4 months (95% CI, 4.2 to 6.4) in the control arm (HR, 0.75 [95% CI, 0.59 to 0.95]; P = .0177; Fig 2A)."
+      }
+    },
+    {
+      "id": "p85-cu-pfs-target",
+      "cohort": "p85-cu-target",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy, treated participants with an actionable molecular profile",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "median": 8.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5,
+            "upper": 9.3
+          }
+        },
+        {
+          "group": "Continued chemotherapy",
+          "median": 5.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4,
+            "upper": 6.9
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Treated patients with an actionable molecular profile",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "context": {
+        "text": "PFS. (A) Kaplan–Meier estimates of PFS in the ITT population for CAT1 patients, (B) PFS by stratification factors and other key subgroups in the ITT population for CAT1 patients, and (C) Kaplan–Meier estimates of PFS in the safety-evaluable population (all participants who received ≥1 dose of any study drug) for CAT1 patients by the availability of an actionable molecular profile.",
+        "location": "Figure 2C caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Results",
+        "text": "Median PFS in patients with actionable molecular profiles who received MGT was 8.2 months (95% CI, 5.0 to 9.3) versus 5.5 months (95% CI, 4.0 to 6.9) for those who had actionable molecular profiles and were treated with chemotherapy in the control arm (HR, 0.62 [95% CI, 0.41 to 0.93]; Fig 2C)."
+      }
+    },
+    {
+      "id": "p85-cu-pfs-target-hr",
+      "cohort": "p85-cu-target",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy, treated participants with an actionable molecular profile",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "group": "Molecularly guided therapy",
+      "referenceGroup": "Continued chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 0.93
+      },
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Treated patients with an actionable molecular profile",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "context": {
+        "text": "PFS. (A) Kaplan–Meier estimates of PFS in the ITT population for CAT1 patients, (B) PFS by stratification factors and other key subgroups in the ITT population for CAT1 patients, and (C) Kaplan–Meier estimates of PFS in the safety-evaluable population (all participants who received ≥1 dose of any study drug) for CAT1 patients by the availability of an actionable molecular profile.",
+        "location": "Figure 2C caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Results",
+        "text": "Median PFS in patients with actionable molecular profiles who received MGT was 8.2 months (95% CI, 5.0 to 9.3) versus 5.5 months (95% CI, 4.0 to 6.9) for those who had actionable molecular profiles and were treated with chemotherapy in the control arm (HR, 0.62 [95% CI, 0.41 to 0.93]; Fig 2C)."
+      }
+    },
+    {
+      "id": "p85-cu-pfs-no-target",
+      "cohort": "p85-cu-no-target",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy, treated participants without an actionable molecular profile",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "median": 5.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.5,
+            "upper": 6.4
+          }
+        },
+        {
+          "group": "Continued chemotherapy",
+          "median": 4.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 6.3
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Treated patients without an actionable molecular profile",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "context": {
+        "text": "PFS. (A) Kaplan–Meier estimates of PFS in the ITT population for CAT1 patients, (B) PFS by stratification factors and other key subgroups in the ITT population for CAT1 patients, and (C) Kaplan–Meier estimates of PFS in the safety-evaluable population (all participants who received ≥1 dose of any study drug) for CAT1 patients by the availability of an actionable molecular profile.",
+        "location": "Figure 2C caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Results",
+        "text": "In those without actionable molecular profiles, median PFS was 5.5 months (95% CI, 4.5 to 6.4) for atezolizumab plus chemotherapy‑treated patients in the experimental arm and 4.5 months (95% CI, 4.2 to 6.3) for chemotherapy-treated patients in the standard arm (HR, 0.83 [95% CI, 0.60 to 1.15])."
+      }
+    },
+    {
+      "id": "p85-cu-pfs-no-target-hr",
+      "cohort": "p85-cu-no-target",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy, treated participants without an actionable molecular profile",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "group": "Molecularly guided therapy",
+      "referenceGroup": "Continued chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.15
+      },
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Treated patients without an actionable molecular profile",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "context": {
+        "text": "PFS. (A) Kaplan–Meier estimates of PFS in the ITT population for CAT1 patients, (B) PFS by stratification factors and other key subgroups in the ITT population for CAT1 patients, and (C) Kaplan–Meier estimates of PFS in the safety-evaluable population (all participants who received ≥1 dose of any study drug) for CAT1 patients by the availability of an actionable molecular profile.",
+        "location": "Figure 2C caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Results",
+        "text": "In those without actionable molecular profiles, median PFS was 5.5 months (95% CI, 4.5 to 6.4) for atezolizumab plus chemotherapy‑treated patients in the experimental arm and 4.5 months (95% CI, 4.2 to 6.3) for chemotherapy-treated patients in the standard arm (HR, 0.83 [95% CI, 0.60 to 1.15])."
+      }
+    },
+    {
+      "id": "p85-cu-os",
+      "cohort": "cup-randomised",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "median": 15.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.9,
+            "upper": 18.4
+          }
+        },
+        {
+          "group": "Continued chemotherapy",
+          "median": 12.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.9,
+            "upper": 15.4
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.0689,
+        "relation": "equal",
+        "test": "Stratified log-rank"
+      },
+      "analysisSet": "intention-to-treat",
+      "context": {
+        "text": "At data cutoff (December 6, 2024), median follow-up was 37.0 months (range, 0.0-67.8).",
+        "location": "Results"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 37,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true
+      },
+      "sourceConflict": {
+        "text": "Updated median PFS was 6.1 months (95% CI, 4.7 to 6.5) with MGT and 4.4 months (95% CI, 4.2 to 6.4) with chemotherapy (hazard ratio [HR], 0.75 [95% CI, 0.59 to 0.95]; P = .017); median OS was 15.2 months (95% CI, 13.9 to 18.4) and 12.8 months (95% CI, 9.8 to 15.4), respectively (HR, 0.79 [95% CI, 0.61 to 1.02]; P = .0689).",
+        "location": "Abstract",
+        "note": "The lower confidence limit for chemotherapy is 9.9 months in Results and 9.8 in the abstract."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Results",
+        "text": "Updated median OS was 15.2 months (95% CI, 13.9 to 18.4) in the experimental arm and 12.8 months (95% CI, 9.9 to 15.4) in the control arm (HR, 0.79 [95% CI, 0.61 to 1.02]; P = .0689; Fig 3A)."
+      }
+    },
+    {
+      "id": "p85-cu-os-target",
+      "cohort": "p85-cu-target",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy, treated participants with an actionable molecular profile",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "median": 17.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.6,
+            "upper": 23.4
+          }
+        },
+        {
+          "group": "Continued chemotherapy",
+          "median": 14.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.5,
+            "upper": 20.5
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Treated patients with an actionable molecular profile",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "context": {
+        "text": "OS. (A) Kaplan–Meier estimates of OS in the ITT population for CAT1 patients, (B) OS by stratification factors and other key subgroups in the ITT population for CAT1 patients, and (C) Kaplan–Meier estimates of OS in the safety-evaluable population (all participants who received ≥1 dose of any study drug) for CAT1 patients by the availability of an actionable molecular profile.",
+        "location": "Figure 3C caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Results",
+        "text": "Median OS in patients with actionable molecular profiles who received MGT was 17.8 months (95% CI, 13.6 to 23.4) versus 14.5 months (95% CI, 10.5 to 20.5) for those who had actionable molecular profiles and were treated with chemotherapy in the control arm (HR, 0.75 [95% CI, 0.48 to 1.17]; Fig 3C)."
+      }
+    },
+    {
+      "id": "p85-cu-os-target-hr",
+      "cohort": "p85-cu-target",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy, treated participants with an actionable molecular profile",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "group": "Molecularly guided therapy",
+      "referenceGroup": "Continued chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 1.17
+      },
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Treated patients with an actionable molecular profile",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "context": {
+        "text": "OS. (A) Kaplan–Meier estimates of OS in the ITT population for CAT1 patients, (B) OS by stratification factors and other key subgroups in the ITT population for CAT1 patients, and (C) Kaplan–Meier estimates of OS in the safety-evaluable population (all participants who received ≥1 dose of any study drug) for CAT1 patients by the availability of an actionable molecular profile.",
+        "location": "Figure 3C caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Results",
+        "text": "Median OS in patients with actionable molecular profiles who received MGT was 17.8 months (95% CI, 13.6 to 23.4) versus 14.5 months (95% CI, 10.5 to 20.5) for those who had actionable molecular profiles and were treated with chemotherapy in the control arm (HR, 0.75 [95% CI, 0.48 to 1.17]; Fig 3C)."
+      }
+    },
+    {
+      "id": "p85-cu-os-no-target",
+      "cohort": "p85-cu-no-target",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy, treated participants without an actionable molecular profile",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "median": 14.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.9,
+            "upper": 17.4
+          }
+        },
+        {
+          "group": "Continued chemotherapy",
+          "median": 11,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.7,
+            "upper": 17.8
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Treated patients without an actionable molecular profile",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "context": {
+        "text": "OS. (A) Kaplan–Meier estimates of OS in the ITT population for CAT1 patients, (B) OS by stratification factors and other key subgroups in the ITT population for CAT1 patients, and (C) Kaplan–Meier estimates of OS in the safety-evaluable population (all participants who received ≥1 dose of any study drug) for CAT1 patients by the availability of an actionable molecular profile.",
+        "location": "Figure 3C caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Results",
+        "text": "In those without actionable molecular profiles, median OS was 14.5 months (95% CI, 11.9 to 17.4) for atezolizumab plus chemotherapy‑treated patients in the experimental arm and 11.0 months (95% CI, 9.7 to 17.8) for chemotherapy-treated patients in the standard arm (HR, 0.87 [95% CI, 0.61 to 1.23])."
+      }
+    },
+    {
+      "id": "p85-cu-os-no-target-hr",
+      "cohort": "p85-cu-no-target",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy, treated participants without an actionable molecular profile",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "group": "Molecularly guided therapy",
+      "referenceGroup": "Continued chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 1.23
+      },
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Treated patients without an actionable molecular profile",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
+      "context": {
+        "text": "OS. (A) Kaplan–Meier estimates of OS in the ITT population for CAT1 patients, (B) OS by stratification factors and other key subgroups in the ITT population for CAT1 patients, and (C) Kaplan–Meier estimates of OS in the safety-evaluable population (all participants who received ≥1 dose of any study drug) for CAT1 patients by the availability of an actionable molecular profile.",
+        "location": "Figure 3C caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Results",
+        "text": "In those without actionable molecular profiles, median OS was 14.5 months (95% CI, 11.9 to 17.4) for atezolizumab plus chemotherapy‑treated patients in the experimental arm and 11.0 months (95% CI, 9.7 to 17.8) for chemotherapy-treated patients in the standard arm (HR, 0.87 [95% CI, 0.61 to 1.23])."
+      }
+    },
+    {
+      "id": "p85-cu-profiles",
+      "cohort": "cup-randomised",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "effect-modification-claim",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Molecularly guided therapy versus Continued chemotherapy",
+      "modifier": "Actionable molecular profile",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Actionable",
+        "No actionable profile"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Discussion",
+        "text": "Consistent effects were observed across subgroups, with longer PFS in patients with an actionable molecular target for MGT."
+      }
+    },
+    {
+      "id": "p85-cu-any",
+      "cohort": "cup-safety",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "Any adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "percent": 95.2,
+          "numerator": 297,
+          "denominator": 312
+        },
+        {
+          "group": "Continued chemotherapy",
+          "percent": 88.2,
+          "numerator": 90,
+          "denominator": 102
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "context": {
+        "text": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)",
+        "location": "Table 1, arm sizes"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Table 1",
+        "text": "Total no. of patients (%) with ≥1 AE | 297 (95.2) | 90 (88.2) | 387 (93.5)",
+        "tableHeader": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)"
+      }
+    },
+    {
+      "id": "p85-cu-fatal",
+      "cohort": "cup-safety",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "An adverse event with a fatal outcome",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "numerator": 15,
+          "denominator": 312
+        },
+        {
+          "group": "Continued chemotherapy",
+          "numerator": 0,
+          "denominator": 102
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "context": {
+        "text": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)",
+        "location": "Table 1, arm sizes"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Table 1",
+        "text": "Total no. of patients (%) with ≥1 AE with fatal outcome | 15 (4.8) | 0 | 15 (3.6)",
+        "tableHeader": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)"
+      }
+    },
+    {
+      "id": "p85-cu-related",
+      "cohort": "cup-safety",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "A treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "percent": 86.2,
+          "numerator": 269,
+          "denominator": 312
+        },
+        {
+          "group": "Continued chemotherapy",
+          "percent": 83.3,
+          "numerator": 85,
+          "denominator": 102
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "context": {
+        "text": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)",
+        "location": "Table 1, arm sizes"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Table 1",
+        "text": "Total no. of patients (%) with ≥1 treatment-related AE | 269 (86.2) | 85 (83.3) | 354 (85.5)",
+        "tableHeader": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)"
+      }
+    },
+    {
+      "id": "p85-cu-study",
+      "cohort": "cup-safety",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "Study withdrawal due to an adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "numerator": 14,
+          "denominator": 312
+        },
+        {
+          "group": "Continued chemotherapy",
+          "numerator": 0,
+          "denominator": 102
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "context": {
+        "text": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)",
+        "location": "Table 1, arm sizes"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Table 1",
+        "text": "Total no. of patients (%) withdrawn from the study due to an AE | 14 (4.5) | 0 | 14 (3.4)",
+        "tableHeader": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)"
+      }
+    },
+    {
+      "id": "p85-cu-stop",
+      "cohort": "cup-safety",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "Treatment withdrawal due to an adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "percent": 26.9,
+          "numerator": 84,
+          "denominator": 312
+        },
+        {
+          "group": "Continued chemotherapy",
+          "percent": 16.7,
+          "numerator": 17,
+          "denominator": 102
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "context": {
+        "text": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)",
+        "location": "Table 1, arm sizes"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Table 1",
+        "text": "Total no. of patients (%) with ≥1 AE leading to withdrawal from treatment | 84 (26.9) | 17 (16.7) | 101 (24.4)",
+        "tableHeader": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)"
+      }
+    },
+    {
+      "id": "p85-cu-related-stop",
+      "cohort": "cup-safety",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "Treatment withdrawal due to a treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "percent": 24.0,
+          "numerator": 75,
+          "denominator": 312
+        },
+        {
+          "group": "Continued chemotherapy",
+          "percent": 16.7,
+          "numerator": 17,
+          "denominator": 102
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "context": {
+        "text": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)",
+        "location": "Table 1, arm sizes"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Table 1",
+        "text": "Total no. of patients (%) with ≥1 treatment-related AE leading to withdrawal from treatment | 75 (24.0) | 17 (16.7) | 92 (22.2)",
+        "tableHeader": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)"
+      }
+    },
+    {
+      "id": "p85-cu-grade",
+      "cohort": "cup-safety",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "A grade 3 to 5 adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "percent": 65.7,
+          "numerator": 205,
+          "denominator": 312
+        },
+        {
+          "group": "Continued chemotherapy",
+          "percent": 43.1,
+          "numerator": 44,
+          "denominator": 102
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "context": {
+        "text": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)",
+        "location": "Table 1, arm sizes"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Table 1",
+        "text": "Total no. of patients (%) with ≥1 grade 3–5 AE | 205 (65.7) | 44 (43.1) | 249 (60.1)",
+        "tableHeader": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)"
+      }
+    },
+    {
+      "id": "p85-cu-related-grade",
+      "cohort": "cup-safety",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "A grade 3 to 5 treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "percent": 49.0,
+          "numerator": 153,
+          "denominator": 312
+        },
+        {
+          "group": "Continued chemotherapy",
+          "percent": 36.3,
+          "numerator": 37,
+          "denominator": 102
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "context": {
+        "text": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)",
+        "location": "Table 1, arm sizes"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Table 1",
+        "text": "Total no. of patients (%) with ≥1 treatment-related grade 3-5 AE | 153 (49.0) | 37 (36.3) | 190 (45.9)",
+        "tableHeader": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)"
+      }
+    },
+    {
+      "id": "p85-cu-serious",
+      "cohort": "cup-safety",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "A serious adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "percent": 38.1,
+          "numerator": 119,
+          "denominator": 312
+        },
+        {
+          "group": "Continued chemotherapy",
+          "percent": 14.7,
+          "numerator": 15,
+          "denominator": 102
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "context": {
+        "text": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)",
+        "location": "Table 1, arm sizes"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Table 1",
+        "text": "Total no. of patients (%) with ≥1 serious AE | 119 (38.1) | 15 (14.7) | 134 (32.4)",
+        "tableHeader": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)"
+      }
+    },
+    {
+      "id": "p85-cu-serious-stop",
+      "cohort": "cup-safety",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "Treatment withdrawal due to a serious adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "percent": 8.0,
+          "numerator": 25,
+          "denominator": 312
+        },
+        {
+          "group": "Continued chemotherapy",
+          "percent": 1.0,
+          "numerator": 1,
+          "denominator": 102
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "context": {
+        "text": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)",
+        "location": "Table 1, arm sizes"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Table 1",
+        "text": "Total no. of patients (%) with ≥1 serious AE leading to withdrawal from treatment | 25 (8.0) | 1 (1.0) | 26 (6.3)",
+        "tableHeader": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)"
+      }
+    },
+    {
+      "id": "p85-cu-related-serious",
+      "cohort": "cup-safety",
+      "population": "CUPISCO, unfavourable non-squamous cancer of unknown primary controlled after induction chemotherapy",
+      "endpoint": "A treatment-related serious adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Molecularly guided therapy",
+          "percent": 17.6,
+          "numerator": 55,
+          "denominator": 312
+        },
+        {
+          "group": "Continued chemotherapy",
+          "percent": 6.9,
+          "numerator": 7,
+          "denominator": 102
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "context": {
+        "text": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)",
+        "location": "Table 1, arm sizes"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682720/",
+        "location": "Table 1",
+        "text": "Total no. of patients (%) with ≥1 treatment-related serious AE | 55 (17.6) | 7 (6.9) | 62 (15.0)",
+        "tableHeader": "AE | MGT (n = 312) | Chemotherapy (n = 102) | Total (n = 414)"
+      }
+    }
+  ],
+  "36893711": [
+    {
+      "id": "p85-ol-os",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 19.3
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "median": 17.1
+        }
+      ],
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "maturity": {
+        "eventsObserved": 232,
+        "note": "Extended follow-up after the prespecified survival analysis"
+      },
+      "context": {
+        "text": "A total of 249 patients (82.5%) were off study (olaparib: 82.4%; TPC: 82.5%). The main reason for study termination was death (n = 232; 76.8% OS data maturity) (Fig. 1).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "Fig. 4 shows Kaplan–Meier estimates of OS for the overall population and for pre-specified subgroups (hormone receptor status, prior chemotherapy for mBC, and prior platinum-based chemotherapy). In the overall population, median OS was 19.3 months for olaparib and 17.1 months for TPC (HR 0.89, 95% CI 0.67–1.18) (Fig. 4A). Landmark analyses showed that 27.9% of patients in the olaparib arm were alive at 3 years compared with 21.2% of patients in the TPC arm (Fig. 4A)."
+      }
+    },
+    {
+      "id": "p85-ol-first",
+      "cohort": "p85-ol-first",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer, no prior chemotherapy for metastatic disease",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 22.6
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "median": 14.7
+        }
+      ],
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "subgroup": {
+        "definition": "No previous chemotherapy for metastatic disease",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "Median OS was consistently numerically longer for olaparib than for TPC across the pre-specified subgroups (Fig. 4B–G). OS benefit was numerically greater among patients receiving olaparib versus TPC in the first-line setting (i.e., no prior chemotherapy for mBC subgroup), median 22.6 vs 14.7 months, respectively; HR 0.55, 95% CI 0.33–0.95 (Fig. 4D). Of the patients receiving study treatment in the first-line setting for mBC, 40.8% of patients in the olaparib arm were alive at 3 years compared with 12.8% of patients in the TPC arm (Fig. 4D)."
+      }
+    },
+    {
+      "id": "p85-ol-first-hr",
+      "cohort": "p85-ol-first",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer, no prior chemotherapy for metastatic disease",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "group": "Olaparib",
+      "referenceGroup": "Physician’s choice of chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 0.95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "subgroup": {
+        "definition": "No previous chemotherapy for metastatic disease",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "Median OS was consistently numerically longer for olaparib than for TPC across the pre-specified subgroups (Fig. 4B–G). OS benefit was numerically greater among patients receiving olaparib versus TPC in the first-line setting (i.e., no prior chemotherapy for mBC subgroup), median 22.6 vs 14.7 months, respectively; HR 0.55, 95% CI 0.33–0.95 (Fig. 4D). Of the patients receiving study treatment in the first-line setting for mBC, 40.8% of patients in the olaparib arm were alive at 3 years compared with 12.8% of patients in the TPC arm (Fig. 4D)."
+      }
+    },
+    {
+      "id": "p85-ol-three",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 27.9
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 21.2
+        }
+      ],
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "Fig. 4 shows Kaplan–Meier estimates of OS for the overall population and for pre-specified subgroups (hormone receptor status, prior chemotherapy for mBC, and prior platinum-based chemotherapy). In the overall population, median OS was 19.3 months for olaparib and 17.1 months for TPC (HR 0.89, 95% CI 0.67–1.18) (Fig. 4A). Landmark analyses showed that 27.9% of patients in the olaparib arm were alive at 3 years compared with 21.2% of patients in the TPC arm (Fig. 4A)."
+      }
+    },
+    {
+      "id": "p85-ol-first-three",
+      "cohort": "p85-ol-first",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer, no prior chemotherapy for metastatic disease",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 40.8
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 12.8
+        }
+      ],
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "subgroup": {
+        "definition": "No previous chemotherapy for metastatic disease",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "Median OS was consistently numerically longer for olaparib than for TPC across the pre-specified subgroups (Fig. 4B–G). OS benefit was numerically greater among patients receiving olaparib versus TPC in the first-line setting (i.e., no prior chemotherapy for mBC subgroup), median 22.6 vs 14.7 months, respectively; HR 0.55, 95% CI 0.33–0.95 (Fig. 4D). Of the patients receiving study treatment in the first-line setting for mBC, 40.8% of patients in the olaparib arm were alive at 3 years compared with 12.8% of patients in the TPC arm (Fig. 4D)."
+      }
+    },
+    {
+      "id": "p85-ol-strata",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "effect-modification-claim",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Olaparib versus Physician’s choice of chemotherapy",
+      "modifier": "Hormone receptor status, prior metastatic chemotherapy and prior platinum exposure",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Hormone receptor positive",
+        "Triple negative",
+        "Prior metastatic chemotherapy",
+        "No prior metastatic chemotherapy",
+        "Prior platinum",
+        "No prior platinum"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 4B–G",
+      "context": {
+        "text": "A single Cox proportional hazards model was used for the OS analyses in pre-specified subgroups: hormone receptor status (hormone receptor-positive vs triple-negative), prior chemotherapy for mBC (yes vs no), and prior platinum-based chemotherapy (yes vs no). Safety data are summarised descriptively.",
+        "location": "Methods"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "Median OS was consistently numerically longer for olaparib than for TPC across the pre-specified subgroups (Fig. 4B–G)."
+      }
+    },
+    {
+      "id": "p85-ol-tfst",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Time to first subsequent cancer therapy or death",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 9.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.3,
+            "upper": 10.6
+          }
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "median": 4.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.4,
+            "upper": 5.4
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "context": {
+        "text": "OS, treatment duration, time to first subsequent cancer therapy or death (TFST), time to second subsequent cancer therapy or death (TSST), serious adverse event (SAEs), and adverse events of special interest (AESIs; myelodysplastic syndrome, acute myeloid leukaemia, new primary malignancies, and pneumonitis) for olaparib were endpoints in the extended follow-up period.",
+        "location": "Methods"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "For the patients who discontinued study treatment at any point during the study, subsequent treatments in the olaparib and TPC arms included a PARP inhibitor in 2.0% and 12.4% of patients, and platinum-based chemotherapy in 42.9% and 48.5% of patients, respectively (Table 1). Median TFST was especially favourable for patients randomised to olaparib (9.4 months, 95% CI 8.3–10.6 months) compared with TPC (4.3 months, 95% CI 3.4–5.4 months), HR 0.36 (95% CI 0.27–0.50) (Fig. 3A). Median TSST was 14.3 months (95% CI 12.3–15.7 months) in the olaparib arm and 10.5 months (95% CI 8.5–11.3 months) in the TPC arm, HR 0.54 (95% CI 0.40–0.72) (Fig. 3B)."
+      }
+    },
+    {
+      "id": "p85-ol-tfst-hr",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Time to first subsequent cancer therapy or death",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "group": "Olaparib",
+      "referenceGroup": "Physician’s choice of chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.36,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.5
+      },
+      "timeOrigin": "randomization",
+      "context": {
+        "text": "OS, treatment duration, time to first subsequent cancer therapy or death (TFST), time to second subsequent cancer therapy or death (TSST), serious adverse event (SAEs), and adverse events of special interest (AESIs; myelodysplastic syndrome, acute myeloid leukaemia, new primary malignancies, and pneumonitis) for olaparib were endpoints in the extended follow-up period.",
+        "location": "Methods"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "For the patients who discontinued study treatment at any point during the study, subsequent treatments in the olaparib and TPC arms included a PARP inhibitor in 2.0% and 12.4% of patients, and platinum-based chemotherapy in 42.9% and 48.5% of patients, respectively (Table 1). Median TFST was especially favourable for patients randomised to olaparib (9.4 months, 95% CI 8.3–10.6 months) compared with TPC (4.3 months, 95% CI 3.4–5.4 months), HR 0.36 (95% CI 0.27–0.50) (Fig. 3A). Median TSST was 14.3 months (95% CI 12.3–15.7 months) in the olaparib arm and 10.5 months (95% CI 8.5–11.3 months) in the TPC arm, HR 0.54 (95% CI 0.40–0.72) (Fig. 3B)."
+      }
+    },
+    {
+      "id": "p85-ol-tsst",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Time to second subsequent cancer therapy or death",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 14.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.3,
+            "upper": 15.7
+          }
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "median": 10.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.5,
+            "upper": 11.3
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "context": {
+        "text": "OS, treatment duration, time to first subsequent cancer therapy or death (TFST), time to second subsequent cancer therapy or death (TSST), serious adverse event (SAEs), and adverse events of special interest (AESIs; myelodysplastic syndrome, acute myeloid leukaemia, new primary malignancies, and pneumonitis) for olaparib were endpoints in the extended follow-up period.",
+        "location": "Methods"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "For the patients who discontinued study treatment at any point during the study, subsequent treatments in the olaparib and TPC arms included a PARP inhibitor in 2.0% and 12.4% of patients, and platinum-based chemotherapy in 42.9% and 48.5% of patients, respectively (Table 1). Median TFST was especially favourable for patients randomised to olaparib (9.4 months, 95% CI 8.3–10.6 months) compared with TPC (4.3 months, 95% CI 3.4–5.4 months), HR 0.36 (95% CI 0.27–0.50) (Fig. 3A). Median TSST was 14.3 months (95% CI 12.3–15.7 months) in the olaparib arm and 10.5 months (95% CI 8.5–11.3 months) in the TPC arm, HR 0.54 (95% CI 0.40–0.72) (Fig. 3B)."
+      }
+    },
+    {
+      "id": "p85-ol-tsst-hr",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Time to second subsequent cancer therapy or death",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "group": "Olaparib",
+      "referenceGroup": "Physician’s choice of chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.72
+      },
+      "timeOrigin": "randomization",
+      "context": {
+        "text": "OS, treatment duration, time to first subsequent cancer therapy or death (TFST), time to second subsequent cancer therapy or death (TSST), serious adverse event (SAEs), and adverse events of special interest (AESIs; myelodysplastic syndrome, acute myeloid leukaemia, new primary malignancies, and pneumonitis) for olaparib were endpoints in the extended follow-up period.",
+        "location": "Methods"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "For the patients who discontinued study treatment at any point during the study, subsequent treatments in the olaparib and TPC arms included a PARP inhibitor in 2.0% and 12.4% of patients, and platinum-based chemotherapy in 42.9% and 48.5% of patients, respectively (Table 1). Median TFST was especially favourable for patients randomised to olaparib (9.4 months, 95% CI 8.3–10.6 months) compared with TPC (4.3 months, 95% CI 3.4–5.4 months), HR 0.36 (95% CI 0.27–0.50) (Fig. 3A). Median TSST was 14.3 months (95% CI 12.3–15.7 months) in the olaparib arm and 10.5 months (95% CI 8.5–11.3 months) in the TPC arm, HR 0.54 (95% CI 0.40–0.72) (Fig. 3B)."
+      }
+    },
+    {
+      "id": "p85-ol-duration",
+      "cohort": "p85-ol-treated",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer, participants who started study treatment",
+      "endpoint": "Duration of study treatment",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "assigned-treatment",
+      "measure": "Total study treatment duration",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "summary": {
+            "statistic": "median",
+            "value": 8.2
+          }
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "summary": {
+            "statistic": "median",
+            "value": 3.4
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "The median total study treatment duration was 8.2 months in the olaparib arm (range, 14 days–4.7 years) versus 3.4 months in the TPC arm (range, 21 days–2.1 years). Of the 205 patients who received at least one dose of olaparib, 27.8% (n = 57) received study treatment for at least 1 year, with 13.7% (n = 28) of these patients continuing for 2 years, 8.8% (n = 18) for 3 years, and 6.3% (n = 13) for 4 years, compared with 9.9% (n = 9) for 1 year, 1.1% (n = 1) for 2 years, and none for 3 or 4 years among the patients who received at least one dose of study treatment in the TPC arm (Fig. 2)."
+      },
+      "analysisSet": "as-treated"
+    },
+    {
+      "id": "p85-ol-on-1",
+      "cohort": "p85-ol-treated",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer, participants who started study treatment",
+      "endpoint": "Study treatment for at least 1 year",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 27.8,
+          "numerator": 57,
+          "denominator": 205
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 9.9,
+          "numerator": 9,
+          "denominator": 91
+        }
+      ],
+      "assessment": "At least 1 year",
+      "context": {
+        "text": "Cumulative treatment exposure, including interruptions, in patients who received study treatment in the olaparib arm (n = 205) or TPC arm (n = 91).",
+        "location": "Figure 2 caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "The median total study treatment duration was 8.2 months in the olaparib arm (range, 14 days–4.7 years) versus 3.4 months in the TPC arm (range, 21 days–2.1 years). Of the 205 patients who received at least one dose of olaparib, 27.8% (n = 57) received study treatment for at least 1 year, with 13.7% (n = 28) of these patients continuing for 2 years, 8.8% (n = 18) for 3 years, and 6.3% (n = 13) for 4 years, compared with 9.9% (n = 9) for 1 year, 1.1% (n = 1) for 2 years, and none for 3 or 4 years among the patients who received at least one dose of study treatment in the TPC arm (Fig. 2)."
+      },
+      "analysisSet": "as-treated"
+    },
+    {
+      "id": "p85-ol-on-2",
+      "cohort": "p85-ol-treated",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer, participants who started study treatment",
+      "endpoint": "Study treatment for at least 2 years",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 13.7,
+          "numerator": 28,
+          "denominator": 205
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 1.1,
+          "numerator": 1,
+          "denominator": 91
+        }
+      ],
+      "assessment": "At least 2 years",
+      "context": {
+        "text": "Cumulative treatment exposure, including interruptions, in patients who received study treatment in the olaparib arm (n = 205) or TPC arm (n = 91).",
+        "location": "Figure 2 caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "The median total study treatment duration was 8.2 months in the olaparib arm (range, 14 days–4.7 years) versus 3.4 months in the TPC arm (range, 21 days–2.1 years). Of the 205 patients who received at least one dose of olaparib, 27.8% (n = 57) received study treatment for at least 1 year, with 13.7% (n = 28) of these patients continuing for 2 years, 8.8% (n = 18) for 3 years, and 6.3% (n = 13) for 4 years, compared with 9.9% (n = 9) for 1 year, 1.1% (n = 1) for 2 years, and none for 3 or 4 years among the patients who received at least one dose of study treatment in the TPC arm (Fig. 2)."
+      },
+      "analysisSet": "as-treated"
+    },
+    {
+      "id": "p85-ol-on-3",
+      "cohort": "p85-ol-treated",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer, participants who started study treatment",
+      "endpoint": "Study treatment for at least 3 years",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "numerator": 18,
+          "denominator": 205
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "numerator": 0,
+          "denominator": 91
+        }
+      ],
+      "assessment": "At least 3 years",
+      "context": {
+        "text": "Cumulative treatment exposure, including interruptions, in patients who received study treatment in the olaparib arm (n = 205) or TPC arm (n = 91).",
+        "location": "Figure 2 caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "The median total study treatment duration was 8.2 months in the olaparib arm (range, 14 days–4.7 years) versus 3.4 months in the TPC arm (range, 21 days–2.1 years). Of the 205 patients who received at least one dose of olaparib, 27.8% (n = 57) received study treatment for at least 1 year, with 13.7% (n = 28) of these patients continuing for 2 years, 8.8% (n = 18) for 3 years, and 6.3% (n = 13) for 4 years, compared with 9.9% (n = 9) for 1 year, 1.1% (n = 1) for 2 years, and none for 3 or 4 years among the patients who received at least one dose of study treatment in the TPC arm (Fig. 2)."
+      },
+      "analysisSet": "as-treated"
+    },
+    {
+      "id": "p85-ol-on-4",
+      "cohort": "p85-ol-treated",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer, participants who started study treatment",
+      "endpoint": "Study treatment for at least 4 years",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "numerator": 13,
+          "denominator": 205
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "numerator": 0,
+          "denominator": 91
+        }
+      ],
+      "assessment": "At least 4 years",
+      "context": {
+        "text": "Cumulative treatment exposure, including interruptions, in patients who received study treatment in the olaparib arm (n = 205) or TPC arm (n = 91).",
+        "location": "Figure 2 caption"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "The median total study treatment duration was 8.2 months in the olaparib arm (range, 14 days–4.7 years) versus 3.4 months in the TPC arm (range, 21 days–2.1 years). Of the 205 patients who received at least one dose of olaparib, 27.8% (n = 57) received study treatment for at least 1 year, with 13.7% (n = 28) of these patients continuing for 2 years, 8.8% (n = 18) for 3 years, and 6.3% (n = 13) for 4 years, compared with 9.9% (n = 9) for 1 year, 1.1% (n = 1) for 2 years, and none for 3 or 4 years among the patients who received at least one dose of study treatment in the TPC arm (Fig. 2)."
+      },
+      "analysisSet": "as-treated"
+    },
+    {
+      "id": "p85-ol-later-parp",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "A subsequent PARP inhibitor",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 2.0,
+          "numerator": 4,
+          "denominator": 205
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 12.4,
+          "numerator": 12,
+          "denominator": 97
+        }
+      ],
+      "assessment": "Extended follow-up",
+      "context": {
+        "text": " | Olaparib (n = 205) | TPC (n = 97)",
+        "location": "Table 1, arm sizes"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Table 1",
+        "text": "PARP inhibitor | 4 (2.0) | 12 (12.4)",
+        "tableHeader": " | Olaparib (n = 205) | TPC (n = 97)"
+      }
+    },
+    {
+      "id": "p85-ol-later-platinum",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Subsequent platinum chemotherapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 42.9,
+          "numerator": 88,
+          "denominator": 205
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 48.5,
+          "numerator": 47,
+          "denominator": 97
+        }
+      ],
+      "assessment": "Extended follow-up",
+      "context": {
+        "text": " | Olaparib (n = 205) | TPC (n = 97)",
+        "location": "Table 1, arm sizes"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Table 1",
+        "text": "Platinum-based chemotherapy | 88 (42.9) | 47 (48.5)",
+        "tableHeader": " | Olaparib (n = 205) | TPC (n = 97)"
+      }
+    },
+    {
+      "id": "p85-ol-later-cytotoxic",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Other subsequent cytotoxic chemotherapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 66.3,
+          "numerator": 136,
+          "denominator": 205
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 73.2,
+          "numerator": 71,
+          "denominator": 97
+        }
+      ],
+      "assessment": "Extended follow-up",
+      "context": {
+        "text": " | Olaparib (n = 205) | TPC (n = 97)",
+        "location": "Table 1, arm sizes"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Table 1",
+        "text": "Other cytotoxic chemotherapy | 136 (66.3) | 71 (73.2)",
+        "tableHeader": " | Olaparib (n = 205) | TPC (n = 97)"
+      }
+    },
+    {
+      "id": "p85-ol-later-hormone",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Subsequent hormonal therapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 20.5,
+          "numerator": 42,
+          "denominator": 205
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 25.8,
+          "numerator": 25,
+          "denominator": 97
+        }
+      ],
+      "assessment": "Extended follow-up",
+      "context": {
+        "text": " | Olaparib (n = 205) | TPC (n = 97)",
+        "location": "Table 1, arm sizes"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Table 1",
+        "text": "Hormonal therapy | 42 (20.5) | 25 (25.8)",
+        "tableHeader": " | Olaparib (n = 205) | TPC (n = 97)"
+      }
+    },
+    {
+      "id": "p85-ol-later-targeted",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Subsequent targeted or biological therapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 18.5,
+          "numerator": 38,
+          "denominator": 205
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 24.7,
+          "numerator": 24,
+          "denominator": 97
+        }
+      ],
+      "assessment": "Extended follow-up",
+      "context": {
+        "text": " | Olaparib (n = 205) | TPC (n = 97)",
+        "location": "Table 1, arm sizes"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Table 1",
+        "text": "Targeted/biologics | 38 (18.5) | 24 (24.7)",
+        "tableHeader": " | Olaparib (n = 205) | TPC (n = 97)"
+      }
+    },
+    {
+      "id": "p85-ol-later-other",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Another category of subsequent therapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 3.9,
+          "numerator": 8,
+          "denominator": 205
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 4.1,
+          "numerator": 4,
+          "denominator": 97
+        }
+      ],
+      "assessment": "Extended follow-up",
+      "context": {
+        "text": " | Olaparib (n = 205) | TPC (n = 97)",
+        "location": "Table 1, arm sizes"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Table 1",
+        "text": "Other | 8 (3.9) | 4 (4.1)",
+        "tableHeader": " | Olaparib (n = 205) | TPC (n = 97)"
+      }
+    },
+    {
+      "id": "p85-ol-later-none",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "No subsequent cancer therapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 16.1,
+          "numerator": 33,
+          "denominator": 205
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 17.5,
+          "numerator": 17,
+          "denominator": 97
+        }
+      ],
+      "assessment": "Extended follow-up",
+      "context": {
+        "text": " | Olaparib (n = 205) | TPC (n = 97)",
+        "location": "Table 1, arm sizes"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Table 1",
+        "text": "No subsequent cancer therapy | 33 (16.1) | 17 (17.5)",
+        "tableHeader": " | Olaparib (n = 205) | TPC (n = 97)"
+      }
+    },
+    {
+      "id": "p85-ol-later-continuing",
+      "cohort": "mtnbc-olympiad",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Continued study treatment at cutoff",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "numerator": 10,
+          "denominator": 205
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "numerator": 0,
+          "denominator": 97
+        }
+      ],
+      "assessment": "Extended follow-up",
+      "context": {
+        "text": " | Olaparib (n = 205) | TPC (n = 97)",
+        "location": "Table 1, arm sizes"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Table 1",
+        "text": "Continuing study treatmenta | 10 (4.9) | 0",
+        "tableHeader": " | Olaparib (n = 205) | TPC (n = 97)"
+      }
+    },
+    {
+      "id": "p85-ol-prior",
+      "cohort": "p85-ol-treated",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 16.6
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 16.5
+        }
+      ],
+      "assessment": "the prespecified survival analysis",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "No new SAEs causally related to olaparib treatment or AESIs were reported during the extended follow-up period, as compared to previous analyses. No cases of myelodysplastic syndrome, acute myeloid leukaemia, or pneumonitis were reported throughout the study. SAEs were reported at similar frequencies per treatment arm in the final pre-specified OS population (16.6% of patients treated with olaparib, 16.5% treated with TPC) and OS extension population (18.0% of patients treated with olaparib, 16.5% treated with TPC)."
+      }
+    },
+    {
+      "id": "p85-ol-serious",
+      "cohort": "p85-ol-treated",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 18
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 16.5
+        }
+      ],
+      "assessment": "extended follow-up",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "No new SAEs causally related to olaparib treatment or AESIs were reported during the extended follow-up period, as compared to previous analyses. No cases of myelodysplastic syndrome, acute myeloid leukaemia, or pneumonitis were reported throughout the study. SAEs were reported at similar frequencies per treatment arm in the final pre-specified OS population (16.6% of patients treated with olaparib, 16.5% treated with TPC) and OS extension population (18.0% of patients treated with olaparib, 16.5% treated with TPC)."
+      },
+      "endpointDefinition": "Serious adverse events in the extension population. No cases of myelodysplastic syndrome, acute myeloid leukaemia or pneumonitis were reported throughout the study."
+    },
+    {
+      "id": "p85-ol-anaemia",
+      "cohort": "p85-ol-treated",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Anaemia reported as a serious adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 2.4
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 2.2
+        }
+      ],
+      "assessment": "both survival analyses",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "The most common SAE, anaemia, was reported by the same proportion of patients in the final pre-specified OS and extended populations per treatment arm: olaparib (2.4% of patients) and TPC (2.2% of patients) (Fig. 5). Throughout the study, 11 patients (5.4%) in the olaparib arm and six patients (6.6%) in the TPC arm discontinued treatment because of an adverse event (Fig. 1)."
+      }
+    },
+    {
+      "id": "p85-ol-stop",
+      "cohort": "p85-ol-treated",
+      "population": "OlympiAD, germline BRCA-mutated HER2-negative metastatic breast cancer",
+      "endpoint": "Treatment discontinuation due to an adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 5.4,
+          "numerator": 11
+        },
+        {
+          "group": "Physician’s choice of chemotherapy",
+          "percent": 6.6,
+          "numerator": 6
+        }
+      ],
+      "assessment": "extended follow-up",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10585240/",
+        "location": "Results",
+        "text": "The most common SAE, anaemia, was reported by the same proportion of patients in the final pre-specified OS and extended populations per treatment arm: olaparib (2.4% of patients) and TPC (2.2% of patients) (Fig. 5). Throughout the study, 11 patients (5.4%) in the olaparib arm and six patients (6.6%) in the TPC arm discontinued treatment because of an adverse event (Fig. 1)."
+      }
+    }
+  ],
+  "38127722": [
+    {
+      "id": "p85-da-itt",
+      "cohort": "all-dalba",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia",
+      "endpoint": "Molecular response after two blinatumomab cycles",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 52
+        }
+      ],
+      "assessment": "After two cycles of blinatumomab",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Introduction",
+        "text": "The initial report21 showed 60% of molecular responses (52% by intention to treat) at the primary end point (after two cycles of blinatumomab) and an overall survival (OS) and disease-free survival (DFS) of 95% and 88%, respectively, at 18 months."
+      }
+    },
+    {
+      "id": "p85-da-month-2",
+      "cohort": "p85-da-assessed-2",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients with molecular findings 2 months after the last blinatumomab cycle",
+      "endpoint": "Molecular response",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 75
+        }
+      ],
+      "assessment": "2 months after the last blinatumomab cycle",
+      "analysisSet": "evaluable",
+      "missingData": "Molecular findings were often missing after allograft or loss to follow-up.",
+      "subgroup": {
+        "definition": "patients with molecular findings 2 months after the last blinatumomab cycle",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Molecular responses increased over time, being 75%, 77%, 70.1%, 85%, 90%, and 93% at 2, 4, 6, 8, 10, and 12 months, respectively, from the last blinatumomab cycle. The percentage of patients with molecular responses increased further at a later follow-up, with the caution that molecular findings were often lacking for allografted patients or those who were lost to follow-up (not shown)."
+      }
+    },
+    {
+      "id": "p85-da-month-4",
+      "cohort": "p85-da-assessed-4",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients with molecular findings 4 months after the last blinatumomab cycle",
+      "endpoint": "Molecular response",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 77
+        }
+      ],
+      "assessment": "4 months after the last blinatumomab cycle",
+      "analysisSet": "evaluable",
+      "missingData": "Molecular findings were often missing after allograft or loss to follow-up.",
+      "subgroup": {
+        "definition": "patients with molecular findings 4 months after the last blinatumomab cycle",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Molecular responses increased over time, being 75%, 77%, 70.1%, 85%, 90%, and 93% at 2, 4, 6, 8, 10, and 12 months, respectively, from the last blinatumomab cycle. The percentage of patients with molecular responses increased further at a later follow-up, with the caution that molecular findings were often lacking for allografted patients or those who were lost to follow-up (not shown)."
+      }
+    },
+    {
+      "id": "p85-da-month-6",
+      "cohort": "p85-da-assessed-6",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients with molecular findings 6 months after the last blinatumomab cycle",
+      "endpoint": "Molecular response",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 70.1
+        }
+      ],
+      "assessment": "6 months after the last blinatumomab cycle",
+      "analysisSet": "evaluable",
+      "missingData": "Molecular findings were often missing after allograft or loss to follow-up.",
+      "subgroup": {
+        "definition": "patients with molecular findings 6 months after the last blinatumomab cycle",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Molecular responses increased over time, being 75%, 77%, 70.1%, 85%, 90%, and 93% at 2, 4, 6, 8, 10, and 12 months, respectively, from the last blinatumomab cycle. The percentage of patients with molecular responses increased further at a later follow-up, with the caution that molecular findings were often lacking for allografted patients or those who were lost to follow-up (not shown)."
+      }
+    },
+    {
+      "id": "p85-da-month-8",
+      "cohort": "p85-da-assessed-8",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients with molecular findings 8 months after the last blinatumomab cycle",
+      "endpoint": "Molecular response",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 85
+        }
+      ],
+      "assessment": "8 months after the last blinatumomab cycle",
+      "analysisSet": "evaluable",
+      "missingData": "Molecular findings were often missing after allograft or loss to follow-up.",
+      "subgroup": {
+        "definition": "patients with molecular findings 8 months after the last blinatumomab cycle",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Molecular responses increased over time, being 75%, 77%, 70.1%, 85%, 90%, and 93% at 2, 4, 6, 8, 10, and 12 months, respectively, from the last blinatumomab cycle. The percentage of patients with molecular responses increased further at a later follow-up, with the caution that molecular findings were often lacking for allografted patients or those who were lost to follow-up (not shown)."
+      }
+    },
+    {
+      "id": "p85-da-month-10",
+      "cohort": "p85-da-assessed-10",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients with molecular findings 10 months after the last blinatumomab cycle",
+      "endpoint": "Molecular response",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 90
+        }
+      ],
+      "assessment": "10 months after the last blinatumomab cycle",
+      "analysisSet": "evaluable",
+      "missingData": "Molecular findings were often missing after allograft or loss to follow-up.",
+      "subgroup": {
+        "definition": "patients with molecular findings 10 months after the last blinatumomab cycle",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Molecular responses increased over time, being 75%, 77%, 70.1%, 85%, 90%, and 93% at 2, 4, 6, 8, 10, and 12 months, respectively, from the last blinatumomab cycle. The percentage of patients with molecular responses increased further at a later follow-up, with the caution that molecular findings were often lacking for allografted patients or those who were lost to follow-up (not shown)."
+      }
+    },
+    {
+      "id": "p85-da-month-12",
+      "cohort": "p85-da-assessed-12",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients with molecular findings 12 months after the last blinatumomab cycle",
+      "endpoint": "Molecular response",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 93
+        }
+      ],
+      "assessment": "12 months after the last blinatumomab cycle",
+      "analysisSet": "evaluable",
+      "missingData": "Molecular findings were often missing after allograft or loss to follow-up.",
+      "subgroup": {
+        "definition": "patients with molecular findings 12 months after the last blinatumomab cycle",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Molecular responses increased over time, being 75%, 77%, 70.1%, 85%, 90%, and 93% at 2, 4, 6, 8, 10, and 12 months, respectively, from the last blinatumomab cycle. The percentage of patients with molecular responses increased further at a later follow-up, with the caution that molecular findings were often lacking for allografted patients or those who were lost to follow-up (not shown)."
+      }
+    },
+    {
+      "id": "p85-da-eoi-dfs",
+      "cohort": "p85-da-eoi",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients classified by molecular response at the end of induction",
+      "endpoint": "Disease-free survival from the end of induction",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "measured-characteristic",
+      "landmark": "time-not-stated",
+      "groups": [
+        {
+          "group": "Molecular response",
+          "percent": 100,
+          "n": 17
+        },
+        {
+          "group": "No molecular response",
+          "percent": 68.6,
+          "n": 42
+        }
+      ],
+      "timeOrigin": "post-treatment",
+      "context": {
+        "text": "(A and B) DFS and (C and D) OS according to molecular response. DFS was calculated from (A) EOI (d +85) and after the (B) second cycle of blinatumomab (primary end point); OS was calculated from diagnosis/treatment initiation stratifying patients according to molecular response at the (C) EOI (d +85) and (D) after the second cycle of blinatumomab. Blue line: molecular responders; red line: nonmolecular responders. The shadings of each curve show the 95% CI. CMR, complete molecular response; DFS, disease-free survival; EOI, end of induction; OS, overall survival; PNQ, positive nonquantifiable.",
+        "location": "Figure 2 caption"
+      },
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.018,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "patients classified by molecular response at the end of induction",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "At a median follow-up of 53 months, DFS, OS, and event-free survival (EFS) were 75.8%, 80.7% and 74.6%, respectively (Fig 1). A significantly better DFS was observed in the 17 molecular responders at the end of induction (EOI; 100%) versus nonmolecular responders (n = 42; 68.6%; P = .018). After two blinatumomab cycles, the difference in DFS and OS was no longer significant between molecular responders (n = 33) and MRD+ patients (n = 22): 82.9% versus 75.7% and 89.4% versus 84.2%, respectively (Fig 2)."
+      },
+      "endpointDefinition": "Disease-free survival from the end of induction"
+    },
+    {
+      "id": "p85-da-cycle-dfs",
+      "cohort": "p85-da-cycle",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients classified by molecular response after two cycles of blinatumomab",
+      "endpoint": "Disease-free survival from completion of two cycles of blinatumomab",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "measured-characteristic",
+      "landmark": "time-not-stated",
+      "groups": [
+        {
+          "group": "Molecular response",
+          "percent": 82.9,
+          "n": 33
+        },
+        {
+          "group": "MRD positive",
+          "percent": 75.7,
+          "n": 22
+        }
+      ],
+      "timeOrigin": "post-treatment",
+      "context": {
+        "text": "(A and B) DFS and (C and D) OS according to molecular response. DFS was calculated from (A) EOI (d +85) and after the (B) second cycle of blinatumomab (primary end point); OS was calculated from diagnosis/treatment initiation stratifying patients according to molecular response at the (C) EOI (d +85) and (D) after the second cycle of blinatumomab. Blue line: molecular responders; red line: nonmolecular responders. The shadings of each curve show the 95% CI. CMR, complete molecular response; DFS, disease-free survival; EOI, end of induction; OS, overall survival; PNQ, positive nonquantifiable.",
+        "location": "Figure 2 caption"
+      },
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "statedSignificance": "not-significant",
+      "subgroup": {
+        "definition": "patients classified by molecular response after two cycles of blinatumomab",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "At a median follow-up of 53 months, DFS, OS, and event-free survival (EFS) were 75.8%, 80.7% and 74.6%, respectively (Fig 1). A significantly better DFS was observed in the 17 molecular responders at the end of induction (EOI; 100%) versus nonmolecular responders (n = 42; 68.6%; P = .018). After two blinatumomab cycles, the difference in DFS and OS was no longer significant between molecular responders (n = 33) and MRD+ patients (n = 22): 82.9% versus 75.7% and 89.4% versus 84.2%, respectively (Fig 2)."
+      },
+      "endpointDefinition": "Disease-free survival from completion of the second cycle of blinatumomab"
+    },
+    {
+      "id": "p85-da-cycle-os",
+      "cohort": "p85-da-cycle",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients classified by molecular response after two cycles of blinatumomab",
+      "endpoint": "Overall survival from diagnosis by response after two cycles",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "measured-characteristic",
+      "landmark": "time-not-stated",
+      "groups": [
+        {
+          "group": "Molecular response",
+          "percent": 89.4,
+          "n": 33
+        },
+        {
+          "group": "MRD positive",
+          "percent": 84.2,
+          "n": 22
+        }
+      ],
+      "timeOrigin": "diagnosis",
+      "context": {
+        "text": "(A and B) DFS and (C and D) OS according to molecular response. DFS was calculated from (A) EOI (d +85) and after the (B) second cycle of blinatumomab (primary end point); OS was calculated from diagnosis/treatment initiation stratifying patients according to molecular response at the (C) EOI (d +85) and (D) after the second cycle of blinatumomab. Blue line: molecular responders; red line: nonmolecular responders. The shadings of each curve show the 95% CI. CMR, complete molecular response; DFS, disease-free survival; EOI, end of induction; OS, overall survival; PNQ, positive nonquantifiable.",
+        "location": "Figure 2 caption"
+      },
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "statedSignificance": "not-significant",
+      "subgroup": {
+        "definition": "patients classified by molecular response after two cycles of blinatumomab",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "At a median follow-up of 53 months, DFS, OS, and event-free survival (EFS) were 75.8%, 80.7% and 74.6%, respectively (Fig 1). A significantly better DFS was observed in the 17 molecular responders at the end of induction (EOI; 100%) versus nonmolecular responders (n = 42; 68.6%; P = .018). After two blinatumomab cycles, the difference in DFS and OS was no longer significant between molecular responders (n = 33) and MRD+ patients (n = 22): 82.9% versus 75.7% and 89.4% versus 84.2%, respectively (Fig 2)."
+      }
+    },
+    {
+      "id": "p85-da-gene-dfs",
+      "cohort": "p85-da-gene",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients with an IKZF1 classification",
+      "endpoint": "Disease-free survival by IKZF1 status",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "measured-characteristic",
+      "landmark": "time-not-stated",
+      "groups": [
+        {
+          "group": "IKZF1plus",
+          "percent": 45.5,
+          "n": 11
+        },
+        {
+          "group": "No deletion",
+          "percent": 82.3,
+          "n": 25
+        },
+        {
+          "group": "Isolated deletion",
+          "percent": 74,
+          "n": 13
+        }
+      ],
+      "timeOrigin": "post-treatment",
+      "context": {
+        "text": "(A and B) DFS and (C and D) OS according to molecular response. DFS was calculated from (A) EOI (d +85) and after the (B) second cycle of blinatumomab (primary end point); OS was calculated from diagnosis/treatment initiation stratifying patients according to molecular response at the (C) EOI (d +85) and (D) after the second cycle of blinatumomab. Blue line: molecular responders; red line: nonmolecular responders. The shadings of each curve show the 95% CI. CMR, complete molecular response; DFS, disease-free survival; EOI, end of induction; OS, overall survival; PNQ, positive nonquantifiable.",
+        "location": "Figure 2 caption"
+      },
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.029,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "patients with an IKZF1 classification",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "A significantly worse DFS was recorded for IKZF1plus patients (n = 11, 45.5%) compared with those without IKZF1 deletion (n = 25, 82.3%) or with IKZF1 only deletions (n = 13, 74%; P = .029). OS results were similar (Data Supplement, Fig S2; Table S1)."
+      },
+      "endpointDefinition": "Disease-free survival from the end of induction"
+    },
+    {
+      "id": "p85-da-care-tki",
+      "cohort": "all-dalba",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia",
+      "endpoint": "Patients who continued a kinase inhibitor without chemotherapy or transplant",
+      "endpointType": "clinical",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "events": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Twenty-nine patients (median age 58 years, 30-70) neither received chemotherapy nor transplant and remained on TKI treatment. Twenty-seven patients (93.1%) had obtained a molecular response (ie, complete molecular response or positive nonquantifiable) after dasatinib/blinatumomab, 20 after two blinatumomab cycles, and seven after further blinatumomab cycles. Twenty-eight patients (96.5%) remain in persistent CHR at a median follow-up of 48 months (22-64). Further details are given in the Data Supplement (Fig S1)."
+      }
+    },
+    {
+      "id": "p85-da-care-first",
+      "cohort": "all-dalba",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia",
+      "endpoint": "Patients who received a transplant in first complete remission",
+      "endpointType": "clinical",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "events": 24
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Twenty-four patients were allografted in first CHR (median age 51.5 years, 24-67; Data Supplement, Fig S3). Thirteen patients (54.2%) were nonmolecular responders at the primary end point; only two became molecularly negative after further blinatumomab cycles. One patient relapsed 1 month after SCT, and three died of complications. The remaining 20 patients (83.3%) are alive in CHR at a median follow-up of 49 (17-66) months."
+      }
+    },
+    {
+      "id": "p85-da-care-second",
+      "cohort": "all-dalba",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia",
+      "endpoint": "Patients who received a transplant in second complete remission",
+      "endpointType": "clinical",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "events": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Six patients were transplanted in second CHR; three died while three are alive in second CHR at 30, 40, and 52 months, respectively, from the second CHR."
+      }
+    },
+    {
+      "id": "p85-da-tki-mr",
+      "cohort": "p85-da-tki",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients on a kinase inhibitor without chemotherapy or transplant after consolidation",
+      "endpoint": "Molecular response",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 93.1,
+          "numerator": 27,
+          "denominator": 29
+        }
+      ],
+      "assessment": "After dasatinib and blinatumomab",
+      "sourceConflict": {
+        "text": "Half of our patients remained on treatment only with a TKI; most (93.3%) were in molecular response after dasatinib/blinatumomab and 96.5% are in CHR at 4 years.",
+        "location": "Discussion",
+        "note": "The discussion gives 93.3%. Results give 27 of 29 and 93.1%."
+      },
+      "subgroup": {
+        "definition": "patients on a kinase inhibitor without chemotherapy or transplant after consolidation",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Twenty-nine patients (median age 58 years, 30-70) neither received chemotherapy nor transplant and remained on TKI treatment. Twenty-seven patients (93.1%) had obtained a molecular response (ie, complete molecular response or positive nonquantifiable) after dasatinib/blinatumomab, 20 after two blinatumomab cycles, and seven after further blinatumomab cycles. Twenty-eight patients (96.5%) remain in persistent CHR at a median follow-up of 48 months (22-64). Further details are given in the Data Supplement (Fig S1)."
+      }
+    },
+    {
+      "id": "p85-da-tki-chr",
+      "cohort": "p85-da-tki",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients on a kinase inhibitor without chemotherapy or transplant after consolidation",
+      "endpoint": "Persistent complete haematological remission",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 96.5,
+          "numerator": 28,
+          "denominator": 29
+        }
+      ],
+      "assessment": "At the latest follow-up",
+      "followUp": {
+        "statistic": "median",
+        "value": 48,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "patients on a kinase inhibitor without chemotherapy or transplant after consolidation",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Twenty-nine patients (median age 58 years, 30-70) neither received chemotherapy nor transplant and remained on TKI treatment. Twenty-seven patients (93.1%) had obtained a molecular response (ie, complete molecular response or positive nonquantifiable) after dasatinib/blinatumomab, 20 after two blinatumomab cycles, and seven after further blinatumomab cycles. Twenty-eight patients (96.5%) remain in persistent CHR at a median follow-up of 48 months (22-64). Further details are given in the Data Supplement (Fig S1)."
+      }
+    },
+    {
+      "id": "p85-da-sct-mrd",
+      "cohort": "p85-da-first",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients transplanted in first complete haematological remission",
+      "endpoint": "Absence of molecular response",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 54.2,
+          "numerator": 13,
+          "denominator": 24
+        }
+      ],
+      "assessment": "At the primary endpoint",
+      "subgroup": {
+        "definition": "patients transplanted in first complete haematological remission",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Twenty-four patients were allografted in first CHR (median age 51.5 years, 24-67; Data Supplement, Fig S3). Thirteen patients (54.2%) were nonmolecular responders at the primary end point; only two became molecularly negative after further blinatumomab cycles. One patient relapsed 1 month after SCT, and three died of complications. The remaining 20 patients (83.3%) are alive in CHR at a median follow-up of 49 (17-66) months."
+      }
+    },
+    {
+      "id": "p85-da-sct-chr",
+      "cohort": "p85-da-first",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients transplanted in first complete haematological remission",
+      "endpoint": "Survival in complete haematological remission",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 83.3,
+          "numerator": 20,
+          "denominator": 24
+        }
+      ],
+      "assessment": "At the latest follow-up",
+      "followUp": {
+        "statistic": "median",
+        "value": 49,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "patients transplanted in first complete haematological remission",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Twenty-four patients were allografted in first CHR (median age 51.5 years, 24-67; Data Supplement, Fig S3). Thirteen patients (54.2%) were nonmolecular responders at the primary end point; only two became molecularly negative after further blinatumomab cycles. One patient relapsed 1 month after SCT, and three died of complications. The remaining 20 patients (83.3%) are alive in CHR at a median follow-up of 49 (17-66) months."
+      }
+    },
+    {
+      "id": "p85-da-tki-two",
+      "cohort": "p85-da-tki-respond",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, molecular responders continuing only a kinase inhibitor",
+      "endpoint": "Timing of molecular response",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "after two cycles of blinatumomab",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 20,
+          "denominator": 27
+        }
+      ],
+      "subgroup": {
+        "definition": "molecular responders continuing only a kinase inhibitor",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Twenty-nine patients (median age 58 years, 30-70) neither received chemotherapy nor transplant and remained on TKI treatment. Twenty-seven patients (93.1%) had obtained a molecular response (ie, complete molecular response or positive nonquantifiable) after dasatinib/blinatumomab, 20 after two blinatumomab cycles, and seven after further blinatumomab cycles. Twenty-eight patients (96.5%) remain in persistent CHR at a median follow-up of 48 months (22-64). Further details are given in the Data Supplement (Fig S1)."
+      }
+    },
+    {
+      "id": "p85-da-tki-further",
+      "cohort": "p85-da-tki-respond",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, molecular responders continuing only a kinase inhibitor",
+      "endpoint": "Timing of molecular response",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "after further cycles of blinatumomab",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 7,
+          "denominator": 27
+        }
+      ],
+      "subgroup": {
+        "definition": "molecular responders continuing only a kinase inhibitor",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Twenty-nine patients (median age 58 years, 30-70) neither received chemotherapy nor transplant and remained on TKI treatment. Twenty-seven patients (93.1%) had obtained a molecular response (ie, complete molecular response or positive nonquantifiable) after dasatinib/blinatumomab, 20 after two blinatumomab cycles, and seven after further blinatumomab cycles. Twenty-eight patients (96.5%) remain in persistent CHR at a median follow-up of 48 months (22-64). Further details are given in the Data Supplement (Fig S1)."
+      }
+    },
+    {
+      "id": "p85-da-sct-clear",
+      "cohort": "p85-da-persistent",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, transplant recipients in first remission without molecular response at the primary time point",
+      "endpoint": "Molecular clearance",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "After additional blinatumomab",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 2,
+          "denominator": 13
+        }
+      ],
+      "subgroup": {
+        "definition": "transplant recipients in first remission without molecular response at the primary time point",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Twenty-four patients were allografted in first CHR (median age 51.5 years, 24-67; Data Supplement, Fig S3). Thirteen patients (54.2%) were nonmolecular responders at the primary end point; only two became molecularly negative after further blinatumomab cycles. One patient relapsed 1 month after SCT, and three died of complications. The remaining 20 patients (83.3%) are alive in CHR at a median follow-up of 49 (17-66) months."
+      }
+    },
+    {
+      "id": "p85-da-sct-relapse",
+      "cohort": "p85-da-first",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients transplanted in first complete haematological remission",
+      "endpoint": "Patients who relapsed one month after transplant",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "After transplant",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 1,
+          "denominator": 24
+        }
+      ],
+      "subgroup": {
+        "definition": "patients transplanted in first complete haematological remission",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Twenty-four patients were allografted in first CHR (median age 51.5 years, 24-67; Data Supplement, Fig S3). Thirteen patients (54.2%) were nonmolecular responders at the primary end point; only two became molecularly negative after further blinatumomab cycles. One patient relapsed 1 month after SCT, and three died of complications. The remaining 20 patients (83.3%) are alive in CHR at a median follow-up of 49 (17-66) months."
+      }
+    },
+    {
+      "id": "p85-da-sct-died",
+      "cohort": "p85-da-first",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients transplanted in first complete haematological remission",
+      "endpoint": "Patients who died of complications",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "After transplant",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 3,
+          "denominator": 24
+        }
+      ],
+      "subgroup": {
+        "definition": "patients transplanted in first complete haematological remission",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Twenty-four patients were allografted in first CHR (median age 51.5 years, 24-67; Data Supplement, Fig S3). Thirteen patients (54.2%) were nonmolecular responders at the primary end point; only two became molecularly negative after further blinatumomab cycles. One patient relapsed 1 month after SCT, and three died of complications. The remaining 20 patients (83.3%) are alive in CHR at a median follow-up of 49 (17-66) months."
+      }
+    },
+    {
+      "id": "p85-da-second-died",
+      "cohort": "p85-da-second",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients transplanted in second complete haematological remission",
+      "endpoint": "Patients who died",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "After transplant",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 3,
+          "denominator": 6
+        }
+      ],
+      "subgroup": {
+        "definition": "patients transplanted in second complete haematological remission",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Six patients were transplanted in second CHR; three died while three are alive in second CHR at 30, 40, and 52 months, respectively, from the second CHR."
+      }
+    },
+    {
+      "id": "p85-da-second-alive",
+      "cohort": "p85-da-second",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients transplanted in second complete haematological remission",
+      "endpoint": "Patients who remained alive in second remission",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "After transplant",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 3,
+          "denominator": 6
+        }
+      ],
+      "subgroup": {
+        "definition": "patients transplanted in second complete haematological remission",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Six patients were transplanted in second CHR; three died while three are alive in second CHR at 30, 40, and 52 months, respectively, from the second CHR."
+      }
+    },
+    {
+      "id": "p85-da-mortality-first",
+      "cohort": "p85-da-first",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients transplanted in first complete haematological remission",
+      "endpoint": "Transplant-related mortality",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 12.5
+        }
+      ],
+      "assessment": "After transplant",
+      "subgroup": {
+        "definition": "patients transplanted in first complete haematological remission",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "The transplant-related mortality (TRM) in first CHR was 12.5% and 13.7% overall."
+      }
+    },
+    {
+      "id": "p85-da-mortality-all",
+      "cohort": "p85-da-sct",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients who received a transplant",
+      "endpoint": "Transplant-related mortality",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "percent": 13.7
+        }
+      ],
+      "assessment": "After transplant",
+      "subgroup": {
+        "definition": "patients who received a transplant",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "The transplant-related mortality (TRM) in first CHR was 12.5% and 13.7% overall."
+      }
+    },
+    {
+      "id": "p85-da-relapses",
+      "cohort": "all-dalba",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia",
+      "endpoint": "Relapses",
+      "endpointType": "clinical",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "events": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Overall, nine relapses occurred—four hematologic, four involving the CNS, and one nodal (Table 1)—at a median of 4.4 (1.9-25.8) months. Three patients are alive after salvage treatment and SCT."
+      }
+    },
+    {
+      "id": "p85-da-interval",
+      "cohort": "p85-da-relapsed",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients who relapsed",
+      "endpoint": "Time from complete haematological remission to relapse",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "observed",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "median": 4.4,
+          "range": {
+            "lower": 1.9,
+            "upper": 25.8
+          }
+        }
+      ],
+      "context": {
+        "text": "Age, Years | WBC (109/L)a | Type of Relapse | Fusion Type | IKZF1 | Mutation | Time From CHR to Relapse, ms | Allo-SCT | Last Follow-Up | Previously Reported in Puzzolo et al24",
+        "location": "Table 1, column headings"
+      },
+      "subgroup": {
+        "definition": "patients who relapsed",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Overall, nine relapses occurred—four hematologic, four involving the CNS, and one nodal (Table 1)—at a median of 4.4 (1.9-25.8) months. Three patients are alive after salvage treatment and SCT."
+      },
+      "endpointDefinition": "Time from complete haematological remission to relapse, among those who relapsed"
+    },
+    {
+      "id": "p85-da-blood",
+      "cohort": "p85-da-relapsed",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients who relapsed",
+      "endpoint": "Relapses that were haematological",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "At relapse",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 4,
+          "denominator": 9
+        }
+      ],
+      "subgroup": {
+        "definition": "patients who relapsed",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Overall, nine relapses occurred—four hematologic, four involving the CNS, and one nodal (Table 1)—at a median of 4.4 (1.9-25.8) months. Three patients are alive after salvage treatment and SCT."
+      }
+    },
+    {
+      "id": "p85-da-cns",
+      "cohort": "p85-da-relapsed",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients who relapsed",
+      "endpoint": "Relapses that involved the central nervous system",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "At relapse",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 4,
+          "denominator": 9
+        }
+      ],
+      "subgroup": {
+        "definition": "patients who relapsed",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Overall, nine relapses occurred—four hematologic, four involving the CNS, and one nodal (Table 1)—at a median of 4.4 (1.9-25.8) months. Three patients are alive after salvage treatment and SCT."
+      }
+    },
+    {
+      "id": "p85-da-nodal",
+      "cohort": "p85-da-relapsed",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients who relapsed",
+      "endpoint": "Relapses that involved a lymph node",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "At relapse",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 1,
+          "denominator": 9
+        }
+      ],
+      "subgroup": {
+        "definition": "patients who relapsed",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Overall, nine relapses occurred—four hematologic, four involving the CNS, and one nodal (Table 1)—at a median of 4.4 (1.9-25.8) months. Three patients are alive after salvage treatment and SCT."
+      }
+    },
+    {
+      "id": "p85-da-salvage",
+      "cohort": "p85-da-relapsed",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients who relapsed",
+      "endpoint": "Alive after salvage treatment and transplant",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "At follow-up",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 3,
+          "denominator": 9
+        }
+      ],
+      "subgroup": {
+        "definition": "patients who relapsed",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Overall, nine relapses occurred—four hematologic, four involving the CNS, and one nodal (Table 1)—at a median of 4.4 (1.9-25.8) months. Three patients are alive after salvage treatment and SCT."
+      }
+    },
+    {
+      "id": "p85-da-ikzf",
+      "cohort": "p85-da-assessed",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, relapses with evaluable diagnostic IKZF1 status",
+      "endpoint": "IKZF1plus at diagnosis among relapses",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 4,
+          "denominator": 8
+        }
+      ],
+      "subgroup": {
+        "definition": "relapses with evaluable diagnostic IKZF1 status",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "The IKZF1plus signature was present at diagnosis in four of eight evaluable cases; ABL1 mutations, tested at relapse or at a concomitant MRD increase in extra-hematologic recurrences, were found in seven patients (six T3151I and one E255K). Four patients harbored both the IKZF1plus signature and T315I mutation."
+      }
+    },
+    {
+      "id": "p85-da-abl",
+      "cohort": "p85-da-relapsed",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients who relapsed",
+      "endpoint": "ABL1 mutation at relapse or concurrent rise in residual disease",
+      "endpointType": "biomarker",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "events": 7
+        }
+      ],
+      "subgroup": {
+        "definition": "patients who relapsed",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "The IKZF1plus signature was present at diagnosis in four of eight evaluable cases; ABL1 mutations, tested at relapse or at a concomitant MRD increase in extra-hematologic recurrences, were found in seven patients (six T3151I and one E255K). Four patients harbored both the IKZF1plus signature and T315I mutation."
+      }
+    },
+    {
+      "id": "p85-da-t315i",
+      "cohort": "p85-da-mutated",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, relapses with ABL1 mutations",
+      "endpoint": "ABL1 T315I among mutation-positive relapses",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "At relapse or rising residual disease",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 6,
+          "denominator": 7
+        }
+      ],
+      "subgroup": {
+        "definition": "relapses with ABL1 mutations",
+        "basis": "observed-outcome"
+      },
+      "sourceConflict": {
+        "location": "Table 1, Mutation column (six entries)",
+        "text": "T315I",
+        "note": "The Results print T3151I in the count. Table 1 and the following sentence identify T315I."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "The IKZF1plus signature was present at diagnosis in four of eight evaluable cases; ABL1 mutations, tested at relapse or at a concomitant MRD increase in extra-hematologic recurrences, were found in seven patients (six T3151I and one E255K). Four patients harbored both the IKZF1plus signature and T315I mutation."
+      }
+    },
+    {
+      "id": "p85-da-e255k",
+      "cohort": "p85-da-mutated",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, relapses with ABL1 mutations",
+      "endpoint": "ABL1 E255K among mutation-positive relapses",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "At relapse or rising residual disease",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 1,
+          "denominator": 7
+        }
+      ],
+      "subgroup": {
+        "definition": "relapses with ABL1 mutations",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "The IKZF1plus signature was present at diagnosis in four of eight evaluable cases; ABL1 mutations, tested at relapse or at a concomitant MRD increase in extra-hematologic recurrences, were found in seven patients (six T3151I and one E255K). Four patients harbored both the IKZF1plus signature and T315I mutation."
+      }
+    },
+    {
+      "id": "p85-da-combined",
+      "cohort": "p85-da-relapsed",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients who relapsed",
+      "endpoint": "Concurrent IKZF1plus and T315I in patients with relapse",
+      "endpointType": "biomarker",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "events": 4
+        }
+      ],
+      "subgroup": {
+        "definition": "patients who relapsed",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "The IKZF1plus signature was present at diagnosis in four of eight evaluable cases; ABL1 mutations, tested at relapse or at a concomitant MRD increase in extra-hematologic recurrences, were found in seven patients (six T3151I and one E255K). Four patients harbored both the IKZF1plus signature and T315I mutation."
+      }
+    },
+    {
+      "id": "p85-da-fusion",
+      "cohort": "p85-da-fusion-type",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients classified by fusion type",
+      "endpoint": "Relapse by fusion type",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "p190",
+          "percent": 14.6
+        },
+        {
+          "group": "p210",
+          "percent": 13.6
+        }
+      ],
+      "assessment": "Long-term follow-up",
+      "subgroup": {
+        "definition": "patients classified by fusion type",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Although relapses occurred at a similar rate in p190 and p210 cases (14.6% and 13.6%), time to recurrence was shorter in p190 versus p210 cases (3.9 v 24.3 months)."
+      }
+    },
+    {
+      "id": "p85-da-fusion-time",
+      "cohort": "p85-da-relapsed",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients who relapsed",
+      "endpoint": "Time to recurrence by fusion type",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "measure": "Time to recurrence",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "p190",
+          "summary": {
+            "statistic": "observed",
+            "value": 3.9
+          }
+        },
+        {
+          "group": "p210",
+          "summary": {
+            "statistic": "observed",
+            "value": 24.3
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "patients who relapsed",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Although relapses occurred at a similar rate in p190 and p210 cases (14.6% and 13.6%), time to recurrence was shorter in p190 versus p210 cases (3.9 v 24.3 months)."
+      }
+    },
+    {
+      "id": "p85-da-deaths",
+      "cohort": "all-dalba",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia",
+      "endpoint": "Deaths in first complete haematological remission",
+      "endpointType": "clinical",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "events": 5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Five deaths occurred in first CHR (one pneumonia during induction, one endocarditis in a mechanical aortic valve carrier, and three after SCT). Toxicity is reported in the Data Supplement (Table S2)."
+      }
+    },
+    {
+      "id": "p85-da-death-pneumonia",
+      "cohort": "p85-da-deceased",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients who died in first complete remission",
+      "endpoint": "Deaths from pneumonia during induction",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "In first complete remission",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 1,
+          "denominator": 5
+        }
+      ],
+      "subgroup": {
+        "definition": "patients who died in first complete remission",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Five deaths occurred in first CHR (one pneumonia during induction, one endocarditis in a mechanical aortic valve carrier, and three after SCT). Toxicity is reported in the Data Supplement (Table S2)."
+      }
+    },
+    {
+      "id": "p85-da-death-endocarditis",
+      "cohort": "p85-da-deceased",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients who died in first complete remission",
+      "endpoint": "Deaths from endocarditis",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "In first complete remission",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 1,
+          "denominator": 5
+        }
+      ],
+      "subgroup": {
+        "definition": "patients who died in first complete remission",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Five deaths occurred in first CHR (one pneumonia during induction, one endocarditis in a mechanical aortic valve carrier, and three after SCT). Toxicity is reported in the Data Supplement (Table S2)."
+      }
+    },
+    {
+      "id": "p85-da-death-transplant",
+      "cohort": "p85-da-deceased",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia, patients who died in first complete remission",
+      "endpoint": "Deaths after transplant",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "In first complete remission",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "numerator": 3,
+          "denominator": 5
+        }
+      ],
+      "subgroup": {
+        "definition": "patients who died in first complete remission",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Results",
+        "text": "Five deaths occurred in first CHR (one pneumonia during induction, one endocarditis in a mechanical aortic valve carrier, and three after SCT). Toxicity is reported in the Data Supplement (Table S2)."
+      }
+    },
+    {
+      "id": "p85-da-switch",
+      "cohort": "all-dalba",
+      "population": "D-ALBA, adults with newly diagnosed Philadelphia-positive acute lymphoblastic leukaemia",
+      "endpoint": "Discontinuation of the original tyrosine kinase inhibitor for a switch",
+      "endpointType": "safety",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Dasatinib followed by blinatumomab",
+          "events": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10927329/",
+        "location": "Discussion",
+        "text": "The treatment was also well tolerated in the long-term follow-up, with only six patients requiring a TKI switch: Pleural effusion was the most common adverse events."
+      }
+    }
+  ]
+}

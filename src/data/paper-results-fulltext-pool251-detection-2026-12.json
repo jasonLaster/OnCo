@@ -1,0 +1,1348 @@
+{
+ "33506766": [
+  {
+   "id": "p251-ccga-spec",
+   "cohort": "p251-ccga-controls",
+   "kind": "reported-percentage",
+   "endpoint": "Specificity of the methylation test",
+   "endpointType": "clinical",
+   "population": "CCGA and STRIVE participants without cancer",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Cross-validated training",
+     "percent": 99.8,
+     "confidenceInterval": {
+      "lower": 99.4,
+      "upper": 99.9,
+      "levelPercent": 95
+     },
+     "denominator": 1521
+    },
+    {
+     "group": "Independent validation",
+     "percent": 99.3,
+     "confidenceInterval": {
+      "lower": 98.3,
+      "upper": 99.8,
+      "levelPercent": 95
+     },
+     "denominator": 610
+    }
+   ],
+   "assessment": "At the study blood draw",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.095,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "The classifier achieved consistently high specificity between the cross-validated training and independent validation sets [99.8% (95% CI: 99.4% to 99.9%) versus 99.3% (95% CI: 98.3% to 99.8%), respectively; P = 0.095]"
+   },
+   "context": {
+    "location": "Results",
+    "text": "A total of 4316 participants [training: 3052 (1531 cancer: stage I: 28%; stage II: 25%; stage III: 20%; stage IV: 24%; missing/not expected: 3%; 1521 non-cancer); validation: 1264 (654 cancer: stage I: 28%; stage II: 25%; stage III: 21%; stage IV: 23%; missing/not expected: 3%; 610 non-cancer)] were analyzable and included in the primary analysis population"
+   }
+  },
+  {
+   "id": "p251-ccga-fpr",
+   "cohort": "p251-ccga-validation-controls",
+   "kind": "reported-percentage",
+   "endpoint": "False-positive rate by control source",
+   "endpointType": "clinical",
+   "population": "CCGA and STRIVE participants without cancer in independent validation",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "CCGA",
+     "percent": 0.7,
+     "confidenceInterval": {
+      "lower": 0.1,
+      "upper": 2.6,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "STRIVE",
+     "percent": 0.6,
+     "confidenceInterval": {
+      "lower": 0.1,
+      "upper": 2.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "assessment": "At classification of the validation blood sample",
+   "hypothesisTest": {
+    "pValue": 0.83,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "The FPR in the validation set was similar for the CCGA and STRIVE non-cancer samples [0.7% (95% CI: 0.1% to 2.6%) versus 0.6% (95% CI: 0.1% to 2.1%), respectively; P = 0.830]"
+   }
+  },
+  {
+   "id": "p251-ccga-all-iii",
+   "cohort": "p251-ccga-all-iii",
+   "kind": "reported-percentage",
+   "endpoint": "Sensitivity of the methylation test",
+   "endpointType": "clinical",
+   "population": "CCGA participants with untreated cancer, Stages I to III, all cancer types",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Cross-validated training",
+     "percent": 44.2,
+     "confidenceInterval": {
+      "lower": 41.3,
+      "upper": 47.2,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Independent validation",
+     "percent": 43.9,
+     "confidenceInterval": {
+      "lower": 39.4,
+      "upper": 48.5,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "assessment": "At the study blood draw, before cancer treatment",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 1,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "Stages I to III, all cancer types",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "In all cancers, stage I–III sensitivity was 44.2% (95% CI: 41.3% to 47.2%) versus 43.9% (95% CI: 39.4% to 48.5%) (P = 1.000)"
+   }
+  },
+  {
+   "id": "p251-ccga-selected-iii",
+   "cohort": "p251-ccga-selected-iii",
+   "kind": "reported-percentage",
+   "endpoint": "Sensitivity of the methylation test",
+   "endpointType": "clinical",
+   "population": "CCGA participants with untreated cancer, Stages I to III, prespecified high-signal types",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Cross-validated training",
+     "percent": 69.8,
+     "confidenceInterval": {
+      "lower": 65.6,
+      "upper": 73.7,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Independent validation",
+     "percent": 67.3,
+     "confidenceInterval": {
+      "lower": 60.7,
+      "upper": 73.3,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "assessment": "At the study blood draw, before cancer treatment",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.988,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "Stages I to III, prespecified high-signal types",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "For the pre-specified set of 12 high-signal cancers, stage I–III sensitivity was 69.8% (95% CI: 65.6% to 73.7%) versus 67.3% (95% CI: 60.7% to 73.3%), respectively (P = 0.988)"
+   }
+  },
+  {
+   "id": "p251-ccga-all-iv",
+   "cohort": "p251-ccga-all-iv",
+   "kind": "reported-percentage",
+   "endpoint": "Sensitivity of the methylation test",
+   "endpointType": "clinical",
+   "population": "CCGA participants with untreated cancer, Stages I to IV, all cancer types",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Cross-validated training",
+     "percent": 55.2,
+     "confidenceInterval": {
+      "lower": 52.7,
+      "upper": 57.7,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Independent validation",
+     "percent": 54.9,
+     "confidenceInterval": {
+      "lower": 51,
+      "upper": 58.8,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "assessment": "At the study blood draw, before cancer treatment",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.897,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "Stages I to IV, all cancer types",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "Similarly, stage I–IV sensitivity across all cancer types was 55.2% (95% CI: 52.7% to 57.7%) versus 54.9% (95% CI: 51.0% to 58.8%), respectively (P = 0.897)"
+   }
+  },
+  {
+   "id": "p251-ccga-selected-iv",
+   "cohort": "p251-ccga-selected-iv",
+   "kind": "reported-percentage",
+   "endpoint": "Sensitivity of the methylation test",
+   "endpointType": "clinical",
+   "population": "CCGA participants with untreated cancer, Stages I to IV, prespecified high-signal types",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Cross-validated training",
+     "percent": 77.9,
+     "confidenceInterval": {
+      "lower": 75,
+      "upper": 80.7,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Independent validation",
+     "percent": 76.4,
+     "confidenceInterval": {
+      "lower": 71.6,
+      "upper": 80.7,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "assessment": "At the study blood draw, before cancer treatment",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.573,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "Stages I to IV, prespecified high-signal types",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "Similarly, stage I–IV sensitivity across all cancer types was 55.2% (95% CI: 52.7% to 57.7%) versus 54.9% (95% CI: 51.0% to 58.8%), respectively (P = 0.897), and in the pre-specified cancers was 77.9% (95% CI: 75.0% to 80.7%) versus 76.4% (95% CI: 71.6% to 80.7%), respectively (P = 0.573)"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted methylation in plasma cell-free DNA before treatment",
+   "referenceStandard": "Clinical cancer diagnosis and stage",
+   "population": "CCGA independent validation, All cancer types, stage I",
+   "subgroup": {
+    "definition": "All cancer types, stage I",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer in independent validation"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 18,
+     "confidenceInterval": {
+      "lower": 13,
+      "upper": 25,
+      "levelPercent": 95
+     },
+     "denominator": 185
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "Among all cancer types, sensitivity was 18% (95% CI: 13% to 25%) in stage I (n = 185), 43% (95% CI: 35% to 51%) in stage II (n = 166), 81% (95% CI: 73% to 87%) in stage III (n = 134), and 93% (95% CI: 87% to 96%) in stage IV (n = 148)."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted methylation in plasma cell-free DNA before treatment",
+   "referenceStandard": "Clinical cancer diagnosis and stage",
+   "population": "CCGA independent validation, All cancer types, stage II",
+   "subgroup": {
+    "definition": "All cancer types, stage II",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer in independent validation"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 43,
+     "confidenceInterval": {
+      "lower": 35,
+      "upper": 51,
+      "levelPercent": 95
+     },
+     "denominator": 166
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "Among all cancer types, sensitivity was 18% (95% CI: 13% to 25%) in stage I (n = 185), 43% (95% CI: 35% to 51%) in stage II (n = 166), 81% (95% CI: 73% to 87%) in stage III (n = 134), and 93% (95% CI: 87% to 96%) in stage IV (n = 148)."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted methylation in plasma cell-free DNA before treatment",
+   "referenceStandard": "Clinical cancer diagnosis and stage",
+   "population": "CCGA independent validation, All cancer types, stage III",
+   "subgroup": {
+    "definition": "All cancer types, stage III",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer in independent validation"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 81,
+     "confidenceInterval": {
+      "lower": 73,
+      "upper": 87,
+      "levelPercent": 95
+     },
+     "denominator": 134
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "Among all cancer types, sensitivity was 18% (95% CI: 13% to 25%) in stage I (n = 185), 43% (95% CI: 35% to 51%) in stage II (n = 166), 81% (95% CI: 73% to 87%) in stage III (n = 134), and 93% (95% CI: 87% to 96%) in stage IV (n = 148)."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted methylation in plasma cell-free DNA before treatment",
+   "referenceStandard": "Clinical cancer diagnosis and stage",
+   "population": "CCGA independent validation, All cancer types, stage IV",
+   "subgroup": {
+    "definition": "All cancer types, stage IV",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer in independent validation"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 93,
+     "confidenceInterval": {
+      "lower": 87,
+      "upper": 96,
+      "levelPercent": 95
+     },
+     "denominator": 148
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "Among all cancer types, sensitivity was 18% (95% CI: 13% to 25%) in stage I (n = 185), 43% (95% CI: 35% to 51%) in stage II (n = 166), 81% (95% CI: 73% to 87%) in stage III (n = 134), and 93% (95% CI: 87% to 96%) in stage IV (n = 148)."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted methylation in plasma cell-free DNA before treatment",
+   "referenceStandard": "Clinical cancer diagnosis and stage",
+   "population": "CCGA independent validation, Prespecified high-signal types, stage I",
+   "subgroup": {
+    "definition": "Prespecified high-signal types, stage I",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer in independent validation"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 39,
+     "confidenceInterval": {
+      "lower": 27,
+      "upper": 52,
+      "levelPercent": 95
+     },
+     "denominator": 62
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "In validation, sensitivity in pre-specified cancer types was 39% (95% CI: 27% to 52%) in stage I (n = 62), 69% (95% CI: 56% to 80%) in stage II (n = 62), 83% (95% CI: 75% to 90%) in stage III (n = 102), and 92% (95% CI: 86% to 96%) in stage IV (n = 130)."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted methylation in plasma cell-free DNA before treatment",
+   "referenceStandard": "Clinical cancer diagnosis and stage",
+   "population": "CCGA independent validation, Prespecified high-signal types, stage II",
+   "subgroup": {
+    "definition": "Prespecified high-signal types, stage II",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer in independent validation"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 69,
+     "confidenceInterval": {
+      "lower": 56,
+      "upper": 80,
+      "levelPercent": 95
+     },
+     "denominator": 62
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "In validation, sensitivity in pre-specified cancer types was 39% (95% CI: 27% to 52%) in stage I (n = 62), 69% (95% CI: 56% to 80%) in stage II (n = 62), 83% (95% CI: 75% to 90%) in stage III (n = 102), and 92% (95% CI: 86% to 96%) in stage IV (n = 130)."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted methylation in plasma cell-free DNA before treatment",
+   "referenceStandard": "Clinical cancer diagnosis and stage",
+   "population": "CCGA independent validation, Prespecified high-signal types, stage III",
+   "subgroup": {
+    "definition": "Prespecified high-signal types, stage III",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer in independent validation"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 83,
+     "confidenceInterval": {
+      "lower": 75,
+      "upper": 90,
+      "levelPercent": 95
+     },
+     "denominator": 102
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "In validation, sensitivity in pre-specified cancer types was 39% (95% CI: 27% to 52%) in stage I (n = 62), 69% (95% CI: 56% to 80%) in stage II (n = 62), 83% (95% CI: 75% to 90%) in stage III (n = 102), and 92% (95% CI: 86% to 96%) in stage IV (n = 130)."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted methylation in plasma cell-free DNA before treatment",
+   "referenceStandard": "Clinical cancer diagnosis and stage",
+   "population": "CCGA independent validation, Prespecified high-signal types, stage IV",
+   "subgroup": {
+    "definition": "Prespecified high-signal types, stage IV",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer in independent validation"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 92,
+     "confidenceInterval": {
+      "lower": 86,
+      "upper": 96,
+      "levelPercent": 95
+     },
+     "denominator": 130
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "In validation, sensitivity in pre-specified cancer types was 39% (95% CI: 27% to 52%) in stage I (n = 62), 69% (95% CI: 56% to 80%) in stage II (n = 62), 83% (95% CI: 75% to 90%) in stage III (n = 102), and 92% (95% CI: 86% to 96%) in stage IV (n = 130)."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted methylation in plasma cell-free DNA before treatment",
+   "referenceStandard": "Clinical cancer diagnosis and stage",
+   "population": "CCGA independent validation, Pancreatic cancer, stage I",
+   "subgroup": {
+    "definition": "Pancreatic cancer, stage I",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer in independent validation"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 63,
+     "confidenceInterval": {
+      "lower": 24,
+      "upper": 91,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "for example in pancreatic cancer sensitivity was 63% (95% CI: 24% to 91%) in stage I, 83% (95% CI: 36% to 100%) in stage II, 75% (95% CI: 35% to 97%) in stage III, and 100% (80% to 100%) in stage IV."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted methylation in plasma cell-free DNA before treatment",
+   "referenceStandard": "Clinical cancer diagnosis and stage",
+   "population": "CCGA independent validation, Pancreatic cancer, stage II",
+   "subgroup": {
+    "definition": "Pancreatic cancer, stage II",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer in independent validation"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 83,
+     "confidenceInterval": {
+      "lower": 36,
+      "upper": 100,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "for example in pancreatic cancer sensitivity was 63% (95% CI: 24% to 91%) in stage I, 83% (95% CI: 36% to 100%) in stage II, 75% (95% CI: 35% to 97%) in stage III, and 100% (80% to 100%) in stage IV."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted methylation in plasma cell-free DNA before treatment",
+   "referenceStandard": "Clinical cancer diagnosis and stage",
+   "population": "CCGA independent validation, Pancreatic cancer, stage III",
+   "subgroup": {
+    "definition": "Pancreatic cancer, stage III",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer in independent validation"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 75,
+     "confidenceInterval": {
+      "lower": 35,
+      "upper": 97,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "for example in pancreatic cancer sensitivity was 63% (95% CI: 24% to 91%) in stage I, 83% (95% CI: 36% to 100%) in stage II, 75% (95% CI: 35% to 97%) in stage III, and 100% (80% to 100%) in stage IV."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Targeted methylation in plasma cell-free DNA before treatment",
+   "referenceStandard": "Clinical cancer diagnosis and stage",
+   "population": "CCGA independent validation, Pancreatic cancer, stage IV",
+   "subgroup": {
+    "definition": "Pancreatic cancer, stage IV",
+    "basis": "measured-characteristic",
+    "containedIn": "CCGA participants with untreated cancer in independent validation"
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 100,
+     "confidenceInterval": {
+      "lower": 80,
+      "upper": 100,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "for example in pancreatic cancer sensitivity was 63% (95% CI: 24% to 91%) in stage I, 83% (95% CI: 36% to 100%) in stage II, 75% (95% CI: 35% to 97%) in stage III, and 100% (80% to 100%) in stage IV."
+   }
+  },
+  {
+   "id": "p251-ccga-site-sensitivity",
+   "cohort": "p251-ccga-site-sensitivity",
+   "kind": "reported-percentage",
+   "endpoint": "Sensitivity after changing which sites contributed to training",
+   "endpointType": "clinical",
+   "population": "Cancer samples in the CCGA site balancing analysis",
+   "groupBasis": "repeated-measurement",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Sites included in training",
+     "percent": 53.6,
+     "confidenceInterval": {
+      "lower": 51.8,
+      "upper": 55.4,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Sites omitted from training",
+     "percent": 50,
+     "confidenceInterval": {
+      "lower": 48.2,
+      "upper": 51.8,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "assessment": "Reanalysis of the same study samples with sites held out of training",
+   "analysis": "post-hoc",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "A limited shift in sensitivity consistent with variability in the training set was observed when omitting those sites from training [sensitivity for included versus excluded sites: 53.6% (95% CI: 51.8% to 55.4%) versus 50.0% (95% CI: 48.2% to 51.8%), respectively]"
+   },
+   "context": {
+    "location": "Results",
+    "text": "To ensure consistent performance in centers that did not contribute to training and to ensure that single sites did not over-contribute, a post hoc site balancing analysis interrogated performance in a subset of centers dropped from the analysis"
+   }
+  },
+  {
+   "id": "p251-ccga-site-fpr",
+   "cohort": "p251-ccga-site-fpr",
+   "kind": "reported-percentage",
+   "endpoint": "False-positive rate after changing which sites contributed to training",
+   "endpointType": "clinical",
+   "population": "Non-cancer samples in the CCGA site balancing analysis",
+   "groupBasis": "repeated-measurement",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Sites included in training",
+     "percent": 0.5,
+     "confidenceInterval": {
+      "lower": 0.2,
+      "upper": 1,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Sites omitted from training",
+     "percent": 0.4,
+     "confidenceInterval": {
+      "lower": 0.2,
+      "upper": 0.8,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "assessment": "Reanalysis of the same study samples with sites held out of training",
+   "analysis": "post-hoc",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "specificity was also within the expected range of variation [FPR of 0.5% (95% CI: 0.2% to 1%) versus 0.4% (95% CI: 0.2% to 0.8%), respectively]"
+   },
+   "context": {
+    "location": "Results",
+    "text": "To ensure consistent performance in centers that did not contribute to training and to ensure that single sites did not over-contribute, a post hoc site balancing analysis interrogated performance in a subset of centers dropped from the analysis"
+   }
+  },
+  {
+   "id": "p251-ccga-prediction",
+   "cohort": "p251-ccga-prediction",
+   "kind": "observed-proportion",
+   "endpoint": "Tissue of origin predicted",
+   "endpointType": "clinical",
+   "population": "CCGA independent validation, samples with a cancer-like signal",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Samples with a cancer-like signal",
+     "numerator": 344,
+     "denominator": 359
+    }
+   ],
+   "analysis": "primary",
+   "assessment": "At classification of the pretreatment plasma sample",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "A pre-specified analysis of TOO accuracy (the fraction of all TOO predictions that were correct) found that TOO was predicted in 96% (344/359) of samples with a cancer-like signal in the validation set; among these, accuracy was 93% (321/344)."
+   }
+  },
+  {
+   "id": "p251-ccga-accuracy",
+   "cohort": "p251-ccga-accuracy",
+   "kind": "observed-proportion",
+   "endpoint": "Correct tissue of origin",
+   "endpointType": "clinical",
+   "population": "CCGA independent validation, samples with a tissue prediction",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Samples with a tissue prediction",
+     "numerator": 321,
+     "denominator": 344
+    }
+   ],
+   "analysis": "primary",
+   "assessment": "At classification of the pretreatment plasma sample",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274402/",
+    "location": "Results",
+    "text": "A pre-specified analysis of TOO accuracy (the fraction of all TOO predictions that were correct) found that TOO was predicted in 96% (344/359) of samples with a cancer-like signal in the validation set; among these, accuracy was 93% (321/344)."
+   }
+  }
+ ],
+ "25426837": [
+  {
+   "id": "p251-chip-detected",
+   "cohort": "p251-chip-all",
+   "kind": "observed-proportion",
+   "endpoint": "At least one candidate somatic mutation in blood cells",
+   "endpointType": "clinical",
+   "population": "Participants selected without regard to blood disorders",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "All participants",
+     "numerator": 746,
+     "denominator": 17182
+    }
+   ],
+   "assessment": "At blood collection for exome sequencing",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, identification of candidate somatic mutations",
+    "text": "we identified a total of 805 candidate somatic variants (hereafter referred to as mutations) in 73 genes from 746 persons"
+   },
+   "context": {
+    "location": "Results, identification of candidate somatic mutations",
+    "text": "we analyzed whole-exome sequencing data from DNA in the peripheral-blood cells of 17,182 persons who were selected without regard to hematologic characteristics."
+   }
+  },
+  {
+   "id": "p251-chip-single",
+   "cohort": "p251-chip-carriers",
+   "kind": "observed-proportion",
+   "endpoint": "Only one mutation detected in the genes examined",
+   "endpointType": "clinical",
+   "population": "Participants with detectable mutations",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Mutation carriers",
+     "numerator": 693,
+     "denominator": 746
+    }
+   ],
+   "assessment": "At blood collection for exome sequencing",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, increase in the frequency of clonal somatic mutations with age",
+    "text": "693 of 746 persons with a detectable mutation had only one mutation in the set of genes we examined"
+   }
+  },
+  {
+   "id": "p251-chip-age",
+   "cohort": "p251-chip-older",
+   "kind": "reported-percentage",
+   "endpoint": "Prevalence of detectable somatic mutations in blood cells",
+   "endpointType": "clinical",
+   "population": "Participants aged 60 years or older",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "60 to 69 years",
+     "percent": 5.6,
+     "confidenceInterval": {
+      "lower": 5,
+      "upper": 6.3,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "70 to 79 years",
+     "percent": 9.5,
+     "confidenceInterval": {
+      "lower": 8.4,
+      "upper": 10.8,
+      "levelPercent": 95
+     },
+     "numerator": 219,
+     "denominator": 2300
+    },
+    {
+     "group": "80 to 89 years",
+     "percent": 11.7,
+     "confidenceInterval": {
+      "lower": 8.6,
+      "upper": 15.7,
+      "levelPercent": 95
+     },
+     "numerator": 37,
+     "denominator": 317
+    },
+    {
+     "group": "90 years or older",
+     "percent": 18.4,
+     "confidenceInterval": {
+      "lower": 12.1,
+      "upper": 27,
+      "levelPercent": 95
+     },
+     "numerator": 19,
+     "denominator": 103
+    }
+   ],
+   "assessment": "At blood collection for exome sequencing",
+   "subgroup": {
+    "definition": "Age at blood collection of at least 60 years",
+    "basis": "measured-characteristic",
+    "containedIn": "Participants selected without regard to blood disorders"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, increase in the frequency of clonal somatic mutations with age",
+    "text": "Mutations in genes implicated in hematologic cancers were found in 5.6% (95% confidence interval [CI], 5.0 to 6.3) of persons 60 to 69 years of age, 9.5% (95% CI, 8.4 to 10.8) of persons 70 to 79 years of age (219 of 2300 persons), 11.7% (95% CI, 8.6 to 15.7) of persons 80 to 89 years of age (37 of 317), and 18.4% (95% CI, 12.1 to 27.0) of persons 90 years of age or older (19 of 103)."
+   }
+  },
+  {
+   "id": "p251-chip-new",
+   "cohort": "p251-chip-repeat",
+   "kind": "observed-proportion",
+   "endpoint": "New mutations detected",
+   "endpointType": "clinical",
+   "population": "Carriers with a second blood sample",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Repeat sequencing",
+     "numerator": 2,
+     "denominator": 13
+    }
+   ],
+   "assessment": "At repeat sampling 4 to 8 years after initial DNA collection",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, persistence of somatic mutations over time",
+    "text": "new mutations were detected in 2 persons."
+   },
+   "context": {
+    "location": "Results, persistence of somatic mutations over time",
+    "text": "Blood-cell DNA obtained 4 to 8 years after the initial DNA collection was available for targeted sequencing in 13 persons with 17 somatic mutations (4 persons had 2 mutations)."
+   }
+  },
+  {
+   "id": "p251-chip-cancer",
+   "cohort": "p251-chip-cancer-carriers",
+   "kind": "observed-proportion",
+   "endpoint": "Subsequent haematological cancer",
+   "endpointType": "clinical",
+   "population": "Jackson Heart Study and Multiethnic Cohort participants with cancer follow-up after DNA collection and a detectable mutation",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Carriers at blood collection",
+     "numerator": 5,
+     "denominator": 134
+    }
+   ],
+   "assessment": "During follow-up after DNA collection",
+   "followUp": {
+    "statistic": "median",
+    "value": 95,
+    "unit": "months"
+   },
+   "timeOrigin": "sample-collection",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, association of somatic mutations with the risk of hematologic cancer",
+    "text": "Together, these comprised 3342 persons, including 134 (4.0%) in whom we detected somatic mutations in the blood. In a median follow-up period of 95 months, 16 hematologic cancers were reported, of which 5 (31%) were in the group that had detectable mutations"
+   }
+  },
+  {
+   "id": "p251-chip-sex",
+   "cohort": "p251-chip-older",
+   "kind": "relative-effect",
+   "endpoint": "Detectable somatic mutation in blood cells at sampling",
+   "endpointType": "clinical",
+   "population": "Participants aged 60 years or older",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "measure": "odds-ratio",
+   "group": "Men",
+   "referenceGroup": "Women",
+   "estimate": 1.3,
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "relation": "equal",
+    "test": "Logistic regression"
+   },
+   "confidenceInterval": {
+    "lower": 1.1,
+    "upper": 1.5,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, risk factors associated with somatic mutation",
+    "text": "In our study, among persons 60 years of age or older, men had an increased likelihood of having a detectable mutation as compared with women (odds ratio, 1.3; 95% CI, 1.1 to 1.5; P = 0.005 by logistic regression)."
+   }
+  },
+  {
+   "id": "p251-chip-cancer-hr",
+   "cohort": "p251-chip-cancer",
+   "kind": "relative-effect",
+   "endpoint": "Subsequent haematological cancer",
+   "endpointType": "clinical",
+   "population": "Jackson Heart Study and Multiethnic Cohort participants with cancer follow-up after DNA collection",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "measure": "hazard-ratio",
+   "group": "Detectable mutation",
+   "referenceGroup": "No detectable mutation",
+   "estimate": 11.1,
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Fixed-effects meta-analysis adjusted for age, sex and type 2 diabetes"
+   },
+   "confidenceInterval": {
+    "lower": 3.9,
+    "upper": 32.6,
+    "levelPercent": 95
+   },
+   "timeOrigin": "sample-collection",
+   "followUp": {
+    "statistic": "median",
+    "value": 95,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, association of somatic mutations with the risk of hematologic cancer",
+    "text": "In a fixed-effects meta-analysis of the two cohorts adjusted for age, sex, and status with respect to type 2 diabetes, hematologic cancers were more common by a factor of 11.1 (95% CI, 3.9 to 32.6) in persons with a detectable mutation (P<0.001)."
+   },
+   "context": {
+    "location": "Results, association of somatic mutations with the risk of hematologic cancer",
+    "text": "Of the cohorts that contributed data to the study, two (the Jackson Heart Study cohort and the Multiethnic Cohort) had longitudinal follow-up information on cancer that was diagnosed after DNA collection. Together, these comprised 3342 persons, including 134 (4.0%) in whom we detected somatic mutations in the blood. In a median follow-up period of 95 months, 16 hematologic cancers were reported, of which 5 (31%) were in the group that had detectable mutations"
+   }
+  },
+  {
+   "id": "p251-chip-large-clone",
+   "cohort": "p251-chip-cancer",
+   "kind": "relative-effect",
+   "endpoint": "Subsequent haematological cancer",
+   "endpointType": "clinical",
+   "population": "Jackson Heart Study and Multiethnic Cohort participants with cancer follow-up after DNA collection",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "measure": "hazard-ratio",
+   "group": "Variant allele fraction of 0.10 or greater",
+   "referenceGroup": "Study reference for the large-clone analysis",
+   "estimate": 49,
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "confidenceInterval": {
+    "lower": 21,
+    "upper": 120,
+    "levelPercent": 95
+   },
+   "timeOrigin": "sample-collection",
+   "followUp": {
+    "statistic": "median",
+    "value": 95,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, association of somatic mutations with the risk of hematologic cancer",
+    "text": "Among persons with a variant allele fraction of 0.10 or greater (indicating a higher proportion of cells in the blood carrying the mutation), the risk of a hematologic cancer was increased by a factor of nearly 50 (hazard ratio, 49; 95% CI, 21 to 120; P<0.001)"
+   },
+   "context": {
+    "location": "Results, association of somatic mutations with the risk of hematologic cancer",
+    "text": "Of the cohorts that contributed data to the study, two (the Jackson Heart Study cohort and the Multiethnic Cohort) had longitudinal follow-up information on cancer that was diagnosed after DNA collection. Together, these comprised 3342 persons, including 134 (4.0%) in whom we detected somatic mutations in the blood. In a median follow-up period of 95 months, 16 hematologic cancers were reported, of which 5 (31%) were in the group that had detectable mutations"
+   }
+  },
+  {
+   "id": "p251-chip-fraction",
+   "cohort": "p251-chip-cancer-carriers",
+   "kind": "continuous-summary",
+   "endpoint": "Variant allele fraction at DNA collection",
+   "endpointType": "clinical",
+   "population": "Jackson Heart Study and Multiethnic Cohort participants with cancer follow-up after DNA collection and a detectable mutation",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Subsequent haematological cancer",
+     "summary": {
+      "statistic": "mean",
+      "value": 25.2
+     }
+    },
+    {
+     "group": "No subsequent haematological cancer",
+     "summary": {
+      "statistic": "mean",
+      "value": 12
+     }
+    }
+   ],
+   "measure": "Variant allele fraction",
+   "measureUnit": "percent",
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal",
+    "test": "Wilcoxon rank-sum test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, association of somatic mutations with the risk of hematologic cancer",
+    "text": "the mean variant allele fraction at the time the blood sample was obtained was significantly higher among persons with a mutation who subsequently had a hematologic cancer than among those who did not subsequently have a hematologic cancer (25.2% vs. 12.0%, P = 0.002 by Wilcoxon rank-sum test)"
+   },
+   "context": {
+    "location": "Results, association of somatic mutations with the risk of hematologic cancer",
+    "text": "Together, these comprised 3342 persons, including 134 (4.0%) in whom we detected somatic mutations in the blood. In a median follow-up period of 95 months, 16 hematologic cancers were reported, of which 5 (31%) were in the group that had detectable mutations"
+   }
+  },
+  {
+   "id": "p251-chip-annual-carriers",
+   "cohort": "p251-chip-cancer-carriers",
+   "kind": "reported-percentage",
+   "endpoint": "Approximate annual risk of haematological cancer",
+   "endpointType": "clinical",
+   "population": "Jackson Heart Study and Multiethnic Cohort participants with cancer follow-up after DNA collection, all carriers",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "All carriers",
+     "percent": 0.5
+    }
+   ],
+   "assessment": "Approximate risk per year after DNA collection as estimated by the authors",
+   "timeOrigin": "sample-collection",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, association of somatic mutations with the risk of hematologic cancer",
+    "text": "This translates to a risk of hematologic cancer of approximately 0.5% per year overall and approximately 1% per year among persons with a variant allele fraction greater than 0.10."
+   },
+   "context": {
+    "location": "Results, association of somatic mutations with the risk of hematologic cancer",
+    "text": "Of the cohorts that contributed data to the study, two (the Jackson Heart Study cohort and the Multiethnic Cohort) had longitudinal follow-up information on cancer that was diagnosed after DNA collection. Together, these comprised 3342 persons, including 134 (4.0%) in whom we detected somatic mutations in the blood. In a median follow-up period of 95 months, 16 hematologic cancers were reported, of which 5 (31%) were in the group that had detectable mutations"
+   }
+  },
+  {
+   "id": "p251-chip-annual-higher-fraction",
+   "cohort": "p251-chip-cancer-higher-fraction",
+   "kind": "reported-percentage",
+   "endpoint": "Approximate annual risk of haematological cancer",
+   "endpointType": "clinical",
+   "population": "Jackson Heart Study and Multiethnic Cohort participants with cancer follow-up after DNA collection, variant allele fraction greater than 0.10",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "groups": [
+    {
+     "group": "Variant allele fraction greater than 0.10",
+     "percent": 1
+    }
+   ],
+   "assessment": "Approximate risk per year after DNA collection as estimated by the authors",
+   "timeOrigin": "sample-collection",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, association of somatic mutations with the risk of hematologic cancer",
+    "text": "This translates to a risk of hematologic cancer of approximately 0.5% per year overall and approximately 1% per year among persons with a variant allele fraction greater than 0.10."
+   },
+   "context": {
+    "location": "Results, association of somatic mutations with the risk of hematologic cancer",
+    "text": "Of the cohorts that contributed data to the study, two (the Jackson Heart Study cohort and the Multiethnic Cohort) had longitudinal follow-up information on cancer that was diagnosed after DNA collection. Together, these comprised 3342 persons, including 134 (4.0%) in whom we detected somatic mutations in the blood. In a median follow-up period of 95 months, 16 hematologic cancers were reported, of which 5 (31%) were in the group that had detectable mutations"
+   }
+  },
+  {
+   "id": "p251-chip-cytopenias",
+   "cohort": "p251-chip-counts",
+   "kind": "relative-effect",
+   "endpoint": "Detectable somatic mutation at blood count assessment",
+   "endpointType": "clinical",
+   "population": "Participants with blood counts available",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "measure": "odds-ratio",
+   "group": "Multiple cytopenias",
+   "referenceGroup": "Without multiple cytopenias",
+   "estimate": 3,
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal",
+    "test": "Fisher's exact test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, blood-cell indexes of persons with somatic mutations",
+    "text": "A small fraction of participants had multiple cytopenias, and these persons were more likely than those without multiple cytopenias to have mutations (odds ratio, 3.0; P = 0.04 by Fisher's exact test)."
+   },
+   "context": {
+    "location": "Results, blood-cell indexes of persons with somatic mutations",
+    "text": "Data on blood counts were available for 3107 persons from five cohorts (the Jackson Heart Study cohort, controls without diabetes from the Longevity Genes Project, the Botnia Study cohort, the Siblings in Malmö cohort, and the Helsinki Siblings with Diabetes cohort), including 139 persons with a detectable mutation."
+   }
+  },
+  {
+   "id": "p251-chip-death",
+   "cohort": "p251-chip-survival",
+   "kind": "relative-effect",
+   "endpoint": "All-cause mortality",
+   "endpointType": "clinical",
+   "population": "Participants with survival data across seven cohorts",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "measure": "hazard-ratio",
+   "group": "Detectable mutation",
+   "referenceGroup": "No detectable mutation",
+   "estimate": 1.4,
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal",
+    "test": "Fixed-effects meta-analysis of cohort Cox models"
+   },
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 96,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, association of somatic mutations with overall survival",
+    "text": "In a model adjusted for age, sex, and status with respect to type 2 diabetes, carrying a mutation was associated with increased all-cause mortality (hazard ratio, 1.4; P = 0.02 by fixed-effects meta-analysis with beta coefficients derived from Cox proportional-hazards models for individual cohorts)"
+   },
+   "context": {
+    "location": "Results, association of somatic mutations with overall survival",
+    "text": "We next assessed whether the presence of a somatic mutation had an effect on overall survival, on the basis of available data from 5132 persons in seven cohorts (Fig. 4) with a median follow-up period of 96 months."
+   }
+  },
+  {
+   "id": "p251-chip-death-older",
+   "cohort": "p251-chip-survival-older",
+   "kind": "comparison-test",
+   "endpoint": "All-cause mortality",
+   "endpointType": "clinical",
+   "population": "Participants aged 70 years or older with survival data",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "groups": [
+    "Detectable mutation",
+    "No detectable mutation"
+   ],
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Rank-sum test"
+   },
+   "subgroup": {
+    "definition": "Age 70 years or older",
+    "basis": "measured-characteristic",
+    "containedIn": "Participants with survival data"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, association of somatic mutations with overall survival",
+    "text": "A Kaplan–Meier survival analysis of data from participants who were 70 years of age or older showed an increased risk of death among those with a mutation (P<0.001 by rank-sum test)"
+   }
+  },
+  {
+   "id": "p251-chip-rdw",
+   "cohort": "p251-chip-rdw",
+   "kind": "relative-effect",
+   "endpoint": "All-cause mortality",
+   "endpointType": "clinical",
+   "population": "Participants with red-cell distribution width available in two cohorts",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "measure": "hazard-ratio",
+   "group": "Mutation and red-cell distribution width of at least 14.5%",
+   "referenceGroup": "No mutation and normal red-cell distribution width",
+   "estimate": 3.7,
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Fixed-effects meta-analysis of cohort Cox models"
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, association of somatic mutations with overall survival",
+    "text": "In an analysis adjusted for age, sex, and status with respect to type 2 diabetes, we found that persons who had a mutation in conjunction with a red-cell distribution width of 14.5% (the upper limit of the normal range) or higher had a markedly increased risk of death as compared with those who had a normal red-cell distribution width and did not have mutations (hazard ratio, 3.7; P<0.001 by fixed-effects meta-analysis with beta-coefficients estimated from Cox models for the two cohorts)."
+   },
+   "context": {
+    "location": "Results, association of somatic mutations with overall survival",
+    "text": "Information on red-cell distribution width was available for 2409 participants in two cohorts."
+   }
+  },
+  {
+   "id": "p251-chip-chd",
+   "cohort": "p251-chip-chd",
+   "kind": "relative-effect",
+   "endpoint": "Coronary heart disease",
+   "endpointType": "clinical",
+   "population": "Participants in the cardiovascular analysis after exclusion of prior events",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "measure": "hazard-ratio",
+   "group": "Detectable mutation",
+   "referenceGroup": "No detectable mutation",
+   "estimate": 2,
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "confidenceInterval": {
+    "lower": 1.2,
+    "upper": 3.5,
+    "levelPercent": 95
+   },
+   "timeOrigin": "not-stated",
+   "sourceConflict": {
+    "location": "PubMed abstract, Results",
+    "text": "incident coronary heart disease (hazard ratio, 2.0; 95% CI, 1.2 to 3.4)",
+    "note": "The upper confidence limit is 3.4 in the indexed abstract and 3.5 in the full text."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, association of somatic mutation with cardiometabolic disease",
+    "text": "In multivariable analyses that included age, sex, status with respect to type 2 diabetes, systolic blood pressure, and body-mass index as covariates, the hazard ratios for incident coronary heart disease and ischemic stroke among persons carrying a somatic mutation as compared with those without a mutation were 2.0 (95% CI, 1.2 to 3.5; P = 0.02) and 2.6 (95% CI, 1.3 to 4.8; P = 0.003), respectively"
+   },
+   "context": {
+    "location": "Results, association of somatic mutation with cardiometabolic disease",
+    "text": "we performed association analyses of data from two cohorts comprising 3353 persons for whom data on coronary heart disease and ischemic stroke were available. After excluding persons with prior events, we found an increased cumulative incidence of both coronary heart disease and ischemic stroke among those carrying a mutation"
+   }
+  },
+  {
+   "id": "p251-chip-stroke",
+   "cohort": "p251-chip-stroke",
+   "kind": "relative-effect",
+   "endpoint": "Ischaemic stroke",
+   "endpointType": "clinical",
+   "population": "Participants in the cardiovascular analysis after exclusion of prior events",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "evaluable",
+   "measure": "hazard-ratio",
+   "group": "Detectable mutation",
+   "referenceGroup": "No detectable mutation",
+   "estimate": 2.6,
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "relation": "equal"
+   },
+   "confidenceInterval": {
+    "lower": 1.3,
+    "upper": 4.8,
+    "levelPercent": 95
+   },
+   "timeOrigin": "not-stated",
+   "sourceConflict": {
+    "location": "PubMed abstract, Results",
+    "text": "ischemic stroke (hazard ratio, 2.6; 95% CI, 1.4 to 4.8)",
+    "note": "The lower confidence limit is 1.4 in the indexed abstract and 1.3 in the full text."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306669/",
+    "location": "Results, association of somatic mutation with cardiometabolic disease",
+    "text": "In multivariable analyses that included age, sex, status with respect to type 2 diabetes, systolic blood pressure, and body-mass index as covariates, the hazard ratios for incident coronary heart disease and ischemic stroke among persons carrying a somatic mutation as compared with those without a mutation were 2.0 (95% CI, 1.2 to 3.5; P = 0.02) and 2.6 (95% CI, 1.3 to 4.8; P = 0.003), respectively"
+   },
+   "context": {
+    "location": "Results, association of somatic mutation with cardiometabolic disease",
+    "text": "we performed association analyses of data from two cohorts comprising 3353 persons for whom data on coronary heart disease and ischemic stroke were available. After excluding persons with prior events, we found an increased cumulative incidence of both coronary heart disease and ischemic stroke among those carrying a mutation"
+   }
+  }
+ ]
+}

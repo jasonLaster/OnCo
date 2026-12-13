@@ -125,7 +125,7 @@ export const colonAdjuvantPilotPapers: PaperInput[] = [
     studyRole: "secondary-analysis",
     findings: ["Overall survival hazard ratio for adding oxaliplatin was 0.82 (95 percent CI 0.73 to 0.92) in stage III and 1.03 (95 percent CI 0.82 to 1.29) in stage II.", "In high-risk stage II disease by the current clinicopathologic classification, the overall survival hazard ratio was 0.86 (95 percent CI 0.63 to 1.18, P = .349).", "No single prognostic factor or count of high-risk factors predicted oxaliplatin benefit."],
     whatItMeans: "Even pooling the two landmark oxaliplatin trials, an overall survival gain from adding oxaliplatin in high-risk stage II colon cancer has not been established, though the confidence interval (0.63 to 1.18) does not exclude a modest benefit.",
-    caveats: ["Read from the abstract only.", "High-risk stage II was defined retrospectively using the current classification; the trials were not powered for this subgroup.", "Shares patients with MOSAIC, so it is not independent of MOSAIC's own reports."],
+    caveats: ["The pooled analysis defined high risk as a T4 tumour, tumour perforation or fewer than ten lymph nodes examined. The trials were not powered for this subgroup.", "The authors used a threshold of 0.10 for the interaction with stage. The P value of 0.073 met that threshold but would not meet 0.05.", "Shares patients with MOSAIC, so it is not independent of MOSAIC's own reports."],
     links: [doi("10.1200/JCO.24.00394", "J Clin Oncol 2024"), pubmed("39231393")],
     cancers: [CRC, "colon-cancer"],
     drugs: ["oxaliplatin", "fluorouracil", "folfox"],

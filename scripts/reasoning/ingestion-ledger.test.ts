@@ -13,6 +13,10 @@ describe("ingestion ledger", () => {
       fullText: new Set(["5"]), open: openAssignments(events), pmc: new Map([["10", "PMC1"], ["20", "PMC2"], ["40", "PMC4"]]),
     });
     expect(keep).toEqual(["20", "40"]);
+    const oa = filterCandidates(["20", "40"], { fullText: new Set(), open: new Map(), openAccess: new Set(["40"]),
+      pmc: new Map([["20", "PMC2"], ["40", "PMC4"]]) });
+    expect(oa.keep).toEqual(["40"]);
+    expect(oa.skipped).toEqual([{ pmid: "20", reason: "PMC copy has no open XML (author manuscript)" }]);
     expect(skipped.map(s => [s.pmid, s.reason])).toEqual([
       ["5", "already has full-text results"], ["10", "assigned to pool 1, not yet merged"], ["30", "no PMC copy"]]);
   });

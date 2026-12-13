@@ -10,7 +10,7 @@
  *   npx tsx scripts/reasoning/ingestion-ledger.ts improve --hypothesis "..." --change <sha> [--metric inputTokensPerResult] [--write]
  *
  * plan     drops papers already ingested from full text or assigned to a pool that has not merged, drops papers
- *          with no PMC copy, deals the rest to pools, and prints each pool's brief from docs/ingestion/POOL-BRIEF.md.
+ *          with no PMC copy or whose PMC copy has no open XML, deals the rest to pools, and prints each pool's brief from docs/ingestion/POOL-BRIEF.md.
  * record   reads what a finished pool cost (tokens, tool calls, failed commands, Modal runs and seconds) and what it
  *          added (results new and changed per PMID), from the Codex rollout or Claude Code transcript, Modal traces and git.
  * merge    notes which commit landed and which duplicate PMIDs were thrown away at merge.
@@ -86,13 +86,15 @@ export function openAssignments(events: LedgerEvent[]): Map<string, string> {
 }
 
 export type Skip = { pmid: string; reason: string };
-export function filterCandidates(candidates: string[], ctx: { fullText: Set<string>; open: Map<string, string>; pmc: Map<string, string> }) {
+export function filterCandidates(candidates: string[], ctx: { fullText: Set<string>; open: Map<string, string>; pmc: Map<string, string>;
+  openAccess?: Set<string> }) {
   const keep: string[] = [];
   const skipped: Skip[] = [];
   for (const pmid of [...new Set(candidates)]) {
     if (ctx.fullText.has(pmid)) skipped.push({ pmid, reason: "already has full-text results" });
     else if (ctx.open.has(pmid)) skipped.push({ pmid, reason: `assigned to pool ${ctx.open.get(pmid)}, not yet merged` });
     else if (!ctx.pmc.has(pmid)) skipped.push({ pmid, reason: "no PMC copy" });
+    else if (ctx.openAccess && !ctx.openAccess.has(pmid)) skipped.push({ pmid, reason: "PMC copy has no open XML (author manuscript)" });
     else keep.push(pmid);
   }
   return { keep, skipped };
@@ -356,9 +358,10 @@ async function main() {
     const fromFile = v.candidates
       ? (JSON.parse(readFileSync(v.candidates, "utf8")) as { pmid: string }[]).map(p => String(p.pmid)) : [];
     const candidates = [...fromFile, ...list(v.pmids)];
-    const { pmcids } = await import("./fulltext-digest");
+    const { pmcids, openAccessPmids } = await import("./fulltext-digest");
     const pmc = await pmcids(candidates);
-    const { keep, skipped } = filterCandidates(candidates, { fullText: fullTextPmids(), open: openAssignments(events), pmc });
+    const openAccess = await openAccessPmids([...pmc.keys()]);
+    const { keep, skipped } = filterCandidates(candidates, { fullText: fullTextPmids(), open: openAssignments(events), pmc, openAccess });
     const per = Number(v.per ?? 4);
     const plan = deal(keep, pools, per);
     const base = v.base ? git("rev-parse", v.base) : git("rev-parse", "HEAD");

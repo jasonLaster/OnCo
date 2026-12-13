@@ -40,10 +40,14 @@ const UA = { "User-Agent": "OnCo-fulltext-digest/1.0" };
 const squash = (s: string) => s.replace(/\s+/gu, " ").trim();
 const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
-async function getJson(url: string) {
-  const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).hostname}`);
-  return res.json();
+async function getJson(url: string, ms = 20000, tries = 1) {
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(ms) });
+      if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).hostname}`);
+      return await res.json();
+    } catch (error) { if (i >= tries) throw error; }
+  }
 }
 
 /** PMID → PMCID for up to 200 ids per call, from the NCBI converter. Missing means no PMC copy. */
@@ -53,6 +57,22 @@ export async function pmcids(pmids: string[]) {
     const ids = pmids.slice(i, i + 200).join(",");
     const body = await getJson(`https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/?tool=onco-digest&format=json&ids=${ids}`);
     for (const r of body.records ?? []) if (r.pmcid && !r.errmsg) out.set(String(r.pmid), r.pmcid);
+  }
+  return out;
+}
+
+/**
+ * Which PMIDs have open-access full text that Europe PMC serves as XML. A PMC copy alone is not enough: an author
+ * manuscript is readable on the PMC website but its XML is withheld, so the digest and the span check cannot read it
+ * (pool 189, December 2026: four of four such papers yielded abstract quotes only).
+ */
+export async function openAccessPmids(pmids: string[]) {
+  const out = new Set<string>();
+  for (let i = 0; i < pmids.length; i += 50) {
+    const ids = pmids.slice(i, i + 50);
+    const query = encodeURIComponent(`(${ids.map(p => `EXT_ID:${p}`).join(" OR ")}) AND SRC:MED AND OPEN_ACCESS:y`);
+    const body = await getJson(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${query}&format=json&resultType=lite&pageSize=100`, 90000, 3);
+    for (const r of body.resultList?.result ?? []) if (r.isOpenAccess === "Y") out.add(String(r.pmid ?? r.id));
   }
   return out;
 }

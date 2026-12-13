@@ -4,11 +4,19 @@ import type { AtomicValues } from "./situation";
 
 // DailyMed prescribing information checked against the SPLs on 2026-12-12.
 // Avastin §4 lists no contraindications. Its instructions to withhold treatment
-// are blocking holds, distinct from the two formal contraindications below.
+// are blocking holds, distinct from formal contraindications.
 const avastin = "DailyMed setid 939b5d1f-9fb2-4499-80ef-0607aa6b114e";
 const bevacizumab = ["bevacizumab", "bevacizumab-glioma"] as const;
 const surgeryDays = 28;
 const haemoptysis = { comparator: ">=", cutoff: 2.5, unit: "mL" } as const;
+const tice = "DailyMed setid c9b74876-e665-442b-87ad-b7333bc9a67a";
+const bcg = ["bcg-intravesical"] as const;
+// Use the longer end of each label's interval for screening. Keep the range visible to the team.
+const catheterDays = 14;
+const recentInfarctionWeeks = 6;
+// The labels specify the action. Merck Manual Professional, Hypokalemia, defines the serum threshold.
+const lowPotassium = { atom: "potassiumMmolL", comparator: "<", cutoff: 3.5, unit: "mmol/L" } as const;
+const potassiumBasis = `The threshold of ${lowPotassium.cutoff} ${lowPotassium.unit} comes from Merck Manual Professional, Hypokalemia (https://www.merckmanuals.com/professional/nephrology/electrolyte-disorders/hypokalemia).`;
 
 /** One alert per gate. Any matching condition suffices. Keep the thresholds,
  * drug ids and cited actions together for the board, browser and pack compiler. */
@@ -47,6 +55,48 @@ export const LABEL_SPECIFIC_SAFETY_RULES = [
     detail: "Hold methotrexate until the team drains significant third-space fluid (pleural effusion or ascites). Slow release of methotrexate from this fluid can prolong exposure and cause toxicity.",
     basis: "Methotrexate for Injection, section 5.17 and Medication Guide (DailyMed setid b080eb92-fc72-4ce6-a7ab-3f9ce2415526).",
   },
+  {
+    gate: "bcg-uti", drugs: bcg, severity: "hold",
+    anyOf: [{ atom: "activeUTI", values: ["present"] }],
+    detail: "Postpone BCG intravesical treatment until the urinary tract infection has resolved.",
+    basis: `TICE BCG, Contraindications, Patients with Increased Risk of BCG Infection (${tice}).`,
+  },
+  {
+    gate: "bcg-immunosuppression", drugs: bcg, severity: "contraindicated",
+    anyOf: [{ atom: "immunosuppression", values: ["high-dose-corticosteroids", "severe"] }],
+    detail: "BCG intravesical treatment is contraindicated in people with immunosuppression, including from high-dose corticosteroids.",
+    basis: `TICE BCG, Contraindications, Immunosuppressed Patients (${tice}).`,
+  },
+  {
+    gate: "bcg-traumatic-catheterization", drugs: bcg, severity: "hold",
+    anyOf: [{ atom: "daysSinceTraumaticCatheterization", comparator: "<", cutoff: catheterDays, unit: "days" }],
+    detail: `Hold BCG intravesical treatment after traumatic catheterisation. The label advises waiting 7 to ${catheterDays} days.`,
+    basis: `TICE BCG, Contraindications, Patients with Increased Risk of BCG Infection, and Warnings, BCG Infection (${tice}).`,
+  },
+  {
+    gate: "cyclophosphamide-obstruction", drugs: ["cyclophosphamide"], severity: "contraindicated",
+    anyOf: [{ atom: "urinaryOutflowObstruction", values: ["present"] }],
+    detail: "Cyclophosphamide is contraindicated with urinary outflow obstruction. Correct the obstruction before treatment.",
+    basis: "Cyclophosphamide for Injection, sections 4 and 5.2 (DailyMed setid 1de02105-9c5b-4d11-bddf-bf8450d88b78).",
+  },
+  {
+    gate: "doxorubicin-recent-mi", drugs: ["doxorubicin"], severity: "contraindicated",
+    anyOf: [{ atom: "daysSinceMyocardialInfarction", comparator: "<", cutoff: recentInfarctionWeeks * 7, unit: "days" }],
+    detail: `Doxorubicin is contraindicated after a recent myocardial infarction (heart attack) within the past 4 to ${recentInfarctionWeeks} weeks.`,
+    basis: "Doxorubicin Hydrochloride for Injection, section 4 (DailyMed setid d928625e-c1ef-4f25-8d25-764c8c6aab67).",
+  },
+  {
+    gate: "nilotinib-hypokalaemia", drugs: ["nilotinib"], severity: "contraindicated",
+    anyOf: [lowPotassium],
+    detail: "Nilotinib is contraindicated with low blood potassium (hypokalaemia). Correct the low potassium before starting treatment.",
+    basis: `Tasigna, sections 4 and 5.2 (DailyMed setid 6093952a-5248-45cb-ad17-33716a411146). ${potassiumBasis}`,
+  },
+  {
+    gate: "ribociclib-hypokalaemia", drugs: ["ribociclib"], severity: "hold",
+    anyOf: [lowPotassium],
+    detail: "Hold off on starting ribociclib until the team corrects the low blood potassium (hypokalaemia).",
+    basis: `Kisqali, section 5.3 (DailyMed setid aaeaef94-f3f5-4367-8ea2-b181d7be2da8). ${potassiumBasis}`,
+  },
 ] as const;
 
 export type LabelSpecificSafetyRule = typeof LABEL_SPECIFIC_SAFETY_RULES[number];
@@ -80,7 +130,7 @@ function singleRegimen(drugs: Drugs): drugs is readonly string[] {
   return typeof drugs[0] === "string";
 }
 
-/** Pass expanded systemic drug ids for a single regimen, or safetyRegimens(o)
+/** Pass expanded drug ids for a single regimen, or safetyRegimens(o)
  * (safetyRegimensLite in the browser) to preserve alternatives. A drug that
  * can be omitted prompts a warning about that regimen only. */
 export function labelSpecificSafetyAlerts(

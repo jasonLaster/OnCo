@@ -38,6 +38,7 @@ import { pool207 } from "./ingestion-backfill-pool207-reviews-2026-12"; ingestio
 import { pool208 } from "./ingestion-backfill-pool208-breast-2026-12"; ingestionPools.push(pool208);
 import { pool209 } from "./ingestion-backfill-pool209-germline-2026-12"; ingestionPools.push(pool209);
 import { pool210 } from "./ingestion-backfill-pool210-lung-2026-12"; ingestionPools.push(pool210);
+import { pool211 } from "./ingestion-backfill-pool211-pancreatic-2026-12"; ingestionPools.push(pool211);
 import { pool212 } from "./ingestion-backfill-pool212-oncology-approvals-2026-12"; ingestionPools.push(pool212);
 import { pool213 } from "./ingestion-backfill-pool213-detection-2026-12"; ingestionPools.push(pool213);
 import { pool214 } from "./ingestion-backfill-pool214-pancreas-prostate-2026-12"; ingestionPools.push(pool214);

@@ -1,0 +1,2116 @@
+{
+  "35302596": [
+    {
+      "id": "p211-wt-overall",
+      "cohort": "p211-caris-overall",
+      "kind": "reported-percentage",
+      "endpoint": "KRAS wild type",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, all profiled pancreatic tumours",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "All profiled pancreatic tumours",
+          "percent": 10.7,
+          "numerator": 266,
+          "denominator": 2483
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Table 1, tumour histology",
+        "text": "Total | 266 | 10.7% | 2217 | 89.3% | 2483",
+        "tableHeader": "Groups | KRAS WT (N) | KRAS WT (%) | KRAS MT (N) | KRAS MT (%) | Total"
+      }
+    },
+    {
+      "id": "p211-wt-pdac",
+      "cohort": "p211-caris-pdac",
+      "kind": "reported-percentage",
+      "endpoint": "KRAS wild type",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, pancreatic adenocarcinoma, nos",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Pancreatic adenocarcinoma, NOS",
+          "percent": 10.1,
+          "numerator": 233,
+          "denominator": 2297
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Table 1, tumour histology",
+        "text": "Adenocarcinoma, NOS | 233 | 10.1% | 2064 | 89.9% | 2297",
+        "tableHeader": "Groups | KRAS WT (N) | KRAS WT (%) | KRAS MT (N) | KRAS MT (%) | Total"
+      },
+      "sourceConflict": {
+        "location": "PubMed abstract",
+        "text": "KRAS WT PDAC represents 10.7% of PDAC",
+        "note": "Table 1 reports 10.1% for adenocarcinoma and 10.7% across all histologies."
+      }
+    },
+    {
+      "id": "p211-wt-acinar",
+      "cohort": "p211-caris-acinar",
+      "kind": "reported-percentage",
+      "endpoint": "KRAS wild type",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, pancreatic acinar cell carcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Pancreatic acinar cell carcinoma",
+          "percent": 81.8,
+          "numerator": 9,
+          "denominator": 11
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Table 1, tumour histology",
+        "text": "Acinar | 9 | 81.8% | 2 | 18.2% | 11",
+        "tableHeader": "Groups | KRAS WT (N) | KRAS WT (%) | KRAS MT (N) | KRAS MT (%) | Total"
+      }
+    },
+    {
+      "id": "p211-tp53",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "TP53 mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 44.5
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "The most frequently mutated gene was TP53 (44.5%)."
+      }
+    },
+    {
+      "id": "p211-braf",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "BRAF mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 13
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "BRAF, a downstream effector of KRAS, was mutated the second most frequently (13.0%)."
+      }
+    },
+    {
+      "id": "p211-brca2",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "BRCA2 mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 5.2
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Multiple mutations were seen in DNA-damage repair pathway genes (BRCA2: 5.2%, ATM: 4.7%, BAP1: 2.9%, RAD50: 2.3%, FANCE: 2.1%, PALB2: 2.1%)"
+      }
+    },
+    {
+      "id": "p211-atm",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "ATM mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 4.7
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Multiple mutations were seen in DNA-damage repair pathway genes (BRCA2: 5.2%, ATM: 4.7%, BAP1: 2.9%, RAD50: 2.3%, FANCE: 2.1%, PALB2: 2.1%)"
+      }
+    },
+    {
+      "id": "p211-bap1",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "BAP1 mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 2.9
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Multiple mutations were seen in DNA-damage repair pathway genes (BRCA2: 5.2%, ATM: 4.7%, BAP1: 2.9%, RAD50: 2.3%, FANCE: 2.1%, PALB2: 2.1%)"
+      }
+    },
+    {
+      "id": "p211-rad50",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "RAD50 mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 2.3
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Multiple mutations were seen in DNA-damage repair pathway genes (BRCA2: 5.2%, ATM: 4.7%, BAP1: 2.9%, RAD50: 2.3%, FANCE: 2.1%, PALB2: 2.1%)"
+      }
+    },
+    {
+      "id": "p211-fance",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "FANCE mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 2.1
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Multiple mutations were seen in DNA-damage repair pathway genes (BRCA2: 5.2%, ATM: 4.7%, BAP1: 2.9%, RAD50: 2.3%, FANCE: 2.1%, PALB2: 2.1%)"
+      }
+    },
+    {
+      "id": "p211-palb2",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "PALB2 mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 2.1
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Multiple mutations were seen in DNA-damage repair pathway genes (BRCA2: 5.2%, ATM: 4.7%, BAP1: 2.9%, RAD50: 2.3%, FANCE: 2.1%, PALB2: 2.1%)"
+      }
+    },
+    {
+      "id": "p211-arid1a",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "ARID1A mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 11.6
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "genes involved in chromatin remodeling (ARID1A: 11.6%, PBRM1: 5.6%, ARID2: 3.9%, KMT2D: 3.4%, KMT2C: 3.8%, SMARCA4: 2.2%, SETD2: 1.8%)"
+      }
+    },
+    {
+      "id": "p211-pbrm1",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "PBRM1 mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 5.6
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "genes involved in chromatin remodeling (ARID1A: 11.6%, PBRM1: 5.6%, ARID2: 3.9%, KMT2D: 3.4%, KMT2C: 3.8%, SMARCA4: 2.2%, SETD2: 1.8%)"
+      }
+    },
+    {
+      "id": "p211-arid2",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "ARID2 mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 3.9
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "genes involved in chromatin remodeling (ARID1A: 11.6%, PBRM1: 5.6%, ARID2: 3.9%, KMT2D: 3.4%, KMT2C: 3.8%, SMARCA4: 2.2%, SETD2: 1.8%)"
+      }
+    },
+    {
+      "id": "p211-kmt2d",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "KMT2D mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 3.4
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "genes involved in chromatin remodeling (ARID1A: 11.6%, PBRM1: 5.6%, ARID2: 3.9%, KMT2D: 3.4%, KMT2C: 3.8%, SMARCA4: 2.2%, SETD2: 1.8%)"
+      }
+    },
+    {
+      "id": "p211-kmt2c",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "KMT2C mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 3.8
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "genes involved in chromatin remodeling (ARID1A: 11.6%, PBRM1: 5.6%, ARID2: 3.9%, KMT2D: 3.4%, KMT2C: 3.8%, SMARCA4: 2.2%, SETD2: 1.8%)"
+      }
+    },
+    {
+      "id": "p211-smarca4",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "SMARCA4 mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 2.2
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "genes involved in chromatin remodeling (ARID1A: 11.6%, PBRM1: 5.6%, ARID2: 3.9%, KMT2D: 3.4%, KMT2C: 3.8%, SMARCA4: 2.2%, SETD2: 1.8%)"
+      }
+    },
+    {
+      "id": "p211-setd2",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "SETD2 mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 1.8
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "genes involved in chromatin remodeling (ARID1A: 11.6%, PBRM1: 5.6%, ARID2: 3.9%, KMT2D: 3.4%, KMT2C: 3.8%, SMARCA4: 2.2%, SETD2: 1.8%)"
+      }
+    },
+    {
+      "id": "p211-cdkn2a",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "CDKN2A mutation",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 10.3
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "and cell cycle regulation (CDKN2A: 10.3%, CCND1 amp: 2.6%, CCNE1 amp: 2.3%)."
+      }
+    },
+    {
+      "id": "p211-ccnd1",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "CCND1 amplification",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 2.6
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "and cell cycle regulation (CDKN2A: 10.3%, CCND1 amp: 2.6%, CCNE1 amp: 2.3%)."
+      }
+    },
+    {
+      "id": "p211-ccne1",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "CCNE1 amplification",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 2.3
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "and cell cycle regulation (CDKN2A: 10.3%, CCND1 amp: 2.6%, CCNE1 amp: 2.3%)."
+      }
+    },
+    {
+      "id": "p211-braf-v600",
+      "cohort": "p211-caris-braf",
+      "kind": "reported-percentage",
+      "endpoint": "V600 BRAF mutations",
+      "endpointType": "biomarker",
+      "population": "BRAF mutations in KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "BRAF mutations",
+          "percent": 37
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "in the KRAS WT PDAC group approximately a third (37%) of BRAF mutations involved V600 (Class 1), and the RAS-independent mutations (Class 2) were most common (43%); RAS-dependent mutations (Class 3) were the least common (17%) (Figure 1C, Supplemental Table 2)."
+      }
+    },
+    {
+      "id": "p211-braf-independent",
+      "cohort": "p211-caris-braf",
+      "kind": "reported-percentage",
+      "endpoint": "RAS-independent BRAF mutations",
+      "endpointType": "biomarker",
+      "population": "BRAF mutations in KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "BRAF mutations",
+          "percent": 43
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "in the KRAS WT PDAC group approximately a third (37%) of BRAF mutations involved V600 (Class 1), and the RAS-independent mutations (Class 2) were most common (43%); RAS-dependent mutations (Class 3) were the least common (17%) (Figure 1C, Supplemental Table 2)."
+      }
+    },
+    {
+      "id": "p211-braf-dependent",
+      "cohort": "p211-caris-braf",
+      "kind": "reported-percentage",
+      "endpoint": "RAS-dependent BRAF mutations",
+      "endpointType": "biomarker",
+      "population": "BRAF mutations in KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "BRAF mutations",
+          "percent": 17
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "in the KRAS WT PDAC group approximately a third (37%) of BRAF mutations involved V600 (Class 1), and the RAS-independent mutations (Class 2) were most common (43%); RAS-dependent mutations (Class 3) were the least common (17%) (Figure 1C, Supplemental Table 2)."
+      }
+    },
+    {
+      "id": "p211-fgf3-amp",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "FGF3 amplification",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 3
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "KRAS WT PDACs also exhibited copy number amplification of FGF3 (3%), ERBB2 (2.2%), FGFR3 (1.8%), NTRK (1.8%), MET (1.3%)."
+      }
+    },
+    {
+      "id": "p211-erbb2-amp",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "ERBB2 amplification",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 2.2
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "KRAS WT PDACs also exhibited copy number amplification of FGF3 (3%), ERBB2 (2.2%), FGFR3 (1.8%), NTRK (1.8%), MET (1.3%)."
+      }
+    },
+    {
+      "id": "p211-fgfr3-amp",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR3 amplification",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 1.8
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "KRAS WT PDACs also exhibited copy number amplification of FGF3 (3%), ERBB2 (2.2%), FGFR3 (1.8%), NTRK (1.8%), MET (1.3%)."
+      }
+    },
+    {
+      "id": "p211-ntrk-amp",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "NTRK amplification",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 1.8
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "KRAS WT PDACs also exhibited copy number amplification of FGF3 (3%), ERBB2 (2.2%), FGFR3 (1.8%), NTRK (1.8%), MET (1.3%)."
+      }
+    },
+    {
+      "id": "p211-met-amp",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "MET amplification",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 1.3
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "KRAS WT PDACs also exhibited copy number amplification of FGF3 (3%), ERBB2 (2.2%), FGFR3 (1.8%), NTRK (1.8%), MET (1.3%)."
+      }
+    },
+    {
+      "id": "p211-fusion",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "Any gene fusion",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "numerator": 50,
+          "denominator": 233,
+          "percent": 21
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "21% of WT tumors (50 out of 233) were identified to harbor a gene fusion event, involving BRAF (6.6%), FGFR2 (5.2%), ALK (2.6%), RET (1.3%), NRG1 (1.3%), and RAF1 (1.3%) etc."
+      }
+    },
+    {
+      "id": "p211-braf-fusion",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "BRAF fusion",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 6.6
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "21% of WT tumors (50 out of 233) were identified to harbor a gene fusion event, involving BRAF (6.6%), FGFR2 (5.2%), ALK (2.6%), RET (1.3%), NRG1 (1.3%), and RAF1 (1.3%) etc."
+      }
+    },
+    {
+      "id": "p211-fgfr2-fusion",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR2 fusion",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 5.2
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "21% of WT tumors (50 out of 233) were identified to harbor a gene fusion event, involving BRAF (6.6%), FGFR2 (5.2%), ALK (2.6%), RET (1.3%), NRG1 (1.3%), and RAF1 (1.3%) etc."
+      }
+    },
+    {
+      "id": "p211-alk-fusion",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "ALK fusion",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 2.6
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "21% of WT tumors (50 out of 233) were identified to harbor a gene fusion event, involving BRAF (6.6%), FGFR2 (5.2%), ALK (2.6%), RET (1.3%), NRG1 (1.3%), and RAF1 (1.3%) etc."
+      }
+    },
+    {
+      "id": "p211-ret-fusion",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "RET fusion",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 1.3
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "21% of WT tumors (50 out of 233) were identified to harbor a gene fusion event, involving BRAF (6.6%), FGFR2 (5.2%), ALK (2.6%), RET (1.3%), NRG1 (1.3%), and RAF1 (1.3%) etc."
+      }
+    },
+    {
+      "id": "p211-nrg1-fusion",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "NRG1 fusion",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 1.3
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "21% of WT tumors (50 out of 233) were identified to harbor a gene fusion event, involving BRAF (6.6%), FGFR2 (5.2%), ALK (2.6%), RET (1.3%), NRG1 (1.3%), and RAF1 (1.3%) etc."
+      }
+    },
+    {
+      "id": "p211-raf1-fusion",
+      "cohort": "p211-caris-wt",
+      "kind": "reported-percentage",
+      "endpoint": "RAF1 fusion",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, KRAS wild-type pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild-type pancreatic ductal adenocarcinoma",
+          "percent": 1.3
+        }
+      ],
+      "context": {
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "Alterations in the 233 KRAS WT PDAC were analyzed by whole-exome sequencing, whole-transcriptome sequencing and IHC (Figure 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "21% of WT tumors (50 out of 233) were identified to harbor a gene fusion event, involving BRAF (6.6%), FGFR2 (5.2%), ALK (2.6%), RET (1.3%), NRG1 (1.3%), and RAF1 (1.3%) etc."
+      }
+    },
+    {
+      "id": "p211-msi",
+      "cohort": "p211-caris-pdac",
+      "kind": "reported-percentage",
+      "endpoint": "High microsatellite instability or mismatch repair deficiency",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, pancreatic ductal adenocarcinoma",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild type",
+          "percent": 4.7
+        },
+        {
+          "group": "KRAS mutant",
+          "percent": 0.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "When alterations relevant to immune checkpoint inhibitor therapies were analyzed, KRAS WT PDAC were likelier to be MSI-high/MMR-deficient (4.7% vs 0.7%; p<0.05) and TMB-high (4.5% vs 1%; p<0.05) when compared to KRAS MT tumors (Figure 2)."
+      }
+    },
+    {
+      "id": "p211-tmb",
+      "cohort": "p211-caris-pdac",
+      "kind": "reported-percentage",
+      "endpoint": "High tumour mutational burden",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, pancreatic ductal adenocarcinoma",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild type",
+          "percent": 4.5
+        },
+        {
+          "group": "KRAS mutant",
+          "percent": 1
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than"
+      },
+      "context": {
+        "location": "Methods, Tumor mutational burden",
+        "text": "A cutoff point of ≥10 mutations per MB was used (11,12)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "When alterations relevant to immune checkpoint inhibitor therapies were analyzed, KRAS WT PDAC were likelier to be MSI-high/MMR-deficient (4.7% vs 0.7%; p<0.05) and TMB-high (4.5% vs 1%; p<0.05) when compared to KRAS MT tumors (Figure 2)."
+      }
+    },
+    {
+      "id": "p211-pdl1",
+      "cohort": "p211-caris-pdac",
+      "kind": "reported-percentage",
+      "endpoint": "Positive PD-L1 staining",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, pancreatic ductal adenocarcinoma",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "KRAS wild type",
+          "percent": 15.8
+        },
+        {
+          "group": "KRAS mutant",
+          "percent": 17
+        }
+      ],
+      "context": {
+        "location": "Methods, PD-L1 expression",
+        "text": "PD-L1 testing was performed using the SP142 anti-PD-L1 antibody (Spring Biosciences). The staining was regarded as positive if its intensity on the tumor cells was ≥2+ and the percentage of positively stained cells was > 5%."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "However, there was no statistically significant difference in PDL1 expression between KRAS WT (15.8%) and KRAS MT (17%)."
+      }
+    },
+    {
+      "id": "p211-mapk",
+      "cohort": "p211-caris-pdac",
+      "kind": "comparison-test",
+      "endpoint": "MAPK pathway activity score",
+      "endpointType": "biomarker",
+      "population": "Caris molecular profiling cohort, pancreatic ductal adenocarcinoma",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "groups": [
+        "KRAS mutant",
+        "KRAS wild type"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Alterations in RAS WT subgroup",
+        "text": "KRAS MT PDAC demonstrated a significant elevation of MAPK activity when compared to the KRAS WT cohort (p<0.0001)"
+      }
+    },
+    {
+      "id": "p211-os-all",
+      "cohort": "p211-caris-os-all",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Patients with pancreatic cancer in the Caris insurance claims analysis",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "group": "KRAS wild type versus mutant (hazard ratio reference not stated)",
+      "referenceGroup": "not-stated",
+      "direction": "Longer survival with wild-type KRAS",
+      "estimate": 1.152,
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "timeOrigin": "sample-collection",
+      "nAnalysed": 5324,
+      "context": {
+        "location": "Results, Treatment and outcome analysis",
+        "text": "Treatment and survival information were available from a total of 5324 pancreatic cancer patients tested as either KRAS WT (N=705) or KRAS MT (N=4619) using NextGen sequencing platforms (NextSeq or Novaseq)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Treatment and outcome analysis",
+        "text": "KRAS WT patients had a small but statistically significant prolongation of overall survival (calculated from tissue collection to last day of contact) compared to KRAS MT patients (Fig 6A. HR=1.152, p=0.002)"
+      }
+    },
+    {
+      "id": "p211-os-met",
+      "cohort": "p211-caris-os-met",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Patients with pancreatic cancer in the Caris insurance claims analysis, distant metastases profiled",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "group": "KRAS wild type versus mutant (hazard ratio reference not stated)",
+      "referenceGroup": "not-stated",
+      "direction": "Longer survival with wild-type KRAS",
+      "estimate": 1.259,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "distant metastases profiled",
+        "containedIn": "Patients with pancreatic cancer in the Caris insurance claims analysis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Treatment and outcome analysis",
+        "text": "KRAS WT patients had a small but statistically significant prolongation of overall survival (calculated from tissue collection to last day of contact) compared to KRAS MT patients (Fig 6A. HR=1.152, p=0.002); the improvement of survival was more prominent when data on only patients with distant metastases profiled were analyzed (Fig 6B. HR=1.259, p<0.0001)."
+      }
+    },
+    {
+      "id": "p211-os-fu",
+      "cohort": "p211-caris-os-fu",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Patients with pancreatic cancer in the Caris insurance claims analysis, treated with fluorouracil and oxaliplatin",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "group": "KRAS wild type versus mutant (hazard ratio reference not stated)",
+      "referenceGroup": "not-stated",
+      "direction": "Longer survival with wild-type KRAS",
+      "estimate": 1.432,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "basis": "received-treatment",
+        "definition": "treated with fluorouracil and oxaliplatin",
+        "containedIn": "Patients with pancreatic cancer in the Caris insurance claims analysis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Treatment and outcome analysis",
+        "text": "In patients treated with 5FU and oxaliplatin (Fig 6C, HR=1.432, p<0.0001) and those treated with gemcitabine and nab-paclitaxel (Fig 6D, HR=1.362, p=0.0003), KRAS WT patients had increased overall survival compared with their KRAS MT counterpart."
+      }
+    },
+    {
+      "id": "p211-os-gem",
+      "cohort": "p211-caris-os-gem",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Patients with pancreatic cancer in the Caris insurance claims analysis, treated with gemcitabine and nab-paclitaxel",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "group": "KRAS wild type versus mutant (hazard ratio reference not stated)",
+      "referenceGroup": "not-stated",
+      "direction": "Longer survival with wild-type KRAS",
+      "estimate": 1.362,
+      "hypothesisTest": {
+        "pValue": 0.0003,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "basis": "received-treatment",
+        "definition": "treated with gemcitabine and nab-paclitaxel",
+        "containedIn": "Patients with pancreatic cancer in the Caris insurance claims analysis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Treatment and outcome analysis",
+        "text": "In patients treated with 5FU and oxaliplatin (Fig 6C, HR=1.432, p<0.0001) and those treated with gemcitabine and nab-paclitaxel (Fig 6D, HR=1.362, p=0.0003), KRAS WT patients had increased overall survival compared with their KRAS MT counterpart."
+      }
+    },
+    {
+      "id": "p211-os-tp53",
+      "cohort": "p211-caris-os-tp53",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Patients with pancreatic cancer in the Caris insurance claims analysis, KRAS wild-type tumours",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "group": "TP53 wild type versus mutant (hazard ratio reference not stated)",
+      "referenceGroup": "not-stated",
+      "direction": "Longer survival with wild-type TP53",
+      "estimate": 1.456,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "KRAS wild-type tumours",
+        "containedIn": "Patients with pancreatic cancer in the Caris insurance claims analysis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541577/",
+        "location": "Results, Treatment and outcome analysis",
+        "text": "Within KRAS WT cohort, we explored molecular alterations that are more enriched in patients with longer overall survival by using a volcano plot analysis and observed that TP53 wild type status is associated with longer survival: patients with TP53 mutations had significantly decreased overall survival compared to the wild type (Fig 6E HR=1.456, p<0.0001)."
+      }
+    }
+  ],
+  "29803839": [
+    {
+      "id": "p211-caps-progress",
+      "cohort": "p211-caps",
+      "kind": "relative-effect",
+      "endpoint": "Pancreatic ductal adenocarcinoma or high-grade precursor",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "measure": "hazard-ratio",
+      "group": "Any radiologic progression",
+      "referenceGroup": "No radiologic progression",
+      "estimate": 23.96,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 9.43,
+        "upper": 60.87
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Methods, Surveillance Methods",
+        "text": "After providing informed consent and completing a detailed questionnaire, all HRI were screened at baseline with EUS."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Table 3, adjusted Cox regression for neoplastic progression",
+        "text": "Any radiologic progression | 23.96 | <0.0001 | 9.43,60.87",
+        "tableHeader": "Hazard Ratio | p-value | 95% CI"
+      }
+    },
+    {
+      "id": "p211-caps-cyst",
+      "cohort": "p211-caps",
+      "kind": "relative-effect",
+      "endpoint": "Pancreatic ductal adenocarcinoma or high-grade precursor",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "measure": "hazard-ratio",
+      "group": "Cyst or duct changes",
+      "referenceGroup": "not-stated",
+      "estimate": 41.2,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 12.52,
+        "upper": 135.53
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Methods, Surveillance Methods",
+        "text": "After providing informed consent and completing a detailed questionnaire, all HRI were screened at baseline with EUS."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Table 3, adjusted Cox regression for neoplastic progression",
+        "text": "Cyst or duct changes | 41.20 | <0.0001 | 12.52,135.53",
+        "tableHeader": "Hazard Ratio | p-value | 95% CI"
+      }
+    },
+    {
+      "id": "p211-caps-mass",
+      "cohort": "p211-caps",
+      "kind": "relative-effect",
+      "endpoint": "Pancreatic ductal adenocarcinoma or high-grade precursor",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "measure": "hazard-ratio",
+      "group": "Solid mass",
+      "referenceGroup": "not-stated",
+      "estimate": 422.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 102.42,
+        "upper": 1743.74
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Methods, Surveillance Methods",
+        "text": "After providing informed consent and completing a detailed questionnaire, all HRI were screened at baseline with EUS."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Table 3, adjusted Cox regression for neoplastic progression",
+        "text": "Solid mass | 422.60 | <0.0001 | 102.42,1743.74",
+        "tableHeader": "Hazard Ratio | p-value | 95% CI"
+      }
+    },
+    {
+      "id": "p211-caps-age",
+      "cohort": "p211-caps",
+      "kind": "relative-effect",
+      "endpoint": "Pancreatic ductal adenocarcinoma or high-grade precursor",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "measure": "hazard-ratio",
+      "group": "Older than 60 years at baseline",
+      "referenceGroup": "Age 60 years or younger at baseline",
+      "estimate": 1.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 4.14
+      },
+      "hypothesisTest": {
+        "pValue": 0.29,
+        "relation": "equal"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Methods, Surveillance Methods",
+        "text": "After providing informed consent and completing a detailed questionnaire, all HRI were screened at baseline with EUS."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Table 3, adjusted Cox regression for neoplastic progression",
+        "text": "Age at baseline > 60 years | 1.64 | 0.29 | 0.65,4.14",
+        "tableHeader": "Hazard Ratio | p-value | 95% CI"
+      }
+    },
+    {
+      "id": "p211-caps-mutation",
+      "cohort": "p211-caps",
+      "kind": "relative-effect",
+      "endpoint": "Pancreatic ductal adenocarcinoma or high-grade precursor",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "measure": "hazard-ratio",
+      "group": "Mutation positive",
+      "referenceGroup": "not-stated",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.18,
+        "upper": 2.41
+      },
+      "hypothesisTest": {
+        "pValue": 0.53,
+        "relation": "equal"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Methods, Surveillance Methods",
+        "text": "After providing informed consent and completing a detailed questionnaire, all HRI were screened at baseline with EUS."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Table 3, adjusted Cox regression for neoplastic progression",
+        "text": "Mutation positive | 0.66 | 0.53 | 0.18,2.41",
+        "tableHeader": "Hazard Ratio | p-value | 95% CI"
+      }
+    },
+    {
+      "id": "p211-caps-lesions",
+      "cohort": "p211-caps",
+      "kind": "relative-effect",
+      "endpoint": "Pancreatic ductal adenocarcinoma or high-grade precursor",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "measure": "hazard-ratio",
+      "group": "At least three lesions at baseline",
+      "referenceGroup": "Fewer than three lesions at baseline",
+      "estimate": 4.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.02,
+        "upper": 11.64
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Methods, Surveillance Methods",
+        "text": "After providing informed consent and completing a detailed questionnaire, all HRI were screened at baseline with EUS."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Table 3, adjusted Cox regression for neoplastic progression",
+        "text": "Total lesions at baseline ≥ 3 | 4.85 | <0.0001 | 2.02,11.64",
+        "tableHeader": "Hazard Ratio | p-value | 95% CI"
+      }
+    },
+    {
+      "id": "p211-caps-duct",
+      "cohort": "p211-caps",
+      "kind": "relative-effect",
+      "endpoint": "Pancreatic ductal adenocarcinoma or high-grade precursor",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "measure": "hazard-ratio",
+      "group": "Dilated main pancreatic duct at baseline",
+      "referenceGroup": "No main pancreatic duct dilation at baseline",
+      "estimate": 1.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 4.06
+      },
+      "hypothesisTest": {
+        "pValue": 0.25,
+        "relation": "equal"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Results, Baseline Characteristics",
+        "text": "At baseline, 76 (21.4%) HRI had a mildly dilated main pancreatic duct according to the Rosemont criteria34 (≥ 3.5 mm in the head, ≥ 2.5 mm in the body, and/or ≥ 1.5 mm in the tail) but < 5 mm (Table 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Table 3, adjusted Cox regression for neoplastic progression",
+        "text": "Dilated MPD at baseline1 | 1.68 | 0.25 | 0.70,4.06",
+        "tableHeader": "Hazard Ratio | p-value | 95% CI"
+      }
+    },
+    {
+      "id": "p211-caps-rate-neo",
+      "cohort": "p211-caps",
+      "kind": "reported-percentage",
+      "endpoint": "Pancreatic ductal adenocarcinoma or high-grade precursor (annual rate)",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Per year after baseline screening",
+      "groups": [
+        {
+          "group": "High-risk participants",
+          "percent": 1.6
+        }
+      ],
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Methods, Surveillance Methods",
+        "text": "After providing informed consent and completing a detailed questionnaire, all HRI were screened at baseline with EUS."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Rates of Progression and Time to Radiologic and Neoplastic Progression",
+        "text": "Neoplastic progression occurred at a rate of 1.6% per year (Figure 1)"
+      }
+    },
+    {
+      "id": "p211-caps-rate-imaging",
+      "cohort": "p211-caps-imaging",
+      "kind": "reported-percentage",
+      "endpoint": "New worrisome imaging features (annual rate)",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS, excluding those with a solid mass or cyst with worrisome features at baseline",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "assessment": "Per year after baseline screening",
+      "groups": [
+        {
+          "group": "No solid mass or cyst with worrisome features at baseline",
+          "percent": 4.3
+        }
+      ],
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Methods, Surveillance Methods",
+        "text": "After providing informed consent and completing a detailed questionnaire, all HRI were screened at baseline with EUS."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Rates of Progression and Time to Radiologic and Neoplastic Progression",
+        "text": "The estimated rate of radiological progression after baseline screening, after excluding the 17 HRI that had a solid mass or cyst with worrisome features at baseline, was 4.3% per year (Supplementary Figure 1A)."
+      }
+    },
+    {
+      "id": "p211-caps-time",
+      "cohort": "p211-caps-pdac",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to pancreatic cancer diagnosis among cases",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS, participants diagnosed with pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "unit": "years",
+      "estimator": "observed",
+      "groups": [
+        {
+          "group": "Pancreatic cancer cases",
+          "median": 4.8
+        }
+      ],
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Methods, Surveillance Methods",
+        "text": "After providing informed consent and completing a detailed questionnaire, all HRI were screened at baseline with EUS."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Rates of Progression and Time to Radiologic and Neoplastic Progression",
+        "text": "The median time to neoplastic progression from baseline screening for the 14 HRI who developed invasive PDAC after baseline screening was 4.8 years (IQ range 1.6-6.9 years), but was significantly shorter in those beginning screening at 60 years or older (median 1.7 years, IQ range 0.5-4.4 years) compared to younger HRI (median 5.2 years, IQ range 0.4-8 years) (Figure 2B)."
+      }
+    },
+    {
+      "id": "p211-caps-time-age",
+      "cohort": "p211-caps-pdac",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to pancreatic cancer diagnosis among cases",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS, participants diagnosed with pancreatic ductal adenocarcinoma",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "unit": "years",
+      "estimator": "observed",
+      "groups": [
+        {
+          "group": "Age 60 or older at first screen",
+          "median": 1.7
+        },
+        {
+          "group": "Younger than 60 at first screen",
+          "median": 5.2
+        }
+      ],
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Methods, Surveillance Methods",
+        "text": "After providing informed consent and completing a detailed questionnaire, all HRI were screened at baseline with EUS."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Rates of Progression and Time to Radiologic and Neoplastic Progression",
+        "text": "The median time to neoplastic progression from baseline screening for the 14 HRI who developed invasive PDAC after baseline screening was 4.8 years (IQ range 1.6-6.9 years), but was significantly shorter in those beginning screening at 60 years or older (median 1.7 years, IQ range 0.5-4.4 years) compared to younger HRI (median 5.2 years, IQ range 0.4-8 years) (Figure 2B)."
+      }
+    },
+    {
+      "id": "p211-caps-detected",
+      "cohort": "p211-caps",
+      "kind": "observed-proportion",
+      "endpoint": "Pancreatic ductal adenocarcinoma or high-grade precursor detected including baseline",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "assessment": "Baseline and surveillance over the study period",
+      "groups": [
+        {
+          "group": "All participants",
+          "numerator": 24,
+          "denominator": 354
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 5.6,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Results, Cumulative Incidence of Neoplastic Progression and Types of Detected Neoplasms",
+        "text": "The median follow-up time for the entire cohort was 5.6 years (interquartile range 3.9-8.9 years)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Cumulative Incidence of Neoplastic Progression and Types of Detected Neoplasms",
+        "text": "The overall detection rate for PDAC or a high grade dysplasia in 354 HRI over the 16-year study period was 7%, including prevalent and incident neoplasms. Detailed information about the 24 patients with PDAC or high grade dysplasia is summarized in Table 2."
+      }
+    },
+    {
+      "id": "p211-caps-cancer",
+      "cohort": "p211-caps",
+      "kind": "observed-proportion",
+      "endpoint": "Pancreatic ductal adenocarcinoma detected",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "assessment": "Baseline and surveillance over the study period",
+      "groups": [
+        {
+          "group": "All participants",
+          "numerator": 14,
+          "denominator": 354
+        }
+      ],
+      "context": {
+        "location": "Results, Cumulative Incidence of Neoplastic Progression and Types of Detected Neoplasms",
+        "text": "The overall detection rate for PDAC or a high grade dysplasia in 354 HRI over the 16-year study period was 7%, including prevalent and incident neoplasms."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Cumulative Incidence of Neoplastic Progression and Types of Detected Neoplasms",
+        "text": "Thirty of these 54 asymptomatic HRI (8.5% of the entire cohort) were diagnosed with a clinically significant primary pancreatic neoplasm: 14 had PDAC (4% or the entire cohort), 10 had IPMN-HGD and/or PanIN-3 (3% of the cohort) and 6 had PanNET > 5 mm (1.7% of the entire cohort)."
+      }
+    },
+    {
+      "id": "p211-caps-hgd",
+      "cohort": "p211-caps",
+      "kind": "observed-proportion",
+      "endpoint": "High-grade pancreatic precursor detected",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "assessment": "Baseline and surveillance over the study period",
+      "groups": [
+        {
+          "group": "All participants",
+          "numerator": 10,
+          "denominator": 354
+        }
+      ],
+      "context": {
+        "location": "Results, Cumulative Incidence of Neoplastic Progression and Types of Detected Neoplasms",
+        "text": "The overall detection rate for PDAC or a high grade dysplasia in 354 HRI over the 16-year study period was 7%, including prevalent and incident neoplasms."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Cumulative Incidence of Neoplastic Progression and Types of Detected Neoplasms",
+        "text": "Thirty of these 54 asymptomatic HRI (8.5% of the entire cohort) were diagnosed with a clinically significant primary pancreatic neoplasm: 14 had PDAC (4% or the entire cohort), 10 had IPMN-HGD and/or PanIN-3 (3% of the cohort) and 6 had PanNET > 5 mm (1.7% of the entire cohort)."
+      }
+    },
+    {
+      "id": "p211-caps-net",
+      "cohort": "p211-caps",
+      "kind": "observed-proportion",
+      "endpoint": "Pancreatic neuroendocrine tumour larger than 5 mm detected",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "assessment": "Baseline and surveillance over the study period",
+      "groups": [
+        {
+          "group": "All participants",
+          "numerator": 6,
+          "denominator": 354
+        }
+      ],
+      "context": {
+        "location": "Results, Cumulative Incidence of Neoplastic Progression and Types of Detected Neoplasms",
+        "text": "The overall detection rate for PDAC or a high grade dysplasia in 354 HRI over the 16-year study period was 7%, including prevalent and incident neoplasms."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Cumulative Incidence of Neoplastic Progression and Types of Detected Neoplasms",
+        "text": "Thirty of these 54 asymptomatic HRI (8.5% of the entire cohort) were diagnosed with a clinically significant primary pancreatic neoplasm: 14 had PDAC (4% or the entire cohort), 10 had IPMN-HGD and/or PanIN-3 (3% of the cohort) and 6 had PanNET > 5 mm (1.7% of the entire cohort)."
+      }
+    },
+    {
+      "id": "p211-caps-incident",
+      "cohort": "p211-caps-incidence",
+      "kind": "observed-proportion",
+      "endpoint": "Pancreatic ductal adenocarcinoma or high-grade precursor detected after baseline",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS, post-baseline incidence analysis",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "assessment": "Surveillance after baseline screening",
+      "groups": [
+        {
+          "group": "Post-baseline incidence cohort",
+          "numerator": 22,
+          "denominator": 339
+        }
+      ],
+      "timeOrigin": "index-ultrasound",
+      "context": {
+        "location": "Methods, Surveillance Methods",
+        "text": "After providing informed consent and completing a detailed questionnaire, all HRI were screened at baseline with EUS."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Cumulative Incidence of Neoplastic Progression and Types of Detected Neoplasms",
+        "text": "The cumulative incidence for PDAC or a high grade precursor neoplasm during the study period (excluding 2 asymptomatic cancers detected at baseline) was 22/339 or 6.5%."
+      },
+      "sourceConflict": {
+        "location": "PubMed abstract",
+        "text": "The primary endpoint was the cumulative incidence of PDAC, pancreatic intraepithelial neoplasia grade 3, or intraductal papillary mucinous neoplasm with high-grade dysplasia (HGD) after baseline.",
+        "note": "The full-text statistical methods list cumulative incidence as secondary."
+      }
+    },
+    {
+      "id": "p211-caps-low",
+      "cohort": "p211-caps-pathology",
+      "kind": "observed-proportion",
+      "endpoint": "Lower-grade dysplasia or non-dysplastic lesions at resection",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS, participants with diagnostic pathology",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "assessment": "Review of resection specimens",
+      "groups": [
+        {
+          "group": "Participants with diagnostic pathology",
+          "numerator": 23,
+          "denominator": 54
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Cumulative Incidence of Neoplastic Progression and Types of Detected Neoplasms",
+        "text": "The remaining 23 of the 54 HRI (43%) with a pathologic diagnoses had lower grade dysplasia or non-dysplastic lesions in their resection specimens (IPMN-LGD/MGD, PanIN-1/2, benign PanNET microadenomas <0.5 cm, serous cyst adenoma)."
+      }
+    },
+    {
+      "id": "p211-caps-no-surgery",
+      "cohort": "p211-caps-worrisome",
+      "kind": "observed-proportion",
+      "endpoint": "No surgery despite worrisome imaging features",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS, participants with worrisome imaging features",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "assessment": "During surveillance",
+      "groups": [
+        {
+          "group": "Participants with worrisome features",
+          "numerator": 24,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Outcomes of Non-Operated HRI with Worrisome Features",
+        "text": "Of the 68 HRI who had lesions with worrisome radiological features at any time during the study period, 24 (35%) did not undergo surgery; and were followed for an average of 5.8 years (range 1-12 years)."
+      }
+    },
+    {
+      "id": "p211-caps-resect",
+      "cohort": "p211-caps-pdac",
+      "kind": "observed-proportion",
+      "endpoint": "Resectable pancreatic ductal adenocarcinoma",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS, participants diagnosed with pancreatic ductal adenocarcinoma",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Asymptomatic cancer detected during scheduled surveillance",
+          "numerator": 9,
+          "denominator": 10
+        },
+        {
+          "group": "Symptomatic cancer after surveillance stopped or was delayed",
+          "numerator": 1,
+          "denominator": 4
+        }
+      ],
+      "context": {
+        "location": "Results, Outcomes of Surveillance and Treatment",
+        "text": "The latter had either stopped or were late for surveillance (Patients 21-24 Table 2) by a median of 37 months (IQ range 10.8-66 months)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Outcomes of Surveillance and Treatment",
+        "text": "Nine of the 10 invasive PDACs detected in patients followed according to the CAPS surveillance schedule were asymptomatic and resectable, whereas only 1 of the 4 patients presenting with symptoms had resectable disease."
+      },
+      "sourceConflict": {
+        "location": "PubMed abstract",
+        "text": "the 4 subjects with symptomatic, unresectable PDACs (25%), which developed outside surveillance",
+        "note": "The Results report one resectable cancer among the four symptomatic cases."
+      }
+    },
+    {
+      "id": "p211-caps-death",
+      "cohort": "p211-caps-pdac",
+      "kind": "observed-proportion",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS, participants diagnosed with pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "assessment": "At last follow-up",
+      "groups": [
+        {
+          "group": "Pancreatic cancer cases",
+          "numerator": 9,
+          "denominator": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Outcomes of Surveillance and Treatment",
+        "text": "As of last follow-up, the overall mortality for HRI with PDAC was 64% (9/14)."
+      }
+    },
+    {
+      "id": "p211-caps-pdac-death",
+      "cohort": "p211-caps-pdac",
+      "kind": "observed-proportion",
+      "endpoint": "Pancreatic cancer mortality",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS, participants diagnosed with pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "assessment": "At last follow-up",
+      "groups": [
+        {
+          "group": "Pancreatic cancer cases",
+          "numerator": 8,
+          "denominator": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Outcomes of Surveillance and Treatment",
+        "text": "PDAC-specific mortality was 8/14 (57%)"
+      }
+    },
+    {
+      "id": "p211-caps-os-all",
+      "cohort": "p211-caps-pdac",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS, participants diagnosed with pancreatic ductal adenocarcinoma",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "All pancreatic cancer cases",
+          "percent": 57
+        }
+      ],
+      "timeOrigin": "diagnosis",
+      "context": {
+        "location": "Table 2, column heading",
+        "text": "Outcome/Survival time from Diagnosis (years)"
+      },
+      "nAnalysed": 14,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Outcomes of Surveillance and Treatment",
+        "text": "The overall 3-year survival rate was 57% for the 14 PDAC patients but the survival was significantly greater for the 10 asymptomatic HRI diagnosed during surveillance, compared to that for 4 HRI presenting with symptomatic advanced disease developing outside surveillance (85% versus 25%, respectively, log rank, p<0.0001, Figure 3)."
+      }
+    },
+    {
+      "id": "p211-caps-os-schedule",
+      "cohort": "p211-caps-pdac",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS, participants diagnosed with pancreatic ductal adenocarcinoma",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Asymptomatic cancer detected during scheduled surveillance",
+          "percent": 85
+        },
+        {
+          "group": "Symptomatic cancer after surveillance stopped or was delayed",
+          "percent": 25
+        }
+      ],
+      "timeOrigin": "diagnosis",
+      "context": {
+        "location": "Table 2, column heading",
+        "text": "Outcome/Survival time from Diagnosis (years)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "log rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Outcomes of Surveillance and Treatment",
+        "text": "The overall 3-year survival rate was 57% for the 14 PDAC patients but the survival was significantly greater for the 10 asymptomatic HRI diagnosed during surveillance, compared to that for 4 HRI presenting with symptomatic advanced disease developing outside surveillance (85% versus 25%, respectively, log rank, p<0.0001, Figure 3)."
+      },
+      "sourceConflict": {
+        "location": "PubMed abstract",
+        "text": "patients with resectable PDACs survived 3 years (85%) compared with the 4 subjects with symptomatic, unresectable PDACs (25%)",
+        "note": "The full text groups cases by surveillance and symptoms, not resectability."
+      }
+    },
+    {
+      "id": "p211-caps-os-median",
+      "cohort": "p211-caps-neoplasia",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People at high inherited or familial risk of pancreatic cancer followed at Johns Hopkins in CAPS, participants with pancreatic cancer or a high-grade precursor",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "unit": "years",
+      "groups": [
+        {
+          "group": "Diagnosed during surveillance",
+          "median": 5.3
+        },
+        {
+          "group": "Late or stopped surveillance",
+          "median": 1.4
+        }
+      ],
+      "timeOrigin": "diagnosis",
+      "context": {
+        "location": "Table 2, column heading",
+        "text": "Outcome/Survival time from Diagnosis (years)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120797/",
+        "location": "Results, Outcomes of Surveillance and Treatment",
+        "text": "The median survival time for the 20 HRI with PDAC or high grade precursor neoplasm (targets of screening) diagnosed during surveillance was significantly greater than that for 4 HRI who were late or stopped surveillance-5.3 years (IQ range 1.2 – 11.1 years) versus 1.4 years (IQ range 0.39-3.5 years, p < 0.0001."
+      }
+    }
+  ]
+}

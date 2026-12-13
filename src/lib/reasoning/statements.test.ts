@@ -423,10 +423,11 @@ describe("probe 10: the regulatory chain", () => {
       "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-matulane-label-2026-10-09", "fda-busulfex-label-2026-10-14", "nice-ta1199-2026-10-14",
       "fda-keytruda-label-2026-10-16", "fda-keytruda-qlex-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-sprycel-label-2026-10-16",
       "fda-cytarabine-label-2026-10-19", "fda-jemperli-label-2026-10-19",
-      "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26", "fda-carmustine-label-2026-10-27", "fda-methotrexate-injection-label-2026-10-29",
-      "fda-lumakras-label-2026-11-03", "fda-welireg-label-2026-11-06", "fda-mimrylo-label-2026-11-07", "nice-htg786-2026-11-12", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-hybreza-label-2026-11-13", "fda-tecentriq-label-2026-11-13",
+      "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26", "fda-anktiva-label-2026-10-27", "fda-carmustine-label-2026-10-27", "fda-methotrexate-injection-label-2026-10-29",
+      "fda-lumakras-label-2026-11-03", "fda-welireg-label-2026-11-06", "fda-mimrylo-label-2026-11-07", "nice-htg786-2026-11-12",
+      "fda-herceptin-label-2026-11-13", "fda-imfinzi-label-2026-11-13", "fda-rozlytrek-label-2026-11-13", "fda-tecentriq-hybreza-label-2026-11-13", "fda-tecentriq-label-2026-11-13",
       "fda-lonsurf-label-2026-11-18", "fda-gavreto-label-2026-11-19", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
-      "fda-cabometyx-label-2026-11-30", "fda-cometriq-label-2026-11-30", "fda-xeloda-label-2026-11-30",
+      "fda-cabometyx-label-2026-11-30", "fda-columvi-label-2026-11-30", "fda-cometriq-label-2026-11-30", "fda-xeloda-label-2026-11-30",
       "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "nice-ta1213-2026-12-03", "fda-turalio-label-2026-12-04", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
     ];
     expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
@@ -469,6 +470,48 @@ describe("probe 10: the regulatory chain", () => {
       claims: ["ks-paclitaxel-neutrophil", "ks-reg-us-paclitaxel", "pscc-reg-us-paclitaxel", "tet-reg-us-paclitaxel", "tgct-reg-us-paclitaxel", "vul-reg-us-paclitaxel"],
       cards: ["kaposi-sarcoma-decision#ks-art-paclitaxel"],
     });
+  });
+
+  it("separates salivary fusion and HER2 indications from off-label use and a terminated appraisal", () => {
+    const claim = (id: string) => registry.claimsById.get("sg-reg-" + id)!;
+    expect(claim("eu-entrectinib").situation.salivaryNtrk).toEqual(["fusion"]);
+    expect(claim("eu-entrectinib").evidence[0]!.quote!.text).toContain("older than 1 month");
+    expect(byId.get("nice-ta1118-2026-01-07")).toMatchObject({ status: "terminated", affectedClaims: ["sg-reg-nice-entrectinib"] });
+    for (const region of ["us", "eu"]) {
+      expect(claim(region + "-tdxd").situation.salivaryHer2).toEqual(["ihc", "both"]);
+      expect(claim(region + "-tdxd").statement).toContain("IHC 3+");
+    }
+    expect(claim("us-trastuzumab").statement).toContain("off-label");
+    expect(claim("us-bicalutamide").situation.salivaryAr).toEqual(["positive"]);
+    expect(claim("us-pembrolizumab-tmb-h").evidence[0]!.quote!.text).toContain("≥13 mutations/megabase");
+  });
+
+  it("distinguishes the two EU bladder authorisations from NICE termination and the broader US Anktiva label", () => {
+    const records = ["ema-anktiva-epar", "ema-adstiladrin-epar", "nice-ta1163-2026-06-04"].map(id => byId.get(id)!);
+    expect(replayRegulatoryAsOf(records, "2025-12-31", TODAY).transitions).toMatchObject([
+      { date: "2026-02-16", to: "active-label", affectedClaims: ["nmibc-reg-eu-nogapendekin"] },
+      { date: "2026-05-28", to: "active-label", affectedClaims: ["nmibc-reg-eu-nadofaragene"] },
+      { date: "2026-06-04", to: "terminated", affectedClaims: ["nmibc-reg-nice-nogapendekin"] },
+    ]);
+    const bladder = (id: string) => registry.claimsById.get("nmibc-reg-" + id)!;
+    expect(bladder("us-nogapendekin").evidence[0]!.quote!.text).not.toContain("carcinoma in situ");
+    expect(bladder("eu-nogapendekin").evidence[0]!.quote!.text).toContain("carcinoma in situ");
+    expect(bladder("us-pembrolizumab").statement).toContain("cystectomy");
+    expect(registry.claimsById.get("uro-reg-nice-ev-pembrolizumab")!.situation.platinumFitness).toEqual(["cisplatin", "carboplatin-only"]);
+  });
+
+  it("preserves line and prior-treatment restrictions across blood cancer labels", () => {
+    const scope = (id: string) => registry.claimsById.get(id)!.situation;
+    for (const drug of ["teclistamab", "elranatamab", "talquetamab"]) {
+      expect(scope("mm-reg-us-" + drug).priorMyelomaLines).toEqual(["four", "five-or-more"]);
+      expect(scope("mm-reg-eu-" + drug).priorMyelomaLines).toEqual(["three", "four", "five-or-more"]);
+    }
+    expect(scope("dlbcl-reg-eu-glofitamab").dlbclLine).toEqual(["third-line-or-later"]);
+    expect(scope("dlbcl-reg-eu-glofitamab-gemox").dlbclLine).toContain("second-line");
+    expect(scope("cll-reg-us-pirtobrutinib-first").cllLine).toEqual(["first-line"]);
+    expect(scope("cll-reg-nice-pirtobrutinib").cllPriorTargeted).toContain("btk-inhibitor-exposed");
+    expect(scope("iml-reg-us-brexucabtagene").mclPriorTargeted).toBeUndefined();
+    expect(scope("iml-reg-eu-brexucabtagene").mclPriorTargeted).toContain("other-btk-inhibitor");
   });
 
   it("keeps thymic checkpoint safety, biomarker indications and NICE scope separately traceable", () => {
@@ -576,6 +619,8 @@ describe("probe 10: the regulatory chain", () => {
   it("replays a year of supersession and termination, carrying the superseded record's claims and cards to the successor", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, "2024-12-31", "2025-12-31");
     expect(replay.transitions.map(t => `${t.recordId}:${t.kind}:${t.certainty}`).sort()).toEqual([
+      "ema-augtyro-epar:published:certain", "fda-balversa-label-2025-10-24:published:certain", "fda-talvey-label-2025-10-08:published:certain",
+      "nice-ta1062-2025-05-12:published:certain", "nice-ta1097-2025-09-11:published:certain",
       "fda-olaparib-2025-07-10:published:certain", "ema-imbruvica-mcl-ii-0092:published:certain",
       "nice-ta1065-2025-05-28:published:certain", "nice-ta1079-2025-07-23:published:certain", "nice-ta1091-2025-08-20:published:certain",
       "nice-ta1099-2025-10-01:published:certain", "fda-tibsovo-label-2025-12-22:published:certain",

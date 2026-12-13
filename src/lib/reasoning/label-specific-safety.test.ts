@@ -47,6 +47,21 @@ function evaluate(id: string, atoms: AtomicValues) {
 
 describe("label-specific safety on expanded regimens", () => {
   it.each([
+    ["opt-mnsclc-alectinib", "alectinib", "cpkTimesUln", 5, 5.01],
+    ["mtnbc-talazoparib", "talazoparib", "hemoglobinGdl", 8, 7.9],
+    ["cml-imatinib", "imatinib", "altTimesUln", 5, 5.01],
+    ["cml-imatinib", "imatinib", "astTimesUln", 5, 5.01],
+    ["cml-asciminib-first", "asciminib", "lipaseTimesUln", 2, 2.01],
+    ["cml-asciminib-first", "asciminib", "amylaseTimesUln", 2, 2.01],
+  ] as const)("checks the strict %s (%s) %s boundary", (id, drug, atom, boundary, trigger) => {
+    const facts: AtomicValues = drug === "asciminib" ? { pancreaticSymptoms: "absent" } : {};
+    expect(evaluate(id, { ...facts, [atom]: boundary })).toEqual([]);
+    expect(evaluate(id, { ...facts, [atom]: trigger })).toMatchObject([
+      { drugs: [drug], dimension: atom, severity: "hold", kind: "contraindication" },
+    ]);
+  });
+
+  it.each([
     { id: "dlbcl-r-chop", atoms: cmt, control: { charcotMarieTooth: "none" }, drug: "vincristine",
       severity: "contraindicated", reason: /demyelinating.*Charcot/i, source: "49596de6-ab18-49d1-9e5b-30968fc21c36" },
     { id: "pscc-neoadjuvant-tip", atoms: obstruction, control: { urinaryOutflowObstruction: "absent" }, drug: "ifosfamide",
@@ -267,7 +282,7 @@ describe("label rule contract", () => {
     const json = JSON.stringify(LABEL_SPECIFIC_SAFETY_RULES);
     const rules: LabelSpecificSafetyRule[] = JSON.parse(json);
     expect(rules).toEqual(LABEL_SPECIFIC_SAFETY_RULES);
-    expect(rules).toHaveLength(21);
+    expect(rules).toHaveLength(25);
     expect(new Set(rules.map(r => r.gate)).size).toBe(rules.length);
     const slice = rules.filter(r => r.drugs.some(d => d === "bevacizumab"));
     expect(labelSpecificSafetyAlerts("mcrc-doublet-bev", allDrugs, allRisks, {}, slice)).toEqual(bev(allRisks));

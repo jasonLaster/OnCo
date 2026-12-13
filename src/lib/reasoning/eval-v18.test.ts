@@ -78,22 +78,22 @@ describe("Eval v18 clinical safety, longitudinal rechallenge, named comedication
     expect(report.unexpectedFailures).toBe(0);
     expect(report.staleGaps).toBe(0);
     expect(report.knownGaps).toBe(report.probes.filter(p => p.knownGap).length);
-    expect(report.knownGaps).toBe(15);
-    expect(report.passed).toBe(0);
-    expect(report.compositePct).toBe(0);
+    expect(report.knownGaps).toBe(11);
+    expect(report.passed).toBe(4);
+    expect(report.compositePct).toBe(100 * 4 / 15);
     expect(failsEvalV18(report, true)).toBe(false);
   });
 
   it("pins controls, requirements and passing requirements separately for every probe", () => {
     expect(report.observations).toBe(96);
     expect(report.observations - report.controlObservations).toBe(54);
-    expect(report.observationsPassed).toBe(42);
+    expect(report.observationsPassed).toBe(62);
     expect(report.probes.map(p => [
       p.observations.filter(o => o.kind === "control").length,
       p.observations.filter(o => o.kind === "fixture").length,
       p.observations.filter(o => o.kind === "fixture" && o.pass).length,
     ])).toEqual([
-      [1, 5, 0], [1, 5, 0], [1, 5, 0], [1, 5, 0],
+      [1, 5, 5], [1, 5, 5], [1, 5, 5], [1, 5, 5],
       [2, 2, 0], [2, 2, 0], [2, 2, 0], [2, 2, 0],
       [6, 5, 0], [6, 5, 0], [6, 5, 0], [6, 5, 0],
       [1, 1, 0], [1, 1, 0], [4, 4, 0],

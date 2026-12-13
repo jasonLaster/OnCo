@@ -39,6 +39,36 @@ const holds = [
     detail: "At a temperature of 100.4°F or higher, hold trametinib or dabrafenib if used alone. Hold both drugs if used together. Check for infection.",
     basis: "Mekinist, section 5.8 (DailyMed setid 0002ad27-779d-42ab-83b5-bc65453412a1). Tafinlar, section 5.6 (DailyMed setid fee1e6b1-e1a5-4254-9f2e-a70e0f8dbdea).",
   },
+  {
+    gate: "alectinib-cpk", drugs: ["alectinib"], severity: "hold",
+    anyOf: [{ atom: "cpkTimesUln", comparator: ">", cutoff: 5, unit: "× ULN" }],
+    detail: "Hold alectinib for “CPK elevation greater than 5 times ULN”.",
+    basis: "ALECENSA, section 2.4, Table 3 (DailyMed setid 42c49deb-713b-427a-9670-08af08adcffb).",
+  },
+  {
+    gate: "talazoparib-hemoglobin", drugs: ["talazoparib"], severity: "hold",
+    anyOf: [{ atom: "hemoglobinGdl", comparator: "<", cutoff: 8, unit: "g/dL" }],
+    detail: "Hold talazoparib for “Hemoglobin <8 g/dL” until haemoglobin reaches at least 9 g/dL.",
+    basis: "TALZENNA, section 2.5, Table 3 (DailyMed setid f2423edd-6d24-495c-aec1-c2f457f08d9a).",
+  },
+  {
+    gate: "imatinib-transaminases", drugs: ["imatinib"], severity: "hold",
+    anyOf: [
+      { atom: "altTimesUln", comparator: ">", cutoff: 5, unit: "× IULN" },
+      { atom: "astTimesUln", comparator: ">", cutoff: 5, unit: "× IULN" },
+    ],
+    detail: "Hold imatinib for “liver transaminases greater than 5 times the IULN”.",
+    basis: "GLEEVEC, section 2.13 (DailyMed setid 211ef2da-2868-4a77-8055-1cb2cd78e24b).",
+  },
+  {
+    gate: "asciminib-pancreatic-enzymes", drugs: ["asciminib"], severity: "hold",
+    anyOf: [
+      { atom: "lipaseTimesUln", comparator: ">", cutoff: 2, unit: "× ULN" },
+      { atom: "amylaseTimesUln", comparator: ">", cutoff: 2, unit: "× ULN" },
+    ],
+    detail: "For asymptomatic amylase or lipase above 2 x ULN on asciminib, “Withhold SCEMBLIX until resolved to less than 1.5 x ULN.” With abdominal symptoms, evaluate for pancreatitis.",
+    basis: "SCEMBLIX, sections 2.4 (Table 2) and 5.2 (DailyMed setid e33001e7-3650-42b1-ae56-cddb5c43aa2b).",
+  },
 ] as const satisfies readonly LabelHold[];
 
 export type LabelSpecificSafetyRule = TemplateRule | typeof holds[number];

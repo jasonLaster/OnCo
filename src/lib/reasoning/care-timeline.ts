@@ -732,7 +732,7 @@ function treatmentInput(
     doseFloors.push("priorLuPsmaCycles");
   }
 
-  // The board uses lines as eligibility prerequisites. Only lifetime dose calculations above span primaries.
+  // Lines, prerequisites and recurrence intervals belong to the selected primary.
   const lines = rows.filter(r => r.primaryId === primaryId);
   if (!lines.length) return { atoms };
   const priorDrugs = [...new Set(lines.map(c => c.drug))];
@@ -783,6 +783,10 @@ function project(h: History, q: Query, heads: CareEvent[]) {
   const toxicityHistory = events.filter(e => e.kind === "toxicity");
   const rows = courses(events, h.roots, retracted, timelineWarnings, owner);
   const exposure = exposures(rows, q.asOfClinical);
+  const lifetimeDrugs = [...new Set(rows.map(r => r.drug))];
+  // A legacy log may switch cancer without identifying episodes. Preserve exposure across that
+  // switch, while an explicit primary query or tagged history returns only the selected drugs.
+  const unscoped = !q.primaryId && !events.some(e => "primaryId" in e && e.primaryId);
   const { latestObservations, conflictingObservations, nonInformativeResults, currentFacts } = measurements(events, q, belongs);
   const trastuzumab = exposure.priorExposures.filter(e => e.drug === "trastuzumab")
     .sort((a, b) => a.lastDoseDate.localeCompare(b.lastDoseDate)).at(-1);
@@ -967,6 +971,10 @@ function project(h: History, q: Query, heads: CareEvent[]) {
     if (mediastinal.length) atoms.priorMediastinalRadiotherapyGy = round(mediastinal.reduce((sum, f) => sum + f.totalGy, 0));
     const doseFloors: string[] = [];
     const options = treatmentInput(primaryEvents, rows, exposure, atoms, doseFloors, mediastinal.length > 0, primaryId);
+    if (unscoped && diagnosis && rows.some(r => r.primaryId !== undefined && r.primaryId !== primaryId)) {
+      options.priorDrugsForPrimary = options.priorDrugs ?? null;
+      options.priorDrugs = lifetimeDrugs;
+    }
     const parsed = resolveHer2Reflex(SituationSchema.parse({ cancer, ...patient }), atoms);
 
     const clinicalFlags = checkpointFlags(toxicityHistory, atoms);
@@ -996,7 +1004,7 @@ function project(h: History, q: Query, heads: CareEvent[]) {
     }
     const safetyHolds = [...comedicationConflicts, ...clinicalFlags.filter(f => f.severity === "hold")];
     const timeline = {
-      primaryId, toxicityHistory, monthsSinceLastTrastuzumab, comedicationConflicts, safetyHolds, timelineWarnings,
+      primaryId, lifetimeDrugs, toxicityHistory, monthsSinceLastTrastuzumab, comedicationConflicts, safetyHolds, timelineWarnings,
       radiotherapyFields: [
         ...radiotherapyFields.map(f => ({ eventId: f.id, site: f.site, totalGy: f.totalGy, fractions: f.fractions, effectiveAt: f.effectiveAt, endDate: f.endDate, active: f.active, planned: false })),
         ...plannedRadiotherapyFields.map(f => ({ eventId: f.id, site: f.site, totalGy: f.totalGy, fractions: f.fractions, effectiveAt: f.effectiveAt, endDate: f.endDate, active: false as boolean | undefined, planned: true })),

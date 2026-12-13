@@ -317,7 +317,7 @@ describe("compiled safety rules: route, backbone, absence and lineage", () => {
     expect(imiquimod(false)).toEqual(["hbv-reactivation:warning:imiquimod"]);
   });
 
-  it("never drops a drug a backbone gives: a board gate warns on it, a screen holds only what every regimen gives", () => {
+  it("distinguishes optional backbones from mandatory risks across regimens", () => {
     const chemo = opt(["pembrolizumab"], { regimens: [["pembrolizumab", "cisplatin"], ["pembrolizumab", "carboplatin"]] });
     const renal = run(chemo, { renalFunction: ["crcl-under-30"] }).filter(f => f.family === "organ-renal");
     expect(brief(renal)).toEqual(["cisplatin-renal:warning:cisplatin"]);
@@ -326,13 +326,73 @@ describe("compiled safety rules: route, backbone, absence and lineage", () => {
     const pregnant = run(chemo, { pregnancyStatus: ["pregnant"] });
     expect(pregnant.find(f => f.gate === "pregnancy-fetal-harm")?.drugs.sort()).toEqual(["carboplatin", "cisplatin", "pembrolizumab"]);
     expect(pregnant.find(f => f.gate === "pregnancy-fetal-harm")?.severity).toBe("hold");
-    // The option's own drug keeps its severity; a backbone drug the gate also names is a warning beside it.
+    // The only allowed backbone gives pemetrexed. Its own renal hold stands beside the cisplatin contraindication.
     const own = run(opt(["cisplatin"], { regimens: [["cisplatin", "pemetrexed"]] }), { renalFunction: ["crcl-under-30"] });
-    expect(brief(own.filter(f => f.family === "organ-renal"))).toEqual(["cisplatin-renal:contraindicated:cisplatin", "pemetrexed-renal:warning:pemetrexed"]);
+    expect(brief(own.filter(f => f.family === "organ-renal"))).toEqual(["cisplatin-renal:contraindicated:cisplatin", "pemetrexed-renal:hold:pemetrexed"]);
     const parp = opt(["pembrolizumab"], { regimens: [["pembrolizumab", "talazoparib"], ["pembrolizumab", "carboplatin"]] });
     expect(of("organ-haematologic", run(parp, {}, { anc: 500 }))).toEqual(["talazoparib-anc:warning:talazoparib"]);
     expect(of("organ-haematologic", run(opt(["talazoparib"], { regimens: [["talazoparib", "pembrolizumab"]] }), {}, { anc: 500 })))
       .toEqual(["talazoparib-anc:hold:talazoparib"]);
+  });
+
+  it("checks every permissible backbone and keeps TIP specific to penile cancer", () => {
+    const dpd = (regimens: string[][]) => of("pharmacogenomic", run(opt([], { regimens }), { dpydStatus: ["poor-metaboliser"] }));
+    expect(dpd([["fluorouracil"], ["capecitabine"]])).toEqual(["dpyd-deficiency:contraindicated:fluorouracil+capecitabine"]);
+    expect(dpd([["fluorouracil"], ["irinotecan"]])).toEqual(["dpyd-deficiency:warning:fluorouracil"]);
+    const tip = (modelCancer: string, extra: string[] = []) => run(opt(["paclitaxel", "ifosfamide", "cisplatin", ...extra], { modelCancer }),
+      { baselineNeuropathy: ["grade-2-or-higher"] }).find(f => f.gate === "neuropathy")?.severity;
+    expect(tip("penile")).toBe("hold");
+    expect(tip("testicular")).toBe("warning");
+    expect(tip("penile", ["carboplatin"])).toBe("warning");
+  });
+
+  it("honours measured organ thresholds even when the liver was marked adequate", () => {
+    const liver = (drug: string, atoms: AtomicValues) => run(opt([drug]), { hepaticFunction: ["adequate"] }, atoms);
+    const doxo = (atoms: AtomicValues) => liver("doxorubicin", atoms).map(f => f.severity);
+    expect(doxo({ bilirubinUmolL: 19.9 })).toEqual([]);
+    for (const bilirubinUmolL of [20, 50, 85.5]) expect(doxo({ bilirubinUmolL })).toEqual(["warning"]);
+    expect(doxo({ bilirubinMgDl: 5 })).toEqual(["warning"]);
+    expect(doxo({ bilirubinUmolL: 85.51 })).toEqual(["contraindicated"]);
+    expect(doxo({ bilirubinMgDl: 6 })).toEqual(["contraindicated"]);
+    expect(doxo({ childPugh: "C", bilirubinUmolL: 40 })).toEqual(["contraindicated"]);
+    const doc = (atoms: AtomicValues) => liver("docetaxel", atoms);
+    expect(doc({ astTimesUln: 1.5, alpTimesUln: 3 })).toEqual([]);
+    expect(doc({ altTimesUln: 2, alkalinePhosphataseTimesUln: 2.5 })).toEqual([]);
+    for (const rows of [doc({ bilirubinTimesUln: 2 }), doc({ bilirubinMgDl: 2, bilirubinUlnMgDl: 1 }),
+      doc({ astTimesUln: 1.51, alpTimesUln: 2.51 }), doc({ altTimesUln: 2, alkalinePhosphataseTimesUln: 3 }),
+      liver("brentuximab-vedotin", { childPugh: "B" }), liver("brentuximab-vedotin", { childPugh: "C" })]) {
+      expect(rows).toMatchObject([{ severity: "hold", requiredCheck: expect.stringMatching(/conflicts.*adequate liver function/) }]);
+    }
+    expect(crcl(["brentuximab-vedotin"], 29)).toEqual(["brentuximab-vedotin-renal:hold:brentuximab-vedotin"]);
+    expect(crcl(["brentuximab-vedotin"], 30)).toEqual([]);
+  });
+
+  it("screens pharmacogenomic atoms across backbones without extending the *6 label to other products", () => {
+    const option = opt(["sacituzumab-govitecan"], { regimens: [["sacituzumab-govitecan", "irinotecan", "mercaptopurine"]] });
+    for (const ugt1a1Genotype of ["*6/*6", "*6/*28", "*28/*6"]) {
+      expect(run(option, {}, { ugt1a1Genotype })).toMatchObject([{ drugs: ["irinotecan"], severity: "warning", viaBackbone: true }]);
+    }
+    for (const ugt1a1Genotype of ["*28/*28", "homozygous-28"]) {
+      expect(run(opt(["irinotecan"]), { ugt1a1Genotype: ["homozygous-28"] }, { ugt1a1Genotype })).toHaveLength(1);
+      expect(run(opt(["irinotecan"]), {}, { ugt1a1Genotype })).toMatchObject([{ gate: "ugt1a1-homozygous" }]);
+    }
+    for (const ugt1a1Genotype of ["*1/*1", "6/6"]) expect(run(option, {}, {
+      ugt1a1Genotype, tpmtStatus: "normal-metaboliser", nudt15Status: "normal-metaboliser",
+    })).toEqual([]);
+    expect(brief(run(option, {}, { tpmtStatus: "poor-metaboliser", nudt15Status: "poor-metaboliser" }))).toEqual([
+      "nudt15-deficiency:warning:mercaptopurine", "tpmt-deficiency:warning:mercaptopurine",
+    ]);
+  });
+
+  it("requires a confirmed simultaneous CYP3A4 exposure for the pharmacist hold", () => {
+    const option = opt(["ribociclib", "cisplatin"]);
+    const dual = { cyp3a4Comedication: ["strong-inducer", "strong-inhibitor"] };
+    expect(run(option, dual)).toEqual([]);
+    expect(run(option, dual, { cyp3a4ComedicationConflict: "hold" })).toMatchObject([{
+      gate: "comedication-conflict", severity: "hold", drugs: ["ribociclib"], requiredCheck: expect.stringContaining("pharmacist"),
+    }]);
+    for (const direction of dual.cyp3a4Comedication)
+      expect(brief(run(option, { cyp3a4Comedication: [direction] }))).toEqual(["drug-interaction-cyp3a4:warning:ribociclib"]);
   });
 
   it("says nothing on a fact that was not stated or a value that was not measured", () => {
@@ -568,7 +628,7 @@ describe("compiled safety rules: a page ships only its own rules", () => {
         name, models: rows.length, full, smallest: rows[0], median, largest: rows.at(-1), top5: rows.slice(-5).reverse(),
         under5k: rows.filter(r => r.bytes < 5 * 1024).length, rows,
       })}`);
-      expect(rows.length).toBeGreaterThanOrEqual(72);
+      expect(rows.length).toBeGreaterThanOrEqual(73);
       for (const r of rows) {
         expect(r.bytes, r.model).toBeLessThan(5 * 1024);
         expect(r.bytes, r.model).toBeLessThan(full);

@@ -115,6 +115,11 @@ const ALL = <D extends Dimension>(d: D): readonly string[] => DIMENSIONS[d];
  */
 export const SITUATION_EXCLUSIONS: readonly ExclusionRule[] = [
   {
+    id: "gtn-stage-iv-is-high-risk", cancers: ["gestational-trophoblastic"],
+    when: { dimension: "clinicalStage", values: ["IV"] }, forbids: { dimension: "gtnSetting", values: ["low", "upper-low", "adverse"] },
+    basis: "In conventional gestational trophoblastic neoplasia, FIGO stage IV is high risk even with a score below 7. Check the stage and risk group together (FIGO 2025 update, PMC12411817).",
+  },
+  {
     id: "pcr-is-node-negative", cancers: ["breast-cancer"],
     when: { dimension: "pathologicResponse", values: ["pcr"] }, forbids: { dimension: "residualNodes", values: ["ypn-positive"] },
     basis: "A pathologic complete response is no residual invasive cancer in the breast or the nodes (ypT0/Tis ypN0); positive nodes at surgery are residual disease.",
@@ -435,6 +440,9 @@ export type BoardComparison = {
 export type BoardOptions = {
   /** Drugs already given. Omitted with `priorLines` too, the history is unknown and every prerequisite is pending. */
   priorDrugs?: readonly string[];
+  /** A legacy timeline may also report lifetime exposure in priorDrugs. Only the current primary can
+   * satisfy a prerequisite. Null means no history is known for this primary, even after JSON replay. */
+  priorDrugsForPrimary?: readonly string[] | null;
   priorLines?: readonly PriorLine[];
   treatmentFreeInterval?: TreatmentFreeInterval | string;
   atoms?: AtomicValues;
@@ -742,6 +750,8 @@ function envelopeGraphCohortLepto(g: ArgumentGraph, cohort: string | undefined):
  * prerequisite is pending on it rather than assumed met or unmet.
  */
 export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, rawPatient: Situation, opts: BoardOptions = {}): BoardComparison {
+  // Scope both named prerequisites and the fallback that turns a drug into a line of unknown outcome.
+  if (opts.priorDrugsForPrimary !== undefined) opts = { ...opts, priorDrugs: opts.priorDrugsForPrimary ?? undefined };
   const patient = resolveHer2Reflex(rawPatient, opts.atoms);
   const conflicts = situationConflicts(patient, g.cancerParents);
   const historyKnown = opts.priorDrugs !== undefined || opts.priorLines !== undefined;

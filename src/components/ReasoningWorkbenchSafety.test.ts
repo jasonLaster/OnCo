@@ -540,7 +540,9 @@ describe("clinical-safety sweep: the browser raises every alert the board raises
   const atomCases: Record<string, number | string>[] = [
     { anc: 800 }, { anc: 1200 }, { anc: 1500 }, { creatinineClearanceMlMin: 25 }, { creatinineClearanceMlMin: 45 }, { creatinineClearanceMlMin: 75 },
     { priorDoxorubicinMgM2: 450 }, { priorEpirubicinMgM2: 900 }, { priorLiposomalDoxorubicinMgM2: 450 }, { priorCisplatinMgM2: 300 },
-    { qtcMs: 485 }, { platinumFreeMonths: 5 },
+    { qtcMs: 449 }, { qtcMs: 450 }, { qtcMs: 485 }, { platinumFreeMonths: 5 },
+    { ugt1a1Genotype: "*6/*6" }, { ugt1a1Genotype: "*6/*28" }, { ugt1a1Genotype: "*28/*28" }, { ugt1a1Genotype: "*1/*1" },
+    { tpmtStatus: "poor-metaboliser" }, { nudt15Status: "poor-metaboliser" }, { cyp3a4ComedicationConflict: "hold" },
     { bilirubinMgDl: 6 }, { bilirubinUmolL: 86 }, { bilirubinTimesUln: 2 }, { childPugh: "B" }, { childPugh: "C" },
     { astTimesUln: 2, alkalinePhosphataseTimesUln: 3 }, { neuropathyGrade: 2 }, { priorMediastinalRadiotherapyGy: 20 }, { pgpComedication: "strong-inducer" }, { pgpComedication: "strong-inhibitor" },
     { lvefPercent: 40 }, { interstitialLungDisease: "active" }, { interstitialLungDisease: "history" },

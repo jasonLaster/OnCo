@@ -1,3 +1,6 @@
+import {
+  ANTHRACYCLINE_CUMULATIVE_ATOMS, CYP_CONFLICT_REVIEW, GENOTYPE_REVIEWS, backboneSeverity, homozygous28, isPenileTip,
+} from "@/lib/reasoning/safety-rules-compiled";
 import { FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS as REGIMEN_COMPONENTS_LITE, systemic, topicalDrugs } from "@/lib/reasoning/safety-fitness";
 import { organScreenLite, type OrganGate } from "./ReasoningWorkbenchSafetyOrgan";
 import { ddiWarnings, STATED_CYP3A4_LITE, type DdiGate } from "./ReasoningWorkbenchSafetyDdi";
@@ -30,6 +33,7 @@ import type { Situation } from "@/lib/reasoning/situation";
 export type SafetySeverityLite = "contraindicated" | "hold" | "warning";
 export type SafetyGateLiteId =
   | OrganGate
+  | typeof GENOTYPE_REVIEWS[number]["gate"] | "comedication-conflict"
   | DdiGate
   | typeof FITNESS_GATES[number]["id"] | "hepatic-function" | "drug-interaction-cyp3a4"
   | "checkpoint-ineligible" | "cisplatin-renal" | "capecitabine-renal" | "pemetrexed-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan"
@@ -47,7 +51,7 @@ export type SafetyGateLiteId =
   | "methotrexate-renal" | "hbv-reactivation" | "transplant-autoimmune" | "preoperative-unresectable" | "pdl1-assay" | "plasma-ctdna-negative"
   | "anthracycline-cumulative" | "anthracycline-after-mediastinal-radiotherapy" | "cisplatin-cumulative";
 
-export { REGIMEN_COMPONENTS_LITE };
+export { REGIMEN_COMPONENTS_LITE, ANTHRACYCLINE_CUMULATIVE_ATOMS, backboneSeverity, isPenileTip };
 
 /** intervention.ts `STRATEGY_COMPONENTS`: the drugs a strategy that names them gives, by its id. */
 export const STRATEGY_COMPONENTS_LITE: { readonly [strategy: string]: readonly string[] } = {
@@ -68,12 +72,6 @@ export const CARDIAC_LVEF_BASIS = "Anthracyclines and HER2-directed drugs can re
 export const ILD_LABELLED_BASIS = "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine, bleomycin, everolimus, methotrexate, carmustine and busulfan, sometimes fatal. Their US labels say so (DailyMed, read 2026-12-12). \"Non-infectious pneumonitis is a class effect of rapamycin derivatives.\" (Afinitor, everolimus, 5.1). \"Methotrexate-induced pulmonary toxicity including acute or chronic interstitial pneumonitis and irreversible or fatal cases can occur at all dose levels.\" (Methotrexate Injection, 5.10). \"Carmustine for Injection causes dose-related pulmonary toxicity.\" and \"Delayed pulmonary toxicity can occur years after treatment, and can result in death\" (Carmustine for Injection, boxed warning). \"Bronchopulmonary dysplasia with pulmonary fibrosis is a rare but serious complication following chronic busulfan therapy.\" (Busulfex, busulfan, 5.6). A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.";
 /** Methotrexate's renal gate: the label's clearance below 90 mL/min, and its warning of acute renal failure. */
 export const METHOTREXATE_RENAL_BASIS = "The US methotrexate injection label (DailyMed, setid a63364d5-4dfa-49d7-8a5e-c8959ae1d37a, read 2026-12-12) says: \"Methotrexate elimination is reduced in patients with renal impairment [creatinine clearance (CLcr) less than 90 mL/min, calculated using Cockcroft-Gault]\" (8.6). It says: \"Patients with renal impairment are at increased risk for methotrexate adverse reactions\" and \"Consider reducing the dose or discontinuing Methotrexate Injection in patients with renal impairment as appropriate.\" (8.6). It warns: \"Methotrexate can cause renal toxicity including irreversible acute renal failure.\" (5.6). Below 30 mL/min methotrexate is not started until a renal and oncology review. Below 90 mL/min the dose, hydration and monitoring are reviewed with the clearance before starting.";
-/** The cumulative anthracycline atoms and the dose at which each holds a further course of the class. */
-export const ANTHRACYCLINE_CUMULATIVE_ATOMS = [
-  { atom: "priorDoxorubicinMgM2", drug: "doxorubicin", holdAtMgM2: 400 },
-  { atom: "priorEpirubicinMgM2", drug: "epirubicin", holdAtMgM2: 900 },
-  { atom: "priorLiposomalDoxorubicinMgM2", drug: "liposomal doxorubicin", holdAtMgM2: 450 },
-] as const;
 export const ANTHRACYCLINE_CUMULATIVE_BASIS = "Anthracycline cardiomyopathy rises with the lifetime cumulative dose. A further course is not started at a cumulative doxorubicin-equivalent dose of 400 mg/m² or more without a cardiac review. The labels count the whole class together (DailyMed, read 2026-12-12). \"The risk of cardiomyopathy was 11% when the cumulative anthracycline dose was between 450 mg/m² to 550 mg/m².\" (doxorubicin hydrochloride liposome injection, boxed warning). \"Include prior use of other anthracyclines or anthracenediones in calculations of cumulative dose.\" (the same label, 5.1). \"The risk of cardiomyopathy is proportional to the cumulative exposure with incidence rates from 0.9% at a cumulative dose of 550 mg/m², 1.6% at 700 mg/m², and 3.3% at 900 mg/m².\" (Ellence, epirubicin). So a further anthracycline, liposomal anthracycline or mitoxantrone is held for a cardiac review once 400 mg/m² of doxorubicin, 900 mg/m² of epirubicin or 450 mg/m² of liposomal doxorubicin has been given. The board converts no dose of one drug into another's.";
 /** patient-safety.ts `measuredDrugFindings`: the cumulative cisplatin dose that prompts a review, and its basis. */
 export const CISPLATIN_CUMULATIVE_REVIEW_MG_M2 = 300;
@@ -539,9 +537,6 @@ export function neuropathyBand(patient: Readonly<Record<string, unknown>>, atoms
       allInLite(patient.baselineNeuropathy, high) || allInLite(patient.neuropathy, high)) return ["grade-2-or-higher"];
 }
 
-// Salvage TIP in germ-cell cancer has a separate treatment context.
-export const isPenileTip = (cancer: string, drugs: readonly string[]) =>
-  cancer === "penile" && ["paclitaxel", "ifosfamide", "cisplatin"].every(d => drugs.includes(d)) && !drugs.includes("carboplatin");
 export const TIP_NEUROPATHY_BASIS = "TIP requires cisplatin. Grade 2 or worse peripheral neuropathy meets the Galsky consensus criterion for cisplatin ineligibility. Review the regimen before treatment.";
 
 export const ACTIVE_ILD_BASIS = "These drugs can cause interstitial pneumonitis. With active interstitial lung disease, treatment needs a pulmonary review before starting.";
@@ -748,13 +743,6 @@ export function safetyRegimensLite(o: Pick<SafetyOptionLite, "intervention" | "c
   return o.coAdministered.map((alt) => [...new Set([...own, ...alt.flatMap((d) => [d, ...(REGIMEN_COMPONENTS_LITE[d] ?? [])])])]);
 }
 
-/** A drug contraindication blocks the choice only when even the least restrictive alternative blocks it.
- * Unverified trial fitness remains a review of the chosen combination. */
-export function backboneSeverity(hits: readonly ({ severity: SafetySeverityLite } | undefined)[], fitness: boolean): SafetySeverityLite {
-  if (fitness || !hits.length || hits.some(h => !h || h.severity === "warning")) return "warning";
-  return hits.some(h => h?.severity === "hold") ? "hold" : "contraindicated";
-}
-
 function backboneMatchLite(o: SafetyOptionLite, match: GateLite["match"], fitness: boolean) {
   if (!o.coAdministered?.length) return undefined;
   const hits = safetyRegimensLite(o).map(r => match(r));
@@ -824,6 +812,33 @@ export function safetyTogglesFor(options: readonly SafetyOptionLite[], situation
 }
 
 export type SafetyAlertLite = { option: string; gate: SafetyGateLiteId; severity: SafetySeverityLite; dimension: string; drugs: string[]; deferredToModel: boolean; basis: string };
+/** The timeline distinguishes simultaneous exposure from a list of possible alternatives.
+ * Only its explicit conflict atom requires a hold. Screen every drug the option may give. */
+export function atomReviewAlerts(
+  option: string, regimens: readonly (readonly string[])[], atoms: SafetyAtomsLite,
+  sensitive: (drug: string) => boolean,
+) {
+  const drugs = [...new Set(regimens.flat())];
+  const alerts = [];
+  for (const rule of GENOTYPE_REVIEWS) {
+    const value = atoms[rule.atom];
+    if (typeof value !== "string" || !rule.values.some(v => v === value) || !drugs.includes(rule.drug)) continue;
+    alerts.push({
+      option, gate: rule.gate, dimension: rule.atom, values: [value], drugs: [rule.drug], severity: "warning" as const,
+      kind: "contraindication" as const, deferredToModel: false, basis: rule.basis, detail: `${rule.gene} ${value}. ${rule.basis}`,
+    });
+  }
+  if (atoms.cyp3a4ComedicationConflict === "hold") {
+    const found = drugs.filter(sensitive);
+    if (found.length) alerts.push({
+      option, gate: "comedication-conflict" as const, dimension: "cyp3a4Comedication" as const, values: ["strong-inducer", "strong-inhibitor"],
+      drugs: found, severity: "hold" as const, kind: "contraindication" as const, deferredToModel: false,
+      basis: CYP_CONFLICT_REVIEW, detail: `${found.join(", ")}. ${CYP_CONFLICT_REVIEW}`,
+    });
+  }
+  return alerts;
+}
+
 export type SafetyAtomsLite = { readonly [quantity: string]: number | string | undefined };
 
 /**
@@ -840,7 +855,9 @@ export function safetyAlertsLite(
 ): SafetyAlertLite[] {
   const allBranches = options.map((o) => o.branches as unknown as Lite[]);
   const measured = measuredSafetyFacts(atoms ?? {}, patient);
-  const safetyPatient: Patient = { ...patient, ...measured.facts };
+  const safetyPatient: Patient = {
+    ...patient, ...measured.facts, ...(homozygous28(atoms?.ugt1a1Genotype) ? { ugt1a1Genotype: ["homozygous-28"] } : {}),
+  };
   const out: SafetyAlertLite[] = [];
   // Keep the profile toggles separate from gates that screen externally supplied facts.
   const setting = { cancer: patient.cancer ?? situation.cancer, parents };
@@ -916,7 +933,10 @@ export function safetyAlertsLite(
       });
     }
     out.push(...ddiWarnings(o.id, o.coAdministered?.length ? safetyRegimensLite(o) : [drugs], safetyPatient, undefined, atoms?.pgpComedication));
-    if (atoms) out.push(...measuredAlertsLite(o, patient, atoms));
+    if (atoms) {
+      out.push(...atomReviewAlerts(o.id, safetyRegimensLite(o), atoms, d => STATED_CYP3A4_LITE.some(g => g.match([d], setting))));
+      out.push(...measuredAlertsLite(o, patient, atoms));
+    }
   }
   return out;
 }

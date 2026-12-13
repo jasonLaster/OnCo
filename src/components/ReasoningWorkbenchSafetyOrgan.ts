@@ -1,3 +1,4 @@
+import { bilirubin, childPughGrades, DOXORUBICIN_LIMIT, liverEnzymes, LIVER_DISCREPANCY } from "@/lib/reasoning/safety-rules-compiled";
 import type { SafetyAtomsLite, SafetySeverityLite } from "./ReasoningWorkbenchSafety";
 
 export type RenalRule = { kind: "severe" } | ({ kind: "crcl" | "egfr" } & ({ below: number } | { through: number }));
@@ -183,31 +184,12 @@ function renalBandGates(renal: OrganRules["renal"]) {
   });
 }
 
-// Bilirubin conversion factor (https://pmc.ncbi.nlm.nih.gov/articles/PMC11135587/).
-// An absolute concentration and a multiple of normal are comparable only with the reporting lab's ULN.
-// When more than one reading is supplied, a lower one cannot clear a higher one.
-function bilirubin(atoms: SafetyAtomsLite) {
-  const umol = (mg: number) => mg * 17.1;
-  const uln = measured(atoms.bilirubinUlnUmolL) || umol(measured(atoms.bilirubinUlnMgDl) ?? 0);
-  const absolute = Math.max(measured(atoms.bilirubinUmolL) ?? 0, umol(measured(atoms.bilirubinMgDl) ?? 0));
-  const multiple = measured(atoms.bilirubinTimesUln) ?? 0;
-  return {
-    umol: Math.max(absolute, multiple * uln),
-    timesUln: Math.max(multiple, uln ? absolute / uln : 0),
-  };
-}
-
 function liverFinding(id: string, rule: LiverRule, patient: Facts, atoms: SafetyAtomsLite) {
   const bands = patient.hepaticFunction;
-  const labels: Record<string, string> = { "mildly-impaired": "A", "moderately-impaired": "B", "severely-impaired": "C" };
-  const child = String(atoms.childPugh ?? "").trim().toUpperCase();
-  const classes: Record<string, string> = { a: "A", b: "B", b7: "B", "b8-9": "B", c: "C" };
-  const grades = /^[ABC]$/.test(child) ? [child]
-    : Array.isArray(patient.childPugh) && patient.childPugh.length ? patient.childPugh.map(g => classes[String(g).toLowerCase()])
-    : Array.isArray(bands) ? bands.map(b => labels[b]) : [];
+  const grades = childPughGrades(patient, atoms);
   function finding(dimension: "hepaticFunction" | "bilirubin", values: string[], severity: SafetySeverityLite, reason: string) {
     const discrepancy = Array.isArray(bands) && bands.includes("adequate")
-      ? " This result conflicts with the recorded assessment of adequate liver function. Check both before treatment." : "";
+      ? LIVER_DISCREPANCY : "";
     return { dimension, values, severity, basis: reason + discrepancy };
   }
   if (rule.kind === "grades") {
@@ -230,16 +212,15 @@ function liverFinding(id: string, rule: LiverRule, patient: Facts, atoms: Safety
     if (timesUln > 1) return finding("bilirubin", [String(timesUln)], "hold", id === "docetaxel"
       ? `Bilirubin is above the upper limit of normal. Avoid docetaxel (${DOCETAXEL}, section 5.2).`
       : "Bilirubin is above the upper limit of normal. The label advises against giving this drug.");
-    const transaminase = Math.max(measured(atoms.astTimesUln) ?? 0, measured(atoms.altTimesUln) ?? 0);
-    const alp = Math.max(measured(atoms.alkalinePhosphataseTimesUln) ?? 0, measured(atoms.alpTimesUln) ?? 0);
-    if (id === "docetaxel" && transaminase > 1.5 && alp > 2.5)
-      return finding("hepaticFunction", [String(transaminase), String(alp)], "hold",
+    const enzymes = id === "docetaxel" && liverEnzymes(atoms);
+    if (enzymes)
+      return finding("hepaticFunction", enzymes, "hold",
         `AST or ALT is above 1.5 times the upper limit of normal and alkaline phosphatase is above 2.5 times that test’s upper limit. Avoid docetaxel (${DOCETAXEL}, section 5.2).`);
     return;
   }
   if (id === "doxorubicin") {
     const severe = grades.length > 0 && grades.every(g => g === "C");
-    if (severe || umol > 85.5)
+    if (severe || umol > DOXORUBICIN_LIMIT)
       return finding(severe ? "hepaticFunction" : "bilirubin", severe ? grades : [String(umol)], "contraindicated",
         `Doxorubicin is contraindicated with Child-Pugh class C or bilirubin above 5 mg/dL (85.5 µmol/L) (${DOXORUBICIN}, section 4).`);
   }

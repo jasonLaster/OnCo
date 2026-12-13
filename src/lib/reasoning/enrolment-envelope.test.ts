@@ -458,9 +458,13 @@ describe("the corpus", () => {
         expect(f.bound).not.toContain(c.cohort);
         expect(f.bound).not.toContain(f.dimension);
       }
-      const minor = compareOptionsForBoard(g, model, patient, { priorDrugs: option.requiresPrior, atoms: { ageYears: 17 } });
+      const ageMins = optionRootCohorts(g, option)
+        .map(id => resolveCohortEnvelope(g, id)?.envelope?.ageMin)
+        .filter((n): n is number => typeof n === "number");
+      const underAge = Math.min(...ageMins) - 1;
+      const minor = compareOptionsForBoard(g, model, patient, { priorDrugs: option.requiresPrior, atoms: { ageYears: underAge } });
       expect(minor.options.find(o => o.id === option.id)?.caveats, option.id).toContainEqual(
-        expect.objectContaining({ dimension: "ageBand", kind: "enrolment-outside", values: ["17"] }),
+        expect.objectContaining({ dimension: "ageBand", kind: "enrolment-outside", values: [String(underAge)] }),
       );
       checked.add(option.id);
     }

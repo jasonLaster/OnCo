@@ -262,6 +262,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
 }
 
 export const namedSlices = rawSlices.map(([name, slice]) => [name, extend(name, slice)] as const) as unknown as typeof rawSlices;
+import { addPool27Gi } from "./ingestion-backfill-pool27-gi-2026-12"; addPool27Gi(namedSlices);
 
 const slices = namedSlices.map(([, slice]) => slice);
 

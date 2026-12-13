@@ -423,7 +423,7 @@ describe("probe 10: the regulatory chain", () => {
       "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-matulane-label-2026-10-09", "fda-busulfex-label-2026-10-14", "nice-ta1199-2026-10-14",
       "fda-keytruda-label-2026-10-16", "fda-keytruda-qlex-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-sprycel-label-2026-10-16",
       "fda-tivdak-label-2026-10-16", "fda-cytarabine-label-2026-10-19", "fda-jemperli-label-2026-10-19",
-      "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26", "fda-anktiva-label-2026-10-27", "fda-carmustine-label-2026-10-27", "fda-talzenna-label-2026-10-28", "fda-methotrexate-injection-label-2026-10-29",
+      "fda-ayvakit-label-2026-10-20", "fda-inlexzo-label-2026-10-26", "fda-kymriah-label-2026-10-26", "fda-tabrecta-label-2026-10-26", "fda-anktiva-label-2026-10-27", "fda-carmustine-label-2026-10-27", "fda-talzenna-label-2026-10-28", "fda-methotrexate-injection-label-2026-10-29",
       "fda-lumakras-label-2026-11-03", "fda-welireg-label-2026-11-06", "fda-mimrylo-label-2026-11-07", "fda-orserdu-label-2026-11-11", "nice-htg786-2026-11-12",
       "fda-herceptin-label-2026-11-13", "fda-imfinzi-label-2026-11-13", "fda-rozlytrek-label-2026-11-13", "fda-tecentriq-hybreza-label-2026-11-13", "fda-tecentriq-label-2026-11-13",
       "fda-breyanzi-label-2026-11-17", "fda-lazcluze-label-2026-11-18", "fda-lonsurf-label-2026-11-18", "fda-gavreto-label-2026-11-19", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
@@ -549,7 +549,7 @@ describe("probe 10: the regulatory chain", () => {
     const claim = (id: string) => registry.claimsById.get("sg-reg-" + id)!;
     expect(claim("eu-entrectinib").situation.salivaryNtrk).toEqual(["fusion"]);
     expect(claim("eu-entrectinib").evidence[0]!.quote!.text).toContain("older than 1 month");
-    expect(byId.get("nice-ta1118-2026-01-07")).toMatchObject({ status: "terminated", affectedClaims: ["sg-reg-nice-entrectinib"] });
+    expect(byId.get("nice-ta1118-2026-01-07")).toMatchObject({ status: "terminated", affectedClaims: ["cup-reg-nice-entrectinib", "sg-reg-nice-entrectinib"] });
     for (const region of ["us", "eu"]) {
       expect(claim(region + "-tdxd").situation.salivaryHer2).toEqual(["ihc", "both"]);
       expect(claim(region + "-tdxd").statement).toContain("IHC 3+");
@@ -689,6 +689,76 @@ describe("probe 10: the regulatory chain", () => {
     expect(tirabrutinib.flatMap(t => t.affectedToolCards)).toEqual([]);
   });
 
+  it("moves the CUP workup to the updated CG104 on the day NICE revised it", () => {
+    const versions = REGULATORY_RECORDS.filter(r => r.identifier === "CG104");
+    expect(replayRegulatoryAsOf(versions, "2023-04-25", "2023-04-26").transitions).toMatchObject([
+      { kind: "supersession", precision: "day", supersedes: "nice-cg104-2010-07-26", affectedClaims: ["cup-reg-nice-axillary", "cup-reg-nice-investigations"] },
+    ]);
+  });
+
+  it("distinguishes progression from lack of alternatives in tumour-agnostic CUP indications", () => {
+    const claim = (id: string) => registry.claimsById.get("cup-reg-" + id)!;
+    expect(claim("us-pembrolizumab-tmb-h").evidence[0]!.quote!.text).toContain("≥13 mutations/megabase");
+    for (const id of ["us-pembrolizumab-msi-h", "us-pembrolizumab-tmb-h", "us-dabrafenib-trametinib"]) {
+      expect(claim(id).situation.cupCourse).toEqual(["progression-no-alternative"]);
+    }
+    expect(claim("us-dabrafenib-trametinib").evidence[1]!.quote!.text).toContain("colorectal cancer");
+    expect(claim("fda-selpercatinib").situation.cupCourse).toContain("progression");
+    expect(claim("us-larotrectinib").situation.cupCourse).toContain("progression");
+    expect(claim("eu-larotrectinib").situation.cupCourse).not.toContain("progression");
+    expect(claim("eu-entrectinib").evidence[0]!.quote!.text).toContain("older than 1 month");
+    expect(claim("fda-tdxd").situation.cupCourse).toEqual(["progression-no-alternative", "prior-no-alternative"]);
+  });
+
+  it("keeps BCG-naive, BCG-unresponsive CIS and recurrent low-grade bladder indications apart", () => {
+    const scope = (id: string) => registry.claimsById.get("nmibc-reg-" + id)!.situation;
+    expect(scope("fda-durvalumab-bcg")).toMatchObject({ nmibcRisk: ["high"], nmibcBcgStatus: ["naive"] });
+    expect(scope("fda-zusduri").nmibcRisk).toEqual(["intermediate"]);
+    expect(scope("us-inlexzo").nmibcBcgStatus).toEqual(["unresponsive-cis"]);
+    const records = REGULATORY_RECORDS.filter(r => r.id.startsWith("fda-inlexzo-"));
+    expect(replayRegulatoryAsOf(records, "2025-09-08", TODAY).transitions).toMatchObject([
+      { date: "2025-09-09", affectedClaims: ["nmibc-reg-fda-inlexzo"] },
+      { date: "2026-10-26", affectedClaims: ["nmibc-reg-us-inlexzo"] },
+    ]);
+  });
+
+  it("keeps the US adult indication for obecabtagene separate from the European age threshold", () => {
+    const ages = (region: string) => registry.claimsById.get("all-reg-" + region + "-obecabtagene")!.situation.allAge;
+    expect(ages("fda")).toEqual(["18-to-24", "25", "26-to-29", "30-to-31", "32-to-65", "66-to-70", "over-70"]);
+    expect(ages("eu")).toEqual(ages("fda")!.slice(2));
+    expect(ages("nice")).toEqual(ages("eu"));
+    expect(byId.get("nice-ta1116-2025-12-11")!.status).toBe("optimized");
+  });
+
+  it("keeps paediatric grade and prior treatment restrictions on their own claims", () => {
+    const claim = (id: string) => registry.claimsById.get(id)!;
+    expect(claim("plgg-reg-eu-tovorafenib").evidence[0]!.quote!.text).toContain("progressed after one or more prior systemic therapies");
+    expect(claim("plgg-reg-eu-dabrafenib-trametinib").situation.cancer).toBe("paediatric-low-grade-glioma");
+    expect(claim("phgg-reg-eu-dabrafenib-trametinib").evidence[0]!.quote!.text).toContain("at least one prior radiation");
+    expect(claim("nb-reg-nice-dinutuximab-beta").evidence[0]!.quote!.text).toContain("not already had anti-GD2");
+    expect(claim("nb-reg-fda-eflornithine").evidence[0]!.quote!.text).toContain("including anti-GD2");
+  });
+
+  it("separates NICE managed access, a negative recommendation and a discontinued lung appraisal", () => {
+    expect(byId.get("nice-ta1158-2026-05-28")).toMatchObject({ status: "optimized", affectedClaims: ["mnsclc-reg-nice-amivantamab-exon20-first"] });
+    expect(byId.get("nice-ta850-2022-12-14")).toMatchObject({ status: "not-recommended", affectedClaims: ["mnsclc-reg-nice-amivantamab-exon20-later"] });
+    const discontinued = byId.get("nice-gid-ta11277-2026-02-20")!;
+    expect(replayRegulatoryAsOf([discontinued], "2025-01-13", "2026-02-19").transitions).toEqual([]);
+    expect(replayRegulatoryAsOf([discontinued], "2026-02-19", "2026-02-20").transitions).toMatchObject([
+      { kind: "terminated", precision: "day", affectedClaims: ["mnsclc-reg-nice-datopotamab-deruxtecan"] },
+    ]);
+    expect(byId.get("fda-datopotamab-deruxtecan-nsclc-2025-06-23")!.status).toBe("active-label");
+  });
+
+  it("dates the two NRG1 approvals separately from the three-indication US label", () => {
+    const records = REGULATORY_RECORDS.filter(r => /^fda-(zenocutuzumab|bizengri)-/.test(r.id));
+    expect(replayRegulatoryAsOf(records, "2024-12-03", TODAY).transitions).toMatchObject([
+      { date: "2024-12-04", affectedClaims: ["mnsclc-reg-fda-zenocutuzumab", "panc-nrg-sequence"] },
+      { date: "2026-05-08", affectedClaims: ["btc-reg-fda-zenocutuzumab"] },
+      { date: "2026-05-19", affectedClaims: ["btc-reg-us-zenocutuzumab", "mnsclc-reg-us-zenocutuzumab", "panc-reg-us-zenocutuzumab"] },
+    ]);
+  });
+
   it("replays a year of supersession and termination, carrying the superseded record's claims and cards to the successor", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, "2024-12-31", "2025-12-31");
     expect(replay.transitions.map(t => `${t.recordId}:${t.kind}:${t.certainty}`).sort()).toEqual([
@@ -721,6 +791,12 @@ describe("probe 10: the regulatory chain", () => {
       "fda-blenrep-label-2025-10-23:published:certain", "fda-carvykti-label-2025-10-16:published:certain", "fda-lynozyfic-label-2025-07-02:published:certain",
       "nice-ta1032-2025-01-22:terminated:certain", "nice-ta1048-2025-03-26:published:certain", "nice-ta1064-2025-05-22:published:certain",
       "nice-ta1109-2025-11-12:published:certain", "nice-ta1114-2025-12-03:published:certain", "nice-ta1117-2025-12-16:published:certain",
+      "fda-inlexzo-2025-09-09:published:certain", "fda-zusduri-2025-06-12:published:certain", "fda-dordaviprone-2025-08-06:published:certain",
+      "fda-vimseltinib-2025-02-14:published:certain", "ema-aucatzyl-epar:published:certain", "nice-ta1116-2025-12-11:published:certain",
+      "fda-revumenib-npm1-2025-10-24:published:certain", "fda-ziftomenib-2025-11-13:published:certain", "fda-epcoritamab-follicular-2025-11-18:published:certain",
+      "fda-sunvozertinib-2025-07-02:published:certain", "fda-taletrectinib-2025-06-11:published:certain", "fda-telisotuzumab-vedotin-2025-05-14:published:certain",
+      "fda-datopotamab-deruxtecan-nsclc-2025-06-23:published:certain", "fda-tarlatamab-2025-11-19:published:certain", "fda-imlunestrant-2025-09-25:published:certain",
+      "fda-datopotamab-deruxtecan-breast-2025-01-17:published:certain", "fda-durvalumab-flot-2025-11-25:published:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");

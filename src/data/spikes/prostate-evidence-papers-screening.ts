@@ -7,7 +7,7 @@ import { HIGH_RISK, INTERMEDIATE_RISK, LOW_RISK, PROSTATE, asOf, ct, doi, epmc, 
  * measured overdiagnosis, the two recommendation statements that swung from grade D to grade C, the trials that asked
  * whether treating localised disease helps at all, and the imaging that changed who is biopsied.
  *
- * Metadata verbatim from Europe PMC, read 2026-09-25; figures only from the indexed abstracts.
+ * Metadata verbatim from Europe PMC, read 2026-09-25; figures from the indexed abstracts except for Conti, checked against PMC8148035.
  *
  * Records the corpus already holds are linked by id, not repeated: paper-protect-nejm-2016 and
  * paper-protect-15-year-nejm-2023 (ProtecT), paper-hugosson-eur-urol (the 16-year ERSPC follow-up),
@@ -233,14 +233,34 @@ export const prostateRiskPapers: PaperInput[] = [
   p({ id: "paper-conti-trans-ancestry-gwas-prostate-nat-genet-2021",
     name: "Trans-ancestry genome-wide association meta-analysis of prostate cancer identifies new susceptibility loci and informs genetic risk prediction",
     aka: ["Conti 2021", "prostate polygenic risk score 269 variants", "trans-ancestry prostate GWAS"],
-    tldr: "The largest genetic study of prostate cancer at its publication in 2021 pooled 107,247 men with the disease and 127,006 without, across ancestries. It brought the number of known risk variants to 269 and showed that men of African ancestry carry, on average, more than twice the genetic risk score of men of European ancestry.",
-    summary: "David Conti, Christopher Haiman, Rosalind Eeles and a very large consortium ran a multi-ancestry meta-analysis of prostate cancer genome-wide association studies and combined the resulting variants into a genetic risk score, then compared the distribution of that score across ancestry groups.\n\nThe finding that matters for policy is the last one. Prostate cancer incidence and mortality differ sharply by ancestry, and the argument about why has run for decades between biology and access to care. This paper supplies a measured component of the biological side: the mean genetic risk score is 2.18 times higher in men of African ancestry and 0.73 times that of European ancestry in men of East Asian ancestry. It does not settle the mortality question, which Dess and colleagues addressed by adjusting for access, but it does say that a screening programme whose entry criterion is age alone is using the wrong variable.",
+    tldr: "Men with higher inherited risk scores were more likely to have prostate cancer. Among men with the disease, the score did not distinguish aggressive cancers from less aggressive ones.",
+    summary: "Conti and colleagues compared 107,247 men with prostate cancer and 127,006 controls. They identified 86 new genetic risk variants, bringing the total to 269. They then studied how well a score combining these variants distinguished men with prostate cancer from controls. This analysis used the smaller group with individual genetic data, 84,574 cases and 65,134 controls.\n\nThe researchers defined score ranges separately in each population using the scores of controls. They compared men in the highest tenth with those in the middle fifth. They repeated the comparison in two independent groups, one in the UK and one in California and Uganda.",
     journal: "Nature Genetics", year: 2021, doi: "10.1038/s41588-020-00748-0", pmid: "33398198",
     authors: "Conti DV, Darst BF, Moss LC, et al.", paperType: "observational", changedPractice: false, participants: 234253,
-    findings: ["A multi-ancestry meta-analysis of 107,247 cases and 127,006 controls identified 86 new risk variants, bringing the total to 269 known prostate cancer risk variants.", "The top genetic risk score decile was associated with odds ratios from 5.06 (95 percent confidence interval 4.84 to 5.29) in men of European ancestry to 3.74 (3.36 to 4.17) in men of African ancestry.", "Men of African ancestry were estimated to have a mean genetic risk score 2.18 times higher than men of European ancestry (95 percent confidence interval 2.14 to 2.22).", "Men of East Asian ancestry were estimated to have a mean genetic risk score 0.73 times that of men of European ancestry (0.71 to 0.76).", "The authors concluded that germline variation contributes to population differences in prostate cancer risk and that the genetic risk score offers an approach to personalised risk prediction."],
-    whatItMeans: "The evidence base for setting the age at which screening starts by risk rather than by birthday. It is also a warning: the same score performs differently across ancestries, so a risk model built and validated in European cohorts will under-serve the men at highest risk.",
-    caveats: ["Superseded in size: a 2023 study in the same journal pooled 156,319 cases and 788,443 controls and raised the number of known risk variants to 451.", "A risk score built largely from European-ancestry discovery data, which is why its odds ratio is lower in men of African ancestry despite their higher mean score.", "Association study design: the variants are markers of risk, not causes with known mechanisms.", "A higher mean genetic risk score explains part of the difference in incidence and says nothing directly about differences in mortality, which are strongly influenced by access to care."],
-    links: [doi("10.1038/s41588-020-00748-0", "Nat Genet 2021"), pubmed("33398198"), doi("10.1038/s41588-023-01534-4", "Nat Genet 2023 (the larger successor study)")],
+    cohorts: [
+      { name: "Prostate cancer cases", role: "discovery", n: 107247, subgroups: [{ label: "With individual data for the genetic score", n: 84574 }] },
+      { name: "Controls", role: "discovery", n: 127006, subgroups: [{ label: "With individual data for the genetic score", n: 65134 }] },
+      { name: "Cases in the score analysis", role: "reanalysis", n: 84574, description: "Subset of the discovery cases in Table 1", subgroups: [
+        { label: "European ancestry", n: 71570 }, { label: "African ancestry", n: 9126 }, { label: "East Asian ancestry", n: 1652 }, { label: "Hispanic", n: 2226 },
+      ] },
+      { name: "Controls in the score analysis", role: "reanalysis", n: 65134, description: "Subset of the discovery controls in Table 1", subgroups: [
+        { label: "European ancestry", n: 52531 }, { label: "African ancestry", n: 8702 }, { label: "East Asian ancestry", n: 1803 }, { label: "Hispanic", n: 2098 },
+      ] },
+      { name: "UK Biobank", role: "external-validation", n: 199969, description: "Men of European ancestry", subgroups: [{ label: "Cases", n: 6852 }, { label: "Controls", n: 193117 }] },
+      { name: "California and Uganda", role: "external-validation", description: "Men of African ancestry. Counts as reported in Tables 1 and 2.", subgroups: [{ label: "Cases", n: 1586 }, { label: "Controls", n: 1047 }] },
+    ],
+    findings: [
+      "For the highest tenth of scores compared with the middle fifth, the odds ratios for prostate cancer were 5.06 in men of European ancestry, 3.74 in men of African ancestry, 4.47 in men of East Asian ancestry and 4.15 in Hispanic men.",
+      "The odds ratio was 4.17 in UK Biobank (95 percent confidence interval 3.85 to 4.51) and 3.53 in California and Uganda (2.66 to 4.69).",
+      "The researchers also estimated relative risks from differences in average genetic scores among controls. With men of European ancestry as the reference, these estimates were 2.18 for men of African ancestry, 0.73 for men of East Asian ancestry and 0.97 for Hispanic men.",
+    ],
+    whatItMeans: "The score helped identify groups more likely to develop prostate cancer. This study could not tell whether using it to choose when to start screening would prevent deaths.",
+    caveats: [
+      "The comparisons between populations come from a genetic model. They cannot tell an individual his chance of developing prostate cancer or explain differences in mortality.",
+      "The authors had no independent replication samples for East Asian or Hispanic men.",
+      "Tables 1 and 2 list 1,047 controls for California and Uganda. The methods list 1,086. The reason for the difference is unclear.",
+    ],
+    links: [doi("10.1038/s41588-020-00748-0", "Nat Genet 2021"), pubmed("33398198"), { label: "Full text and Tables 1 and 2", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148035/" }, doi("10.1038/s41588-023-01534-4", "Nat Genet 2023 (the larger successor study)")],
     cancers: [PROSTATE], journals: ["nature-genetics"], sections: ["prevention", "early-detection", "diagnostics"],
     bottlenecks: ["b-hereditary-risk", "b-early-detection", "b-trial-diversity", "b-global-access"], terms: ["screening"],
     technologies: ["germline-testing"],

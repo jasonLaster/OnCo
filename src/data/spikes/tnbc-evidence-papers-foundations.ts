@@ -4,7 +4,7 @@ import { TNBC, asOf, doi, pubmed } from "./tnbc-evidence-shared";
 /**
  * Guidelines, receptor and subtype discovery, hereditary and founder-mutation papers, natural history and disparities
  * for the triple-negative breast cancer deep dive. Metadata verbatim from Europe PMC, read 2026-09-24; figures only
- * from the indexed abstracts. Where Europe PMC indexes no abstract (the two ESMO guidelines and the living guideline
+ * from the indexed abstracts except for Scott, checked against PMC6744285. Where Europe PMC indexes no abstract (the two ESMO guidelines and the living guideline
  * letter) the record says so and carries no numbers.
  */
 type P = Omit<PaperInput, "kind" | "asOf">;
@@ -240,14 +240,28 @@ export const tnbcDiscoveryPapers: PaperInput[] = [
     links: [doi("10.1093/jnci/dju055", "J Natl Cancer Inst 2014"), pubmed("24777111")],
     cancers: [TNBC, "breast-hr-positive", "breast-her2-positive"], institutions: ["nci"], journals: ["jnci"], bottlenecks: ["b-trial-diversity"] }),
   p({ id: "paper-scott-tnbc-disparities-uscs-cancer-2019", name: "Update on triple-negative breast cancer disparities for the United States: A population-based study from the United States Cancer Statistics database, 2010 through 2014",
-    tldr: "A count of 1.15 million US breast cancers from 2010 to 2014 in which, before adjustment, non-Hispanic Black women had 2.27 times the odds of a triple-negative diagnosis of non-Hispanic white women, and women under 40 nearly twice the odds of women aged 50 to 64.",
-    summary: "Scott, Mobley, Kuo and Il'yasova examined differences between triple-negative and other breast cancers by age, race and ethnicity and stage in the United States Cancer Statistics database. Of 1,151,724 breast cancers identified from 2010 through 2014, the triple-negative phenotype accounted for about 8.4 percent. In unadjusted analyses non-Hispanic Black women (odds ratio 2.27, 95 percent confidence interval 2.23 to 2.31) and Hispanic women (1.22, 1.19 to 1.25) had higher odds of a triple-negative diagnosis than non-Hispanic white women; women under 40 had the highest odds compared with women aged 50 to 64 (1.95, 1.90 to 2.01); stage III (1.69) and stage IV (1.47) at diagnosis conferred higher odds. Results varied slightly after adjustment.",
+    tldr: "Of 1,151,724 breast cancers recorded in 39 US states from 2010 to 2014, 96,749 (8.4 percent) were triple-negative. The share was higher among younger women and among non-Hispanic Black women.",
+    summary: "Scott and colleagues studied women already diagnosed with breast cancer. They counted a cancer as triple-negative when the registry recorded negative results for the oestrogen receptor, progesterone receptor and HER2.\n\nThe denominator matters. Among the 135,389 breast cancers in non-Hispanic Black women, 20,726 (15.31 percent) were triple-negative. Looking at the same cases from the other direction, non-Hispanic Black women accounted for 21.42 percent of the 96,749 triple-negative cancers.",
     journal: "Cancer", year: 2019, doi: "10.1002/cncr.32207", pmid: "31282032",
     authors: "Scott LC, Mobley LR, Kuo TM, et al.", paperType: "observational", participants: 1151724, changedPractice: false,
-    findings: ["Triple-negative phenotype in about 8.4 percent of 1,151,724 US breast cancers, 2010 to 2014.", "Odds of triple-negative diagnosis: non-Hispanic Black 2.27 (95 percent CI 2.23 to 2.31); Hispanic 1.22; age under 40 1.95; stage III 1.69; stage IV 1.47."],
-    whatItMeans: "A national figure on the disparity: among women with breast cancer, non-Hispanic Black women had more than twice the odds of the triple-negative type. The paper also cites American Cancer Society data that age-adjusted triple-negative rates are twice as high in non-Hispanic Black as in non-Hispanic white women; trial enrolment has not matched it.",
-    caveats: ["Unadjusted odds ratios are the headline figures; adjusted results differed slightly.", "The 8.4 percent share is lower than SEER's 12.2 percent of cases with known status; the authors suggest the lower share could be due to changes in registry data collection, 2010 being the first year HER2 status was recorded.", "Covers 39 states; 11 states were excluded for missing county-level, triple-negative or contextual data."],
-    links: [doi("10.1002/cncr.32207", "Cancer 2019"), pubmed("31282032")],
+    cohorts: [
+      { name: "Breast cancer diagnoses in 39 states", role: "study-cohort", from: "United States Cancer Statistics", period: "2010 to 2014", n: 1151724,
+        subgroups: [{ label: "Triple-negative", n: 96749 }, { label: "Other breast cancers", n: 1054975 }] },
+      { name: "Cases missing stage at diagnosis", role: "reanalysis", n: 29503, description: "Subset of the same registry cases",
+        subgroups: [{ label: "Triple-negative", n: 798 }, { label: "Other breast cancers", n: 28705 }] },
+    ],
+    findings: [
+      "Triple-negative cancers accounted for 15.31 percent of breast cancers in non-Hispanic Black women and 7.37 percent in non-Hispanic White women. The unadjusted odds ratio was 2.271. It was 2.111 after accounting for age and whether the cancer was stage III or IV.",
+      "Among women under 40, 7,474 of 47,329 breast cancers (15.79 percent) were triple-negative, compared with 37,993 of 433,798 (8.76 percent) at ages 50 to 64.",
+      "At diagnosis, 37.89 percent of triple-negative cancers and 25.97 percent of other breast cancers were stage III or IV. The corresponding shares for stage IV alone were 6.63 and 4.52 percent.",
+    ],
+    whatItMeans: "The study describes how the mix of breast cancer subtypes varied among women with breast cancer. It cannot tell a woman her chance of developing breast cancer or explain why the groups differed.",
+    caveats: [
+      "The researchers excluded 11 states because of missing data. The registry began collecting HER2 status in 2010, which may have affected how many triple-negative cancers it identified.",
+      "Stage was missing for 798 triple-negative cancers and 28,705 other breast cancers. The researchers used separate models for stage III or higher and for stage IV alone. Table 3 gives no sample size for each model.",
+      "The text reports no difference between ages 40 to 49 and 50 to 64 after adjustment for race and late stage. Table 3 gives a small increase in odds (1.066, 95 percent confidence interval 1.046 to 1.087).",
+    ],
+    links: [doi("10.1002/cncr.32207", "Cancer 2019"), pubmed("31282032"), { label: "Full text and Tables 1 to 3", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6744285/" }],
     cancers: [TNBC], bottlenecks: ["b-trial-diversity", "b-global-access"], related: ["paper-howlader-us-incidence-breast-subtypes-jnci-2014", "paper-bauer-triple-negative-california-registry-cancer-2007"] }),
   p({ id: "paper-copson-posh-ethnicity-young-breast-cancer-uk-bjc-2014", name: "Ethnicity and outcome of young breast cancer patients in the United Kingdom: the POSH study",
     tldr: "The UK cohort of 2,915 women diagnosed with breast cancer at 40 or younger in which Black women had more triple-negative tumours (26 versus 19 percent) and worse survival despite the same access to care and the same use of chemotherapy.",

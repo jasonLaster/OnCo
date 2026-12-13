@@ -56,5 +56,6 @@ import { pool225 } from "./ingestion-backfill-pool225-pancreatic-2026-12"; inges
 import { pool226 } from "./ingestion-backfill-pool226-gi-2026-12"; ingestionPools.push(pool226);
 import { pool227 } from "./ingestion-backfill-pool227-detection-2026-12"; ingestionPools.push(pool227);
 import { pool228 } from "./ingestion-backfill-pool228-sarcoma-dipg-2026-12"; ingestionPools.push(pool228);
+import { pool229 } from "./ingestion-backfill-pool229-risk-2026-12"; ingestionPools.push(pool229);
 import { pool230 } from "./ingestion-backfill-pool230-biomarkers-2026-12"; ingestionPools.push(pool230);
 import { pool231 } from "./ingestion-backfill-pool231-registry-care-2026-12"; ingestionPools.push(pool231);

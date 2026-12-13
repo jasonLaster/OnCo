@@ -400,7 +400,7 @@ const noControl = "Without a control group, this observation cannot establish a 
     { id: "keynote-nonsquamous-tmb-os-cohort", description: "KEYNOTE-189: previously untreated metastatic nonsquamous non-small-cell lung cancer without sensitizing EGFR or ALK alterations, biomarker-evaluable", containedIn: "keynote-189-itt" },
   ]);
   add("keynote-nonsquamous-tmb-os", "overall-survival", "subgroup",
-    "In the higher tissue mutation burden subgroup with nonsquamous lung cancer, the overall survival estimate favoured adding pembrolizumab but remained uncertain.",
+    "In KEYNOTE-189's higher tissue mutation burden subgroup with nonsquamous lung cancer, the overall survival estimate favoured adding pembrolizumab but remained uncertain.",
     "A subgroup estimate does not establish a difference in benefit by mutation burden.", { ...imprecise, ...exploratory });
 }
 

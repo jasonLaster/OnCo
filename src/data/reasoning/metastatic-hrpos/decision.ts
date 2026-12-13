@@ -37,7 +37,10 @@ const endocrine: DecisionOptionInput[] = [
   },
   {
     id: "mhrpos-capivasertib", label: "Capivasertib plus fulvestrant", appliesTo: pathway, intervention: ["capivasertib", "fulvestrant"],
-    argumentsFor: [arg("capivasertib-pfs", "The altered group included patients with and without previous CDK4/6 treatment.")],
+    argumentsFor: [
+      arg("capivasertib-pfs", "The altered group included patients with and without previous CDK4/6 treatment."),
+      { claim: "p09-br-faktion-expanded-positive-os-adjusted-claim", summary: "Phase 2 FAKTION also reported longer overall survival with capivasertib plus fulvestrant in pathway-altered disease before routine CDK4/6 inhibition." },
+    ],
     uncertainties: ["mhrpos-no-dual-comparison"],
   },
   {

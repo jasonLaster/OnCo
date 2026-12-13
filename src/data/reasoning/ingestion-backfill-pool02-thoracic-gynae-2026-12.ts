@@ -217,34 +217,34 @@ const pembro: Arms = {
 const crossover = "Many people in the placebo group later received a similar immune drug.";
 
 add(lung, NON_SQUAMOUS, pembro, "kn189-pfs", ["kn189-pfs-hr-5y", "kn189-pfs-5y"],
-  "At five years, adding pembrolizumab to chemotherapy still delayed progression or death in non-squamous lung cancer.",
+  "At five years in KEYNOTE-189, adding pembrolizumab to chemotherapy still delayed progression or death in non-squamous lung cancer.",
   "A five-year analysis with no share of the trial's error rate assigned to it.",
   { endpoint: pfs, notes: { analysis: exploratory } });
 add(lung, NON_SQUAMOUS, pembro, "kn189-orr", ["kn189-orr-5y"],
-  "Many more tumours responded when pembrolizumab was added to chemotherapy.",
+  "In KEYNOTE-189, many more tumours responded when pembrolizumab was added to chemotherapy.",
   "Response is a measure of shrinkage, not of longer life.", { endpoint: orr });
 add(lung, NON_SQUAMOUS, pembro, "kn189-pfs2", ["kn189-pfs2-hr", "kn189-pfs2-median", "kn189-pfs2-5y"],
-  "Time until the cancer progressed on the next treatment, or death, was also longer for people first given pembrolizumab.",
+  "In KEYNOTE-189, time until the cancer progressed on the next treatment, or death, was also longer for people first given pembrolizumab.",
   "An exploratory measure that depends on which treatment people received next.",
   { endpoint: pfs, notes: { analysis: exploratory } });
 add(lung, { ...HIGH, nsclcHistology: ["non-squamous"], pdl1Assay: ["22c3"] }, { ...pembro, assay: "PD-L1 IHC 22C3 pharmDx (TPS)" }, "kn189-tps50", ["kn189-os-5y-tps50"],
-  "With high PD-L1, five-year survival was higher when pembrolizumab was added to chemotherapy.",
+  "In KEYNOTE-189 with high PD-L1, five-year survival was higher when pembrolizumab was added to chemotherapy.",
   "Quoted from the discussion without an interval, and few people were still being followed at that point.",
   { ...subgroupOs, notes: { subgroup: unplanned } });
 add(lung, NON_SQUAMOUS, { intervention: platinum, comparator: [], comparatorKind: "none" }, "kn189-crossover", ["kn189-crossover"],
-  "More than half of the people assigned to placebo went on to receive an immune drug of the same class.",
+  "In KEYNOTE-189, more than half of the people assigned to placebo went on to receive an immune drug of the same class.",
   "Crossover narrows the survival difference seen between the groups, by an amount this report does not estimate.",
   { endpoint: "treatment-received", inference: "rate-description", kind: "rate" });
 add(lung, NON_SQUAMOUS, pembro, "kn189-adverse", ["kn189-any-ae", "kn189-immune"],
-  "Nearly everyone in both groups had side effects, and immune-related reactions were more common with pembrolizumab.",
+  "In KEYNOTE-189, nearly everyone in both groups had side effects, and immune-related reactions were more common with pembrolizumab.",
   "Treatment lasted longer with pembrolizumab, which gives more time for side effects to appear.", safetyRate);
 const completerArm: Arms = { intervention: pembro.intervention, comparator: [], comparatorKind: "none", regimen: pembro.regimen };
 const selected = "People had to stay well and on treatment for about two years to enter this group, so it describes those who did well.";
 add(lung, NON_SQUAMOUS, completerArm, "kn189-completers", ["kn189-done-os", "kn189-done-orr", "kn189-done-free"],
-  "Most people who completed the planned course of pembrolizumab were still alive three years later.", selected,
+  "In KEYNOTE-189, most people who completed the planned course of pembrolizumab were still alive three years later.", selected,
   { endpoint: os, inference: oneArm, measured: { "kn189-done-orr": orr }, by: { "kn189-done-orr": { endpoint: "Tumour response, not survival." } } });
 add(lung, NON_SQUAMOUS, completerArm, "kn189-completers-harm", ["kn189-done-grade34", "kn189-done-immune"],
-  "Severe side effects were common even among people who completed the whole course.", selected,
+  "In KEYNOTE-189, severe side effects were common even among people who completed the whole course.", selected,
   { endpoint: ae, inference: oneArm });
 
 export const pool02ThoracicGynaeBackfill: Record<string, SliceAddition> = {

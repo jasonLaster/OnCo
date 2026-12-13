@@ -150,7 +150,14 @@ function termRows(kind: ReasoningTerm[1], records: Array<{ id: string; phrases: 
   }
   const rows: ReasoningTerm[] = [];
   for (const [phrase, ids] of owner) {
-    if (ids.size !== 1) continue;
+    if (ids.size !== 1) {
+      // Shared trial acronyms across distinct trials (e.g., VISION in prostate and NSCLC) are emitted as weak=3
+      // so the matcher accepts one only when a drug or cancer of that trial's own claims corroborates it.
+      if (kind === "trial") {
+        for (const id of [...ids].sort()) rows.push([phrase, kind, id, 3, spelled.get(`${phrase}|${id}`)]);
+      }
+      continue;
+    }
     const id = [...ids][0];
     const weak = kind === "trial" && /^[a-z]+$/.test(phrase);
     rows.push(weak ? [phrase, kind, id, COMMON_TRIAL_WORDS.has(phrase) ? 2 : 1, spelled.get(`${phrase}|${id}`)] : [phrase, kind, id]);
@@ -320,7 +327,11 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
     return {
       id: c.id, cancer: c.situation.cancer, ...(c.situation.receptorStatus ? { receptor: [...c.situation.receptorStatus] } : {}), ...(c.situation.phase ? { phase: [...c.situation.phase] } : {}),
       drugs, ...(core.length < drugs.length ? { core } : {}), ...(topics.length ? { topics } : {}), ...(Object.keys(strata).length ? { strata } : {}), lines: c.evidence.length, trials, kind: c.kind as ReasoningKind, statement: c.statement, tier: grade.tier,
-      downgrades: grade.ledger.filter((e) => e.steps > 0 || e.status === "open").map((e) => ({ domain: e.domain, steps: e.steps, reason: cap(e.reason, 200), ...(e.status ? { status: e.status } : {}) })),
+      downgrades: grade.ledger.filter((e) => e.steps > 0 || e.status === "open").map((e) => ({
+        domain: e.domain, steps: e.steps,
+        reason: cap(e.reason.replace(/^(undercutting|rebutting) defeater [a-z0-9-]+:\s*/i, "$1 defeater: "), 200),
+        ...(e.status ? { status: e.status } : {}),
+      })),
       openDefeaters: unique(defeaters.map((d) => d.id)).map((id) => ({ id, statement: cap(defeaters.find((d) => d.id === id)!.statement, 260) })),
       openDoubts: standing.own.open + standing.inherited.open,
       cohorts: standing.independentCohorts,

@@ -1492,6 +1492,7 @@ export function surrogateClosure(g: ArgumentGraph, models: readonly DecisionMode
       const c = g.claims.get(id);
       return c?.outcome && HARD_ENDPOINTS.has(c.outcome.endpoint) ? c.evidence.flatMap(l => l.result ? [l.result] : []) : [];
     }));
+    const citedHardTrials = new Set([...citedHard].flatMap(id => trialsOf(g, id)));
     for (const a of o.argumentsFor) {
       const c = g.claims.get(a.claim);
       if (!c || c.kind !== "effect" || !c.outcome || HARD_ENDPOINTS.has(c.outcome.endpoint) || !c.intervention.length) continue;
@@ -1500,6 +1501,8 @@ export function surrogateClosure(g: ArgumentGraph, models: readonly DecisionMode
         if (cited.has(s.id)) return false;
         const results = s.evidence.flatMap(l => l.result ? [l.result] : []);
         if (results.length && results.every(id => citedHard.has(id))) return false;
+        const ts = results.flatMap(id => trialsOf(g, id));
+        if (ts.length && ts.every(t => citedHardTrials.has(t))) return false;
         return keySet(s.intervention) === ki && keySet(s.comparator) === kc
           && cancerRelation(s.situation.cancer, c.situation.cancer, g.cancerParents) !== "differs" && speaksFor(g, s.situation, c.situation);
       }).map(s => s.id);

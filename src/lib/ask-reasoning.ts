@@ -137,7 +137,7 @@ export type ReasoningTrialOutcome = {
  * A lookup term: normalised phrase, what it names, the id, and for a trial name written as one lower-case word, how
  * strongly to trust it (1: a coined name such as olympia; 2: an ordinary English word such as idea) and its spelling.
  */
-export type ReasoningTerm = [phrase: string, kind: "drug" | "trial" | "cancer" | "class" | "topic", id: string, weak?: 1 | 2, spelling?: string];
+export type ReasoningTerm = [phrase: string, kind: "drug" | "trial" | "cancer" | "class" | "topic", id: string, weak?: 1 | 2 | 3, spelling?: string];
 
 /** The id of every cancer the graph does not model: a term for it says "some other cancer" and nothing more. */
 export const OTHER_CANCER = "~";
@@ -229,7 +229,7 @@ const stem = (t: string): string => {
 };
 const singular = (t: string) => (t.length > 4 && t.endsWith("s") && !t.endsWith("ss") ? t.slice(0, -1) : t);
 
-type PreparedTerm = { tokens: string[]; kind: ReasoningTerm[1]; id: string; weak: 0 | 1 | 2; spelling?: string };
+type PreparedTerm = { tokens: string[]; kind: ReasoningTerm[1]; id: string; weak: 0 | 1 | 2 | 3; spelling?: string };
 type Prepared = {
   terms: Array<PreparedTerm>;
   /** Procedure, modality and biomarker topics, scanned on their own so a topic never hides a drug or a cancer. */
@@ -271,7 +271,7 @@ function prepare(index: ReasoningAskIndex): Prepared {
   return p;
 }
 
-export type TermHit = { kind: ReasoningTerm[1]; id: string; at: number; len: number; weak: 0 | 1 | 2; spelling?: string };
+export type TermHit = { kind: ReasoningTerm[1]; id: string; at: number; len: number; weak: 0 | 1 | 2 | 3; spelling?: string };
 
 /**
  * Every term found in a token list, longest first, each token used once: a longer name hides the shorter names inside
@@ -282,9 +282,10 @@ export function scanTerms(tokens: readonly string[], terms: ReadonlyArray<Prepar
   for (const t of terms) {
     const n = t.tokens.length;
     for (let i = 0; i + n <= tokens.length; i++) {
+      const sameShared = t.weak === 3 && hits.some((h) => h.weak === 3 && h.at === i && h.len === n);
       let ok = true;
       for (let j = 0; j < n && ok; j++) {
-        if (used[i + j]) { ok = false; break; }
+        if (used[i + j] && !sameShared) { ok = false; break; }
         const q = tokens[i + j], w = t.tokens[j];
         if (q !== w && !(j === n - 1 && q === `${w}s`)) ok = false;
       }
@@ -544,6 +545,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     const verbatim = !!h.spelling && /[A-Z]/.test(h.spelling.slice(1)) && new RegExp(`(^|[^A-Za-z0-9])${h.spelling.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^A-Za-z0-9])`).test(question);
     const own = index.claims.filter((c) => c.trials.includes(h.id));
     const corroborated = own.some((c) => c.drugs.some((d) => drugs.has(d)) || cancers.has(c.cancer));
+    if (h.weak === 3) { if (corroborated) trials.add(h.id); continue; }
     if (verbatim || corroborated || (h.weak === 1 && (clinicalCue || endpointHintsIn(tokens)))) trials.add(h.id);
   }
   const otherCancer = hits.some((h) => h.kind === "cancer" && h.id === OTHER_CANCER);
@@ -808,6 +810,8 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
       if (x.c.kind === "absence" || !x.c.trials.length) continue;
       for (const y of pool) {
         if (y === x || y.c.kind !== x.c.kind || !sharesTrial(x.c, y.c) || !x.c.endpoints.some((e) => y.c.endpoints.includes(e))) continue;
+        // When the question asks about a receptor subtype (e.g., TNBC), an all-comers ITT claim must not hide the subtype claim.
+        if (receptors.size && x.c.receptor?.length && !y.c.receptor?.length) continue;
         const dims = narrowerDims(x.c.strata, y.c.strata);
         // A subgroup the question's own words reach (more of them than the broader claim shares) is what was asked.
         if (!dims.length || askedSubgroup(x.c, dims) || rawOverlap(x.c) > rawOverlap(y.c)) continue;
@@ -823,7 +827,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     }
     pool = pool.filter((s) => !setAside.includes(s));
   }
-  if (T.length && !settingCue && pool.length) {
+  if ((T.length || pool[0]?.c.kind === "absence") && !settingCue && pool.length) {
     const lead = pool[0].c.phase;
     if (lead?.length) for (const x of pool) if (x.c.phase?.length && !x.c.phase.some((v) => lead.includes(v))) aside(x);
     pool = pool.filter((s) => !setAside.includes(s));

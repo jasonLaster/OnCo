@@ -1,0 +1,4693 @@
+{
+ "32919527": [
+  {
+   "id": "p46-match-a-orr",
+   "cohort": "p46-match-a-response",
+   "population": "plasmaMATCH cohort A, advanced breast cancer with ESR1 mutation, evaluable for response",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Extended-dose fulvestrant",
+     "numerator": 6,
+     "denominator": 74,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3,
+      "upper": 17
+     }
+    }
+   ],
+   "analysis": "primary",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "Confirmed complete or partial response by RECIST",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort A",
+    "text": "Six (8% [95% CI 3–17]) of 74 patients had a confirmed partial response with a median duration of response of 7·0 months (IQR 3·7–8·3) and four patients continuing on treatment at data cutoff (figure 2)."
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "All cohorts used a single-stage A'Hern design with α 5%, to have 80% power. Cohort A assumed an unacceptable response rate of 10% and a target response rate of 20% in the final design, requiring 13 or more responses from 78 evaluable patients to infer activity."
+   }
+  },
+  {
+   "id": "p46-match-a-pfs",
+   "cohort": "p46-match-a",
+   "population": "plasmaMATCH cohort A, advanced breast cancer with ESR1 mutation",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "timeOrigin": "registration",
+   "groups": [
+    {
+     "group": "Extended-dose fulvestrant",
+     "median": 2.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.8,
+      "upper": 3.6
+     },
+     "n": 84
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "nEvents": 69,
+   "endpointDefinition": "From cohort entry to confirmed progression or death",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort A",
+    "text": "69 (82%) of 84 patients had a RECIST-confirmed progression event or death. Median progression-free survival was 2·2 months (95% CI 1·8–3·6; appendix p 22)."
+   },
+   "context": {
+    "location": "Results, cohorts A to D combined",
+    "text": "In patients who entered cohorts A–D, combined median follow-up was 14·4 months (IQR 7·0–23·7)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 14.4,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "p46-match-a-ggt",
+   "cohort": "p46-match-a-treated",
+   "population": "plasmaMATCH cohort A, advanced breast cancer with ESR1 mutation, received at least one dose",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 increased gamma-glutamyltransferase",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Extended-dose fulvestrant",
+     "numerator": 13,
+     "denominator": 80
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort A",
+    "text": "The most common grade 3 or grade 4 adverse event was increased gamma-glutamyltransferase (13 [16%] of 80 patients; appendix p 9)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The safety population included all patients who had at least one dose of treatment, regardless of their eligibility, and treatment-emergent adverse events where more than 10% of patients reported any grade of the adverse event or any patients reported the adverse event at grade 3 or higher were presented."
+   }
+  },
+  {
+   "id": "p46-match-a-serious",
+   "cohort": "p46-match-a-treated",
+   "population": "plasmaMATCH cohort A, advanced breast cancer with ESR1 mutation, received at least one dose",
+   "groupBasis": "single-group",
+   "endpoint": "At least one serious adverse reaction",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Extended-dose fulvestrant",
+     "numerator": 1,
+     "denominator": 80
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort A",
+    "text": "One patient had a serious adverse reaction: grade 3 superior sagital sinus thrombosis."
+   },
+   "context": {
+    "location": "Results, cohort A",
+    "text": "The most common grade 3 or grade 4 adverse event was increased gamma-glutamyltransferase (13 [16%] of 80 patients; appendix p 9)."
+   }
+  },
+  {
+   "id": "p46-match-a-fatal",
+   "cohort": "p46-match-a-treated",
+   "population": "plasmaMATCH cohort A, advanced breast cancer with ESR1 mutation, received at least one dose",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment-related death",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Extended-dose fulvestrant",
+     "numerator": 0,
+     "denominator": 80
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort A",
+    "text": "There were no treatment-related deaths and 41 (49%) all-cause deaths reported (38 breast cancer and three unknown cause)."
+   },
+   "context": {
+    "location": "Results, cohort A",
+    "text": "The most common grade 3 or grade 4 adverse event was increased gamma-glutamyltransferase (13 [16%] of 80 patients; appendix p 9)."
+   }
+  },
+  {
+   "id": "p46-match-a-stop",
+   "cohort": "p46-match-a-stopped",
+   "population": "plasmaMATCH cohort A, advanced breast cancer with ESR1 mutation, stopped treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Disease progression as reason for stopping treatment",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "At treatment discontinuation",
+   "groups": [
+    {
+     "group": "Extended-dose fulvestrant",
+     "numerator": 72,
+     "denominator": 76
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort A",
+    "text": "The main reason for treatment discontinuation was disease progression (72 [95%] of 76 patients; appendix p 8)."
+   },
+   "context": {
+    "location": "Methods, cohort treatment",
+    "text": "Cohort A included individuals with ESR1 mutations; they received extended-dose 500 mg fulvestrant (a selective oestrogen receptor downregulator) administered intramuscularly on days 1, 8, and 15 in cycle 1, and days 1 and 15 in cycle 2 onwards, on a 28-day cycle."
+   }
+  },
+  {
+   "id": "p46-match-a-death",
+   "cohort": "p46-match-a",
+   "population": "plasmaMATCH cohort A, advanced breast cancer with ESR1 mutation",
+   "groupBasis": "single-group",
+   "endpoint": "Death from any cause",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "At the data cutoff",
+   "groups": [
+    {
+     "group": "Extended-dose fulvestrant",
+     "numerator": 41,
+     "denominator": 84
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort A",
+    "text": "There were no treatment-related deaths and 41 (49%) all-cause deaths reported (38 breast cancer and three unknown cause)."
+   },
+   "context": {
+    "location": "Results, cohort A",
+    "text": "84 (38%) of 222 patients with an ESR1 mutation in ctDNA identified while cohort A was open to recruitment were enrolled in cohort A (figure 1, table)."
+   }
+  },
+  {
+   "id": "p46-match-a-clonality",
+   "cohort": "p46-match-a-clonality",
+   "population": "plasmaMATCH cohort A, advanced breast cancer with ESR1 mutation, evaluable with known mutation clonality",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by ESR1 clonality",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Clonally dominant",
+     "numerator": 5,
+     "denominator": 41,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4,
+      "upper": 26
+     }
+    },
+    {
+     "group": "Subclonal",
+     "numerator": 0,
+     "denominator": 27,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 13
+     }
+    }
+   ],
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "hypothesisTest": {
+    "pValue": 0.15,
+    "test": "Fisher’s exact test"
+   },
+   "subgroup": {
+    "definition": "Known ESR1 clonality",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "p46-match-a-response"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort A",
+    "text": "In a pre-planned exploratory analysis, five (12% [95% CI 4–26]) of 41 patients with clonally dominant ESR1 mutations, and none (0% [0–13]) of 27 patients with subclonal mutations had a confirmed response (p=0·15; 27 [40%] of 68 ESR1 mutations were subclonal); six patients had unknown clonality."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Proportions and two-sided 95% CIs for estimation purposes were reported for each cohort and in prespecified subgroup analyses (by clonally dominant versus subclonal mutations in cohort A, compared using a Fisher's exact test, by hormone receptor status in cohort B, and by AKT1 or PTEN mutation in cohort D)."
+   }
+  },
+  {
+   "id": "p46-match-b-orr",
+   "cohort": "p46-match-b-treated",
+   "population": "plasmaMATCH cohort B, advanced breast cancer with HER2 mutation, received at least one dose",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Neratinib with fulvestrant for oestrogen receptor-positive disease or neratinib alone otherwise",
+     "numerator": 5,
+     "denominator": 20,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9,
+      "upper": 49
+     }
+    }
+   ],
+   "analysis": "primary",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "Confirmed complete or partial response by RECIST",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort B",
+    "text": "Five (25% [95% CI 9–49) of 20 patients had a confirmed response (one complete and four partial), and an additional three patients had unconfirmed partial responses (figure 3)."
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "Cohorts B, C, and D each assumed an unacceptable response rate of 5% and a target response rate of 25%, requiring three or more responses from 16 evaluable patients. Over-recruitment into cohorts B, C, and D was allowed while ctDNA testing remained active."
+   }
+  },
+  {
+   "id": "p46-match-b-pfs",
+   "cohort": "p46-match-b",
+   "population": "plasmaMATCH cohort B, advanced breast cancer with HER2 mutation",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "timeOrigin": "registration",
+   "groups": [
+    {
+     "group": "Neratinib with fulvestrant for oestrogen receptor-positive disease or neratinib alone otherwise",
+     "median": 5.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.4,
+      "upper": 9.1
+     },
+     "n": 21
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "nEvents": 16,
+   "endpointDefinition": "From cohort entry to confirmed progression or death",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort B",
+    "text": "16 (76%) of 21 patients had a RECIST-confirmed progression event or death. Median progression-free survival was 5·4 months (95% CI 3·4–9·1; appendix p 23)."
+   },
+   "context": {
+    "location": "Results, cohorts A to D combined",
+    "text": "In patients who entered cohorts A–D, combined median follow-up was 14·4 months (IQR 7·0–23·7)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 14.4,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "p46-match-b-diarrhoea",
+   "cohort": "p46-match-b-treated",
+   "population": "plasmaMATCH cohort B, advanced breast cancer with HER2 mutation, received at least one dose",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 diarrhoea",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Neratinib with fulvestrant for oestrogen receptor-positive disease or neratinib alone otherwise",
+     "numerator": 4,
+     "denominator": 20
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "sourceConflict": {
+    "location": "Abstract, Findings",
+    "text": "The most common grade 3–4 adverse events were raised gamma-glutamyltransferase (13 [16%] of 80 patients; cohort A); diarrhoea (four [25%] of 20; cohort B); fatigue (four [22%] of 18; cohort C); and rash (five [26%] of 19; cohort D).",
+    "note": "The abstract prints 25% for four of 20 patients. The results section reports 20% for the same count."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort B",
+    "text": "The most common grade 3 or grade 4 adverse events were diarrhoea (four [20%] of 20 patients) and hypertension (three [15%]; appendix p 11)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The safety population included all patients who had at least one dose of treatment, regardless of their eligibility, and treatment-emergent adverse events where more than 10% of patients reported any grade of the adverse event or any patients reported the adverse event at grade 3 or higher were presented."
+   }
+  },
+  {
+   "id": "p46-match-b-hypertension",
+   "cohort": "p46-match-b-treated",
+   "population": "plasmaMATCH cohort B, advanced breast cancer with HER2 mutation, received at least one dose",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 hypertension",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Neratinib with fulvestrant for oestrogen receptor-positive disease or neratinib alone otherwise",
+     "numerator": 3,
+     "denominator": 20
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort B",
+    "text": "The most common grade 3 or grade 4 adverse events were diarrhoea (four [20%] of 20 patients) and hypertension (three [15%]; appendix p 11)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The safety population included all patients who had at least one dose of treatment, regardless of their eligibility, and treatment-emergent adverse events where more than 10% of patients reported any grade of the adverse event or any patients reported the adverse event at grade 3 or higher were presented."
+   }
+  },
+  {
+   "id": "p46-match-b-serious",
+   "cohort": "p46-match-b-treated",
+   "population": "plasmaMATCH cohort B, advanced breast cancer with HER2 mutation, received at least one dose",
+   "groupBasis": "single-group",
+   "endpoint": "At least one serious adverse reaction",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Neratinib with fulvestrant for oestrogen receptor-positive disease or neratinib alone otherwise",
+     "numerator": 3,
+     "denominator": 20
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort B",
+    "text": "Four serious adverse reactions were reported in three patients (appendix pp 11–12)."
+   },
+   "context": {
+    "location": "Results, cohort B",
+    "text": "The most common grade 3 or grade 4 adverse events were diarrhoea (four [20%] of 20 patients) and hypertension (three [15%]; appendix p 11)."
+   }
+  },
+  {
+   "id": "p46-match-b-fatal",
+   "cohort": "p46-match-b-treated",
+   "population": "plasmaMATCH cohort B, advanced breast cancer with HER2 mutation, received at least one dose",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment-related death",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Neratinib with fulvestrant for oestrogen receptor-positive disease or neratinib alone otherwise",
+     "numerator": 0,
+     "denominator": 20
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort B",
+    "text": "There were no treatment-related deaths and 13 (62%) all-cause deaths reported (12 breast cancer and one unknown cause)."
+   },
+   "context": {
+    "location": "Results, cohort B",
+    "text": "The most common grade 3 or grade 4 adverse events were diarrhoea (four [20%] of 20 patients) and hypertension (three [15%]; appendix p 11)."
+   }
+  },
+  {
+   "id": "p46-match-b-stop",
+   "cohort": "p46-match-b-stopped",
+   "population": "plasmaMATCH cohort B, advanced breast cancer with HER2 mutation, stopped treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Disease progression as reason for stopping treatment",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "At treatment discontinuation",
+   "groups": [
+    {
+     "group": "Neratinib with fulvestrant for oestrogen receptor-positive disease or neratinib alone otherwise",
+     "numerator": 16,
+     "denominator": 17
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort B",
+    "text": "The main reason for treatment discontinuation was disease progression (16 [94%] of 17 patients; appendix p 8)."
+   },
+   "context": {
+    "location": "Methods, cohort treatment",
+    "text": "Cohort B included individuals with HER2 mutations; they received 240 mg neratinib (an irreversible pan-HER tyrosine kinase inhibitor) orally once a day on a continuous schedule."
+   }
+  },
+  {
+   "id": "p46-match-b-death",
+   "cohort": "p46-match-b",
+   "population": "plasmaMATCH cohort B, advanced breast cancer with HER2 mutation",
+   "groupBasis": "single-group",
+   "endpoint": "Death from any cause",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "At the data cutoff",
+   "groups": [
+    {
+     "group": "Neratinib with fulvestrant for oestrogen receptor-positive disease or neratinib alone otherwise",
+     "numerator": 13,
+     "denominator": 21
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort B",
+    "text": "There were no treatment-related deaths and 13 (62%) all-cause deaths reported (12 breast cancer and one unknown cause)."
+   },
+   "context": {
+    "location": "Results, cohort B",
+    "text": "21 (58%) of 36 patients with an HER2 mutation in ctDNA were enrolled in cohort B (figure 1, table)."
+   }
+  },
+  {
+   "id": "p46-match-b-reduce",
+   "cohort": "p46-match-b-treated",
+   "population": "plasmaMATCH cohort B, advanced breast cancer with HER2 mutation, received at least one dose",
+   "groupBasis": "single-group",
+   "endpoint": "Dose reduction of neratinib",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Neratinib with fulvestrant for oestrogen receptor-positive disease or neratinib alone otherwise",
+     "numerator": 6,
+     "denominator": 20
+    }
+   ],
+   "analysisSet": "as-treated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort B",
+    "text": "Neratinib dose was reduced to 160 mg for six (30%) of 20 patients, and one of these patients had a further dose reduction to 120 mg."
+   },
+   "context": {
+    "location": "Methods, cohort treatment",
+    "text": "Cohort B included individuals with HER2 mutations; they received 240 mg neratinib (an irreversible pan-HER tyrosine kinase inhibitor) orally once a day on a continuous schedule."
+   }
+  },
+  {
+   "id": "p46-match-b-subset",
+   "cohort": "p46-match-b-subset",
+   "population": "plasmaMATCH cohort B, hormone receptor-positive, HER2-negative advanced breast cancer with a HER2 mutation",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Neratinib plus fulvestrant",
+     "numerator": 4,
+     "denominator": 17,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7,
+      "upper": 50
+     }
+    }
+   ],
+   "analysisSet": "evaluable",
+   "subgroup": {
+    "definition": "Hormone receptor-positive, HER2-negative breast cancer",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "p46-match-b-treated"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort B",
+    "text": "In the subgroup of patients with hormone receptor-positive HER2-negative breast cancer treated with neratinib and fulvestrant, four (24% [95% CI 7–50]) of 17 patients had a confirmed response (figure 3)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Proportions and two-sided 95% CIs for estimation purposes were reported for each cohort and in prespecified subgroup analyses (by clonally dominant versus subclonal mutations in cohort A, compared using a Fisher's exact test, by hormone receptor status in cohort B, and by AKT1 or PTEN mutation in cohort D)."
+   }
+  },
+  {
+   "id": "p46-match-c-orr",
+   "cohort": "p46-match-c",
+   "population": "plasmaMATCH cohort C, advanced breast cancer with AKT1 mutation and oestrogen receptor-positive disease",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib plus fulvestrant",
+     "numerator": 4,
+     "denominator": 18,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6,
+      "upper": 48
+     }
+    }
+   ],
+   "analysis": "primary",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "Confirmed complete or partial response by RECIST",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort C",
+    "text": "All 18 patients were evaluable; four (22% [95% CI 6–48]) patients had a confirmed partial response, and an additional four patients had unconfirmed partial responses (figure 4A)."
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "Cohorts B, C, and D each assumed an unacceptable response rate of 5% and a target response rate of 25%, requiring three or more responses from 16 evaluable patients. Over-recruitment into cohorts B, C, and D was allowed while ctDNA testing remained active."
+   }
+  },
+  {
+   "id": "p46-match-c-pfs",
+   "cohort": "p46-match-c",
+   "population": "plasmaMATCH cohort C, advanced breast cancer with AKT1 mutation and oestrogen receptor-positive disease",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "timeOrigin": "registration",
+   "groups": [
+    {
+     "group": "Capivasertib plus fulvestrant",
+     "median": 10.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.2,
+      "upper": 18.2
+     },
+     "n": 18
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "nEvents": 12,
+   "endpointDefinition": "From cohort entry to confirmed progression or death",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort C",
+    "text": "12 (67%) of 18 patients had a RECIST-confirmed progression event or death. Median progression-free survival was 10·2 months (95% CI 3·2–18·2; appendix p 25)."
+   },
+   "context": {
+    "location": "Results, cohorts A to D combined",
+    "text": "In patients who entered cohorts A–D, combined median follow-up was 14·4 months (IQR 7·0–23·7)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 14.4,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "p46-match-c-fatigue",
+   "cohort": "p46-match-c",
+   "population": "plasmaMATCH cohort C, advanced breast cancer with AKT1 mutation and oestrogen receptor-positive disease",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 fatigue",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib plus fulvestrant",
+     "numerator": 4,
+     "denominator": 18
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort C",
+    "text": "The most common grade 3 or 4 adverse events were fatigue (four [22%] of 18 patients), rash (three [17%]), diarrhoea (two [11%]), and hyperglycaemia (two [11%]; appendix pp 13–14)."
+   },
+   "context": {
+    "location": "Results, cohort C",
+    "text": "All 18 patients were evaluable; four (22% [95% CI 6–48]) patients had a confirmed partial response, and an additional four patients had unconfirmed partial responses (figure 4A)."
+   }
+  },
+  {
+   "id": "p46-match-c-rash",
+   "cohort": "p46-match-c",
+   "population": "plasmaMATCH cohort C, advanced breast cancer with AKT1 mutation and oestrogen receptor-positive disease",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 rash",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib plus fulvestrant",
+     "numerator": 3,
+     "denominator": 18
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort C",
+    "text": "The most common grade 3 or 4 adverse events were fatigue (four [22%] of 18 patients), rash (three [17%]), diarrhoea (two [11%]), and hyperglycaemia (two [11%]; appendix pp 13–14)."
+   },
+   "context": {
+    "location": "Results, cohort C",
+    "text": "All 18 patients were evaluable; four (22% [95% CI 6–48]) patients had a confirmed partial response, and an additional four patients had unconfirmed partial responses (figure 4A)."
+   }
+  },
+  {
+   "id": "p46-match-c-diarrhoea",
+   "cohort": "p46-match-c",
+   "population": "plasmaMATCH cohort C, advanced breast cancer with AKT1 mutation and oestrogen receptor-positive disease",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 diarrhoea",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib plus fulvestrant",
+     "numerator": 2,
+     "denominator": 18
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort C",
+    "text": "The most common grade 3 or 4 adverse events were fatigue (four [22%] of 18 patients), rash (three [17%]), diarrhoea (two [11%]), and hyperglycaemia (two [11%]; appendix pp 13–14)."
+   },
+   "context": {
+    "location": "Results, cohort C",
+    "text": "All 18 patients were evaluable; four (22% [95% CI 6–48]) patients had a confirmed partial response, and an additional four patients had unconfirmed partial responses (figure 4A)."
+   }
+  },
+  {
+   "id": "p46-match-c-hyperglycaemia",
+   "cohort": "p46-match-c",
+   "population": "plasmaMATCH cohort C, advanced breast cancer with AKT1 mutation and oestrogen receptor-positive disease",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 hyperglycaemia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib plus fulvestrant",
+     "numerator": 2,
+     "denominator": 18
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort C",
+    "text": "The most common grade 3 or 4 adverse events were fatigue (four [22%] of 18 patients), rash (three [17%]), diarrhoea (two [11%]), and hyperglycaemia (two [11%]; appendix pp 13–14)."
+   },
+   "context": {
+    "location": "Results, cohort C",
+    "text": "All 18 patients were evaluable; four (22% [95% CI 6–48]) patients had a confirmed partial response, and an additional four patients had unconfirmed partial responses (figure 4A)."
+   }
+  },
+  {
+   "id": "p46-match-c-serious",
+   "cohort": "p46-match-c",
+   "population": "plasmaMATCH cohort C, advanced breast cancer with AKT1 mutation and oestrogen receptor-positive disease",
+   "groupBasis": "single-group",
+   "endpoint": "At least one serious adverse reaction",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib plus fulvestrant",
+     "numerator": 4,
+     "denominator": 18
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort C",
+    "text": "Eight serious adverse reactions were reported in four patients (appendix p 14)."
+   },
+   "context": {
+    "location": "Results, cohort C",
+    "text": "All 18 patients were evaluable; four (22% [95% CI 6–48]) patients had a confirmed partial response, and an additional four patients had unconfirmed partial responses (figure 4A)."
+   }
+  },
+  {
+   "id": "p46-match-c-fatal",
+   "cohort": "p46-match-c",
+   "population": "plasmaMATCH cohort C, advanced breast cancer with AKT1 mutation and oestrogen receptor-positive disease",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment-related death",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib plus fulvestrant",
+     "numerator": 1,
+     "denominator": 18
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort C",
+    "text": "There was one treatment-related death caused by grade 4 dyspnoea and six (33%) breast cancer deaths reported."
+   },
+   "context": {
+    "location": "Results, cohort C",
+    "text": "All 18 patients were evaluable; four (22% [95% CI 6–48]) patients had a confirmed partial response, and an additional four patients had unconfirmed partial responses (figure 4A)."
+   }
+  },
+  {
+   "id": "p46-match-c-stop",
+   "cohort": "p46-match-c-stopped",
+   "population": "plasmaMATCH cohort C, advanced breast cancer with AKT1 mutation and oestrogen receptor-positive disease, stopped treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Disease progression as reason for stopping treatment",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "At treatment discontinuation",
+   "groups": [
+    {
+     "group": "Capivasertib plus fulvestrant",
+     "numerator": 11,
+     "denominator": 14
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort C",
+    "text": "The main reason for treatment discontinuation was disease progression (11 [85%] of 14 patients; appendix p 8)."
+   },
+   "context": {
+    "location": "Methods, cohort treatment",
+    "text": "Cohort C included individuals with AKT1 mutations and oestrogen receptor-positive breast cancer; they received 400 mg capivasertib (selective AKT inhibitor) orally twice a day for 4 days on followed by 3 days off continuously with fulvestrant 500 mg intramuscularly at standard dosing."
+   }
+  },
+  {
+   "id": "p46-match-c-reduce",
+   "cohort": "p46-match-c",
+   "population": "plasmaMATCH cohort C, advanced breast cancer with AKT1 mutation and oestrogen receptor-positive disease",
+   "groupBasis": "single-group",
+   "endpoint": "Dose reduction of capivasertib",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib plus fulvestrant",
+     "numerator": 7,
+     "denominator": 18
+    }
+   ],
+   "analysisSet": "as-treated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort C",
+    "text": "Capivasertib dose was reduced to 320 mg in seven (39%) of 18 patients, and three of these patients had a further reduction to 240 mg."
+   },
+   "context": {
+    "location": "Methods, cohort treatment",
+    "text": "Cohort C included individuals with AKT1 mutations and oestrogen receptor-positive breast cancer; they received 400 mg capivasertib (selective AKT inhibitor) orally twice a day for 4 days on followed by 3 days off continuously with fulvestrant 500 mg intramuscularly at standard dosing."
+   }
+  },
+  {
+   "id": "p46-match-d-orr",
+   "cohort": "p46-match-d",
+   "population": "plasmaMATCH cohort D, advanced breast cancer with either a PTEN alteration or an AKT1 mutation in oestrogen receptor-negative disease",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "numerator": 2,
+     "denominator": 19,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1,
+      "upper": 33
+     }
+    }
+   ],
+   "analysis": "primary",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "Confirmed complete or partial response by RECIST",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "All 19 patients were evaluable, and two (11% [95% CI 1–33]) patients had a confirmed partial response (figure 4B)."
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "Cohorts B, C, and D each assumed an unacceptable response rate of 5% and a target response rate of 25%, requiring three or more responses from 16 evaluable patients. Over-recruitment into cohorts B, C, and D was allowed while ctDNA testing remained active."
+   }
+  },
+  {
+   "id": "p46-match-d-pfs",
+   "cohort": "p46-match-d",
+   "population": "plasmaMATCH cohort D, advanced breast cancer with either a PTEN alteration or an AKT1 mutation in oestrogen receptor-negative disease",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "timeOrigin": "registration",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "median": 3.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.8,
+      "upper": 5.5
+     },
+     "n": 19
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "nEvents": 13,
+   "endpointDefinition": "From cohort entry to confirmed progression or death",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "13 (68%) of 19 patients had a RECIST-confirmed progression event or death. Median progression-free survival was 3·4 months (95% CI 1·8–5·5; appendix p 26)."
+   },
+   "context": {
+    "location": "Results, cohorts A to D combined",
+    "text": "In patients who entered cohorts A–D, combined median follow-up was 14·4 months (IQR 7·0–23·7)."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 14.4,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "p46-match-d-rash",
+   "cohort": "p46-match-d",
+   "population": "plasmaMATCH cohort D, advanced breast cancer with either a PTEN alteration or an AKT1 mutation in oestrogen receptor-negative disease",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 rash",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "numerator": 5,
+     "denominator": 19
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "The most common grade 3 or grade 4 adverse events were rash (five [26%] of 19 patients), hypertension (two [11%]), aminotransferase increase (two [11%]), gamma-glutamyltransferase increase (two [11%]), and vomiting (two [11%]; appendix p 15)."
+   },
+   "context": {
+    "location": "Results, cohort D",
+    "text": "All 19 patients were evaluable, and two (11% [95% CI 1–33]) patients had a confirmed partial response (figure 4B)."
+   }
+  },
+  {
+   "id": "p46-match-d-hypertension",
+   "cohort": "p46-match-d",
+   "population": "plasmaMATCH cohort D, advanced breast cancer with either a PTEN alteration or an AKT1 mutation in oestrogen receptor-negative disease",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 hypertension",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "numerator": 2,
+     "denominator": 19
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "The most common grade 3 or grade 4 adverse events were rash (five [26%] of 19 patients), hypertension (two [11%]), aminotransferase increase (two [11%]), gamma-glutamyltransferase increase (two [11%]), and vomiting (two [11%]; appendix p 15)."
+   },
+   "context": {
+    "location": "Results, cohort D",
+    "text": "All 19 patients were evaluable, and two (11% [95% CI 1–33]) patients had a confirmed partial response (figure 4B)."
+   }
+  },
+  {
+   "id": "p46-match-d-transaminase",
+   "cohort": "p46-match-d",
+   "population": "plasmaMATCH cohort D, advanced breast cancer with either a PTEN alteration or an AKT1 mutation in oestrogen receptor-negative disease",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 raised aminotransferase",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "numerator": 2,
+     "denominator": 19
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "The most common grade 3 or grade 4 adverse events were rash (five [26%] of 19 patients), hypertension (two [11%]), aminotransferase increase (two [11%]), gamma-glutamyltransferase increase (two [11%]), and vomiting (two [11%]; appendix p 15)."
+   },
+   "context": {
+    "location": "Results, cohort D",
+    "text": "All 19 patients were evaluable, and two (11% [95% CI 1–33]) patients had a confirmed partial response (figure 4B)."
+   }
+  },
+  {
+   "id": "p46-match-d-ggt",
+   "cohort": "p46-match-d",
+   "population": "plasmaMATCH cohort D, advanced breast cancer with either a PTEN alteration or an AKT1 mutation in oestrogen receptor-negative disease",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 raised gamma-glutamyltransferase",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "numerator": 2,
+     "denominator": 19
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "The most common grade 3 or grade 4 adverse events were rash (five [26%] of 19 patients), hypertension (two [11%]), aminotransferase increase (two [11%]), gamma-glutamyltransferase increase (two [11%]), and vomiting (two [11%]; appendix p 15)."
+   },
+   "context": {
+    "location": "Results, cohort D",
+    "text": "All 19 patients were evaluable, and two (11% [95% CI 1–33]) patients had a confirmed partial response (figure 4B)."
+   }
+  },
+  {
+   "id": "p46-match-d-vomiting",
+   "cohort": "p46-match-d",
+   "population": "plasmaMATCH cohort D, advanced breast cancer with either a PTEN alteration or an AKT1 mutation in oestrogen receptor-negative disease",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 vomiting",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "numerator": 2,
+     "denominator": 19
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "The most common grade 3 or grade 4 adverse events were rash (five [26%] of 19 patients), hypertension (two [11%]), aminotransferase increase (two [11%]), gamma-glutamyltransferase increase (two [11%]), and vomiting (two [11%]; appendix p 15)."
+   },
+   "context": {
+    "location": "Results, cohort D",
+    "text": "All 19 patients were evaluable, and two (11% [95% CI 1–33]) patients had a confirmed partial response (figure 4B)."
+   }
+  },
+  {
+   "id": "p46-match-d-serious",
+   "cohort": "p46-match-d",
+   "population": "plasmaMATCH cohort D, advanced breast cancer with either a PTEN alteration or an AKT1 mutation in oestrogen receptor-negative disease",
+   "groupBasis": "single-group",
+   "endpoint": "At least one serious adverse reaction",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "numerator": 3,
+     "denominator": 19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "Four serious adverse reactions were reported in three patients (appendix p 15)."
+   },
+   "context": {
+    "location": "Results, cohort D",
+    "text": "All 19 patients were evaluable, and two (11% [95% CI 1–33]) patients had a confirmed partial response (figure 4B)."
+   }
+  },
+  {
+   "id": "p46-match-d-fatal",
+   "cohort": "p46-match-d",
+   "population": "plasmaMATCH cohort D, advanced breast cancer with either a PTEN alteration or an AKT1 mutation in oestrogen receptor-negative disease",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment-related death",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "numerator": 0,
+     "denominator": 19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "There were no treatment-related deaths and ten (53%) breast cancer deaths reported."
+   },
+   "context": {
+    "location": "Results, cohort D",
+    "text": "All 19 patients were evaluable, and two (11% [95% CI 1–33]) patients had a confirmed partial response (figure 4B)."
+   }
+  },
+  {
+   "id": "p46-match-d-stop",
+   "cohort": "p46-match-d-stopped",
+   "population": "plasmaMATCH cohort D, advanced breast cancer with either a PTEN alteration or an AKT1 mutation in oestrogen receptor-negative disease, stopped treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Disease progression as reason for stopping treatment",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "At treatment discontinuation",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "numerator": 15,
+     "denominator": 17
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "The main reason for treatment discontinuation was disease progression (15 [83%] of 17 patients; appendix p 8)."
+   },
+   "context": {
+    "location": "Methods, cohort treatment",
+    "text": "Cohort D included individuals with an AKT pathway activating mutation (mutations in AKT1 with oestrogen receptor-negative breast cancer, or PTEN inactivating mutations or homozygous deletion [irrespective of oestrogen receptor status]; full criteria are described in the appendix p 6)."
+   }
+  },
+  {
+   "id": "p46-match-d-reduce",
+   "cohort": "p46-match-d",
+   "population": "plasmaMATCH cohort D, advanced breast cancer with either a PTEN alteration or an AKT1 mutation in oestrogen receptor-negative disease",
+   "groupBasis": "single-group",
+   "endpoint": "Dose reduction of capivasertib",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "numerator": 5,
+     "denominator": 19
+    }
+   ],
+   "analysisSet": "as-treated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "Capivasertib dose was reduced in five (26%) of 19 patients (four to 400 mg and one to 320 mg)."
+   },
+   "context": {
+    "location": "Methods, cohort treatment",
+    "text": "Cohort D included individuals with an AKT pathway activating mutation (mutations in AKT1 with oestrogen receptor-negative breast cancer, or PTEN inactivating mutations or homozygous deletion [irrespective of oestrogen receptor status]; full criteria are described in the appendix p 6)."
+   }
+  },
+  {
+   "id": "p46-match-d-subset",
+   "cohort": "p46-match-d-subset",
+   "population": "plasmaMATCH cohort D, oestrogen receptor-negative advanced breast cancer with an AKT1 mutation",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "numerator": 2,
+     "denominator": 6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4,
+      "upper": 78
+     }
+    }
+   ],
+   "analysisSet": "evaluable",
+   "subgroup": {
+    "definition": "AKT1 mutation",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "p46-match-d"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "Two (33%, 95% CI 4–78) of the six patients with AKT1 mutations responded, and there were two further unconfirmed responses in these patients."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Proportions and two-sided 95% CIs for estimation purposes were reported for each cohort and in prespecified subgroup analyses (by clonally dominant versus subclonal mutations in cohort A, compared using a Fisher's exact test, by hormone receptor status in cohort B, and by AKT1 or PTEN mutation in cohort D)."
+   }
+  },
+  {
+   "id": "p46-match-b-first",
+   "cohort": "p46-match-b-first",
+   "population": "plasmaMATCH cohort B, advanced breast cancer with HER2 mutation, received at least one dose, first 16 evaluable participants",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response in the protocol-defined population",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Neratinib with or without fulvestrant",
+     "numerator": 4,
+     "denominator": 16,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7,
+      "upper": 52
+     }
+    }
+   ],
+   "analysis": "primary",
+   "analysisSet": "evaluable",
+   "subgroup": {
+    "definition": "First 16 evaluable patients",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "p46-match-b-treated"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort B",
+    "text": "Four (25% [95% CI 7–52]) of the protocol-specified first 16 evaluable patients had a response."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Cohorts B, C, and D each assumed an unacceptable response rate of 5% and a target response rate of 25%, requiring three or more responses from 16 evaluable patients. Over-recruitment into cohorts B, C, and D was allowed while ctDNA testing remained active."
+   }
+  },
+  {
+   "id": "p46-match-c-first",
+   "cohort": "p46-match-c-first",
+   "population": "plasmaMATCH cohort C, advanced breast cancer with AKT1 mutation and oestrogen receptor-positive disease, first 16 evaluable participants",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response in the protocol-defined population",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib plus fulvestrant",
+     "numerator": 3,
+     "denominator": 16,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4,
+      "upper": 46
+     }
+    }
+   ],
+   "analysis": "primary",
+   "analysisSet": "evaluable",
+   "subgroup": {
+    "definition": "First 16 evaluable patients",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "p46-match-c"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort C",
+    "text": "All 18 patients were evaluable; four (22% [95% CI 6–48]) patients had a confirmed partial response, and an additional four patients had unconfirmed partial responses (figure 4A). Three (19% [4–46]) of the protocol-specified first 16 evaluable patients had a response."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Cohorts B, C, and D each assumed an unacceptable response rate of 5% and a target response rate of 25%, requiring three or more responses from 16 evaluable patients. Over-recruitment into cohorts B, C, and D was allowed while ctDNA testing remained active."
+   }
+  },
+  {
+   "id": "p46-match-d-first",
+   "cohort": "p46-match-d-first",
+   "population": "plasmaMATCH cohort D, advanced breast cancer with either a PTEN alteration or an AKT1 mutation in oestrogen receptor-negative disease, first 16 evaluable participants",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response in the protocol-defined population",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Capivasertib alone",
+     "numerator": 2,
+     "denominator": 16,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2,
+      "upper": 38
+     }
+    }
+   ],
+   "analysis": "primary",
+   "analysisSet": "evaluable",
+   "subgroup": {
+    "definition": "First 16 evaluable patients",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "p46-match-d"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, cohort D",
+    "text": "Two (13% [95% CI 2–38]) of the protocol-specified first 16 patients responded."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Cohorts B, C, and D each assumed an unacceptable response rate of 5% and a target response rate of 25%, requiring three or more responses from 16 evaluable patients. Over-recruitment into cohorts B, C, and D was allowed while ctDNA testing remained active."
+   }
+  },
+  {
+   "id": "p46-match-sequenced",
+   "cohort": "p46-match-sequenced",
+   "population": "Advanced breast cancer with a plasmaMATCH targeted sequencing result",
+   "groupBasis": "single-group",
+   "endpoint": "Somatic mutation detected in circulating tumour DNA",
+   "endpointType": "biomarker",
+   "kind": "observed-proportion",
+   "assessment": "Screening",
+   "groups": [
+    {
+     "group": "Patients with targeted sequencing results",
+     "numerator": 743,
+     "denominator": 800
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, screening",
+    "text": "A somatic mutation was detected in 743 (93%) of 800 patients with ctDNA targeted sequencing results (appendix p 18)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "From July 10, 2018 (after recruitment of 680 patients), prospective testing also included error-corrected targeted sequencing with Guardant360 (Guardant Health; Redwood City, CA, USA) for a panel of 73 genes including PIK3CA, ESR1, HER2, AKT1, PTEN, and TP53, with retrospective sequencing for previously enrolled patients."
+   }
+  },
+  {
+   "id": "p46-match-targetable",
+   "cohort": "p46-match-screen",
+   "population": "Advanced breast cancer with a plasmaMATCH circulating tumour DNA result",
+   "groupBasis": "single-group",
+   "endpoint": "Targetable mutation meeting the criteria for cohort entry",
+   "endpointType": "biomarker",
+   "kind": "observed-proportion",
+   "assessment": "Screening",
+   "groups": [
+    {
+     "group": "Patients with circulating tumour DNA results",
+     "numerator": 357,
+     "denominator": 1034
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599319/",
+    "location": "Results, screening",
+    "text": "Mutations were identified in 533 (51·1%) of 1044 patients registered for ctDNA testing and 357 (34·5%) of 1034 with results had targetable mutations eligible for cohort entry, of whom 136 entered one of the five available cohorts."
+   },
+   "context": {
+    "location": "Results, screening",
+    "text": "Between Dec 21, 2016, and April 26, 2019, 1051 patients were registered into the study (1044 via ctDNA screening, seven via previous tumour sequencing; figure 1; appendix p 17) with ctDNA results available for 1034 patients (99·0%). Digital PCR results were available for 1025 patients (98·2%) and targeted sequencing results were available for 800 patients (76·6%; 364 prospective and 436 retrospective)."
+   }
+  }
+ ],
+ "39271844": [
+  {
+   "id": "p46-db-brain-orr",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 51.7,
+     "denominator": 263,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 45.7,
+      "upper": 57.8
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "reader": "central",
+   "endpointDefinition": "Confirmed complete or partial response by independent central review under RECIST 1.1",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "In the baseline BMs full analysis set, confirmed ORR was 51.7% (95% CI: 45.7–57.8) (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-cr",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Complete response",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 11,
+     "denominator": 263
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "In the baseline BMs full analysis set, confirmed ORR was 51.7% (95% CI: 45.7–57.8) (Table 2). A total of 11 patients (4.2%) had a complete response, and 125 (47.5%) patients had a partial response."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-os",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 90.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 85.9,
+      "upper": 93.4
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "maturity": {
+    "final": false,
+    "note": "Overall survival was immature at this analysis."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Overall survival (OS) data were immature at the time of analysis (16.3% maturity); 12-month OS was 90.3% (95% CI: 85.9–93.4) (Fig. 2b and Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-severe",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "An adverse event of grade 3 or higher",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 134,
+     "denominator": 263
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Grade 3 or higher AEs occurred in 134 (51.0%) patients, and the most common grade 3 or higher AEs were neutropenia (n = 43 (16.3%)), fatigue (n = 23 (8.7%)) and anemia (n = 19 (7.2%))."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-neutropenia",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher neutropenia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 43,
+     "denominator": 263
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Grade 3 or higher AEs occurred in 134 (51.0%) patients, and the most common grade 3 or higher AEs were neutropenia (n = 43 (16.3%)), fatigue (n = 23 (8.7%)) and anemia (n = 19 (7.2%))."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-fatigue",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher fatigue",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 23,
+     "denominator": 263
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Grade 3 or higher AEs occurred in 134 (51.0%) patients, and the most common grade 3 or higher AEs were neutropenia (n = 43 (16.3%)), fatigue (n = 23 (8.7%)) and anemia (n = 19 (7.2%))."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-anaemia",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher anaemia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 19,
+     "denominator": 263
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Grade 3 or higher AEs occurred in 134 (51.0%) patients, and the most common grade 3 or higher AEs were neutropenia (n = 43 (16.3%)), fatigue (n = 23 (8.7%)) and anemia (n = 19 (7.2%))."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-stop",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment discontinuation due to an adverse event",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 40,
+     "denominator": 263
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "AEs led to treatment discontinuation in 40 (15.2%) patients (Extended Data Table 1); the most common AE leading to discontinuation was interstitial lung disease (ILD)/pneumonitis (n = 27 (10.3%))."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-lung-stop",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment discontinuation due to interstitial lung disease or pneumonitis",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 27,
+     "denominator": 263
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "AEs led to treatment discontinuation in 40 (15.2%) patients (Extended Data Table 1); the most common AE leading to discontinuation was interstitial lung disease (ILD)/pneumonitis (n = 27 (10.3%))."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-fatal",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 5 interstitial lung disease or pneumonitis",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 6,
+     "denominator": 263
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Investigator-reported ILD/pneumonitis occurred in 42 patients (16.0%) with baseline BMs; most events were grade 1 (n = 26 (9.9%)), and there were six (2.3%) grade 5 events (Extended Data Tables 2 and 3)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-heart",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "A decrease in left ventricular ejection fraction",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 31,
+     "denominator": 263
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Left ventricular ejection fraction decrease from baseline occurred in 31 patients (11.8%); no grade 4 or higher events were reported (Extended Data Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-pfs",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "median": 17.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.7,
+      "upper": 22.1
+     }
+    }
+   ],
+   "analysis": "post-hoc",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Overall, 89 patients (33.8%) were free of progression at the time of the analysis, and median PFS (post hoc analysis) was 17.3 months (95% CI: 13.7–22.1)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-pfs2",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Time to second progression or death",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 83.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 77.5,
+      "upper": 87.4
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "maturity": {
+    "final": false,
+    "note": "The median time to second progression was not reached."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Time to second progression (PFS2; time from first dose to second progression or death) data were immature, and the median was not reached. PFS2 at 12 months was 83.1% (95% CI: 77.5–87.4)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-cns",
+   "cohort": "mher2-db12-brain",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Central nervous system progression",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "At the analysis cutoff",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 101,
+     "denominator": 263
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Overall, CNS (including intracranial) progression was reported in 101 (38.4%) patients treated with T-DXd; CNS PFS at 12 months was 58.9% (95% CI: 51.9–65.3) (Fig. 2c and Table 2) and 57.8% (95% CI: 48.2–66.1) and 60.1% (95% CI: 49.2–69.4) in patients with stable and active BMs, respectively (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-orr",
+   "cohort": "p46-db-no",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 62.7,
+     "denominator": 241,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 56.5,
+      "upper": 68.8
+     }
+    }
+   ],
+   "analysis": "primary",
+   "reader": "central",
+   "endpointDefinition": "Confirmed complete or partial response by independent central review under RECIST 1.1",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "The proportion of patients in the no baseline BMs full analysis set with confirmed ORR was 62.7% (95% CI: 56.5–68.8) (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-cr",
+   "cohort": "p46-db-no",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Complete response",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 23,
+     "denominator": 241
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "The proportion of patients in the no baseline BMs full analysis set with confirmed ORR was 62.7% (95% CI: 56.5–68.8) (Table 2). A total of 23 patients (9.5%) had a complete response, and 128 (53.1%) patients had a partial response (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-os",
+   "cohort": "p46-db-no",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 90.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 86,
+      "upper": 93.8
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "maturity": {
+    "final": false,
+    "note": "Overall survival was immature at this analysis."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "OS data were immature at the time of analysis (17.0% maturity); 12-month OS was 90.6% (95% CI: 86.0–93.8) (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-severe",
+   "cohort": "p46-db-no",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "An adverse event of grade 3 or higher",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 118,
+     "denominator": 241
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "Grade 3 or higher AEs occurred in 118 (49.0%) patients, and the most common grade 3 or higher AEs were neutropenia (n = 44 (18.3%)), fatigue (n = 24 (10.0%)) and anemia (n = 12 (5.0%))."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-neutropenia",
+   "cohort": "p46-db-no",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher neutropenia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 44,
+     "denominator": 241
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "Grade 3 or higher AEs occurred in 118 (49.0%) patients, and the most common grade 3 or higher AEs were neutropenia (n = 44 (18.3%)), fatigue (n = 24 (10.0%)) and anemia (n = 12 (5.0%))."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-fatigue",
+   "cohort": "p46-db-no",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher fatigue",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 24,
+     "denominator": 241
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "Grade 3 or higher AEs occurred in 118 (49.0%) patients, and the most common grade 3 or higher AEs were neutropenia (n = 44 (18.3%)), fatigue (n = 24 (10.0%)) and anemia (n = 12 (5.0%))."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-anaemia",
+   "cohort": "p46-db-no",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher anaemia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 12,
+     "denominator": 241
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "Grade 3 or higher AEs occurred in 118 (49.0%) patients, and the most common grade 3 or higher AEs were neutropenia (n = 44 (18.3%)), fatigue (n = 24 (10.0%)) and anemia (n = 12 (5.0%))."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-stop",
+   "cohort": "p46-db-no",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment discontinuation due to an adverse event",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 23,
+     "denominator": 241
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "AEs led to treatment discontinuation in 23 (9.5%) patients (Extended Data Table 1); the most common AE leading to discontinuation was ILD/pneumonitis (n = 13 (5.4%))."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-lung-stop",
+   "cohort": "p46-db-no",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment discontinuation due to interstitial lung disease or pneumonitis",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 13,
+     "denominator": 241
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "AEs led to treatment discontinuation in 23 (9.5%) patients (Extended Data Table 1); the most common AE leading to discontinuation was ILD/pneumonitis (n = 13 (5.4%))."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-fatal",
+   "cohort": "p46-db-no",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 5 interstitial lung disease or pneumonitis",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 3,
+     "denominator": 241
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "Investigator-reported ILD/pneumonitis occurred in 31 (12.9%) patients with no baseline BMs; most events were grade 1 (n = 22 (9.1%)), and there were three (1.2%) grade 5 events (Extended Data Tables 2 and 3)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-heart",
+   "cohort": "p46-db-no",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "A decrease in left ventricular ejection fraction",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 26,
+     "denominator": 241
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "Left ventricular ejection fraction decrease occurred in 26 (10.8%) patients; there were no grade 3 or higher events (Extended Data Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-ild",
+   "cohort": "p46-db-no",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline",
+   "groupBasis": "single-group",
+   "endpoint": "Investigator-reported interstitial lung disease or pneumonitis",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 31,
+     "denominator": 241
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "Investigator-reported ILD/pneumonitis occurred in 31 (12.9%) patients with no baseline BMs; most events were grade 1 (n = 22 (9.1%)), and there were three (1.2%) grade 5 events (Extended Data Tables 2 and 3)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-measurable",
+   "cohort": "p46-db-brain-measurable",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with brain metastases at baseline, measurable disease at entry",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response in patients with measurable disease",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 64.1,
+     "denominator": 198,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 57.5,
+      "upper": 70.8
+     }
+    }
+   ],
+   "analysis": "post-hoc",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Measurable disease at baseline",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "containedIn": "mher2-db12-brain"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "In a post hoc analysis restricted to patients with measurable disease at baseline (n = 198), confirmed ORR was 64.1% (95% CI: 57.5–70.8) overall and 67.0% (95% CI: 58.1–75.8) and 60.7% (95% CI: 50.5–70.8) in patients with stable (n = 109) and active (n = 89) BMs, respectively (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-brain-cns-orr",
+   "cohort": "p46-db-cns",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with measurable brain metastases",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed intracranial objective response",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 71.7,
+     "denominator": 138,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 64.2,
+      "upper": 79.3
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Measurable baseline brain metastases",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "mher2-db12-brain"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "In total, 138 (52.5%) patients had measurable CNS disease at baseline (stable BMs: n = 77; active BMs: n = 61). The proportion of these patients with confirmed CNS ORR overall was 71.7% (95% CI: 64.2–79.3) and 79.2% (95% CI: 70.2–88.3) and 62.3% (95% CI: 50.1–74.5) in patients with stable and active BMs, respectively (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-stable-measurable",
+   "cohort": "p46-db-stable-measurable",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with treated, stable brain metastases, measurable disease at entry",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response in patients with measurable disease",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 67,
+     "denominator": 109,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 58.1,
+      "upper": 75.8
+     }
+    }
+   ],
+   "analysis": "post-hoc",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Measurable disease at baseline",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "containedIn": "mher2-db12-stable"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "In a post hoc analysis restricted to patients with measurable disease at baseline (n = 198), confirmed ORR was 64.1% (95% CI: 57.5–70.8) overall and 67.0% (95% CI: 58.1–75.8) and 60.7% (95% CI: 50.5–70.8) in patients with stable (n = 109) and active (n = 89) BMs, respectively (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-stable-cns-orr",
+   "cohort": "p46-db-stable-cns",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with treated, stable brain metastases, measurable brain disease",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed intracranial objective response",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 79.2,
+     "denominator": 77,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 70.2,
+      "upper": 88.3
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Measurable stable brain metastases",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "mher2-db12-stable"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "In total, 138 (52.5%) patients had measurable CNS disease at baseline (stable BMs: n = 77; active BMs: n = 61). The proportion of these patients with confirmed CNS ORR overall was 71.7% (95% CI: 64.2–79.3) and 79.2% (95% CI: 70.2–88.3) and 62.3% (95% CI: 50.1–74.5) in patients with stable and active BMs, respectively (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-stable-orr",
+   "cohort": "mher2-db12-stable",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with treated, stable brain metastases",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 49.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41.9,
+      "upper": 57.5
+     }
+    }
+   ],
+   "reader": "central",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "stable brain metastases at entry",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "mher2-db12-brain"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "The ORR in patients with stable and active BMs was 49.7% (95% CI: 41.9–57.5) and 54.7% (95% CI: 45.2–64.2), respectively (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-active-measurable",
+   "cohort": "p46-db-active-measurable",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with active brain metastases, measurable disease at entry",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response in patients with measurable disease",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 60.7,
+     "denominator": 89,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 50.5,
+      "upper": 70.8
+     }
+    }
+   ],
+   "analysis": "post-hoc",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Measurable disease at baseline",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "containedIn": "mher2-db12-active"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "In a post hoc analysis restricted to patients with measurable disease at baseline (n = 198), confirmed ORR was 64.1% (95% CI: 57.5–70.8) overall and 67.0% (95% CI: 58.1–75.8) and 60.7% (95% CI: 50.5–70.8) in patients with stable (n = 109) and active (n = 89) BMs, respectively (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-active-cns-orr",
+   "cohort": "p46-db-active-cns",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with active brain metastases, measurable brain disease",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed intracranial objective response",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 62.3,
+     "denominator": 61,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 50.1,
+      "upper": 74.5
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Measurable active brain metastases",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "mher2-db12-active"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "In total, 138 (52.5%) patients had measurable CNS disease at baseline (stable BMs: n = 77; active BMs: n = 61). The proportion of these patients with confirmed CNS ORR overall was 71.7% (95% CI: 64.2–79.3) and 79.2% (95% CI: 70.2–88.3) and 62.3% (95% CI: 50.1–74.5) in patients with stable and active BMs, respectively (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-active-orr",
+   "cohort": "mher2-db12-active",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with active brain metastases",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 54.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 45.2,
+      "upper": 64.2
+     }
+    }
+   ],
+   "reader": "central",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "active brain metastases at entry",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "containedIn": "mher2-db12-brain"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "The ORR in patients with stable and active BMs was 49.7% (95% CI: 41.9–57.5) and 54.7% (95% CI: 45.2–64.2), respectively (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-no-measurable",
+   "cohort": "p46-db-no-measurable",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer without brain metastases at baseline, measurable disease at entry",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response in patients with measurable disease",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 68.4,
+     "denominator": 215,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 62.2,
+      "upper": 74.6
+     }
+    }
+   ],
+   "analysis": "post-hoc",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Measurable disease at baseline",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "containedIn": "p46-db-no"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, no baseline brain metastases",
+    "text": "In a post hoc analysis of patients with measurable disease at baseline (n = 215), confirmed ORR was 68.4% (95% CI: 62.2–74.6) (Table 2)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "A total of 504 patients were treated across 78 sites between June 2021 and February 2024; 263 patients had baseline BMs, and 241 patients had no baseline BMs (Fig. 1)."
+   }
+  },
+  {
+   "id": "p46-db-untreated-cns",
+   "cohort": "p46-db-untreated-cns",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with untreated brain metastases, measurable brain disease",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed intracranial objective response",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 19,
+     "denominator": 23,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 67.1,
+      "upper": 98.1
+     }
+    }
+   ],
+   "analysis": "post-hoc",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Measurable untreated brain metastases",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "containedIn": "p46-db-active-cns"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Within the active BMs subgroup, CNS ORR was reported in 19 out of 23 patients (82.6% (95% CI: 67.1–98.1)) and in 19 out of 38 patients (50.0% (95% CI, 34.1–65.9)) with untreated and previously treated/progressing BMs, respectively (post hoc analysis)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "Of patients with baseline BMs, 157 had previously treated and stable BMs, and 106 had active BMs (39 had untreated BMs; 67 had previously treated BMs that were progressive at study entry (hereafter termed previously treated/progressing BMs), with no clinical indication for immediate retreatment with local therapy)."
+   }
+  },
+  {
+   "id": "p46-db-untreated-pfs",
+   "cohort": "p46-db-untreated",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with untreated brain metastases",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 47,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 29.6,
+      "upper": 62.7
+     }
+    }
+   ],
+   "analysis": "post-hoc",
+   "reader": "central",
+   "subgroup": {
+    "definition": "untreated brain metastases",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "containedIn": "mher2-db12-active"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Within the active BMs subgroup, PFS at 12 months was 47.0% (95% CI: 29.6–62.7) and 66.7% (95% CI: 53.4–76.9) in patients with untreated and previously treated/progressing BMs, respectively (post hoc analysis)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "Of patients with baseline BMs, 157 had previously treated and stable BMs, and 106 had active BMs (39 had untreated BMs; 67 had previously treated BMs that were progressive at study entry (hereafter termed previously treated/progressing BMs), with no clinical indication for immediate retreatment with local therapy)."
+   }
+  },
+  {
+   "id": "p46-db-progressing-cns",
+   "cohort": "p46-db-progressing-cns",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with previously treated and progressing brain metastases, measurable brain disease",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed intracranial objective response",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 19,
+     "denominator": 38,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34.1,
+      "upper": 65.9
+     }
+    }
+   ],
+   "analysis": "post-hoc",
+   "reader": "central",
+   "subgroup": {
+    "definition": "Measurable previously treated and progressing brain metastases",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "containedIn": "p46-db-active-cns"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Within the active BMs subgroup, CNS ORR was reported in 19 out of 23 patients (82.6% (95% CI: 67.1–98.1)) and in 19 out of 38 patients (50.0% (95% CI, 34.1–65.9)) with untreated and previously treated/progressing BMs, respectively (post hoc analysis)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "Of patients with baseline BMs, 157 had previously treated and stable BMs, and 106 had active BMs (39 had untreated BMs; 67 had previously treated BMs that were progressive at study entry (hereafter termed previously treated/progressing BMs), with no clinical indication for immediate retreatment with local therapy)."
+   }
+  },
+  {
+   "id": "p46-db-progressing-pfs",
+   "cohort": "p46-db-progressing",
+   "population": "DESTINY-Breast12, previously treated HER2-positive advanced breast cancer with previously treated and progressing brain metastases",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 66.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 53.4,
+      "upper": 76.9
+     }
+    }
+   ],
+   "analysis": "post-hoc",
+   "reader": "central",
+   "subgroup": {
+    "definition": "previously treated and progressing brain metastases",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "containedIn": "mher2-db12-active"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11645283/",
+    "location": "Results, baseline brain metastases",
+    "text": "Within the active BMs subgroup, PFS at 12 months was 47.0% (95% CI: 29.6–62.7) and 66.7% (95% CI: 53.4–76.9) in patients with untreated and previously treated/progressing BMs, respectively (post hoc analysis)."
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "Of patients with baseline BMs, 157 had previously treated and stable BMs, and 106 had active BMs (39 had untreated BMs; 67 had previously treated BMs that were progressive at study entry (hereafter termed previously treated/progressing BMs), with no clinical indication for immediate retreatment with local therapy)."
+   }
+  }
+ ],
+ "41159912": [
+  {
+   "id": "p46-dna-ad-baseline-pfs",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "baseline ctDNA at or below 22.375% versus above 22.375%",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "timeOrigin": "registration",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "baseline ctDNA at or below 22.375%",
+     "median": 3.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.2,
+      "upper": 5.4
+     },
+     "n": 81
+    },
+    {
+     "group": "above 22.375%",
+     "median": 3.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.8,
+      "upper": 5
+     },
+     "n": 35
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "In cohorts A to D, there was a weak association with PFS. With an optimal C-index cut point of 22.375%, mPFS for baseline ctDNA ≤22.375% (n = 81) was 3.9 months (95% CI, 3.2–5.4) and for baseline ctDNA >22.375% (n = 35) was 3.4 months (95% CI, 1.8–5.0; HR, 0.60; 95% CI, 0.38–0.96; P = 0.03; Fig. 2A)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-ad-baseline-hr",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "baseline ctDNA at or below 22.375% versus above 22.375%",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "timeOrigin": "registration",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "baseline ctDNA at or below 22.375%",
+   "referenceGroup": "above 22.375%",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 0.96
+   },
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "In cohorts A to D, there was a weak association with PFS. With an optimal C-index cut point of 22.375%, mPFS for baseline ctDNA ≤22.375% (n = 81) was 3.9 months (95% CI, 3.2–5.4) and for baseline ctDNA >22.375% (n = 35) was 3.4 months (95% CI, 1.8–5.0; HR, 0.60; 95% CI, 0.38–0.96; P = 0.03; Fig. 2A)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-ad-baseline-orr",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "baseline ctDNA at or below 22.375% versus above 22.375%",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "kind": "reported-percentage",
+   "assessment": "Confirmed response during trial treatment",
+   "groups": [
+    {
+     "group": "baseline ctDNA at or below 22.375%",
+     "percent": 15.2,
+     "denominator": 79,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.1,
+      "upper": 25
+     }
+    },
+    {
+     "group": "above 22.375%",
+     "percent": 5.7,
+     "denominator": 35,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.7,
+      "upper": 19.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "In cohorts A to D, patients with low baseline ctDNA (≤22.375%, n = 79) had a nonstatistically significant trend toward improved response rate with an ORR of 15.2% (95% CI, 8.1–25.0) versus 5.7% (95% CI, 0.7–19.2) in patients with high baseline ctDNA (n = 35; OR, 2.96; 95% CI, 0.62–13.98; P = 0.17; Fig. 2C)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   }
+  },
+  {
+   "id": "p46-dna-ad-baseline-or",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "baseline ctDNA at or below 22.375% versus above 22.375%",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "baseline ctDNA at or below 22.375%",
+   "referenceGroup": "above 22.375%",
+   "estimate": 2.96,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.62,
+    "upper": 13.98
+   },
+   "hypothesisTest": {
+    "pValue": 0.17,
+    "relation": "equal"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "In cohorts A to D, patients with low baseline ctDNA (≤22.375%, n = 79) had a nonstatistically significant trend toward improved response rate with an ORR of 15.2% (95% CI, 8.1–25.0) versus 5.7% (95% CI, 0.7–19.2) in patients with high baseline ctDNA (n = 35; OR, 2.96; 95% CI, 0.62–13.98; P = 0.17; Fig. 2C)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   }
+  },
+  {
+   "id": "p46-dna-e-baseline-pfs",
+   "cohort": "p46-dna-e",
+   "population": "plasmaMATCH cohort E, triple-negative breast cancer on olaparib plus ceralasertib with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "baseline ctDNA at or below 6.81% versus above 6.81%",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohort E",
+    "basis": "measured-characteristic",
+    "containedIn": "p38-match-all"
+   },
+   "timeOrigin": "registration",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "baseline ctDNA at or below 6.81%",
+     "median": 10.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.7,
+      "upper": 17.2
+     },
+     "n": 20
+    },
+    {
+     "group": "above 6.81%",
+     "median": 4.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.2,
+      "upper": 5.5
+     },
+     "n": 31
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohort E",
+    "text": "In cohort E, there was a strong association with PFS. With an optimal C-index cut point of 6.81%, mPFS for baseline ctDNA ≤6.81% (n = 20) was 10.2 months (95% CI, 3.7–17.2) and for baseline ctDNA >6.81% (n = 31) was 4.4 months (95% CI, 2.2–5.5; HR, 0.33; 95% CI, 0.15–0.72; P = 0.001; Fig. 2B)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-e-baseline-hr",
+   "cohort": "p46-dna-e",
+   "population": "plasmaMATCH cohort E, triple-negative breast cancer on olaparib plus ceralasertib with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "baseline ctDNA at or below 6.81% versus above 6.81%",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohort E",
+    "basis": "measured-characteristic",
+    "containedIn": "p38-match-all"
+   },
+   "timeOrigin": "registration",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "baseline ctDNA at or below 6.81%",
+   "referenceGroup": "above 6.81%",
+   "estimate": 0.33,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.15,
+    "upper": 0.72
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohort E",
+    "text": "In cohort E, there was a strong association with PFS. With an optimal C-index cut point of 6.81%, mPFS for baseline ctDNA ≤6.81% (n = 20) was 10.2 months (95% CI, 3.7–17.2) and for baseline ctDNA >6.81% (n = 31) was 4.4 months (95% CI, 2.2–5.5; HR, 0.33; 95% CI, 0.15–0.72; P = 0.001; Fig. 2B)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-e-baseline-orr",
+   "cohort": "p46-dna-e",
+   "population": "plasmaMATCH cohort E, triple-negative breast cancer on olaparib plus ceralasertib with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "baseline ctDNA at or below 6.81% versus above 6.81% (the printed interval for the higher group excludes the point estimate and is not encoded)",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohort E",
+    "basis": "measured-characteristic",
+    "containedIn": "p38-match-all"
+   },
+   "kind": "reported-percentage",
+   "assessment": "Confirmed response during trial treatment",
+   "groups": [
+    {
+     "group": "baseline ctDNA at or below 6.81%",
+     "percent": 40,
+     "denominator": 20,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 19.1,
+      "upper": 63.9
+     }
+    },
+    {
+     "group": "above 6.81%",
+     "percent": 9.7,
+     "denominator": 31
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohort E",
+    "text": "In cohort E, patients with low baseline ctDNA (≤6.81%, n = 20) had an ORR of 40% (95% CI, 19.1–63.9) versus 9.7% (95% CI, 2.25–8) for patients with high baseline ctDNA >6.81% (n = 31; OR, 6.22; 95% CI, 1.40–27.59; P = 0.02, Fig. 2D)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   }
+  },
+  {
+   "id": "p46-dna-e-baseline-or",
+   "cohort": "p46-dna-e",
+   "population": "plasmaMATCH cohort E, triple-negative breast cancer on olaparib plus ceralasertib with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "baseline ctDNA at or below 6.81% versus above 6.81%",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohort E",
+    "basis": "measured-characteristic",
+    "containedIn": "p38-match-all"
+   },
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "baseline ctDNA at or below 6.81%",
+   "referenceGroup": "above 6.81%",
+   "estimate": 6.22,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.4,
+    "upper": 27.59
+   },
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohort E",
+    "text": "In cohort E, patients with low baseline ctDNA (≤6.81%, n = 20) had an ORR of 40% (95% CI, 19.1–63.9) versus 9.7% (95% CI, 2.25–8) for patients with high baseline ctDNA >6.81% (n = 31; OR, 6.22; 95% CI, 1.40–27.59; P = 0.02, Fig. 2D)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   }
+  },
+  {
+   "id": "p46-dna-ad-median-pfs",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "lower versus higher circulating DNA ratio at the median cut point",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "timeOrigin": "registration",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Lower circulating DNA ratio",
+     "median": 5.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.9,
+      "upper": 7.2
+     }
+    },
+    {
+     "group": "Higher circulating DNA ratio",
+     "median": 2.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.8,
+      "upper": 3.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "Stratifying patients by median CDR cut point, patients with suppressed CDR had an mPFS of 5.3 months (95% CI, 3.9–7.2) versus those with high CDR, who had 2.2 months (95% CI, 1.8–3.6; HR, 0.47; 95% CI, 0.30–0.73; P = 0.001; Fig. 4A)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-ad-median-hr",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "lower versus higher circulating DNA ratio at the median cut point",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "timeOrigin": "registration",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Lower circulating DNA ratio",
+   "referenceGroup": "Higher circulating DNA ratio",
+   "estimate": 0.47,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.73
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "Stratifying patients by median CDR cut point, patients with suppressed CDR had an mPFS of 5.3 months (95% CI, 3.9–7.2) versus those with high CDR, who had 2.2 months (95% CI, 1.8–3.6; HR, 0.47; 95% CI, 0.30–0.73; P = 0.001; Fig. 4A)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-ad-median-orr",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "lower versus higher circulating DNA ratio at the median cut point",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "kind": "reported-percentage",
+   "assessment": "Confirmed response during trial treatment",
+   "groups": [
+    {
+     "group": "Lower circulating DNA ratio",
+     "percent": 20.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.2,
+      "upper": 33.4
+     }
+    },
+    {
+     "group": "Higher circulating DNA ratio",
+     "percent": 4.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.4,
+      "upper": 12.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "Splitting by median CDR cut point was predictive of ORR for cohorts A to D: ORR 20.7% (95% CI, 11.2–33.4) versus 4.6% (95% CI, 0.4–12.3; OR, 7.04; 95% CI, 1.50–33.11; P = 0.01)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   }
+  },
+  {
+   "id": "p46-dna-ad-median-or",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "lower versus higher circulating DNA ratio at the median cut point",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "Lower circulating DNA ratio",
+   "referenceGroup": "Higher circulating DNA ratio",
+   "estimate": 7.04,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.5,
+    "upper": 33.11
+   },
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "Splitting by median CDR cut point was predictive of ORR for cohorts A to D: ORR 20.7% (95% CI, 11.2–33.4) versus 4.6% (95% CI, 0.4–12.3; OR, 7.04; 95% CI, 1.50–33.11; P = 0.01)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   }
+  },
+  {
+   "id": "p46-dna-e-median-pfs",
+   "cohort": "p46-dna-e",
+   "population": "plasmaMATCH cohort E, triple-negative breast cancer on olaparib plus ceralasertib with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "lower versus higher circulating DNA ratio at the median cut point",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohort E",
+    "basis": "measured-characteristic",
+    "containedIn": "p38-match-all"
+   },
+   "timeOrigin": "registration",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Lower circulating DNA ratio",
+     "median": 5.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.4,
+      "upper": 9.2
+     }
+    },
+    {
+     "group": "Higher circulating DNA ratio",
+     "median": 4.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.2,
+      "upper": 8.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohort E",
+    "text": "The median CDR for cohorts A to D and cohort E was similar at 0.347 and 0.356, respectively (Supplementary Fig. S4). However, in cohort E, stratifying by median CDR was not predictive for PFS; patients with suppressed CDR had mPFS of 5.5 months (95% CI, 3.4–9.2) versus 4.3 months (95% CI, 2.2–8.4; HR, 1.02; 95% CI, 0.55–1.91; P = 0.94; Fig. 5A) for those with unsuppressed CDR."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-e-median-hr",
+   "cohort": "p46-dna-e",
+   "population": "plasmaMATCH cohort E, triple-negative breast cancer on olaparib plus ceralasertib with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "lower versus higher circulating DNA ratio at the median cut point",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohort E",
+    "basis": "measured-characteristic",
+    "containedIn": "p38-match-all"
+   },
+   "timeOrigin": "registration",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Lower circulating DNA ratio",
+   "referenceGroup": "Higher circulating DNA ratio",
+   "estimate": 1.02,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 1.91
+   },
+   "hypothesisTest": {
+    "pValue": 0.94,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohort E",
+    "text": "The median CDR for cohorts A to D and cohort E was similar at 0.347 and 0.356, respectively (Supplementary Fig. S4). However, in cohort E, stratifying by median CDR was not predictive for PFS; patients with suppressed CDR had mPFS of 5.5 months (95% CI, 3.4–9.2) versus 4.3 months (95% CI, 2.2–8.4; HR, 1.02; 95% CI, 0.55–1.91; P = 0.94; Fig. 5A) for those with unsuppressed CDR."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-e-median-orr",
+   "cohort": "p46-dna-e",
+   "population": "plasmaMATCH cohort E, triple-negative breast cancer on olaparib plus ceralasertib with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "lower versus higher circulating DNA ratio at the median cut point",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohort E",
+    "basis": "measured-characteristic",
+    "containedIn": "p38-match-all"
+   },
+   "kind": "reported-percentage",
+   "assessment": "Confirmed response during trial treatment",
+   "groups": [
+    {
+     "group": "Lower circulating DNA ratio",
+     "percent": 30.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.3,
+      "upper": 51.8
+     }
+    },
+    {
+     "group": "Higher circulating DNA ratio",
+     "percent": 12,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.5,
+      "upper": 31.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohort E",
+    "text": "Unlike in cohorts A to D, by splitting cohort E by median CDR, we did not observe a statistically significant difference in ORR, 30.8% (95% CI, 14.3–51.8) versus 12% (95% CI, 2.5–31.2; OR, 3.26; 95% CI, 0.75–14.12; P = 0.11)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   }
+  },
+  {
+   "id": "p46-dna-e-median-or",
+   "cohort": "p46-dna-e",
+   "population": "plasmaMATCH cohort E, triple-negative breast cancer on olaparib plus ceralasertib with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "lower versus higher circulating DNA ratio at the median cut point",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohort E",
+    "basis": "measured-characteristic",
+    "containedIn": "p38-match-all"
+   },
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "Lower circulating DNA ratio",
+   "referenceGroup": "Higher circulating DNA ratio",
+   "estimate": 3.26,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.75,
+    "upper": 14.12
+   },
+   "hypothesisTest": {
+    "pValue": 0.11,
+    "relation": "equal"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohort E",
+    "text": "Unlike in cohorts A to D, by splitting cohort E by median CDR, we did not observe a statistically significant difference in ORR, 30.8% (95% CI, 14.3–51.8) versus 12% (95% CI, 2.5–31.2; OR, 3.26; 95% CI, 0.75–14.12; P = 0.11)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   }
+  },
+  {
+   "id": "p46-dna-ad-optimal-pfs",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "suppressed versus unsuppressed ctDNA at the study-selected ratio cut point",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "timeOrigin": "registration",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Suppressed ctDNA",
+     "median": 7.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.3,
+      "upper": 10.2
+     },
+     "n": 39
+    },
+    {
+     "group": "Unsuppressed ctDNA",
+     "median": 2.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.8,
+      "upper": 3.5
+     },
+     "n": 77
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "We also investigated the optimal cut point to predict PFS. With a peak C-index of 0.62 for cohorts A to D, the optimal cutoff for PFS was defined at CDR = 0.165 for cohorts A to D. mPFS was 7.3 months (95% CI, 5.3–10.2) for patients with suppressed ctDNA (n = 39) and 2.3 months (95% CI, 1.8–3.5) in patients with unsuppressed ctDNA (n = 77; HR, 0.29; 95% CI, 0.17–0.49; P < 0.001; Supplementary Fig. S3)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-ad-optimal-hr",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "suppressed versus unsuppressed ctDNA at the study-selected ratio cut point",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "timeOrigin": "registration",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Suppressed ctDNA",
+   "referenceGroup": "Unsuppressed ctDNA",
+   "estimate": 0.29,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.17,
+    "upper": 0.49
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "We also investigated the optimal cut point to predict PFS. With a peak C-index of 0.62 for cohorts A to D, the optimal cutoff for PFS was defined at CDR = 0.165 for cohorts A to D. mPFS was 7.3 months (95% CI, 5.3–10.2) for patients with suppressed ctDNA (n = 39) and 2.3 months (95% CI, 1.8–3.5) in patients with unsuppressed ctDNA (n = 77; HR, 0.29; 95% CI, 0.17–0.49; P < 0.001; Supplementary Fig. S3)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-ad-optimal-orr",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "suppressed versus unsuppressed ctDNA at the study-selected ratio cut point",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "kind": "reported-percentage",
+   "assessment": "Confirmed response during trial treatment",
+   "groups": [
+    {
+     "group": "Suppressed ctDNA",
+     "percent": 28,
+     "denominator": 39,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15,
+      "upper": 44.9
+     }
+    },
+    {
+     "group": "Unsuppressed ctDNA",
+     "percent": 4,
+     "denominator": 75,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.81,
+      "upper": 11
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "For patients in cohorts A to D with suppressed ctDNA (n = 39), ORR was 28% (95% CI, 15.0–44.9) versus 4% (95% CI, 0.81–11.0; OR, 9.43; 95% CI, 2.45–36.34; P = 0.001) for those with unsuppressed ctDNA (n = 75)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   }
+  },
+  {
+   "id": "p46-dna-ad-optimal-or",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "suppressed versus unsuppressed ctDNA at the study-selected ratio cut point",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "Suppressed ctDNA",
+   "referenceGroup": "Unsuppressed ctDNA",
+   "estimate": 9.43,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.45,
+    "upper": 36.34
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "For patients in cohorts A to D with suppressed ctDNA (n = 39), ORR was 28% (95% CI, 15.0–44.9) versus 4% (95% CI, 0.81–11.0; OR, 9.43; 95% CI, 2.45–36.34; P = 0.001) for those with unsuppressed ctDNA (n = 75)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   }
+  },
+  {
+   "id": "p46-dna-ad-clear-pfs",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "undetectable versus detectable ctDNA at the start of cycle two",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "timeOrigin": "registration",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Undetectable ctDNA",
+     "median": 10.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.8,
+      "upper": "not-reached"
+     },
+     "n": 13
+    },
+    {
+     "group": "Detectable ctDNA",
+     "median": 3.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.2,
+      "upper": 3.8
+     },
+     "n": 103
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "In further analysis, we noted that patients with undetectable ctDNA at C2D1 may have a particularly good outcome. mPFS in patients with undetectable ctDNA (n = 13) at C2D1 was 10.6 months (95% CI, 7.8–NR) compared with 3.5 months (95% CI, 2.2–3.8) in those with detectable ctDNA (n = 103) at C2D1 (HR, 0.23; 95% CI, 0.10–0.51; P < 0.001; Fig. 4B)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-ad-clear-hr",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "undetectable versus detectable ctDNA at the start of cycle two",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "timeOrigin": "registration",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Undetectable ctDNA",
+   "referenceGroup": "Detectable ctDNA",
+   "estimate": 0.23,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.1,
+    "upper": 0.51
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "In further analysis, we noted that patients with undetectable ctDNA at C2D1 may have a particularly good outcome. mPFS in patients with undetectable ctDNA (n = 13) at C2D1 was 10.6 months (95% CI, 7.8–NR) compared with 3.5 months (95% CI, 2.2–3.8) in those with detectable ctDNA (n = 103) at C2D1 (HR, 0.23; 95% CI, 0.10–0.51; P < 0.001; Fig. 4B)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-ad-clear-orr",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "undetectable versus detectable ctDNA at the start of cycle two",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "kind": "reported-percentage",
+   "assessment": "Confirmed response during trial treatment",
+   "groups": [
+    {
+     "group": "Undetectable ctDNA",
+     "percent": 46.2,
+     "denominator": 13,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 19.2,
+      "upper": 74.9
+     }
+    },
+    {
+     "group": "Detectable ctDNA",
+     "percent": 7.9,
+     "denominator": 101,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.5,
+      "upper": 15
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "ORR in patients with undetectable ctDNA (n = 13) was 46.2% (95% CI, 19.2–74.9), and in patients with detectable ctDNA (n = 101), the ORR was 7.9% (95% CI, 3.5–15.0; OR, 9.96; 95% CI, 2.69–36.85; P = 0.001; Fig. 4C)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   }
+  },
+  {
+   "id": "p46-dna-ad-clear-or",
+   "cohort": "p46-dna-ad",
+   "population": "plasmaMATCH cohorts A to D, mutation-directed therapy with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "undetectable versus detectable ctDNA at the start of cycle two",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohorts A to D",
+    "basis": "measured-characteristic",
+    "containedIn": "p46-match-ad"
+   },
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "Undetectable ctDNA",
+   "referenceGroup": "Detectable ctDNA",
+   "estimate": 9.96,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.69,
+    "upper": 36.85
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohorts A to D",
+    "text": "ORR in patients with undetectable ctDNA (n = 13) was 46.2% (95% CI, 19.2–74.9), and in patients with detectable ctDNA (n = 101), the ORR was 7.9% (95% CI, 3.5–15.0; OR, 9.96; 95% CI, 2.69–36.85; P = 0.001; Fig. 4C)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   }
+  },
+  {
+   "id": "p46-dna-e-clear-pfs",
+   "cohort": "p46-dna-e",
+   "population": "plasmaMATCH cohort E, triple-negative breast cancer on olaparib plus ceralasertib with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "undetectable versus detectable ctDNA at the start of cycle two",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohort E",
+    "basis": "measured-characteristic",
+    "containedIn": "p38-match-all"
+   },
+   "timeOrigin": "registration",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Undetectable ctDNA",
+     "median": 12,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8,
+      "upper": "not-reached"
+     },
+     "n": 7
+    },
+    {
+     "group": "Detectable ctDNA",
+     "median": 4.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.4,
+      "upper": 5.8
+     },
+     "n": 44
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohort E",
+    "text": "The optimal analysis CDR cut point in cohort E was 0 (undetectable ctDNA at C2D1), with HR 0.25 (95% CI, 0.08–0.82) and P = 0.01. mPFS in patients with undetectable ctDNA (n = 7) at C2D1 was 12 months (95% CI, 8–NR) versus 4.3 months (95% CI, 2.4–5.8; Fig. 5B) for those with detectable ctDNA (n = 44)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-e-clear-hr",
+   "cohort": "p46-dna-e",
+   "population": "plasmaMATCH cohort E, triple-negative breast cancer on olaparib plus ceralasertib with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Progression-free survival by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "undetectable versus detectable ctDNA at the start of cycle two",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohort E",
+    "basis": "measured-characteristic",
+    "containedIn": "p38-match-all"
+   },
+   "timeOrigin": "registration",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Undetectable ctDNA",
+   "referenceGroup": "Detectable ctDNA",
+   "estimate": 0.25,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.08,
+    "upper": 0.82
+   },
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohort E",
+    "text": "The optimal analysis CDR cut point in cohort E was 0 (undetectable ctDNA at C2D1), with HR 0.25 (95% CI, 0.08–0.82) and P = 0.01. mPFS in patients with undetectable ctDNA (n = 7) at C2D1 was 12 months (95% CI, 8–NR) versus 4.3 months (95% CI, 2.4–5.8; Fig. 5B) for those with detectable ctDNA (n = 44)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For survival analysis, PFS, which was defined as time from cohort entry to the first date of either confirmed progressive disease according to RECIST v1.1 criteria or death from any cause, whichever occurs first, was measured in the patients with analyzable C1D1 and C2D1 ctDNA results. Kaplan–Meier curves were plotted and median PFS (mPFS) was reported with 95% confidence interval (CI)."
+   }
+  },
+  {
+   "id": "p46-dna-e-clear-orr",
+   "cohort": "p46-dna-e",
+   "population": "plasmaMATCH cohort E, triple-negative breast cancer on olaparib plus ceralasertib with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "undetectable versus detectable ctDNA at the start of cycle two",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohort E",
+    "basis": "measured-characteristic",
+    "containedIn": "p38-match-all"
+   },
+   "kind": "reported-percentage",
+   "assessment": "Confirmed response during trial treatment",
+   "groups": [
+    {
+     "group": "Undetectable ctDNA",
+     "percent": 85.7,
+     "denominator": 7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 42.1,
+      "upper": 99.6
+     }
+    },
+    {
+     "group": "Detectable ctDNA",
+     "percent": 11.4,
+     "denominator": 42,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.8,
+      "upper": 24.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohort E",
+    "text": "However, the ORR for patients with undetectable ctDNA at C2D1 (n = 7) was 85.7% (95% CI, 42.1–99.6) compared with 11.4% (95% CI, 3.8–24.6) in patients with detectable ctDNA at C2D1 (n = 42; OR, 46.80; 95% CI, 4.63–72.75; P = 0.001; Fig. 5C)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   },
+   "sourceConflict": {
+    "text": "Undetectable ctDNA levels at C2D1 were associated with good outcomes in both cohorts: in cohort E with improved PFS (HR, 0.25; P = 0.01) and improved ORR (86% vs. 11%; P = 0.01).",
+    "location": "Abstract, Results",
+    "note": "For response in cohort E, the body gives P = 0.001 and the abstract gives P = 0.01."
+   }
+  },
+  {
+   "id": "p46-dna-e-clear-or",
+   "cohort": "p46-dna-e",
+   "population": "plasmaMATCH cohort E, triple-negative breast cancer on olaparib plus ceralasertib with paired ctDNA results",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response by circulating tumour DNA",
+   "endpointType": "clinical",
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointDefinition": "undetectable versus detectable ctDNA at the start of cycle two",
+   "subgroup": {
+    "definition": "Paired plasma samples from cohort E",
+    "basis": "measured-characteristic",
+    "containedIn": "p38-match-all"
+   },
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "Undetectable ctDNA",
+   "referenceGroup": "Detectable ctDNA",
+   "estimate": 46.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 4.63,
+    "upper": 72.75
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12770936/",
+    "location": "Results, cohort E",
+    "text": "However, the ORR for patients with undetectable ctDNA at C2D1 (n = 7) was 85.7% (95% CI, 42.1–99.6) compared with 11.4% (95% CI, 3.8–24.6) in patients with detectable ctDNA at C2D1 (n = 42; OR, 46.80; 95% CI, 4.63–72.75; P = 0.001; Fig. 5C)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For response analysis, confirmed ORR was defined as a confirmed CR or PR according to RECIST v1.1 criteria at any point during trial treatment. Tumor measurements were performed at baseline and every 8 weeks using the same method of measurement (CT or MRI), and the best response across treatment duration was recorded. Confirmed response rates were reported as percentages and 95% CI, along with ORs taken from unadjusted logistic regression models."
+   },
+   "sourceConflict": {
+    "text": "Undetectable ctDNA levels at C2D1 were associated with good outcomes in both cohorts: in cohort E with improved PFS (HR, 0.25; P = 0.01) and improved ORR (86% vs. 11%; P = 0.01).",
+    "location": "Abstract, Results",
+    "note": "For response in cohort E, the body gives P = 0.001 and the abstract gives P = 0.01."
+   }
+  }
+ ],
+ "41320342": [
+  {
+   "id": "p46-nat-nodes",
+   "cohort": "p46-nat-nodes",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence, N1 to N3",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.737,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.631,
+    "upper": 0.86
+   },
+   "timeOrigin": "not-stated",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "N1 to N3",
+    "basis": "measured-characteristic",
+    "containedIn": "natalee-itt",
+    "formedAt": "before-randomization"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 55.4,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, efficacy",
+    "text": "iDFS benefit was seen regardless of nodal status (N0: hazard ratio 0.606, 95% CI 0.372-0.986; N1-3: hazard ratio 0.737, 95% CI 0.631-0.860; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2025.105858), stage (stage II: hazard ratio 0.660, 95% CI 0.493-0.884; stage III: hazard ratio 0.730, 95% CI 0.615-0.865; Supplementary Figure S2), prior chemotherapy (yes versus no), and menopausal status (Figure 3)."
+   },
+   "context": {
+    "location": "Results, efficacy",
+    "text": "With a median iDFS follow-up of 55.4 months, 317 patients (12.4% of the full analysis set) experienced an iDFS event in the ribociclib + NSAI arm versus 407 (15.9%) in the NSAI-alone arm, and 1892 (74.2%) were ongoing in the trial without an event versus 1703 (66.7%) in the NSAI-alone arm (Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2025.105858)."
+   }
+  },
+  {
+   "id": "p46-nat-ii",
+   "cohort": "p46-nat-ii",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence, Stage II",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.493,
+    "upper": 0.884
+   },
+   "timeOrigin": "not-stated",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Stage II",
+    "basis": "measured-characteristic",
+    "containedIn": "natalee-itt",
+    "formedAt": "before-randomization"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 55.4,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, efficacy",
+    "text": "iDFS benefit was seen regardless of nodal status (N0: hazard ratio 0.606, 95% CI 0.372-0.986; N1-3: hazard ratio 0.737, 95% CI 0.631-0.860; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2025.105858), stage (stage II: hazard ratio 0.660, 95% CI 0.493-0.884; stage III: hazard ratio 0.730, 95% CI 0.615-0.865; Supplementary Figure S2), prior chemotherapy (yes versus no), and menopausal status (Figure 3)."
+   },
+   "context": {
+    "location": "Results, efficacy",
+    "text": "With a median iDFS follow-up of 55.4 months, 317 patients (12.4% of the full analysis set) experienced an iDFS event in the ribociclib + NSAI arm versus 407 (15.9%) in the NSAI-alone arm, and 1892 (74.2%) were ongoing in the trial without an event versus 1703 (66.7%) in the NSAI-alone arm (Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2025.105858)."
+   }
+  },
+  {
+   "id": "p46-nat-iii",
+   "cohort": "p46-nat-iii",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence, Stage III",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.615,
+    "upper": 0.865
+   },
+   "timeOrigin": "not-stated",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Stage III",
+    "basis": "measured-characteristic",
+    "containedIn": "natalee-itt",
+    "formedAt": "before-randomization"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 55.4,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, efficacy",
+    "text": "iDFS benefit was seen regardless of nodal status (N0: hazard ratio 0.606, 95% CI 0.372-0.986; N1-3: hazard ratio 0.737, 95% CI 0.631-0.860; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2025.105858), stage (stage II: hazard ratio 0.660, 95% CI 0.493-0.884; stage III: hazard ratio 0.730, 95% CI 0.615-0.865; Supplementary Figure S2), prior chemotherapy (yes versus no), and menopausal status (Figure 3)."
+   },
+   "context": {
+    "location": "Results, efficacy",
+    "text": "With a median iDFS follow-up of 55.4 months, 317 patients (12.4% of the full analysis set) experienced an iDFS event in the ribociclib + NSAI arm versus 407 (15.9%) in the NSAI-alone arm, and 1892 (74.2%) were ongoing in the trial without an event versus 1703 (66.7%) in the NSAI-alone arm (Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2025.105858)."
+   }
+  },
+  {
+   "id": "p46-nat-ddfs",
+   "cohort": "natalee-itt",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Distant disease-free survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.709,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.608,
+    "upper": 0.827
+   },
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results",
+    "text": "Ribociclib + NSAI also demonstrated continued benefit in DDFS (hazard ratio 0.709, 95% CI 0.608-0.827; Figure 4A), DRFS (hazard ratio 0.699, 95% CI 0.594-0.824; Figure 4B), and RFS (hazard ratio 0.700, 95% CI 0.598-0.820; Figure 4C) versus NSAI alone, with fewer distant recurrences in patients receiving ribociclib + NSAI [207 (8.1%)] compared with NSAI alone [290 (11.4%)] (Supplementary Figure S3, available at https://doi.org/10.1016/j.esmoop.2025.105858)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Survival functions of efficacy outcomes were estimated using the Kaplan–Meier method, and results are descriptive. The Cox proportional hazards model was used to estimate the hazard ratios and 95% CIs. Comparison of survival between treatment arms was generated by stratified log-rank test (one-sided P value, informational and not pre-planned)."
+   }
+  },
+  {
+   "id": "p46-nat-rfs",
+   "cohort": "natalee-itt",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Nonsteroidal aromatase inhibitor alone",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.598,
+    "upper": 0.82
+   },
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results",
+    "text": "Ribociclib + NSAI also demonstrated continued benefit in DDFS (hazard ratio 0.709, 95% CI 0.608-0.827; Figure 4A), DRFS (hazard ratio 0.699, 95% CI 0.594-0.824; Figure 4B), and RFS (hazard ratio 0.700, 95% CI 0.598-0.820; Figure 4C) versus NSAI alone, with fewer distant recurrences in patients receiving ribociclib + NSAI [207 (8.1%)] compared with NSAI alone [290 (11.4%)] (Supplementary Figure S3, available at https://doi.org/10.1016/j.esmoop.2025.105858)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Survival functions of efficacy outcomes were estimated using the Kaplan–Meier method, and results are descriptive. The Cox proportional hazards model was used to estimate the hazard ratios and 95% CIs. Comparison of survival between treatment arms was generated by stratified log-rank test (one-sided P value, informational and not pre-planned)."
+   }
+  },
+  {
+   "id": "p46-nat-complete",
+   "cohort": "natalee-itt",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Completed five years of aromatase inhibitor treatment",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "At the five-year analysis",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 36.5
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 34.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, five-year analysis",
+    "text": "In the ribociclib + NSAI arm, 36.5% of patients completed 5 years of NSAI treatment versus 34.4% in the NSAI-alone arm, and 27.1% had NSAI treatment ongoing versus 23.7% in the NSAI-alone arm."
+   },
+   "context": {
+    "location": "Patients and methods",
+    "text": "This prespecified time-triggered analysis (data cut-off: 28 May 2025) assessed efficacy outcomes ∼2 years after the final iDFS analysis (data cut-off: 21 July 2023). Patients assessed for efficacy included those who completed study treatments, those still on treatment, and those who discontinued treatments for any reason."
+   }
+  },
+  {
+   "id": "p46-nat-ongoing",
+   "cohort": "natalee-itt",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Ongoing aromatase inhibitor treatment",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "At the five-year analysis",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 27.1
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 23.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, five-year analysis",
+    "text": "In the ribociclib + NSAI arm, 36.5% of patients completed 5 years of NSAI treatment versus 34.4% in the NSAI-alone arm, and 27.1% had NSAI treatment ongoing versus 23.7% in the NSAI-alone arm."
+   },
+   "context": {
+    "location": "Patients and methods",
+    "text": "This prespecified time-triggered analysis (data cut-off: 28 May 2025) assessed efficacy outcomes ∼2 years after the final iDFS analysis (data cut-off: 21 July 2023). Patients assessed for efficacy included those who completed study treatments, those still on treatment, and those who discontinued treatments for any reason."
+   }
+  },
+  {
+   "id": "p46-nat-stop",
+   "cohort": "natalee-itt",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Discontinuation of aromatase inhibitor treatment",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "At the five-year analysis",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 35.5
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 37.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, five-year analysis",
+    "text": "The percentage of patients who discontinued NSAI treatment was similar across arms (ribociclib + NSAI, 35.5%; NSAI alone, 37.6%)."
+   },
+   "context": {
+    "location": "Patients and methods",
+    "text": "This prespecified time-triggered analysis (data cut-off: 28 May 2025) assessed efficacy outcomes ∼2 years after the final iDFS analysis (data cut-off: 21 July 2023). Patients assessed for efficacy included those who completed study treatments, those still on treatment, and those who discontinued treatments for any reason."
+   }
+  },
+  {
+   "id": "p46-nat-events",
+   "cohort": "natalee-itt",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Invasive disease-free survival event",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "At the five-year analysis",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 12.4,
+     "numerator": 317
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 15.9,
+     "numerator": 407
+    }
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 55.4,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, five-year analysis",
+    "text": "With a median iDFS follow-up of 55.4 months, 317 patients (12.4% of the full analysis set) experienced an iDFS event in the ribociclib + NSAI arm versus 407 (15.9%) in the NSAI-alone arm, and 1892 (74.2%) were ongoing in the trial without an event versus 1703 (66.7%) in the NSAI-alone arm (Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2025.105858)."
+   },
+   "context": {
+    "location": "Patients and methods",
+    "text": "Extended follow-up of iDFS (primary endpoint), DDFS (secondary endpoint), DRFS (exploratory endpoint), RFS (secondary endpoint), and OS (secondary endpoint) was assessed."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "p46-nat-censored",
+   "cohort": "natalee-itt",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Censored for loss to follow-up or consent withdrawal in the invasive disease-free survival analysis",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "At the five-year analysis",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 13.3,
+     "numerator": 340
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 17.3,
+     "numerator": 442
+    }
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 55.4,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, five-year analysis",
+    "text": "In the ribociclib + NSAI arm, 340 (13.3%) patients were censored [NSAI alone, 442 (17.3%)] for loss to follow-up [ribociclib + NSAI, 34 (1.3%); NSAI alone, 37 (1.4%)] and withdrawal of consent [ribociclib + NSAI, 306 (12.0%); NSAI alone, 405 (15.9%)]."
+   },
+   "context": {
+    "location": "Results",
+    "text": "With a median iDFS follow-up of 55.4 months, 317 patients (12.4% of the full analysis set) experienced an iDFS event in the ribociclib + NSAI arm versus 407 (15.9%) in the NSAI-alone arm, and 1892 (74.2%) were ongoing in the trial without an event versus 1703 (66.7%) in the NSAI-alone arm (Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2025.105858)."
+   }
+  },
+  {
+   "id": "p46-nat-withdraw",
+   "cohort": "natalee-itt",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Withdrawal of consent at randomisation in the invasive disease-free survival analysis",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "At the five-year analysis",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 3.3,
+     "numerator": 84
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 7.9,
+     "numerator": 201
+    }
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 55.4,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, five-year analysis",
+    "text": "An imbalance of censored patients was observed for those who withdrew consent at randomization [ribociclib + NSAI, 84 (3.3%); NSAI alone, 201 (7.9%)], with similar rates of withdrawal across 0- to 60-month time points."
+   },
+   "context": {
+    "location": "Results",
+    "text": "With a median iDFS follow-up of 55.4 months, 317 patients (12.4% of the full analysis set) experienced an iDFS event in the ribociclib + NSAI arm versus 407 (15.9%) in the NSAI-alone arm, and 1892 (74.2%) were ongoing in the trial without an event versus 1703 (66.7%) in the NSAI-alone arm (Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2025.105858)."
+   }
+  },
+  {
+   "id": "p46-nat-death",
+   "cohort": "natalee-itt",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Death from any cause",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "At the five-year analysis",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 5.4,
+     "numerator": 137
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 6.7,
+     "numerator": 163
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, five-year analysis",
+    "text": "At data cut-off, 300 patients had died, 137 (5.4%) in the ribociclib + NSAI arm and 163 (6.7%) in the NSAI-alone arm."
+   },
+   "context": {
+    "location": "Patients and methods",
+    "text": "This prespecified time-triggered analysis (data cut-off: 28 May 2025) assessed efficacy outcomes ∼2 years after the final iDFS analysis (data cut-off: 21 July 2023). Patients assessed for efficacy included those who completed study treatments, those still on treatment, and those who discontinued treatments for any reason."
+   }
+  },
+  {
+   "id": "p46-nat-bc-death",
+   "cohort": "natalee-itt",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Death related to breast cancer",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "At the five-year analysis",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 4,
+     "numerator": 101
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 5.4,
+     "numerator": 133
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, five-year analysis",
+    "text": "Deaths related to breast cancer occurred in 101 patients (4.0%) in the ribociclib + NSAI arm and 133 (5.4%) in the NSAI-alone arm (Supplementary Table S5, available at https://doi.org/10.1016/j.esmoop.2025.105858)."
+   },
+   "context": {
+    "location": "Patients and methods",
+    "text": "This prespecified time-triggered analysis (data cut-off: 28 May 2025) assessed efficacy outcomes ∼2 years after the final iDFS analysis (data cut-off: 21 July 2023). Patients assessed for efficacy included those who completed study treatments, those still on treatment, and those who discontinued treatments for any reason."
+   }
+  },
+  {
+   "id": "p46-nat-malignancy",
+   "cohort": "p46-nat-safety",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence, monitored for deaths and second primary cancers at the five-year analysis",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Second primary malignancy",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "At the five-year analysis",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 2.7,
+     "numerator": 67
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 3,
+     "numerator": 74
+    }
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 58.4,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, five-year analysis",
+    "text": "The proportion of patients who developed secondary primary malignancies was similar between the two arms [ribociclib + NSAI: 67 patients (2.7%); NSAI alone: 74 (3.0%)]."
+   },
+   "context": {
+    "location": "Results",
+    "text": "At this 5-year analysis, no new safety signals (secondary primary malignancies, causes of death) were identified (median safety follow-up, 58.4 months)."
+   }
+  },
+  {
+   "id": "p46-nat-consistency-nodes",
+   "cohort": "natalee-itt",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "kind": "effect-modification-claim",
+   "contrast": "Ribociclib plus a nonsteroidal aromatase inhibitor versus Nonsteroidal aromatase inhibitor alone",
+   "modifier": "nodal status",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "N0",
+    "N1 to N3"
+   ],
+   "claim": "consistent",
+   "support": "stratum-estimates",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, efficacy",
+    "text": "iDFS benefit was seen regardless of nodal status (N0: hazard ratio 0.606, 95% CI 0.372-0.986; N1-3: hazard ratio 0.737, 95% CI 0.631-0.860; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2025.105858), stage (stage II: hazard ratio 0.660, 95% CI 0.493-0.884; stage III: hazard ratio 0.730, 95% CI 0.615-0.865; Supplementary Figure S2), prior chemotherapy (yes versus no), and menopausal status (Figure 3)."
+   },
+   "context": {
+    "location": "Patients and methods",
+    "text": "Survival functions of efficacy outcomes were estimated using the Kaplan–Meier method, and results are descriptive. The Cox proportional hazards model was used to estimate the hazard ratios and 95% CIs. Comparison of survival between treatment arms was generated by stratified log-rank test (one-sided P value, informational and not pre-planned)."
+   }
+  },
+  {
+   "id": "p46-nat-consistency-stage",
+   "cohort": "natalee-itt",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "kind": "effect-modification-claim",
+   "contrast": "Ribociclib plus a nonsteroidal aromatase inhibitor versus Nonsteroidal aromatase inhibitor alone",
+   "modifier": "anatomical stage",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "Stage II",
+    "Stage III"
+   ],
+   "claim": "consistent",
+   "support": "stratum-estimates",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, efficacy",
+    "text": "iDFS benefit was seen regardless of nodal status (N0: hazard ratio 0.606, 95% CI 0.372-0.986; N1-3: hazard ratio 0.737, 95% CI 0.631-0.860; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2025.105858), stage (stage II: hazard ratio 0.660, 95% CI 0.493-0.884; stage III: hazard ratio 0.730, 95% CI 0.615-0.865; Supplementary Figure S2), prior chemotherapy (yes versus no), and menopausal status (Figure 3)."
+   },
+   "context": {
+    "location": "Patients and methods",
+    "text": "Survival functions of efficacy outcomes were estimated using the Kaplan–Meier method, and results are descriptive. The Cox proportional hazards model was used to estimate the hazard ratios and 95% CIs. Comparison of survival between treatment arms was generated by stratified log-rank test (one-sided P value, informational and not pre-planned)."
+   }
+  },
+  {
+   "id": "p46-nat-new-deaths",
+   "cohort": "p46-nat-safety",
+   "population": "NATALEE, hormone receptor-positive, HER2-negative early breast cancer at high risk of recurrence, monitored for deaths and second primary cancers at the five-year analysis",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "New deaths from adverse events since the prior analysis",
+   "endpointType": "safety",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "events": 3
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "events": 2
+    }
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 58.4,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12684762/",
+    "location": "Results, safety",
+    "text": "With 12.9 months of additional follow-up, five new deaths due to AEs occurred since the prior 4-year analysis. These deaths were not considered related to study treatment and occurred in three patients in the ribociclib + NSAI arm (brain hemorrhage, myocardial infarction, gastric adenocarcinoma) and two in the NSAI-alone arm (rectal adenocarcinoma, aortic aneurysm rupture)."
+   },
+   "context": {
+    "location": "Results, safety",
+    "text": "At this 5-year analysis, no new safety signals (secondary primary malignancies, causes of death) were identified (median safety follow-up, 58.4 months)."
+   }
+  }
+ ]
+}

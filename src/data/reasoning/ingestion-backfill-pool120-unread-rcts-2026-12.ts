@@ -46,7 +46,7 @@ function study(design: Design) {
   const { pmid, pmcid, slice, situation, intervention, comparator, regimen, efficacy, safety } = design;
   // The registry loads these reviewed additions first. Prepend the original study
   // rows, rejecting other overlaps and accidental repeated registration.
-  const additionsByPaper: Record<string, string> = { "33592176": "p194-", "27979383": "p195-oak-" };
+  const additionsByPaper: Record<string, string> = { "33592176": "p194-", "27979383": "p195-oak-", "34600602": "p196-acis-" };
   const prefix = additionsByPaper[pmid];
   const rows: PaperResult[] = paperResults[pmid] ??= [];
   if (rows.some(r => !prefix || !("id" in r && r.id?.startsWith(prefix)))) {

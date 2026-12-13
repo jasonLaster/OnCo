@@ -1,0 +1,1677 @@
+{
+  "42425121": [
+    {
+      "id": "p196-bruin-os",
+      "cohort": "cll-bruin-322",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pirtobrutinib plus venetoclax and rituximab",
+      "referenceGroup": "Venetoclax and rituximab",
+      "estimate": 0.891,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.568,
+        "upper": 1.398
+      },
+      "analysis": "interim",
+      "timeOrigin": "randomization",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Overall survival",
+        "text": "At data cutoff, OS interim data were immature (HR, 0.891 [95% CI, 0.568 to 1.398]). The median OS was not reached for either arm (Figure 2C)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "OS was defined as the time from randomisation until death from any cause."
+      }
+    },
+    {
+      "id": "p196-bruin-investigator",
+      "cohort": "cll-bruin-322",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pirtobrutinib plus venetoclax and rituximab",
+      "referenceGroup": "Venetoclax and rituximab",
+      "estimate": 0.487,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.352,
+        "upper": 0.674
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Investigator-assessed progression-free survival",
+        "text": "INV-assessed PFS similarly favoured PVR (HR, 0.487 [95% CI, 0.352 to 0.674]; P < 0.0001 Figure 2), with a high overall concordance rate between IRC- and INV-assessed PD in both arms (PVR, 95% [95% CI, 91.7 to 96.9]; VR, 92% [95% CI, 88.2 to 94.6])."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "The primary endpoint was IRC-assessed PFS per 2018 iwCLL criteria,22 defined as the time from the date of randomisation until disease progression or death from any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p196-bruin-next",
+      "cohort": "cll-bruin-322",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Time to next treatment for CLL or death",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pirtobrutinib plus venetoclax and rituximab",
+      "referenceGroup": "Venetoclax and rituximab",
+      "estimate": 0.498,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.352,
+        "upper": 0.704
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Time to next treatment for CLL or death",
+        "text": "TTNT favoured PVR (HR, 0.498 [95% CI, 0.352 to 0.704; P < 0.0001], Figure 3D) with the median TTNT not reached for either arm."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "TTNT was defined as the time from the date of randomisation to the date of the initiation of the subsequent anticancer therapy for CLL or death due to any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p196-bruin-efs",
+      "cohort": "cll-bruin-322",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Investigator-assessed event-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pirtobrutinib plus venetoclax and rituximab",
+      "referenceGroup": "Venetoclax and rituximab",
+      "estimate": 0.714,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.553,
+        "upper": 0.922
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0093,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Investigator-assessed event-free survival",
+        "text": "INV-assessed event-free survival favored PVR (HR, 0.714 [95% CI, 0.553 to0.922]; p=0.0093; Supplemental Figure 3)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "EFS was defined as the time from the date of randomisation to the date of disease progression, start of new treatment for CLL/SLL, discontinuation from study treatment due to toxicity, or death due to any cause, whichever was first."
+      }
+    },
+    {
+      "id": "p196-bruin-prior",
+      "cohort": "p196-bruin-prior",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, Previous covalent BTK inhibitor",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Progression-free survival by independent review",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pirtobrutinib plus venetoclax and rituximab",
+      "referenceGroup": "Venetoclax and rituximab",
+      "estimate": 0.509,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.351,
+        "upper": 0.738
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Previous covalent BTK inhibitor",
+        "basis": "measured-characteristic",
+        "containedIn": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors",
+        "prespecified": true
+      },
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Progression-free survival by independent review",
+        "text": "Of those previously treated with a cBTKi (n = 510), the median PFS was not reached (IQR, 30.9, NE) in the PVR arm and 36.2 months (IQR, 21.0, NE) in the VR arm (HR, 0.509 [95% CI, 0.351, 0.738]; P = 0.003; Figure 3A), and consistent benefit observed regardless of the type of prior cBTKi received (Figure 4)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "The primary endpoint was IRC-assessed PFS per 2018 iwCLL criteria,22 defined as the time from the date of randomisation until disease progression or death from any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p196-bruin-prior-median",
+      "cohort": "p196-bruin-prior",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, Previous covalent BTK inhibitor",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Progression-free survival by independent review",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "median": "not-reached"
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "median": 36.2
+        }
+      ],
+      "subgroup": {
+        "definition": "Previous covalent BTK inhibitor",
+        "basis": "measured-characteristic",
+        "containedIn": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Progression-free survival by independent review",
+        "text": "Of those previously treated with a cBTKi (n = 510), the median PFS was not reached (IQR, 30.9, NE) in the PVR arm and 36.2 months (IQR, 21.0, NE) in the VR arm (HR, 0.509 [95% CI, 0.351, 0.738]; P = 0.003; Figure 3A), and consistent benefit observed regardless of the type of prior cBTKi received (Figure 4)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "The primary endpoint was IRC-assessed PFS per 2018 iwCLL criteria,22 defined as the time from the date of randomisation until disease progression or death from any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p196-bruin-progressed",
+      "cohort": "p196-bruin-progressed",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, Previous covalent BTK inhibitor stopped because of progression",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Progression-free survival by independent review",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pirtobrutinib plus venetoclax and rituximab",
+      "referenceGroup": "Venetoclax and rituximab",
+      "estimate": 0.444,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.293,
+        "upper": 0.673
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Previous covalent BTK inhibitor stopped because of progression",
+        "basis": "measured-characteristic",
+        "containedIn": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Progression-free survival by independent review",
+        "text": "Of those who discontinued prior cBTKi due to PD (n=362), the median PFS was 43.3 months (IQR, 30.9, NE) in the PVR arm and 33.2 months (IQR, 20.3, NE) in the VR arm (HR, 0.444 [95% CI, 0.293, 0.673]; 0.0001; Figure 3B)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "The primary endpoint was IRC-assessed PFS per 2018 iwCLL criteria,22 defined as the time from the date of randomisation until disease progression or death from any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p196-bruin-progressed-median",
+      "cohort": "p196-bruin-progressed",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, Previous covalent BTK inhibitor stopped because of progression",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Progression-free survival by independent review",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "median": 43.3
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "median": 33.2
+        }
+      ],
+      "subgroup": {
+        "definition": "Previous covalent BTK inhibitor stopped because of progression",
+        "basis": "measured-characteristic",
+        "containedIn": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Progression-free survival by independent review",
+        "text": "Of those who discontinued prior cBTKi due to PD (n=362), the median PFS was 43.3 months (IQR, 30.9, NE) in the PVR arm and 33.2 months (IQR, 20.3, NE) in the VR arm (HR, 0.444 [95% CI, 0.293, 0.673]; 0.0001; Figure 3B)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "The primary endpoint was IRC-assessed PFS per 2018 iwCLL criteria,22 defined as the time from the date of randomisation until disease progression or death from any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p196-bruin-naive",
+      "cohort": "p196-bruin-naive",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, No previous covalent BTK inhibitor",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Progression-free survival by independent review",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pirtobrutinib plus venetoclax and rituximab",
+      "referenceGroup": "Venetoclax and rituximab",
+      "estimate": 0.662,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.368,
+        "upper": 1.19
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "No previous covalent BTK inhibitor",
+        "basis": "measured-characteristic",
+        "containedIn": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors"
+      },
+      "hypothesisTest": {
+        "pValue": 0.1652,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Progression-free survival by independent review",
+        "text": "Among cBTKi-naive patients (n=129), the median PFS was not reached (IQR, 36.8, NE) in the PVR arm and 42.2 months (IQR, 31.1, 50.0) in the VR arm (HR, 0.662 [95% CI, 0.368, 1.190]; P = 0.1652; Supplemental Figure 2)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "The primary endpoint was IRC-assessed PFS per 2018 iwCLL criteria,22 defined as the time from the date of randomisation until disease progression or death from any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p196-bruin-naive-median",
+      "cohort": "p196-bruin-naive",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, No previous covalent BTK inhibitor",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Progression-free survival by independent review",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "median": "not-reached"
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "median": 42.2
+        }
+      ],
+      "subgroup": {
+        "definition": "No previous covalent BTK inhibitor",
+        "basis": "measured-characteristic",
+        "containedIn": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Progression-free survival by independent review",
+        "text": "Among cBTKi-naive patients (n=129), the median PFS was not reached (IQR, 36.8, NE) in the PVR arm and 42.2 months (IQR, 31.1, 50.0) in the VR arm (HR, 0.662 [95% CI, 0.368, 1.190]; P = 0.1652; Supplemental Figure 2)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "The primary endpoint was IRC-assessed PFS per 2018 iwCLL criteria,22 defined as the time from the date of randomisation until disease progression or death from any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p196-bruin-tp53",
+      "cohort": "p196-bruin-tp53",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, TP53 mutation or deletion of 17p",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Progression-free survival by independent review",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pirtobrutinib plus venetoclax and rituximab",
+      "referenceGroup": "Venetoclax and rituximab",
+      "estimate": 0.372,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.237,
+        "upper": 0.586
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "TP53 mutation or deletion of 17p",
+        "basis": "measured-characteristic",
+        "containedIn": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Progression-free survival by independent review",
+        "text": "For those with TP53 mutations and/or del(17p), the 24-month PFS rate was 87% (95% CI, 79.2 to 92.3) in the PVR arm and 56% (95% CI, 45.0 to 65.0) in the VR arm (HR, 0.372 [95% CI, 0.237, 0.586])."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "The primary endpoint was IRC-assessed PFS per 2018 iwCLL criteria,22 defined as the time from the date of randomisation until disease progression or death from any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p196-bruin-tp53-rate",
+      "cohort": "p196-bruin-tp53",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, TP53 mutation or deletion of 17p",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Progression-free survival by independent review",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "percent": 87,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 79.2,
+            "upper": 92.3
+          }
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "percent": 56,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 45,
+            "upper": 65
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "TP53 mutation or deletion of 17p",
+        "basis": "measured-characteristic",
+        "containedIn": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Progression-free survival by independent review",
+        "text": "For those with TP53 mutations and/or del(17p), the 24-month PFS rate was 87% (95% CI, 79.2 to 92.3) in the PVR arm and 56% (95% CI, 45.0 to 65.0) in the VR arm (HR, 0.372 [95% CI, 0.237, 0.586])."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "The primary endpoint was IRC-assessed PFS per 2018 iwCLL criteria,22 defined as the time from the date of randomisation until disease progression or death from any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p196-bruin-response",
+      "cohort": "cll-bruin-322",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Overall response by independent review",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "numerator": 284,
+          "denominator": 321
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "numerator": 265,
+          "denominator": 318
+        }
+      ],
+      "assessment": "Best overall response",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.0618
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Overall response by independent review",
+        "text": "ORR assessed by IRC was 89% (284/321, 95% CI, 84.5 to 91.8) in the PVR arm compared with 83% (265/318, 95% CI, 78.8 to 87.3) in the VR arm (P = 0.0618; Supplemental Table 4)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "ORR was defined as the proportion of patients who achieved a best overall response of CR, CR with incomplete bone marrow recovery (CRi), PR, and PR with nodular partial remission (nPR)."
+      }
+    },
+    {
+      "id": "p196-bruin-complete",
+      "cohort": "cll-bruin-322",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Complete response including incomplete marrow recovery",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "numerator": 102,
+          "denominator": 321
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "numerator": 74,
+          "denominator": 318
+        }
+      ],
+      "assessment": "Best overall response by independent review",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Complete response including incomplete marrow recovery",
+        "text": "Patients in the PVR vs VR arms achieved CR/CRi (n=102/321, 32% vs n=74/318, 23%) and PR/nPR (n=182/321, 57% vs n=191/318, 60%; Supplemental Table 4)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "ORR was defined as the proportion of patients who achieved a best overall response of CR, CR with incomplete bone marrow recovery (CRi), PR, and PR with nodular partial remission (nPR)."
+      }
+    },
+    {
+      "id": "p196-bruin-mrd",
+      "cohort": "cll-bruin-322",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Undetectable residual disease at a sensitivity of one in ten thousand",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "numerator": 101,
+          "denominator": 321
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "numerator": 71,
+          "denominator": 318
+        }
+      ],
+      "assessment": "End of treatment",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Undetectable residual disease at a sensitivity of one in ten thousand",
+        "text": "In the intention-to-treat population, EOT uMRD4 rates were 32% (101/321) with PVR and 22% (71/318) with VR. The high proportion of patients without evaluable samples at EOT (405/639, 63%) limits the interpretation of these rates."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "Undetectable MRD (uMRD) was defined as no detection of the CLL-specific clonotype at a sensitivity threshold of 10⁻⁴, 10⁻⁵, or 10⁻⁶ (uMRD4, uMRD5, and uMRD6, respectively), as determined by the assay's sample-specific limit of detection."
+      }
+    },
+    {
+      "id": "p196-bruin-stop",
+      "cohort": "p196-bruin-treated",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Stopping the regimen because of a treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "numerator": 17,
+          "denominator": 316
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "numerator": 16,
+          "denominator": 311
+        }
+      ],
+      "assessment": "After the first dose through 30 days after the last dose or the start of new treatment, whichever came first",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Stopping the regimen because of a treatment-related adverse event",
+        "text": "Discontinuation of treatment regimen due to TEAE deemed related to any of the study drugs by the investigator was reported in 5%, n=17/316 of patients who received PVR and 5%, n=16/311 of patients who received VR (Supplemental Table 8)."
+      }
+    },
+    {
+      "id": "p196-bruin-fatal",
+      "cohort": "p196-bruin-treated",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Fatal treatment-related adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "numerator": 1,
+          "denominator": 316
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "numerator": 4,
+          "denominator": 311
+        }
+      ],
+      "assessment": "After the first dose through 30 days after the last dose or the start of new treatment, whichever came first",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Fatal treatment-related adverse events",
+        "text": "Grade 5 treatment-related TEAEs occurred in 1/316 patient on PVR (septic shock) and 4/311 patients on VR (sepsis, septic shock, COVID-19 pneumonia, general physical health deterioration; n=1 each)."
+      }
+    },
+    {
+      "id": "p196-bruin-related",
+      "cohort": "p196-bruin-treated",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "numerator": 193,
+          "denominator": 316
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "numerator": 177,
+          "denominator": 311
+        }
+      ],
+      "assessment": "After the first dose through 30 days after the last dose or the start of new treatment, whichever came first",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Grade 3 or higher treatment-related adverse events",
+        "text": "Treatment-related TEAEs occurred in 93%, n=295/316 and 87%, n=270/311 of patients receiving PVR and VR, respectively, with comparable rates of grade ≥3 treatment-related TEAEs (61%, n=193/316 vs 57%, n=177/311, respectively)."
+      }
+    },
+    {
+      "id": "p196-bruin-infections",
+      "cohort": "p196-bruin-treated",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or higher infections",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "numerator": 107,
+          "denominator": 316
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "numerator": 72,
+          "denominator": 311
+        }
+      ],
+      "assessment": "After the first dose through 30 days after the last dose or the start of new treatment, whichever came first",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Grade 3 or higher infections",
+        "text": "Infections were reported in 79%, n=249/316 of patients in the PVR arm and 72%, n=224/311 in VR arm (grade ≥3, 34%, n=107/316 vs 23%, n=72/311)."
+      }
+    },
+    {
+      "id": "p196-bruin-pneumonia",
+      "cohort": "p196-bruin-treated",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or higher pneumonia",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "numerator": 35,
+          "denominator": 316
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "numerator": 23,
+          "denominator": 311
+        }
+      ],
+      "assessment": "After the first dose through 30 days after the last dose or the start of new treatment, whichever came first",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Grade 3 or higher pneumonia",
+        "text": "COVID-19 was the most frequently occurring infection in patients and was mostly low grade (any grade: 31%, n=98/316 vs 26%, n=80/311; grade ≥3: 5%, n=17/316 vs 4%, n=12/311 for PVR vs VR), while pneumonia was the most frequent grade 3 or higher infection in both arms (any grade: 18%, n=56/316 vs 15%, n=46/311; grade ≥3: 11%, n=35/316 vs 7%, n=23/311 for PVR vs VR; Supplemental Table 6)."
+      }
+    },
+    {
+      "id": "p196-bruin-neutropenia",
+      "cohort": "p196-bruin-treated",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or higher neutropenia events including related terms",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "numerator": 159,
+          "denominator": 316
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "numerator": 136,
+          "denominator": 311
+        }
+      ],
+      "assessment": "After the first dose through 30 days after the last dose or the start of new treatment, whichever came first",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Grade 3 or higher neutropenia events including related terms",
+        "text": "Neutropenia events occurred in 61%, n=194/316 and 54%, n=168/311 (grade ≥3, 50%, n=159/316 vs 44%, n=136/311) of patients, including febrile neutropenia in 3%, n=8/316 and 4%, n=11/311 (grade ≥3, 2%, n=7/316 vs 4%, n=11/311) in the PVR and VR arms, respectively."
+      }
+    },
+    {
+      "id": "p196-bruin-febrile",
+      "cohort": "p196-bruin-treated",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or higher febrile neutropenia",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "numerator": 7,
+          "denominator": 316
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "numerator": 11,
+          "denominator": 311
+        }
+      ],
+      "assessment": "After the first dose through 30 days after the last dose or the start of new treatment, whichever came first",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Grade 3 or higher febrile neutropenia",
+        "text": "Neutropenia events occurred in 61%, n=194/316 and 54%, n=168/311 (grade ≥3, 50%, n=159/316 vs 44%, n=136/311) of patients, including febrile neutropenia in 3%, n=8/316 and 4%, n=11/311 (grade ≥3, 2%, n=7/316 vs 4%, n=11/311) in the PVR and VR arms, respectively."
+      }
+    },
+    {
+      "id": "p196-bruin-bleeding",
+      "cohort": "p196-bruin-treated",
+      "population": "BRUIN CLL-322, previously treated CLL or SLL without prior BCL2 or noncovalent BTK inhibitors, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or higher haemorrhage",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pirtobrutinib plus venetoclax and rituximab",
+          "numerator": 9,
+          "denominator": 316
+        },
+        {
+          "group": "Venetoclax and rituximab",
+          "numerator": 8,
+          "denominator": 311
+        }
+      ],
+      "assessment": "After the first dose through 30 days after the last dose or the start of new treatment, whichever came first",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634592/",
+        "location": "Results, Grade 3 or higher haemorrhage",
+        "text": "Hemorrhage was reported in 14%, n=45/316 vs 11%, n=33/311 (grade ≥3, 3%, n=9/316 vs 3%, n=8/311) of patients for PVR vs VR, respectively."
+      }
+    }
+  ],
+  "34600602": [
+    {
+      "id": "p196-acis-rpfs-median",
+      "cohort": "p120-acis-itt",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Updated radiographic progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 54.8,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "median": 24,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19.7,
+            "upper": 27.5
+          }
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "median": 16.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.9,
+            "upper": 19.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Results, Updated radiographic progression-free survival",
+        "text": "With long-term follow-up after 587 rPFS events (257/492 [52%], apalutamide plus abiraterone-prednisone; 330/490 [67%], abiraterone-prednisone), results were consistent, with a 7·4-month difference in median rPFS between treatments (24·0 (95% CI 19·7–27·5) vs 16·6 (95% CI 13·9–19·3) months; HR 0·70 [95% CI 0·60–0·83]; p<0·0001) (figure 2A)."
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "We also report the final analysis of OS and updated rPFS (clinical cutoff, September 15, 2020; median follow-up, 54·8 months, IQR 51·5–58·4)."
+      }
+    },
+    {
+      "id": "p196-acis-os-median",
+      "cohort": "p120-acis-itt",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 54.8,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "median": 36.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32.8,
+            "upper": 38.8
+          }
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "median": 33.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 31.2,
+            "upper": 38.3
+          }
+        }
+      ],
+      "maturity": {
+        "final": true,
+        "eventsObserved": 665
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Results, Overall survival",
+        "text": "At the final analysis, after 665 deaths (329/492 [70%], apalutamide plus abiraterone-prednisone; 336/490 [69%], abiraterone-prednisone), the median OS was 36·2 (95% CI 32·8–38·8) months with apalutamide plus abiraterone-prednisone and 33·7 (95% CI 31·2–38·3) months with abiraterone-prednisone; this difference did not attain statistical significance (HR 0·95 [95% CI 0·81–1·11]; p=0·50 [figure 3A, table 2])."
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "We also report the final analysis of OS and updated rPFS (clinical cutoff, September 15, 2020; median follow-up, 54·8 months, IQR 51·5–58·4)."
+      }
+    },
+    {
+      "id": "p196-acis-age-rpfs",
+      "cohort": "p196-acis-age",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, Age 75 years or older",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Radiographic progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Apalutamide plus abiraterone and prednisone",
+      "referenceGroup": "Placebo plus abiraterone and prednisone",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.73
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Age 75 years or older",
+        "basis": "measured-characteristic",
+        "containedIn": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Results, Radiographic progression-free survival",
+        "text": "Patients in the prespecified clinical subgroup of those aged ≥75 years experienced a consistent benefit in rPFS and OS with the combination versus abiraterone-prednisone (≥75 years subgroup: rPFS-HR 0·54 [95% CI 0·40–0·73], and OS-HR 0·75 [95% CI, 0·59–0·96]."
+      },
+      "context": {
+        "location": "Results, baseline characteristics",
+        "text": "Baseline patient characteristics were well balanced between apalutamide plus abiraterone-prednisone (n=492) and abiraterone-prednisone (n=490) treatment groups; overall, the median age was 71 years for both apalutamide plus abiraterone-prednisone (IQR 66–78) and abiraterone-prednisone (IQR 65–77), and 36% (353/982) of patients were ≥75 years (table 1)."
+      }
+    },
+    {
+      "id": "p196-acis-age-os",
+      "cohort": "p196-acis-age",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, Age 75 years or older",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Apalutamide plus abiraterone and prednisone",
+      "referenceGroup": "Placebo plus abiraterone and prednisone",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 0.96
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Age 75 years or older",
+        "basis": "measured-characteristic",
+        "containedIn": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Results, Overall survival",
+        "text": "Patients in the prespecified clinical subgroup of those aged ≥75 years experienced a consistent benefit in rPFS and OS with the combination versus abiraterone-prednisone (≥75 years subgroup: rPFS-HR 0·54 [95% CI 0·40–0·73], and OS-HR 0·75 [95% CI, 0·59–0·96]."
+      },
+      "context": {
+        "location": "Results, baseline characteristics",
+        "text": "Baseline patient characteristics were well balanced between apalutamide plus abiraterone-prednisone (n=492) and abiraterone-prednisone (n=490) treatment groups; overall, the median age was 71 years for both apalutamide plus abiraterone-prednisone (IQR 66–78) and abiraterone-prednisone (IQR 65–77), and 36% (353/982) of patients were ≥75 years (table 1)."
+      }
+    },
+    {
+      "id": "p196-acis-visceral-rpfs",
+      "cohort": "p196-acis-visceral",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, Visceral metastases at baseline",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Radiographic progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Apalutamide plus abiraterone and prednisone",
+      "referenceGroup": "Placebo plus abiraterone and prednisone",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 1.05
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Visceral metastases at baseline",
+        "basis": "measured-characteristic",
+        "containedIn": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Results, Radiographic progression-free survival",
+        "text": "In the prespecified clinical subgroup of patients with visceral metastases the HR was 0·69 [95% CI 0·45–1·05] for rPFS and 0·76 [95% CI 0·52–1·10] for OS [figures 2B, 3B, appendix p 5])."
+      },
+      "context": {
+        "location": "Results, baseline characteristics",
+        "text": "Most patients (85%; 829/975) had bone metastasis, and 15% (143/975) had visceral disease at study entry."
+      }
+    },
+    {
+      "id": "p196-acis-visceral-os",
+      "cohort": "p196-acis-visceral",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, Visceral metastases at baseline",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Apalutamide plus abiraterone and prednisone",
+      "referenceGroup": "Placebo plus abiraterone and prednisone",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 1.1
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Visceral metastases at baseline",
+        "basis": "measured-characteristic",
+        "containedIn": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Results, Overall survival",
+        "text": "In the prespecified clinical subgroup of patients with visceral metastases the HR was 0·69 [95% CI 0·45–1·05] for rPFS and 0·76 [95% CI 0·52–1·10] for OS [figures 2B, 3B, appendix p 5])."
+      },
+      "context": {
+        "location": "Results, baseline characteristics",
+        "text": "Most patients (85%; 829/975) had bone metastasis, and 15% (143/975) had visceral disease at study entry."
+      }
+    },
+    {
+      "id": "p196-acis-interaction-rpfs",
+      "cohort": "p120-acis-itt",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Radiographic progression-free survival",
+      "endpointType": "clinical",
+      "kind": "interaction-test",
+      "modifier": "Visceral metastases",
+      "contrast": "Adding apalutamide to abiraterone and prednisone",
+      "hypothesisTest": {
+        "pValue": 0.83
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Results, Radiographic progression-free survival",
+        "text": "The interaction between age and treatment effect was significant for rPFS (p=0·020) and OS (p=0·0027); however, interaction between visceral disease and treatment effect for rPFS (p=0·83) and OS (p=0·17) was not, most likely due to the small sample and event size."
+      },
+      "context": {
+        "location": "Results, subgroups",
+        "text": "For rPFS and OS, the treatment effects in the prespecified baseline characteristic subgroups are shown in figure 2B and figure 3B."
+      }
+    },
+    {
+      "id": "p196-acis-interaction-os",
+      "cohort": "p120-acis-itt",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "interaction-test",
+      "modifier": "Visceral metastases",
+      "contrast": "Adding apalutamide to abiraterone and prednisone",
+      "hypothesisTest": {
+        "pValue": 0.17
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Results, Overall survival",
+        "text": "The interaction between age and treatment effect was significant for rPFS (p=0·020) and OS (p=0·0027); however, interaction between visceral disease and treatment effect for rPFS (p=0·83) and OS (p=0·17) was not, most likely due to the small sample and event size."
+      },
+      "context": {
+        "location": "Results, subgroups",
+        "text": "For rPFS and OS, the treatment effects in the prespecified baseline characteristic subgroups are shown in figure 2B and figure 3B."
+      }
+    },
+    {
+      "id": "p196-acis-chemo",
+      "cohort": "p120-acis-itt",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Time to initiation of cytotoxic chemotherapy",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Apalutamide plus abiraterone and prednisone",
+      "referenceGroup": "Placebo plus abiraterone and prednisone",
+      "estimate": 0.94,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.78,
+        "upper": 1.13
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.51,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Table 2, Time to initiation of cytotoxic chemotherapy",
+        "text": "Time to initiation of cytotoxic chemotherapy | 36.1 (32.2-42.6) | 34.2 (29.5-39.2) | 0.94 (0.78-1.13)* | 0.51† | 231 | 239"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Endpoint | Median months (95% CI) | HR or RR(95% CI) | p Value | Events, n"
+      }
+    },
+    {
+      "id": "p196-acis-clinical",
+      "cohort": "p120-acis-itt",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Time to clinical progression",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Apalutamide plus abiraterone and prednisone",
+      "referenceGroup": "Placebo plus abiraterone and prednisone",
+      "estimate": 1.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.96,
+        "upper": 1.27
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.18,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Table 2, Time to clinical progression",
+        "text": "Time to clinical progression | 16.0 (14.3-17.3) | 18.1 (16.4-19.8) | 1.10 (0.96-1.27)* | 0.18† | 398 | 389"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Endpoint | Median months (95% CI) | HR or RR(95% CI) | p Value | Events, n"
+      }
+    },
+    {
+      "id": "p196-acis-second",
+      "cohort": "p120-acis-itt",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Time to second progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Apalutamide plus abiraterone and prednisone",
+      "referenceGroup": "Placebo plus abiraterone and prednisone",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.78,
+        "upper": 1.08
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.31,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Table 2, Time to second progression-free survival",
+        "text": "Time to second progression-free survival | 31.8 (28.4-36.9) | 30.2 (27.2-34.9) | 0.92 (0.78-1.08)* | 0.31† | 288 | 290"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Endpoint | Median months (95% CI) | HR or RR(95% CI) | p Value | Events, n"
+      }
+    },
+    {
+      "id": "p196-acis-psa50",
+      "cohort": "p120-acis-itt",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Confirmed PSA decline of at least 50%",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "numerator": 391,
+          "denominator": 492
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "numerator": 357,
+          "denominator": 490
+        }
+      ],
+      "assessment": "During treatment",
+      "analysis": "exploratory",
+      "hypothesisTest": {
+        "pValue": 0.015
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Table 2, Confirmed PSA decline of at least 50%",
+        "text": "Confirmed decline of ≥50% in PSA level, n (%) | 391 (79% | 357 (73%) | 1.09 (1.02-1.17)‡ | 0.015§ | - | -"
+      },
+      "context": {
+        "location": "Table 2, treatment groups",
+        "text": "Apalutamide +abiraterone-prednisone(n=492) | Abiraterone-prednisone(n=490) | Apalutamide+abiraterone-prednisone(n=492) | Abiraterone-prednisone(n=490)"
+      }
+    },
+    {
+      "id": "p196-acis-psa90",
+      "cohort": "p120-acis-itt",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "PSA decline of at least 90%",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "numerator": 262,
+          "denominator": 492
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "numerator": 238,
+          "denominator": 490
+        }
+      ],
+      "assessment": "During treatment",
+      "analysis": "post-hoc",
+      "hypothesisTest": {
+        "pValue": 0.14
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Table 2, PSA decline of at least 90%",
+        "text": "Decline of ≥90% in PSA level, n (%) | 262 (53%) | 238 (49% | 1.10 (0.97-1.24)‡ | 0.14§ | - | -"
+      },
+      "context": {
+        "location": "Table 2, treatment groups",
+        "text": "Apalutamide +abiraterone-prednisone(n=492) | Abiraterone-prednisone(n=490) | Apalutamide+abiraterone-prednisone(n=492) | Abiraterone-prednisone(n=490)"
+      }
+    },
+    {
+      "id": "p196-acis-psa-low",
+      "cohort": "p120-acis-itt",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "PSA below 0.2 ng/mL",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "numerator": 121,
+          "denominator": 492
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "numerator": 94,
+          "denominator": 490
+        }
+      ],
+      "assessment": "During treatment",
+      "analysis": "post-hoc",
+      "hypothesisTest": {
+        "pValue": 0.04
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Table 2, PSA below 0.2 ng/mL",
+        "text": "Undetectable PSA (<0.2 ng/mL) at any time during treatment, n (%) | 121 (25%) | 94 (19% | 1.28 (1.01-1.62)‡ | 0.040§ | - | -"
+      },
+      "context": {
+        "location": "Table 2, treatment groups",
+        "text": "Apalutamide +abiraterone-prednisone(n=492) | Abiraterone-prednisone(n=490) | Apalutamide+abiraterone-prednisone(n=492) | Abiraterone-prednisone(n=490)"
+      }
+    },
+    {
+      "id": "p196-acis-response",
+      "cohort": "p196-acis-measurable",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, Measurable disease at baseline",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Objective response by RECIST",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "numerator": 109,
+          "denominator": 187
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "numerator": 86,
+          "denominator": 162
+        }
+      ],
+      "assessment": "Best complete or partial response, confirmation not required",
+      "analysis": "exploratory",
+      "hypothesisTest": {
+        "pValue": 0.33
+      },
+      "subgroup": {
+        "definition": "Measurable disease at baseline",
+        "basis": "measured-characteristic",
+        "containedIn": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Table 2, objective response",
+        "text": "Responder (complete response or partial response)§§ | 109 (58%) | 86 (53%) | 1.10 (0.91-1.33)‡ | 0.33¶ | - | -"
+      },
+      "context": {
+        "location": "Table 2, patients with measurable disease",
+        "text": "Objective response rate (RECIST 1.1), n (%) | n=187 | n=162 |  |  |  | "
+      }
+    },
+    {
+      "id": "p196-acis-stop",
+      "cohort": "p120-acis-treated",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or 4 adverse events leading to treatment discontinuation",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "numerator": 46,
+          "denominator": 490
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "numerator": 31,
+          "denominator": 489
+        }
+      ],
+      "assessment": "First dose through 30 days after the last dose",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Results, Grade 3 or 4 adverse events leading to treatment discontinuation",
+        "text": "Grade 3 or 4 TEAEs leading to treatment discontinuation (9% [46/490], apalutamide plus abiraterone-prednisone; 6% [31/489], abiraterone-prednisone) were driven primarily by grade 3 rash/rash-like disorders (skin and subcutaneous tissue disorders, 2% [8/490] vs <1% [1/489]) and hypertension (1% [5/490] vs 0% [0/489]; table 3 and appendix p 24)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "Treatment-emergent AEs (TEAEs), defined as those events that occur or worsen on or after first dose of study drug through 30 days after the last dose of study drug, are reported for the safety population (all patients who received at least one dose of study drug)."
+      }
+    },
+    {
+      "id": "p196-acis-fatal",
+      "cohort": "p120-acis-treated",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Treatment-emergent adverse events associated with death",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "numerator": 17,
+          "denominator": 490
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "numerator": 37,
+          "denominator": 489
+        }
+      ],
+      "assessment": "First dose through 30 days after the last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Results, Treatment-emergent adverse events associated with death",
+        "text": "TEAEs associated with death occurred in 3% (17/490) of patients treated with apalutamide plus abiraterone-prednisone and in 8% (37/489) treated with abiraterone-prednisone (table 3 and appendix p 22)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "Treatment-emergent AEs (TEAEs), defined as those events that occur or worsen on or after first dose of study drug through 30 days after the last dose of study drug, are reported for the safety population (all patients who received at least one dose of study drug)."
+      }
+    },
+    {
+      "id": "p196-acis-fatal-related",
+      "cohort": "p120-acis-treated",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Drug-related adverse events associated with death",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "numerator": 3,
+          "denominator": 490
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "numerator": 5,
+          "denominator": 489
+        }
+      ],
+      "assessment": "First dose through 30 days after the last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Results, Drug-related adverse events associated with death",
+        "text": "Drug-related TEAEs associated with death occurred in 1% (3/490) of patients treated with apalutamide plus abiraterone-prednisone (n=2 pulmonary embolism, n=1 cardiac failure) and in 1% (5/489) treated with abiraterone-prednisone (n=1 cardiac failure, n=1 cardiac arrest, n=1 mesenteric arterial occlusion, n=1 seizure, n=1 sudden death; table 3 and appendix p 22)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "A TEAE was categorised as drug-related if assessed by the investigator as possibly, probably, and very likely related to study drug."
+      }
+    },
+    {
+      "id": "p196-acis-hypertension",
+      "cohort": "p120-acis-treated",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 hypertension",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "numerator": 82,
+          "denominator": 490
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "numerator": 49,
+          "denominator": 489
+        }
+      ],
+      "assessment": "First dose through 30 days after the last dose",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Table 3, individual terms, hypertension",
+        "text": "Hypertension | 62 (13%) | 82 (17%) | 0 | 0 | 73 (15%) | 49 (10%) | 0 | 0",
+        "tableHeader": "Graded TEAEs | Grade 1-2 | Grade 3 | Grade 4 | Grade 5 | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      },
+      "context": {
+        "location": "Results, safety population denominators by treatment",
+        "text": "Grade 3 or 4 TEAEs, driven mainly by hypertension, were reported in 60% (294/490) of patients receiving apalutamide plus abiraterone-prednisone versus 51% (250/489) receiving abiraterone-prednisone"
+      }
+    },
+    {
+      "id": "p196-acis-fall",
+      "cohort": "p120-acis-treated",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 falls",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "numerator": 16,
+          "denominator": 490
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "numerator": 3,
+          "denominator": 489
+        }
+      ],
+      "assessment": "First dose through 30 days after the last dose",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Table 3, grouped terms, falls",
+        "text": "Fall | 90 (18%) | 16 (3%) | 0 | 0 | 90 (18%) | 3 (1%) | 0 | 0",
+        "tableHeader": "Graded TEAEs | Grade 1-2 | Grade 3 | Grade 4 | Grade 5 | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      },
+      "context": {
+        "location": "Results, safety population denominators by treatment",
+        "text": "Grade 3 or 4 TEAEs, driven mainly by hypertension, were reported in 60% (294/490) of patients receiving apalutamide plus abiraterone-prednisone versus 51% (250/489) receiving abiraterone-prednisone"
+      }
+    },
+    {
+      "id": "p196-acis-rash",
+      "cohort": "p120-acis-treated",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 skin rash",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "numerator": 21,
+          "denominator": 490
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "numerator": 2,
+          "denominator": 489
+        }
+      ],
+      "assessment": "First dose through 30 days after the last dose",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Table 3, grouped terms, skin rash",
+        "text": "Skin rash | 79 (16%) | 21 (4%) | 1 (<1%) | 0 | 47 (10%) | 2 (<1%) | 0 | 0",
+        "tableHeader": "Graded TEAEs | Grade 1-2 | Grade 3 | Grade 4 | Grade 5 | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      },
+      "context": {
+        "location": "Results, safety population denominators by treatment",
+        "text": "Grade 3 or 4 TEAEs, driven mainly by hypertension, were reported in 60% (294/490) of patients receiving apalutamide plus abiraterone-prednisone versus 51% (250/489) receiving abiraterone-prednisone"
+      }
+    },
+    {
+      "id": "p196-acis-fracture",
+      "cohort": "p120-acis-treated",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 fracture or osteoporosis excluding fractures linked to bone metastases",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "numerator": 20,
+          "denominator": 490
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "numerator": 7,
+          "denominator": 489
+        }
+      ],
+      "assessment": "First dose through 30 days after the last dose",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Table 3, grouped terms, fracture or osteoporosis excluding fractures linked to bone metastases",
+        "text": "Fracture (excluding bone metastasis-related fractures %) and osteoporosis | 54 (11%) | 20 (4%) | 0 | 0 | 52 (11%) | 7 (1%) | 0 | 0",
+        "tableHeader": "Graded TEAEs | Grade 1-2 | Grade 3 | Grade 4 | Grade 5 | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      },
+      "context": {
+        "location": "Results, safety population denominators by treatment",
+        "text": "Grade 3 or 4 TEAEs, driven mainly by hypertension, were reported in 60% (294/490) of patients receiving apalutamide plus abiraterone-prednisone versus 51% (250/489) receiving abiraterone-prednisone"
+      }
+    },
+    {
+      "id": "p196-acis-cardiac",
+      "cohort": "p120-acis-treated",
+      "population": "ACIS, men with chemotherapy-naive metastatic castration-resistant prostate cancer on androgen deprivation therapy, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 cardiac disorders",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Apalutamide plus abiraterone and prednisone",
+          "numerator": 38,
+          "denominator": 490
+        },
+        {
+          "group": "Placebo plus abiraterone and prednisone",
+          "numerator": 26,
+          "denominator": 489
+        }
+      ],
+      "assessment": "First dose through 30 days after the last dose",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9377412/",
+        "location": "Table 3, grouped terms, cardiac disorders",
+        "text": "Cardiac disorders† | 43 (9%) | 38 (8%) | 6 (1%) | 6 (1%) | 48 (10%) | 26 (5%) | 2 (<1%) | 18 (4%)",
+        "tableHeader": "Graded TEAEs | Grade 1-2 | Grade 3 | Grade 4 | Grade 5 | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      },
+      "context": {
+        "location": "Results, safety population denominators by treatment",
+        "text": "Grade 3 or 4 TEAEs, driven mainly by hypertension, were reported in 60% (294/490) of patients receiving apalutamide plus abiraterone-prednisone versus 51% (250/489) receiving abiraterone-prednisone"
+      }
+    }
+  ]
+}

@@ -8,12 +8,13 @@ import { REASONING_SOURCES } from "../../../../scripts/spike-sources";
 
 const sources = REASONING_SOURCES["ingestion-backfill-pool120-unread-rcts-2026-12"];
 // Original results first, then reviewed additions from the registry.
-const counts: Record<keyof typeof sources, number> = { "34600602": 6, "37080223": 6, "33592176": 5 + 13, "27979383": 7 + 25 };
+const counts: Record<keyof typeof sources, number> = { "34600602": 6 + 23, "37080223": 6, "33592176": 5 + 13, "27979383": 7 + 25 };
 const g = argumentGraph();
 const result = (id: string) => g.results.get("p120-" + id)?.result;
 
 describe("Pool 120 full-text randomised trials", () => {
   it("removes exactly these four RCTs from the trial backlog and wires every result", () => {
+    expect(paperResults["34600602"].filter(r => "id" in r && r.id?.startsWith("p120-acis-"))).toHaveLength(6);
     const inputs = corpusYieldInputs();
     const after = auditYield(inputs);
     const without = { ...inputs.paperResults };

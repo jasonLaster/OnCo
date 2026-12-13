@@ -289,6 +289,7 @@ export type TraceOptions = LineageContextInput & {
 const withdrawalTable = "fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals";
 const withdrawalRows: Record<string, { claim: string; drug: string; cancer: string }> = {
   "fda-ibrutinib-2023-05-18": { claim: "iml-fda-ibrutinib-withdrawal-date", drug: "ibrutinib", cancer: "mantle-cell-lymphoma" },
+  "fda-ibrutinib-mzl-2023-05-18": { claim: "iml-fda-ibrutinib-mzl-withdrawal", drug: "ibrutinib", cancer: "marginal-zone-lymphoma" },
   "fda-zepzelca-relapse-withdrawn-2026-09-30": { claim: "sclc-us-relapse-withdrawn", drug: "lurbinectedin", cancer: "sclc" },
   "fda-romidepsin-ptcl-withdrawn-2021-07-30": { claim: "tcl-reg-fda-romidepsin-ptcl-withdrawn", drug: "romidepsin", cancer: "peripheral-t-cell-lymphoma" },
 };

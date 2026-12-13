@@ -74,6 +74,7 @@ export const decisions: DecisionModelInput[] = [{
       appliesTo: radiant4, intervention: arms.everolimus.intervention,
       argumentsFor: [reason("radiant4-pfs", "Everolimus prolonged progression-free survival versus placebo across the pooled cohort.")],
       argumentsAgainst: [reason("radiant4-os", "The final analysis did not establish longer survival."),
+        { claim: "report-net-radiant4-os-interim", summary: "An earlier interim analysis of RADIANT-4 also found an inconclusive overall survival estimate." },
         reason("radiant4-stomatitis", "Severe drug-related mouth sores occurred.")],
     },
     {

@@ -99,6 +99,28 @@ export function topicTermRows(extra: ReadonlyArray<readonly [string, readonly st
   return [...owner].filter(([, ids]) => ids.size === 1).map(([n, ids]): ReasoningTerm => [n, "topic", [...ids][0]]);
 }
 
+/** Scan thousands of statements against a fixed vocabulary. Only phrases whose first token occurs
+ * can match. Restore the original longest-first order before resolving overlaps and shared names. */
+function statementScanner(rows: ReasoningTerm[]) {
+  const terms = preparedTerms(rows);
+  const byFirst = new Map<string, number[]>();
+  const add = (word: string, i: number) => {
+    const list = byFirst.get(word);
+    if (list) list.push(i);
+    else byFirst.set(word, [i]);
+  };
+  terms.forEach(({ tokens }, i) => {
+    add(tokens[0], i);
+    // scanTerms accepts a plural only on the last token.
+    if (tokens.length === 1) add(tokens[0] + "s", i);
+  });
+  return (tokens: string[]) => {
+    const candidates = new Set<number>();
+    for (const word of tokens) for (const i of byFirst.get(word) ?? []) candidates.add(i);
+    return scanTerms(tokens, [...candidates].sort((a, b) => a - b).map(i => terms[i]));
+  };
+}
+
 /** Phrases a record is called by: its name, aliases, brand, code and the curated Ask aliases, each with a parenthetical abbreviation split out. */
 function phrasesOf(e: CorpusEntity | undefined, id: string): string[] {
   const raw = [e?.name, ...(e?.aka ?? []), ...(e?.brand?.split(/[,;/]/) ?? []), ...(e?.code?.split(/[,;]/) ?? []), ...(ASK_ALIASES[id] ?? [])].filter((x): x is string => !!x);
@@ -235,14 +257,17 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
   for (const m of models) for (const o of m.options) interventionDrugs(o.intervention).forEach((d) => drugIds.add(d));
   const drugTerms = termRows("drug", [...drugIds].sort().map((id) => ({ id, phrases: phrasesOf(entity(id), id) })));
   // A drug with no usable term (a record the corpus lacks) is still matched by its id spelled out.
-  const drugPrepared = preparedTerms(drugTerms);
+  const scanDrugs = statementScanner(drugTerms);
 
   /* ---------------------------------------------------------------- claims */
   // The unanswered questions on the options that cite a claim, kept only when they are about a drug the claim gives
   // and the same cancer: an option's uncertainty about a different drug is not a question about this claim's evidence.
   const optionUncertainties = new Map<string, Set<string>>();
+  const modelCited = new Set<string>();
   for (const m of models) for (const o of m.options) {
+    for (const id of o.uncertainties) modelCited.add(id);
     for (const a of [...o.argumentsFor, ...o.argumentsAgainst]) {
+      modelCited.add(a.claim);
       const set = optionUncertainties.get(a.claim) ?? new Set<string>();
       o.uncertainties.forEach((u) => set.add(u));
       optionUncertainties.set(a.claim, set);
@@ -283,10 +308,10 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
     if (phrase.split(" ").length >= 2) ownTopics.set(id, [id, [phrase]]);
   }
   const topicRows = topicTermRows([...ownTopics.values()]);
-  const topicPrepared = preparedTerms(topicRows);
-  const topicsOf = (c: Claim): string[] => unique([
-    ...scanTerms(tokensOf(c.statement), topicPrepared).map((h) => h.id),
-    ...nonDrug([...c.intervention, ...c.comparator]).flatMap((x) => scanTerms(tokensOf(spelled(typeof x === "string" ? x : x.id)), topicPrepared).map((h) => h.id)),
+  const scanTopics = statementScanner(topicRows);
+  const topicsOf = (c: Claim, tokens: string[]): string[] => unique([
+    ...scanTopics(tokens).map((h) => h.id),
+    ...nonDrug([...c.intervention, ...c.comparator]).flatMap((x) => scanTopics(tokensOf(spelled(typeof x === "string" ? x : x.id))).map((h) => h.id)),
   ]).sort();
 
   const claims: ReasoningClaim[] = claimsIn.map((c) => {
@@ -296,13 +321,14 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
     const defeaters = chain.flatMap((id) => g.defeatersOn(id)).filter((d) => d.status === "open");
     const lines = c.evidence.filter((l) => l.result && g.results.has(l.result));
     const heads = unique(lines.map((l) => headOf(g, l.result!)));
-    const statementDrugs = scanTerms(tokensOf(c.statement), drugPrepared).filter((h) => h.kind === "drug").map((h) => h.id);
+    const tokens = tokensOf(c.statement);
+    const statementDrugs = scanDrugs(tokens).map((h) => h.id);
     const core = unique(interventionDrugs([...c.intervention, ...c.comparator]));
     const drugs = unique([...core, ...statementDrugs]);
     const direct = trialsOfLines(c);
     const trials = unique(direct.length ? direct : g.premisesOf(c.id).flatMap((p) => trialsOfLines(g.claims.get(p)!)));
     const endpoints = unique([...(c.outcome ? [c.outcome.endpoint] : []), ...lines.map((l) => g.bindings.get(l.result!)?.endpoint).filter((e): e is NonNullable<typeof e> => !!e)]);
-    const topics = topicsOf(c);
+    const topics = topicsOf(c, tokens);
     const given = interventionDrugs(c.intervention);
     const openQuestions = [...(optionUncertainties.get(c.id) ?? [])].filter((id) => {
       const u = g.claims.get(id);
@@ -329,6 +355,7 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
       .map(([d, v]) => [d, [...(v as string[])]]));
     return {
       id: c.id, cancer: c.situation.cancer, ...(c.situation.receptorStatus ? { receptor: [...c.situation.receptorStatus] } : {}), ...(c.situation.phase ? { phase: [...c.situation.phase] } : {}),
+      ...(modelCited.has(c.id) ? { modelCited: true as const } : {}),
       drugs, ...(core.length < drugs.length ? { core } : {}), ...(topics.length ? { topics } : {}), ...(Object.keys(strata).length ? { strata } : {}), lines: c.evidence.length, trials, kind: c.kind as ReasoningKind, statement: c.statement, tier: grade.tier,
       downgrades: grade.ledger.filter((e) => e.steps > 0 || e.status === "open").map((e) => ({
         domain: e.domain, steps: e.steps,
@@ -349,6 +376,7 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
 
   /* ---------------------------------------------------------------- comparisons */
   const comparisons: ReasoningComparison[] = [];
+  const shownIds = new Set(claims.map((c) => c.id));
   for (const m of models) {
     const byId = new Map(m.options.map((o) => [o.id, o]));
     const { pairs } = g.compareOptions(m, m.situation);
@@ -388,7 +416,6 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
       // Two options from different phases are a sequence, not a choice: the pair is kept only when the graph has something
       // to say about it (a trial that compared them, or a claim about giving one after the other or both together).
       if (grp.cross && grp.relation !== "head-to-head" && !untested.length && !safety.length) continue;
-      const shownIds = new Set(claims.map((c) => c.id));
       const [oa, ob] = [byId.get(grp.a)!, byId.get(grp.b)!];
       // The setting of the pair: the model's own phase, or where the model spans phases, the options' phases.
       const phase = m.situation.phase ? [...m.situation.phase] : unique([...phasesOf(oa), ...phasesOf(ob)]).sort();
@@ -440,10 +467,21 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
   // A phrase that names a drug, a cancer or a class is never also a trial: "bevacizumab" and "NSCLC" turn up among trial aliases.
   const taken = new Set([...drugTerms, ...cancerTerms, ...classTerms].map((t) => t[0]));
   // A topic is kept only when a claim carries it: a question about a topic the graph says nothing about gets no card.
-  const carried = new Set(claims.flatMap((c) => c.topics ?? []));
+  const carried = new Map<string, Set<string>>();
+  for (const c of claims) for (const id of c.topics ?? []) {
+    const cancers = carried.get(id) ?? new Set<string>();
+    cancers.add(c.cancer);
+    carried.set(id, cancers);
+  }
   const topicTerms = topicRows.filter((t) => carried.has(t[2]));
   const topicCancers: Record<string, string[]> = {};
-  for (const id of [...carried].sort()) topicCancers[id] = unique(claims.filter((c) => c.topics?.includes(id)).map((c) => c.cancer)).sort();
+  for (const id of [...carried.keys()].sort()) {
+    const cancers = [...carried.get(id)!].sort();
+    // Evidence in a subtype (e.g. DCIS) does not make its parent's procedure ambiguous.
+    // Infer the parent only if it has evidence of its own and covers every cancer here.
+    const parent = cancers.find(c => cancers.every(other => chainOf(other).includes(c)));
+    topicCancers[id] = parent ? [parent] : cancers;
+  }
   const terms = [...drugTerms, ...cancerTerms, ...classTerms, ...topicTerms, ...trialTerms.filter((t) => !taken.has(t[0]))].sort((u, v) => u[0].localeCompare(v[0]) || u[1].localeCompare(v[1]));
 
   /* ---------------------------------------------------------------- names, supersessions */

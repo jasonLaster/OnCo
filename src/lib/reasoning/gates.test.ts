@@ -633,15 +633,34 @@ describe("wave 2 engine", () => {
 
   it("never lowers a claim for an independent supporting line of another design", () => {
     const donor = claims.flatMap(c => c.evidence.filter(l => l.result && l.inference === "randomized-comparison").map(l => l))[0];
+    const withDonor = mutate((d, results) => {
+      results.set("t-indep", { pmid: "t-indep", result: { ...g.results.get(donor.result!)!.result, id: "t-indep", cohort: "t-indep-cohort", supersedes: undefined } as CitedResult["result"] });
+      d.bindings = [...d.bindings, { ...g.bindings.get(donor.result!)!, result: "t-indep" }];
+      d.cohorts = [...d.cohorts, { id: "t-indep-cohort", description: "test" }];
+    });
+    // Grading reads the edited claim and its unchanged transitive premises. Give each edit its own
+    // graph (and grade cache), sharing only the fixed result indexes instead of rebuilding them per claim.
+    class Variant extends ArgumentGraph {
+      override readonly bindings = withDonor.bindings;
+      override readonly cohorts = withDonor.cohorts;
+      override supersededBy = withDonor.supersededBy.bind(withDonor);
+      override interactionTestsFor = withDonor.interactionTestsFor.bind(withDonor);
+      override crossoverFor = withDonor.crossoverFor.bind(withDonor);
+      override defeatersOn(target: string | Claim) {
+        return withDonor.defeatersOn(typeof target === "string" ? this.claims.get(target) ?? target : target);
+      }
+
+      constructor(c: Claim) {
+        super({
+          claims: [c, ...withDonor.premisesOf(c.id).map(id => withDonor.claims.get(id)!)],
+          bindings: [], cohorts: [], defeaters: withDonor.defeaters, consumers: withDonor.consumers, inputs: withDonor.inputs,
+        }, withDonor.results, { cancerParents: withDonor.cancerParents });
+      }
+    }
     let checked = 0;
     for (const c of claims) {
       if (g.gradeClaim(c.id).tier === "untested" || !c.evidence.some(l => l.result && l.direction === "supports")) continue;
-      const G = mutate((d, results) => {
-        results.set("t-indep", { pmid: "t-indep", result: { ...g.results.get(donor.result!)!.result, id: "t-indep", cohort: "t-indep-cohort", supersedes: undefined } as CitedResult["result"] });
-        d.bindings = [...d.bindings, { ...g.bindings.get(donor.result!)!, result: "t-indep" }];
-        d.cohorts = [...d.cohorts, { id: "t-indep-cohort", description: "test" }];
-        d.claims = d.claims.map(x => (x.id === c.id ? { ...x, evidence: [...x.evidence, { ...donor, direction: "supports" as const, result: "t-indep", applicability: {} }] } : x));
-      });
+      const G = new Variant({ ...c, evidence: [...c.evidence, { ...donor, direction: "supports", result: "t-indep", applicability: {} }] });
       expect(GRADE_TIERS.indexOf(G.gradeClaim(c.id).tier as (typeof GRADE_TIERS)[number]), c.id).toBeLessThanOrEqual(GRADE_TIERS.indexOf(g.gradeClaim(c.id).tier as (typeof GRADE_TIERS)[number]));
       checked++;
     }

@@ -958,14 +958,18 @@ export class ArgumentGraph {
   }
 
   private defeaterIndex?: { size: number; byClaim: Map<string, number[]>; byResult: Map<string, number[]> };
-  private defeatersOnClaim = new Map<string, Defeater[]>();
+  private defeatersOnClaim = new WeakMap<Claim, Defeater[]>();
 
   /**
    * The defeaters aimed at a claim, or at a result the claim cites (a defeater whose target is a result alone). Indexed
    * once by target, so that grading every claim of a graph reads each defeater once per claim it touches and not once
    * per claim in the graph: 50 slices grade in 50 times the time of one, not 2,500. The list is shared; copy it to sort.
    */
-  defeatersOn(claimId: string): Defeater[] {
+  defeatersOn(target: string | Claim): Defeater[] {
+    // An edited claim may cite different results under the same id. Share the target index,
+    // but cache its matches by the exact claim whose evidence was examined.
+    const claim = typeof target === "string" ? this.claims.get(target) : target;
+    const claimId = typeof target === "string" ? target : target.id;
     if (!this.defeaterIndex || this.defeaterIndex.size !== this.defeaters.length) {
       const byClaim = new Map<string, number[]>(), byResult = new Map<string, number[]>();
       const add = (m: Map<string, number[]>, k: string, i: number) => { const xs = m.get(k); if (xs) xs.push(i); else m.set(k, [i]); };
@@ -974,15 +978,15 @@ export class ArgumentGraph {
         else if ("result" in d.target) add(byResult, (d.target as { result: string }).result, i);
       });
       this.defeaterIndex = { size: this.defeaters.length, byClaim, byResult };
-      this.defeatersOnClaim.clear();
+      this.defeatersOnClaim = new WeakMap();
     }
-    const cached = this.defeatersOnClaim.get(claimId);
+    const cached = claim && this.defeatersOnClaim.get(claim);
     if (cached) return cached;
     const { byClaim, byResult } = this.defeaterIndex;
     const hit = new Set<number>(byClaim.get(claimId) ?? []);
-    for (const l of this.claims.get(claimId)?.evidence ?? []) if (l.result) for (const i of byResult.get(l.result) ?? []) hit.add(i);
+    for (const l of claim?.evidence ?? []) if (l.result) for (const i of byResult.get(l.result) ?? []) hit.add(i);
     const out = [...hit].sort((a, b) => a - b).map(i => this.defeaters[i]);
-    this.defeatersOnClaim.set(claimId, out);
+    if (claim) this.defeatersOnClaim.set(claim, out);
     return out;
   }
 

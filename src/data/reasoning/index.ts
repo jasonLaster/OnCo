@@ -397,6 +397,7 @@ for (const [pmid, rows] of Object.entries(pool123Results)) {
 namedSlices.forEach(([name, slice]) => appendPool123(name, slice));
 import { appendPool124 } from "./ingestion-backfill-pool124-gu-mel-hnscc-2026-12"; namedSlices.forEach(([name, slice]) => appendPool124(name, slice));
 import { appendPool125 } from "./ingestion-backfill-pool125-thoracic-gynae-2026-12"; namedSlices.forEach(([name, slice]) => appendPool125(name, slice));
+import { appendPool127 } from "./ingestion-backfill-pool127-breast-2026-12"; namedSlices.forEach(([name, slice]) => appendPool127(name, slice));
 
 const slices = namedSlices.map(([, slice]) => slice);
 

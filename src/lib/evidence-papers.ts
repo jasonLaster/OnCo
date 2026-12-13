@@ -39,6 +39,7 @@ import salivaryGlandPapers from "@/data/spikes/salivary-gland-papers";
 import nmibcPapers from "@/data/spikes/nmibc-papers";
 import cupPapers from "@/data/spikes/cup-papers";
 import neuroblastomaPapers from "@/data/spikes/neuroblastoma-papers";
+import extragonadalGctPapers from "@/data/spikes/extragonadal-gct-papers";
 import penileCancerPapers from "@/data/spikes/penile-cancer-papers";
 import vulvarCancerPapers from "@/data/spikes/vulvar-cancer-papers";
 import mastectomyTypePapers from "@/data/spikes/mastectomy-type-papers";
@@ -126,6 +127,7 @@ const RECORDS = [
   nmibcPapers.entities,
   cupPapers.entities,
   neuroblastomaPapers.entities,
+  extragonadalGctPapers.entities,
   penileCancerPapers.entities,
   vulvarCancerPapers.entities,
   mastectomyTypePapers.entities,

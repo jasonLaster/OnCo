@@ -122,10 +122,10 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 75 compiled aids and no classic one, covering all 76 decision models across 71 slices", () => {
+  it("serves 76 compiled aids and no classic one, covering all 77 decision models across 72 slices", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "adrenocortical-carcinoma-decision", "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
-      "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cup-treatment-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gtn-treatment-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
+      "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cup-treatment-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "extragonadal-germ-cell-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gtn-treatment-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
       "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision", "idh-mutant-glioma-decision", "incidental-gallbladder-decision",
       "kaposi-sarcoma-decision", "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
@@ -135,8 +135,8 @@ describe("decision compiler: compiled aids", () => {
     ]);
     // All nine classic aids are compiled and served under the hand-written aids' ids, in their slots. The colorectal aid
     // reads the colon and the rectal models, and the lung aid the local, resection and stage 3 models (G4).
-    expect(COMPILED_DECISION_TOOLS).toHaveLength(75);
-    expect(DECISION_TOOLS).toHaveLength(75);
+    expect(COMPILED_DECISION_TOOLS).toHaveLength(76);
+    expect(DECISION_TOOLS).toHaveLength(76);
     expect(CLASSIC_DECISION_TOOLS).toHaveLength(0);
     expect(compiledModelIds(toolById("colorectal-adjuvant-chemotherapy")!.compiled!)).toEqual(["colon-adjuvant-decision", "rectal-neoadjuvant-decision"]);
     expect(compiledModelIds(toolById("lung-early-stage")!.compiled!)).toEqual(["nsclc-early-local-decision", "nsclc-resected-adjuvant-decision", "nsclc-stage3-decision"]);
@@ -148,9 +148,9 @@ describe("decision compiler: compiled aids", () => {
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
     expect(notYet).toEqual([]);
-    expect(reasoningSlices).toHaveLength(71);
-    expect(decisionModels).toHaveLength(76);
-    expect(covered.size).toBe(76);
+    expect(reasoningSlices).toHaveLength(72);
+    expect(decisionModels).toHaveLength(77);
+    expect(covered.size).toBe(77);
     for (const id of COMPILED_MODEL_IDS) {
       const config = compiledToolConfig(id)!;
       const t = toolById(config.toolId ?? id)!;
@@ -227,6 +227,50 @@ describe("decision compiler: compiled aids", () => {
     expect(tool.compiled!.status({ ...carcinoma, immune: "unknown" })["tet-pembrolizumab"].eligibility).toBe("undetermined");
     const missing = tool.compiled!.status({ ...answers, histology: "unknown" });
     expect(Object.values(missing).every(x => x.eligibility === "undetermined")).toBe(true);
+  });
+
+  it("uses the primary site for non-seminoma and restricts local radiotherapy to selected seminomas", () => {
+    const tool = toolById("extragonadal-germ-cell-decision")!;
+    const chest = { course: "first", site: "chest", type: "nonseminoma", risk: "unknown", bleomycin: "avoid" };
+    const abdomen = { ...chest, site: "abdomen" };
+    for (const risk of ["unknown", "good", "intermediate", "poor"]) {
+      expect(tool.decide({ ...chest, risk })).toEqual(["egct-mediastinal-vip"]);
+      expect(tool.decide({ ...chest, risk, bleomycin: "suitable" })).toEqual(["egct-mediastinal-bep"]);
+    }
+    for (const risk of ["intermediate", "poor"]) {
+      expect(tool.decide({ ...abdomen, risk })).toEqual(["egct-vip"]);
+      expect(tool.decide({ ...abdomen, risk, bleomycin: "suitable" })).toEqual(["egct-bep-four"]);
+    }
+    expect(tool.compiled!.status(abdomen)["egct-vip"].eligibility).toBe("undetermined");
+    const local = { ...abdomen, type: "seminoma", risk: "good-local" };
+    expect(tool.decide(local).sort()).toEqual(["egct-ep", "egct-radiation"]);
+    const open = { ...local, risk: "good", site: "unknown", bleomycin: "unknown" };
+    const status = tool.compiled!.status(open)["egct-ep"];
+    expect(status.eligibility).toBe("undetermined");
+    expect(decideClient(clientTool(tool), open).find(d => d.card.id === "egct-ep")!.status).toEqual(status);
+    expect(tool.decide({ ...local, risk: "poor" })).toEqual([GAP_CARD_ID]);
+    expect(tool.decide({ ...local, site: "chest" })).toEqual([GAP_CARD_ID]);
+    expect(tool.decide({ ...local, course: "residual" })).toEqual(["egct-observe"]);
+    expect(tool.decide({ ...chest, course: "workup" })).toEqual(["egct-workup"]);
+    expect(tool.decide({ ...chest, course: "other" })).toEqual([GAP_CARD_ID]);
+    expect(tool.decide({ ...chest, course: "salvage" }).sort()).toEqual(["egct-mediastinal-transplant", "egct-tip", "egct-veip"]);
+    expect(tool.decide({ ...abdomen, course: "salvage" }).sort()).toEqual(["egct-tip", "egct-transplant", "egct-veip"]);
+  });
+
+  it("screens each extragonadal regimen separately and retains the surgical series limitations", () => {
+    const model = modelOf(toolById("extragonadal-germ-cell-decision")!)!;
+    const regimen = (id: string) => safetyRegimens(model.options.find(o => o.id === "egct-" + id)!);
+    expect(regimen("mediastinal-vip")).toEqual([["etoposide", "ifosfamide", "cisplatin"]]);
+    expect(regimen("bep-three")).toEqual([["bleomycin", "etoposide", "cisplatin"]]);
+    expect(regimen("ep")).toEqual([["etoposide", "cisplatin"]]);
+    expect(regimen("tip")).toEqual([["paclitaxel", "ifosfamide", "cisplatin"]]);
+    expect(regimen("veip")).toEqual([["vinblastine", "ifosfamide", "cisplatin"]]);
+    expect(regimen("transplant")).toEqual([["carboplatin", "etoposide"]]);
+    expect(g.claims.get("egct-vip-os")!.evidence[0].inference).toBe("randomized-comparison");
+    expect(g.claims.get("egct-respiratory")!.evidence[0].inference).toBe("observational-comparison");
+    const rows = evaluateDecision(g, model, { cancer: "mediastinal-germ-cell-tumour", egctCourse: ["first"],
+      egctHistology: ["nonseminoma"], egctBleomycin: ["avoid"] }, { atoms: { creatinineClearanceMlMin: 42 } });
+    expect(rows.find(row => row.id === "egct-mediastinal-vip")!.eligibility).toBe("ineligible");
   });
 
   it("keeps neuroblastoma risk groups, consolidation, post-antibody response and first relapse separate", () => {

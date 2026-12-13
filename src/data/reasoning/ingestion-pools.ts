@@ -60,3 +60,4 @@ import { pool229 } from "./ingestion-backfill-pool229-risk-2026-12"; ingestionPo
 import { pool230 } from "./ingestion-backfill-pool230-biomarkers-2026-12"; ingestionPools.push(pool230);
 import { pool231 } from "./ingestion-backfill-pool231-registry-care-2026-12"; ingestionPools.push(pool231);
 import { pool232 } from "./ingestion-backfill-pool232-pancreatic-2026-12"; ingestionPools.push(pool232);
+import { pool233 } from "./ingestion-backfill-pool233-dipg-2026-12"; ingestionPools.push(pool233);

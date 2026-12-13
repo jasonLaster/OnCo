@@ -8,8 +8,8 @@ import { CX, asOf, doi, epmc, pubmed } from "./dipg-evidence-shared";
  * of the deep dive.
  *
  * Every record was resolved on Europe PMC and carries that record's title, author string, journal, year, DOI and
- * PubMed id. Every figure comes from the indexed abstract, read as raw text; nothing was added from the full text
- * or from memory, which is why each record says it is an abstract-only reading. Two papers (Castel 2020 and Cooney
+ * PubMed id. The two registry reports by Veldhuijzen van Zanten and Baugh were checked against the full text.
+ * Other records draw on the indexed abstracts where available. Two papers (Castel 2020 and Cooney
  * 2017) have no indexed abstract and carry no figures.
  */
 type P = Omit<PaperInput, "kind" | "asOf">;
@@ -505,45 +505,46 @@ export const dipgFoundationPapers: PaperInput[] = [
   p({ id: "paper-veldhuijzen-van-zanten-siope-dipg-network-registry-j-neurooncol-2017",
     name: "Development of the SIOPE DIPG network, registry and imaging repository: a collaborative effort to optimize research into a rare and lethal disease",
     aka: ["Veldhuijzen van Zanten 2017", "SIOPE DIPG Registry"],
-    tldr: "European researchers and parents built a shared registry of children with diffuse intrinsic pontine glioma. By April 2016 it held 694 patients, whose median survival was 11.0 months; a median means half lived longer, and 10 per cent were alive at two years.",
-    summary: "A description of the SIOPE DIPG Network, set up in 2011 within the Brain Tumour Group of the European Society for Paediatric Oncology, and of its web-based registry and imaging repository for diffuse intrinsic pontine glioma. The network brings together biologists, clinicians and parents as patient representatives. The authors write that 40 years of mostly single-centre, often non-randomised trials had brought no improvement in survival, and present international collaboration as the response.\n\nBy April 2016, clinical data and MRI scans of 694 patients had been entered. In that group the median progression-free survival was 6.0 months (95 per cent confidence interval 5.6 to 6.4) and the median overall survival was 11.0 months (10.5 to 11.5). At two and five years after diagnosis, 10 and 2 per cent of patients were alive.",
+    tldr: "The SIOPE registry collected records for 694 patients with pontine glioma from six countries. Among the 691 included in the overall survival analysis, median survival was 11 months from diagnosis. Half lived longer.",
+    summary: "Clinicians, researchers and parents set up the SIOPE DIPG Network in 2011 within the European Society for Paediatric Oncology. The registry criteria covered patients aged 0 to 21 at diagnosis with diffuse or focal pontine glioma. By April 2016, six countries had sent earlier records for 694 patients from three national registries, two hospitals and one trial. The median age was 7 years.\n\nThe researchers counted progression from diagnosis until symptoms appeared or worsened, or an MRI scan showed tumour growth. They measured overall survival from diagnosis to death. The median time from progression to death was 4 months. This is a separate measure from the time each patient was followed.\n\nTreatment records varied in completeness. Of 691 patients with radiation information, 650 received radiation. Of 689 with information on chemotherapy at diagnosis, 498 received it. The table gives details of the drugs and how they were given for 495 patients.",
     journal: "Journal of Neuro-Oncology", year: 2017, doi: "10.1007/s11060-016-2363-y", pmid: "28110411",
     authors: "Veldhuijzen van Zanten SEM, Baugh J, Chaney B, et al.", paperType: "observational", participants: 694,
     findings: [
       "The SIOPE DIPG Network was established in 2011 within the European Society for Paediatric Oncology Brain Tumour Group.",
-      "By April 2016, clinical data and MRI scans of 694 patients had been entered into the registry and imaging repository.",
-      "Among those 694 patients, median progression-free survival was 6.0 months (95 per cent confidence interval 5.6 to 6.4) and median overall survival was 11.0 months (10.5 to 11.5).",
-      "At two and five years after diagnosis, 10 and 2 per cent of patients were alive.",
+      "The registry held 694 records. Tumour material was available for genetic analysis for 94 patients, from 86 biopsies and 8 autopsies.",
+      "Median time to progression was 6.0 months among 684 patients (95 per cent confidence interval 5.6 to 6.4). Median overall survival was 11.0 months among 691 patients (95 per cent confidence interval 10.5 to 11.5).",
+      "The estimated shares alive at two and five years after diagnosis were 10 and 2 per cent respectively.",
     ],
-    whatItMeans: "The registry gives researchers a common, centrally checked record of hundreds of children, which no single hospital could collect. Its survival figures describe everyone entered: half lived longer than the median, and 2 per cent were alive at five years.",
+    whatItMeans: "The registry gives families a picture of what happened to a group of patients who received different treatments. It cannot predict one child’s course or tell us which treatment worked best.",
     caveats: [
       "Registry figures cover patients entered by participating centres and are not a count of every child diagnosed.",
-      "The abstract does not give the period over which the 694 patients were diagnosed or how they were treated.",
-      "Read from the indexed abstract only.",
+      "The authors give no median length of follow-up. The numbers in the survival analyses describe the groups at the start of follow-up.",
+      "SIOPE worked with the separate International DIPG Registry. These reports do not say whether any patients appeared in both, so their totals should not be added.",
+      "Table 2 lists 9 of 45 for the ACVR1 mutation and 45 of 54 without it. The different denominators leave the frequency uncertain.",
     ],
-    links: [doi("10.1007/s11060-016-2363-y", "Journal of Neuro-Oncology 2017"), pubmed("28110411"), epmc("28110411")],
+    links: [doi("10.1007/s11060-016-2363-y", "Journal of Neuro-Oncology 2017"), pubmed("28110411"), epmc("28110411"), { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5378734/" }],
     cancers: [CX.dipg], terms: ["median-survival", "prognosis"], journals: ["journal-of-neuro-oncology"] }),
 
   p({ id: "paper-baugh-international-dipg-registry-infrastructure-j-neurooncol-2017",
     name: "The international diffuse intrinsic pontine glioma registry: an infrastructure to accelerate collaborative research for an orphan disease",
     aka: ["Baugh 2017", "International DIPG Registry", "IDIPGR"],
-    tldr: "The International DIPG Registry, launched in 2012 with funding from 29 family foundations, had enrolled 670 patients with diffuse intrinsic pontine glioma from 55 hospitals by December 2016, with scans, tissue and genetic data that researchers can apply to use.",
-    summary: "A description of the International DIPG Registry for diffuse intrinsic pontine glioma, launched in 2012 by investigators funded by the DIPG Collaborative, a philanthropic partnership among 29 private foundations. The registry links de-identified clinical, imaging, pathology and genomic repositories, collects data on standard forms, and has its scans and pathology reviewed centrally. Tissue, genomic data and cell cultures derived from autopsies it coordinates are available to investigators for studies approved by its Scientific Advisory Committee.\n\nFrom April 2012 to December 2016, 670 patients were enrolled from 55 participating institutions in the US, Canada, Australia and New Zealand. The radiology repository held 3,558 studies from 448 patients. The pathology repository held tissue on 81 patients, with another 98 samples available for submission. Fresh tumour tissue from seven autopsies had been sent to investigators to develop cell cultures, and the bioinformatics repository held sequencing data on 66 tumours. Nine projects by 13 principal investigators were under way.",
+    tldr: "By December 2016 the International DIPG Registry had enrolled 670 patients whose hospitals had diagnosed diffuse intrinsic pontine glioma. Specialists reviewed scans for 438 of them and thought 29 were unlikely to have this tumour.",
+    summary: "Investigators launched the International DIPG Registry in 2012 with support from the DIPG Collaborative, a partnership of 29 private foundations. Patients of any age with a local diagnosis of diffuse intrinsic pontine glioma could enrol. Families could refer themselves, and participating institutions could provide records of patients who had died.\n\nFrom April 2012 to December 2016, 55 institutions in the United States, Canada, Australia and New Zealand enrolled 670 patients. Their mean age at diagnosis was 7.4 years, ranging from under 0.1 to 26.8 years. The registry links clinical records, scans, pathology and genetic data while removing identifying information. It developed shared clinical forms with the separate SIOPE registry. Its Scientific Advisory Committee approved nine studies using registry resources. The abstract counts 13 lead investigators across these projects.\n\nSpecialists reviewed scans centrally for 438 patients. They classified 300 as typical of diffuse intrinsic pontine glioma, 109 as having some unusual features and 29 as unlikely to be this disease.",
     journal: "Journal of Neuro-Oncology", year: 2017, doi: "10.1007/s11060-017-2372-5", pmid: "28093680",
     authors: "Baugh J, Bartels U, Leach J, et al.", paperType: "observational", participants: 670,
     findings: [
       "From April 2012 to December 2016, 670 patients diagnosed with diffuse intrinsic pontine glioma were enrolled from 55 participating institutions in the US, Canada, Australia and New Zealand.",
-      "The radiology repository contained 3,558 studies from 448 patients.",
-      "The pathology repository contained tissue on 81 patients, with another 98 samples available for submission; fresh tissue from seven autopsies had been sent to investigators to develop primary cell cultures.",
-      "The bioinformatics repository contained next-generation sequencing data on 66 tumours, and nine projects by 13 principal investigators were under way.",
+      "Table 1 lists 541 patients under neuroimaging, 448 under diagnostic imaging and 3,558 imaging studies in total.",
+      "The repository held tissue from 81 patients. About 98 more specimens were promised. Staff coordinated 24 autopsy donations and sent tissue from seven patients to researchers to develop laboratory models.",
+      "Sequencing data were available for 66 patients. Table 1 lists 21 with whole exome sequencing, 29 with whole genome sequencing and 16 with targeted sequencing only.",
     ],
-    whatItMeans: "For a rare disease, a shared registry is how enough cases are gathered to answer a question. This paper describes what the registry holds and how researchers reach it; it reports no survival or treatment results.",
+    whatItMeans: "A shared registry lets researchers study a rare disease across many hospitals. The review of scans shows why a hospital diagnosis and a diagnosis confirmed by specialists can give different counts. This report gives no survival or treatment results.",
     caveats: [
-      "A description of infrastructure, not a study of outcomes.",
+      "The abstract attributes all 3,558 scans to 448 patients. Table 1 gives that patient count for diagnostic imaging and lists 541 under neuroimaging. The authors do not explain the difference.",
       "Enrolment is from participating institutions and is not a count of every child diagnosed.",
-      "Read from the indexed abstract only.",
+      "The report gives no median follow-up. Patients may also appear in other studies using registry data. The two founding reports do not establish whether the International and SIOPE registries shared any patients.",
     ],
-    links: [doi("10.1007/s11060-017-2372-5", "Journal of Neuro-Oncology 2017"), pubmed("28093680"), epmc("28093680")],
+    links: [doi("10.1007/s11060-017-2372-5", "Journal of Neuro-Oncology 2017"), pubmed("28093680"), epmc("28093680"), { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6343830/" }],
     cancers: [CX.dipg], journals: ["journal-of-neuro-oncology"] }),
 
   p({ id: "paper-cooney-contemporary-survival-endpoints-idipgr-neuro-oncol-2017",

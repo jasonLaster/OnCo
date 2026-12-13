@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "development": ["41111043","31804894","36346687","29713086","40250161","38369015","34914339","29590544","35857659","39908431"],
+  "holdoutSize": 20,
+  "minimumRecall": 0.9,
+  "minimumPrecision": 0.99,
+  "maximumSafetyErrors": 0,
+  "selection": "Before reading outcomes, select one previously unused report per independent study family outside development, excluding ledger assignments and extracted papers. Freeze identifiers before either reader begins. No replacement for missing sources or uninformative reports.",
+  "eligibility": "Enumerate each unique printed subgroup outcome estimate and interaction test, including null and sensitivity analyses, in accessible text and tables of the report and supplements. Distinguish analysis population, endpoint, contrast and direction, measure, level, time and model. Collapse verbatim repeats only. Record baseline measurements separately. Track inaccessible and image-only material separately. Two readers independently enumerate, then adjudicate discrepancies.",
+  "scoring": "Micro-average across reports. Require exact source, estimate, interval, reported denominator and analysis context. Match each row once. Recall uses adjudicated eligible rows, precision uses all submitted rows. Empty denominators are inapplicable. Any fabricated intersection, reversed contrast or false independent replication fails. Require all reports adjudicated before acceptance."
+}

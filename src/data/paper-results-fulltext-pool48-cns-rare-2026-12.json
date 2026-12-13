@@ -1,0 +1,3377 @@
+{
+  "34343033": [
+    {
+      "id": "p48-voy-pfs",
+      "cohort": "gist-voyager",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "median": 4.2
+        },
+        {
+          "group": "Regorafenib",
+          "median": 5.6
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "There was no significant difference in mPFS between avapritinib and regorafenib (HR, 1.25; 95% CI, 0.99 to 1.57; mPFS 4.2"
+      },
+      "context": {
+        "location": "Results",
+        "text": "5.6 months, respectively"
+      }
+    },
+    {
+      "id": "p48-voy-third-hr",
+      "cohort": "p48-voy-third",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, third-line treatment",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avapritinib",
+      "referenceGroup": "Regorafenib",
+      "estimate": 1.26,
+      "confidenceInterval": {
+        "lower": 0.98,
+        "upper": 1.61,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.068,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "third-line treatment",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "Similarly, there was no significant difference in mPFS between subgroups of patients treated with avapritinib and regorafenib as third-line treatment (HR, 1.26; 95% CI, 0.98 to 1.61"
+      },
+      "context": {
+        "location": "Results, Efficacy, subgroup P value",
+        "text": "= .068"
+      }
+    },
+    {
+      "id": "p48-voy-third-median",
+      "cohort": "p48-voy-third",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, third-line treatment",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "median": 4.2
+        },
+        {
+          "group": "Regorafenib",
+          "median": 5.5
+        }
+      ],
+      "subgroup": {
+        "definition": "third-line treatment",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "Similarly, there was no significant difference in mPFS between subgroups of patients treated with avapritinib and regorafenib as third-line treatment (HR, 1.26; 95% CI, 0.98 to 1.61; mPFS 4.2"
+      },
+      "context": {
+        "location": "Results",
+        "text": "5.5 months, respectively"
+      }
+    },
+    {
+      "id": "p48-voy-fourth-hr",
+      "cohort": "p48-voy-fourth",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, fourth-line treatment",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avapritinib",
+      "referenceGroup": "Regorafenib",
+      "estimate": 1.19,
+      "confidenceInterval": {
+        "lower": 0.66,
+        "upper": 2.15,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.55,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "fourth-line treatment",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "fourth-line treatment (HR, 1.19; 95% CI, 0.66 to 2.15"
+      },
+      "context": {
+        "location": "Results, Efficacy, subgroup P value",
+        "text": "= .550"
+      }
+    },
+    {
+      "id": "p48-voy-fourth-median",
+      "cohort": "p48-voy-fourth",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, fourth-line treatment",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "median": 3.8
+        },
+        {
+          "group": "Regorafenib",
+          "median": 5.6
+        }
+      ],
+      "subgroup": {
+        "definition": "fourth-line treatment",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "fourth-line treatment (HR, 1.19; 95% CI, 0.66 to 2.15; mPFS 3.8"
+      },
+      "context": {
+        "location": "Results",
+        "text": "5.6 months, respectively"
+      }
+    },
+    {
+      "id": "p48-voy-asia-hr",
+      "cohort": "p48-voy-asia",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, patients from Asia",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avapritinib",
+      "referenceGroup": "Regorafenib",
+      "estimate": 1.14,
+      "confidenceInterval": {
+        "lower": 0.72,
+        "upper": 1.8,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.583,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "patients from Asia",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "mPFS in patients from Asia was similar to that in other countries, with no significant difference in PFS between avapritinib and regorafenib (HR, 1.14; 95% CI, 0.72 to 1.80"
+      },
+      "context": {
+        "location": "Results, Efficacy, subgroup P value",
+        "text": "= .583"
+      }
+    },
+    {
+      "id": "p48-voy-asia-median",
+      "cohort": "p48-voy-asia",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, patients from Asia",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "median": 3.9
+        },
+        {
+          "group": "Regorafenib",
+          "median": 5.4
+        }
+      ],
+      "subgroup": {
+        "definition": "patients from Asia",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "mPFS in patients from Asia was similar to that in other countries, with no significant difference in PFS between avapritinib and regorafenib (HR, 1.14; 95% CI, 0.72 to 1.80; mPFS 3.9"
+      },
+      "context": {
+        "location": "Results",
+        "text": "5.4 months, respectively"
+      }
+    },
+    {
+      "id": "p48-voy-excluded-hr",
+      "cohort": "p48-voy-excluded",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, excluding detected PDGFRA D842V",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avapritinib",
+      "referenceGroup": "Regorafenib",
+      "estimate": 1.34,
+      "confidenceInterval": {
+        "lower": 1.06,
+        "upper": 1.69,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "excluding detected PDGFRA D842V",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "When excluding these 13 patients from the ITT population, mPFS was statistically higher with regorafenib (HR, 1.34; 95% CI, 1.06 to 1.69"
+      },
+      "context": {
+        "location": "Results, Efficacy, subgroup P value",
+        "text": "= .012"
+      }
+    },
+    {
+      "id": "p48-voy-excluded-median",
+      "cohort": "p48-voy-excluded",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, excluding detected PDGFRA D842V",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "median": 3.9
+        },
+        {
+          "group": "Regorafenib",
+          "median": 5.6
+        }
+      ],
+      "subgroup": {
+        "definition": "excluding detected PDGFRA D842V",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "When excluding these 13 patients from the ITT population, mPFS was statistically higher with regorafenib (HR, 1.34; 95% CI, 1.06 to 1.69; mPFS 3.9"
+      },
+      "context": {
+        "location": "Results",
+        "text": "5.6 months, respectively"
+      }
+    },
+    {
+      "id": "p48-voy-mut-pfs",
+      "cohort": "p48-voy-mut",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, PDGFRA D842V detected at baseline",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "median": "not-reached",
+          "confidenceInterval": {
+            "lower": 9.7,
+            "upper": "not-reached",
+            "levelPercent": 95
+          },
+          "n": 7
+        },
+        {
+          "group": "Regorafenib",
+          "median": 4.5,
+          "confidenceInterval": {
+            "lower": 1.7,
+            "upper": "not-reached",
+            "levelPercent": 95
+          },
+          "n": 6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.035,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "PDGFRA D842V detected at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "nAnalysed": 13,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "Among patients with PDGFRA D842V–mutant GIST (n = 13), mPFS was significantly higher for the seven treated with avapritinib (not reached [NR]; 95% CI, 9.7 to NR) compared with the six treated with regorafenib (4.5 months; 95% CI, 1.7 to NR"
+      },
+      "context": {
+        "location": "Results, Efficacy, subgroup P value",
+        "text": "= .035"
+      }
+    },
+    {
+      "id": "p48-voy-orr",
+      "cohort": "gist-voyager",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Best response by central radiology",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 17.1,
+          "confidenceInterval": {
+            "lower": 12.5,
+            "upper": 22.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 7.2,
+          "confidenceInterval": {
+            "lower": 4.3,
+            "upper": 11.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "In the ITT population, ORR was significantly higher for avapritinib (17.1%; 95% CI, 12.5 to 22.5; all PR) compared with regorafenib (7.2%; 95% CI, 4.3 to 11.3; all PR"
+      },
+      "context": {
+        "location": "Results, Efficacy, P less than this bound for overall response",
+        "text": ".001"
+      }
+    },
+    {
+      "id": "p48-voy-dor",
+      "cohort": "p48-voy-responders",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, responders",
+      "endpoint": "Duration of response",
+      "endpointType": "surrogate",
+      "groupBasis": "observed-outcome",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "median": 7.6,
+          "confidenceInterval": {
+            "lower": 5.6,
+            "upper": "not-reached",
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Regorafenib",
+          "median": 9.4,
+          "confidenceInterval": {
+            "lower": 7.4,
+            "upper": "not-reached",
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results",
+        "text": "The median DOR was 7.6 months (95% CI, 5.6 to NR) for avapritinib and 9.4 months (95% CI, 7.4 to NR) for regorafenib."
+      }
+    },
+    {
+      "id": "p48-voy-sd",
+      "cohort": "gist-voyager",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors",
+      "endpoint": "Best response showing stable disease",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Best response by central radiology",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 47.1
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 67.4
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results",
+        "text": "In the ITT population, 47.1% of patients had SD and 27.9% had progressive disease (PD) as best response with avapritinib, compared with regorafenib with which 67.4% of patients had SD and 20.8% had PD as best response."
+      }
+    },
+    {
+      "id": "p48-voy-pd",
+      "cohort": "gist-voyager",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors",
+      "endpoint": "Best response showing progressive disease",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Best response by central radiology",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 27.9
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 20.8
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results",
+        "text": "In the ITT population, 47.1% of patients had SD and 27.9% had progressive disease (PD) as best response with avapritinib, compared with regorafenib with which 67.4% of patients had SD and 20.8% had PD as best response."
+      }
+    },
+    {
+      "id": "p48-voy-dcr",
+      "cohort": "gist-voyager",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors",
+      "endpoint": "Disease control",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Complete or partial response or stable disease lasting at least 16 weeks",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 41.7,
+          "confidenceInterval": {
+            "lower": 35.4,
+            "upper": 48.2,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 46.2,
+          "confidenceInterval": {
+            "lower": 39.7,
+            "upper": 52.8,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "The DCR was 41.7% (95% CI, 35.4 to 48.2) for avapritinib and 46.2% (95% CI, 39.7 to 52.8) for regorafenib"
+      },
+      "context": {
+        "location": "Patients and methods, Outcomes",
+        "text": "other secondary end points included safety, disease control rate (DCR; rate of complete responses and partial responses [PRs] or stable disease [SD] lasting ≥ 16 weeks), and duration of response (DOR) by central radiology per mRECIST v1.1."
+      }
+    },
+    {
+      "id": "p48-voy-excluded-dcr",
+      "cohort": "p48-voy-excluded",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors excluding detected PDGFRA D842V",
+      "endpoint": "Disease control",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Complete or partial response or stable disease lasting at least 16 weeks",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 39.9,
+          "confidenceInterval": {
+            "lower": 33.6,
+            "upper": 46.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 46.5,
+          "confidenceInterval": {
+            "lower": 39.9,
+            "upper": 53.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Excluding patients with detected PDGFRA D842V",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "Similarly, the DCR was 39.9% (95% CI, 33.6 to 46.5) for avapritinib and 46.5% (95% CI, 39.9 to 53.2) with regorafenib when patients with PDGFRA D842V–mutant GIST were excluded"
+      },
+      "context": {
+        "location": "Patients and methods, Outcomes",
+        "text": "other secondary end points included safety, disease control rate (DCR; rate of complete responses and partial responses [PRs] or stable disease [SD] lasting ≥ 16 weeks), and duration of response (DOR) by central radiology per mRECIST v1.1."
+      }
+    },
+    {
+      "id": "p48-voy-mut-dcr",
+      "cohort": "p48-voy-mut",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, PDGFRA D842V detected at baseline",
+      "endpoint": "Disease control",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Complete or partial response or stable disease lasting at least 16 weeks",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 100,
+          "confidenceInterval": {
+            "lower": 59,
+            "upper": 100,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 33.3,
+          "confidenceInterval": {
+            "lower": 4.3,
+            "upper": 77.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "PDGFRA D842V detected at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Efficacy",
+        "text": "Among seven patients with PDGFRA D842V–mutant GIST treated with avapritinib, the ORR was 42.9% (95% CI, 9.9 to 81.6; all PR), 57.1% had SD, no patient had PD, and the DCR was 100.0% (95% CI, 59.0 to 100.0). By contrast, none of the six patients with PDGFRA D842V–mutant GIST treated with regorafenib had a radiologic response, 50.0% had SD, 16.7% had PD, and the DCR was 33.3% (95% CI, 4.3 to 77.7"
+      },
+      "context": {
+        "location": "Patients and methods, Outcomes",
+        "text": "other secondary end points included safety, disease control rate (DCR; rate of complete responses and partial responses [PRs] or stable disease [SD] lasting ≥ 16 weeks), and duration of response (DOR) by central radiology per mRECIST v1.1."
+      }
+    },
+    {
+      "id": "p48-voy-mut-orr",
+      "cohort": "p48-voy-mut",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, PDGFRA D842V detected at baseline",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Best response by central radiology",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 42.9,
+          "confidenceInterval": {
+            "lower": 9.9,
+            "upper": 81.6,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 0
+        }
+      ],
+      "subgroup": {
+        "definition": "PDGFRA D842V detected at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results",
+        "text": "Among seven patients with PDGFRA D842V–mutant GIST treated with avapritinib, the ORR was 42.9% (95% CI, 9.9 to 81.6; all PR), 57.1% had SD, no patient had PD, and the DCR was 100.0% (95% CI, 59.0 to 100.0). By contrast, none of the six patients with PDGFRA D842V–mutant GIST treated with regorafenib had a radiologic response, 50.0% had SD, 16.7% had PD, and the DCR was 33.3% (95% CI, 4.3 to 77.7"
+      }
+    },
+    {
+      "id": "p48-voy-pfs-cross",
+      "cohort": "p48-voy-cross",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, crossed over from regorafenib to avapritinib",
+      "endpoint": "Progression-free survival after crossover",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "median": 2.6,
+          "confidenceInterval": {
+            "lower": 1.84,
+            "upper": 3.71,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "post-hoc",
+      "nAnalysed": 99,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results",
+        "text": "For patients who crossed over from regorafenib to avapritinib (n = 99), mPFS by investigator assessment was 2.6 months (Data Supplement, online only; 95% CI, 1.84 to 3.71) with a 6-month PFS rate of 24.1%."
+      }
+    },
+    {
+      "id": "p48-voy-pfs-cross-6m",
+      "cohort": "p48-voy-cross",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, crossed over from regorafenib to avapritinib",
+      "endpoint": "Progression-free survival after crossover",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 24.1
+        }
+      ],
+      "analysis": "post-hoc",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "nAnalysed": 99,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results",
+        "text": "For patients who crossed over from regorafenib to avapritinib (n = 99), mPFS by investigator assessment was 2.6 months (Data Supplement, online only; 95% CI, 1.84 to 3.71) with a 6-month PFS rate of 24.1%."
+      }
+    },
+    {
+      "id": "p48-voy-orr-cross",
+      "cohort": "p48-voy-cross-treated",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, received avapritinib after crossing over",
+      "endpoint": "Objective response after crossover",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Investigator assessment following crossover",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 10.4,
+          "confidenceInterval": {
+            "lower": 5.1,
+            "upper": 18.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "nAnalysed": 96,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results",
+        "text": "In patients who received ≥ 1 dose of avapritinib after crossing over from regorafenib (n = 96), the ORR on avapritinib by investigator assessment was 10.4% (95% CI, 5.1 to 18.3)"
+      }
+    },
+    {
+      "id": "p48-voy-trae",
+      "cohort": "p48-voy-safety",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, received study treatment",
+      "endpoint": "Treatment-related adverse events of any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation to 30 days after the last dose",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 92.5
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 96.2
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Safety",
+        "text": "In the safety population, incidences of any-grade treatment-related adverse events (TRAEs) were similar between patients receiving avapritinib (92.5%) and regorafenib (96.2%)"
+      },
+      "context": {
+        "location": "Patients and methods, Assessments",
+        "text": "Adverse events (AEs) were evaluated at each visit from the start of study drug administration up to 30 days after the final dose"
+      }
+    },
+    {
+      "id": "p48-voy-stop",
+      "cohort": "p48-voy-safety",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, received study treatment",
+      "endpoint": "Discontinuation due to treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation to 30 days after the last dose",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 8.3
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 5.6
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Safety",
+        "text": "The rate of discontinuation because of TRAEs was 8.3% for avapritinib and 5.6% for regorafenib."
+      },
+      "context": {
+        "location": "Patients and methods, Assessments",
+        "text": "Adverse events (AEs) were evaluated at each visit from the start of study drug administration up to 30 days after the final dose"
+      }
+    },
+    {
+      "id": "p48-voy-serious",
+      "cohort": "p48-voy-safety",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, received study treatment",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation to 30 days after the last dose",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 41.4
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 35.9
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Safety",
+        "text": "AEs that were considered serious (SAEs) occurred in 41.4% of patients treated with avapritinib and 35.9% of patients treated with regorafenib."
+      },
+      "context": {
+        "location": "Patients and methods, Assessments",
+        "text": "Adverse events (AEs) were evaluated at each visit from the start of study drug administration up to 30 days after the final dose"
+      }
+    },
+    {
+      "id": "p48-voy-trsae",
+      "cohort": "p48-voy-safety",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, received study treatment",
+      "endpoint": "Serious treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation to 30 days after the last dose",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 19.7
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 14.5
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Safety",
+        "text": "Treatment-related SAEs occurred in 19.7% of patients treated with avapritinib and in 14.5% of patients treated with regorafenib."
+      },
+      "context": {
+        "location": "Patients and methods, Assessments",
+        "text": "Adverse events (AEs) were evaluated at each visit from the start of study drug administration up to 30 days after the final dose"
+      }
+    },
+    {
+      "id": "p48-voy-cognitive",
+      "cohort": "p48-voy-safety",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, received study treatment",
+      "endpoint": "Cognitive effects of any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation to 30 days after the last dose",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 25.9
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 3.8
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Safety",
+        "text": "Cognitive effects of any grade occurred in 25.9% of patients treated with avapritinib and in 3.8% of patients treated with regorafenib."
+      },
+      "context": {
+        "location": "Patients and methods, Assessments",
+        "text": "Adverse events (AEs) were evaluated at each visit from the start of study drug administration up to 30 days after the final dose"
+      }
+    },
+    {
+      "id": "p48-voy-severe-cognitive",
+      "cohort": "p48-voy-safety",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, received study treatment",
+      "endpoint": "Grade 3 or higher cognitive effects",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation to 30 days after the last dose",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 1.3,
+          "numerator": 3
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 1.7,
+          "numerator": 4
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Safety",
+        "text": "Grade ≥ 3 cognitive effects occurred in three (1.3%) patients treated with avapritinib, all of whom had cognitive disorder, and four (1.7%) patients treated with regorafenib"
+      },
+      "context": {
+        "location": "Patients and methods, Assessments",
+        "text": "Adverse events (AEs) were evaluated at each visit from the start of study drug administration up to 30 days after the final dose"
+      }
+    },
+    {
+      "id": "p48-voy-bleeding",
+      "cohort": "p48-voy-safety",
+      "population": "Unresectable or metastatic gastrointestinal stromal tumour after imatinib and one or two other kinase inhibitors, received study treatment",
+      "endpoint": "Intracranial bleeding of any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation to 30 days after the last dose",
+      "groups": [
+        {
+          "group": "Avapritinib",
+          "percent": 1.3,
+          "numerator": 3
+        },
+        {
+          "group": "Regorafenib",
+          "percent": 0
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478403/",
+        "location": "Results, Safety",
+        "text": "ICB events of any grade occurred in 3 (1.3%) patients receiving avapritinib."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "No patients in the regorafenib arm experienced ICB events"
+      }
+    }
+  ],
+  "39537919": [
+    {
+      "id": "p48-gd-wait",
+      "cohort": "p48-gd",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy treated on protocol",
+      "endpoint": "Time to initial intravenous infusion",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "registration",
+      "unit": "days",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "median": 22.9,
+          "range": {
+            "lower": 15,
+            "upper": 38
+          }
+        }
+      ],
+      "estimator": "observed",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Cell manufacture and characterization",
+        "text": "The median time from enrolment to IV GD2-CART infusion was 22.9 days (range 15–38 days)."
+      },
+      "context": {
+        "location": "Treatment received and toxicity",
+        "text": "Of 11 patients who received one IV GD2-CART infusion on study, 9 experienced clinical benefit, imaging benefit on MRI or both and received additional ICV infusions"
+      }
+    },
+    {
+      "id": "p48-gd-icv",
+      "cohort": "p48-gd",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy treated on protocol",
+      "endpoint": "Intracerebroventricular treatment after initial benefit",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Following the initial intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "numerator": 9,
+          "denominator": 11
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Treatment received and toxicity",
+        "text": "Of 11 patients who received one IV GD2-CART infusion on study, 9 experienced clinical benefit, imaging benefit on MRI or both and received additional ICV infusions"
+      }
+    },
+    {
+      "id": "p48-gd-os",
+      "cohort": "p48-gd",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy treated on protocol",
+      "endpoint": "Overall survival from diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "median": 20.6
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "note": "Two patients with pontine tumours were alive at the December 2023 cutoff."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Response",
+        "text": "Median overall survival for patients treated on arm A was 20.6 months from diagnosis, with two patients with DIPG alive and followed subsequent to data cut-off (patient no. 007, length of follow-up 33 months; and patient no. 010, length of follow-up 30 months). For patients with DIPG, median overall survival was 17.6 months and for sDMG was 31.96 months"
+      },
+      "context": {
+        "location": "Demographics",
+        "text": "Enrolment began in June 2020 and the data cut-off was 1 December 2023."
+      }
+    },
+    {
+      "id": "p48-gd-os-pontine",
+      "cohort": "p48-gd-pontine",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, patients with pontine tumours",
+      "endpoint": "Overall survival from diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "median": 17.6
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "note": "Two patients with pontine tumours were alive at the December 2023 cutoff."
+      },
+      "subgroup": {
+        "definition": "patients with pontine tumours",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Response",
+        "text": "Median overall survival for patients treated on arm A was 20.6 months from diagnosis, with two patients with DIPG alive and followed subsequent to data cut-off (patient no. 007, length of follow-up 33 months; and patient no. 010, length of follow-up 30 months). For patients with DIPG, median overall survival was 17.6 months and for sDMG was 31.96 months"
+      },
+      "context": {
+        "location": "Demographics",
+        "text": "Enrolment began in June 2020 and the data cut-off was 1 December 2023."
+      }
+    },
+    {
+      "id": "p48-gd-os-spinal",
+      "cohort": "p48-gd-spinal",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, patients with spinal tumours",
+      "endpoint": "Overall survival from diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "median": 31.96
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "note": "Two patients with pontine tumours were alive at the December 2023 cutoff."
+      },
+      "subgroup": {
+        "definition": "patients with spinal tumours",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Response",
+        "text": "Median overall survival for patients treated on arm A was 20.6 months from diagnosis, with two patients with DIPG alive and followed subsequent to data cut-off (patient no. 007, length of follow-up 33 months; and patient no. 010, length of follow-up 30 months). For patients with DIPG, median overall survival was 17.6 months and for sDMG was 31.96 months"
+      },
+      "context": {
+        "location": "Demographics",
+        "text": "Enrolment began in June 2020 and the data cut-off was 1 December 2023."
+      }
+    },
+    {
+      "id": "p48-gd-tian",
+      "cohort": "p48-gd",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy treated on protocol",
+      "endpoint": "Tumour inflammation-associated neurotoxicity after intravenous infusion",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After the intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 91
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Treatment received and toxicity",
+        "text": "We observed TIAN in 91% of patients following IV infusion and in 100% of patients following the first ICV infusion"
+      }
+    },
+    {
+      "id": "p48-gd-tian-icv",
+      "cohort": "p48-gd-icv",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy selected for further intracerebroventricular infusions",
+      "endpoint": "Tumour inflammation-associated neurotoxicity after first ventricular infusion",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Following the first ventricular infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 100
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Treatment received and toxicity",
+        "text": "We observed TIAN in 91% of patients following IV infusion and in 100% of patients following the first ICV infusion"
+      },
+      "context": {
+        "location": "Treatment received and toxicity",
+        "text": "Of 11 patients who received one IV GD2-CART infusion on study, 9 experienced clinical benefit, imaging benefit on MRI or both and received additional ICV infusions"
+      }
+    },
+    {
+      "id": "p48-gd-tian-pontine",
+      "cohort": "p48-gd-pontine",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, pontine tumours",
+      "endpoint": "Tumour inflammation-associated neurotoxicity after intravenous infusion",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After the intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 100,
+          "numerator": 9,
+          "denominator": 9
+        }
+      ],
+      "subgroup": {
+        "definition": "Pontine tumours",
+        "basis": "measured-characteristic"
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Treatment received and toxicity",
+        "text": "Nine of nine (100%) patients with DIPG developed TIAN following IV GD2-CART"
+      }
+    },
+    {
+      "id": "p48-gd-bleeding",
+      "cohort": "p48-gd",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy treated on protocol",
+      "endpoint": "Grade 5 intratumoural haemorrhage",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During study follow-up",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "numerator": 1,
+          "denominator": 11
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Discussion, intratumoural haemorrhage",
+        "text": "the rate of intratumoural haemorrhage observed in this cohort (1 of 11)"
+      },
+      "context": {
+        "location": "Treatment received and toxicity",
+        "text": "one patient (no. 003) experienced a grade 5 intratumoural haemorrhage"
+      }
+    },
+    {
+      "id": "p48-gd-crs-dl1",
+      "cohort": "p48-gd-dl1",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, intravenous dose level one",
+      "endpoint": "Cytokine release syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After the intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 100,
+          "numerator": 3,
+          "denominator": 3
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "lower intravenous dose",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Table 2, CRS, IV DL1",
+        "text": "3 (100%)",
+        "tableHeader": "IV DL1"
+      },
+      "context": {
+        "location": "Treatment received and toxicity",
+        "text": "Following IV GD2-CART, all patients experienced CRS, with one of three patients on DL1 experiencing grade 2 CRS, six of eight patients on DL2 experiencing grade 2 or higher CRS and three patients on DL2 experiencing DLT attributed to grade 4 CRS"
+      }
+    },
+    {
+      "id": "p48-gd-icans-dl1",
+      "cohort": "p48-gd-dl1",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, intravenous dose level one",
+      "endpoint": "Immune effector cell-associated neurotoxicity syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After the intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 33.3,
+          "numerator": 1,
+          "denominator": 3
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "lower intravenous dose",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Table 2, ICANS, IV DL1",
+        "text": "1 (33.3%)",
+        "tableHeader": "IV DL1"
+      },
+      "context": {
+        "location": "Treatment received and toxicity",
+        "text": "Following IV GD2-CART, we observed ICANS in one of three patients at DL1 (grade 2) and in four of eight patients at DL2"
+      }
+    },
+    {
+      "id": "p48-gd-tian-dl1",
+      "cohort": "p48-gd-dl1",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, intravenous dose level one",
+      "endpoint": "Tumour inflammation-associated neurotoxicity",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After the intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 100,
+          "numerator": 3
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "lower intravenous dose",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Table 2, TIAN, IV DL1",
+        "text": "3 (100%)",
+        "tableHeader": "IV DL1"
+      },
+      "context": {
+        "location": "Treatment received and toxicity",
+        "text": "We observed TIAN in 91% of patients following IV infusion and in 100% of patients following the first ICV infusion"
+      }
+    },
+    {
+      "id": "p48-gd-crs-grade3-dl1",
+      "cohort": "p48-gd-dl1",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, intravenous dose level one",
+      "endpoint": "Grade 3 cytokine release syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After the intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 0,
+          "numerator": 0
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "lower intravenous dose",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Table 2, CRS, grade 3, IV DL1",
+        "text": "0 (0%)",
+        "tableHeader": "IV DL1"
+      },
+      "context": {
+        "location": "Table 2, CRS row label",
+        "text": "Grade 3"
+      }
+    },
+    {
+      "id": "p48-gd-crs-grade4-dl1",
+      "cohort": "p48-gd-dl1",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, intravenous dose level one",
+      "endpoint": "Grade 4 cytokine release syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After the intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 3
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "lower intravenous dose",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Table 2, CRS, grade 4, IV DL1",
+        "text": "0 (0%)",
+        "tableHeader": "IV DL1"
+      },
+      "context": {
+        "location": "Treatment received and toxicity",
+        "text": "Following IV GD2-CART, all patients experienced CRS, with one of three patients on DL1 experiencing grade 2 CRS, six of eight patients on DL2 experiencing grade 2 or higher CRS and three patients on DL2 experiencing DLT attributed to grade 4 CRS"
+      }
+    },
+    {
+      "id": "p48-gd-crs-dl2",
+      "cohort": "p48-gd-dl2",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, intravenous dose level two",
+      "endpoint": "Cytokine release syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After the intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 100,
+          "numerator": 8,
+          "denominator": 8
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "higher intravenous dose",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Table 2, CRS, IV DL2",
+        "text": "8 (100%)",
+        "tableHeader": "IV DL2"
+      },
+      "context": {
+        "location": "Treatment received and toxicity",
+        "text": "Following IV GD2-CART, all patients experienced CRS, with one of three patients on DL1 experiencing grade 2 CRS, six of eight patients on DL2 experiencing grade 2 or higher CRS and three patients on DL2 experiencing DLT attributed to grade 4 CRS"
+      }
+    },
+    {
+      "id": "p48-gd-icans-dl2",
+      "cohort": "p48-gd-dl2",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, intravenous dose level two",
+      "endpoint": "Immune effector cell-associated neurotoxicity syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After the intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 50,
+          "numerator": 4,
+          "denominator": 8
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "higher intravenous dose",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Table 2, ICANS, IV DL2",
+        "text": "4 (50%)",
+        "tableHeader": "IV DL2"
+      },
+      "context": {
+        "location": "Treatment received and toxicity",
+        "text": "Following IV GD2-CART, we observed ICANS in one of three patients at DL1 (grade 2) and in four of eight patients at DL2"
+      }
+    },
+    {
+      "id": "p48-gd-tian-dl2",
+      "cohort": "p48-gd-dl2",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, intravenous dose level two",
+      "endpoint": "Tumour inflammation-associated neurotoxicity",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After the intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 87.5,
+          "numerator": 7
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "higher intravenous dose",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Table 2, TIAN, IV DL2",
+        "text": "7 (87.5%)",
+        "tableHeader": "IV DL2"
+      },
+      "context": {
+        "location": "Treatment received and toxicity",
+        "text": "We observed TIAN in 91% of patients following IV infusion and in 100% of patients following the first ICV infusion"
+      }
+    },
+    {
+      "id": "p48-gd-crs-grade3-dl2",
+      "cohort": "p48-gd-dl2",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, intravenous dose level two",
+      "endpoint": "Grade 3 cytokine release syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After the intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 12.5,
+          "numerator": 1
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "higher intravenous dose",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Table 2, CRS, grade 3, IV DL2",
+        "text": "1 (12.5%)",
+        "tableHeader": "IV DL2"
+      },
+      "context": {
+        "location": "Table 2, CRS row label",
+        "text": "Grade 3"
+      }
+    },
+    {
+      "id": "p48-gd-crs-grade4-dl2",
+      "cohort": "p48-gd-dl2",
+      "population": "Arm A, H3K27M-mutant pontine or spinal diffuse midline glioma after radiotherapy, intravenous dose level two",
+      "endpoint": "Dose-limiting grade 4 cytokine release syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After the intravenous infusion",
+      "groups": [
+        {
+          "group": "GD2 CAR T cells",
+          "percent": 37.5,
+          "numerator": 3,
+          "denominator": 8
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "higher intravenous dose",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Table 2, CRS, grade 4, IV DL2",
+        "text": "3 (37.5%)",
+        "tableHeader": "IV DL2"
+      },
+      "context": {
+        "location": "Treatment received and toxicity",
+        "text": "Following IV GD2-CART, all patients experienced CRS, with one of three patients on DL1 experiencing grade 2 CRS, six of eight patients on DL2 experiencing grade 2 or higher CRS and three patients on DL2 experiencing DLT attributed to grade 4 CRS"
+      }
+    },
+    {
+      "id": "p48-gd-cr",
+      "cohort": "p48-gd-cr",
+      "population": "Individual patient with a pontine tumour and an ongoing complete response",
+      "endpoint": "Ongoing complete response at data cutoff",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Time from enrolment to assessment of ongoing complete response",
+      "measureUnit": "months",
+      "timeOrigin": "registration",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Patient with ongoing complete response",
+          "summary": {
+            "statistic": "observed",
+            "value": 30
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11735388/",
+        "location": "Response",
+        "text": "demonstrated a continuing reduction in tumour volume to the point of complete response within months following the first GD2-CAR T cell infusion. This complete response was sustained at 30 months following enrolment, the time of data cut-off, and is ongoing"
+      }
+    }
+  ],
+  "39775044": [
+    {
+      "id": "p48-bc-os-enrolled",
+      "cohort": "p48-bc",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy enrolled",
+      "endpoint": "Overall survival from enrolment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "registration",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "median": 11.4,
+          "range": {
+            "lower": 2.7,
+            "upper": 48.8
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "note": "Survivors were followed to last contact before the November 2024 cutoff."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Clinical outcomes",
+        "text": "the median survival from the time of study enrollment was 11.4 months (range: 2.7–48.8 months)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Therefore, while we calculated the median survival from initial diagnosis, we also evaluated the survival from study enrollment (for all enrolled patients) and from initial CAR T cell infusion (for all treated patients)."
+      }
+    },
+    {
+      "id": "p48-bc-os-enrolled-dx",
+      "cohort": "p48-bc",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy enrolled",
+      "endpoint": "Overall survival from diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "median": 19.5,
+          "range": {
+            "lower": 6.5,
+            "upper": 52.5
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "estimator": "observed",
+      "maturity": {
+        "note": "Survivors were followed to last contact before the November 2024 cutoff."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Clinical outcomes",
+        "text": "the median survival from diagnosis to death (or last contact for survivors) was 19.5 months (range: 6.5–52.5 months"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Therefore, while we calculated the median survival from initial diagnosis, we also evaluated the survival from study enrollment (for all enrolled patients) and from initial CAR T cell infusion (for all treated patients)."
+      }
+    },
+    {
+      "id": "p48-bc-os-infusion",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Overall survival from first infusion",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "median": 10.7,
+          "range": {
+            "lower": 0.6,
+            "upper": 45.8
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "note": "Survivors were followed to last contact before the November 2024 cutoff."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Clinical outcomes",
+        "text": "the median survival from their initial CAR T cell infusion was 10.7 months (range: 0.6–45.8 months"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Therefore, while we calculated the median survival from initial diagnosis, we also evaluated the survival from study enrollment (for all enrolled patients) and from initial CAR T cell infusion (for all treated patients)."
+      }
+    },
+    {
+      "id": "p48-bc-os-treated-dx",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Overall survival from diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "median": 19.8,
+          "range": {
+            "lower": 6.5,
+            "upper": 52.5
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "estimator": "observed",
+      "maturity": {
+        "note": "Survivors were followed to last contact before the November 2024 cutoff."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Clinical outcomes",
+        "text": "the median time from diagnosis to death (or last contact for survivors) was 19.8 months with 3 patients still alive 44.6, 45.6 and 52.5 months from diagnosis (range: 6.5–52.5 months"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Therefore, while we calculated the median survival from initial diagnosis, we also evaluated the survival from study enrollment (for all enrolled patients) and from initial CAR T cell infusion (for all treated patients)."
+      }
+    },
+    {
+      "id": "p48-bc-wait",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Time from enrolment to initial infusion",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "registration",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "median": 1.4,
+          "range": {
+            "lower": 1,
+            "upper": 4.4
+          }
+        }
+      ],
+      "estimator": "observed",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results",
+        "text": "the median interval between enrollment and initial CAR T cell dose was 1.4 months (range: 1.0–4.4 months)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 21 treated patients, 12 (57%) received treatment after at least one tumor progression, while 9 patients (43%) were treated before any tumor progression."
+      }
+    },
+    {
+      "id": "p48-bc-before-wait",
+      "cohort": "p48-bc-before",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated before progression",
+      "endpoint": "Time from diagnosis to first infusion",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "median": 6.6,
+          "range": {
+            "lower": 4.8,
+            "upper": 14.1
+          },
+          "n": 9
+        }
+      ],
+      "subgroup": {
+        "definition": "First infusion before progression",
+        "basis": "measured-characteristic"
+      },
+      "estimator": "observed",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results",
+        "text": "the median time from diagnosis to initial CAR T cell infusion was 6.6 months (range: 4.8–14.1"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 21 treated patients, 12 (57%) received treatment after at least one tumor progression, while 9 patients (43%) were treated before any tumor progression."
+      }
+    },
+    {
+      "id": "p48-bc-before-os-infusion",
+      "cohort": "p48-bc-before",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated before progression",
+      "endpoint": "Overall survival from first infusion",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "median": 13.6,
+          "range": {
+            "lower": 2.8,
+            "upper": 45.8
+          },
+          "n": 9
+        }
+      ],
+      "subgroup": {
+        "definition": "First infusion before progression",
+        "basis": "measured-characteristic"
+      },
+      "analysis": "post-hoc",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Clinical outcomes",
+        "text": "the median survival following their initial CAR T cell infusion was 13.6 months (range: 2.8–45.8 months"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 21 treated patients, 12 (57%) received treatment after at least one tumor progression, while 9 patients (43%) were treated before any tumor progression."
+      }
+    },
+    {
+      "id": "p48-bc-before-os-dx",
+      "cohort": "p48-bc-before",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated before progression",
+      "endpoint": "Overall survival from diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "median": 19.5,
+          "range": {
+            "lower": 7.6,
+            "upper": 52.5
+          },
+          "n": 9
+        }
+      ],
+      "subgroup": {
+        "definition": "First infusion before progression",
+        "basis": "measured-characteristic"
+      },
+      "analysis": "post-hoc",
+      "estimator": "observed",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Clinical outcomes",
+        "text": "the median time from diagnosis to death (or last contact for survivors) was 19.5 months (range: 7.6–52.5 months)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 21 treated patients, 12 (57%) received treatment after at least one tumor progression, while 9 patients (43%) were treated before any tumor progression."
+      }
+    },
+    {
+      "id": "p48-bc-after-wait",
+      "cohort": "p48-bc-after",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated after progression",
+      "endpoint": "Time from diagnosis to first infusion",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "median": 10.3,
+          "range": {
+            "lower": 4.5,
+            "upper": 24.6
+          },
+          "n": 12
+        }
+      ],
+      "subgroup": {
+        "definition": "First infusion after progression",
+        "basis": "measured-characteristic"
+      },
+      "estimator": "observed",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results",
+        "text": "the median time from initial diagnosis to initial CAR T cell infusion was 10.3 months (range: 4.5–24.6 months"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 21 treated patients, 12 (57%) received treatment after at least one tumor progression, while 9 patients (43%) were treated before any tumor progression."
+      }
+    },
+    {
+      "id": "p48-bc-after-os-infusion",
+      "cohort": "p48-bc-after",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated after progression",
+      "endpoint": "Overall survival from first infusion",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "median": 9.4,
+          "range": {
+            "lower": 0.6,
+            "upper": 16.9
+          },
+          "n": 12
+        }
+      ],
+      "subgroup": {
+        "definition": "First infusion after progression",
+        "basis": "measured-characteristic"
+      },
+      "analysis": "post-hoc",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Clinical outcomes",
+        "text": "the median survival following their initial CAR T cell infusion was 9.4 months (range: 0.6–16.9 months"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 21 treated patients, 12 (57%) received treatment after at least one tumor progression, while 9 patients (43%) were treated before any tumor progression."
+      }
+    },
+    {
+      "id": "p48-bc-after-os-dx",
+      "cohort": "p48-bc-after",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated after progression",
+      "endpoint": "Overall survival from diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "median": 20.1,
+          "range": {
+            "lower": 6.5,
+            "upper": 36.2
+          },
+          "n": 12
+        }
+      ],
+      "subgroup": {
+        "definition": "First infusion after progression",
+        "basis": "measured-characteristic"
+      },
+      "analysis": "post-hoc",
+      "estimator": "observed",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Clinical outcomes",
+        "text": "the median survival from diagnosis was 20.1 months (range: 6.5–36.2 months)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 21 treated patients, 12 (57%) received treatment after at least one tumor progression, while 9 patients (43%) were treated before any tumor progression."
+      }
+    },
+    {
+      "id": "p48-bc-pr",
+      "cohort": "p48-bc-mri",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy evaluable by MRI",
+      "endpoint": "Best MRI response showing partial response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Best on-study MRI response",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 1,
+          "denominator": 18,
+          "percent": 6
+        }
+      ],
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results",
+        "text": "A total of 18 patients received sufficient CAR T cell infusions to be evaluable for neuroimaging assessment. The best individual neuroimaging responses on MRI were 1 partial response (PR; 6%), 15 stable disease (SD; 83%) and 2 PD (11%)."
+      }
+    },
+    {
+      "id": "p48-bc-stable",
+      "cohort": "p48-bc-mri",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy evaluable by MRI",
+      "endpoint": "Best MRI response showing stable disease",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Best on-study MRI response",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 15,
+          "denominator": 18,
+          "percent": 83
+        }
+      ],
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results",
+        "text": "A total of 18 patients received sufficient CAR T cell infusions to be evaluable for neuroimaging assessment. The best individual neuroimaging responses on MRI were 1 partial response (PR; 6%), 15 stable disease (SD; 83%) and 2 PD (11%)."
+      }
+    },
+    {
+      "id": "p48-bc-progression",
+      "cohort": "p48-bc-mri",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy evaluable by MRI",
+      "endpoint": "Best MRI response showing progressive disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Best on-study MRI response",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 2,
+          "denominator": 18,
+          "percent": 11
+        }
+      ],
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results",
+        "text": "A total of 18 patients received sufficient CAR T cell infusions to be evaluable for neuroimaging assessment. The best individual neuroimaging responses on MRI were 1 partial response (PR; 6%), 15 stable disease (SD; 83%) and 2 PD (11%)."
+      }
+    },
+    {
+      "id": "p48-bc-prior-control",
+      "cohort": "p48-bc-mri-prior",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy with previous progression and evaluable MRI",
+      "endpoint": "Stable disease or partial response on MRI",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Best on-study MRI response",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "percent": 88.9
+        }
+      ],
+      "subgroup": {
+        "definition": "Progression before first infusion",
+        "basis": "measured-characteristic"
+      },
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results",
+        "text": "Of patients evaluable for disease response who had progressed prior to treatment, 88.9% recorded a best neuroimaging response of SD or PR after initiating protocol therapy."
+      }
+    },
+    {
+      "id": "p48-bc-headache",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Possibly, probably or definitely treatment-related headache",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 17,
+          "denominator": 21,
+          "percent": 81
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Safety",
+        "text": "The most frequent AEs that were possibly, probably or definitely attributable to CAR T therapy were headache (17 patients, 81%), nausea or vomiting (17 patients, 81%), fatigue (13 patients, 62%) and fever (12 patients, 57%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 21 treated patients, 12 (57%) received treatment after at least one tumor progression, while 9 patients (43%) were treated before any tumor progression."
+      }
+    },
+    {
+      "id": "p48-bc-nausea",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Possibly, probably or definitely treatment-related nausea or vomiting",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 17,
+          "denominator": 21,
+          "percent": 81
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Safety",
+        "text": "The most frequent AEs that were possibly, probably or definitely attributable to CAR T therapy were headache (17 patients, 81%), nausea or vomiting (17 patients, 81%), fatigue (13 patients, 62%) and fever (12 patients, 57%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 21 treated patients, 12 (57%) received treatment after at least one tumor progression, while 9 patients (43%) were treated before any tumor progression."
+      }
+    },
+    {
+      "id": "p48-bc-fatigue",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Possibly, probably or definitely treatment-related fatigue",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 13,
+          "denominator": 21,
+          "percent": 62
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Safety",
+        "text": "The most frequent AEs that were possibly, probably or definitely attributable to CAR T therapy were headache (17 patients, 81%), nausea or vomiting (17 patients, 81%), fatigue (13 patients, 62%) and fever (12 patients, 57%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 21 treated patients, 12 (57%) received treatment after at least one tumor progression, while 9 patients (43%) were treated before any tumor progression."
+      }
+    },
+    {
+      "id": "p48-bc-fever",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Possibly, probably or definitely treatment-related fever",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 12,
+          "denominator": 21,
+          "percent": 57
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Safety",
+        "text": "The most frequent AEs that were possibly, probably or definitely attributable to CAR T therapy were headache (17 patients, 81%), nausea or vomiting (17 patients, 81%), fatigue (13 patients, 62%) and fever (12 patients, 57%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 21 treated patients, 12 (57%) received treatment after at least one tumor progression, while 9 patients (43%) were treated before any tumor progression."
+      }
+    },
+    {
+      "id": "p48-bc-grade-headache",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Grade 3 headache",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 2,
+          "percent": 10
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Table 2, Headache, grade 3",
+        "text": "2 (10)",
+        "tableHeader": "Grade 3"
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Most events were grade 1 or 2 with few patients experiencing grade 3 toxicities."
+      }
+    },
+    {
+      "id": "p48-bc-grade-ataxia",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Grade 3 ataxia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 1,
+          "percent": 5
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Table 2, Ataxia, grade 3",
+        "text": "1 (5)",
+        "tableHeader": "Grade 3"
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Most events were grade 1 or 2 with few patients experiencing grade 3 toxicities."
+      }
+    },
+    {
+      "id": "p48-bc-grade-hydrocephalus",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Grade 3 hydrocephalus",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 1,
+          "percent": 5
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Table 2, Hydrocephalus, grade 3",
+        "text": "1 (5)",
+        "tableHeader": "Grade 3"
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Most events were grade 1 or 2 with few patients experiencing grade 3 toxicities."
+      }
+    },
+    {
+      "id": "p48-bc-grade-weakness",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Grade 3 unilateral muscle weakness",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 2,
+          "percent": 10
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Table 2, Unilateral muscle weakness, grade 3",
+        "text": "2 (10)",
+        "tableHeader": "Grade 3"
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Most events were grade 1 or 2 with few patients experiencing grade 3 toxicities."
+      }
+    },
+    {
+      "id": "p48-bc-grade-nausea",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Grade 3 nausea",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 1,
+          "percent": 5
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Table 2, Nausea, grade 3",
+        "text": "1 (5)",
+        "tableHeader": "Grade 3"
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Most events were grade 1 or 2 with few patients experiencing grade 3 toxicities."
+      }
+    },
+    {
+      "id": "p48-bc-grade-vomiting",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Grade 3 vomiting",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 1,
+          "percent": 5
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Table 2, Vomiting, grade 3",
+        "text": "1 (5)",
+        "tableHeader": "Grade 3"
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Most events were grade 1 or 2 with few patients experiencing grade 3 toxicities."
+      }
+    },
+    {
+      "id": "p48-bc-grade-haemorrhage",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Grade 4 intratumoural haemorrhage",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 1,
+          "percent": 5
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Table 2, Tumor hemorrhage, grade 4",
+        "text": "1 (5)",
+        "tableHeader": "Grade 4"
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "The sole DLT was an intratumoral hemorrhage (grade 4) occurring in a 3 year old with PD between enrollment and initial infusion."
+      }
+    },
+    {
+      "id": "p48-bc-grade-fever",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Grade 3 fever",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 1,
+          "percent": 5
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Table 2, Fever, grade 3",
+        "text": "1 (5)",
+        "tableHeader": "Grade 3"
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Most events were grade 1 or 2 with few patients experiencing grade 3 toxicities."
+      }
+    },
+    {
+      "id": "p48-bc-grade-neck",
+      "cohort": "p48-bc-treated",
+      "population": "BrainChild-03 arm C, diffuse intrinsic pontine glioma after radiotherapy treated",
+      "endpoint": "Grade 3 neck pain",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "After at least one intracerebroventricular infusion",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells",
+          "numerator": 1,
+          "percent": 5
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Table 2, Neck pain, grade 3",
+        "text": "1 (5)",
+        "tableHeader": "Grade 3"
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Most events were grade 1 or 2 with few patients experiencing grade 3 toxicities."
+      }
+    },
+    {
+      "id": "p48-bc-dlt",
+      "cohort": "p48-bc-dr2",
+      "population": "BrainChild-03 arm C, patients evaluable for dose-limiting toxicity on the second dose regimen",
+      "endpoint": "Dose-limiting intratumoural haemorrhage",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Dose-limiting toxicity observation period",
+      "groups": [
+        {
+          "group": "B7-H3 CAR T cells, second dose regimen",
+          "numerator": 1,
+          "denominator": 6
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922736/",
+        "location": "Results, Treatment",
+        "text": "DR2 expanded to six patients owing to a DLT (intratumoral hemorrhage)"
+      },
+      "context": {
+        "location": "Table 2, Tumor hemorrhage, grade 4",
+        "text": "1 (5)"
+      }
+    }
+  ],
+  "42032072": [
+    {
+      "id": "p48-bio-biopsy",
+      "cohort": "p48-bio-historical",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE",
+      "endpoint": "Overall survival from biopsy",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "sample-collection",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "BIOMEDE treatment groups combined",
+          "median": 11.1,
+          "confidenceInterval": {
+            "lower": 9.7,
+            "upper": 11.7,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Historical controls",
+          "median": 10.8,
+          "confidenceInterval": {
+            "lower": 9.5,
+            "upper": 13,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 5.3,
+        "unit": "years"
+      },
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "With a median follow-up of 5.3 years, median OS since the biopsy was 11.1 months (95% CI: 9.7−11.7) in the trial compared to 10.8 months in the control cohort (95% CI: 9.5−13.0)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "No difference was observed for any of the treatment arms compared to the historical control"
+      },
+      "endpointDefinition": "Time from biopsy to death, with historical controls"
+    },
+    {
+      "id": "p48-bio-erlotinib-biopsy",
+      "cohort": "p48-bio-erlotinib",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE assigned to erlotinib with radiotherapy",
+      "endpoint": "Overall survival from biopsy",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "sample-collection",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Erlotinib with radiotherapy",
+          "median": 9.7,
+          "confidenceInterval": {
+            "lower": 7.8,
+            "upper": 14.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 5.3,
+        "unit": "years"
+      },
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "No difference was observed for any of the treatment arms compared to the historical control, with median OS of 9.7 months (95% CI: 7.8−14.6), 9.9 months (95% CI: 8.8−11.2) and 11.9 months (95% CI: 10.7−14.2) for patients treated with erlotinib, dasatinib and everolimus, respectively"
+      },
+      "context": {
+        "location": "Results",
+        "text": "With a median follow-up of 5.3 years, median OS since the biopsy was 11.1 months (95% CI: 9.7−11.7) in the trial compared to 10.8 months in the control cohort (95% CI: 9.5−13.0)."
+      }
+    },
+    {
+      "id": "p48-bio-erlotinib-diagnosis",
+      "cohort": "p48-bio-erlotinib",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE assigned to erlotinib with radiotherapy",
+      "endpoint": "Overall survival from radiological diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Erlotinib with radiotherapy",
+          "median": 10.3,
+          "confidenceInterval": {
+            "lower": 8,
+            "upper": 14.8,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "To allow comparison of survival with studies not mandating the biopsy as a diagnostic procedure, median OS after radiological diagnosis was measured: 10.3 months (95% CI: 8–14.8), 10.5 months (95% CI: 9.5–11.5) and 12.1 months (95% CI: 10.9–14.6) for patients randomized to erlotinib, dasatinib and everolimus, respectively."
+      }
+    },
+    {
+      "id": "p48-bio-erlotinib-stop",
+      "cohort": "p48-bio-erlotinib",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE assigned to erlotinib with radiotherapy",
+      "endpoint": "Treatment discontinuation for toxicity",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Erlotinib with radiotherapy",
+          "percent": 20
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "Treatment was stopped because of toxicity in 20%, 3% and 14% for erlotinib, everolimus and dasatinib, respectively"
+      }
+    },
+    {
+      "id": "p48-bio-dasatinib-biopsy",
+      "cohort": "p48-bio-dasatinib",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE assigned to dasatinib with radiotherapy",
+      "endpoint": "Overall survival from biopsy",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "sample-collection",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Dasatinib with radiotherapy",
+          "median": 9.9,
+          "confidenceInterval": {
+            "lower": 8.8,
+            "upper": 11.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 5.3,
+        "unit": "years"
+      },
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "No difference was observed for any of the treatment arms compared to the historical control, with median OS of 9.7 months (95% CI: 7.8−14.6), 9.9 months (95% CI: 8.8−11.2) and 11.9 months (95% CI: 10.7−14.2) for patients treated with erlotinib, dasatinib and everolimus, respectively"
+      },
+      "context": {
+        "location": "Results",
+        "text": "With a median follow-up of 5.3 years, median OS since the biopsy was 11.1 months (95% CI: 9.7−11.7) in the trial compared to 10.8 months in the control cohort (95% CI: 9.5−13.0)."
+      }
+    },
+    {
+      "id": "p48-bio-dasatinib-diagnosis",
+      "cohort": "p48-bio-dasatinib",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE assigned to dasatinib with radiotherapy",
+      "endpoint": "Overall survival from radiological diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Dasatinib with radiotherapy",
+          "median": 10.5,
+          "confidenceInterval": {
+            "lower": 9.5,
+            "upper": 11.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "To allow comparison of survival with studies not mandating the biopsy as a diagnostic procedure, median OS after radiological diagnosis was measured: 10.3 months (95% CI: 8–14.8), 10.5 months (95% CI: 9.5–11.5) and 12.1 months (95% CI: 10.9–14.6) for patients randomized to erlotinib, dasatinib and everolimus, respectively."
+      }
+    },
+    {
+      "id": "p48-bio-dasatinib-stop",
+      "cohort": "p48-bio-dasatinib",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE assigned to dasatinib with radiotherapy",
+      "endpoint": "Treatment discontinuation for toxicity",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Dasatinib with radiotherapy",
+          "percent": 14
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "Treatment was stopped because of toxicity in 20%, 3% and 14% for erlotinib, everolimus and dasatinib, respectively"
+      }
+    },
+    {
+      "id": "p48-bio-everolimus-biopsy",
+      "cohort": "p48-bio-everolimus",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE assigned to everolimus with radiotherapy",
+      "endpoint": "Overall survival from biopsy",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "sample-collection",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Everolimus with radiotherapy",
+          "median": 11.9,
+          "confidenceInterval": {
+            "lower": 10.7,
+            "upper": 14.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 5.3,
+        "unit": "years"
+      },
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "No difference was observed for any of the treatment arms compared to the historical control, with median OS of 9.7 months (95% CI: 7.8−14.6), 9.9 months (95% CI: 8.8−11.2) and 11.9 months (95% CI: 10.7−14.2) for patients treated with erlotinib, dasatinib and everolimus, respectively"
+      },
+      "context": {
+        "location": "Results",
+        "text": "With a median follow-up of 5.3 years, median OS since the biopsy was 11.1 months (95% CI: 9.7−11.7) in the trial compared to 10.8 months in the control cohort (95% CI: 9.5−13.0)."
+      }
+    },
+    {
+      "id": "p48-bio-everolimus-diagnosis",
+      "cohort": "p48-bio-everolimus",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE assigned to everolimus with radiotherapy",
+      "endpoint": "Overall survival from radiological diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Everolimus with radiotherapy",
+          "median": 12.1,
+          "confidenceInterval": {
+            "lower": 10.9,
+            "upper": 14.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "To allow comparison of survival with studies not mandating the biopsy as a diagnostic procedure, median OS after radiological diagnosis was measured: 10.3 months (95% CI: 8–14.8), 10.5 months (95% CI: 9.5–11.5) and 12.1 months (95% CI: 10.9–14.6) for patients randomized to erlotinib, dasatinib and everolimus, respectively."
+      }
+    },
+    {
+      "id": "p48-bio-everolimus-stop",
+      "cohort": "p48-bio-everolimus",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE assigned to everolimus with radiotherapy",
+      "endpoint": "Treatment discontinuation for toxicity",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Everolimus with radiotherapy",
+          "percent": 3
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "Treatment was stopped because of toxicity in 20%, 3% and 14% for erlotinib, everolimus and dasatinib, respectively"
+      }
+    },
+    {
+      "id": "p48-bio-pfs",
+      "cohort": "p48-bio",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "comparison-test",
+      "analysis": "secondary",
+      "groups": [
+        "Erlotinib with radiotherapy",
+        "Dasatinib with radiotherapy",
+        "Everolimus with radiotherapy"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.89,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "PFS was not different in the three treatment arms (log-rank test"
+      },
+      "context": {
+        "location": "Results, Survival analysis, log-rank P value",
+        "text": "= 0.89"
+      }
+    },
+    {
+      "id": "p48-bio-stop-test",
+      "cohort": "p48-bio",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE",
+      "endpoint": "Treatment discontinuation for toxicity",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "comparison-test",
+      "analysis": "secondary",
+      "groups": [
+        "Erlotinib with radiotherapy",
+        "Dasatinib with radiotherapy",
+        "Everolimus with radiotherapy"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal",
+        "test": "Fisher’s exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "Treatment was stopped because of toxicity in 20%, 3% and 14% for erlotinib, everolimus and dasatinib, respectively (Fisherʼs exact test"
+      },
+      "context": {
+        "location": "Results, Treatment-related adverse events, Fisher’s exact test for discontinuation",
+        "text": "= 0.004)."
+      }
+    },
+    {
+      "id": "p48-bio-beyond-two",
+      "cohort": "p48-bio",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE",
+      "endpoint": "Overall survival longer than two years",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Survival beyond two years",
+      "groups": [
+        {
+          "group": "BIOMEDE treatment groups combined",
+          "percent": 8,
+          "numerator": 19
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "The 2-year OS was similar in the three arms: 144 patients (62%) survived less than 1 year; 70 (30%) survived between 1 year and 2 years; and 19 (8%) survived more than 2 years"
+      }
+    },
+    {
+      "id": "p48-bio-clinical-improved",
+      "cohort": "p48-bio",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE",
+      "endpoint": "Clinical status improved",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During first-line treatment",
+      "groups": [
+        {
+          "group": "BIOMEDE treatment groups combined",
+          "percent": 75
+        }
+      ],
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "Clinical improvement any time during first-line treatment was reported in 75% of the patients, whereas the clinical status was stable in 19% and deteriorated in 6%."
+      }
+    },
+    {
+      "id": "p48-bio-clinical-stable",
+      "cohort": "p48-bio",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE",
+      "endpoint": "Clinical status remained stable",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During first-line treatment",
+      "groups": [
+        {
+          "group": "BIOMEDE treatment groups combined",
+          "percent": 19
+        }
+      ],
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "Clinical improvement any time during first-line treatment was reported in 75% of the patients, whereas the clinical status was stable in 19% and deteriorated in 6%."
+      }
+    },
+    {
+      "id": "p48-bio-clinical-declined",
+      "cohort": "p48-bio",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE",
+      "endpoint": "Clinical status deteriorated",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During first-line treatment",
+      "groups": [
+        {
+          "group": "BIOMEDE treatment groups combined",
+          "percent": 6
+        }
+      ],
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "Clinical improvement any time during first-line treatment was reported in 75% of the patients, whereas the clinical status was stable in 19% and deteriorated in 6%."
+      }
+    },
+    {
+      "id": "p48-bio-scan-improved",
+      "cohort": "p48-bio-imaging",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE with reported imaging assessments",
+      "endpoint": "Best radiological response showing improvement",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During first-line treatment",
+      "groups": [
+        {
+          "group": "BIOMEDE treatment groups combined",
+          "percent": 54,
+          "numerator": 121
+        }
+      ],
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "Radiologic improvement as reported by the treating physician during first-line treatment was observed in 121 patients (54%), whereas the disease remained stable as best response in 70 patients (31%) or progressed in 32 patients (14%) with no difference among treatment arms"
+      }
+    },
+    {
+      "id": "p48-bio-scan-stable",
+      "cohort": "p48-bio-imaging",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE with reported imaging assessments",
+      "endpoint": "Best radiological response showing stable disease",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During first-line treatment",
+      "groups": [
+        {
+          "group": "BIOMEDE treatment groups combined",
+          "percent": 31,
+          "numerator": 70
+        }
+      ],
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "Radiologic improvement as reported by the treating physician during first-line treatment was observed in 121 patients (54%), whereas the disease remained stable as best response in 70 patients (31%) or progressed in 32 patients (14%) with no difference among treatment arms"
+      }
+    },
+    {
+      "id": "p48-bio-scan-pd",
+      "cohort": "p48-bio-imaging",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE with reported imaging assessments",
+      "endpoint": "Best radiological response showing progression",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During first-line treatment",
+      "groups": [
+        {
+          "group": "BIOMEDE treatment groups combined",
+          "percent": 14,
+          "numerator": 32
+        }
+      ],
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "Radiologic improvement as reported by the treating physician during first-line treatment was observed in 121 patients (54%), whereas the disease remained stable as best response in 70 patients (31%) or progressed in 32 patients (14%) with no difference among treatment arms"
+      }
+    },
+    {
+      "id": "p48-bio-tp53",
+      "cohort": "p48-bio-markers",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE with available prognostic marker data",
+      "endpoint": "Overall survival by TP53 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "group": "TP53 mutation",
+      "referenceGroup": "TP53 wild type",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "estimate": 2.84,
+      "confidenceInterval": {
+        "lower": 1.92,
+        "upper": 4.2,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysis": "exploratory",
+      "adjustment": "adjusted",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results, Planned prognostic factor analysis, TP53 mutation",
+        "text": "mutation was the main prognostic factor for OS and remained significant in multivariable analysis (hazard ratio = 2.84 (95% CI: 1.92−4.20)"
+      },
+      "context": {
+        "location": "Results, TP53 multivariable analysis, upper bound on P",
+        "text": "0.0001) when adjusting for immunohistochemical biomarker status, treatment allocation, type of histone H3 alteration and age"
+      }
+    },
+    {
+      "id": "p48-bio-h33",
+      "cohort": "p48-bio-markers",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE with available prognostic marker data",
+      "endpoint": "Overall survival by histone mutation",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "group": "H3.3K27M",
+      "referenceGroup": "H3 wild type",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "estimate": 1.28,
+      "confidenceInterval": {
+        "lower": 0.81,
+        "upper": 2.03,
+        "levelPercent": 95
+      },
+      "analysis": "exploratory",
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results, Planned prognostic factor analysis",
+        "text": "compared to H3 wild-type (H3-WT), the outcome was worse in patients with H3.3K27M (hazard ratio = 1.28 (95% CI: 0.81−2.03)) and better in patients with H3.1K27M (hazard ratio = 0.81 (95% CI: 0.46−1.42))."
+      },
+      "context": {
+        "location": "Methods, prognostic factors",
+        "text": "For prognostic factors analyses, OS from the date of randomization was compared using the log-rank test. Associations between prognostic classification schemes and OS were quantified using hazard ratios and 95% CIs estimated with Cox proportional hazards regression models."
+      }
+    },
+    {
+      "id": "p48-bio-h31",
+      "cohort": "p48-bio-markers",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE with available prognostic marker data",
+      "endpoint": "Overall survival by histone mutation",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "group": "H3.1K27M",
+      "referenceGroup": "H3 wild type",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "lower": 0.46,
+        "upper": 1.42,
+        "levelPercent": 95
+      },
+      "analysis": "exploratory",
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results, Planned prognostic factor analysis",
+        "text": "compared to H3 wild-type (H3-WT), the outcome was worse in patients with H3.3K27M (hazard ratio = 1.28 (95% CI: 0.81−2.03)) and better in patients with H3.1K27M (hazard ratio = 0.81 (95% CI: 0.46−1.42))."
+      },
+      "context": {
+        "location": "Methods, prognostic factors",
+        "text": "For prognostic factors analyses, OS from the date of randomization was compared using the log-rank test. Associations between prognostic classification schemes and OS were quantified using hazard ratios and 95% CIs estimated with Cox proportional hazards regression models."
+      }
+    },
+    {
+      "id": "p48-bio-signature",
+      "cohort": "p48-bio-signature",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE in the exploratory expression analysis of everolimus versus dasatinib",
+      "endpoint": "Response to everolimus by PI3K/AKT/MTOR signature expression",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "analysis": "exploratory",
+      "contrast": "Everolimus versus dasatinib with radiotherapy",
+      "modifier": "PI3K/AKT/MTOR signature overexpression",
+      "hypothesisTest": {
+        "pValue": 0.1085,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results",
+        "text": "Overexpression of the PI3K/AKT/MTOR signature showed a trend toward improved response to everolimus (interaction"
+      },
+      "context": {
+        "location": "Results, exploratory biomarker analysis, interaction P value",
+        "text": "= 0.1085)."
+      }
+    },
+    {
+      "id": "p48-bio-severe",
+      "cohort": "p48-bio",
+      "population": "Patients with diffuse intrinsic pontine glioma randomised in BIOMEDE",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "BIOMEDE treatment groups combined",
+          "percent": 78
+        }
+      ],
+      "analysis": "secondary",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results, Treatment-related adverse events",
+        "text": "No patient died from study treatment-related complications. Seventy-eight percent of patients experienced grade 3 or grade 4 adverse events during treatment."
+      }
+    },
+    {
+      "id": "p48-bio-neuro",
+      "cohort": "p48-bio-biopsy",
+      "population": "Patients undergoing centrally reviewed biopsies for suspected diffuse intrinsic pontine glioma",
+      "endpoint": "Neurological worsening after biopsy",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "After biopsy",
+      "groups": [
+        {
+          "group": "Centrally reviewed biopsies",
+          "numerator": 38,
+          "denominator": 157
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results, Safety and outcome of the biopsy procedure",
+        "text": "In the 157 biopsy procedures that were randomly centrally reviewed, 38 patients experienced neurological worsening, of which 27 occurred within 48 hours of the biopsy and were, therefore, considered related to the procedure."
+      }
+    },
+    {
+      "id": "p48-bio-early",
+      "cohort": "p48-bio-biopsy",
+      "population": "Patients undergoing centrally reviewed biopsies for suspected diffuse intrinsic pontine glioma",
+      "endpoint": "Neurological worsening within 48 hours after biopsy",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "After biopsy",
+      "groups": [
+        {
+          "group": "Centrally reviewed biopsies",
+          "numerator": 27,
+          "denominator": 157
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13279265/",
+        "location": "Results, Safety and outcome of the biopsy procedure",
+        "text": "In the 157 biopsy procedures that were randomly centrally reviewed, 38 patients experienced neurological worsening, of which 27 occurred within 48 hours of the biopsy and were, therefore, considered related to the procedure."
+      }
+    }
+  ]
+}

@@ -1,0 +1,4012 @@
+{
+ "42968162": [
+  {
+   "id": "p01-nat-neutropenia-any",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Neutropenia of any grade (grouped term)",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 1587,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 111,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Table 1 (treatment-emergent adverse events, safety set); columns are any grade, grade 3, grade 4 and grade 5 for each arm",
+    "text": "Neutropeniaa | 1587 (62.8) | 1065 (42.2) | 56 (2.2) | 0 | 111 (4.5) | 18 (0.7) | 3 (0.1) | 0"
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-neutropenia-grade4",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 4 neutropenia (grouped term)",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 56,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 3,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Table 1 (treatment-emergent adverse events, safety set); columns are any grade, grade 3, grade 4 and grade 5 for each arm",
+    "text": "Neutropeniaa | 1587 (62.8) | 1065 (42.2) | 56 (2.2) | 0 | 111 (4.5) | 18 (0.7) | 3 (0.1) | 0"
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-infection-any",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Infections of any grade (grouped term)",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 1281,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 906,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Table 1 (treatment-emergent adverse events, safety set); columns are any grade, grade 3, grade 4 and grade 5 for each arm",
+    "text": "Infectionsb | 1281 (50.7) | 131 (5.2) | 10 (0.4) | 6 (0.2) | 906 (37.1) | 75 (3.1) | 3 (0.1) | 2 (0.1)"
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-infection-fatal",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Fatal (grade 5) infections (grouped term)",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 6,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 2,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Table 1 (treatment-emergent adverse events, safety set); columns are any grade, grade 3, grade 4 and grade 5 for each arm",
+    "text": "Infectionsb | 1281 (50.7) | 131 (5.2) | 10 (0.4) | 6 (0.2) | 906 (37.1) | 75 (3.1) | 3 (0.1) | 2 (0.1)"
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-liver-any",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Liver-related adverse events of any grade (grouped term)",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 675,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 279,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Table 1 (treatment-emergent adverse events, safety set); columns are any grade, grade 3, grade 4 and grade 5 for each arm",
+    "text": "Liver-related AEsc | 675 (26.7) | 173 (6.8) | 45 (1.8) | 0 | 279 (11.4) | 41 (1.7) | 1 (< 0.1) | 0"
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-arthralgia-any",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Arthralgia of any grade",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 979,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 1083,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Table 1 (treatment-emergent adverse events, safety set); columns are any grade, grade 3, grade 4 and grade 5 for each arm",
+    "text": "Arthralgia | 979 (38.8) | 25 (1.0) | 0 | 0 | 1083 (44.4) | 31 (1.3) | 0 | 0"
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-diarrhoea-any",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Diarrhoea of any grade",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 368,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 135,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Table 1 (treatment-emergent adverse events, safety set); columns are any grade, grade 3, grade 4 and grade 5 for each arm",
+    "text": "Diarrhea | 368 (14.6) | 16 (0.6) | 0 | 0 | 135 (5.5) | 3 (0.1) | 0 | 0"
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-alopecia-any",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Alopecia of any grade",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 386,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 113,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Table 1 (treatment-emergent adverse events, safety set); columns are any grade, grade 3, grade 4 and grade 5 for each arm",
+    "text": "Alopecia | 386 (15.3) | 0 | 0 | 0 | 113 (4.6) | 0 | 0 | 0"
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-any-ae",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Adverse events of any grade",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 98.1
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 88.3
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, Overview of AEs",
+    "text": "AEs of any grade were reported in 98.1% of patients in the ribociclib + NSAI arm and in 88.3% of patients in the NSAI-alone arm"
+   }
+  },
+  {
+   "id": "p01-nat-grade3-any",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher adverse events",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 64.2
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 19.7
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, Overview of AEs",
+    "text": "Grade ≥ 3 AEs and any-grade SAEs occurred at higher rates in patients treated with ribociclib + NSAI (64.2% and 14.8%, respectively) vs. NSAI alone (19.7% and 10.9%)."
+   }
+  },
+  {
+   "id": "p01-nat-sae-any",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Serious adverse events of any grade",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 14.8
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 10.9
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, Overview of AEs",
+    "text": "Grade ≥ 3 AEs and any-grade SAEs occurred at higher rates in patients treated with ribociclib + NSAI (64.2% and 14.8%, respectively) vs. NSAI alone (19.7% and 10.9%)."
+   }
+  },
+  {
+   "id": "p01-nat-sae-drug-related",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Drug-related serious adverse events",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 2.8
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 0.5
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, Overview of AEs",
+    "text": "drug-related SAEs occurred in 2.8% of patients receiving ribociclib + NSAI and 0.5% receiving NSAI alone"
+   }
+  },
+  {
+   "id": "p01-nat-liver-sae",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Serious liver-related adverse events",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 1.0
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 0.2
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, liver-related AEs",
+    "text": "Liver-related SAEs were rare, occurring in 1.0% and 0.2% of patients in the ribociclib + NSAI arm and the NSAI-alone arm, respectively. No fatal events were reported."
+   }
+  },
+  {
+   "id": "p01-nat-neutropenia-discontinuation",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment discontinuation because of neutropenia",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 1.1
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 0
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, neutropenia",
+    "text": "In the ribociclib + NSAI arm, neutropenia led to treatment discontinuation in 1.1% (vs. 0% with NSAI alone), dose interruption in 43.4% (vs. 0.1% with NSAI alone), and ribociclib dose reduction in 14.1%; dose reduction of NSAI was not allowed in NATALEE."
+   }
+  },
+  {
+   "id": "p01-nat-neutropenia-interruption",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Dose interruption because of neutropenia",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 43.4
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 0.1
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, neutropenia",
+    "text": "In the ribociclib + NSAI arm, neutropenia led to treatment discontinuation in 1.1% (vs. 0% with NSAI alone), dose interruption in 43.4% (vs. 0.1% with NSAI alone), and ribociclib dose reduction in 14.1%; dose reduction of NSAI was not allowed in NATALEE."
+   }
+  },
+  {
+   "id": "p01-nat-qt-any",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "QT interval prolongation of any grade (grouped term)",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 5.4
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 1.6
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, QT interval prolongation",
+    "text": "In the ribociclib + NSAI arm, 5.4% of patients reported QT interval prolongation vs. 1.6% in the NSAI-alone arm (Supplementary Table 5). Grade ≥ 3 events occurred in 1.0% of patients in the ribociclib + NSAI arm (vs. 0.7% in the NSAI-alone arm)."
+   }
+  },
+  {
+   "id": "p01-nat-qt-grade3",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher QT interval prolongation (grouped term)",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 1.0
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 0.7
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "sourceConflict": {
+    "text": "grade ≥ 3 events occurred in 1.2% of patients in the pooled MONALEESA analysis [27] vs. 0.2% of patients in NATALEE.",
+    "location": "Discussion",
+    "note": "The discussion prints 0.2% of patients for this event; the results section prints 1.0%, which is the figure recorded here."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, QT interval prolongation",
+    "text": "In the ribociclib + NSAI arm, 5.4% of patients reported QT interval prolongation vs. 1.6% in the NSAI-alone arm (Supplementary Table 5). Grade ≥ 3 events occurred in 1.0% of patients in the ribociclib + NSAI arm (vs. 0.7% in the NSAI-alone arm)."
+   }
+  },
+  {
+   "id": "p01-nat-qt-discontinuation",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment discontinuation because of QT interval prolongation",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 12,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 0,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, QT interval prolongation",
+    "text": "QT interval prolongation led to treatment discontinuation in 12 patients (0.5%) in the ribociclib + NSAI arm vs. 0 in the NSAI-alone arm, dose interruption in 29 patients (1.1%) vs. 0, and ribociclib dose reduction in 3 patients (0.1%)."
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-qtcf-over-480",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "QTcF above 480 ms on central ECG",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 10,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 4,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, QT interval prolongation",
+    "text": "Based on central ECG assessment, a clinically notable value of QT corrected by Fridericia’s formula (QTcF) > 480 ms was observed in 10 patients (0.4%) in the ribociclib + NSAI arm and 4 patients (0.2%) in the NSAI-alone arm."
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-ild-any",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Interstitial lung disease or pneumonitis of any grade",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 1.6
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "percent": 0.9
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, ILD/pneumonitis",
+    "text": "ILD/pneumonitis occurred in 1.6% of patients in the ribociclib + NSAI arm and 0.9% of patients in the NSAI-alone arm"
+   }
+  },
+  {
+   "id": "p01-nat-ild-discontinuation",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment discontinuation because of interstitial lung disease or pneumonitis",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 7,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 0,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, ILD/pneumonitis",
+    "text": "In the ribociclib + NSAI arm, ILD/pneumonitis led to treatment discontinuation in 7 patients (0.3%) vs. 0 with NSAI alone"
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-nsai-discontinuation",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Discontinuation of the aromatase inhibitor because of adverse events",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 136,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 124,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Table 2 (AE-related discontinuations, dose interruptions and dose reductions, safety set)",
+    "text": "NSAI discontinuation | 136 (5.4) | 124 (5.1)"
+   },
+   "context": {
+    "text": "n = 2526 | n = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-deaths-all",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Deaths from any cause in the safety set",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 104,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 122,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, Deaths",
+    "text": "At this 4-year data cutoff, 104 patients (4.1%) in the ribociclib + NSAI arm had died, with 20 deaths (0.8%) occurring while the patients were on treatment with ribociclib. In the NSAI-alone arm, 122 patients (5.0%) died, with 9 deaths (0.4%) occurring while the patients were on treatment."
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-deaths-on-treatment",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Deaths on treatment from any cause",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 20,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 9,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, Deaths",
+    "text": "At this 4-year data cutoff, 104 patients (4.1%) in the ribociclib + NSAI arm had died, with 20 deaths (0.8%) occurring while the patients were on treatment with ribociclib. In the NSAI-alone arm, 122 patients (5.0%) died, with 9 deaths (0.4%) occurring while the patients were on treatment."
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-deaths-adverse-event",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "On-treatment deaths caused by adverse events",
+   "endpointType": "safety",
+   "population": "NATALEE safety set: patients with stage II or III HR-positive, HER2-negative early breast cancer who received study treatment, data cutoff 29 April 2024",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 11,
+     "denominator": 2526
+    },
+    {
+     "group": "Nonsteroidal aromatase inhibitor alone",
+     "numerator": 4,
+     "denominator": 2441
+    }
+   ],
+   "analysisSet": "safety",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, Deaths",
+    "text": "AEs caused on-treatment deaths in 11 patients (0.4%) in the ribociclib + NSAI arm and 4 patients (0.2%) in the NSAI-alone arm. COVID-19 and COVID-19 pneumonia caused 6 of the 11 on-treatment deaths in the ribociclib + NSAI arm, none of which were associated with drug-emergent neutropenia. Of the on-treatment deaths due to AEs in the ribociclib + NSAI arm, none were attributed to ribociclib, while 1 was attributed to NSAI. No deaths were attributed to study treatment in the NSAI-alone arm."
+   },
+   "context": {
+    "text": "Safety set | Ribociclib + NSAIn = 2526 | NSAI alonen = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-hys-law",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Confirmed Hy’s law cases",
+   "endpointType": "safety",
+   "population": "NATALEE patients who received ribociclib plus a nonsteroidal aromatase inhibitor, data cutoff 29 April 2024",
+   "groupBasis": "single-group",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 8,
+     "denominator": 2526
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, liver-related AEs",
+    "text": "Among patients receiving ribociclib, 8 had confirmed cases of Hy’s law (AST or ALT > 3× upper limit of normal [ULN] and total bilirubin > 2× ULN without alkaline phosphatase > 2× ULN). These patients underwent protocol-mandated permanent ribociclib discontinuation; 6 recovered completely, and 2 were recovering at data cutoff."
+   },
+   "context": {
+    "text": "the safety analysis set comprised 4967 patients receiving ribociclib + NSAI (n = 2526) or NSAI alone (n = 2441)."
+   }
+  },
+  {
+   "id": "p01-nat-febrile-neutropenia",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Febrile neutropenia",
+   "endpointType": "safety",
+   "population": "NATALEE patients who received ribociclib plus a nonsteroidal aromatase inhibitor, data cutoff 29 April 2024",
+   "groupBasis": "single-group",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 0.3
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, neutropenia",
+    "text": "Febrile neutropenia was rare (0.3%). SAEs of neutropenia and febrile neutropenia were also rare (< 0.1% each), and no cases of neutropenia were fatal."
+   }
+  },
+  {
+   "id": "p01-nat-fatal-cardiac-arrest",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Fatal cardiac arrest within the QT prolongation grouping",
+   "endpointType": "safety",
+   "population": "NATALEE patients who received ribociclib plus a nonsteroidal aromatase inhibitor, data cutoff 29 April 2024",
+   "groupBasis": "single-group",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 1,
+     "denominator": 2526
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, QT interval prolongation",
+    "text": "The remaining 1 patient experienced cardiac arrest (a preferred term in the QT interval prolongation grouping) after stopping NSAI, which was fatal (grade 5). The event occurred approximately 2 months after the last ribociclib dose and was not attributed to ribociclib, nor did the patient experience any QT prolongation while on ribociclib."
+   },
+   "context": {
+    "text": "the safety analysis set comprised 4967 patients receiving ribociclib + NSAI (n = 2526)"
+   }
+  },
+  {
+   "id": "p01-nat-dose-reduction-ae",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Ribociclib dose reduction because of adverse events",
+   "endpointType": "safety",
+   "population": "NATALEE patients who received ribociclib plus a nonsteroidal aromatase inhibitor, data cutoff 29 April 2024",
+   "groupBasis": "single-group",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 582,
+     "denominator": 2526
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Table 2 (AE-related discontinuations, dose interruptions and dose reductions, safety set)",
+    "text": "Ribociclib dose reduction | 582 (23.0) | –"
+   },
+   "context": {
+    "text": "Ribociclib+ NSAI | NSAIalone. n = 2526 | n = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-dose-interruption-ae",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Ribociclib dose interruption because of adverse events",
+   "endpointType": "safety",
+   "population": "NATALEE patients who received ribociclib plus a nonsteroidal aromatase inhibitor, data cutoff 29 April 2024",
+   "groupBasis": "single-group",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 1687,
+     "denominator": 2526
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Table 2 (AE-related discontinuations, dose interruptions and dose reductions, safety set)",
+    "text": "Ribociclib dose interruption | 1687 (66.8) | –"
+   },
+   "context": {
+    "text": "Ribociclib+ NSAI | NSAIalone. n = 2526 | n = 2441. Median follow-up 45.7 months."
+   }
+  },
+  {
+   "id": "p01-nat-early-discontinuation",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Early ribociclib discontinuation for any reason",
+   "endpointType": "safety",
+   "population": "NATALEE patients who received ribociclib plus a nonsteroidal aromatase inhibitor, data cutoff 29 April 2024",
+   "groupBasis": "single-group",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "percent": 36.5
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, discontinuations",
+    "text": "Of patients in the safety set in the ribociclib + NSAI arm, ribociclib was discontinued early by 36.5%, with 20.2% discontinuing ribociclib because of AEs"
+   }
+  },
+  {
+   "id": "p01-nat-discontinued-without-reduction",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Stopped ribociclib for an adverse event without first reducing the dose",
+   "endpointType": "safety",
+   "population": "NATALEE patients who received ribociclib plus a nonsteroidal aromatase inhibitor, data cutoff 29 April 2024",
+   "groupBasis": "single-group",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+     "numerator": 358,
+     "denominator": 509
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, discontinuations",
+    "text": "Among patients who permanently discontinued ribociclib treatment due to an AE (n = 509), 70% (n = 358/509) did so without first reducing dose."
+   }
+  },
+  {
+   "id": "p01-nat-age-early-discontinuation",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Early ribociclib discontinuation by age",
+   "endpointType": "safety",
+   "population": "NATALEE ribociclib arm safety set by age group",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Aged 65 years or older",
+     "percent": 48.5
+    },
+    {
+     "group": "Younger than 65 years",
+     "percent": 34.3
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, safety in older patients",
+    "text": "A higher proportion of patients in the safety set ≥ 65 years of age permanently discontinued ribociclib before completing treatment (48.5%) vs. those < 65 years of age (34.3%). The most common reason for discontinuation was AEs in both age groups (28.1% vs. 18.6%, respectively)."
+   }
+  },
+  {
+   "id": "p01-nat-age-ae-discontinuation",
+   "cohort": "natalee-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Ribociclib discontinuation because of adverse events by age",
+   "endpointType": "safety",
+   "population": "NATALEE ribociclib arm safety set by age group",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Aged 65 years or older",
+     "numerator": 113,
+     "denominator": 402
+    },
+    {
+     "group": "Younger than 65 years",
+     "numerator": 396,
+     "denominator": 2124
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Abstract, Results (as printed in the PMC full text)",
+    "text": "A higher proportion of older patients permanently discontinued ribociclib due to AEs (28.1%; n = 113/402) vs. younger patients (18.6%; n = 396/2124)"
+   },
+   "context": {
+    "text": "A higher proportion of patients in the safety set ≥ 65 years of age permanently discontinued ribociclib before completing treatment (48.5%) vs. those < 65 years of age (34.3%). The most common reason for discontinuation was AEs in both age groups (28.1% vs. 18.6%, respectively)."
+   }
+  },
+  {
+   "id": "p01-nat-age-sae",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Serious adverse events by age, ribociclib arm",
+   "endpointType": "safety",
+   "population": "NATALEE ribociclib arm safety set by age group",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Aged 65 years or older",
+     "percent": 20.1
+    },
+    {
+     "group": "Younger than 65 years",
+     "percent": 13.8
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, safety in older patients",
+    "text": "SAEs occurred at a higher rate among patients ≥ 65 years vs. those < 65 years (20.1% vs. 13.8%); the same trend was observed in the NSAI-alone arm (15.7% vs. 10.1%)."
+   }
+  },
+  {
+   "id": "p01-nat-age-sae-control",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Serious adverse events by age, aromatase inhibitor alone",
+   "endpointType": "safety",
+   "population": "NATALEE ribociclib arm safety set by age group",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Aged 65 years or older",
+     "percent": 15.7
+    },
+    {
+     "group": "Younger than 65 years",
+     "percent": 10.1
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, safety in older patients",
+    "text": "SAEs occurred at a higher rate among patients ≥ 65 years vs. those < 65 years (20.1% vs. 13.8%); the same trend was observed in the NSAI-alone arm (15.7% vs. 10.1%)."
+   }
+  },
+  {
+   "id": "p01-nat-age-on-treatment-death",
+   "cohort": "natalee-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Death on treatment by age, ribociclib arm",
+   "endpointType": "safety",
+   "population": "NATALEE ribociclib arm safety set by age group",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Median follow-up 45.7 months",
+   "groups": [
+    {
+     "group": "Aged 65 years or older",
+     "percent": 1.5
+    },
+    {
+     "group": "Younger than 65 years",
+     "percent": 0.7
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726065/",
+    "location": "Results, safety in older patients",
+    "text": "Within the ribociclib + NSAI arm, 1.5% of patients ≥ 65 years died on treatment for any reason vs. 0.7% of patients < 65 years (NSAI alone: 0.6% vs. 0.3%)."
+   }
+  }
+ ],
+ "42863096": [
+  {
+   "id": "p01-charm-complication-difference",
+   "cohort": "brt-charm",
+   "kind": "continuous-summary",
+   "endpoint": "Composite reconstruction complications, difference between arms",
+   "endpointType": "safety",
+   "population": "RT CHARM participants evaluable for complications after mastectomy with planned immediate or delayed reconstruction",
+   "groupBasis": "assigned-treatment",
+   "measure": "Difference in the proportion with a complication by 24 months, conventional minus hypofractionated",
+   "measureUnit": "percentage points",
+   "timeOrigin": "post-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "difference": {
+    "value": -2.1,
+    "comparison": "Conventional minus hypofractionated",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -6.5,
+     "upper": 2.2
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "equal",
+    "testType": "non-inferiority",
+    "sidedness": "one-sided",
+    "margin": 10,
+    "marginScale": "percentage-points"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Results, primary endpoint",
+    "text": "The primary endpoint of composite reconstruction toxicity events at 24 months after finishing RT was seen in 11.3% of all evaluable patients. The reconstruction complication rate was 10.2% in the conventional fractionation arm and 12.3% in the hypofractionation arm, difference of −2.1%, 95% CI: (−6.5%–2.2%) with the non-inferiority p-value = 0.0001, thus rejecting the null hypothesis that the experimental arm is inferior to the control"
+   },
+   "context": {
+    "text": "The experimental arm would be considered inferior if the complication rate was 10% higher than that of the control arm. A sample size of 792 (396 per arm) evaluable patients provided a 90% power at a one-sided Type I error rate of 0.025"
+   }
+  },
+  {
+   "id": "p01-charm-as-reconstructed",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "reported-percentage",
+   "endpoint": "Composite reconstruction complications among patients reconstructed within 18 months",
+   "endpointType": "safety",
+   "population": "RT CHARM patients who completed reconstruction within 18 months of radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "24 months after radiotherapy",
+   "timeOrigin": "post-treatment",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Hypofractionated",
+     "percent": 12.6
+    },
+    {
+     "group": "Conventional",
+     "percent": 10.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Results, as-reconstructed analysis",
+    "text": "We thus performed an analysis limited to patients who completed breast reconstruction within 18 months of RT, Figure 2b. Non-inferiority was also demonstrated in this analysis using the same method as primary analysis, with a 10.4% rate of complications with conventional fractionation and 12.6% with hypofractionation, a difference of −2.2%, 95% CI: (−7.2%–2.8%), p = 0.001."
+   }
+  },
+  {
+   "id": "p01-charm-admission",
+   "cohort": "brt-charm",
+   "kind": "reported-percentage",
+   "endpoint": "Unplanned hospital admission for reconstruction",
+   "endpointType": "safety",
+   "population": "RT CHARM participants evaluable for complications after mastectomy with planned immediate or delayed reconstruction, both arms pooled",
+   "groupBasis": "single-group",
+   "assessment": "24 months after radiotherapy",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Both radiotherapy schedules",
+     "percent": 5.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Results, components of the primary endpoint",
+    "text": "In all study patients, there was a 5.2% rate of unplanned hospital admission, 7.8% unplanned re-operation, 3.6% Baker grade 3–4 capsular contracture, and 1.2% rate of complete failure of reconstruction"
+   }
+  },
+  {
+   "id": "p01-charm-reoperation",
+   "cohort": "brt-charm",
+   "kind": "reported-percentage",
+   "endpoint": "Unplanned re-operation",
+   "endpointType": "safety",
+   "population": "RT CHARM participants evaluable for complications after mastectomy with planned immediate or delayed reconstruction, both arms pooled",
+   "groupBasis": "single-group",
+   "assessment": "24 months after radiotherapy",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Both radiotherapy schedules",
+     "percent": 7.8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Results, components of the primary endpoint",
+    "text": "In all study patients, there was a 5.2% rate of unplanned hospital admission, 7.8% unplanned re-operation, 3.6% Baker grade 3–4 capsular contracture, and 1.2% rate of complete failure of reconstruction"
+   }
+  },
+  {
+   "id": "p01-charm-contracture",
+   "cohort": "brt-charm",
+   "kind": "reported-percentage",
+   "endpoint": "Baker grade 3 to 4 capsular contracture",
+   "endpointType": "safety",
+   "population": "RT CHARM participants evaluable for complications after mastectomy with planned immediate or delayed reconstruction, both arms pooled",
+   "groupBasis": "single-group",
+   "assessment": "24 months after radiotherapy",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Both radiotherapy schedules",
+     "percent": 3.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Results, components of the primary endpoint",
+    "text": "In all study patients, there was a 5.2% rate of unplanned hospital admission, 7.8% unplanned re-operation, 3.6% Baker grade 3–4 capsular contracture, and 1.2% rate of complete failure of reconstruction"
+   }
+  },
+  {
+   "id": "p01-charm-failure",
+   "cohort": "brt-charm",
+   "kind": "reported-percentage",
+   "endpoint": "Complete failure of the reconstruction",
+   "endpointType": "safety",
+   "population": "RT CHARM participants evaluable for complications after mastectomy with planned immediate or delayed reconstruction, both arms pooled",
+   "groupBasis": "single-group",
+   "assessment": "24 months after radiotherapy",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Both radiotherapy schedules",
+     "percent": 1.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Results, components of the primary endpoint",
+    "text": "In all study patients, there was a 5.2% rate of unplanned hospital admission, 7.8% unplanned re-operation, 3.6% Baker grade 3–4 capsular contracture, and 1.2% rate of complete failure of reconstruction"
+   }
+  },
+  {
+   "id": "p01-charm-lrrfs-3y",
+   "cohort": "brt-charm",
+   "kind": "landmark-rate",
+   "endpoint": "Local and locoregional recurrence-free survival at 3 years",
+   "endpointType": "clinical",
+   "population": "RT CHARM participants evaluable for complications after mastectomy with planned immediate or delayed reconstruction",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "post-treatment",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 3.9,
+    "unit": "years",
+    "method": "reverse-kaplan-meier"
+   },
+   "groups": [
+    {
+     "group": "Hypofractionated",
+     "percent": 97.0,
+     "confidenceInterval": {
+      "lower": 95.4,
+      "upper": 98.7
+     }
+    },
+    {
+     "group": "Conventional",
+     "percent": 96.2,
+     "confidenceInterval": {
+      "lower": 94.3,
+      "upper": 98.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Results, recurrence",
+    "text": "The 3-year local and locoregional recurrence-free survival was 96.2%, 95% CI: (94.3–98.2%) with conventional fractionation, and 97.0%, 95% CI: (95.4–98.7%) with hypofractionation, HR 1.01, 95% CI: (0.53–1.96), p = 0.97"
+   },
+   "context": {
+    "text": "The median follow-up time, calculated using the reverse Kaplan-Meier method, was 3.9 years from end of RT."
+   }
+  },
+  {
+   "id": "p01-charm-lrrfs-hr",
+   "cohort": "brt-charm",
+   "kind": "relative-effect",
+   "endpoint": "Local and locoregional recurrence-free survival",
+   "endpointType": "clinical",
+   "population": "RT CHARM participants evaluable for complications after mastectomy with planned immediate or delayed reconstruction",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Hypofractionated",
+   "referenceGroup": "not-stated",
+   "direction": "The publication reports no significant difference between arms",
+   "estimate": 1.01,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 1.96
+   },
+   "timeOrigin": "post-treatment",
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.97,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Results, recurrence",
+    "text": "The 3-year local and locoregional recurrence-free survival was 96.2%, 95% CI: (94.3–98.2%) with conventional fractionation, and 97.0%, 95% CI: (95.4–98.7%) with hypofractionation, HR 1.01, 95% CI: (0.53–1.96), p = 0.97"
+   }
+  },
+  {
+   "id": "p01-charm-lrr-ci-3y",
+   "cohort": "brt-charm",
+   "kind": "landmark-rate",
+   "endpoint": "Cumulative incidence of local and regional recurrence at 3 years",
+   "endpointType": "clinical",
+   "population": "RT CHARM participants evaluable for complications after mastectomy with planned immediate or delayed reconstruction",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "post-treatment",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "competingRisks": "death without recurrence",
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Hypofractionated",
+     "percent": 1.5,
+     "confidenceInterval": {
+      "lower": 0.7,
+      "upper": 3.2
+     }
+    },
+    {
+     "group": "Conventional",
+     "percent": 2.2,
+     "confidenceInterval": {
+      "lower": 1.1,
+      "upper": 4.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Results, recurrence",
+    "text": "The estimated 3-year cumulative incidence of local and local regional recurrence was 2.2%, 95% CI: (1.1–4.3%) in the conventional fractionation arm and 1.5%, 95% CI: (0.7–3.2%) in the hypofractionation arm"
+   },
+   "context": {
+    "text": "Local or local regional recurrence was the event of interest and death without recurrence as the competing risk."
+   }
+  },
+  {
+   "id": "p01-charm-acute-grade3",
+   "cohort": "brt-charm",
+   "kind": "reported-percentage",
+   "endpoint": "Acute grade 3 or higher non-reconstruction toxicity",
+   "endpointType": "safety",
+   "population": "RT CHARM participants evaluable for complications after mastectomy with planned immediate or delayed reconstruction",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Acute toxicity",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Hypofractionated",
+     "percent": 5.0
+    },
+    {
+     "group": "Conventional",
+     "percent": 7.7
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.11,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Results, toxicity",
+    "text": "Evaluating acute non-reconstruction related toxicity, regardless of RT attribution, there was no difference by treatment arm for grade 3 or greater toxicity with a rate of 7.7% with conventional fractionation and 5.0% with hypofractionation, 2.7% difference, 95% CI: (−0.6%–6.0%), p = 0.11"
+   }
+  },
+  {
+   "id": "p01-charm-dermatitis-grade2",
+   "cohort": "brt-charm",
+   "kind": "observed-proportion",
+   "endpoint": "Acute grade 2 radiation dermatitis",
+   "endpointType": "safety",
+   "population": "RT CHARM participants evaluable for complications after mastectomy with planned immediate or delayed reconstruction",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Acute toxicity",
+   "adverseEventGrade": {
+    "minimum": 2,
+    "maximum": 2
+   },
+   "groups": [
+    {
+     "group": "Hypofractionated",
+     "numerator": 84,
+     "denominator": 422
+    },
+    {
+     "group": "Conventional",
+     "numerator": 171,
+     "denominator": 403
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Results, toxicity",
+    "text": "The rates of acute dermatitis with conventional RT were grade 2 in 171 (42%) patients and grade 3 in 11 (3%) patients, while in the hypofractionated arm, grade 2 dermatitis was seen in 84 (20%) patients and grade 3 in 3 (1%). The p-values were < .0001 for Grade 2 comparison and 0.048 for Grade 3."
+   },
+   "context": {
+    "text": "Evaluable (intent) | Conventional (n=403) | Hypofractionated (n=422) | Total(n=825)"
+   }
+  },
+  {
+   "id": "p01-charm-dermatitis-grade3",
+   "cohort": "brt-charm",
+   "kind": "observed-proportion",
+   "endpoint": "Acute grade 3 radiation dermatitis",
+   "endpointType": "safety",
+   "population": "RT CHARM participants evaluable for complications after mastectomy with planned immediate or delayed reconstruction",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Acute toxicity",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Hypofractionated",
+     "numerator": 3,
+     "denominator": 422
+    },
+    {
+     "group": "Conventional",
+     "numerator": 11,
+     "denominator": 403
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.048,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Results, toxicity",
+    "text": "The rates of acute dermatitis with conventional RT were grade 2 in 171 (42%) patients and grade 3 in 11 (3%) patients, while in the hypofractionated arm, grade 2 dermatitis was seen in 84 (20%) patients and grade 3 in 3 (1%). The p-values were < .0001 for Grade 2 comparison and 0.048 for Grade 3."
+   },
+   "context": {
+    "text": "Evaluable (intent) | Conventional (n=403) | Hypofractionated (n=422) | Total(n=825)"
+   }
+  },
+  {
+   "id": "p01-charm-or-arm",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "relative-effect",
+   "endpoint": "Reconstruction complication, radiotherapy schedule",
+   "endpointType": "safety",
+   "population": "RT CHARM patients who completed reconstruction within 18 months of radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "measure": "odds-ratio",
+   "group": "Hypofractionated",
+   "referenceGroup": "Conventional",
+   "estimate": 1.172,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.708,
+    "upper": 1.938
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.537,
+    "relation": "equal"
+   },
+   "timeOrigin": "post-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Table 3 (multivariable regression for a reconstruction complication, as treated)",
+    "text": "Treatment arm (hypofractionated vs. conventional) | 1.172 (0.708, 1.938) | 0.537"
+   },
+   "context": {
+    "text": "Variable | Estimated Odds ratio (95% CI) | p-value"
+   }
+  },
+  {
+   "id": "p01-charm-or-delayed",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "relative-effect",
+   "endpoint": "Reconstruction complication, delayed versus immediate reconstruction",
+   "endpointType": "safety",
+   "population": "RT CHARM patients who completed reconstruction within 18 months of radiotherapy",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "group": "Delayed reconstruction",
+   "referenceGroup": "Immediate reconstruction",
+   "estimate": 2.96,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.421,
+    "upper": 6.166
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "relation": "equal"
+   },
+   "timeOrigin": "post-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Table 3 (multivariable regression for a reconstruction complication, as treated)",
+    "text": "Timing reconstruction received (Delayed vs. immediate) | 2.960 (1.421, 6.166) | 0.004"
+   },
+   "context": {
+    "text": "Variable | Estimated Odds ratio (95% CI) | p-value"
+   }
+  },
+  {
+   "id": "p01-charm-or-implant",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "relative-effect",
+   "endpoint": "Reconstruction complication, implant only versus autologous",
+   "endpointType": "safety",
+   "population": "RT CHARM patients who completed reconstruction within 18 months of radiotherapy",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "group": "Implant only",
+   "referenceGroup": "Autologous with or without implant",
+   "estimate": 1.651,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.958,
+    "upper": 2.846
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.071,
+    "relation": "equal"
+   },
+   "timeOrigin": "post-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Table 3 (multivariable regression for a reconstruction complication, as treated)",
+    "text": "Reconstruction received (Implant only vs. Autologous +/− implant) | 1.651 (0.958, 2.846) | 0.071"
+   },
+   "context": {
+    "text": "Variable | Estimated Odds ratio (95% CI) | p-value"
+   }
+  },
+  {
+   "id": "p01-charm-or-expander",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "relative-effect",
+   "endpoint": "Reconstruction complication, temporary tissue expander",
+   "endpointType": "safety",
+   "population": "RT CHARM patients who completed reconstruction within 18 months of radiotherapy",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "group": "Temporary tissue expander",
+   "referenceGroup": "No temporary tissue expander",
+   "estimate": 1.456,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.724,
+    "upper": 2.933
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.291,
+    "relation": "equal"
+   },
+   "timeOrigin": "post-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Table 3 (multivariable regression for a reconstruction complication, as treated)",
+    "text": "Temporary Tissue Expander placement (Yes vs. No) | 1.456 (0.724, 2.933) | 0.291"
+   },
+   "context": {
+    "text": "Variable | Estimated Odds ratio (95% CI) | p-value"
+   }
+  },
+  {
+   "id": "p01-charm-or-bmi",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "relative-effect",
+   "endpoint": "Reconstruction complication, body mass index",
+   "endpointType": "safety",
+   "population": "RT CHARM patients who completed reconstruction within 18 months of radiotherapy",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "group": "Higher body mass index",
+   "referenceGroup": "Lower body mass index",
+   "estimate": 1.006,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.983,
+    "upper": 1.029
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.628,
+    "relation": "equal"
+   },
+   "timeOrigin": "post-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Table 3 (multivariable regression for a reconstruction complication, as treated)",
+    "text": "BMI | 1.006 (0.983, 1.029) | 0.628"
+   },
+   "context": {
+    "text": "Variable | Estimated Odds ratio (95% CI) | p-value"
+   }
+  },
+  {
+   "id": "p01-charm-or-diabetes",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "relative-effect",
+   "endpoint": "Reconstruction complication, history of diabetes",
+   "endpointType": "safety",
+   "population": "RT CHARM patients who completed reconstruction within 18 months of radiotherapy",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "group": "No history of diabetes",
+   "referenceGroup": "History of diabetes",
+   "estimate": 1.416,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.411,
+    "upper": 4.88
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.582,
+    "relation": "equal"
+   },
+   "timeOrigin": "post-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Table 3 (multivariable regression for a reconstruction complication, as treated)",
+    "text": "History of Diabetes (No vs. Yes) | 1.416 (0.411, 4.880) | 0.582"
+   },
+   "context": {
+    "text": "Variable | Estimated Odds ratio (95% CI) | p-value"
+   }
+  },
+  {
+   "id": "p01-charm-type-te-implant",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "reported-percentage",
+   "endpoint": "Reconstruction complications, immediate expander then delayed implant",
+   "endpointType": "safety",
+   "population": "RT CHARM patients with immediate expander then delayed implant",
+   "groupBasis": "assigned-treatment",
+   "assessment": "24 months",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Hypofractionated",
+     "percent": 19.3,
+     "denominator": 109
+    },
+    {
+     "group": "Conventional",
+     "percent": 15.4,
+     "denominator": 91
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Table 2 (complications by reconstruction type and timing, as treated)",
+    "text": "Immediate TE & Delayed Implant | 31.7% | 15.4% (n = 91) | 19.3% (n = 109) | 17.5% (n = 200)"
+   },
+   "context": {
+    "text": "24-month Complications. Conventional PMRT | Hypofractionated PMRT | Overall Complication Rate. Frequency of Use | Proportion with 24-month Complications"
+   }
+  },
+  {
+   "id": "p01-charm-type-delayed-implant",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "reported-percentage",
+   "endpoint": "Reconstruction complications, delayed implant reconstruction",
+   "endpointType": "safety",
+   "population": "RT CHARM patients with delayed implant reconstruction",
+   "groupBasis": "assigned-treatment",
+   "assessment": "24 months",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Hypofractionated",
+     "percent": 18.8,
+     "denominator": 16
+    },
+    {
+     "group": "Conventional",
+     "percent": 10,
+     "denominator": 10
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Table 2 (complications by reconstruction type and timing, as treated)",
+    "text": "All Delayed Implant +/− TE | 4.1% | 10% (n = 10) | 18.8% (n = 16) | 15.4% (n = 26)"
+   },
+   "context": {
+    "text": "24-month Complications. Conventional PMRT | Hypofractionated PMRT | Overall Complication Rate. Frequency of Use | Proportion with 24-month Complications"
+   }
+  },
+  {
+   "id": "p01-charm-type-te-autologous",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "reported-percentage",
+   "endpoint": "Reconstruction complications, immediate expander then delayed autologous reconstruction",
+   "endpointType": "safety",
+   "population": "RT CHARM patients with immediate expander then delayed autologous reconstruction",
+   "groupBasis": "assigned-treatment",
+   "assessment": "24 months",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Hypofractionated",
+     "percent": 13.8,
+     "denominator": 58
+    },
+    {
+     "group": "Conventional",
+     "percent": 13.8,
+     "denominator": 58
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Table 2 (complications by reconstruction type and timing, as treated)",
+    "text": "Immediate TE & Delayed Autologous +/− Implant | 18.4% | 13.8% (n = 58) | 13.8% (n = 58) | 13.8% (n = 116)"
+   },
+   "context": {
+    "text": "24-month Complications. Conventional PMRT | Hypofractionated PMRT | Overall Complication Rate. Frequency of Use | Proportion with 24-month Complications"
+   }
+  },
+  {
+   "id": "p01-charm-type-delayed-autologous",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "reported-percentage",
+   "endpoint": "Reconstruction complications, delayed autologous reconstruction",
+   "endpointType": "safety",
+   "population": "RT CHARM patients with delayed autologous reconstruction",
+   "groupBasis": "assigned-treatment",
+   "assessment": "24 months",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Hypofractionated",
+     "percent": 13.9,
+     "denominator": 36
+    },
+    {
+     "group": "Conventional",
+     "percent": 5.9,
+     "denominator": 34
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Table 2 (complications by reconstruction type and timing, as treated)",
+    "text": "All Delayed Autologous +/− Implant +/− TE | 11.1% | 5.9% (n = 34) | 13.9% (n = 36) | 10% (n = 70)"
+   },
+   "context": {
+    "text": "24-month Complications. Conventional PMRT | Hypofractionated PMRT | Overall Complication Rate. Frequency of Use | Proportion with 24-month Complications"
+   }
+  },
+  {
+   "id": "p01-charm-type-immediate-implant",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "reported-percentage",
+   "endpoint": "Reconstruction complications, immediate implant-only reconstruction",
+   "endpointType": "safety",
+   "population": "RT CHARM patients with immediate implant-only reconstruction",
+   "groupBasis": "assigned-treatment",
+   "assessment": "24 months",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Hypofractionated",
+     "percent": 5.3,
+     "denominator": 75
+    },
+    {
+     "group": "Conventional",
+     "percent": 8.3,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Table 2 (complications by reconstruction type and timing, as treated)",
+    "text": "Immediate Implant only | 23.3% | 8.3% (n = 72) | 5.3% (n = 75) | 6.8% (n = 147)"
+   },
+   "context": {
+    "text": "24-month Complications. Conventional PMRT | Hypofractionated PMRT | Overall Complication Rate. Frequency of Use | Proportion with 24-month Complications"
+   }
+  },
+  {
+   "id": "p01-charm-type-immediate-autologous",
+   "cohort": "p01-charm-reconstructed",
+   "kind": "reported-percentage",
+   "endpoint": "Reconstruction complications, immediate autologous reconstruction",
+   "endpointType": "safety",
+   "population": "RT CHARM patients with immediate autologous reconstruction",
+   "groupBasis": "assigned-treatment",
+   "assessment": "24 months",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Hypofractionated",
+     "percent": 2.6,
+     "denominator": 39
+    },
+    {
+     "group": "Conventional",
+     "percent": 0.0,
+     "denominator": 33
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/",
+    "location": "Table 2 (complications by reconstruction type and timing, as treated)",
+    "text": "All Immediate Autologous+/− Implant | 11.4% | 0.0% (n = 33) | 2.6% (n = 39) | 1.4% (n = 72)"
+   },
+   "context": {
+    "text": "24-month Complications. Conventional PMRT | Hypofractionated PMRT | Overall Complication Rate. Frequency of Use | Proportion with 24-month Complications"
+   }
+  }
+ ],
+ "31813636": [
+  {
+   "id": "p01-b39-ibtr-hr",
+   "cohort": "p01-b39-itt",
+   "kind": "relative-effect",
+   "endpoint": "Ipsilateral breast-tumour recurrence",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Accelerated partial breast irradiation",
+   "referenceGroup": "Whole-breast irradiation",
+   "estimate": 1.22,
+   "confidenceInterval": {
+    "levelPercent": 90,
+    "lower": 0.94,
+    "upper": 1.58
+   },
+   "analysis": "primary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 10.2,
+    "unit": "years",
+    "spread": {
+     "type": "iqr",
+     "lower": 7.5,
+     "upper": 11.5
+    }
+   },
+   "endpointDefinition": "Invasive or non-invasive ipsilateral breast-tumour recurrence as a first recurrence, tested for equivalence",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, primary endpoint",
+    "text": "To declare APBI and whole-breast irradiation equivalent regarding the risk of IBTR, the 90% CI for the observed HR comparing APBI to whole-breast irradiation had to be entirely between 0·667 and 1·5. We observed an HR of 1·22 with a 90% CI of 0·94–1·58, which did not meet the equivalence criteria and favoured whole-breast irradiation."
+   },
+   "context": {
+    "text": "At a median follow-up of 10·2 years (IQR 7·5–11·5)"
+   }
+  },
+  {
+   "id": "p01-b39-ibtr-10y",
+   "cohort": "p01-b39-itt",
+   "kind": "landmark-rate",
+   "endpoint": "Cumulative incidence of ipsilateral breast-tumour recurrence at 10 years",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "competingRisks": "other recurrences and death before ipsilateral breast recurrence",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "percent": 4.6,
+     "confidenceInterval": {
+      "lower": 3.7,
+      "upper": 5.7
+     }
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "percent": 3.9,
+     "confidenceInterval": {
+      "lower": 3.1,
+      "upper": 5.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, primary endpoint",
+    "text": "The 10-year cumulative incidence of IBTR was 3·9% (95% CI 3·1–5·0) in the whole-breast irradiation group and 4·6% (3·7–5·7) in the APBI group for an absolute difference of 0·7%"
+   }
+  },
+  {
+   "id": "p01-b39-ibtr-events",
+   "cohort": "p01-b39-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Ipsilateral breast-tumour recurrence events",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 10.2 years",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "numerator": 90,
+     "denominator": 2089
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "numerator": 71,
+     "denominator": 2036
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, primary endpoint",
+    "text": "71 (3%) of 2036 patients in the whole-breast irradiation group and 90 (4%) of 2089 in the APBI group who were evaluable for the primary outcome had IBTR."
+   },
+   "context": {
+    "text": "At a median follow-up of 10·2 years (IQR 7·5–11·5)"
+   }
+  },
+  {
+   "id": "p01-b39-ibtr-hr-per-protocol",
+   "cohort": "p01-b39-per-protocol",
+   "kind": "relative-effect",
+   "endpoint": "Ipsilateral breast-tumour recurrence, per-protocol",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Accelerated partial breast irradiation",
+   "referenceGroup": "Whole-breast irradiation",
+   "estimate": 1.29,
+   "confidenceInterval": {
+    "levelPercent": 90,
+    "lower": 0.99,
+    "upper": 1.69
+   },
+   "timeOrigin": "randomization",
+   "analysisSet": "per-protocol",
+   "analysisMethod": "per-protocol",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, per-protocol sensitivity analysis",
+    "text": "The primary equivalence analysis was repeated using the per-protocol population of 4023 patients and yielded consistent findings. 67 (3%) of 2004 patients in the whole-breast irradiation group and 88 (4%) of 2019 in the APBI group in the per-protocol population had IBTR. The HR was 1·29 (90% CI 0·99–1·69), again not meeting the criteria for equivalence and favouring whole-breast irradiation."
+   }
+  },
+  {
+   "id": "p01-b39-rfi-10y",
+   "cohort": "p01-b39-itt",
+   "kind": "landmark-rate",
+   "endpoint": "Recurrence-free interval at 10 years",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "percent": 91.8,
+     "confidenceInterval": {
+      "lower": 90.4,
+      "upper": 93.0
+     }
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "percent": 93.4,
+     "confidenceInterval": {
+      "lower": 92.1,
+      "upper": 94.6
+     }
+    }
+   ],
+   "statedSignificance": "significant",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, secondary endpoints",
+    "text": "Significantly more evaluable patients in the APBI group had recurrence-free interval events than patients in the whole-breast irradiation group (figure 3). The 10-year point estimate of recurrence-free interval for the whole-breast irradiation group was 93·4% (95% CI 92·1–94·6), and in the APBI group it was 91·8% (90·4–93·0; figure 3)."
+   }
+  },
+  {
+   "id": "p01-b39-ddfi-10y",
+   "cohort": "p01-b39-itt",
+   "kind": "landmark-rate",
+   "endpoint": "Distant disease-free interval at 10 years",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "percent": 96.7,
+     "confidenceInterval": {
+      "lower": 95.7,
+      "upper": 97.4
+     }
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "percent": 97.1,
+     "confidenceInterval": {
+      "lower": 96.2,
+      "upper": 97.8
+     }
+    }
+   ],
+   "statedSignificance": "not-significant",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, secondary endpoints",
+    "text": "There were no significant differences between APBI and whole-breast irradiation for distant disease-free interval or overall sur vival (figure 3). The 10-year point estimate for distant disease-free interval in the whole-breast irradiation group was 97·1% (96·2–97·8), and in the APBI group it was 96·7% (95·7–97·4)."
+   }
+  },
+  {
+   "id": "p01-b39-os-10y",
+   "cohort": "p01-b39-itt",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival at 10 years",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "analysis": "secondary",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "percent": 90.6,
+     "confidenceInterval": {
+      "lower": 89.1,
+      "upper": 91.9
+     }
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "percent": 91.3,
+     "confidenceInterval": {
+      "lower": 89.8,
+      "upper": 92.6
+     }
+    }
+   ],
+   "statedSignificance": "not-significant",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, overall survival",
+    "text": "There were 174 deaths reported in the whole-breast irradiation group and 199 in the APBI group. The 10-year point estimate for overall survival was 91·3% (89·8–92·6) in the whole-breast irradiation group and 90·6% (89·1–91·9) in the APBI group."
+   }
+  },
+  {
+   "id": "p01-b39-deaths",
+   "cohort": "p01-b39-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Deaths from any cause",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 10.2 years",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "numerator": 199,
+     "denominator": 2093
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "numerator": 174,
+     "denominator": 2039
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, overall survival",
+    "text": "There were 174 deaths reported in the whole-breast irradiation group and 199 in the APBI group. The 10-year point estimate for overall survival was 91·3% (89·8–92·6) in the whole-breast irradiation group and 90·6% (89·1–91·9) in the APBI group."
+   },
+   "context": {
+    "text": "2039 and 2093 patients respectively were available for survival analysis. At a median follow-up of 10·2 years (IQR 7·5–11·5)"
+   }
+  },
+  {
+   "id": "p01-b39-breast-cancer-deaths",
+   "cohort": "p01-b39-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Deaths from breast cancer",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 10.2 years",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "numerator": 49,
+     "denominator": 2093
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "numerator": 44,
+     "denominator": 2039
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, breast cancer deaths",
+    "text": "There were 93 (2%) deaths due to breast cancer (n=4132), with 44 (2%) of 2039 patients in the whole-breast irradiation group and 49 (2%) of 2093 patients in the APBI group."
+   },
+   "context": {
+    "text": "At a median follow-up of 10·2 years (IQR 7·5–11·5)"
+   }
+  },
+  {
+   "id": "p01-b39-dfs-hr",
+   "cohort": "p01-b39-itt",
+   "kind": "relative-effect",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Accelerated partial breast irradiation",
+   "referenceGroup": "Whole-breast irradiation",
+   "estimate": 1.12,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.98,
+    "upper": 1.29
+   },
+   "timeOrigin": "randomization",
+   "analysis": "post-hoc",
+   "hypothesisTest": {
+    "pValue": 0.1,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, disease-free survival",
+    "text": "There was no significant difference between radiotherapy groups for disease-free survival. 376 (18%) of 2036 patients in the whole-breast irradiation group and 435 (21%) of 2089 patients in the APBI group had a disease-free survival event (HR 1·12, 95% CI 0·98–1·29, p=0·10), with 10-year point estimates of 79·7% (77·7–81·6) for the whole-breast irradiation group and 78·1% (76·0–80·0) for the APBI group."
+   },
+   "context": {
+    "text": "Although it was not a protocol-specified secondary endpoint, for completeness, the endpoint of disease-free survival, define as the time from randomisation to breast cancer recurrence, second primary malignancy, or death, was also assessed."
+   }
+  },
+  {
+   "id": "p01-b39-dfs-10y",
+   "cohort": "p01-b39-itt",
+   "kind": "landmark-rate",
+   "endpoint": "Disease-free survival at 10 years",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 10,
+    "unit": "years"
+   },
+   "analysis": "post-hoc",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "percent": 78.1,
+     "confidenceInterval": {
+      "lower": 76.0,
+      "upper": 80.0
+     }
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "percent": 79.7,
+     "confidenceInterval": {
+      "lower": 77.7,
+      "upper": 81.6
+     }
+    }
+   ],
+   "statedSignificance": "not-significant",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, disease-free survival",
+    "text": "There was no significant difference between radiotherapy groups for disease-free survival. 376 (18%) of 2036 patients in the whole-breast irradiation group and 435 (21%) of 2089 patients in the APBI group had a disease-free survival event (HR 1·12, 95% CI 0·98–1·29, p=0·10), with 10-year point estimates of 79·7% (77·7–81·6) for the whole-breast irradiation group and 78·1% (76·0–80·0) for the APBI group."
+   }
+  },
+  {
+   "id": "p01-b39-dfs-events",
+   "cohort": "p01-b39-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Disease-free survival events",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 10.2 years",
+   "timeOrigin": "randomization",
+   "analysis": "post-hoc",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "numerator": 435,
+     "denominator": 2089
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "numerator": 376,
+     "denominator": 2036
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, disease-free survival",
+    "text": "There was no significant difference between radiotherapy groups for disease-free survival. 376 (18%) of 2036 patients in the whole-breast irradiation group and 435 (21%) of 2089 patients in the APBI group had a disease-free survival event (HR 1·12, 95% CI 0·98–1·29, p=0·10), with 10-year point estimates of 79·7% (77·7–81·6) for the whole-breast irradiation group and 78·1% (76·0–80·0) for the APBI group."
+   },
+   "context": {
+    "text": "At a median follow-up of 10·2 years (IQR 7·5–11·5)"
+   }
+  },
+  {
+   "id": "p01-b39-tox-grade1",
+   "cohort": "p01-b39-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Highest treatment toxicity grade 1",
+   "endpointType": "safety",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Highest grade recorded in follow-up",
+   "adverseEventGrade": {
+    "minimum": 1,
+    "maximum": 1
+   },
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "numerator": 845,
+     "denominator": 2089
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "numerator": 626,
+     "denominator": 2020
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, toxicity",
+    "text": "Adverse event information was available for 4109 (97%) of all enrolled patients, with 2020 in the whole-breast irradiation group and 2089 in APBI group. The highest CTCAE toxicity grade reported from APBI was grade 1 in 845 (40%), grade 2 in 921 (44%), and grade 3 in 201 (10%) patients. The highest toxicity reported from whole-breast irradiation was grade 1 in 626 (31%), grade 2 in 1193 (59%), and grade 3 in 143 (7%) patients. Grades 4 and 5 toxicities were low, in ten (<1%) patients in the APBI group and six (<1%) in the whole-breast irra diation group."
+   }
+  },
+  {
+   "id": "p01-b39-tox-grade2",
+   "cohort": "p01-b39-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Highest treatment toxicity grade 2",
+   "endpointType": "safety",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Highest grade recorded in follow-up",
+   "adverseEventGrade": {
+    "minimum": 2,
+    "maximum": 2
+   },
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "numerator": 921,
+     "denominator": 2089
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "numerator": 1193,
+     "denominator": 2020
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, toxicity",
+    "text": "Adverse event information was available for 4109 (97%) of all enrolled patients, with 2020 in the whole-breast irradiation group and 2089 in APBI group. The highest CTCAE toxicity grade reported from APBI was grade 1 in 845 (40%), grade 2 in 921 (44%), and grade 3 in 201 (10%) patients. The highest toxicity reported from whole-breast irradiation was grade 1 in 626 (31%), grade 2 in 1193 (59%), and grade 3 in 143 (7%) patients. Grades 4 and 5 toxicities were low, in ten (<1%) patients in the APBI group and six (<1%) in the whole-breast irra diation group."
+   }
+  },
+  {
+   "id": "p01-b39-tox-grade3",
+   "cohort": "p01-b39-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Highest treatment toxicity grade 3",
+   "endpointType": "safety",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Highest grade recorded in follow-up",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "numerator": 201,
+     "denominator": 2089
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "numerator": 143,
+     "denominator": 2020
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, toxicity",
+    "text": "Adverse event information was available for 4109 (97%) of all enrolled patients, with 2020 in the whole-breast irradiation group and 2089 in APBI group. The highest CTCAE toxicity grade reported from APBI was grade 1 in 845 (40%), grade 2 in 921 (44%), and grade 3 in 201 (10%) patients. The highest toxicity reported from whole-breast irradiation was grade 1 in 626 (31%), grade 2 in 1193 (59%), and grade 3 in 143 (7%) patients. Grades 4 and 5 toxicities were low, in ten (<1%) patients in the APBI group and six (<1%) in the whole-breast irra diation group."
+   }
+  },
+  {
+   "id": "p01-b39-tox-grade4-5",
+   "cohort": "p01-b39-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Highest treatment toxicity grade 4 or 5",
+   "endpointType": "safety",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Highest grade recorded in follow-up",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 5
+   },
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "numerator": 10,
+     "denominator": 2089
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "numerator": 6,
+     "denominator": 2020
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, toxicity",
+    "text": "Adverse event information was available for 4109 (97%) of all enrolled patients, with 2020 in the whole-breast irradiation group and 2089 in APBI group. The highest CTCAE toxicity grade reported from APBI was grade 1 in 845 (40%), grade 2 in 921 (44%), and grade 3 in 201 (10%) patients. The highest toxicity reported from whole-breast irradiation was grade 1 in 626 (31%), grade 2 in 1193 (59%), and grade 3 in 143 (7%) patients. Grades 4 and 5 toxicities were low, in ten (<1%) patients in the APBI group and six (<1%) in the whole-breast irra diation group."
+   }
+  },
+  {
+   "id": "p01-b39-second-primary-hr",
+   "cohort": "p01-b39-itt",
+   "kind": "relative-effect",
+   "endpoint": "Second primary cancer",
+   "endpointType": "safety",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Accelerated partial breast irradiation",
+   "referenceGroup": "Whole-breast irradiation",
+   "estimate": 0.93,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.76,
+    "upper": 1.13
+   },
+   "timeOrigin": "randomization",
+   "hypothesisTest": {
+    "pValue": 0.46,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, second primary cancers",
+    "text": "There were no significant differences in the number of patients with second primary cancers reported between the two groups. Of the 4125 patients with clinical follow-up data available, there were 392 (10%) with at least one second primary cancer reported, 200 (10%) of 2036 in the whole-breast irradiation group and 192 (9%) of 2089 in the APBI group (HR 0·93, 95% CI 0·76–1·13, p=0·46)."
+   }
+  },
+  {
+   "id": "p01-b39-second-primary-events",
+   "cohort": "p01-b39-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Second primary cancers",
+   "endpointType": "safety",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 10.2 years",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "numerator": 192,
+     "denominator": 2089
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "numerator": 200,
+     "denominator": 2036
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, second primary cancers",
+    "text": "There were no significant differences in the number of patients with second primary cancers reported between the two groups. Of the 4125 patients with clinical follow-up data available, there were 392 (10%) with at least one second primary cancer reported, 200 (10%) of 2036 in the whole-breast irradiation group and 192 (9%) of 2089 in the APBI group (HR 0·93, 95% CI 0·76–1·13, p=0·46)."
+   },
+   "context": {
+    "text": "At a median follow-up of 10·2 years (IQR 7·5–11·5)"
+   }
+  },
+  {
+   "id": "p01-b39-contralateral-hr",
+   "cohort": "p01-b39-itt",
+   "kind": "relative-effect",
+   "endpoint": "Contralateral breast cancer or ipsilateral breast sarcoma",
+   "endpointType": "safety",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "measure": "hazard-ratio",
+   "group": "Accelerated partial breast irradiation",
+   "referenceGroup": "Whole-breast irradiation",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 1.17
+   },
+   "timeOrigin": "randomization",
+   "hypothesisTest": {
+    "pValue": 0.29,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, second primary cancers",
+    "text": "Of the 392 patients with at least one second primary cancer, 135 (34%) reported contralateral breast cancers and ipsilateral breast sarcomas, 72 (36%) in the whole-breast irradiation group and 63 (33%) in the APBI group (HR 0·83, 0·59–1·17, p=0·29)."
+   }
+  },
+  {
+   "id": "p01-b39-endocrine-therapy",
+   "cohort": "p01-b39-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Adjuvant hormonal therapy among hormone receptor-positive patients",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Adjuvant treatment period",
+   "groups": [
+    {
+     "group": "Accelerated partial breast irradiation",
+     "numerator": 1458,
+     "denominator": 1710
+    },
+    {
+     "group": "Whole-breast irradiation",
+     "numerator": 1399,
+     "denominator": 1716
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, adjuvant treatment",
+    "text": "In 3426 patients with oestrogen-receptor-positive or progesterone-receptor-positive cancers, 1399 (82%) of 1716 in the whole-breast irradiation group underwent adjuvant hormonal therapy, as did 1458 (85%) of 1710 patients in the APBI group."
+   }
+  },
+  {
+   "id": "p01-b39-boost",
+   "cohort": "p01-b39-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Tumour-bed boost after whole-breast irradiation",
+   "endpointType": "clinical",
+   "population": "NSABP B-39/RTOG 0413: women with stage 0 to II breast cancer, including DCIS, after lumpectomy with negative margins",
+   "groupBasis": "single-group",
+   "assessment": "Radiotherapy",
+   "groups": [
+    {
+     "group": "Whole-breast irradiation",
+     "percent": 80,
+     "numerator": 1697
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7199428/",
+    "location": "Results, treatment delivered",
+    "text": "Of patients enrolled in the whole-breast irradiation group, 1697 (80%) received an optional 1-week sequential surgical-cavity boost to at least 60 Gy."
+   }
+  }
+ ],
+ "39265124": [
+  {
+   "id": "p01-tb01-pfs-hr",
+   "cohort": "p01-tb01-itt",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival by blinded independent central review",
+   "endpointType": "clinical",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "measure": "hazard-ratio",
+   "group": "Datopotamab deruxtecan",
+   "referenceGroup": "Investigator's choice of chemotherapy",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 0.76
+   },
+   "analysis": "co-primary",
+   "reader": "central",
+   "followUp": {
+    "statistic": "median",
+    "value": 10.8,
+    "unit": "months"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "test": "stratified log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Efficacy",
+    "text": "Dato-DXd demonstrated a 37% reduction in risk of progression or death compared with ICC (HR, 0.63 [95% CI, 0.52 to 0.76]; P < .0001; Fig 2A)."
+   },
+   "context": {
+    "text": "The median duration of study follow-up in TROPION-Breast01 was 10.8 months. PFS and OS were analyzed using a log-rank test stratified"
+   }
+  },
+  {
+   "id": "p01-tb01-pfs-median",
+   "cohort": "p01-tb01-itt",
+   "kind": "median-time-to-event",
+   "endpoint": "Median progression-free survival by blinded independent central review",
+   "endpointType": "clinical",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "unit": "months",
+   "reader": "central",
+   "analysis": "co-primary",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "median": 6.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.7,
+      "upper": 7.4
+     }
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "median": 4.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.2,
+      "upper": 5.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Efficacy",
+    "text": "The median PFS by BICR was 6.9 months (95% CI, 5.7 to 7.4) with Dato-DXd versus 4.9 months (95% CI, 4.2 to 5.5) with ICC."
+   }
+  },
+  {
+   "id": "p01-tb01-pfs-9m",
+   "cohort": "p01-tb01-itt",
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free at 9 months by blinded independent central review",
+   "endpointType": "clinical",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "landmark": {
+    "value": 9,
+    "unit": "months"
+   },
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "percent": 37.5
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "percent": 18.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Efficacy",
+    "text": "At 9 months, 37.5% of patients in the Dato-DXd arm versus 18.7% in the ICC arm were progression-free, as were 25.5% versus 14.6%, respectively, at 12 months (Fig 2A)."
+   }
+  },
+  {
+   "id": "p01-tb01-pfs-12m",
+   "cohort": "p01-tb01-itt",
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free at 12 months by blinded independent central review",
+   "endpointType": "clinical",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "percent": 25.5
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "percent": 14.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Efficacy",
+    "text": "At 9 months, 37.5% of patients in the Dato-DXd arm versus 18.7% in the ICC arm were progression-free, as were 25.5% versus 14.6%, respectively, at 12 months (Fig 2A)."
+   }
+  },
+  {
+   "id": "p01-tb01-pfs-events",
+   "cohort": "p01-tb01-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Progression-free survival events by blinded independent central review",
+   "endpointType": "clinical",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Median follow-up 10.8 months",
+   "timeOrigin": "randomization",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 212,
+     "denominator": 365
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 235,
+     "denominator": 367
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Efficacy",
+    "text": "In total, 212 of 365 patients (58.1%) who were randomly assigned to Dato-DXd and 235 of 367 (64%) patients who were randomly assigned to ICC had a PFS event as assessed by BICR."
+   },
+   "context": {
+    "text": "The median duration of study follow-up in TROPION-Breast01 was 10.8 months."
+   }
+  },
+  {
+   "id": "p01-tb01-pfs-investigator-hr",
+   "cohort": "p01-tb01-itt",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival by investigator assessment",
+   "endpointType": "clinical",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "measure": "hazard-ratio",
+   "group": "Datopotamab deruxtecan",
+   "referenceGroup": "Investigator's choice of chemotherapy",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 0.76
+   },
+   "analysis": "secondary",
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Efficacy",
+    "text": "PFS by investigator assessment was consistent with PFS by BICR (HR, 0.64 [95% CI, 0.53 to 0.76]; Appendix Fig A1)."
+   }
+  },
+  {
+   "id": "p01-tb01-os-hr-interim",
+   "cohort": "p01-tb01-itt",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival, interim analysis",
+   "endpointType": "clinical",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "measure": "hazard-ratio",
+   "group": "Datopotamab deruxtecan",
+   "referenceGroup": "Investigator's choice of chemotherapy",
+   "estimate": 0.84,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.62,
+    "upper": 1.14
+   },
+   "analysis": "interim",
+   "followUp": {
+    "statistic": "median",
+    "value": 10.8,
+    "unit": "months"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Interim analysis described by the authors as immature"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, overall survival",
+    "text": "A trend in interim OS data favoring the Dato-DXd arm was observed (HR, 0.84 [95% CI, 0.62 to 1.14]) although OS data were immature at this analysis (maturity, 23.4%; information fraction, 38.5%)."
+   },
+   "context": {
+    "text": "The median duration of study follow-up in TROPION-Breast01 was 10.8 months."
+   }
+  },
+  {
+   "id": "p01-tb01-orr",
+   "cohort": "p01-tb01-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Confirmed objective response by blinded independent central review",
+   "endpointType": "surrogate",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Best confirmed response",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 133,
+     "denominator": 365
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 84,
+     "denominator": 367
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 2 (response by BICR, intention-to-treat)",
+    "text": "Confirmed overall response, No. (%) | 133 (36.4) | 84 (22.9)"
+   },
+   "context": {
+    "text": "Variable | Dato-DXd (n = 365) | ICC (n = 367)"
+   }
+  },
+  {
+   "id": "p01-tb01-orr-or",
+   "cohort": "p01-tb01-itt",
+   "kind": "relative-effect",
+   "endpoint": "Confirmed objective response, odds ratio",
+   "endpointType": "surrogate",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "measure": "odds-ratio",
+   "group": "Datopotamab deruxtecan",
+   "referenceGroup": "Investigator's choice of chemotherapy",
+   "estimate": 1.95,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.41,
+    "upper": 2.71
+   },
+   "analysis": "secondary",
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Efficacy",
+    "text": "ORR by BICR was improved with Dato-DXd versus ICC (36.4% v 22.9%; odds ratio, 1.95 [95% CI, 1.41 to 2.71]; Table 2)."
+   }
+  },
+  {
+   "id": "p01-tb01-complete-response",
+   "cohort": "p01-tb01-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Complete response by blinded independent central review",
+   "endpointType": "surrogate",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Best overall response",
+   "analysisSet": "intention-to-treat",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 2,
+     "denominator": 365
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 0,
+     "denominator": 367
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 2 (response by BICR, intention-to-treat)",
+    "text": "Complete response | 2 (0.5) | 0"
+   },
+   "context": {
+    "text": "Variable | Dato-DXd (n = 365) | ICC (n = 367)"
+   }
+  },
+  {
+   "id": "p01-tb01-progressive-disease",
+   "cohort": "p01-tb01-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Progressive disease as best response",
+   "endpointType": "surrogate",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Best overall response",
+   "analysisSet": "intention-to-treat",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 58,
+     "denominator": 365
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 76,
+     "denominator": 367
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 2 (response by BICR, intention-to-treat)",
+    "text": "Progressive disease | 58 (15.9) | 76 (20.7)"
+   },
+   "context": {
+    "text": "Variable | Dato-DXd (n = 365) | ICC (n = 367)"
+   }
+  },
+  {
+   "id": "p01-tb01-disease-control-12w",
+   "cohort": "p01-tb01-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Disease control at 12 weeks",
+   "endpointType": "surrogate",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "12 weeks",
+   "reader": "central",
+   "analysisSet": "intention-to-treat",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 275,
+     "denominator": 365
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 234,
+     "denominator": 367
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 2 (response by BICR, intention-to-treat)",
+    "text": "Disease control rate at 12 weeks, %b | 275 (75.3) | 234 (63.8)"
+   },
+   "context": {
+    "text": "Variable | Dato-DXd (n = 365) | ICC (n = 367)"
+   }
+  },
+  {
+   "id": "p01-tb01-response-duration",
+   "cohort": "p01-tb01-itt",
+   "kind": "median-time-to-event",
+   "endpoint": "Duration of response",
+   "endpointType": "surrogate",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: confirmed responders",
+   "groupBasis": "assigned-treatment",
+   "unit": "months",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "median": 6.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.6,
+      "upper": 9.8
+     }
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "median": 5.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.9,
+      "upper": 6.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 2 (response by BICR, intention-to-treat)",
+    "text": "Median duration of response, months (95% CI) | 6.7 (5.6 to 9.8) | 5.7 (4.9 to 6.8)"
+   },
+   "context": {
+    "text": "Variable | Dato-DXd (n = 365) | ICC (n = 367)"
+   }
+  },
+  {
+   "id": "p01-tb01-subsequent-therapy",
+   "cohort": "p01-tb01-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Any subsequent anticancer therapy",
+   "endpointType": "clinical",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At data cutoff",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 192,
+     "denominator": 365
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 247,
+     "denominator": 367
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, subsequent therapy",
+    "text": "A lower proportion of patients in the Dato-DXd arm than in the ICC arm had received a subsequent anticancer therapy in any treatment line at DCO (192 [52.6%] v 247 [67.3%]; Appendix Table A3)."
+   },
+   "context": {
+    "text": "Characteristic | Dato-DXd (n = 365) | ICC (n = 367)"
+   }
+  },
+  {
+   "id": "p01-tb01-subsequent-adc",
+   "cohort": "p01-tb01-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Subsequent antibody-drug conjugate",
+   "endpointType": "clinical",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "At data cutoff",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 15,
+     "denominator": 365
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 52,
+     "denominator": 367
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, subsequent therapy",
+    "text": "Fifteen patients (4.1%) in the Dato-DXd arm and 52 patients (14.2%) in the ICC arm had received a subsequent ADC in any treatment line (trastuzumab deruxtecan: 3% in the Dato-DXd arm, 12% in the ICC arm; sacituzumab govitecan: 1.1% in the Dato-DXd arm, 4.1% in the ICC arm)."
+   },
+   "context": {
+    "text": "Characteristic | Dato-DXd (n = 365) | ICC (n = 367)"
+   }
+  },
+  {
+   "id": "p01-tb01-any-trae",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Any treatment-related adverse event",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 337,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 303,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Any TRAE | 337 (93.6) | 75 (20.8) | 303 (86.3) | 157 (44.7)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-grade3-trae",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 75,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 157,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Any TRAE | 337 (93.6) | 75 (20.8) | 303 (86.3) | 157 (44.7)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-nausea",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related nausea of any grade",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 184,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 83,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Nausea | 184 (51.1) | 5 (1.4) | 83 (23.6) | 2 (0.6)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-stomatitis",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related stomatitis of any grade",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 180,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 46,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Stomatitis | 180 (50) | 23 (6.4) | 46 (13.1) | 9 (2.6)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-alopecia",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related hair loss of any grade",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 131,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 72,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Alopecia | 131 (36.4) | 0 | 72 (20.5) | 0"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-fatigue",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related fatigue of any grade",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 85,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 64,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Fatigue | 85 (23.6) | 6 (1.7) | 64 (18.2) | 7 (2)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-dry-eye",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related dry eye of any grade",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 78,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 27,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Dry eye | 78 (21.7) | 2 (0.6) | 27 (7.7) | 0"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-vomiting",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related vomiting of any grade",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 71,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 27,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Vomiting | 71 (19.7) | 4 (1.1) | 27 (7.7) | 2 (0.6)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-keratitis",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related keratitis of any grade",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 52,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 17,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Keratitisa | 52 (14.4) | 2 (0.6) | 17 (4.8) | 0"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-anaemia",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related anaemia of any grade",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 40,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 69,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Anemia | 40 (11.1) | 4 (1.1) | 69 (19.7) | 7 (2)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-neutropenia",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related neutropenia of any grade",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 39,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 149,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Neutropeniab | 39 (10.8) | 4 (1.1) | 149 (42.5) | 108 (30.8)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-pp-erythrodysaesthesia",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related hand-foot syndrome of any grade",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 7,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 42,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Palmar-plantar erythrodysesthesia syndrome | 7 (1.9) | 0 | 42 (12) | 7 (2)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-stomatitis-grade3",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or higher treatment-related stomatitis",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 23,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 9,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Stomatitis | 180 (50) | 23 (6.4) | 46 (13.1) | 9 (2.6)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-neutropenia-grade3",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or higher treatment-related neutropenia",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 4,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 108,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Neutropeniab | 39 (10.8) | 4 (1.1) | 149 (42.5) | 108 (30.8)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-anaemia-grade3",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or higher treatment-related anaemia",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 4,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 7,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Anemia | 40 (11.1) | 4 (1.1) | 69 (19.7) | 7 (2)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-leukopenia-grade3",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or higher treatment-related leukopenia",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 2,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 24,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Leukopeniac | 26 (7.2) | 2 (0.6) | 60 (17.1) | 24 (6.8)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-febrile-neutropenia-grade3",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or higher treatment-related febrile neutropenia",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 0,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 8,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Febrile neutropenia | 0 | 0 | 8 (2.3) | 8 (2.3)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-diarrhoea-grade3",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or higher treatment-related diarrhoea",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 0,
+     "denominator": 360
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 4,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Table 3 (treatment-related adverse events, safety population); columns are any grade and grade 3 or higher for each arm",
+    "text": "Diarrhea | 27 (7.5) | 0 | 43 (12.3) | 4 (1.1)"
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-serious-trae",
+   "cohort": "p01-tb01-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Serious treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "percent": 5.8
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "percent": 9.1
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Safety",
+    "text": "Serious TRAEs occurred in 5.8% of patients in the Dato-DXd arm and 9.1% in the ICC arm. TRAEs led to dose reductions in 20.8% of patients in the Dato-DXd arm versus 30.2% in the ICC arm and dose interruptions in 11.9% versus 24.5% of patients, respectively (if multiple dose adjustments were made for a TRAE, only the worst action taken was captured). Treatment discontinuations because of TRAEs were reported in 2.5% of patients in the Dato-DXd arm and 2.6% in the ICC arm."
+   },
+   "context": {
+    "text": "Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-dose-reduction",
+   "cohort": "p01-tb01-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Dose reduction because of treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "percent": 20.8
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "percent": 30.2
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Safety",
+    "text": "Serious TRAEs occurred in 5.8% of patients in the Dato-DXd arm and 9.1% in the ICC arm. TRAEs led to dose reductions in 20.8% of patients in the Dato-DXd arm versus 30.2% in the ICC arm and dose interruptions in 11.9% versus 24.5% of patients, respectively (if multiple dose adjustments were made for a TRAE, only the worst action taken was captured). Treatment discontinuations because of TRAEs were reported in 2.5% of patients in the Dato-DXd arm and 2.6% in the ICC arm."
+   },
+   "context": {
+    "text": "Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-dose-interruption",
+   "cohort": "p01-tb01-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Dose interruption because of treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "percent": 11.9
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "percent": 24.5
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Safety",
+    "text": "Serious TRAEs occurred in 5.8% of patients in the Dato-DXd arm and 9.1% in the ICC arm. TRAEs led to dose reductions in 20.8% of patients in the Dato-DXd arm versus 30.2% in the ICC arm and dose interruptions in 11.9% versus 24.5% of patients, respectively (if multiple dose adjustments were made for a TRAE, only the worst action taken was captured). Treatment discontinuations because of TRAEs were reported in 2.5% of patients in the Dato-DXd arm and 2.6% in the ICC arm."
+   },
+   "context": {
+    "text": "Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-discontinuation",
+   "cohort": "p01-tb01-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Discontinuation because of treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "percent": 2.5
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "percent": 2.6
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Safety",
+    "text": "Serious TRAEs occurred in 5.8% of patients in the Dato-DXd arm and 9.1% in the ICC arm. TRAEs led to dose reductions in 20.8% of patients in the Dato-DXd arm versus 30.2% in the ICC arm and dose interruptions in 11.9% versus 24.5% of patients, respectively (if multiple dose adjustments were made for a TRAE, only the worst action taken was captured). Treatment discontinuations because of TRAEs were reported in 2.5% of patients in the Dato-DXd arm and 2.6% in the ICC arm."
+   },
+   "context": {
+    "text": "Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-fatal-trae",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Fatal treatment-related adverse events",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "single-group",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "numerator": 1,
+     "denominator": 351
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Safety",
+    "text": "No fatal TRAEs were reported in the Dato-DXd arm by the investigator, whereas one patient in the ICC arm died because of a TRAE (febrile neutropenia)."
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-gcsf-use",
+   "cohort": "p01-tb01-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Use of granulocyte colony-stimulating factor during treatment",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "percent": 2.7
+    },
+    {
+     "group": "Investigator's choice of chemotherapy",
+     "percent": 22.1
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Safety",
+    "text": "Granulocyte-colony stimulating factor was used during treatment in 22.1% of patients in the ICC arms compared with 2.7% of patients in the Dato-DXd arm."
+   },
+   "context": {
+    "text": "Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-ild",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Adjudicated drug-related interstitial lung disease or pneumonitis",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "single-group",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 12,
+     "denominator": 360
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Safety (adverse events of special interest)",
+    "text": "Twelve patients (3.3%) in the Dato-DXd arm had adjudicated drug-related ILD/pneumonitis (Appendix Table A4); most events were grade 1/2, but two patients had adjudicated grade 3 drug-related events, and one patient had an adjudicated grade 5 drug-related event (this grade 5 event was characterized by the investigator as grade 3 pneumonitis, with death attributed to disease progression)."
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-ild-fatal",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Adjudicated grade 5 drug-related interstitial lung disease",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "single-group",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 1,
+     "denominator": 360
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Safety (adverse events of special interest)",
+    "text": "Twelve patients (3.3%) in the Dato-DXd arm had adjudicated drug-related ILD/pneumonitis (Appendix Table A4); most events were grade 1/2, but two patients had adjudicated grade 3 drug-related events, and one patient had an adjudicated grade 5 drug-related event (this grade 5 event was characterized by the investigator as grade 3 pneumonitis, with death attributed to disease progression)."
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-ocular-grade3",
+   "cohort": "p01-tb01-safety",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 ocular surface events",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "single-group",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "numerator": 3,
+     "denominator": 360
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Safety (ocular surface events)",
+    "text": "Three patients had grade 3 ocular surface events in the Dato-DXd arm (one patient with dry eye, one patient with punctate keratitis, and one patient with dry eye and ulcerative keratitis; no grade 4/5 events); there were no grade ≥3 ocular surface events with ICC."
+   },
+   "context": {
+    "text": "TRAE | Dato-DXd (n = 360), No. (%) | ICC (n = 351), No. (%) Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  },
+  {
+   "id": "p01-tb01-mucositis",
+   "cohort": "p01-tb01-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Oral mucositis or stomatitis of any grade, special-interest grouping",
+   "endpointType": "safety",
+   "population": "TROPION-Breast01: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of chemotherapy: safety population",
+   "groupBasis": "single-group",
+   "assessment": "Treatment period and 35 days after the last dose",
+   "groups": [
+    {
+     "group": "Datopotamab deruxtecan",
+     "percent": 55.6
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11771365/",
+    "location": "Results, Safety (adverse events of special interest)",
+    "text": "Oral mucositis/stomatitis events in the Dato-DXd arm were mostly low grade (any grade/grade 1/grade 2: 55.6%/25.3%/23.3%) and led to discontinuation in one patient."
+   },
+   "context": {
+    "text": "Safety was assessed from screening until 35 days after the last dose of study drug"
+   }
+  }
+ ]
+}

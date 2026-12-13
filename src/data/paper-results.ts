@@ -339,6 +339,9 @@ for (const [pmid, results] of Object.entries(wave9hBackfill)) {
 }
 
 bindLegacyResults(byPmid);
+import pool179 from "./paper-results-fulltext-pool179-floor-2026-12.json";
+import { registerPool179 } from "./reasoning/ingestion-backfill-pool179-floor-2026-12";
+registerPool179(byPmid, pool179);
 import { appendPool77Results } from "./reasoning/ingestion-backfill-pool77-thoracic-gynae-2026-12"; appendPool77Results(byPmid);
 import { appendPool78Results } from "./reasoning/ingestion-backfill-pool78-gu-mel-2026-12"; appendPool78Results(byPmid);
 import { supplementPool82 } from "./reasoning/ingestion-backfill-pool82-gi-2026-12"; supplementPool82(byPmid);

@@ -235,6 +235,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
     pool17BreastBackfill[name],
     pool18GiBackfill[name],
     pool25BreastBackfill[name],
+    require("./ingestion-backfill-pool33-breast-2026-12.ts").pool33BreastBackfill(name, paperResults) as SliceAddition | undefined, // eslint-disable-line @typescript-eslint/no-require-imports
     pool05HemeBackfill[name],
     pool06CnsRareBackfill[name],
     pool08HemeBackfill[name],

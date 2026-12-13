@@ -1,0 +1,2899 @@
+{
+  "29180633": [
+    {
+      "id": "p47-pilot-restart",
+      "cohort": "p47-pilot-restart",
+      "population": "Adaptive abiraterone pilot in metastatic castration-resistant prostate cancer, Patients completing two adaptive cycles",
+      "groupBasis": "single-group",
+      "endpoint": "PSA decline exceeding 50% after restarting abiraterone",
+      "endpointType": "surrogate",
+      "assessment": "Restart at cycle three",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Adaptive abiraterone",
+          "numerator": 4,
+          "denominator": 4
+        }
+      ],
+      "subgroup": {
+        "definition": "Patients completing two adaptive cycles",
+        "basis": "observed-outcome"
+      },
+      "analysis": "primary",
+      "maturity": {
+        "final": false,
+        "note": "Interim report of the initial pilot cohort."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703947/",
+        "location": "Results",
+        "text": "Four patients have completed two adaptive cycles and all four patients achieved > 50% decline of PSA when abiraterone was restarted at cycle 3 (primary end point)."
+      },
+      "context": {
+        "text": "End points: The primary measurement end point was PSA response rate (defined as 50% decline of pre-abiraterone PSA) after completing two cycles of adaptive therapy."
+      }
+    },
+    {
+      "id": "p47-pilot-ongoing",
+      "cohort": "p47-pilot",
+      "population": "Adaptive abiraterone pilot in metastatic castration-resistant prostate cancer",
+      "groupBasis": "single-group",
+      "endpoint": "Remaining on adaptive therapy study",
+      "endpointType": "clinical",
+      "assessment": "At interim reporting",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Adaptive abiraterone",
+          "numerator": 10,
+          "denominator": 11
+        }
+      ],
+      "maturity": {
+        "final": false,
+        "note": "Interim report of the initial pilot cohort."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703947/",
+        "location": "Methods, study design and treatment",
+        "text": "Of the 11 initial patients, 10 remain on trial and one has exhibited radiographic progression."
+      },
+      "context": {
+        "text": "At the time of writing, 11 patients (Table 2) have been on the trial sufficiently long (>10 months) to be compared with a contemporaneous cohort and historic controls."
+      }
+    },
+    {
+      "id": "p47-pilot-psa",
+      "cohort": "p47-pilot",
+      "population": "Adaptive abiraterone pilot in metastatic castration-resistant prostate cancer",
+      "groupBasis": "single-group",
+      "endpoint": "PSA progression",
+      "endpointType": "surrogate",
+      "assessment": "Through interim follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Adaptive abiraterone",
+          "numerator": 3,
+          "denominator": 11
+        }
+      ],
+      "maturity": {
+        "final": false,
+        "note": "Interim report of the initial pilot cohort."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703947/",
+        "location": "Results",
+        "text": "PSA progression has been observed in three patients at 11, 21, and 28 months."
+      },
+      "context": {
+        "text": "At the time of writing, 11 patients (Table 2) have been on the trial sufficiently long (>10 months) to be compared with a contemporaneous cohort and historic controls."
+      }
+    },
+    {
+      "id": "p47-pilot-discord",
+      "cohort": "p47-pilot",
+      "population": "Adaptive abiraterone pilot in metastatic castration-resistant prostate cancer",
+      "groupBasis": "single-group",
+      "endpoint": "PSA progression without radiographic progression",
+      "endpointType": "surrogate",
+      "assessment": "Through interim follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Adaptive abiraterone",
+          "numerator": 2,
+          "denominator": 11
+        }
+      ],
+      "maturity": {
+        "final": false,
+        "note": "Interim report of the initial pilot cohort."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703947/",
+        "location": "Results",
+        "text": "One patient developed PSA and radiographic progression at month 11. Two patients have exhibited PSA progression at 21 and 28 months but remain on trial with no radiographic progression."
+      },
+      "context": {
+        "text": "At the time of writing, 11 patients (Table 2) have been on the trial sufficiently long (>10 months) to be compared with a contemporaneous cohort and historic controls."
+      }
+    },
+    {
+      "id": "p47-pilot-toxicity",
+      "cohort": "p47-pilot",
+      "population": "Adaptive abiraterone pilot in metastatic castration-resistant prostate cancer",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 2 or higher adverse events requiring discontinuation of abiraterone and prednisone",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Adaptive abiraterone",
+          "numerator": 0,
+          "denominator": 11
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 2
+      },
+      "maturity": {
+        "final": false,
+        "note": "Interim report of the initial pilot cohort."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703947/",
+        "location": "Results",
+        "text": "None of the 11 patients have experienced grade 2 or above adverse events that would necessitate stopping abiraterone and prednisone."
+      },
+      "context": {
+        "text": "At the time of writing, 11 patients (Table 2) have been on the trial sufficiently long (>10 months) to be compared with a contemporaneous cohort and historic controls."
+      }
+    },
+    {
+      "id": "p47-pilot-exposure",
+      "cohort": "p47-pilot",
+      "population": "Adaptive abiraterone pilot in metastatic castration-resistant prostate cancer",
+      "groupBasis": "single-group",
+      "endpoint": "Average cumulative abiraterone dose relative to continuous dosing",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "measure": "Cumulative dose relative to standard dosing",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Adaptive abiraterone",
+          "summary": {
+            "statistic": "mean",
+            "value": 47
+          }
+        }
+      ],
+      "maturity": {
+        "final": false,
+        "note": "Interim report of the initial pilot cohort."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703947/",
+        "location": "Results",
+        "text": "Also notable is the reduction in cumulative drug dose. Because of the on/off cycling of abiraterone, the adaptive therapy cohort has received an average cumulative dose of just 47% compared to continuous dosing used in standard of care (Fig. 5; Table 2). Three of the 11 patients have received < 25% of the cumulative SOC dose."
+      }
+    },
+    {
+      "id": "p47-pilot-quarter",
+      "cohort": "p47-pilot",
+      "population": "Adaptive abiraterone pilot in metastatic castration-resistant prostate cancer",
+      "groupBasis": "single-group",
+      "endpoint": "Cumulative abiraterone dose below a quarter of standard dosing",
+      "endpointType": "clinical",
+      "assessment": "At interim reporting",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Adaptive abiraterone",
+          "numerator": 3,
+          "denominator": 11
+        }
+      ],
+      "maturity": {
+        "final": false,
+        "note": "Interim report of the initial pilot cohort."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703947/",
+        "location": "Results",
+        "text": "Also notable is the reduction in cumulative drug dose. Because of the on/off cycling of abiraterone, the adaptive therapy cohort has received an average cumulative dose of just 47% compared to continuous dosing used in standard of care (Fig. 5; Table 2). Three of the 11 patients have received < 25% of the cumulative SOC dose."
+      }
+    },
+    {
+      "id": "p47-pilot-progression",
+      "cohort": "p47-pilot-comparison",
+      "population": "Adaptive pilot and contemporaneous continuous abiraterone cohort with an initial PSA response",
+      "groupBasis": "received-treatment",
+      "endpoint": "Both PSA and radiographic progression",
+      "endpointType": "surrogate",
+      "assessment": "By interim reporting",
+      "maturity": {
+        "final": false,
+        "note": "Interim report of the initial pilot cohort."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Adaptive abiraterone",
+          "numerator": 1,
+          "denominator": 11
+        },
+        {
+          "group": "Continuous abiraterone",
+          "numerator": 14,
+          "denominator": 16
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Fisher exact test for radiographic progression status",
+        "relation": "less-than",
+        "pValue": 0.001
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703947/",
+        "location": "Results",
+        "text": "In this cohort, 14 of 16 (as opposed to 1 of 11 in our trial cohort) have shown both PSA and radiographic progression. The median times to PSA and radiographic progression are 9 and 14 months, respectively. A Fisher’s exact test on the 2 × 2 contingency table (therapy group × radiographic progression status) is highly significant (p < 0.001)."
+      },
+      "context": {
+        "text": "A contemporaneous (treated within the past 5 years by the same team of physicians) cohort was generated from 16 patients with chemotherapy naive mCRPC who exhibited an initial PSA decline of >50% of baseline while on continuous abiraterone as standard of care. Identical to our study, these patients had ECOG 0–1 performance status (PFS), no visceral metastases and had follow ups for at least 6 months after their first dose of abiraterone. This cohort consists of patients who would have been eligible for the trial but were treated prior to its opening or elected not to participate."
+      }
+    },
+    {
+      "id": "p47-pilot-psa-time",
+      "cohort": "p47-pilot-comparison",
+      "population": "Adaptive pilot and contemporaneous continuous abiraterone cohort with an initial PSA response",
+      "groupBasis": "received-treatment",
+      "endpoint": "Time to PSA progression",
+      "endpointType": "surrogate",
+      "maturity": {
+        "final": false,
+        "note": "The adaptive median was unreached and at least 27 months at submission."
+      },
+      "kind": "median-time-to-event",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Adaptive abiraterone",
+          "median": "not-reached"
+        },
+        {
+          "group": "Continuous abiraterone",
+          "median": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703947/",
+        "location": "Results",
+        "text": "In this cohort, 14 of 16 (as opposed to 1 of 11 in our trial cohort) have shown both PSA and radiographic progression. The median times to PSA and radiographic progression are 9 and 14 months, respectively."
+      },
+      "context": {
+        "text": "Our adaptive therapy cohort has not reached a median time to either PSA or radiographic progression but, at the time of submission, they can be no  less than 27 months."
+      },
+      "endpointDefinition": "Time on abiraterone until progression"
+    },
+    {
+      "id": "p47-pilot-scan-time",
+      "cohort": "p47-pilot-comparison",
+      "population": "Adaptive pilot and contemporaneous continuous abiraterone cohort with an initial PSA response",
+      "groupBasis": "received-treatment",
+      "endpoint": "Time to radiographic progression",
+      "endpointType": "surrogate",
+      "maturity": {
+        "final": false,
+        "note": "The adaptive median was unreached and at least 27 months at submission."
+      },
+      "kind": "median-time-to-event",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Adaptive abiraterone",
+          "median": "not-reached"
+        },
+        {
+          "group": "Continuous abiraterone",
+          "median": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703947/",
+        "location": "Results",
+        "text": "In this cohort, 14 of 16 (as opposed to 1 of 11 in our trial cohort) have shown both PSA and radiographic progression. The median times to PSA and radiographic progression are 9 and 14 months, respectively."
+      },
+      "context": {
+        "text": "Our adaptive therapy cohort has not reached a median time to either PSA or radiographic progression but, at the time of submission, they can be no  less than 27 months."
+      },
+      "endpointDefinition": "Time on abiraterone until progression"
+    }
+  ],
+  "38704501": [
+    {
+      "id": "p47-focus-cr",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Best overall response of complete response",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 7.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "In the treated population, the primary end point, ORR, was 36.3 % (95 % CI, 26.44–47.01 %), as assessed by IRC (Table 2). The best overall response was a complete response (CR) for 7.7 %, a partial response (PR) for 28.6 %, and stable disease (SD) for 37.4 % of the patients (Table 2). In the treated population, DCR was 73.6 % (95 % CI, 63.35–82.31 %)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-pr",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Best overall response of partial response",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 28.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "In the treated population, the primary end point, ORR, was 36.3 % (95 % CI, 26.44–47.01 %), as assessed by IRC (Table 2). The best overall response was a complete response (CR) for 7.7 %, a partial response (PR) for 28.6 %, and stable disease (SD) for 37.4 % of the patients (Table 2). In the treated population, DCR was 73.6 % (95 % CI, 63.35–82.31 %)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-sd",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Best overall response of stable disease",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 37.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "In the treated population, the primary end point, ORR, was 36.3 % (95 % CI, 26.44–47.01 %), as assessed by IRC (Table 2). The best overall response was a complete response (CR) for 7.7 %, a partial response (PR) for 28.6 %, and stable disease (SD) for 37.4 % of the patients (Table 2). In the treated population, DCR was 73.6 % (95 % CI, 63.35–82.31 %)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-control",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Disease control",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 73.6,
+          "confidenceInterval": {
+            "lower": 63.35,
+            "upper": 82.31,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "In the treated population, the primary end point, ORR, was 36.3 % (95 % CI, 26.44–47.01 %), as assessed by IRC (Table 2). The best overall response was a complete response (CR) for 7.7 %, a partial response (PR) for 28.6 %, and stable disease (SD) for 37.4 % of the patients (Table 2). In the treated population, DCR was 73.6 % (95 % CI, 63.35–82.31 %)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-os",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "median": 20.5,
+          "confidenceInterval": {
+            "lower": 16.79,
+            "upper": 25.26,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 36.4,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "At the 2 December 2022 data cutoff, the median OS in the treated population was 20.5 months (95 % CI, 16.79–25.26 months), with 80 % of the patients surviving at least 1 year and 43 % of the patients surviving at least 2 years (Table 2; Fig. 1b)."
+      },
+      "context": {
+        "text": "At the time of the data cutoff (2 December 2022), the median follow-up period was 36.4 months, and 17.6 % of the treated patients were still being followed for survival."
+      }
+    },
+    {
+      "id": "p47-focus-os-1",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "timeOrigin": "registration",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 80,
+          "confidenceInterval": {
+            "lower": 70,
+            "upper": 87,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "At the 2 December 2022 data cutoff, the median OS in the treated population was 20.5 months (95 % CI, 16.79–25.26 months), with 80 % of the patients surviving at least 1 year and 43 % of the patients surviving at least 2 years (Table 2; Fig. 1b)."
+      },
+      "context": {
+        "location": "Table 2, overall survival",
+        "text": "Overall survival at 1 year: % (95 % CI)d80 (70–87)"
+      }
+    },
+    {
+      "id": "p47-focus-os-2",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "timeOrigin": "registration",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 43,
+          "confidenceInterval": {
+            "lower": 32,
+            "upper": 53,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "At the 2 December 2022 data cutoff, the median OS in the treated population was 20.5 months (95 % CI, 16.79–25.26 months), with 80 % of the patients surviving at least 1 year and 43 % of the patients surviving at least 2 years (Table 2; Fig. 1b)."
+      },
+      "context": {
+        "location": "Table 2, overall survival",
+        "text": "Overall survival at 2 years: % (95 % CI)d43 (32–53)"
+      }
+    },
+    {
+      "id": "p47-focus-pfs",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "median": 9,
+          "confidenceInterval": {
+            "lower": 6.34,
+            "upper": 11.56,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The mPFS was 9 months (95 % CI, 6.34–11.56 months; Table 2; Fig. 1a)."
+      },
+      "context": {
+        "text": "Time-to-event variables were summarized using Kaplan-Meier methods. For the calculation of time-to-event end points except for DOR, the start date was the patient eligibility date."
+      }
+    },
+    {
+      "id": "p47-focus-hepatic-pfs",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Hepatic progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "median": 13.9,
+          "confidenceInterval": {
+            "lower": 9.3,
+            "upper": 16.66,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The median time to objective response and hepatic PFS were respectively 3.3 months (95 % CI, 2.86–5.59 months) and 13.9 months (95 % CI, 9.30–16.66 months). The hepatic ORR was 41.8 % (95 % CI, 31.50–52.57 %; Table 2)."
+      },
+      "context": {
+        "text": "Time-to-event variables were summarized using Kaplan-Meier methods. For the calculation of time-to-event end points except for DOR, the start date was the patient eligibility date."
+      }
+    },
+    {
+      "id": "p47-focus-hepatic-orr",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Hepatic objective response",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 41.8,
+          "confidenceInterval": {
+            "lower": 31.5,
+            "upper": 52.57,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The median time to objective response and hepatic PFS were respectively 3.3 months (95 % CI, 2.86–5.59 months) and 13.9 months (95 % CI, 9.30–16.66 months). The hepatic ORR was 41.8 % (95 % CI, 31.50–52.57 %; Table 2)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-response-time",
+      "cohort": "um-focus-responders",
+      "population": "FOCUS responders after melphalan perfusion",
+      "groupBasis": "single-group",
+      "endpoint": "Time to objective response",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "median": 3.3,
+          "confidenceInterval": {
+            "lower": 2.86,
+            "upper": 5.59,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The median time to objective response and hepatic PFS were respectively 3.3 months (95 % CI, 2.86–5.59 months) and 13.9 months (95 % CI, 9.30–16.66 months). The hepatic ORR was 41.8 % (95 % CI, 31.50–52.57 %; Table 2)."
+      },
+      "context": {
+        "text": "Time-to-event variables were summarized using Kaplan-Meier methods. For the calculation of time-to-event end points except for DOR, the start date was the patient eligibility date."
+      }
+    },
+    {
+      "id": "p47-focus-only-orr",
+      "cohort": "p47-focus-only",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma, liver-only disease",
+      "groupBasis": "single-group",
+      "endpoint": "Objective response by extent of disease",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 37.5
+        }
+      ],
+      "subgroup": {
+        "definition": "liver-only disease",
+        "basis": "measured-characteristic"
+      },
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Discussion, disease extent",
+        "text": "Efficacy of PHP was consistent for patients with both hepatic-only and hepatic and extrahepatic disease, including ORRs of 37.5 % and 33.3 %, respectively, and mPFS periods of 9.3 and 6.2 months, respectively."
+      },
+      "context": {
+        "text": "Adverse events (AEs) were assessed by investigators and graded according to National Cancer Institute Common Terminology Criteria for Adverse Events version 4.03.25 Post hoc analyses were performed to evaluate the relationship between tumor response and survival and to assess outcomes for the patients with hepatic-only disease versus hepatic and extrahepatic disease."
+      }
+    },
+    {
+      "id": "p47-focus-only-pfs",
+      "cohort": "p47-focus-only",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma, liver-only disease",
+      "groupBasis": "single-group",
+      "endpoint": "Progression-free survival by extent of disease",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "median": 9.3
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "liver-only disease",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Discussion, disease extent",
+        "text": "Efficacy of PHP was consistent for patients with both hepatic-only and hepatic and extrahepatic disease, including ORRs of 37.5 % and 33.3 %, respectively, and mPFS periods of 9.3 and 6.2 months, respectively."
+      },
+      "context": {
+        "text": "Time-to-event variables were summarized using Kaplan-Meier methods. For the calculation of time-to-event end points except for DOR, the start date was the patient eligibility date."
+      }
+    },
+    {
+      "id": "p47-focus-extra-orr",
+      "cohort": "p47-focus-extra",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma, liver and extrahepatic disease",
+      "groupBasis": "single-group",
+      "endpoint": "Objective response by extent of disease",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 33.3
+        }
+      ],
+      "subgroup": {
+        "definition": "liver and extrahepatic disease",
+        "basis": "measured-characteristic"
+      },
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Discussion, disease extent",
+        "text": "Efficacy of PHP was consistent for patients with both hepatic-only and hepatic and extrahepatic disease, including ORRs of 37.5 % and 33.3 %, respectively, and mPFS periods of 9.3 and 6.2 months, respectively."
+      },
+      "context": {
+        "text": "Adverse events (AEs) were assessed by investigators and graded according to National Cancer Institute Common Terminology Criteria for Adverse Events version 4.03.25 Post hoc analyses were performed to evaluate the relationship between tumor response and survival and to assess outcomes for the patients with hepatic-only disease versus hepatic and extrahepatic disease."
+      }
+    },
+    {
+      "id": "p47-focus-extra-pfs",
+      "cohort": "p47-focus-extra",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma, liver and extrahepatic disease",
+      "groupBasis": "single-group",
+      "endpoint": "Progression-free survival by extent of disease",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "median": 6.2
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "liver and extrahepatic disease",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Discussion, disease extent",
+        "text": "Efficacy of PHP was consistent for patients with both hepatic-only and hepatic and extrahepatic disease, including ORRs of 37.5 % and 33.3 %, respectively, and mPFS periods of 9.3 and 6.2 months, respectively."
+      },
+      "context": {
+        "text": "Time-to-event variables were summarized using Kaplan-Meier methods. For the calculation of time-to-event end points except for DOR, the start date was the patient eligibility date."
+      }
+    },
+    {
+      "id": "p47-focus-os-partial",
+      "cohort": "p47-focus-partial",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma, Best response of partial response",
+      "groupBasis": "single-group",
+      "endpoint": "Overall survival by best response",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "median": 28.2,
+          "confidenceInterval": {
+            "lower": 23.46,
+            "upper": 34.46,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Best response of partial response",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The results from a post hoc analysis of the relationship between tumor response and survival demonstrated a statistically significant difference (P < 0.0001) between the patients who had a best overall response of PR, SD, and progressive disease (PD), with respective median OS values of 28.2 months (95 % CI, 23.46–34.46 months), 19.3 months (95 % CI, 15.90–23.00 months), and 12.0 months (95 % CI, 8.18–14.03 months)."
+      },
+      "context": {
+        "text": "Time-to-event variables were summarized using Kaplan-Meier methods. For the calculation of time-to-event end points except for DOR, the start date was the patient eligibility date."
+      }
+    },
+    {
+      "id": "p47-focus-os-stable",
+      "cohort": "p47-focus-stable",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma, Best response of stable disease",
+      "groupBasis": "single-group",
+      "endpoint": "Overall survival by best response",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "median": 19.3,
+          "confidenceInterval": {
+            "lower": 15.9,
+            "upper": 23,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Best response of stable disease",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The results from a post hoc analysis of the relationship between tumor response and survival demonstrated a statistically significant difference (P < 0.0001) between the patients who had a best overall response of PR, SD, and progressive disease (PD), with respective median OS values of 28.2 months (95 % CI, 23.46–34.46 months), 19.3 months (95 % CI, 15.90–23.00 months), and 12.0 months (95 % CI, 8.18–14.03 months)."
+      },
+      "context": {
+        "text": "Time-to-event variables were summarized using Kaplan-Meier methods. For the calculation of time-to-event end points except for DOR, the start date was the patient eligibility date."
+      }
+    },
+    {
+      "id": "p47-focus-os-progression",
+      "cohort": "p47-focus-progression",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma, Best response of progressive disease",
+      "groupBasis": "single-group",
+      "endpoint": "Overall survival by best response",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "median": 12,
+          "confidenceInterval": {
+            "lower": 8.18,
+            "upper": 14.03,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Best response of progressive disease",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The results from a post hoc analysis of the relationship between tumor response and survival demonstrated a statistically significant difference (P < 0.0001) between the patients who had a best overall response of PR, SD, and progressive disease (PD), with respective median OS values of 28.2 months (95 % CI, 23.46–34.46 months), 19.3 months (95 % CI, 15.90–23.00 months), and 12.0 months (95 % CI, 8.18–14.03 months)."
+      },
+      "context": {
+        "text": "Time-to-event variables were summarized using Kaplan-Meier methods. For the calculation of time-to-event end points except for DOR, the start date was the patient eligibility date."
+      }
+    },
+    {
+      "id": "p47-focus-complete",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Completion of the maximum six cycles",
+      "endpointType": "clinical",
+      "assessment": "Completion of protocol treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 37.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "More than one third (37.4 %) of the patients in the treated population completed the maximum of six cycles permitted per protocol. The primary reasons for discontinuation were disease progression (28.6 %) and AEs/serious AEs (18.7 %)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-stop-pd",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Discontinuation for disease progression",
+      "endpointType": "clinical",
+      "assessment": "During protocol treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 28.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "More than one third (37.4 %) of the patients in the treated population completed the maximum of six cycles permitted per protocol. The primary reasons for discontinuation were disease progression (28.6 %) and AEs/serious AEs (18.7 %)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-stop-treated",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Discontinuation primarily due to adverse events among treated patients",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 18.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "More than one third (37.4 %) of the patients in the treated population completed the maximum of six cycles permitted per protocol. The primary reasons for discontinuation were disease progression (28.6 %) and AEs/serious AEs (18.7 %)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-severe-any",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 3 or 4 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 81.1
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "Grades 3 and 4 TEAEs were reported in 81.1 % of the patients including grade 3 or 4 thrombocytopenia (54.7 %), leukopenia (33.7 %), anemia (32.6 %), and neutropenia (29.5 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-severe-platelets",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 3 or 4 treatment-emergent thrombocytopenia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 54.7
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "Grades 3 and 4 TEAEs were reported in 81.1 % of the patients including grade 3 or 4 thrombocytopenia (54.7 %), leukopenia (33.7 %), anemia (32.6 %), and neutropenia (29.5 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-severe-wbc",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 3 or 4 treatment-emergent leukopenia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 33.7
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "Grades 3 and 4 TEAEs were reported in 81.1 % of the patients including grade 3 or 4 thrombocytopenia (54.7 %), leukopenia (33.7 %), anemia (32.6 %), and neutropenia (29.5 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-severe-anaemia",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 3 or 4 treatment-emergent anaemia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 32.6
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "Grades 3 and 4 TEAEs were reported in 81.1 % of the patients including grade 3 or 4 thrombocytopenia (54.7 %), leukopenia (33.7 %), anemia (32.6 %), and neutropenia (29.5 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-severe-neutrophils",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 3 or 4 treatment-emergent neutropenia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 29.5
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "Grades 3 and 4 TEAEs were reported in 81.1 % of the patients including grade 3 or 4 thrombocytopenia (54.7 %), leukopenia (33.7 %), anemia (32.6 %), and neutropenia (29.5 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-any-platelets",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Any-grade treatment-emergent thrombocytopenia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 65.3
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The most common TEAEs (any grade) were thrombocytopenia (65.3 %), anemia (63.2 %), nausea (56.8 %), fatigue (53.7 %), leukopenia (46.3 %), neutropenia (34.7 %), vomiting (34.7 %), and alanine aminotransferase (ALT) increased (31.6 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-any-anaemia",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Any-grade treatment-emergent anaemia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 63.2
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The most common TEAEs (any grade) were thrombocytopenia (65.3 %), anemia (63.2 %), nausea (56.8 %), fatigue (53.7 %), leukopenia (46.3 %), neutropenia (34.7 %), vomiting (34.7 %), and alanine aminotransferase (ALT) increased (31.6 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-any-nausea",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Any-grade treatment-emergent nausea",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 56.8
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The most common TEAEs (any grade) were thrombocytopenia (65.3 %), anemia (63.2 %), nausea (56.8 %), fatigue (53.7 %), leukopenia (46.3 %), neutropenia (34.7 %), vomiting (34.7 %), and alanine aminotransferase (ALT) increased (31.6 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-any-fatigue",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Any-grade treatment-emergent fatigue",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 53.7
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The most common TEAEs (any grade) were thrombocytopenia (65.3 %), anemia (63.2 %), nausea (56.8 %), fatigue (53.7 %), leukopenia (46.3 %), neutropenia (34.7 %), vomiting (34.7 %), and alanine aminotransferase (ALT) increased (31.6 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-any-wbc",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Any-grade treatment-emergent leukopenia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 46.3
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The most common TEAEs (any grade) were thrombocytopenia (65.3 %), anemia (63.2 %), nausea (56.8 %), fatigue (53.7 %), leukopenia (46.3 %), neutropenia (34.7 %), vomiting (34.7 %), and alanine aminotransferase (ALT) increased (31.6 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-any-neutrophils",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Any-grade treatment-emergent neutropenia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 34.7
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The most common TEAEs (any grade) were thrombocytopenia (65.3 %), anemia (63.2 %), nausea (56.8 %), fatigue (53.7 %), leukopenia (46.3 %), neutropenia (34.7 %), vomiting (34.7 %), and alanine aminotransferase (ALT) increased (31.6 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-any-vomiting",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Any-grade treatment-emergent vomiting",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 34.7
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The most common TEAEs (any grade) were thrombocytopenia (65.3 %), anemia (63.2 %), nausea (56.8 %), fatigue (53.7 %), leukopenia (46.3 %), neutropenia (34.7 %), vomiting (34.7 %), and alanine aminotransferase (ALT) increased (31.6 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-any-alt",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Any-grade treatment-emergent increased alanine aminotransferase",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 31.6
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "The most common TEAEs (any grade) were thrombocytopenia (65.3 %), anemia (63.2 %), nausea (56.8 %), fatigue (53.7 %), leukopenia (46.3 %), neutropenia (34.7 %), vomiting (34.7 %), and alanine aminotransferase (ALT) increased (31.6 %) (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-stop-safety",
+      "cohort": "um-focus-safety",
+      "population": "FOCUS safety population including attempted perfusions",
+      "groupBasis": "single-group",
+      "endpoint": "Discontinuation due to treatment-emergent adverse events",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 17.9
+        }
+      ],
+      "analysisSet": "safety",
+      "nAnalysed": 95,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Results",
+        "text": "Treatment was discontinued for 17.9 % of the patients due to TEAEs (Table 3)."
+      },
+      "context": {
+        "text": "From February 2016 to October 2020, 102 patients were enrolled and assigned to the melphalan/HDS group (pooled from the randomized and non-randomized portions of the study). Of the 102 patients, 95 had at least one PHP procedure initiated (safety population), and 91 received treatment with melphalan/HDS (treated population)."
+      }
+    },
+    {
+      "id": "p47-focus-pfs-6-months",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "timeOrigin": "registration",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 65,
+          "confidenceInterval": {
+            "lower": 54,
+            "upper": 74,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Table 2, progression-free survival at 6 months",
+        "text": "65 (54–74)",
+        "tableHeader": "Characteristic | Melphalan/HDS(n = 91)n (%)"
+      },
+      "context": {
+        "location": "Table 2, progression-free survival",
+        "text": "Progression-free survival at 6 months: % (95 % CI)d65 (54–74)"
+      }
+    },
+    {
+      "id": "p47-focus-pfs-1-years",
+      "cohort": "um-focus",
+      "population": "FOCUS, treated patients with unresectable metastatic uveal melanoma",
+      "groupBasis": "single-group",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "timeOrigin": "registration",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Melphalan/HDS",
+          "percent": 38,
+          "confidenceInterval": {
+            "lower": 27,
+            "upper": 48,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "endpointDefinition": "Measured from the date of eligibility for FOCUS",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249544/",
+        "location": "Table 2, progression-free survival at 1 year",
+        "text": "38 (27–48)",
+        "tableHeader": "Characteristic | Melphalan/HDS(n = 91)n (%)"
+      },
+      "context": {
+        "location": "Table 2, progression-free survival",
+        "text": "Progression-free survival at 1 year: % (95 % CI)d38 (27–48)"
+      }
+    }
+  ],
+  "39393026": [
+    {
+      "id": "p47-cm-dfs",
+      "cohort": "uro-cm274",
+      "population": "CheckMate 274, high-risk urothelial carcinoma after radical surgery",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "median": 22,
+          "confidenceInterval": {
+            "lower": 18.8,
+            "upper": 36.9,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 10.9,
+          "confidenceInterval": {
+            "lower": 8.3,
+            "upper": 15.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 36.1,
+        "unit": "months"
+      },
+      "analysis": "co-primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687940/",
+        "location": "Results",
+        "text": "The DFS, NUTRFS, DMFS, and PFS2 outcomes in the ITT population after a median follow-up of 3 years are shown in Figures 1A, 1C-1E; the median DFS in the ITT population was 22.0 (95% CI, 18.8 to 36.9) months and 10.9 (95% CI, 8.3 to 15.2) months with nivolumab versus placebo (hazard ratio [HR], 0.71 [95% CI, 0.58 to 0.86]), respectively."
+      },
+      "context": {
+        "text": "In the ITT population, the minimum follow-up was 31.6 months and the median follow-up was 36.1 (range, 0.0-75.3) months. Follow-up for subgroups is presented in the Data Supplement (Table S1)."
+      }
+    },
+    {
+      "id": "p47-cm-positive-dfs",
+      "cohort": "uro-cm274-positive",
+      "population": "CheckMate 274, high-risk resected urothelial carcinoma with tumour PD-L1 expression ≥1%",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "median": 52.6,
+          "confidenceInterval": {
+            "lower": 25.8,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 8.4,
+          "confidenceInterval": {
+            "lower": 5.6,
+            "upper": 17.9,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression ≥1%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "co-primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687940/",
+        "location": "Results",
+        "text": "In patients with tumors that had PD-L1 ≥1%, efficacy benefits were observed with nivolumab versus placebo (Figs 2A, 2C-2E); the median DFS was 52.6 (95% CI, 25.8 to not estimable [NE]) months with nivolumab and 8.4 (95% CI, 5.6 to 17.9) months with placebo (HR, 0.52 [95% CI, 0.37 to 0.72])."
+      },
+      "context": {
+        "text": "The primary end points were DFS in ITT and tumor PD-L1 expression ≥1% populations."
+      }
+    },
+    {
+      "id": "p47-cm-os",
+      "cohort": "uro-cm274",
+      "population": "CheckMate 274, high-risk urothelial carcinoma after radical surgery",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "median": 69.5,
+          "confidenceInterval": {
+            "lower": 58.1,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 50.1,
+          "confidenceInterval": {
+            "lower": 38.2,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "analysis": "interim",
+      "maturity": {
+        "final": false,
+        "note": "Neither survival analysis crossed the prespecified interim boundary."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687940/",
+        "location": "Results",
+        "text": "HRs for OS in the ITT and PD-L1 ≥1% populations are shown in Figures 1B and 2B. The median OS was 69.5 (95% CI, 58.1 to NE) months with nivolumab and 50.1 (95% CI, 38.2 to NE) months with placebo in the ITT population (HR, 0.76 [95% CI, 0.61 to 0.96])."
+      },
+      "context": {
+        "text": "The OS analysis was event-driven, and OS was tested using a hierarchical procedure with alpha spending for the interim analysis. OS data from preplanned interim analyses in ITT and PD-L1 ≥1% populations did not cross the prespecified boundaries for statistical significance."
+      }
+    },
+    {
+      "id": "p47-cm-positive-os",
+      "cohort": "uro-cm274-positive",
+      "population": "CheckMate 274, high-risk resected urothelial carcinoma with tumour PD-L1 expression ≥1%",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "median": "not-reached"
+        },
+        {
+          "group": "Placebo",
+          "median": "not-reached"
+        }
+      ],
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression ≥1%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "interim",
+      "maturity": {
+        "final": false,
+        "note": "Neither survival analysis crossed the prespecified interim boundary."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687940/",
+        "location": "Results",
+        "text": "In patients with tumors that had PD-L1 ≥1%, median OS was not reached in either arm (HR, 0.56 [95% CI, 0.36 to 0.86])."
+      },
+      "context": {
+        "text": "The OS analysis was event-driven, and OS was tested using a hierarchical procedure with alpha spending for the interim analysis. OS data from preplanned interim analyses in ITT and PD-L1 ≥1% populations did not cross the prespecified boundaries for statistical significance."
+      }
+    },
+    {
+      "id": "p47-cm-positive-hr",
+      "cohort": "uro-cm274-positive",
+      "population": "CheckMate 274, high-risk resected urothelial carcinoma with tumour PD-L1 expression ≥1%",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "lower": 0.36,
+        "upper": 0.86,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression ≥1%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "interim",
+      "maturity": {
+        "final": false,
+        "note": "Neither survival analysis crossed the prespecified interim boundary."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687940/",
+        "location": "Results",
+        "text": "In patients with tumors that had PD-L1 ≥1%, median OS was not reached in either arm (HR, 0.56 [95% CI, 0.36 to 0.86])."
+      },
+      "context": {
+        "text": "The OS analysis was event-driven, and OS was tested using a hierarchical procedure with alpha spending for the interim analysis. OS data from preplanned interim analyses in ITT and PD-L1 ≥1% populations did not cross the prespecified boundaries for statistical significance."
+      }
+    },
+    {
+      "id": "p47-cm-all-any",
+      "cohort": "uro-cm274-safety",
+      "population": "CheckMate 274, all treated patients",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Any-grade treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "analysisSet": "safety",
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 78.6,
+          "denominator": 351
+        },
+        {
+          "group": "Placebo",
+          "percent": 56,
+          "denominator": 348
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687940/",
+        "location": "Results",
+        "text": "In all treated patients (nivolumab, n = 351; placebo, n = 348), any-grade (grade 3 or 4) treatment-related adverse events (TRAEs) occurred in 78.6% (18.2%) of nivolumab-treated and 56.0% (7.2%) of placebo-treated patients; in patients with MIBC (nivolumab, n = 277; placebo, n = 275), any-grade (grade 3 or 4) TRAEs occurred in 80.1% (17.3%) of nivolumab-treated and 56.0% (5.8%) of placebo-treated patients; the most common any-grade TRAEs were pruritus, fatigue, and diarrhea (Data Supplement, Table S3). No new safety signals were detected with the additional follow-up."
+      }
+    },
+    {
+      "id": "p47-cm-all-severe",
+      "cohort": "uro-cm274-safety",
+      "population": "CheckMate 274, all treated patients",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "analysisSet": "safety",
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 18.2,
+          "denominator": 351
+        },
+        {
+          "group": "Placebo",
+          "percent": 7.2,
+          "denominator": 348
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687940/",
+        "location": "Results",
+        "text": "In all treated patients (nivolumab, n = 351; placebo, n = 348), any-grade (grade 3 or 4) treatment-related adverse events (TRAEs) occurred in 78.6% (18.2%) of nivolumab-treated and 56.0% (7.2%) of placebo-treated patients; in patients with MIBC (nivolumab, n = 277; placebo, n = 275), any-grade (grade 3 or 4) TRAEs occurred in 80.1% (17.3%) of nivolumab-treated and 56.0% (5.8%) of placebo-treated patients; the most common any-grade TRAEs were pruritus, fatigue, and diarrhea (Data Supplement, Table S3). No new safety signals were detected with the additional follow-up."
+      }
+    },
+    {
+      "id": "p47-cm-bladder-any",
+      "cohort": "p47-cm-bladder",
+      "population": "CheckMate 274, high-risk urothelial carcinoma after radical surgery, Treated patients with a bladder primary",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Any-grade treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "subgroup": {
+        "definition": "Treated patients with a bladder primary",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "analysisSet": "safety",
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 80.1,
+          "denominator": 277
+        },
+        {
+          "group": "Placebo",
+          "percent": 56,
+          "denominator": 275
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687940/",
+        "location": "Results",
+        "text": "In all treated patients (nivolumab, n = 351; placebo, n = 348), any-grade (grade 3 or 4) treatment-related adverse events (TRAEs) occurred in 78.6% (18.2%) of nivolumab-treated and 56.0% (7.2%) of placebo-treated patients; in patients with MIBC (nivolumab, n = 277; placebo, n = 275), any-grade (grade 3 or 4) TRAEs occurred in 80.1% (17.3%) of nivolumab-treated and 56.0% (5.8%) of placebo-treated patients; the most common any-grade TRAEs were pruritus, fatigue, and diarrhea (Data Supplement, Table S3). No new safety signals were detected with the additional follow-up."
+      }
+    },
+    {
+      "id": "p47-cm-bladder-severe",
+      "cohort": "p47-cm-bladder",
+      "population": "CheckMate 274, high-risk urothelial carcinoma after radical surgery, Treated patients with a bladder primary",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "subgroup": {
+        "definition": "Treated patients with a bladder primary",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "analysisSet": "safety",
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 17.3,
+          "denominator": 277
+        },
+        {
+          "group": "Placebo",
+          "percent": 5.8,
+          "denominator": 275
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11687940/",
+        "location": "Results",
+        "text": "In all treated patients (nivolumab, n = 351; placebo, n = 348), any-grade (grade 3 or 4) treatment-related adverse events (TRAEs) occurred in 78.6% (18.2%) of nivolumab-treated and 56.0% (7.2%) of placebo-treated patients; in patients with MIBC (nivolumab, n = 277; placebo, n = 275), any-grade (grade 3 or 4) TRAEs occurred in 80.1% (17.3%) of nivolumab-treated and 56.0% (5.8%) of placebo-treated patients; the most common any-grade TRAEs were pruritus, fatigue, and diarrhea (Data Supplement, Table S3). No new safety signals were detected with the additional follow-up."
+      }
+    }
+  ],
+  "42443515": [
+    {
+      "id": "p47-dyp-orr",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Confirmed objective response",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "DYP688",
+          "numerator": 13,
+          "denominator": 66,
+          "confidenceInterval": {
+            "lower": 10.9,
+            "upper": 31.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "endpointDefinition": "Confirmed complete or partial response by RECIST 1.1",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Confirmed objective responses were seen in 13 out of 66 patients (19.7%), with 2 out of 12 (16.7%) at 8 mg kg−1 Q2W, 3 out of 13 (23.1%) at 12 mg kg−1 Q2W, 5 out of 14 (35.7%) at 16 mg kg−1 Q2W, 2 out of 5 (40.0%) at 12 mg kg−1 QW and 1 out of 6 (16.7%) at 16 mg kg−1 QW, with evidence of deepening response over time in some patients."
+      },
+      "context": {
+        "location": "Extended Data Table 2, ORR 95% CI, all patients column",
+        "text": "95% CI(0.0,52.2)(2.1,48.4)(5.0,53.8)(12.8,64.9)(0.0,28.5)(5.3,85.3)(0.4,64.1)(10.9,31.3)"
+      }
+    },
+    {
+      "id": "p47-dyp-orr-8-fortnightly",
+      "cohort": "p47-dyp-dose-8-fortnightly",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas, DYP688 8 mg/kg every two weeks",
+      "groupBasis": "single-group",
+      "endpoint": "Confirmed objective response by dose cohort",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "DYP688",
+          "numerator": 2,
+          "denominator": 12,
+          "confidenceInterval": {
+            "lower": 2.1,
+            "upper": 48.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "DYP688 8 mg/kg every two weeks",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Confirmed objective responses were seen in 13 out of 66 patients (19.7%), with 2 out of 12 (16.7%) at 8 mg kg−1 Q2W, 3 out of 13 (23.1%) at 12 mg kg−1 Q2W, 5 out of 14 (35.7%) at 16 mg kg−1 Q2W, 2 out of 5 (40.0%) at 12 mg kg−1 QW and 1 out of 6 (16.7%) at 16 mg kg−1 QW, with evidence of deepening response over time in some patients."
+      },
+      "context": {
+        "location": "Extended Data Table 2, ORR 95% CI, 8 mg/kg Q2W column",
+        "text": "95% CI(0.0,52.2)(2.1,48.4)(5.0,53.8)(12.8,64.9)(0.0,28.5)(5.3,85.3)(0.4,64.1)(10.9,31.3)"
+      }
+    },
+    {
+      "id": "p47-dyp-orr-12-fortnightly",
+      "cohort": "p47-dyp-dose-12-fortnightly",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas, DYP688 12 mg/kg every two weeks",
+      "groupBasis": "single-group",
+      "endpoint": "Confirmed objective response by dose cohort",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "DYP688",
+          "numerator": 3,
+          "denominator": 13,
+          "confidenceInterval": {
+            "lower": 5,
+            "upper": 53.8,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "DYP688 12 mg/kg every two weeks",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Confirmed objective responses were seen in 13 out of 66 patients (19.7%), with 2 out of 12 (16.7%) at 8 mg kg−1 Q2W, 3 out of 13 (23.1%) at 12 mg kg−1 Q2W, 5 out of 14 (35.7%) at 16 mg kg−1 Q2W, 2 out of 5 (40.0%) at 12 mg kg−1 QW and 1 out of 6 (16.7%) at 16 mg kg−1 QW, with evidence of deepening response over time in some patients."
+      },
+      "context": {
+        "location": "Extended Data Table 2, ORR 95% CI, 12 mg/kg Q2W column",
+        "text": "95% CI(0.0,52.2)(2.1,48.4)(5.0,53.8)(12.8,64.9)(0.0,28.5)(5.3,85.3)(0.4,64.1)(10.9,31.3)"
+      }
+    },
+    {
+      "id": "p47-dyp-orr-16-fortnightly",
+      "cohort": "p47-dyp-dose-16-fortnightly",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas, DYP688 16 mg/kg every two weeks",
+      "groupBasis": "single-group",
+      "endpoint": "Confirmed objective response by dose cohort",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "DYP688",
+          "numerator": 5,
+          "denominator": 14,
+          "confidenceInterval": {
+            "lower": 12.8,
+            "upper": 64.9,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "DYP688 16 mg/kg every two weeks",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Confirmed objective responses were seen in 13 out of 66 patients (19.7%), with 2 out of 12 (16.7%) at 8 mg kg−1 Q2W, 3 out of 13 (23.1%) at 12 mg kg−1 Q2W, 5 out of 14 (35.7%) at 16 mg kg−1 Q2W, 2 out of 5 (40.0%) at 12 mg kg−1 QW and 1 out of 6 (16.7%) at 16 mg kg−1 QW, with evidence of deepening response over time in some patients."
+      },
+      "context": {
+        "location": "Extended Data Table 2, ORR 95% CI, 16 mg/kg Q2W column",
+        "text": "95% CI(0.0,52.2)(2.1,48.4)(5.0,53.8)(12.8,64.9)(0.0,28.5)(5.3,85.3)(0.4,64.1)(10.9,31.3)"
+      }
+    },
+    {
+      "id": "p47-dyp-orr-12-weekly",
+      "cohort": "p47-dyp-dose-12-weekly",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas, DYP688 12 mg/kg weekly",
+      "groupBasis": "single-group",
+      "endpoint": "Confirmed objective response by dose cohort",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "DYP688",
+          "numerator": 2,
+          "denominator": 5,
+          "confidenceInterval": {
+            "lower": 5.3,
+            "upper": 85.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "DYP688 12 mg/kg weekly",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Confirmed objective responses were seen in 13 out of 66 patients (19.7%), with 2 out of 12 (16.7%) at 8 mg kg−1 Q2W, 3 out of 13 (23.1%) at 12 mg kg−1 Q2W, 5 out of 14 (35.7%) at 16 mg kg−1 Q2W, 2 out of 5 (40.0%) at 12 mg kg−1 QW and 1 out of 6 (16.7%) at 16 mg kg−1 QW, with evidence of deepening response over time in some patients."
+      },
+      "context": {
+        "location": "Extended Data Table 2, ORR 95% CI, 12 mg/kg QW column",
+        "text": "95% CI(0.0,52.2)(2.1,48.4)(5.0,53.8)(12.8,64.9)(0.0,28.5)(5.3,85.3)(0.4,64.1)(10.9,31.3)"
+      }
+    },
+    {
+      "id": "p47-dyp-orr-16-weekly",
+      "cohort": "p47-dyp-dose-16-weekly",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas, DYP688 16 mg/kg weekly",
+      "groupBasis": "single-group",
+      "endpoint": "Confirmed objective response by dose cohort",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "DYP688",
+          "numerator": 1,
+          "denominator": 6,
+          "confidenceInterval": {
+            "lower": 0.4,
+            "upper": 64.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "DYP688 16 mg/kg weekly",
+        "basis": "assigned-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Confirmed objective responses were seen in 13 out of 66 patients (19.7%), with 2 out of 12 (16.7%) at 8 mg kg−1 Q2W, 3 out of 13 (23.1%) at 12 mg kg−1 Q2W, 5 out of 14 (35.7%) at 16 mg kg−1 Q2W, 2 out of 5 (40.0%) at 12 mg kg−1 QW and 1 out of 6 (16.7%) at 16 mg kg−1 QW, with evidence of deepening response over time in some patients."
+      },
+      "context": {
+        "location": "Extended Data Table 2, ORR 95% CI, 16 mg/kg QW column",
+        "text": "95% CI(0.0,52.2)(2.1,48.4)(5.0,53.8)(12.8,64.9)(0.0,28.5)(5.3,85.3)(0.4,64.1)(10.9,31.3)"
+      }
+    },
+    {
+      "id": "p47-dyp-pd",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Progressive disease",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "DYP688",
+          "numerator": 11,
+          "denominator": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Progressive disease was seen in 11 out of 66 patients (16.7%), and stable disease was seen in 41 out of 66 patients (62.1%)."
+      },
+      "context": {
+        "location": "Results, melanoma types",
+        "text": "In total, 60 patients (90.9%) had mUM. GNAQ or GNA11 mutant melanomas arising outside the uveal tract included cutaneous primary (n = 4; 6.1%), central nervous system (n = 1; 1.5%) and unknown primary site (n = 1; 1.5%)."
+      }
+    },
+    {
+      "id": "p47-dyp-stable",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Stable disease",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "DYP688",
+          "numerator": 41,
+          "denominator": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Progressive disease was seen in 11 out of 66 patients (16.7%), and stable disease was seen in 41 out of 66 patients (62.1%)."
+      },
+      "context": {
+        "location": "Results, melanoma types",
+        "text": "In total, 60 patients (90.9%) had mUM. GNAQ or GNA11 mutant melanomas arising outside the uveal tract included cutaneous primary (n = 4; 6.1%), central nervous system (n = 1; 1.5%) and unknown primary site (n = 1; 1.5%)."
+      }
+    },
+    {
+      "id": "p47-dyp-shrink",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Tumour size reduction",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "DYP688",
+          "numerator": 47,
+          "denominator": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Tumor size reduction was observed in 47 out of 66 patients (71.2%)."
+      },
+      "context": {
+        "location": "Results, melanoma types",
+        "text": "In total, 60 patients (90.9%) had mUM. GNAQ or GNA11 mutant melanomas arising outside the uveal tract included cutaneous primary (n = 4; 6.1%), central nervous system (n = 1; 1.5%) and unknown primary site (n = 1; 1.5%)."
+      }
+    },
+    {
+      "id": "p47-dyp-control",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Disease control",
+      "endpointType": "surrogate",
+      "assessment": "Best response during study follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 81.8,
+          "confidenceInterval": {
+            "lower": 70.4,
+            "upper": 90.2,
+            "levelPercent": 95
+          },
+          "denominator": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Median (95% confidence interval (CI)) duration of response by Kaplan−Meier analysis was 10.5 months (3.7−not evaluable); disease control rate (DCR) for the 66 patients was 81.8% (95% CI: 70.4−90.2)."
+      }
+    },
+    {
+      "id": "p47-dyp-duration",
+      "cohort": "p47-dyp-responders",
+      "population": "Confirmed responders in the DYP688 dose escalation",
+      "groupBasis": "single-group",
+      "endpoint": "Duration of response",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "DYP688",
+          "median": 10.5,
+          "confidenceInterval": {
+            "lower": 3.7,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Median (95% confidence interval (CI)) duration of response by Kaplan−Meier analysis was 10.5 months (3.7−not evaluable); disease control rate (DCR) for the 66 patients was 81.8% (95% CI: 70.4−90.2)."
+      },
+      "context": {
+        "text": "Confirmed objective responses were seen in 13 out of 66 patients (19.7%), with 2 out of 12 (16.7%) at 8 mg kg−1 Q2W, 3 out of 13 (23.1%) at 12 mg kg−1 Q2W, 5 out of 14 (35.7%) at 16 mg kg−1 Q2W, 2 out of 5 (40.0%) at 12 mg kg−1 QW and 1 out of 6 (16.7%) at 16 mg kg−1 QW, with evidence of deepening response over time in some patients."
+      }
+    },
+    {
+      "id": "p47-dyp-pfs",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "DYP688",
+          "median": 7.2,
+          "confidenceInterval": {
+            "lower": 5.3,
+            "upper": 7.8,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "nEvents": 52,
+      "analysis": "exploratory",
+      "maturity": {
+        "eventsObserved": 52,
+        "note": "Fourteen patients were censored. Overall survival was exploratory and no estimate was reported."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "In total, 14 patients were censored, and 52 patients (78.8%) had progression-free survival (PFS) events. Of the patients with PFS events, 49 (74.2%) had disease progression and 3 (4.5%) died. The estimated median PFS (95% CI) was 7.2 (5.3−7.8) months."
+      },
+      "context": {
+        "text": "Exploratory efficacy endpoints included PFS and overall survival rates."
+      }
+    },
+    {
+      "id": "p47-dyp-one-year",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment for at least twelve months",
+      "endpointType": "clinical",
+      "assessment": "At least twelve months",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 21.2,
+          "numerator": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Fourteen patients (21.2%) remained on-treatment for at least 12 months (Fig. 3b)."
+      }
+    },
+    {
+      "id": "p47-dyp-stopped",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Discontinuation for any reason",
+      "endpointType": "clinical",
+      "assessment": "At data cutoff",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 78.8,
+          "numerator": 52
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "At the data cutoff date (1 May 2025), treatment was ongoing in 14 patients (21.2%), and 52 patients (78.8%) had discontinued treatment, most (n = 45; 68.2%) due to disease progression, four (6.1%) due to physician decision, two (3.0%) due to death (due to disease progression) and one (1.5%) due to patient decision."
+      }
+    },
+    {
+      "id": "p47-dyp-stop-pd",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Discontinuation for disease progression",
+      "endpointType": "clinical",
+      "assessment": "At data cutoff",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 68.2,
+          "numerator": 45
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "At the data cutoff date (1 May 2025), treatment was ongoing in 14 patients (21.2%), and 52 patients (78.8%) had discontinued treatment, most (n = 45; 68.2%) due to disease progression, four (6.1%) due to physician decision, two (3.0%) due to death (due to disease progression) and one (1.5%) due to patient decision."
+      }
+    },
+    {
+      "id": "p47-dyp-dlt",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Dose-limiting grade 3 hypotension",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "DYP688",
+          "numerator": 1,
+          "denominator": 66
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Of the 66 patients evaluable for safety and maximum tolerated dose (MTD)/recommended dose determination, only one experienced a dose-limiting toxicity (DLT). This patient received DYP688 at 24 mg kg−1 Q2W and experienced grade 3 hypotension 2 days after the first infusion. The patient was treated with supportive care, and the event resolved within 24 h. The DYP688 dose was reduced to 16 mg kg−1 Q2W for subsequent infusions without further hypotensive episodes."
+      }
+    },
+    {
+      "id": "p47-dyp-any",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Any treatment-emergent adverse event",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 98.5,
+          "numerator": 65
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Sixty-five patients (98.5%) experienced at least one treatment-emergent adverse event (TEAE). The TEAEs are summarized in Table 2."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-related",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Any treatment-related adverse event",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 90.9,
+          "numerator": 60
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "TRAEs of any grade were reported in 60 patients (90.9%). All TRAEs were of grade 2 or lower severity, except for five grade 3 events: hypotension, asymptomatic hypercalcemia, anemia, increased gamma-glutamyl transferase (GGT) and decreased lymphocyte count."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-calcium",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related hypercalcaemia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 28.8,
+          "numerator": 19
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-dry-mouth",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related dry mouth",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 22.7,
+          "numerator": 15
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-fatigue",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related fatigue",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 22.7,
+          "numerator": 15
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-oedema",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related peripheral oedema",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 18.2,
+          "numerator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-anaemia",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related anaemia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 15.2,
+          "numerator": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-ast",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related increased aspartate aminotransferase",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 12.1,
+          "numerator": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-constipation",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related constipation",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 12.1,
+          "numerator": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-alt",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related increased alanine aminotransferase",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 10.6,
+          "numerator": 7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-epistaxis",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related epistaxis",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 10.6,
+          "numerator": 7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-congestion",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related nasal congestion",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 10.6,
+          "numerator": 7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-asthenia",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related asthenia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 9.1,
+          "numerator": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-phosphate",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related hypophosphataemia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 9.1,
+          "numerator": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-nausea",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related nausea",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 9.1,
+          "numerator": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-platelets",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Treatment-related thrombocytopenia",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 9.1,
+          "numerator": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "The most common TRAEs (all grades, all doses) were hypercalcemia (n = 19, 28.8%); dry mouth and fatigue (n = 15 each, 22.7%); peripheral edema (n = 12, 18.2%); anemia (n = 10, 15.2%); increased aspartate aminotransferase and constipation (n = 8 each, 12.1%); increased alanine aminotransferase, epistaxis and nasal congestion (n = 7 each, 10.6%); and asthenia, hypophosphatemia, nausea and thrombocytopenia (n = 6 each, 9.1%)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-serious",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Serious treatment-emergent adverse events",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 39.4,
+          "numerator": 26
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Treatment-emergent serious adverse events (SAEs) were reported in 26 patients (39.4%). Of these, grade 3 or higher events were reported in 21 patients (31.8%). Treatment-related SAEs were reported in four patients (6.1%). Bradycardia (grade 1), sinus tachycardia (grade 2), infusion-related reaction (grade 2) and hypotension (grade 3, DLT) were reported in one patient each (1.5%). No treatment-related SAEs higher than grade 3 were reported in the study."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-severe",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Serious treatment-emergent adverse events of grade 3 or higher",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 31.8,
+          "numerator": 21
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Treatment-emergent serious adverse events (SAEs) were reported in 26 patients (39.4%). Of these, grade 3 or higher events were reported in 21 patients (31.8%). Treatment-related SAEs were reported in four patients (6.1%). Bradycardia (grade 1), sinus tachycardia (grade 2), infusion-related reaction (grade 2) and hypotension (grade 3, DLT) were reported in one patient each (1.5%). No treatment-related SAEs higher than grade 3 were reported in the study."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-serious-related",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Serious treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 6.1,
+          "numerator": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "Treatment-emergent serious adverse events (SAEs) were reported in 26 patients (39.4%). Of these, grade 3 or higher events were reported in 21 patients (31.8%). Treatment-related SAEs were reported in four patients (6.1%). Bradycardia (grade 1), sinus tachycardia (grade 2), infusion-related reaction (grade 2) and hypotension (grade 3, DLT) were reported in one patient each (1.5%). No treatment-related SAEs higher than grade 3 were reported in the study."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-stop-ae",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Discontinuation for adverse events",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "DYP688",
+          "numerator": 0,
+          "denominator": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "No patients discontinued the study treatment owing to adverse events. TRAEs that led to dose reduction were reported in three patients (grade 3 hypotension, grade 2 anemia and grade 1 hypercalcemia), and TRAEs that led to interruption of study drug were reported in eight patients (12.1%) (Table 2)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-reduce",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Dose reduction for treatment-related events",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "DYP688",
+          "numerator": 3,
+          "denominator": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "No patients discontinued the study treatment owing to adverse events. TRAEs that led to dose reduction were reported in three patients (grade 3 hypotension, grade 2 anemia and grade 1 hypercalcemia), and TRAEs that led to interruption of study drug were reported in eight patients (12.1%) (Table 2)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    },
+    {
+      "id": "p47-dyp-interrupt",
+      "cohort": "p47-dyp",
+      "population": "DYP688 dose escalation in metastatic uveal and other GNAQ/GNA11-mutant melanomas",
+      "groupBasis": "single-group",
+      "endpoint": "Dose interruption for treatment-related events",
+      "endpointType": "safety",
+      "assessment": "During study treatment and safety follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "DYP688",
+          "percent": 12.1,
+          "numerator": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13577922/",
+        "location": "Results",
+        "text": "No patients discontinued the study treatment owing to adverse events. TRAEs that led to dose reduction were reported in three patients (grade 3 hypotension, grade 2 anemia and grade 1 hypercalcemia), and TRAEs that led to interruption of study drug were reported in eight patients (12.1%) (Table 2)."
+      },
+      "context": {
+        "text": "A total of 66 patients were treated with DYP688 in the dose-escalation part of this study, which began enrolling patients on 4 July 2022, with doses ranging from 4 mg kg−1 to 24 mg kg−1 every 2 weeks (Q2W; n = 55) and 12 mg kg−1 to 16 mg kg−1 once weekly (QW; n = 11)."
+      }
+    }
+  ]
+}

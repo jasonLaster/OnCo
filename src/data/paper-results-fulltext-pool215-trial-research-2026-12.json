@@ -1,0 +1,2035 @@
+{
+  "29394327": [
+    {
+      "id": "p215-approval",
+      "cohort": "p215-industry",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug approval from phase one",
+      "population": "Industry-sponsored drug development paths, each for a drug and an indication",
+      "groupBasis": "single-group",
+      "assessment": "Path-by-path estimates for industry programmes from January 2000 to October 2015",
+      "groups": [
+        {
+          "group": "All indications",
+          "percent": 13.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Results, 4.1. POS for all drugs and indications",
+        "text": "We find that 13.8% of all drug development programs eventually lead to approval"
+      },
+      "context": {
+        "location": "Data",
+        "text": "In our industry-sponsored analysis, we counted 41 040 development paths or 67 752 phase transitions after the imputation process."
+      }
+    },
+    {
+      "id": "p215-onc-approval",
+      "cohort": "p215-onc",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug approval from phase one",
+      "population": "Industry-sponsored oncology drug development paths",
+      "groupBasis": "single-group",
+      "assessment": "Path-by-path estimates for industry programmes from January 2000 to October 2015",
+      "groups": [
+        {
+          "group": "All oncology indications",
+          "percent": 3.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Results, 4.1. POS for all drugs and indications",
+        "text": "ranges from a minimum of 3.4% for oncology to a maximum of 33.4% for vaccines (infectious disease)."
+      },
+      "context": {
+        "location": "Modeling the drug development process",
+        "text": "In summary, our algorithm allows us to impute missing trial data, and by counting the number of phase transitions, we can estimate the phase and overall POS."
+      }
+    },
+    {
+      "id": "p215-onc-lead",
+      "cohort": "p215-onc-lead",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug approval from phase one",
+      "population": "Industry-sponsored oncology drug development paths restricted to lead indications",
+      "groupBasis": "single-group",
+      "assessment": "Path-by-path estimates for industry programmes from January 2000 to October 2015",
+      "groups": [
+        {
+          "group": "Lead oncology indications",
+          "percent": 11.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Results, 4.1. POS for all drugs and indications",
+        "text": "The relative performance of the various therapeutic groups remains the same when considering only lead indications, with oncology remaining the lowest performing group at 11.4%"
+      }
+    },
+    {
+      "id": "p215-orphan-onc",
+      "cohort": "p215-orphan-onc",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug approval from phase one",
+      "population": "Industry-sponsored orphan drug development paths for rare diseases",
+      "groupBasis": "single-group",
+      "assessment": "Path-by-path estimates for industry programmes from January 2000 to October 2015",
+      "groups": [
+        {
+          "group": "Oncology",
+          "percent": 1.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 4, orphan drugs, overall probability of success",
+        "text": "Oncology | 1245 | 72.0 | 535 | 39.4 | 2.8 | 104 | 14.4 | 1.2",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to Approval | Overall"
+      }
+    },
+    {
+      "id": "p215-orphan-all",
+      "cohort": "p215-orphan-all",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug approval from phase one",
+      "population": "Industry-sponsored orphan drug development paths for rare diseases",
+      "groupBasis": "single-group",
+      "assessment": "Path-by-path estimates for industry programmes from January 2000 to October 2015",
+      "groups": [
+        {
+          "group": "All indications",
+          "percent": 6.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 4, orphan drugs, overall probability of success",
+        "text": "Overall | 2084 | 75.9 | 1015 | 48.8 | 12.7 | 276 | 46.7 | 6.2",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to Approval | Overall"
+      }
+    },
+    {
+      "id": "p215-orphan-other",
+      "cohort": "p215-orphan-other",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug approval from phase one",
+      "population": "Industry-sponsored orphan drug development paths for rare diseases",
+      "groupBasis": "single-group",
+      "assessment": "Path-by-path estimates for industry programmes from January 2000 to October 2015",
+      "groups": [
+        {
+          "group": "Indications outside oncology",
+          "percent": 13.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 4, orphan drugs, overall probability of success",
+        "text": "All except oncology | 839 | 81.5 | 480 | 59.2 | 23.8 | 172 | 66.3 | 13.6",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to Approval | Overall"
+      }
+    },
+    {
+      "id": "p215-orphan-onc-one",
+      "cohort": "p215-orphan-onc-one",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug advancement from phase one to phase two",
+      "population": "Industry-sponsored orphan drug development paths in oncology at phase one",
+      "groupBasis": "single-group",
+      "assessment": "Path-by-path estimates from January 2000 to October 2015",
+      "nAnalysed": 1245,
+      "groups": [
+        {
+          "group": "Oncology orphan drug paths",
+          "percent": 72.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 4, Oncology, phase one",
+        "text": "Oncology | 1245 | 72.0 | 535 | 39.4 | 2.8 | 104 | 14.4 | 1.2",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to Approval | Overall"
+      },
+      "context": {
+        "location": "Table 4, row heading and first column",
+        "text": "Therapeutic group | Total paths"
+      }
+    },
+    {
+      "id": "p215-orphan-onc-two",
+      "cohort": "p215-orphan-onc-two",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug advancement from phase two to phase three",
+      "population": "Industry-sponsored orphan drug development paths in oncology at phase two",
+      "groupBasis": "single-group",
+      "assessment": "Path-by-path estimates from January 2000 to October 2015",
+      "nAnalysed": 535,
+      "groups": [
+        {
+          "group": "Oncology orphan drug paths",
+          "percent": 39.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 4, Oncology, phase two",
+        "text": "Oncology | 1245 | 72.0 | 535 | 39.4 | 2.8 | 104 | 14.4 | 1.2",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to Approval | Overall"
+      },
+      "context": {
+        "location": "Table 4, row heading and first column",
+        "text": "Therapeutic group | Total paths"
+      }
+    },
+    {
+      "id": "p215-orphan-onc-three",
+      "cohort": "p215-orphan-onc-three",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug approval from phase three",
+      "population": "Industry-sponsored orphan drug development paths in oncology at phase three",
+      "groupBasis": "single-group",
+      "assessment": "Path-by-path estimates from January 2000 to October 2015",
+      "nAnalysed": 104,
+      "groups": [
+        {
+          "group": "Oncology orphan drug paths",
+          "percent": 14.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 4, Oncology, phase three",
+        "text": "Oncology | 1245 | 72.0 | 535 | 39.4 | 2.8 | 104 | 14.4 | 1.2",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to Approval | Overall"
+      },
+      "context": {
+        "location": "Table 4, row heading and first column",
+        "text": "Therapeutic group | Total paths"
+      }
+    },
+    {
+      "id": "p215-selection-onc-one",
+      "cohort": "p215-selection-onc-one",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug advancement from phase one to phase two by use of biomarkers for patient selection",
+      "population": "Oncology drug development programmes",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Phase-by-phase analysis from January 2005 to October 2015, with biomarker use defined by patient selection",
+      "groups": [
+        {
+          "group": "Biomarker used for patient selection",
+          "percent": 43.5
+        },
+        {
+          "group": "No biomarker used for patient selection",
+          "percent": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 3, Oncology drug development programmes, with biomarker",
+        "text": "With biomarker | 1136 | 43.5 | (1.5) | 742 | 38.8 | (1.8) | 77 | 63.6 | (5.5) | 10.7 | (1.9)",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to approval | Overall"
+      },
+      "context": {
+        "location": "Table 3, Oncology drug development programmes, no biomarker",
+        "text": "Oncology | No biomarker | 9349 | 28.0 | (0.5) | 4773 | 17.4 | (0.5) | 1159 | 33.6 | (1.4) | 1.6 | (0.2)"
+      }
+    },
+    {
+      "id": "p215-selection-onc-two",
+      "cohort": "p215-selection-onc-two",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug advancement from phase two to phase three by use of biomarkers for patient selection",
+      "population": "Oncology drug development programmes",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Phase-by-phase analysis from January 2005 to October 2015, with biomarker use defined by patient selection",
+      "groups": [
+        {
+          "group": "Biomarker used for patient selection",
+          "percent": 38.8
+        },
+        {
+          "group": "No biomarker used for patient selection",
+          "percent": 17.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 3, Oncology drug development programmes, with biomarker",
+        "text": "With biomarker | 1136 | 43.5 | (1.5) | 742 | 38.8 | (1.8) | 77 | 63.6 | (5.5) | 10.7 | (1.9)",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to approval | Overall"
+      },
+      "context": {
+        "location": "Table 3, Oncology drug development programmes, no biomarker",
+        "text": "Oncology | No biomarker | 9349 | 28.0 | (0.5) | 4773 | 17.4 | (0.5) | 1159 | 33.6 | (1.4) | 1.6 | (0.2)"
+      }
+    },
+    {
+      "id": "p215-selection-onc-three",
+      "cohort": "p215-selection-onc-three",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug approval from phase three by use of biomarkers for patient selection",
+      "population": "Oncology drug development programmes",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Phase-by-phase analysis from January 2005 to October 2015, with biomarker use defined by patient selection",
+      "groups": [
+        {
+          "group": "Biomarker used for patient selection",
+          "percent": 63.6
+        },
+        {
+          "group": "No biomarker used for patient selection",
+          "percent": 33.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 3, Oncology drug development programmes, with biomarker",
+        "text": "With biomarker | 1136 | 43.5 | (1.5) | 742 | 38.8 | (1.8) | 77 | 63.6 | (5.5) | 10.7 | (1.9)",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to approval | Overall"
+      },
+      "context": {
+        "location": "Table 3, Oncology drug development programmes, no biomarker",
+        "text": "Oncology | No biomarker | 9349 | 28.0 | (0.5) | 4773 | 17.4 | (0.5) | 1159 | 33.6 | (1.4) | 1.6 | (0.2)"
+      }
+    },
+    {
+      "id": "p215-selection-onc-overall",
+      "cohort": "p215-selection-onc-overall",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug approval from phase one by use of biomarkers for patient selection",
+      "population": "Oncology drug development programmes",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Phase-by-phase analysis from January 2005 to October 2015, with biomarker use defined by patient selection",
+      "groups": [
+        {
+          "group": "Biomarker used for patient selection",
+          "percent": 10.7
+        },
+        {
+          "group": "No biomarker used for patient selection",
+          "percent": 1.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 3, Oncology drug development programmes, with biomarker",
+        "text": "With biomarker | 1136 | 43.5 | (1.5) | 742 | 38.8 | (1.8) | 77 | 63.6 | (5.5) | 10.7 | (1.9)",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to approval | Overall"
+      },
+      "context": {
+        "location": "Table 3, Oncology drug development programmes, no biomarker",
+        "text": "Oncology | No biomarker | 9349 | 28.0 | (0.5) | 4773 | 17.4 | (0.5) | 1159 | 33.6 | (1.4) | 1.6 | (0.2)"
+      }
+    },
+    {
+      "id": "p215-selection-all-one",
+      "cohort": "p215-selection-all-one",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug advancement from phase one to phase two by use of biomarkers for patient selection",
+      "population": "Drug development programmes across therapeutic areas",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Phase-by-phase analysis from January 2005 to October 2015, with biomarker use defined by patient selection",
+      "groups": [
+        {
+          "group": "Biomarker used for patient selection",
+          "percent": 44.5
+        },
+        {
+          "group": "No biomarker used for patient selection",
+          "percent": 34.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 3, Drug development programmes across therapeutic areas, with biomarker",
+        "text": "With biomarker | 1213 | 44.5 | (1.4) | 840 | 38.6 | (1.7) | 123 | 60.2 | (4.4) | 10.3 | (1.6)",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to approval | Overall"
+      },
+      "context": {
+        "location": "Table 3, Drug development programmes across therapeutic areas, no biomarker",
+        "text": "Overall | No biomarker | 20 042 | 34.7 | (0.3) | 14 169 | 26.8 | (0.4) | 7409 | 59.0 | (0.6) | 5.5 | (0.2)"
+      }
+    },
+    {
+      "id": "p215-selection-all-two",
+      "cohort": "p215-selection-all-two",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug advancement from phase two to phase three by use of biomarkers for patient selection",
+      "population": "Drug development programmes across therapeutic areas",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Phase-by-phase analysis from January 2005 to October 2015, with biomarker use defined by patient selection",
+      "groups": [
+        {
+          "group": "Biomarker used for patient selection",
+          "percent": 38.6
+        },
+        {
+          "group": "No biomarker used for patient selection",
+          "percent": 26.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 3, Drug development programmes across therapeutic areas, with biomarker",
+        "text": "With biomarker | 1213 | 44.5 | (1.4) | 840 | 38.6 | (1.7) | 123 | 60.2 | (4.4) | 10.3 | (1.6)",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to approval | Overall"
+      },
+      "context": {
+        "location": "Table 3, Drug development programmes across therapeutic areas, no biomarker",
+        "text": "Overall | No biomarker | 20 042 | 34.7 | (0.3) | 14 169 | 26.8 | (0.4) | 7409 | 59.0 | (0.6) | 5.5 | (0.2)"
+      }
+    },
+    {
+      "id": "p215-selection-all-three",
+      "cohort": "p215-selection-all-three",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug approval from phase three by use of biomarkers for patient selection",
+      "population": "Drug development programmes across therapeutic areas",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Phase-by-phase analysis from January 2005 to October 2015, with biomarker use defined by patient selection",
+      "groups": [
+        {
+          "group": "Biomarker used for patient selection",
+          "percent": 60.2
+        },
+        {
+          "group": "No biomarker used for patient selection",
+          "percent": 59
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 3, Drug development programmes across therapeutic areas, with biomarker",
+        "text": "With biomarker | 1213 | 44.5 | (1.4) | 840 | 38.6 | (1.7) | 123 | 60.2 | (4.4) | 10.3 | (1.6)",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to approval | Overall"
+      },
+      "context": {
+        "location": "Table 3, Drug development programmes across therapeutic areas, no biomarker",
+        "text": "Overall | No biomarker | 20 042 | 34.7 | (0.3) | 14 169 | 26.8 | (0.4) | 7409 | 59.0 | (0.6) | 5.5 | (0.2)"
+      }
+    },
+    {
+      "id": "p215-selection-all-overall",
+      "cohort": "p215-selection-all-overall",
+      "kind": "reported-percentage",
+      "endpoint": "Estimated probability of drug approval from phase one by use of biomarkers for patient selection",
+      "population": "Drug development programmes across therapeutic areas",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Phase-by-phase analysis from January 2005 to October 2015, with biomarker use defined by patient selection",
+      "groups": [
+        {
+          "group": "Biomarker used for patient selection",
+          "percent": 10.3
+        },
+        {
+          "group": "No biomarker used for patient selection",
+          "percent": 5.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Table 3, Drug development programmes across therapeutic areas, with biomarker",
+        "text": "With biomarker | 1213 | 44.5 | (1.4) | 840 | 38.6 | (1.7) | 123 | 60.2 | (4.4) | 10.3 | (1.6)",
+        "tableHeader": "Phase 1 to Phase 2 | Phase 2 to Phase 3 | Phase 3 to approval | Overall"
+      },
+      "context": {
+        "location": "Table 3, Drug development programmes across therapeutic areas, no biomarker",
+        "text": "Overall | No biomarker | 20 042 | 34.7 | (0.3) | 14 169 | 26.8 | (0.4) | 7409 | 59.0 | (0.6) | 5.5 | (0.2)"
+      }
+    },
+    {
+      "id": "p215-broad-biomarker",
+      "cohort": "p215-broad-biomarker",
+      "kind": "stated-comparison",
+      "endpoint": "Overall probability of drug approval under the broader definition of biomarker use",
+      "population": "Drug development programmes across therapeutic areas, including trials evaluating new biomarkers",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Biomarker selection or evaluation"
+        },
+        {
+          "group": "Neither selection nor evaluation"
+        }
+      ],
+      "direction": "The authors found no significant difference with this broader definition.",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Results, 4.2. POS of trials with biomarkers",
+        "text": "Instead of finding a huge increase in the overall POS, we find no significant difference."
+      },
+      "context": {
+        "location": "Results, 4.2. POS of trials with biomarkers",
+        "text": "In the second, we expand the definition of a biomarker trial to include those trials with the objective of evaluating or identifying the use of any novel biomarkers as indicators of therapeutic efficacy or toxicity, in addition to those that use biomarkers for patient selection."
+      }
+    },
+    {
+      "id": "p215-onc-completion",
+      "cohort": "p215-onc-trials",
+      "kind": "reported-percentage",
+      "endpoint": "Trials recorded as completed",
+      "population": "Oncology trials across phases",
+      "groupBasis": "single-group",
+      "assessment": "Trial status in the study database",
+      "groups": [
+        {
+          "group": "Oncology trials",
+          "percent": 73.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Results, 4.5. Other results",
+        "text": "Oncology trials have lower CRs across all phases, with only 73.9% of the trials reaching completion."
+      }
+    },
+    {
+      "id": "p215-completion-phase",
+      "cohort": "p215-trials",
+      "kind": "reported-percentage",
+      "endpoint": "Trials recorded as completed by phase",
+      "population": "Clinical trials across therapeutic areas grouped by phase",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Trial status in the study database",
+      "groups": [
+        {
+          "group": "Phase one",
+          "percent": 91.4
+        },
+        {
+          "group": "Phase two",
+          "percent": 81.1
+        },
+        {
+          "group": "Phase three",
+          "percent": 84.9
+        },
+        {
+          "group": "Phase four",
+          "percent": 87.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Results, 4.5. Other results",
+        "text": "Our data show that the CRs for all clinical trials are 91.4%, 81.1%, 84.9%, and 87.2% for Phases 1 through 4, respectively."
+      }
+    },
+    {
+      "id": "p215-trial-duration",
+      "cohort": "p215-trials",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of individual clinical trials",
+      "population": "Clinical trials grouped by phase",
+      "groupBasis": "measured-characteristic",
+      "measure": "Trial duration",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Phase one",
+          "summary": {
+            "statistic": "median",
+            "value": 1.6
+          }
+        },
+        {
+          "group": "Phase two",
+          "summary": {
+            "statistic": "median",
+            "value": 2.9
+          }
+        },
+        {
+          "group": "Phase three",
+          "summary": {
+            "statistic": "median",
+            "value": 3.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6409418/",
+        "location": "Results, 4.5. Other results",
+        "text": "We find that the median clinical trial durations are 1.6, 2.9, and 3.8 years, for trials in Phases 1, 2, and 3, respectively."
+      }
+    }
+  ],
+  "25760355": [
+    {
+      "id": "p215-reported-year",
+      "cohort": "p215-report-year",
+      "kind": "observed-proportion",
+      "endpoint": "Trials reporting at least one primary outcome to ClinicalTrials.gov",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements",
+      "groupBasis": "measured-characteristic",
+      "assessment": "By twelve months after primary trial completion",
+      "groups": [
+        {
+          "group": "All trials in this analysis",
+          "numerator": 1790,
+          "denominator": 13314
+        },
+        {
+          "group": "Industry-funded trials",
+          "numerator": 1483,
+          "denominator": 8728
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "numerator": 153,
+          "denominator": 1895
+        },
+        {
+          "group": "Other government or academic trials",
+          "numerator": 154,
+          "denominator": 2691
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 2, reporting or delay request by 12 months after primary completion",
+        "text": "Results reported§ | 1790/13,314 (13.4) | 1483/8728 (17.0) | 153/1895 (8.1) | 154/2691 (5.7)",
+        "tableHeader": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      },
+      "context": {
+        "location": "Methods, Definitions",
+        "text": "We specified that clinical trials had reported results if at least one primary outcome was provided. We calculated the time to reporting as the number of months from the primary completion date of the trial until the date that results were first reported to ClinicalTrials.gov."
+      }
+    },
+    {
+      "id": "p215-reported-close",
+      "cohort": "p215-report",
+      "kind": "observed-proportion",
+      "endpoint": "Trials reporting at least one primary outcome to ClinicalTrials.gov",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements",
+      "groupBasis": "measured-characteristic",
+      "assessment": "By the registry download on September 27, 2013",
+      "groups": [
+        {
+          "group": "All trials in this analysis",
+          "numerator": 5110,
+          "denominator": 13327
+        },
+        {
+          "group": "Industry-funded trials",
+          "numerator": 3624,
+          "denominator": 8736
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "numerator": 739,
+          "denominator": 1899
+        },
+        {
+          "group": "Other government or academic trials",
+          "numerator": 747,
+          "denominator": 2692
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 2",
+        "text": "Results reported by September 2013 - no. (%)† | 5110 (38.3) | 3624 (41.5) | 739 (38.9) | 747 (27.7)",
+        "tableHeader": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      }
+    },
+    {
+      "id": "p215-requested",
+      "cohort": "p215-report",
+      "kind": "observed-proportion",
+      "endpoint": "Trials submitting a certification or extension request to delay reporting",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements",
+      "groupBasis": "measured-characteristic",
+      "assessment": "By the registry download on September 27, 2013",
+      "groups": [
+        {
+          "group": "All trials in this analysis",
+          "numerator": 2100,
+          "denominator": 13327
+        },
+        {
+          "group": "Industry-funded trials",
+          "numerator": 2015,
+          "denominator": 8736
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "numerator": 51,
+          "denominator": 1899
+        },
+        {
+          "group": "Other government or academic trials",
+          "numerator": 34,
+          "denominator": 2692
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 2, trials with certification or extension request by September 2013",
+        "text": "No. of trials (%) | 2100 (15.8) | 2015 (23.1) | 51 (2.7) | 34 (1.3)",
+        "tableHeader": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      }
+    },
+    {
+      "id": "p215-reported-request",
+      "cohort": "p215-report-request",
+      "kind": "observed-proportion",
+      "endpoint": "Trials reporting at least one primary outcome to ClinicalTrials.gov",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements, with a certification or extension request by the download date",
+      "groupBasis": "measured-characteristic",
+      "assessment": "By the registry download on September 27, 2013",
+      "groups": [
+        {
+          "group": "All trials in this analysis",
+          "numerator": 482,
+          "denominator": 2100
+        },
+        {
+          "group": "Industry-funded trials",
+          "numerator": 466,
+          "denominator": 2015
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "numerator": 14,
+          "denominator": 51
+        },
+        {
+          "group": "Other government or academic trials",
+          "numerator": 2,
+          "denominator": 34
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 2, trials with certification or extension request",
+        "text": "Results reported by September 2013 - no./total no. (%) | 482/2100 (23.0) | 466/2015 (23.1) | 14/51 (27.5) | 2/34 (5.9)",
+        "tableHeader": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      }
+    },
+    {
+      "id": "p215-reported-no-request",
+      "cohort": "p215-report-no-request",
+      "kind": "observed-proportion",
+      "endpoint": "Trials reporting at least one primary outcome to ClinicalTrials.gov",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements, without a certification or extension request by the download date",
+      "groupBasis": "measured-characteristic",
+      "assessment": "By the registry download on September 27, 2013",
+      "groups": [
+        {
+          "group": "All trials in this analysis",
+          "numerator": 4628,
+          "denominator": 11227
+        },
+        {
+          "group": "Industry-funded trials",
+          "numerator": 3158,
+          "denominator": 6721
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "numerator": 725,
+          "denominator": 1848
+        },
+        {
+          "group": "Other government or academic trials",
+          "numerator": 745,
+          "denominator": 2658
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 2, trials without certification or extension requests",
+        "text": "Results reported by September 2013 - no./total no. (%) | 4628/11,227 (41.2) | 3158/6721 (47.0) | 725/1848 (39.2) | 745/2658 (28.0)",
+        "tableHeader": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      }
+    },
+    {
+      "id": "p215-delay-year",
+      "cohort": "p215-report-year",
+      "kind": "observed-proportion",
+      "endpoint": "Trials with a delay request or certification and no reported results",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements",
+      "groupBasis": "measured-characteristic",
+      "assessment": "By twelve months after primary trial completion",
+      "groups": [
+        {
+          "group": "All trials in this analysis",
+          "numerator": 818,
+          "denominator": 13314
+        },
+        {
+          "group": "Industry-funded trials",
+          "numerator": 790,
+          "denominator": 8728
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "numerator": 23,
+          "denominator": 1895
+        },
+        {
+          "group": "Other government or academic trials",
+          "numerator": 5,
+          "denominator": 2691
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 2, reporting or delay request by 12 months after primary completion",
+        "text": "No results reported but certification or extension request submitted | 818/13,314 (6.1) | 790/8728 (9.1) | 23/1895 (1.2) | 5/2691 (0.2)",
+        "tableHeader": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      }
+    },
+    {
+      "id": "p215-neither-year",
+      "cohort": "p215-report-year",
+      "kind": "observed-proportion",
+      "endpoint": "Trials with neither results nor a certification or extension request",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements",
+      "groupBasis": "measured-characteristic",
+      "assessment": "By twelve months after primary trial completion",
+      "groups": [
+        {
+          "group": "All trials in this analysis",
+          "numerator": 10706,
+          "denominator": 13314
+        },
+        {
+          "group": "Industry-funded trials",
+          "numerator": 6455,
+          "denominator": 8728
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "numerator": 1719,
+          "denominator": 1895
+        },
+        {
+          "group": "Other government or academic trials",
+          "numerator": 2532,
+          "denominator": 2691
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 2, reporting or delay request by 12 months after primary completion",
+        "text": "No results reported and no certification or extension request submitted | 10,706/13,314 (80.4) | 6455/8728 (74.0) | 1719/1895 (90.7) | 2532/2691 (94.1)",
+        "tableHeader": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      }
+    },
+    {
+      "id": "p215-delay-close",
+      "cohort": "p215-report",
+      "kind": "observed-proportion",
+      "endpoint": "Trials with a delay request or certification and no reported results",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements",
+      "groupBasis": "measured-characteristic",
+      "assessment": "By the registry download on September 27, 2013",
+      "groups": [
+        {
+          "group": "All trials in this analysis",
+          "numerator": 1618,
+          "denominator": 13327
+        },
+        {
+          "group": "Industry-funded trials",
+          "numerator": 1549,
+          "denominator": 8736
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "numerator": 37,
+          "denominator": 1899
+        },
+        {
+          "group": "Other government or academic trials",
+          "numerator": 32,
+          "denominator": 2692
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 2",
+        "text": "No results reported but certification or extension request submitted | 1618 (12.1) | 1549 (17.7) | 37 (1.9) | 32 (1.2)",
+        "tableHeader": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      }
+    },
+    {
+      "id": "p215-neither-close",
+      "cohort": "p215-report",
+      "kind": "observed-proportion",
+      "endpoint": "Trials with neither results nor a certification or extension request",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements",
+      "groupBasis": "measured-characteristic",
+      "assessment": "By the registry download on September 27, 2013",
+      "groups": [
+        {
+          "group": "All trials in this analysis",
+          "numerator": 6599,
+          "denominator": 13327
+        },
+        {
+          "group": "Industry-funded trials",
+          "numerator": 3563,
+          "denominator": 8736
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "numerator": 1123,
+          "denominator": 1899
+        },
+        {
+          "group": "Other government or academic trials",
+          "numerator": 1913,
+          "denominator": 2692
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 2",
+        "text": "No results reported and no certification or extension request submitted | 6599 (49.5) | 3563 (40.8) | 1123 (59.1) | 1913 (71.1)",
+        "tableHeader": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      }
+    },
+    {
+      "id": "p215-delay-all",
+      "cohort": "p215-reporters-all",
+      "kind": "continuous-summary",
+      "endpoint": "Time from primary trial completion to first results posting among reporting trials",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements that reported results",
+      "groupBasis": "measured-characteristic",
+      "measure": "Time to first results posting",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "All trials in this analysis",
+          "summary": {
+            "statistic": "median",
+            "value": 17,
+            "spread": {
+              "type": "iqr",
+              "lower": 13,
+              "upper": 29
+            }
+          }
+        },
+        {
+          "group": "Industry-funded trials",
+          "summary": {
+            "statistic": "median",
+            "value": 16,
+            "spread": {
+              "type": "iqr",
+              "lower": 13,
+              "upper": 26
+            }
+          }
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "summary": {
+            "statistic": "median",
+            "value": 23,
+            "spread": {
+              "type": "iqr",
+              "lower": 14,
+              "upper": 36
+            }
+          }
+        },
+        {
+          "group": "Other government or academic trials",
+          "summary": {
+            "statistic": "median",
+            "value": 21,
+            "spread": {
+              "type": "iqr",
+              "lower": 14,
+              "upper": 30
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 2, reporting trials",
+        "text": "Median mo until reporting of results (IQR)‡ | 17 (13-29) | 16 (13-26) | 23 (14-36) | 21 (14-30)",
+        "tableHeader": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      },
+      "context": {
+        "location": "Methods, Definitions",
+        "text": "We specified that clinical trials had reported results if at least one primary outcome was provided. We calculated the time to reporting as the number of months from the primary completion date of the trial until the date that results were first reported to ClinicalTrials.gov."
+      }
+    },
+    {
+      "id": "p215-delay-request",
+      "cohort": "p215-reporters-request",
+      "kind": "continuous-summary",
+      "endpoint": "Time from primary trial completion to first results posting among reporting trials",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements that reported results, with a certification or extension request",
+      "groupBasis": "measured-characteristic",
+      "measure": "Time to first results posting",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "All trials in this analysis",
+          "summary": {
+            "statistic": "median",
+            "value": 26,
+            "spread": {
+              "type": "iqr",
+              "lower": 19,
+              "upper": 36
+            }
+          }
+        },
+        {
+          "group": "Industry-funded trials",
+          "summary": {
+            "statistic": "median",
+            "value": 26,
+            "spread": {
+              "type": "iqr",
+              "lower": 19,
+              "upper": 36
+            }
+          }
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "summary": {
+            "statistic": "median",
+            "value": 26,
+            "spread": {
+              "type": "iqr",
+              "lower": 19,
+              "upper": 33
+            }
+          }
+        },
+        {
+          "group": "Other government or academic trials",
+          "summary": {
+            "statistic": "median",
+            "value": 20,
+            "spread": {
+              "type": "iqr",
+              "lower": 16,
+              "upper": 23
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 2, reporting trials, with a certification or extension request",
+        "text": "Median mo until reporting of results (IQR)‡ | 26 (19-36) | 26 (19-36) | 26 (19-33) | 20 (16-23)",
+        "tableHeader": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      },
+      "context": {
+        "location": "Methods, Definitions",
+        "text": "We specified that clinical trials had reported results if at least one primary outcome was provided. We calculated the time to reporting as the number of months from the primary completion date of the trial until the date that results were first reported to ClinicalTrials.gov."
+      }
+    },
+    {
+      "id": "p215-delay-no-request",
+      "cohort": "p215-reporters-no-request",
+      "kind": "continuous-summary",
+      "endpoint": "Time from primary trial completion to first results posting among reporting trials",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements that reported results, without a certification or extension request",
+      "groupBasis": "measured-characteristic",
+      "measure": "Time to first results posting",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "All trials in this analysis",
+          "summary": {
+            "statistic": "median",
+            "value": 16,
+            "spread": {
+              "type": "iqr",
+              "lower": 13,
+              "upper": 27
+            }
+          }
+        },
+        {
+          "group": "Industry-funded trials",
+          "summary": {
+            "statistic": "median",
+            "value": 14,
+            "spread": {
+              "type": "iqr",
+              "lower": 13,
+              "upper": 24
+            }
+          }
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "summary": {
+            "statistic": "median",
+            "value": 23,
+            "spread": {
+              "type": "iqr",
+              "lower": 14,
+              "upper": 36
+            }
+          }
+        },
+        {
+          "group": "Other government or academic trials",
+          "summary": {
+            "statistic": "median",
+            "value": 21,
+            "spread": {
+              "type": "iqr",
+              "lower": 14,
+              "upper": 30
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 2, reporting trials, without a certification or extension request",
+        "text": "Median mo until reporting of results (IQR)‡ | 16 (13-27) | 14 (13-24) | 23 (14-36) | 21 (14-30)",
+        "tableHeader": "Variable | All Trials (N = 13,327) | Industry Trials (N = 8736) | NIH Trials (N = 1899) | Other Trials (N = 2692)"
+      },
+      "context": {
+        "location": "Methods, Definitions",
+        "text": "We specified that clinical trials had reported results if at least one primary outcome was provided. We calculated the time to reporting as the number of months from the primary completion date of the trial until the date that results were first reported to ClinicalTrials.gov."
+      }
+    },
+    {
+      "id": "p215-industry-logistic",
+      "cohort": "p215-report-logistic",
+      "kind": "relative-effect",
+      "endpoint": "Trial results reported within twelve months of primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Industry-funded trials",
+      "referenceGroup": "National Institutes of Health trials",
+      "estimate": 1.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.34,
+        "upper": 1.97
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Funding source",
+        "text": "Industry | 1.62 (1.34-1.97) | 0.97 (0.89-1.07)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-industry-cox",
+      "cohort": "p215-report-cox",
+      "kind": "relative-effect",
+      "endpoint": "Time to trial results reporting over five years from primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Industry-funded trials",
+      "referenceGroup": "National Institutes of Health trials",
+      "estimate": 0.97,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.89,
+        "upper": 1.07
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Funding source",
+        "text": "Industry | 1.62 (1.34-1.97) | 0.97 (0.89-1.07)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-other-funders-logistic",
+      "cohort": "p215-report-logistic",
+      "kind": "relative-effect",
+      "endpoint": "Trial results reported within twelve months of primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Other government or academic trials",
+      "referenceGroup": "National Institutes of Health trials",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 0.75
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Funding source",
+        "text": "Other government or academic institution | 0.58 (0.45-0.75) | 0.62 (0.56-0.70)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-other-funders-cox",
+      "cohort": "p215-report-cox",
+      "kind": "relative-effect",
+      "endpoint": "Time to trial results reporting over five years from primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Other government or academic trials",
+      "referenceGroup": "National Institutes of Health trials",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 0.7
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Funding source",
+        "text": "Other government or academic institution | 0.58 (0.45-0.75) | 0.62 (0.56-0.70)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-oversight-logistic",
+      "cohort": "p215-report-logistic",
+      "kind": "relative-effect",
+      "endpoint": "Trial results reported within twelve months of primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Trials without FDA oversight",
+      "referenceGroup": "Trials with FDA oversight",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.71
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, FDA oversight",
+        "text": "No | 0.61 (0.52-0.71) | 0.86 (0.80-0.93)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-oversight-cox",
+      "cohort": "p215-report-cox",
+      "kind": "relative-effect",
+      "endpoint": "Time to trial results reporting over five years from primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Trials without FDA oversight",
+      "referenceGroup": "Trials with FDA oversight",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.8,
+        "upper": 0.93
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, FDA oversight",
+        "text": "No | 0.61 (0.52-0.71) | 0.86 (0.80-0.93)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-phase-one-two-logistic",
+      "cohort": "p215-report-logistic",
+      "kind": "relative-effect",
+      "endpoint": "Trial results reported within twelve months of primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Combined phase one and two trials",
+      "referenceGroup": "Phase four trials",
+      "estimate": 0.28,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.21,
+        "upper": 0.38
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Trial phase",
+        "text": "1- 2 | 0.28 (0.21-0.38) | 0.46 (0.40-0.54)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-phase-one-two-cox",
+      "cohort": "p215-report-cox",
+      "kind": "relative-effect",
+      "endpoint": "Time to trial results reporting over five years from primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Combined phase one and two trials",
+      "referenceGroup": "Phase four trials",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.54
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Trial phase",
+        "text": "1- 2 | 0.28 (0.21-0.38) | 0.46 (0.40-0.54)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-phase-two-logistic",
+      "cohort": "p215-report-logistic",
+      "kind": "relative-effect",
+      "endpoint": "Trial results reported within twelve months of primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Phase two trials",
+      "referenceGroup": "Phase four trials",
+      "estimate": 0.33,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.39
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Trial phase",
+        "text": "2 | 0.33 (0.27-0.39) | 0.54 (0.49-0.59)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-phase-two-cox",
+      "cohort": "p215-report-cox",
+      "kind": "relative-effect",
+      "endpoint": "Time to trial results reporting over five years from primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Phase two trials",
+      "referenceGroup": "Phase four trials",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 0.59
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Trial phase",
+        "text": "2 | 0.33 (0.27-0.39) | 0.54 (0.49-0.59)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-phase-two-three-logistic",
+      "cohort": "p215-report-logistic",
+      "kind": "relative-effect",
+      "endpoint": "Trial results reported within twelve months of primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Combined phase two and three trials",
+      "referenceGroup": "Phase four trials",
+      "estimate": 0.22,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.14,
+        "upper": 0.36
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Trial phase",
+        "text": "2-3 | 0.22 (0.14-0.36) | 0.54 (0.44-0.66)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-phase-two-three-cox",
+      "cohort": "p215-report-cox",
+      "kind": "relative-effect",
+      "endpoint": "Time to trial results reporting over five years from primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Combined phase two and three trials",
+      "referenceGroup": "Phase four trials",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 0.66
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Trial phase",
+        "text": "2-3 | 0.22 (0.14-0.36) | 0.54 (0.44-0.66)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-phase-three-logistic",
+      "cohort": "p215-report-logistic",
+      "kind": "relative-effect",
+      "endpoint": "Trial results reported within twelve months of primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Phase three trials",
+      "referenceGroup": "Phase four trials",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.71
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Trial phase",
+        "text": "3 | 0.60 (0.50-0.71) | 0.80 (0.72-0.88)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-phase-three-cox",
+      "cohort": "p215-report-cox",
+      "kind": "relative-effect",
+      "endpoint": "Time to trial results reporting over five years from primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Phase three trials",
+      "referenceGroup": "Phase four trials",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 0.88
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Trial phase",
+        "text": "3 | 0.60 (0.50-0.71) | 0.80 (0.72-0.88)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-phase-na-logistic",
+      "cohort": "p215-report-logistic",
+      "kind": "relative-effect",
+      "endpoint": "Trial results reported within twelve months of primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Trials for which phase did not apply",
+      "referenceGroup": "Phase four trials",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 0.7
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Trial phase",
+        "text": "Not applicable | 0.56 (0.45-0.70) | 0.71 (0.63-0.79)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-phase-na-cox",
+      "cohort": "p215-report-cox",
+      "kind": "relative-effect",
+      "endpoint": "Time to trial results reporting over five years from primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Trials for which phase did not apply",
+      "referenceGroup": "Phase four trials",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 0.79
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Trial phase",
+        "text": "Not applicable | 0.56 (0.45-0.70) | 0.71 (0.63-0.79)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-device-logistic",
+      "cohort": "p215-report-logistic",
+      "kind": "relative-effect",
+      "endpoint": "Trial results reported within twelve months of primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Device trials",
+      "referenceGroup": "Drug trials",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 1.07
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Type of intervention",
+        "text": "Device trial | 0.88 (0.72-1.07) | 0.95 (0.86-1.06)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-device-cox",
+      "cohort": "p215-report-cox",
+      "kind": "relative-effect",
+      "endpoint": "Time to trial results reporting over five years from primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Device trials",
+      "referenceGroup": "Drug trials",
+      "estimate": 0.95,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.86,
+        "upper": 1.06
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Type of intervention",
+        "text": "Device trial | 0.88 (0.72-1.07) | 0.95 (0.86-1.06)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-biologic-logistic",
+      "cohort": "p215-report-logistic",
+      "kind": "relative-effect",
+      "endpoint": "Trial results reported within twelve months of primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Biologic trials",
+      "referenceGroup": "Drug trials",
+      "estimate": 1.16,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.95,
+        "upper": 1.44
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Type of intervention",
+        "text": "Biologic trial | 1.16 (0.95-1.44) | 1.17 (1.06-1.30)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-biologic-cox",
+      "cohort": "p215-report-cox",
+      "kind": "relative-effect",
+      "endpoint": "Time to trial results reporting over five years from primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Biologic trials",
+      "referenceGroup": "Drug trials",
+      "estimate": 1.17,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.06,
+        "upper": 1.3
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Type of intervention",
+        "text": "Biologic trial | 1.16 (0.95-1.44) | 1.17 (1.06-1.30)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-other-intervention-logistic",
+      "cohort": "p215-report-logistic",
+      "kind": "relative-effect",
+      "endpoint": "Trial results reported within twelve months of primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Trials of other interventions",
+      "referenceGroup": "Drug trials",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.26,
+        "upper": 0.9
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Type of intervention",
+        "text": "Other | 0.48 (0.26-0.90) | 0.53 (0.39-0.71)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-other-intervention-cox",
+      "cohort": "p215-report-cox",
+      "kind": "relative-effect",
+      "endpoint": "Time to trial results reporting over five years from primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Trials of other interventions",
+      "referenceGroup": "Drug trials",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.71
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Type of intervention",
+        "text": "Other | 0.48 (0.26-0.90) | 0.53 (0.39-0.71)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-terminated-logistic",
+      "cohort": "p215-report-logistic",
+      "kind": "relative-effect",
+      "endpoint": "Trial results reported within twelve months of primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Terminated trials",
+      "referenceGroup": "Completed trials",
+      "estimate": 0.97,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.83,
+        "upper": 1.11
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Trial terminated or completed",
+        "text": "Terminated | 0.97 (0.83-1.11) | 0.94 (0.86-1.02)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-terminated-cox",
+      "cohort": "p215-report-cox",
+      "kind": "relative-effect",
+      "endpoint": "Time to trial results reporting over five years from primary completion",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements included in the adjusted analysis",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Terminated trials",
+      "referenceGroup": "Completed trials",
+      "estimate": 0.94,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.86,
+        "upper": 1.02
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Table 3, Trial terminated or completed",
+        "text": "Terminated | 0.97 (0.83-1.11) | 0.94 (0.86-1.02)",
+        "tableHeader": "Trial Characteristic | Results Reported by 12 Mo | Results Reported by 5 Yr"
+      },
+      "context": {
+        "location": "Table 3, model headings",
+        "text": "multivariable odds ratio (95% CI) | multivariable hazard ratio (95% CI)"
+      }
+    },
+    {
+      "id": "p215-sample-review",
+      "cohort": "p215-review",
+      "kind": "continuous-summary",
+      "endpoint": "Trials judged to have no reporting requirement after manual review",
+      "population": "Manually reviewed sample of trials classified as highly likely to be subject to reporting requirements",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 205,
+      "measure": "Percentage of reviewed trials without a reporting requirement",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Industry-funded trials",
+          "summary": {
+            "spread": {
+              "type": "range",
+              "lower": 44,
+              "upper": 45
+            }
+          }
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "summary": {
+            "statistic": "observed",
+            "value": 6
+          }
+        },
+        {
+          "group": "Other government or academic trials",
+          "summary": {
+            "statistic": "observed",
+            "value": 9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Results, Findings from sample review",
+        "text": "By reviewing approval dates and labeling information, we determined that 44 to 45% of industry-funded HLACTs in this sample were not required to report results, as compared with 6% of NIH-funded studies and 9% of those funded by other government or academic institutions."
+      },
+      "context": {
+        "location": "Results, Findings from sample review",
+        "text": "We manually reviewed a sample of 205 HLACTs to determine requirements for reporting"
+      }
+    },
+    {
+      "id": "p215-review-estimate",
+      "cohort": "p215-report",
+      "kind": "continuous-summary",
+      "endpoint": "Estimated share of trials reporting results or having an acceptable reason for delay over the study period",
+      "population": "ClinicalTrials.gov trials completed or terminated from January 2008 through August 2012 that the study classified as highly likely to be subject to reporting requirements",
+      "groupBasis": "measured-characteristic",
+      "measure": "Approximate percentage of trials estimated from manual review",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Industry-funded trials",
+          "summary": {
+            "spread": {
+              "type": "range",
+              "lower": 79,
+              "upper": 80
+            }
+          }
+        },
+        {
+          "group": "National Institutes of Health trials",
+          "summary": {
+            "spread": {
+              "type": "range",
+              "lower": 49,
+              "upper": 50
+            }
+          }
+        },
+        {
+          "group": "Other government or academic trials",
+          "summary": {
+            "spread": {
+              "type": "range",
+              "lower": 42,
+              "upper": 45
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4508873/",
+        "location": "Results, Findings from sample review",
+        "text": "On the basis of this review, we estimated that during the 5-year period, approximately 79 to 80% of industry-funded trials reported summary results or had a legally acceptable reason for delay. In contrast, only 49 to 50% of NIH-funded trials and 42 to 45% of those funded by other government or academic institutions reported results or had legally acceptable reasons for delay."
+      }
+    }
+  ]
+}

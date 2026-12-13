@@ -42,3 +42,4 @@ import { pool211 } from "./ingestion-backfill-pool211-pancreatic-2026-12"; inges
 import { pool212 } from "./ingestion-backfill-pool212-oncology-approvals-2026-12"; ingestionPools.push(pool212);
 import { pool213 } from "./ingestion-backfill-pool213-detection-2026-12"; ingestionPools.push(pool213);
 import { pool214 } from "./ingestion-backfill-pool214-pancreas-prostate-2026-12"; ingestionPools.push(pool214);
+import { pool215 } from "./ingestion-backfill-pool215-trial-research-2026-12"; ingestionPools.push(pool215);

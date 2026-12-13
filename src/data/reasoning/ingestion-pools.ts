@@ -79,3 +79,4 @@ import { pool248 } from "./ingestion-backfill-pool248-saint-lucia-2026-12"; inge
 import { pool249 } from "./ingestion-backfill-pool249-cervical-2026-12"; ingestionPools.push(pool249);
 import { pool250 } from "./ingestion-backfill-pool250-fight-pros-2026-12"; ingestionPools.push(pool250);
 import { pool251 } from "./ingestion-backfill-pool251-detection-2026-12"; ingestionPools.push(pool251);
+import { pool252 } from "./ingestion-backfill-pool252-childhood-2026-12"; ingestionPools.push(pool252);

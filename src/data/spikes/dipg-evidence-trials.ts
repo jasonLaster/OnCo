@@ -23,7 +23,7 @@ import { papersByPmid as pp } from "./dipg-evidence-papers";
  * trial, the Pediatric Oncology Group hyperfractionation trial POG-9239, the nimotuzumab phase 3 study) are held as
  * paper records only, because a phase 3 trial record needs a registry id.
  */
-type T = Omit<TrialInput, "kind" | "asOf">;
+type T = Omit<TrialInput, "kind" | "asOf"> & Partial<Pick<TrialInput, "asOf">>;
 const t = (x: T): TrialInput => ({ kind: "trial", asOf, tags: ["dipg-evidence"], related: [DIPG_ROADMAP], ...x });
 const epmcPmc = (id: string, label: string) => link(label, `https://europepmc.org/article/PMC/${id}`);
 
@@ -206,13 +206,14 @@ const targeted: TrialInput[] = [
 
   t({ id: "nct00996723", name: "Vandetanib and dasatinib during and after radiotherapy for diffuse intrinsic pontine glioma (St. Jude phase 1)", aka: ["SJBG09"], nct: "NCT00996723", phase: "1", status: "completed",
     sponsor: "St. Jude Children's Research Hospital", started: "2009-10", yearReported: 2013, enrolled: 25,
-    setting: "Children with newly diagnosed diffuse intrinsic pontine glioma, given dasatinib from the start of radiotherapy and vandetanib from day 8",
-    tldr: "Two targeted tablets, vandetanib and dasatinib, were given together with radiotherapy to 25 children with diffuse intrinsic pontine glioma. The combination was tolerated at 65 mg per square metre of each. Only about 2 per cent of the blood level of either drug was found in spinal fluid in the two children tested.",
-    summary: "A single-centre phase 1 study of 25 children, pairing vandetanib with dasatinib, which inhibits PDGFR. Dasatinib started with radiotherapy and vandetanib eight days later, at 65 or 85 mg per square metre of each. Median treatment duration was 184 days. Diarrhoea was the most significant toxicity and three patients had substantial suppression of blood counts.\n\nThe maximum tolerated dose was 65 mg per square metre for each drug. In two patients with paired samples, exposure to both drugs in cerebrospinal fluid was about 2 per cent of that in blood, a measure of how little of either crosses into the central nervous system. The abstract reports no survival figure.",
-    result: "Maximum tolerated dose 65 mg per square metre of each drug; cerebrospinal fluid exposure about 2 per cent of plasma exposure in two patients.",
+    asOf: "2026-12-13",
+    setting: "Children with newly diagnosed brainstem glioma, starting dasatinib with radiotherapy and adding vandetanib on day 9",
+    tldr: "This dose-finding study enrolled 24 children with diffuse intrinsic pontine glioma and one with another brainstem tumour. Side effects that appeared after the first six weeks helped the team decide which doses were tolerable.",
+    summary: "At St Jude, children started dasatinib with radiotherapy and added vandetanib on day 9. One child withdrew before starting vandetanib. The median time on treatment was 184 days. Six of the 24 children continuing beyond six weeks needed a dose reduction because of side effects, most often diarrhoea.\n\nAcross all 25 children, estimated survival was 52% one year after treatment began and 9% at two years. The study had no comparison group, so it cannot show whether the combination extended survival.",
+    result: "The maximum tolerated doses were 65 mg per square metre of vandetanib once daily and 65 mg per square metre of dasatinib twice daily. In two children, spinal fluid exposure was about 2% of plasma exposure for each drug.",
     cancers: [CX.dipg], drugs: ["vandetanib", "dasatinib"], institutions: ["st-jude"], terms: ["blood-brain-barrier"], bottlenecks: ["b-brain-delivery"],
     keyPapers: pp("23536435"), related: [DIPG_ROADMAP, "nct00472017"],
-    links: [ct("NCT00996723")] }),
+    links: [ct("NCT00996723"), epmcPmc("PMC3685168", "Full trial report")] }),
 
   t({ id: "nct01393912", name: "Crenolanib during and after radiotherapy for diffuse intrinsic pontine glioma and for recurrent high-grade glioma (St. Jude phase 1)", aka: ["SJPDGF"], nct: "NCT01393912", phase: "1", status: "completed",
     sponsor: "St. Jude Children's Research Hospital", started: "2011-07", yearReported: 2021,

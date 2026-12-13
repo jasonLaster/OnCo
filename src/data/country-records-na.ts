@@ -3,7 +3,7 @@ import type { EntityInput, PaperInput } from "@/lib/schema";
 /**
  * Namibia: the papers behind /countries/na/ (wave 15) that the corpus did not hold. The institutions the page relies
  * on already exist (src/data/institutions/countries-2026-11-east-southern-africa.ts) and are linked, not repeated.
- * Each DOI was resolved through Europe PMC on 16 November 2026 using the indexed abstracts. The Boucheron, Korn and
+ * Each DOI was resolved through Europe PMC on 16 November 2026 using the indexed abstracts. The Boucheron, Korn, Stefan and
  * Kaholongo records were checked against the full papers on 13 December 2026.
  *
  * Inbound links: the four papers list each other in `related`. No existing record links to them yet; the Namibian
@@ -83,19 +83,24 @@ const papers: PaperInput[] = [
     institutions: ["windhoek-central-hospital-oncology"], cancers: ["childhood-cancers"], related: [STEFAN, BOUCHERON],
     links: [doi("10.1371/journal.pone.0292794", "PLoS One 2023"), pubmed("37972109")] }),
 
-  p({ id: STEFAN, name: "Childhood cancer incidence recorded at Windhoek Central Hospital, 2003 to 2010",
+  p({ id: STEFAN, asOf: "2026-12-13", name: "Childhood cancer incidence recorded at Windhoek Central Hospital, 2003 to 2010",
     journal: "Pan African Medical Journal", year: 2014, doi: "10.11604/pamj.2014.17.191.3830", pmid: "25396017", authors: "Stefan DC, Baadjes B, Kruger M", paperType: "observational",
-    tldr: "A review of children's cancer cases seen at Windhoek Central Hospital from 2003 to 2010 found a recorded incidence of 29.4 per million, lower than a study in Namibia twenty years earlier. The authors concluded that many childhood cancers were not being diagnosed or reported.",
-    summary: "Published as \"Incidence of childhood cancer in Namibia: the need for registries in Africa\". The authors reviewed paediatric oncology cases presenting to Windhoek Central Hospital, which they describe as the only centre in Namibia to which children with cancer are referred, between 2003 and 2010, recording age, sex, cancer type and area of residence, and compared the result with an incidence calculated twenty years before.",
+    participants: 191,
+    tldr: "Windhoek Central Hospital recorded 191 children under 15 with cancer from 2003 to 2010. The authors estimated 29.4 cases per million. Many children with cancer may have been missed.",
+    summary: "The researchers reviewed records from the paediatric oncology ward between January 2003 and December 2010. They compared the recorded incidence with an earlier study in Namibia. The rate was lower, but the records could not show whether fewer children actually developed cancer.",
     findings: [
-      "The incidence of all recorded childhood cancers was 29.4 per million.",
-      "Leukaemias (22.5%) and retinoblastomas (16.2%) were the commonest, followed by kidney tumours, soft tissue sarcomas and lymphomas.",
-      "6.8% of the children with cancer had HIV.",
+      "Of 191 children, 43 had leukaemia (22.5%) and 31 had retinoblastoma (16.2%). Acute lymphoblastic leukaemia accounted for 88.4% of the leukaemias.",
+      "Kidney tumours and soft tissue sarcomas each accounted for 26 cases (13.6%). There were 23 lymphomas (12.0%).",
+      "The authors estimated that 6.8% of children with cancer had HIV. Testing became more common during the study.",
     ],
-    whatItMeans: "Beside the lower recorded incidence, the authors say many cancers are still not diagnosed or reported and that others are not treated in the country. They describe a twinning programme with Tygerberg Hospital in Cape Town that includes setting up a cancer registry.",
-    caveats: ["Cases recorded at one hospital; children never referred are not counted.", "The data end in 2010."],
+    whatItMeans: "The authors called for a cancer registry to capture children missed by hospital records. Some children received care privately, in South Africa or in other departments, including children with brain or bone tumours and Kaposi sarcoma.",
+    caveats: [
+      "The percentages describe the mix of cancers seen on this ward. The authors give a rough estimate of the number of children in Namibia but do not show how they calculated the rate per million.",
+      "Missing records and loss to follow-up prevented the researchers from assessing stage or survival in these children.",
+      "The results date compulsory HIV testing to 2008 and the discussion dates routine testing to 2009. The paper gives no count of children tested over the whole period.",
+    ],
     institutions: ["windhoek-central-hospital-oncology"], cancers: ["childhood-cancers"], related: [KAHOLONGO, KORN],
-    links: [doi("10.11604/pamj.2014.17.191.3830", "Pan African Medical Journal 2014"), pubmed("25396017")] }),
+    links: [doi("10.11604/pamj.2014.17.191.3830", "Pan African Medical Journal 2014"), pubmed("25396017"), { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4228996/" }] }),
 ];
 
 /** Records behind /countries/na/ (wave 15). */

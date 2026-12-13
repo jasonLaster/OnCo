@@ -6,11 +6,10 @@ import { CX, asOf, doi, epmc, pubmed } from "./dipg-evidence-shared";
  * diffuse midline glioma. Facet C of the deep dive.
  *
  * Every record carries the title, author string, journal, year, DOI and PubMed id of the Europe PMC record, and
- * every figure comes from that record's indexed abstract, read as raw text on 30 November 2026. Nothing here was
- * read from the full paper: where an abstract leaves something out (the size of an arm, the length of follow-up),
- * the record leaves it out too and says so in its caveats.
+ * the initial figures came from the indexed abstracts on 30 November 2026. The vandetanib and dasatinib
+ * report was checked against PMC3685168 on 13 December 2026.
  */
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & Partial<Pick<PaperInput, "asOf">>;
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, tags: ["dipg-evidence"], ...x });
 
 export const dipgTrialPapersA: PaperInput[] = [
@@ -358,21 +357,22 @@ export const dipgTrialPapersA: PaperInput[] = [
   p({ id: "paper-broniscer-vandetanib-dasatinib-newly-diagnosed-dipg-phase-1-clin-cancer-res-2013",
     name: "Phase I trial, pharmacokinetics, and pharmacodynamics of vandetanib and dasatinib in children with newly diagnosed diffuse intrinsic pontine glioma",
     aka: ["Broniscer 2013"],
-    tldr: "A dose-finding study combined two drugs, vandetanib and dasatinib, with radiotherapy in 25 children with newly diagnosed diffuse intrinsic pontine glioma. It found the highest tolerated doses, with diarrhoea the main side effect, and measured that only about 2 per cent of each drug reached the spinal fluid in the two children tested.",
-    summary: "A phase 1 trial of vandetanib, a VEGFR-2 inhibitor, combined with dasatinib, a PDGFR inhibitor, during and after radiotherapy in children with newly diagnosed diffuse intrinsic pontine glioma. Dasatinib was started with radiotherapy and vandetanib 8 days later. Increasing doses were tested: vandetanib at 65 and 85 mg per square metre once daily and dasatinib at 65 and 85 mg per square metre twice daily. Dose-limiting toxicities were assessed over the first 6 weeks, and drug levels were measured in blood and, where possible, in cerebrospinal fluid.\n\nTwenty-five patients were treated, for a median of 184 days. Treatment was reported as well tolerated; diarrhoea was the most significant toxicity, and three patients had substantial suppression of the bone marrow. Exposure to both drugs in cerebrospinal fluid was approximately 2 per cent of that in plasma in the 2 patients measured. The maximum tolerated dose of the combination was 65 mg per square metre for each drug. The abstract reports no survival or response results.",
+    asOf: "2026-12-13",
+    tldr: "This study tested doses of vandetanib and dasatinib with radiotherapy in 25 children with brainstem tumours. At one dose, serious side effects appeared just after the six weeks used to choose a dose. The study cannot tell us whether the drugs helped children live longer.",
+    summary: "Of 25 children, 24 had diffuse intrinsic pontine glioma and one had a glioblastoma in the medulla, another part of the brainstem. Dasatinib began with radiotherapy. Vandetanib started on day 9. The team checked for dose-limiting side effects during the first six weeks and followed children for later problems. The median time on treatment was 184 days.\n\nNone of the first three children at dose level 2b had a dose-limiting side effect in those six weeks. All three had significant side effects within the next month. The team judged that dose too toxic. Of the 24 children who continued beyond six weeks, six needed a dose reduction for side effects, including five for diarrhoea.",
     journal: "Clinical Cancer Research", year: 2013, doi: "10.1158/1078-0432.ccr-13-0306", pmid: "23536435",
-    authors: "Broniscer A, Baker SD, Wetmore C, et al.", paperType: "observational", participants: 25,
+    authors: "Broniscer A, Baker SD, Wetmore C, et al.", paperType: "nonrandomized-trial", studyRole: "primary-report", participants: 25,
     findings: [
-      "The maximum tolerated dose of vandetanib and dasatinib in combination was 65 mg per square metre for each drug.",
-      "Twenty-five patients were treated for a median of 184 days; diarrhoea was the most significant toxicity and three patients experienced substantial myelosuppression.",
-      "Cerebrospinal fluid to plasma exposure of vandetanib and dasatinib was approximately 2 per cent in 2 patients.",
+      "The highest tolerated dose in this study was 65 mg per square metre of vandetanib once daily and 65 mg per square metre of dasatinib twice daily.",
+      "In two children, exposure to each drug in spinal fluid was about 2% of its exposure in plasma over 24 hours.",
+      "Estimated overall survival from the start of treatment was 52% at one year and 9% at two years. All children had disease progression. One child was still alive at the time of the report.",
     ],
-    whatItMeans: "The combination could be given with radiotherapy at reduced doses of each drug. The study was about dose and safety, and it does not show whether the combination helps against diffuse intrinsic pontine glioma. The low drug levels in spinal fluid, measured in two children, bear on whether these drugs reach the tumour.",
+    whatItMeans: "The later side effects affected which dose the researchers chose. The survival figures describe the whole study group, including the child with a different brainstem tumour. There was no comparison group to show whether adding the drugs to radiotherapy changed survival.",
     caveats: [
-      "A phase 1 dose-finding study in 25 children with no comparison group and no survival figures in the abstract.",
-      "The cerebrospinal fluid measurement comes from 2 patients.",
+      "The dose groups were small and some children changed doses. One child withdrew after eight days of dasatinib, before vandetanib began.",
+      "Spinal fluid measurements in two children cannot establish how much drug reached the tumour. The supplementary methods for analysing drug levels were unavailable for this review.",
     ],
-    links: [doi("10.1158/1078-0432.ccr-13-0306", "Clinical Cancer Research 2013"), pubmed("23536435"), epmc("23536435")],
+    links: [doi("10.1158/1078-0432.ccr-13-0306", "Clinical Cancer Research 2013"), pubmed("23536435"), epmc("23536435"), { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3685168/" }],
     cancers: [CX.dipg], drugs: ["vandetanib", "dasatinib"], terms: ["radiotherapy"],
     trials: ["nct00996723"], journals: ["clinical-cancer-research"] }),
 

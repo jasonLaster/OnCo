@@ -8,6 +8,8 @@ import { definePool } from "./ingestion-pool";
 // Disease control, stable/progressive disease and response timing are distinct from
 // objective response. Gene frequencies and assay agreement are distinct from ctDNA
 // detection. Keep these on the papers until the endpoint vocabulary can express them.
+// The pooled detection rate is also paper-only. Routine samples were from advanced
+// disease, not uniformly mCRPC, and a prostate-only binding would include localised disease.
 export const pool214 = definePool({
   pool: 214, results: batch, prefix: "p214-",
   additions: {
@@ -41,11 +43,6 @@ export const pool214 = definePool({
       population: { cancer: "kras-g12c-pdac", clinicalStage: ["IV"], phase: ["metastatic-later-line"] },
       intervention: ["sotorasib"], comparator: [], comparatorKind: "none",
     },
-    plasma: {
-      slice: "metastatic-prostate",
-      population: { cancer: "prostate" },
-      intervention: [], comparator: [], comparatorKind: "none", regimen: "Plasma profiling in advanced prostate cancer",
-    },
   },
   limits: {
     response: "The trial had no prespecified response benchmark. The small sample precluded subgroup analyses.",
@@ -54,7 +51,6 @@ export const pool214 = definePool({
     all: "These events include complications of the cancer and other events during follow-up. The timing alone cannot establish a cause.",
     related: "Investigators judged which events were related to treatment. This small group gives limited information about uncommon harms.",
     stop: "Most people who stopped did so because the cancer progressed. This count includes all reasons for stopping.",
-    assay: "The routine-care samples included people outside the metastatic castration-resistant setting. Detection depends on how much tumour DNA enters the blood. The study did not measure treatment benefit.",
   },
   readings: [
     ["orr", "cb", "objective-response", "response", "Across both phases, independent reviewers confirmed partial responses in 8 of 38 people taking sotorasib for previously treated metastatic KRAS G12C pancreatic cancer."],
@@ -82,11 +78,10 @@ export const pool214 = definePool({
     ["phase1-g3", "cb", "adverse-event", "phase", "In the first phase, investigators attributed no grade 3 or higher events to sotorasib."],
     ["diarrhoea", "cb", "adverse-event", "related", "Two people had grade 3 diarrhoea attributed to sotorasib."],
     ["fatigue", "cb", "adverse-event", "related", "Two people had grade 3 fatigue attributed to sotorasib."],
-    ["ctdna", "plasma", "ctdna-detection", "assay", "Plasma testing detected circulating tumour DNA in 94% of this group with advanced prostate cancer."],
   ],
   rules: {
     kind: r => r.endpointType === "safety" ? "safety" : "rate",
-    inference: r => r.endpointType === "biomarker" ? "rate-description" : "single-arm",
-    uncontrolled: { when: r => r.endpointType !== "biomarker", note: "Everyone received sotorasib. There was no comparison group. " },
+    inference: () => "single-arm",
+    uncontrolled: { when: () => true, note: "Everyone received sotorasib. There was no comparison group. " },
   },
 });

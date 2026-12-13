@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { paperResults } from "@/data/paper-results";
 import { evaluateDecision } from "./decision";
 import { within, type Situation } from "./situation";
 
@@ -10,6 +11,15 @@ const eligible = (patient: Omit<Situation, "cancer">) =>
 const hormoneSensitive = ["adt-abiraterone", "adt-alone", "adt-apalutamide", "adt-enzalutamide", "triplet-darolutamide"];
 
 describe("metastatic prostate intensification and sequencing", () => {
+  it("keeps the mixed advanced prostate plasma cohort off disease-state specific treatment claims", () => {
+    const id = "p214-ctdna";
+    expect(paperResults["33558422"].find(r => "id" in r && r.id === id)).toMatchObject({
+      cohort: "p214-plasma", endpointType: "biomarker", groupBasis: "single-group",
+    });
+    expect(graph.bindings.has(id)).toBe(false);
+    expect([...graph.claims.values()].some(c => c.evidence.some(line => line.result === id))).toBe(false);
+  });
+
   it("limits the abiraterone food study to castration resistance without requiring metastasis", () => {
     const patient: Situation = { cancer: "prostate", priorArpi: ["not-given"] };
     const claims = [...graph.claims.values()].filter(c => c.id.startsWith("p206-abi-"));

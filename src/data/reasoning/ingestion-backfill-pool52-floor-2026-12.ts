@@ -27,6 +27,8 @@ const headNeck = addition([
   }))),
   { id: "p52-hn-treated", trial: "keynote-048", containedIn: "hn-k048", description: "KEYNOTE-048 patients who received at least one dose of study treatment." },
   { id: "p52-hn-retreat", trial: "keynote-048", containedIn: "p52-hn-treated", n: 11, description: "Selected KEYNOTE-048 patients who received a second course of pembrolizumab after initial monotherapy or combination therapy." },
+  { id: "p52-hn-cps0-combo", trial: "keynote-048", containedIn: "hn-k048-cps0", description: "KEYNOTE-048 PD-L1 CPS below 1 subgroup, pembrolizumab plus chemotherapy versus concurrently enrolled cetuximab plus chemotherapy." },
+  { id: "p52-hn-cps119-combo", trial: "keynote-048", containedIn: "hn-k048-cps119", description: "KEYNOTE-048 PD-L1 CPS 1 to 19 subgroup, pembrolizumab plus chemotherapy versus concurrently enrolled cetuximab plus chemotherapy." },
 ]);
 const prostate = addition([]);
 

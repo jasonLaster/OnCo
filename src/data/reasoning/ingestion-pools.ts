@@ -84,4 +84,5 @@ import { pool253 } from "./ingestion-backfill-pool253-breast-2026-12"; ingestion
 import { pool254 } from "./ingestion-backfill-pool254-detection-2026-12"; ingestionPools.push(pool254);
 import { pool255 } from "./ingestion-backfill-pool255-dipg-2026-12"; ingestionPools.push(pool255);
 import { pool256 } from "./ingestion-backfill-pool256-registries-2026-12"; ingestionPools.push(pool256);
+import { pool257 } from "./ingestion-backfill-pool257-liver-2026-12"; ingestionPools.push(pool257);
 import { pool258 } from "./ingestion-backfill-pool258-prevention-2026-12"; ingestionPools.push(pool258);

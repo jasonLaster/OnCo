@@ -144,15 +144,15 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-khoperia-liver-cancer-hcv-elimination-georgia-plosone-2026", name: "Primary liver cancer in Georgia in the first seven years of the Hepatitis C Elimination Program",
     journal: "PLOS ONE", year: 2026, doi: "10.1371/journal.pone.0347697", pmid: "42048314", authors: "Khoperia A, Gawel SH, Bedrava J, et al.", paperType: "real-world", participants: 1734,
-    tldr: "Linking Georgia's cancer registry, death records and hepatitis C programme data for 2015 to 2022 showed that most people with liver cancer and active hepatitis C had already been treated for it, many more than a year before the cancer was found.",
+    tldr: "In Georgia, 495 of 654 people with primary liver cancer and a record of active hepatitis C started hepatitis C treatment. Of those treated, 355 had joined the programme more than a year before their cancer diagnosis.",
     summary: "Published as \"Primary liver cancer in Georgia: Seven years' experience following the launch of the Hepatitis C Elimination Program, 2015-2022\". Georgia launched a national Hepatitis C Elimination Program in 2015. The authors, led from the National Center for Disease Control and Public Health, linked the Georgian Cancer Registry, the national vital registration system and the elimination programme's databases to describe adult primary liver cancers diagnosed from January 2015 to December 2022.",
     findings: [
-      "Of 1,734 primary liver cancers, 72.0% were in men (median age 63); two thirds were stage 3 or 4 and 80.2% of patients had died by the end of 2022.",
-      "Testing for hepatitis C among liver cancer patients rose from 14.0% in 2015 to 92.8% in 2022; 56.5% of those tested were antibody positive and 654 had active infection.",
-      "Of the 654, 75.7% started hepatitis C treatment, 71.7% of them more than a year before the liver cancer diagnosis.",
+      "Among 1,734 adults with primary liver cancer, 72.0% were men and the median age was 63. At diagnosis, 1,144 had stage 3 or 4 cancer and 455 had no recorded stage. By December 2022, 1,391 (80.2%) had died.",
+      "Of 1,389 people tested for hepatitis C antibodies, 785 (56.5%) tested positive. Of 716 tested for active infection, 654 (91.3%) tested positive. Three of these had a negative or missing antibody result.",
+      "Of the 654, 495 (75.7%) started hepatitis C treatment. Of those treated, 355 (71.7%) enrolled more than a year before their cancer diagnosis and 67 (13.5%) started treatment after diagnosis.",
     ],
-    whatItMeans: "Curing hepatitis C does not remove liver cancer risk for people who already have cirrhosis; the authors call for routine follow-up of treated cirrhotic patients so liver cancer is found earlier.",
-    caveats: ["Descriptive; registry linkage depends on matching quality.", "Not everyone with liver cancer was tested for hepatitis C, especially in the early years."],
+    whatItMeans: "The authors call for regular follow-up after hepatitis C treatment for people with cirrhosis to help find liver cancer earlier. This study included only people who developed cancer, so it cannot measure how treatment changed their risk.",
+    caveats: ["The registry specified hepatocellular carcinoma in only 419 cases. In 1,144 cases the type of liver cancer was unclear.", "Hepatitis C status was missing for 415 people. For antibody screening in 2015 the abstract reports 14.0% and the Results section reports 14.1%. Both report 92.8% in 2022.", "People diagnosed earlier had longer follow-up. The death count covers different lengths of time after diagnosis."],
     institutions: ["ncdc-georgia", "georgia-population-cancer-registry"], cancers: ["hcc"],
     links: [doi("10.1371/journal.pone.0347697", "PLOS ONE 2026"), pubmed("42048314")] }),
 

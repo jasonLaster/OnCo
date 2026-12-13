@@ -9,7 +9,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * Sources, read raw on 16 November 2026: the Ministry of Health's National Cancer Control Strategic Plan 2025 to 2029,
  * its cervical cancer elimination acceleration plan and a Ministry presentation of 17 July 2024 (PDF text on the ICCP
  * portal), the IAEA's country fact sheet, and Applied Radiation Oncology's report of 2 January 2025. DOIs were resolved
- * through Europe PMC and the figures in `findings` are from the indexed abstracts.
+ * through Europe PMC. The cervical cancer cost study was checked against the full paper on 13 December 2026.
  *
  * Inbound links: the oncology unit lists the papers in keyPapers and the survival paper lists the unit in `related`.
  * The existing records `eswatini-ministry-of-health`, `eswatini-national-cancer-registry` and
@@ -19,7 +19,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
 const asOf = "2026-11-16";
 type I = Omit<InstitutionInput, "kind" | "asOf">;
 const i = (x: I): InstitutionInput => ({ kind: "institution", asOf, ...x });
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & Partial<Pick<PaperInput, "asOf">>;
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
@@ -97,18 +97,22 @@ const papers: PaperInput[] = [
     institutions: ["eswatini-ministry-of-health"], cancers: ["cervical"], related: [P_CX_COST],
     links: [doi("10.31557/apjcp.2025.26.6.1891", "Asian Pac J Cancer Prev 2025"), pubmed("40542751")] }),
 
-  p({ id: P_CX_COST, name: "The economic burden of cervical cancer in Eswatini, 2018",
+  p({ id: P_CX_COST, asOf: "2026-12-13", name: "The economic burden of cervical cancer in Eswatini, 2018",
     journal: "PLoS One", year: 2021, doi: "10.1371/journal.pone.0250113", pmid: "33857233", authors: "Ngcamphalala C, Östensson E, Ginindza TG.", paperType: "observational",
-    tldr: "Cervical cancer cost Eswatini's society an estimated 19 million US dollars in 2018, most of it the direct cost of treating invasive cancer at late stages.",
-    summary: "Published as \"The economic burden of cervical cancer in Eswatini: Societal perspective\". A cost-of-illness study using national clinical and registry data for 2018, counting direct medical costs, patients' travel costs, and productivity lost to illness and early death.",
+    tldr: "The authors estimated that cervical cancer cost Eswatini about 19 million US dollars in 2018. Treatment for stages III and IV accounted for more than half.",
+    summary: "The study used hospital and registry data to estimate what cervical screening, precancer and invasive cancer cost society in 2018. It included medical care, travel, time away from work and lost earnings from early deaths.",
     findings: [
-      "Total annual cost was $19 million (range $14 million to $24 million).",
-      "Direct costs were 72% ($13.7 million); treating pre-cancer was 0.7% of them ($94,161).",
-      "Treatment of stage III and stage IV disease cost $1.7 million and $8.7 million.",
-      "Indirect costs were 27% ($5.3 million), 67% of that from early death ($3.5 million).",
+      "The total estimate was $19,016,372. Varying costs by 25% in either direction gave a range of $14,262,279 to $23,770,465.",
+      "Direct health care costs came to $13,742,301. Tables 5 and 9 list $928,355 for screening and biopsy, $941,616 for precancer treatment and follow-up, and $11,872,330 for invasive cancer.",
+      "Among 268 women diagnosed with invasive cancer, the model assigned 54 to stage III and 161 to stage IV. Estimated treatment costs were $1,763,964 and $8,761,781 respectively.",
+      "The model allowed $64,320 for patient and companion travel, $1,672,401 for time away from work and $3,537,350 for earnings lost to early deaths.",
     ],
-    whatItMeans: "More than half of the total, $10.4 million of $19 million, is the cost of treating stage III and stage IV disease, and less than 1% of direct costs goes on treating pre-cancer. The authors conclude that HPV vaccination and screening should be prioritised.",
-    caveats: ["A model built from 2018 data, before the oncology unit at Manzini and before HPV vaccination.", "The abstract does not say how much of the cost was treatment abroad."],
+    whatItMeans: "The largest estimated cost was care for advanced disease. The authors call for vaccination against human papillomavirus and screening. The study did not estimate how much either would save.",
+    caveats: [
+      "The estimates assume treatment followed national guidelines. Staging took place mainly in South Africa, where women also received treatment for later stages. The paper gives no separate total for care abroad.",
+      "The abstract and results text give $94,161 for precancer care. The itemised costs in Table 5 add up to $941,616, the subtotal printed in both cost tables.",
+      "The range reflects assumptions about costs and missed cases. The estimate for travel draws on interviews with 19 patients at one hospital.",
+    ],
     institutions: ["eswatini-ministry-of-health"], cancers: ["cervical"], related: [P_PR_COST, P_HPV],
     links: [doi("10.1371/journal.pone.0250113", "PLoS One 2021"), pubmed("33857233")] }),
 

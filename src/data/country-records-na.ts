@@ -3,7 +3,7 @@ import type { EntityInput, PaperInput } from "@/lib/schema";
 /**
  * Namibia: the papers behind /countries/na/ (wave 15) that the corpus did not hold. The institutions the page relies
  * on already exist (src/data/institutions/countries-2026-11-east-southern-africa.ts) and are linked, not repeated.
- * Each DOI was resolved through Europe PMC on 16 November 2026 using the indexed abstracts. The Boucheron and
+ * Each DOI was resolved through Europe PMC on 16 November 2026 using the indexed abstracts. The Boucheron, Korn and
  * Kaholongo records were checked against the full papers on 13 December 2026.
  *
  * Inbound links: the four papers list each other in `related`. No existing record links to them yet; the Namibian
@@ -44,17 +44,23 @@ const papers: PaperInput[] = [
     institutions: ["windhoek-central-hospital-oncology", "cancer-association-of-namibia", "iarc"], cancers: ["breast-cancer"], related: [KORN, KAHOLONGO],
     links: [doi("10.1001/jamanetworkopen.2023.41402", "JAMA Network Open 2023"), pubmed("37921764")] }),
 
-  p({ id: KORN, name: "Cervical screen-and-treat by visual inspection in seven regions of Namibia, 2018 to 2020",
+  p({ id: KORN, asOf: "2026-12-13", name: "Cervical screen-and-treat by visual inspection in seven regions of Namibia, 2018 to 2020",
     journal: "PLoS One", year: 2022, doi: "10.1371/journal.pone.0263920", pmid: "35171941", authors: "Korn AK, Muzingwani L, O'Bryan G, et al.", paperType: "real-world",
     tldr: "Namibia's health ministry introduced a screen-and-treat approach to cervical screening by visual inspection in 2018, with a focus on women living with HIV. From October 2018 to March 2020, in seven of the 14 regions, the programme carried out 14,786 screenings.",
-    summary: "Published as \"Cervical cancer screening and treatment, HIV infection, and age: Program implementation in seven regions of Namibia\". The authors used routine programme data from October 2018 to March 2020 to compare screening results and treatment completion by HIV status, after the Ministry of Health and Social Services introduced a screen-and-treat approach using visual inspection with acetic acid and ablative treatment by cryotherapy or thermocoagulation. The abstract gives HIV prevalence among women aged 15 to 49 as 11.5%.",
+    summary: "The authors compared screening and treatment records by age and HIV status at 50 public facilities. Staff inspected the cervix after applying acetic acid. For eligible lesions they offered treatment by freezing or heat, either at that visit or later. They referred suspected cancers separately.",
     findings: [
-      "14,786 cervical screenings were carried out between October 2018 and March 2020.",
-      "Among 8,150 women having a first screening, 17% of women living with HIV and 15% of HIV-negative women screened positive (p = 0.02).",
-      "Women living with HIV were more likely to complete treatment than HIV-negative women (p < 0.01).",
+      "Of 8,150 first screenings, 802 of 4,805 among women living with HIV were positive (17%), compared with 475 of 3,202 among HIV-negative women (15%, p = 0.02). HIV status was unknown for 143 first screenings.",
+      "Of 1,308 positive first screens, 437 (33%) were ineligible for treatment by freezing or heat.",
+      "Across all visits, the programme recorded 733 treatments for 855 eligible screens among women living with HIV (86%) and 426 for 553 among HIV-negative women (77%, p < 0.01).",
+      "Same-day treatments accounted for 583 of 855 eligible screens (68%) and 311 of 553 (56%), respectively. The registers recorded 6 complications after 733 treatments and 2 after 426.",
+      "For women referred for loop excision, the programme recorded 621 treatments for 804 referrals (77%).",
     ],
-    whatItMeans: "The authors read the results as suggesting that ablative treatment is feasible and acceptable in resource-limited settings, and call for work on cancer incidence by HIV status and on possible overtreatment.",
-    caveats: ["Routine programme data from seven of 14 regions, not a national coverage figure.", "The abstract's count of women completing treatment and its percentage do not share an obvious denominator, so neither is quoted here."],
+    whatItMeans: "The programme could offer treatment during the screening visit. The registers cannot show how many cancers this prevented or how often women received treatment they did not need.",
+    caveats: [
+      "The registers count visits and procedures across seven regions. The authors could not identify unique women, link an individual positive screen to treatment or track one-year follow-up.",
+      "The abstract places 1,159 treatments (82%) alongside 2,272 positive screens. Table 2 uses only screens eligible for treatment by freezing or heat as the denominator.",
+      "The abstract assigns an HIV prevalence of 11.5% to women aged 15 to 49. The introduction gives 11.5% for everyone in that age group and 14.8% for women.",
+    ],
     institutions: ["namibia-ministry-of-health"], cancers: ["cervical"], related: [BOUCHERON, STEFAN],
     links: [doi("10.1371/journal.pone.0263920", "PLoS One 2022"), pubmed("35171941")] }),
 

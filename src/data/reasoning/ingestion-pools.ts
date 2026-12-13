@@ -75,3 +75,4 @@ import { pool244 } from "./ingestion-backfill-pool244-molecular-2026-12"; ingest
 import { pool245 } from "./ingestion-backfill-pool245-vhl-nmibc-2026-12"; ingestionPools.push(pool245);
 import { pool246 } from "./ingestion-backfill-pool246-skin-2026-12"; ingestionPools.push(pool246);
 import { pool247 } from "./ingestion-backfill-pool247-tsc-2026-12"; ingestionPools.push(pool247);
+import { pool249 } from "./ingestion-backfill-pool249-cervical-2026-12"; ingestionPools.push(pool249);

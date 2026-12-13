@@ -55,12 +55,19 @@ export const pool29GuMelBackfill: Record<string, SliceAddition> = {
   "nasopharyngeal-carcinoma": nasopharynx,
 };
 
-// The pilot registry has only breast cancer slices. Never replace another addition.
+// Merge additively into the backfill registry so multiple pools can contribute to the same slice.
 export function registerPool29(registry: Record<string, SliceAddition>) {
-  for (const name of Object.keys(pool29GuMelBackfill)) {
-    if (registry[name]) throw new Error("Duplicate backfill for " + name);
+  for (const [name, addition] of Object.entries(pool29GuMelBackfill)) {
+    const existing = registry[name];
+    if (!existing) { registry[name] = addition; continue; }
+    if (existing === addition) continue;
+    registry[name] = {
+      cohorts: [...existing.cohorts, ...addition.cohorts],
+      claims: [...existing.claims, ...addition.claims],
+      bindings: [...existing.bindings, ...addition.bindings],
+      defeaters: [...existing.defeaters, ...addition.defeaters],
+    };
   }
-  Object.assign(registry, pool29GuMelBackfill);
 }
 
 type Inference = NonNullable<ClaimInput["evidence"]>[number]["inference"];

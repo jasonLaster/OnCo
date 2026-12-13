@@ -1,0 +1,2461 @@
+{
+  "34635570": [
+    {
+      "id": "p70-x-uptake",
+      "endpoint": "Receipt of assay-guided therapy",
+      "cohort": "p70-x-tested",
+      "population": "All patients tested in EXALT",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "numerator": 56,
+          "denominator": 143
+        }
+      ],
+      "assessment": "After testing and tumour board review",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Patients",
+        "text": "From 2015 to 2019, a total of 193 patients were screened, of whom 143 (74.1%) were eligible, enrolled, and could be tested by scFPM (study population). Seventy-six (53% of study population; Supplementary Table S2) patients could be evaluated according to study protocol, and 56 (39% of study population, primary analysis set) patients received treatment according to scFPM. Twenty patients received treatment based on physician's choice and thus served as an observational cohort (Fig. 2; Supplementary Table S2)."
+      }
+    },
+    {
+      "id": "p70-x-ratio",
+      "endpoint": "Progression-free survival ratio of at least 1.3",
+      "cohort": "p70-x-guided",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Binomial",
+        "sidedness": "one-sided"
+      },
+      "endpointDefinition": "Time from starting treatment to progression, relapse, unplanned new therapy or death, divided by that interval on the previous treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "numerator": 30,
+          "denominator": 56,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 40,
+            "upper": 67
+          }
+        }
+      ],
+      "assessment": "During assay-guided treatment compared with the immediately preceding treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Thirty of 56 patients (54%; 95% confidence interval, 40%–67%) from the primary analysis set reached a PFS ratio (PFS on scFPM-guided therapy compared with PFS on prior therapy) of ≥1.3 with a median PFS ratio of 3.4 [interquartile range (IQR), 2.2–5.7]. This indicates that their individual PFS on scFPM-guided treatment more than tripled compared with their most recent individualized response time. These findings led to the rejection of the null hypothesis of less than 15% of patients benefiting from scFPM-guided treatment (P < 0.0001, one-sided binomial test; Fig. 3A)."
+      },
+      "context": {
+        "location": "Methods, Assessments and Endpoints",
+        "text": "PFS was computed as the time from the first day of treatment to the date of first reported evidence of disease progression or relapse, initiation of new (unplanned) anticancer treatment, or death as a result of any cause."
+      }
+    },
+    {
+      "id": "p70-x-year",
+      "endpoint": "Progression-free at 12 months",
+      "cohort": "p70-x-guided",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "numerator": 13,
+          "denominator": 56
+        }
+      ],
+      "assessment": "After 12 months",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Notably, 13 of 56 patients (23%) were progression-free after 12 months on scFPM-guided therapy compared with 3 of 56 patients (5%) on their previous treatment."
+      }
+    },
+    {
+      "id": "p70-x-prior-year",
+      "endpoint": "Progression-free at 12 months on previous treatment",
+      "cohort": "p70-x-guided",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Previous therapy",
+          "numerator": 3,
+          "denominator": 56
+        }
+      ],
+      "assessment": "After 12 months of the preceding treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Notably, 13 of 56 patients (23%) were progression-free after 12 months on scFPM-guided therapy compared with 3 of 56 patients (5%) on their previous treatment."
+      }
+    },
+    {
+      "id": "p70-x-hazard",
+      "endpoint": "Progression-free survival",
+      "cohort": "p70-x-guided",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "repeated-measurement",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "pValue": 0.0093,
+        "relation": "equal"
+      },
+      "endpointDefinition": "Progression, relapse, new unplanned anticancer treatment or death",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.58,
+      "group": "Assay-guided therapy",
+      "referenceGroup": "Previous therapy",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "The PFS on scFPM-guided treatment was significantly increased (HR, 0.58; P = 0.0093; Supplementary Fig. S2A). Notably, 13 of 56 patients (23%) were progression-free after 12 months on scFPM-guided therapy compared with 3 of 56 patients (5%) on their previous treatment."
+      }
+    },
+    {
+      "id": "p70-x-all-response",
+      "endpoint": "Objective response",
+      "cohort": "p70-x-guided",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "endpointDefinition": "RECIL for lymphoma and adapted European LeukemiaNet criteria for leukaemia, including blood assessments when marrow was unavailable",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "percent": 55
+        }
+      ],
+      "assessment": "During assay-guided treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "The objective response rate (ORR) was 55% for patients treated according to scFPM results, 60% for the lymphoid subgroup, and 41% for patients with myeloid neoplasms (Supplementary Fig. S2B)."
+      }
+    },
+    {
+      "id": "p70-x-lymphoid-response",
+      "endpoint": "Objective response",
+      "cohort": "p70-x-lymphoid",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "the lymphoid subgroup",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "endpointDefinition": "RECIL for lymphoma and adapted European LeukemiaNet criteria for leukaemia, including blood assessments when marrow was unavailable",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "percent": 60
+        }
+      ],
+      "assessment": "During assay-guided treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "The objective response rate (ORR) was 55% for patients treated according to scFPM results, 60% for the lymphoid subgroup, and 41% for patients with myeloid neoplasms (Supplementary Fig. S2B)."
+      }
+    },
+    {
+      "id": "p70-x-myeloid-response",
+      "endpoint": "Objective response",
+      "cohort": "p70-x-myeloid",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "the myeloid subgroup",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "endpointDefinition": "RECIL for lymphoma and adapted European LeukemiaNet criteria for leukaemia, including blood assessments when marrow was unavailable",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "percent": 41
+        }
+      ],
+      "assessment": "During assay-guided treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "The objective response rate (ORR) was 55% for patients treated according to scFPM results, 60% for the lymphoid subgroup, and 41% for patients with myeloid neoplasms (Supplementary Fig. S2B)."
+      }
+    },
+    {
+      "id": "p70-x-ongoing",
+      "endpoint": "Response ongoing at censoring",
+      "cohort": "p70-x-guided",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "percent": 20,
+          "numerator": 11
+        }
+      ],
+      "assessment": "At censoring, percentage approximate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Eleven patients (∼20%) had an ongoing response at the censoring date (Fig. 3A) with a median PFS of 718 days."
+      }
+    },
+    {
+      "id": "p70-x-ongoing-pfs",
+      "endpoint": "Progression-free survival",
+      "cohort": "p70-x-ongoing",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Response ongoing at censoring",
+        "basis": "observed-outcome"
+      },
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "median": 718
+        }
+      ],
+      "unit": "days",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Eleven patients (∼20%) had an ongoing response at the censoring date (Fig. 3A) with a median PFS of 718 days."
+      }
+    },
+    {
+      "id": "p70-x-exceptional",
+      "endpoint": "Exceptional progression-free survival",
+      "cohort": "p70-x-guided",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "endpointDefinition": "Progression-free survival three times the expected duration for the diagnosis",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "numerator": 12,
+          "denominator": 56
+        }
+      ],
+      "assessment": "After starting assay-guided therapy",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Moreover, 12 of 56 (21%) scFPM-guided patients experienced exceptional responses, defined as tripled PFS duration compared with expected response duration of the respective disease entity, based on criteria outlined by Wheeler and colleagues (Fig. 3B; ref. 26)."
+      },
+      "context": {
+        "location": "Methods, Response Evaluation",
+        "text": "Exceptional response was defined as tripled PFS duration compared with median PFS for a given diagnosis. For T-NHL, 9 months of PFS was considered exceptional, and for aggressive B-NHL and myeloid disease, 18 months was considered exceptional based on the definition by Wheeler and colleagues (26) and others (18, 43, 44)."
+      }
+    },
+    {
+      "id": "p70-x-consolidation",
+      "endpoint": "Allogeneic transplant or donor lymphocyte infusion",
+      "cohort": "p70-x-guided",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "numerator": 8,
+          "denominator": 56
+        }
+      ],
+      "assessment": "Consolidation after complete remission",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Eight of 56 (14%) patients received an allogenous hematopoietic stem cell transplantation (HSCT) or donor lymphocyte infusion (DLI) as a consolidation after reaching CR on scFPM-guided treatment."
+      }
+    },
+    {
+      "id": "p70-x-fit-ratio",
+      "endpoint": "Progression-free survival ratio of at least 1.3",
+      "cohort": "p70-x-fit",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "ECOG ≤1",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "percent": 62
+        }
+      ],
+      "assessment": "During assay-guided treatment compared with the immediately preceding treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Pretreatment performance status influenced benefit from scFPM-guided treatment, with a PFS ratio of ≥1.3 being reached by 62% of patients with ECOG ≤1 and by 35% of patients with ECOG >1 (Fig. 3C; Supplementary Fig. S2D). Median PFS was 207 days for patients with ECOG ≤1 compared with 29 days for patients with ECOG >1 (Fig. 3D)."
+      }
+    },
+    {
+      "id": "p70-x-fit-pfs",
+      "endpoint": "Progression-free survival",
+      "cohort": "p70-x-fit",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "ECOG ≤1",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "median": 207
+        }
+      ],
+      "unit": "days",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Pretreatment performance status influenced benefit from scFPM-guided treatment, with a PFS ratio of ≥1.3 being reached by 62% of patients with ECOG ≤1 and by 35% of patients with ECOG >1 (Fig. 3C; Supplementary Fig. S2D). Median PFS was 207 days for patients with ECOG ≤1 compared with 29 days for patients with ECOG >1 (Fig. 3D)."
+      }
+    },
+    {
+      "id": "p70-x-less-fit-ratio",
+      "endpoint": "Progression-free survival ratio of at least 1.3",
+      "cohort": "p70-x-less-fit",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "ECOG >1",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "percent": 35
+        }
+      ],
+      "assessment": "During assay-guided treatment compared with the immediately preceding treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Pretreatment performance status influenced benefit from scFPM-guided treatment, with a PFS ratio of ≥1.3 being reached by 62% of patients with ECOG ≤1 and by 35% of patients with ECOG >1 (Fig. 3C; Supplementary Fig. S2D). Median PFS was 207 days for patients with ECOG ≤1 compared with 29 days for patients with ECOG >1 (Fig. 3D)."
+      }
+    },
+    {
+      "id": "p70-x-less-fit-pfs",
+      "endpoint": "Progression-free survival",
+      "cohort": "p70-x-less-fit",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "ECOG >1",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "median": 29
+        }
+      ],
+      "unit": "days",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Pretreatment performance status influenced benefit from scFPM-guided treatment, with a PFS ratio of ≥1.3 being reached by 62% of patients with ECOG ≤1 and by 35% of patients with ECOG >1 (Fig. 3C; Supplementary Fig. S2D). Median PFS was 207 days for patients with ECOG ≤1 compared with 29 days for patients with ECOG >1 (Fig. 3D)."
+      }
+    },
+    {
+      "id": "p70-x-t-exceptional",
+      "endpoint": "Exceptional progression-free survival",
+      "cohort": "p70-x-t",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "T-cell lymphoma",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "percent": 44
+        }
+      ],
+      "assessment": "During assay-guided therapy",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Furthermore, patients with T-NHL had an increased median PFS (235 days) on scFPM-optimized treatment in comparison to patients with B-NHL (60 days) and showed exceptional response in 44% of cases (Supplementary Fig. S2E and S2F; Supplementary Table S2)."
+      },
+      "context": {
+        "location": "Methods, Response Evaluation",
+        "text": "Exceptional response was defined as tripled PFS duration compared with median PFS for a given diagnosis. For T-NHL, 9 months of PFS was considered exceptional, and for aggressive B-NHL and myeloid disease, 18 months was considered exceptional based on the definition by Wheeler and colleagues (26) and others (18, 43, 44)."
+      }
+    },
+    {
+      "id": "p70-x-t-pfs",
+      "endpoint": "Progression-free survival",
+      "cohort": "p70-x-t",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "T-cell lymphoma",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "median": 235
+        }
+      ],
+      "unit": "days",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Furthermore, patients with T-NHL had an increased median PFS (235 days) on scFPM-optimized treatment in comparison to patients with B-NHL (60 days) and showed exceptional response in 44% of cases (Supplementary Fig. S2E and S2F; Supplementary Table S2)."
+      }
+    },
+    {
+      "id": "p70-x-b-pfs",
+      "endpoint": "Progression-free survival",
+      "cohort": "p70-x-b",
+      "population": "Patients with aggressive blood cancers who received treatment guided by single-cell drug testing",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "B-cell lymphoma",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Assay-guided therapy",
+          "median": 60
+        }
+      ],
+      "unit": "days",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "Furthermore, patients with T-NHL had an increased median PFS (235 days) on scFPM-optimized treatment in comparison to patients with B-NHL (60 days) and showed exceptional response in 44% of cases (Supplementary Fig. S2E and S2F; Supplementary Table S2)."
+      }
+    },
+    {
+      "id": "p70-x-match-response",
+      "endpoint": "Objective response",
+      "cohort": "p70-x-match",
+      "population": "EXALT participants whose treatment matched the reanalysed assay, including physician-selected treatment",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Retrospectively matched treatment",
+          "numerator": 26,
+          "denominator": 52
+        }
+      ],
+      "assessment": "During retrospectively matched therapy",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Post Hoc Analysis",
+        "text": "Fifty-two patients (78%) obtained such positive scores and were therefore considered as having received scFPM-matched treatment (Supplementary Fig. S6A). Twenty-six of these 52 matched patients (50%) demonstrated an OR to treatment received, and 30 patients had a PFS improvement on scFPM-matched treatment (Supplementary Fig. S6B)."
+      }
+    },
+    {
+      "id": "p70-x-match-year",
+      "endpoint": "Progression-free at 12 months",
+      "cohort": "p70-x-match",
+      "population": "EXALT participants whose treatment matched the reanalysed assay, including physician-selected treatment",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Retrospectively matched treatment",
+          "numerator": 13,
+          "denominator": 52
+        }
+      ],
+      "assessment": "After 12 months",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Post Hoc Analysis",
+        "text": "After 12 months, 13 of 52 patients (28%) on matched treatment were progression-free compared with only 4 of 52 patients (8%) on previous treatment (Fig. 4A)."
+      }
+    },
+    {
+      "id": "p70-x-os",
+      "endpoint": "Overall survival",
+      "cohort": "p70-x-eval",
+      "population": "Evaluable EXALT patients receiving guided or physician-selected therapy",
+      "groupBasis": "received-treatment",
+      "endpointType": "clinical",
+      "hypothesisTest": {
+        "pValue": 0.035,
+        "relation": "equal"
+      },
+      "direction": "Longer survival with assay-guided therapy",
+      "kind": "comparison-test",
+      "groups": [
+        "Assay-guided therapy",
+        "Physician choice"
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9762339/",
+        "location": "Results, Efficacy",
+        "text": "We included a physician's choice cohort of 20 non–scFPM-treated patients who underwent scFPM analysis but, in consultation with their treating physician, decided on alternative treatment. Here, we observed that the PFS prolongation significantly improved in scFPM-treated patients but not in physician's choice patients (Fig. 3G; Supplementary Table S2). Patients treated based on scFPM had a significant overall survival benefit compared with the observational cohort (Fig. 3H, P = 0.035)."
+      }
+    }
+  ],
+  "35947804": [
+    {
+      "id": "p70-r-cr",
+      "endpoint": "Confirmed or unconfirmed complete response",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "analysisSet": "intention-to-treat",
+      "analysis": "co-primary",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "equal"
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "percent": 48
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "percent": 53
+        }
+      ],
+      "assessment": "At 120 weeks by independent review",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Efficacy",
+        "text": "The results for the coprimary end points (CR/CRu and PFS on the basis of IRC) were similar to those of the first analysis. Overall response rate (ORR) in the R2 and R-chemo groups was 61% and 65% with CR/CRu rates of 48% and 53% (P = .10), respectively (Table 2)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Coprimary end points were CR/CRu at 120 weeks and PFS by Independent Review Committee (IRC) on the basis of 1999 International Working Group criteria14 and were performed in the intention-to-treat population."
+      }
+    },
+    {
+      "id": "p70-r-orr",
+      "endpoint": "Overall response",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "percent": 61
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "percent": 65
+        }
+      ],
+      "assessment": "Independent review in the second interim analysis",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Efficacy",
+        "text": "The results for the coprimary end points (CR/CRu and PFS on the basis of IRC) were similar to those of the first analysis. Overall response rate (ORR) in the R2 and R-chemo groups was 61% and 65% with CR/CRu rates of 48% and 53% (P = .10), respectively (Table 2)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Coprimary end points were CR/CRu at 120 weeks and PFS by Independent Review Committee (IRC) on the basis of 1999 International Working Group criteria14 and were performed in the intention-to-treat population."
+      }
+    },
+    {
+      "id": "p70-r-pfs-median",
+      "endpoint": "Progression-free survival",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "interim",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 72,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Second interim analysis"
+      },
+      "nEvents": 354,
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "median": "not-reached"
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "median": "not-reached"
+        }
+      ],
+      "unit": "months",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Efficacy",
+        "text": "PFS did not differ significantly between groups (hazard ratio = 1.03 [95% CI, 0.84 to 1.27], P = .78). After a median follow-up of 72.0 months and total number of 354 PFS events, median PFS was not reached in either group (Fig 2A)."
+      }
+    },
+    {
+      "id": "p70-r-os-median",
+      "endpoint": "Overall survival",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "analysis": "interim",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 72,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Second interim analysis"
+      },
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "median": "not-reached"
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "median": "not-reached"
+        }
+      ],
+      "unit": "months",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Efficacy",
+        "text": "Median overall survival (OS) was not reached in either group. Six-year OS was estimated to be 89% in both groups (Table 2 and Fig 2B). Similarly, event-free survival and time to next antilymphoma treatment did not differ significantly between the groups (Data Supplement). Exploratory analysis on the three different R-chemo groups showed no statistical difference in PFS, by IRC and investigator, nor OS (Data Supplement)."
+      },
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "After a median follow-up of 72.0 months and total number of 354 PFS events, median PFS was not reached in either group (Fig 2A)."
+      }
+    },
+    {
+      "id": "p70-r-completion",
+      "endpoint": "Completion of planned treatment",
+      "cohort": "iml-relevance-safety",
+      "population": "RELEVANCE participants who received at least one dose",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "as-treated",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "percent": 69,
+          "numerator": 350
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "percent": 71,
+          "numerator": 357
+        }
+      ],
+      "assessment": "During the planned 120 weeks of treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Patient Characteristics and Treatment",
+        "text": "Five hundred seven (99%) R2 and 503 (97%) R-chemo patients received ≥ 1 dose of study drug, and 350 (69%) and 357 (71%) patients have completed the full 120 weeks of treatment, respectively (Fig 1)."
+      }
+    },
+    {
+      "id": "p70-r-stop",
+      "endpoint": "Premature treatment discontinuation",
+      "cohort": "iml-relevance-safety",
+      "population": "RELEVANCE participants who received at least one dose",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "analysisSet": "as-treated",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "percent": 31,
+          "numerator": 157
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "percent": 29,
+          "numerator": 146
+        }
+      ],
+      "assessment": "During the planned 120 weeks of treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Patient Characteristics and Treatment",
+        "text": "Five hundred seven (99%) R2 and 503 (97%) R-chemo patients received ≥ 1 dose of study drug, and 350 (69%) and 357 (71%) patients have completed the full 120 weeks of treatment, respectively (Fig 1). Premature treatment discontinuations occurred in 157 R2 (31%) and 146 (29%) R-chemo patients, most commonly for progressive disease (R2 = 64 and R-chemo = 71) and toxicity (R2 = 44 and R-chemo = 16)."
+      }
+    },
+    {
+      "id": "p70-r-stop-tox",
+      "endpoint": "Treatment discontinuation for toxicity",
+      "cohort": "iml-relevance-safety",
+      "population": "RELEVANCE participants who received at least one dose",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "analysisSet": "as-treated",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "events": 44
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "events": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Patient Characteristics and Treatment",
+        "text": "Five hundred seven (99%) R2 and 503 (97%) R-chemo patients received ≥ 1 dose of study drug, and 350 (69%) and 357 (71%) patients have completed the full 120 weeks of treatment, respectively (Fig 1). Premature treatment discontinuations occurred in 157 R2 (31%) and 146 (29%) R-chemo patients, most commonly for progressive disease (R2 = 64 and R-chemo = 71) and toxicity (R2 = 44 and R-chemo = 16)."
+      }
+    },
+    {
+      "id": "p70-r-stop-pd",
+      "endpoint": "Treatment discontinuation for progressive disease",
+      "cohort": "iml-relevance-safety",
+      "population": "RELEVANCE participants who received at least one dose",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "analysisSet": "as-treated",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "events": 64
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "events": 71
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Patient Characteristics and Treatment",
+        "text": "Five hundred seven (99%) R2 and 503 (97%) R-chemo patients received ≥ 1 dose of study drug, and 350 (69%) and 357 (71%) patients have completed the full 120 weeks of treatment, respectively (Fig 1). Premature treatment discontinuations occurred in 157 R2 (31%) and 146 (29%) R-chemo patients, most commonly for progressive disease (R2 = 64 and R-chemo = 71) and toxicity (R2 = 44 and R-chemo = 16)."
+      }
+    },
+    {
+      "id": "p70-r-pod",
+      "endpoint": "Progression or relapse within 24 months",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "events": 67
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "events": 57
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Patient Characteristics and Treatment",
+        "text": "Relapse or progression within 24 months of initiation (POD24) occurred in 124 (12%) patients in total, including 67 and 57 patients in the R2 and R-chemo groups, respectively."
+      }
+    },
+    {
+      "id": "p70-r-salvage",
+      "endpoint": "Additional treatment after relapse",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "events": 107
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "events": 99
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Efficacy",
+        "text": "Additional treatment was provided to 206 patients after relapse (R2 = 107 and R-chemo = 99; Data Supplement). ORR in those patients was 61% and 59% in the R2 and R-chemo groups, respectively, with respective CR/CRu rates of 37% and 45% (Data Supplement). Survival after progression did not differ significantly between groups (Data Supplement)."
+      }
+    },
+    {
+      "id": "p70-r-salvage-orr",
+      "endpoint": "Overall response to subsequent treatment",
+      "cohort": "p70-r-salvage",
+      "population": "RELEVANCE participants treated again after relapse, grouped by initial allocation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "Received subsequent therapy after relapse",
+        "basis": "received-treatment"
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "percent": 61
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "percent": 59
+        }
+      ],
+      "assessment": "On additional treatment after relapse",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Efficacy",
+        "text": "Additional treatment was provided to 206 patients after relapse (R2 = 107 and R-chemo = 99; Data Supplement). ORR in those patients was 61% and 59% in the R2 and R-chemo groups, respectively, with respective CR/CRu rates of 37% and 45% (Data Supplement). Survival after progression did not differ significantly between groups (Data Supplement)."
+      }
+    },
+    {
+      "id": "p70-r-salvage-cr",
+      "endpoint": "Confirmed or unconfirmed complete response to subsequent treatment",
+      "cohort": "p70-r-salvage",
+      "population": "RELEVANCE participants treated again after relapse, grouped by initial allocation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "Received subsequent therapy after relapse",
+        "basis": "received-treatment"
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "percent": 37
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "percent": 45
+        }
+      ],
+      "assessment": "On additional treatment after relapse",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Efficacy",
+        "text": "Additional treatment was provided to 206 patients after relapse (R2 = 107 and R-chemo = 99; Data Supplement). ORR in those patients was 61% and 59% in the R2 and R-chemo groups, respectively, with respective CR/CRu rates of 37% and 45% (Data Supplement). Survival after progression did not differ significantly between groups (Data Supplement)."
+      }
+    },
+    {
+      "id": "p70-r-transformation",
+      "endpoint": "Histological transformation",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "numerator": 13,
+          "denominator": 513
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "numerator": 11,
+          "denominator": 517
+        }
+      ],
+      "assessment": "Over 72 months",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Efficacy",
+        "text": "Histologic transformation was documented in 13/513 and 11/517 patients in the R2 and R-chemo groups, respectively, over the 72-month follow-up period. The cumulative incidence of transformation at 6 years in the R2 and R-chemo groups was 4.4% and 3.3%, and transformation rates per year were 0.68% and 0.45%."
+      }
+    },
+    {
+      "id": "p70-r-incidence",
+      "endpoint": "Cumulative incidence of histological transformation",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "estimand": "cumulative-incidence",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "percent": 4.4
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "percent": 3.3
+        }
+      ],
+      "landmark": {
+        "value": 6,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Efficacy",
+        "text": "Histologic transformation was documented in 13/513 and 11/517 patients in the R2 and R-chemo groups, respectively, over the 72-month follow-up period. The cumulative incidence of transformation at 6 years in the R2 and R-chemo groups was 4.4% and 3.3%, and transformation rates per year were 0.68% and 0.45%."
+      }
+    },
+    {
+      "id": "p70-r-pod-survival",
+      "endpoint": "Overall survival after early progression",
+      "cohort": "p70-r-pod",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Progression within two years",
+        "basis": "observed-outcome",
+        "prespecified": false
+      },
+      "hypothesisTest": {
+        "pValue": 0.9693,
+        "relation": "equal"
+      },
+      "endpointDefinition": "Survival from early progression, grouped by initial treatment",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "percent": 59
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "percent": 60
+        }
+      ],
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Efficacy",
+        "text": "Subgroup analyses of PFS were consistent with the first interim analysis. The efficacy of R2 continued to be independent of conventional prognostic factors including disease stage, Follicular Lymphoma International Prognostic Index score, bulky disease, and age (Data Supplement). Early POD (ie, POD24) was associated with worsened 5-year survival of 59.5% (95% CI, 49.9 to 67.8) versus 95.2% (95% CI, 93.3 to 96.6) for the reference group (P < .0001, Data Supplement). In patients with POD24, 5-year survival was similar in both groups (59% v 60%, P = .9693, Data Supplement)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Coprimary end points were CR/CRu at 120 weeks and PFS by Independent Review Committee (IRC) on the basis of 1999 International Working Group criteria14 and were performed in the intention-to-treat population. Post hoc exploratory analyses on survival from a risk-defining event (Landmark approach) according to progression of disease within 2 years of first-line therapy (POD24) were performed. Survival from a risk-defining event was from time of POD24 or from 2 years after random assignment for the non-POD24 reference group."
+      }
+    },
+    {
+      "id": "p70-r-grade-five",
+      "endpoint": "Grade 5 treatment-emergent adverse events",
+      "cohort": "iml-relevance-safety",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "endpointDefinition": "Patients with at least one grade 5 treatment-emergent event",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "events": 9
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "events": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Safety",
+        "text": "Fifteen patients (v 12 patients in 2017) reported ≥ 1 grade 5 treatment emergent adverse event: nine (v six reported in 2017) in the R2 group and six patients (no change) in the R-chemo group. New grade 5 treatment emergent adverse events included chronic obstructive pulmonary disease (n = 1) and adenocarcinoma of the colon (n = 2)."
+      }
+    },
+    {
+      "id": "p70-r-second",
+      "endpoint": "Second primary malignancies",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "hypothesisTest": {
+        "pValue": 0.34,
+        "relation": "equal"
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "percent": 11,
+          "numerator": 57
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "percent": 13,
+          "numerator": 67
+        }
+      ],
+      "assessment": "At the 2020 update",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Safety",
+        "text": "Patients with second primary malignancies increased from 38 (7%) in 2017 to 57 (11%) in 2020 in the R2 group and 48 (10%) to 67 (13%) in the R-chemo group (P = .34, Data Supplement)."
+      }
+    },
+    {
+      "id": "p70-r-deaths",
+      "endpoint": "Deaths",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "events": 59
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "events": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Safety",
+        "text": "Deaths increased from 66 reported in 2017 to 114 reported here: 59 (12%) versus 55 (11%) in the R2 versus R-chemo groups (Data Supplement). Eight deaths occurred on treatment (R2 = 3 and R-chemo = 5). Death from lymphoma was higher in the R2 group (n = 29) versus R-chemo group (n = 17), but death from other causes was higher in the R-chemo group (R2, n = 6; R-chemo, n = 13), particularly death from cardiac disorder (R2, n = 0; R-chemo, n = 4)."
+      }
+    },
+    {
+      "id": "p70-r-on-treatment",
+      "endpoint": "Deaths during treatment",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "events": 3
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "events": 5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Safety",
+        "text": "Deaths increased from 66 reported in 2017 to 114 reported here: 59 (12%) versus 55 (11%) in the R2 versus R-chemo groups (Data Supplement). Eight deaths occurred on treatment (R2 = 3 and R-chemo = 5). Death from lymphoma was higher in the R2 group (n = 29) versus R-chemo group (n = 17), but death from other causes was higher in the R-chemo group (R2, n = 6; R-chemo, n = 13), particularly death from cardiac disorder (R2, n = 0; R-chemo, n = 4)."
+      }
+    },
+    {
+      "id": "p70-r-lymphoma",
+      "endpoint": "Deaths from lymphoma",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "events": 29
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "events": 17
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Safety",
+        "text": "Deaths increased from 66 reported in 2017 to 114 reported here: 59 (12%) versus 55 (11%) in the R2 versus R-chemo groups (Data Supplement). Eight deaths occurred on treatment (R2 = 3 and R-chemo = 5). Death from lymphoma was higher in the R2 group (n = 29) versus R-chemo group (n = 17), but death from other causes was higher in the R-chemo group (R2, n = 6; R-chemo, n = 13), particularly death from cardiac disorder (R2, n = 0; R-chemo, n = 4)."
+      }
+    },
+    {
+      "id": "p70-r-cardiac",
+      "endpoint": "Deaths from cardiac disorders",
+      "cohort": "iml-relevance",
+      "population": "Patients with previously untreated advanced follicular lymphoma in RELEVANCE",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Lenalidomide plus rituximab",
+          "events": 0
+        },
+        {
+          "group": "Rituximab plus chemotherapy",
+          "events": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9553375/",
+        "location": "Results, Safety",
+        "text": "Deaths increased from 66 reported in 2017 to 114 reported here: 59 (12%) versus 55 (11%) in the R2 versus R-chemo groups (Data Supplement). Eight deaths occurred on treatment (R2 = 3 and R-chemo = 5). Death from lymphoma was higher in the R2 group (n = 29) versus R-chemo group (n = 17), but death from other causes was higher in the R-chemo group (R2, n = 6; R-chemo, n = 13), particularly death from cardiac disorder (R2, n = 0; R-chemo, n = 4)."
+      }
+    }
+  ],
+  "42539439": [
+    {
+      "id": "p70-b-base-cr",
+      "endpoint": "Complete response",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "missingData": "Three patients died before PET/CT. The report gives percentages without a separate scan denominator.",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 57.5
+        }
+      ],
+      "assessment": "Day 30 PET/CT after infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 1",
+        "text": "In the overall cohort (n=76) a complete response (CR) was achieved in 57.5% patients, partial response (PR) in 21.9%, while stable disease and disease progression were observed in 2.7% and 17.8% of cases, respectively (3 patients died before the day-30 FDG-PET/CT assessment). The median follow-up was 7.85 months for the entire cohort and 20.12 months for patients without events. The 1-year EFS rate was 50.4% ± 6.1%, the 4-year EFS rate was 46.2 ± 6.3%. The 1-year OS rate was 73.0% ± 5.3%, the 4-year OS rate was 67 ± 5.9% (Figure 1)."
+      },
+      "context": {
+        "location": "Methods, Procedures",
+        "text": "Primary endpoints included assessment of toxicity and overall response rate (ORR) evaluated by 2-deoxy-[18F]-fluoro-D-glucose positron emission tomography/computed tomography (FDG-PET/CT) performed on day 30 post-infusion. Secondary endpoints included EFS and OS. Subsequently, PET/CT scans were performed every 3 months."
+      }
+    },
+    {
+      "id": "p70-b-base-pd",
+      "endpoint": "Disease progression at first assessment",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "missingData": "Three patients died before PET/CT. The report gives percentages without a separate scan denominator.",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 17.8
+        }
+      ],
+      "assessment": "Day 30 PET/CT after infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 1",
+        "text": "In the overall cohort (n=76) a complete response (CR) was achieved in 57.5% patients, partial response (PR) in 21.9%, while stable disease and disease progression were observed in 2.7% and 17.8% of cases, respectively (3 patients died before the day-30 FDG-PET/CT assessment). The median follow-up was 7.85 months for the entire cohort and 20.12 months for patients without events. The 1-year EFS rate was 50.4% ± 6.1%, the 4-year EFS rate was 46.2 ± 6.3%. The 1-year OS rate was 73.0% ± 5.3%, the 4-year OS rate was 67 ± 5.9% (Figure 1)."
+      },
+      "context": {
+        "location": "Methods, Procedures",
+        "text": "Primary endpoints included assessment of toxicity and overall response rate (ORR) evaluated by 2-deoxy-[18F]-fluoro-D-glucose positron emission tomography/computed tomography (FDG-PET/CT) performed on day 30 post-infusion. Secondary endpoints included EFS and OS. Subsequently, PET/CT scans were performed every 3 months."
+      }
+    },
+    {
+      "id": "p70-b-base-efs-1y",
+      "endpoint": "Event-free survival",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.85,
+        "unit": "months"
+      },
+      "endpointDefinition": "From infusion to progression, relapse or death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 50.4
+        }
+      ],
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 1",
+        "text": "In the overall cohort (n=76) a complete response (CR) was achieved in 57.5% patients, partial response (PR) in 21.9%, while stable disease and disease progression were observed in 2.7% and 17.8% of cases, respectively (3 patients died before the day-30 FDG-PET/CT assessment). The median follow-up was 7.85 months for the entire cohort and 20.12 months for patients without events. The 1-year EFS rate was 50.4% ± 6.1%, the 4-year EFS rate was 46.2 ± 6.3%. The 1-year OS rate was 73.0% ± 5.3%, the 4-year OS rate was 67 ± 5.9% (Figure 1)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-base-efs-4y",
+      "endpoint": "Event-free survival",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.85,
+        "unit": "months"
+      },
+      "endpointDefinition": "From infusion to progression, relapse or death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 46.2
+        }
+      ],
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 1",
+        "text": "In the overall cohort (n=76) a complete response (CR) was achieved in 57.5% patients, partial response (PR) in 21.9%, while stable disease and disease progression were observed in 2.7% and 17.8% of cases, respectively (3 patients died before the day-30 FDG-PET/CT assessment). The median follow-up was 7.85 months for the entire cohort and 20.12 months for patients without events. The 1-year EFS rate was 50.4% ± 6.1%, the 4-year EFS rate was 46.2 ± 6.3%. The 1-year OS rate was 73.0% ± 5.3%, the 4-year OS rate was 67 ± 5.9% (Figure 1)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-base-os-1y",
+      "endpoint": "Overall survival",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.85,
+        "unit": "months"
+      },
+      "endpointDefinition": "From infusion to death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 73
+        }
+      ],
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 1",
+        "text": "In the overall cohort (n=76) a complete response (CR) was achieved in 57.5% patients, partial response (PR) in 21.9%, while stable disease and disease progression were observed in 2.7% and 17.8% of cases, respectively (3 patients died before the day-30 FDG-PET/CT assessment). The median follow-up was 7.85 months for the entire cohort and 20.12 months for patients without events. The 1-year EFS rate was 50.4% ± 6.1%, the 4-year EFS rate was 46.2 ± 6.3%. The 1-year OS rate was 73.0% ± 5.3%, the 4-year OS rate was 67 ± 5.9% (Figure 1)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-base-os-4y",
+      "endpoint": "Overall survival",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.85,
+        "unit": "months"
+      },
+      "endpointDefinition": "From infusion to death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 67
+        }
+      ],
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 1",
+        "text": "In the overall cohort (n=76) a complete response (CR) was achieved in 57.5% patients, partial response (PR) in 21.9%, while stable disease and disease progression were observed in 2.7% and 17.8% of cases, respectively (3 patients died before the day-30 FDG-PET/CT assessment). The median follow-up was 7.85 months for the entire cohort and 20.12 months for patients without events. The 1-year EFS rate was 50.4% ± 6.1%, the 4-year EFS rate was 46.2 ± 6.3%. The 1-year OS rate was 73.0% ± 5.3%, the 4-year OS rate was 67 ± 5.9% (Figure 1)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-dlbcl-cr",
+      "endpoint": "Complete response",
+      "cohort": "p70-b-dlbcl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with diffuse large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 51.3
+        }
+      ],
+      "assessment": "Day 30 PET/CT after infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 2",
+        "text": "In patients with DLBCL (n=42), CR was observed on day 30 in 51.3%, PR in 25.6%, stable disease in 5.1%, and disease progression in 17.9%. The median follow-up was 3.8 months for all patients and 16.9 months for patients without events. The 1-year and 4-year EFS rate was 35.3% ± 7.8%. The 1-year OS rate was 57.0% ± 8.3% and the 4-year OS rate was 52.2 ± 8.8% (Figure 2A)."
+      },
+      "context": {
+        "location": "Methods, Procedures",
+        "text": "Primary endpoints included assessment of toxicity and overall response rate (ORR) evaluated by 2-deoxy-[18F]-fluoro-D-glucose positron emission tomography/computed tomography (FDG-PET/CT) performed on day 30 post-infusion. Secondary endpoints included EFS and OS. Subsequently, PET/CT scans were performed every 3 months."
+      }
+    },
+    {
+      "id": "p70-b-dlbcl-pd",
+      "endpoint": "Disease progression at first assessment",
+      "cohort": "p70-b-dlbcl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with diffuse large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 17.9
+        }
+      ],
+      "assessment": "Day 30 PET/CT after infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 2",
+        "text": "In patients with DLBCL (n=42), CR was observed on day 30 in 51.3%, PR in 25.6%, stable disease in 5.1%, and disease progression in 17.9%. The median follow-up was 3.8 months for all patients and 16.9 months for patients without events. The 1-year and 4-year EFS rate was 35.3% ± 7.8%. The 1-year OS rate was 57.0% ± 8.3% and the 4-year OS rate was 52.2 ± 8.8% (Figure 2A)."
+      },
+      "context": {
+        "location": "Methods, Procedures",
+        "text": "Primary endpoints included assessment of toxicity and overall response rate (ORR) evaluated by 2-deoxy-[18F]-fluoro-D-glucose positron emission tomography/computed tomography (FDG-PET/CT) performed on day 30 post-infusion. Secondary endpoints included EFS and OS. Subsequently, PET/CT scans were performed every 3 months."
+      }
+    },
+    {
+      "id": "p70-b-dlbcl-efs-1y",
+      "endpoint": "Event-free survival",
+      "cohort": "p70-b-dlbcl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with diffuse large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 3.8,
+        "unit": "months"
+      },
+      "endpointDefinition": "From infusion to progression, relapse or death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 35.3
+        }
+      ],
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 2",
+        "text": "In patients with DLBCL (n=42), CR was observed on day 30 in 51.3%, PR in 25.6%, stable disease in 5.1%, and disease progression in 17.9%. The median follow-up was 3.8 months for all patients and 16.9 months for patients without events. The 1-year and 4-year EFS rate was 35.3% ± 7.8%. The 1-year OS rate was 57.0% ± 8.3% and the 4-year OS rate was 52.2 ± 8.8% (Figure 2A)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-dlbcl-efs-4y",
+      "endpoint": "Event-free survival",
+      "cohort": "p70-b-dlbcl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with diffuse large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 3.8,
+        "unit": "months"
+      },
+      "endpointDefinition": "From infusion to progression, relapse or death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 35.3
+        }
+      ],
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 2",
+        "text": "In patients with DLBCL (n=42), CR was observed on day 30 in 51.3%, PR in 25.6%, stable disease in 5.1%, and disease progression in 17.9%. The median follow-up was 3.8 months for all patients and 16.9 months for patients without events. The 1-year and 4-year EFS rate was 35.3% ± 7.8%. The 1-year OS rate was 57.0% ± 8.3% and the 4-year OS rate was 52.2 ± 8.8% (Figure 2A)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-dlbcl-os-1y",
+      "endpoint": "Overall survival",
+      "cohort": "p70-b-dlbcl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with diffuse large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 3.8,
+        "unit": "months"
+      },
+      "endpointDefinition": "From infusion to death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 57
+        }
+      ],
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 2",
+        "text": "In patients with DLBCL (n=42), CR was observed on day 30 in 51.3%, PR in 25.6%, stable disease in 5.1%, and disease progression in 17.9%. The median follow-up was 3.8 months for all patients and 16.9 months for patients without events. The 1-year and 4-year EFS rate was 35.3% ± 7.8%. The 1-year OS rate was 57.0% ± 8.3% and the 4-year OS rate was 52.2 ± 8.8% (Figure 2A)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-dlbcl-os-4y",
+      "endpoint": "Overall survival",
+      "cohort": "p70-b-dlbcl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with diffuse large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 3.8,
+        "unit": "months"
+      },
+      "endpointDefinition": "From infusion to death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 52.2
+        }
+      ],
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 2",
+        "text": "In patients with DLBCL (n=42), CR was observed on day 30 in 51.3%, PR in 25.6%, stable disease in 5.1%, and disease progression in 17.9%. The median follow-up was 3.8 months for all patients and 16.9 months for patients without events. The 1-year and 4-year EFS rate was 35.3% ± 7.8%. The 1-year OS rate was 57.0% ± 8.3% and the 4-year OS rate was 52.2 ± 8.8% (Figure 2A)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-pmbcl-cr",
+      "endpoint": "Complete response",
+      "cohort": "p70-b-pmbcl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with primary mediastinal B-cell lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "primary mediastinal B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 36.4
+        }
+      ],
+      "assessment": "Day 30 PET/CT after infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 3",
+        "text": "In patients with PMBCL (n=11), CR was achieved in 36.4% of cases, PR in 36.4%, and disease progression in 27.3%. The median follow-up was 11.25 months for all patients in this subgroup and 25.35 months for patients without events. The 1-year EFS rate was 51.9% ± 15.4%, 4-year EFS rate was 41.6 ± 15.6%. The 1-year OS rate was 81.8% ± 11.6% and the 4-year OS rate was 61.4 ± 15.3% (Figure 2B)."
+      },
+      "context": {
+        "location": "Methods, Procedures",
+        "text": "Primary endpoints included assessment of toxicity and overall response rate (ORR) evaluated by 2-deoxy-[18F]-fluoro-D-glucose positron emission tomography/computed tomography (FDG-PET/CT) performed on day 30 post-infusion. Secondary endpoints included EFS and OS. Subsequently, PET/CT scans were performed every 3 months."
+      }
+    },
+    {
+      "id": "p70-b-pmbcl-pd",
+      "endpoint": "Disease progression at first assessment",
+      "cohort": "p70-b-pmbcl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with primary mediastinal B-cell lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "primary mediastinal B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 27.3
+        }
+      ],
+      "assessment": "Day 30 PET/CT after infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 3",
+        "text": "In patients with PMBCL (n=11), CR was achieved in 36.4% of cases, PR in 36.4%, and disease progression in 27.3%. The median follow-up was 11.25 months for all patients in this subgroup and 25.35 months for patients without events. The 1-year EFS rate was 51.9% ± 15.4%, 4-year EFS rate was 41.6 ± 15.6%. The 1-year OS rate was 81.8% ± 11.6% and the 4-year OS rate was 61.4 ± 15.3% (Figure 2B)."
+      },
+      "context": {
+        "location": "Methods, Procedures",
+        "text": "Primary endpoints included assessment of toxicity and overall response rate (ORR) evaluated by 2-deoxy-[18F]-fluoro-D-glucose positron emission tomography/computed tomography (FDG-PET/CT) performed on day 30 post-infusion. Secondary endpoints included EFS and OS. Subsequently, PET/CT scans were performed every 3 months."
+      }
+    },
+    {
+      "id": "p70-b-pmbcl-efs-1y",
+      "endpoint": "Event-free survival",
+      "cohort": "p70-b-pmbcl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with primary mediastinal B-cell lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "primary mediastinal B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 11.25,
+        "unit": "months"
+      },
+      "endpointDefinition": "From infusion to progression, relapse or death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 51.9
+        }
+      ],
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 3",
+        "text": "In patients with PMBCL (n=11), CR was achieved in 36.4% of cases, PR in 36.4%, and disease progression in 27.3%. The median follow-up was 11.25 months for all patients in this subgroup and 25.35 months for patients without events. The 1-year EFS rate was 51.9% ± 15.4%, 4-year EFS rate was 41.6 ± 15.6%. The 1-year OS rate was 81.8% ± 11.6% and the 4-year OS rate was 61.4 ± 15.3% (Figure 2B)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-pmbcl-efs-4y",
+      "endpoint": "Event-free survival",
+      "cohort": "p70-b-pmbcl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with primary mediastinal B-cell lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "primary mediastinal B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 11.25,
+        "unit": "months"
+      },
+      "endpointDefinition": "From infusion to progression, relapse or death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 41.6
+        }
+      ],
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 3",
+        "text": "In patients with PMBCL (n=11), CR was achieved in 36.4% of cases, PR in 36.4%, and disease progression in 27.3%. The median follow-up was 11.25 months for all patients in this subgroup and 25.35 months for patients without events. The 1-year EFS rate was 51.9% ± 15.4%, 4-year EFS rate was 41.6 ± 15.6%. The 1-year OS rate was 81.8% ± 11.6% and the 4-year OS rate was 61.4 ± 15.3% (Figure 2B)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-pmbcl-os-1y",
+      "endpoint": "Overall survival",
+      "cohort": "p70-b-pmbcl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with primary mediastinal B-cell lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "primary mediastinal B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 11.25,
+        "unit": "months"
+      },
+      "endpointDefinition": "From infusion to death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 81.8
+        }
+      ],
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 3",
+        "text": "In patients with PMBCL (n=11), CR was achieved in 36.4% of cases, PR in 36.4%, and disease progression in 27.3%. The median follow-up was 11.25 months for all patients in this subgroup and 25.35 months for patients without events. The 1-year EFS rate was 51.9% ± 15.4%, 4-year EFS rate was 41.6 ± 15.6%. The 1-year OS rate was 81.8% ± 11.6% and the 4-year OS rate was 61.4 ± 15.3% (Figure 2B)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-pmbcl-os-4y",
+      "endpoint": "Overall survival",
+      "cohort": "p70-b-pmbcl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with primary mediastinal B-cell lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "primary mediastinal B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 11.25,
+        "unit": "months"
+      },
+      "endpointDefinition": "From infusion to death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 61.4
+        }
+      ],
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 3",
+        "text": "In patients with PMBCL (n=11), CR was achieved in 36.4% of cases, PR in 36.4%, and disease progression in 27.3%. The median follow-up was 11.25 months for all patients in this subgroup and 25.35 months for patients without events. The 1-year EFS rate was 51.9% ± 15.4%, 4-year EFS rate was 41.6 ± 15.6%. The 1-year OS rate was 81.8% ± 11.6% and the 4-year OS rate was 61.4 ± 15.3% (Figure 2B)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-fl-cr",
+      "endpoint": "Complete response",
+      "cohort": "p70-b-fl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with follicular lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "follicular lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 83.3
+        }
+      ],
+      "assessment": "Day 30 PET/CT after infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 10",
+        "text": "In patients with FL (n=18), CR was achieved in 83.3% of cases, PR in 5.6%, and disease progression occurred in 11.1%. The 1-year OS rate, as well as the 3-year OS rate, was 94.4 ± 5.4%. The 1-year EFS rate was 88.5% ± 7.6% and the 3-year EFS rate was 81.7 ± 9.6% (Figure 5)."
+      },
+      "context": {
+        "location": "Methods, Procedures",
+        "text": "Primary endpoints included assessment of toxicity and overall response rate (ORR) evaluated by 2-deoxy-[18F]-fluoro-D-glucose positron emission tomography/computed tomography (FDG-PET/CT) performed on day 30 post-infusion. Secondary endpoints included EFS and OS. Subsequently, PET/CT scans were performed every 3 months."
+      }
+    },
+    {
+      "id": "p70-b-fl-pd",
+      "endpoint": "Disease progression at first assessment",
+      "cohort": "p70-b-fl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with follicular lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "follicular lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 11.1
+        }
+      ],
+      "assessment": "Day 30 PET/CT after infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 10",
+        "text": "In patients with FL (n=18), CR was achieved in 83.3% of cases, PR in 5.6%, and disease progression occurred in 11.1%. The 1-year OS rate, as well as the 3-year OS rate, was 94.4 ± 5.4%. The 1-year EFS rate was 88.5% ± 7.6% and the 3-year EFS rate was 81.7 ± 9.6% (Figure 5)."
+      },
+      "context": {
+        "location": "Methods, Procedures",
+        "text": "Primary endpoints included assessment of toxicity and overall response rate (ORR) evaluated by 2-deoxy-[18F]-fluoro-D-glucose positron emission tomography/computed tomography (FDG-PET/CT) performed on day 30 post-infusion. Secondary endpoints included EFS and OS. Subsequently, PET/CT scans were performed every 3 months."
+      }
+    },
+    {
+      "id": "p70-b-fl-efs-1y",
+      "endpoint": "Event-free survival",
+      "cohort": "p70-b-fl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with follicular lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "follicular lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "endpointDefinition": "From infusion to progression, relapse or death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 88.5
+        }
+      ],
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 10",
+        "text": "In patients with FL (n=18), CR was achieved in 83.3% of cases, PR in 5.6%, and disease progression occurred in 11.1%. The 1-year OS rate, as well as the 3-year OS rate, was 94.4 ± 5.4%. The 1-year EFS rate was 88.5% ± 7.6% and the 3-year EFS rate was 81.7 ± 9.6% (Figure 5)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-fl-efs-3y",
+      "endpoint": "Event-free survival",
+      "cohort": "p70-b-fl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with follicular lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "follicular lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "endpointDefinition": "From infusion to progression, relapse or death",
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "The 4-year EFS was 81.7 ± 9.6%.",
+        "note": "The Results section assigns this estimate to three years. The abstract assigns it to four."
+      },
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 81.7
+        }
+      ],
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 10",
+        "text": "In patients with FL (n=18), CR was achieved in 83.3% of cases, PR in 5.6%, and disease progression occurred in 11.1%. The 1-year OS rate, as well as the 3-year OS rate, was 94.4 ± 5.4%. The 1-year EFS rate was 88.5% ± 7.6% and the 3-year EFS rate was 81.7 ± 9.6% (Figure 5)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-fl-os-1y",
+      "endpoint": "Overall survival",
+      "cohort": "p70-b-fl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with follicular lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "follicular lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "endpointDefinition": "From infusion to death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 94.4
+        }
+      ],
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 10",
+        "text": "In patients with FL (n=18), CR was achieved in 83.3% of cases, PR in 5.6%, and disease progression occurred in 11.1%. The 1-year OS rate, as well as the 3-year OS rate, was 94.4 ± 5.4%. The 1-year EFS rate was 88.5% ± 7.6% and the 3-year EFS rate was 81.7 ± 9.6% (Figure 5)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-fl-os-3y",
+      "endpoint": "Overall survival",
+      "cohort": "p70-b-fl",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk with follicular lymphoma",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "follicular lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "endpointDefinition": "From infusion to death",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 94.4
+        }
+      ],
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 10",
+        "text": "In patients with FL (n=18), CR was achieved in 83.3% of cases, PR in 5.6%, and disease progression occurred in 11.1%. The 1-year OS rate, as well as the 3-year OS rate, was 94.4 ± 5.4%. The 1-year EFS rate was 88.5% ± 7.6% and the 3-year EFS rate was 81.7 ± 9.6% (Figure 5)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "EFS was defined as the time from CAR T-cell infusion to disease progression, relapse, or death from any cause, whichever occurred first; patients alive without events were censored at the last follow-up."
+      }
+    },
+    {
+      "id": "p70-b-mantle-progression",
+      "endpoint": "Disease progression",
+      "cohort": "p70-b-mantle",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "Mantle cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "numerator": 2,
+          "denominator": 5
+        }
+      ],
+      "assessment": "During follow-up after infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 12",
+        "text": "In patients with MCL (n=5), 2 patients had progression, 1 relapsed, and 2 patients are alive without an event."
+      }
+    },
+    {
+      "id": "p70-b-mantle-relapse",
+      "endpoint": "Relapse",
+      "cohort": "p70-b-mantle",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "Mantle cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "numerator": 1,
+          "denominator": 5
+        }
+      ],
+      "assessment": "During follow-up after infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 12",
+        "text": "In patients with MCL (n=5), 2 patients had progression, 1 relapsed, and 2 patients are alive without an event."
+      }
+    },
+    {
+      "id": "p70-b-nrm",
+      "endpoint": "Non-relapse mortality",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "numerator": 6,
+          "denominator": 76
+        }
+      ],
+      "assessment": "During follow-up after infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 11",
+        "text": "In our study, non-relapse mortality (NRM), defined as death unrelated to disease recurrence or progression, was 7.9% (6 out of 76 patients) (Table 4). The main causes of death were sepsis (n=2), acute heart failure (n=1), and acute pulmonary failure (n=1). In two patients the cause of death remained undetermined."
+      }
+    },
+    {
+      "id": "p70-b-crs",
+      "endpoint": "Cytokine release syndrome",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "analysis": "co-primary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 43.4
+        }
+      ],
+      "assessment": "After CAR T-cell infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 13",
+        "text": "CRS was observed in 43.4% of 76 patients, ≥ grade 3 in 2.6%. No cases of grade 4 CRS were reported. ICANS developed in 31.6% patients, ≥grade 3 in 5.3%. Grade 4 ICANS occurred in two patients."
+      }
+    },
+    {
+      "id": "p70-b-severe-crs",
+      "endpoint": "Grade 3 or higher cytokine release syndrome",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "analysis": "co-primary",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 2.6
+        }
+      ],
+      "assessment": "After CAR T-cell infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 13",
+        "text": "CRS was observed in 43.4% of 76 patients, ≥ grade 3 in 2.6%. No cases of grade 4 CRS were reported. ICANS developed in 31.6% patients, ≥grade 3 in 5.3%. Grade 4 ICANS occurred in two patients."
+      }
+    },
+    {
+      "id": "p70-b-icans",
+      "endpoint": "Immune effector cell-associated neurotoxicity syndrome",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "analysis": "co-primary",
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "neurotoxicity (ICANS) was identified in 26.3% of patients (≥ grade 3 in 5.3%, grade 4 ICANS occurred in two patients – 2.6%).",
+        "note": "Results and Discussion both give 31.6% for any grade. The abstract gives 26.3%."
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 31.6
+        }
+      ],
+      "assessment": "After CAR T-cell infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 13",
+        "text": "CRS was observed in 43.4% of 76 patients, ≥ grade 3 in 2.6%. No cases of grade 4 CRS were reported. ICANS developed in 31.6% patients, ≥grade 3 in 5.3%. Grade 4 ICANS occurred in two patients."
+      }
+    },
+    {
+      "id": "p70-b-severe-icans",
+      "endpoint": "Grade 3 or higher neurotoxicity",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "analysis": "co-primary",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 5.3
+        }
+      ],
+      "assessment": "After CAR T-cell infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 13",
+        "text": "CRS was observed in 43.4% of 76 patients, ≥ grade 3 in 2.6%. No cases of grade 4 CRS were reported. ICANS developed in 31.6% patients, ≥grade 3 in 5.3%. Grade 4 ICANS occurred in two patients."
+      }
+    },
+    {
+      "id": "p70-b-joint",
+      "endpoint": "Concurrent neurotoxicity and cytokine release syndrome",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "analysis": "co-primary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 21,
+          "numerator": 16
+        }
+      ],
+      "assessment": "After CAR T-cell infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 14",
+        "text": "Concomitant ICANS and CRS were observed in 16 (21%) patients. Among them, two patients experienced infectious complications: one developed pulmonary embolism and one developed acute kidney injury."
+      }
+    },
+    {
+      "id": "p70-b-neutropenia",
+      "endpoint": "Grade 3 neutropenia",
+      "cohort": "p70-b-early",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "analysisSet": "evaluable",
+      "analysis": "co-primary",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 21.3
+        }
+      ],
+      "assessment": "Early ICAHT assessment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 15",
+        "text": "In the assessment of early hematological toxicity using the ICAHT scale, which evaluates both the severity and duration of neutropenia, grade 1 (mild) neutropenia was observed in 36.1% ofxpatients, with neutropenia lasting less than 7 days; grade 2 (moderate) neutropenia occurred in 38.3% of patients, lasting 7–14 days; grade 3 (severe) neutropenia was observed in 21.3%, with duration exceeding 14 days. Additionally, two patients (4.2%) experienced grade 4 hematological toxicity, characterized by profound and prolonged neutropenia."
+      }
+    },
+    {
+      "id": "p70-b-profound",
+      "endpoint": "Grade 4 haematological toxicity",
+      "cohort": "p70-b-early",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "analysisSet": "evaluable",
+      "analysis": "co-primary",
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 4.2,
+          "numerator": 2
+        }
+      ],
+      "assessment": "Early ICAHT assessment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 15",
+        "text": "In the assessment of early hematological toxicity using the ICAHT scale, which evaluates both the severity and duration of neutropenia, grade 1 (mild) neutropenia was observed in 36.1% ofxpatients, with neutropenia lasting less than 7 days; grade 2 (moderate) neutropenia occurred in 38.3% of patients, lasting 7–14 days; grade 3 (severe) neutropenia was observed in 21.3%, with duration exceeding 14 days. Additionally, two patients (4.2%) experienced grade 4 hematological toxicity, characterized by profound and prolonged neutropenia."
+      }
+    },
+    {
+      "id": "p70-b-haem",
+      "endpoint": "Grade 3 or 4 haematological toxicity",
+      "cohort": "p70-b-early",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "analysisSet": "evaluable",
+      "analysis": "co-primary",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 25.5,
+          "numerator": 12
+        }
+      ],
+      "assessment": "Early ICAHT assessment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Discussion, early haematological toxicity",
+        "text": "Regarding early hematological toxicity, 12 patients (25.5%) experienced severe toxicity (grades 3-4) according to the ICAHT scale. Of these, 7 patients (63.6%) had a CAR-HEMATOTOX score ≥2 (high risk). This indicates that nearly two-thirds of patients with the most severe hematotoxicity were preemptively identified as high risk by the CAR-HEMATOTOX scale, which is associated with an increased incidence of severe and prolonged neutropenia."
+      }
+    },
+    {
+      "id": "p70-b-infection",
+      "endpoint": "Infectious complications",
+      "cohort": "p70-b-all",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 22.9
+        }
+      ],
+      "assessment": "After CAR T-cell infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 17",
+        "text": "The median duration of B-cell aplasia was 300 days (interquartile range: 90–539). Infectious complications developed in 22.9% of patients. Upper respiratory tract infections were the most common type, accounting for 76.5% of all cases. All these patients received immunoglobulin replacement therapy during the observation period. The average IgG level before replacement therapy was 2.9 g/L and raised to 8.5 g/L upon treatment. The usual number of immunoglobulin infusions was three per patient."
+      }
+    },
+    {
+      "id": "p70-b-igg",
+      "endpoint": "Persistent hypogammaglobulinaemia",
+      "cohort": "p70-b-igg",
+      "population": "Patients with relapsed or refractory B-cell lymphoma treated with academic CD19 CAR T cells in Minsk",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "analysisSet": "evaluable",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Academic CD19 CAR T cells",
+          "percent": 49.9
+        }
+      ],
+      "assessment": "At least 12 months after infusion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13423673/",
+        "location": "Results, paragraph 16",
+        "text": "IgG levels were determined before the start of CAR-T cell therapy. 51.4% of patients had hypogammaglobulinemia (IgG ≤6 g/L) before treatment. A decrease in IgG levels was observed in 79.9% of patients within the first three months after therapy, remaining unchanged in a similar proportion of patients at six months (78%). At 12 months or more after CAR-T cell administration, hypogammaglobulinemia persisted in 49.9% of patients. Median IgG levels significantly decreased after CAR-T therapy (before and after: 5.67 g/L versus 4.8 g/L; p = 0.001) and persisted for 6 months after CAR-T therapy (p = 0.011) (Figure 6)."
+      }
+    }
+  ]
+}

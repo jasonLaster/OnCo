@@ -151,10 +151,10 @@ function termRows(kind: ReasoningTerm[1], records: Array<{ id: string; phrases: 
   const rows: ReasoningTerm[] = [];
   for (const [phrase, ids] of owner) {
     if (ids.size !== 1) {
-      // Shared trial acronyms across distinct trials (e.g., VISION in prostate and NSCLC) are emitted as weak=3
+      // Genuine shared all-caps trial acronyms (e.g., VISION in prostate and NSCLC) are emitted as weak=3
       // so the matcher accepts one only when a drug or cancer of that trial's own claims corroborates it.
-      if (kind === "trial") {
-        for (const id of [...ids].sort()) rows.push([phrase, kind, id, 3, spelled.get(`${phrase}|${id}`)]);
+      if (kind === "trial" && ids.size <= 3 && [...ids].every((id) => /^[A-Z][A-Z0-9-]{3,}$/.test(spelled.get(`${phrase}|${id}`) ?? ""))) {
+        for (const id of [...ids].sort()) rows.push([phrase, kind, id, 3, spelled.get(`${phrase}|${id}`)!]);
       }
       continue;
     }

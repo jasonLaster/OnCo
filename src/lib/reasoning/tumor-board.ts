@@ -639,7 +639,9 @@ export function boardCaveats(
     const dimension = CRITERION_DIMENSION[criterion];
     const stated = enrolment.cohorts.flatMap(c => {
       const f = c.findings.find(x => x.criterion === criterion);
-      return f && f.fit !== "not-stated" && !f.encodedByOption ? [{ cohort: c.from ?? c.cohort, f }] : [];
+      // A measured atom that explicitly falls outside the protocol envelope (e.g., ageYears: 17 vs ageMin: 18)
+      // must surface an enrolment-outside caveat even when the option encodes a categorical age band.
+      return f && f.fit !== "not-stated" && (!f.encodedByOption || (f.via === "atom" && f.fit === "outside")) ? [{ cohort: c.from ?? c.cohort, f }] : [];
     });
     if (stated.length) {
       const told = stated.filter(x => x.f.via !== "none");

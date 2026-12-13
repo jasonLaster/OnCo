@@ -35,7 +35,10 @@ export const decisions: DecisionModelInput[] = [{
       id: vul("groin-dissection"), label: "Removal of the groin lymph nodes for a sentinel node deposit over 2 mm",
       appliesTo: s.sentinelMacro, intervention: arms.groinDissection,
       argumentsFor: [macroComparison],
-      argumentsAgainst: [groinSwelling],
+      argumentsAgainst: [
+        groinSwelling,
+        { claim: "p20-fl-groin-macro-death-claim", summary: "Two-year vulvar cancer mortality did not clearly differ between groin dissection and radiotherapy alone in GROINSS-V II." },
+      ],
     },
     {
       id: vul("macro-radiotherapy-warning"), label: "Why radiotherapy alone may not be enough for a groin deposit over 2 mm",

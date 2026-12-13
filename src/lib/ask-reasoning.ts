@@ -810,8 +810,8 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
       if (x.c.kind === "absence" || !x.c.trials.length) continue;
       for (const y of pool) {
         if (y === x || y.c.kind !== x.c.kind || !sharesTrial(x.c, y.c) || !x.c.endpoints.some((e) => y.c.endpoints.includes(e))) continue;
-        // When the question asks about a receptor subtype (e.g., TNBC), an all-comers ITT claim must not hide the subtype claim.
-        if (receptors.size && x.c.receptor?.length && !y.c.receptor?.length) continue;
+        // When the question asks about a receptor subtype (e.g., TNBC), a broader all-comers ITT claim must not hide the subtype claim.
+        if (receptors.size && x.c.receptor?.length && (y.c.receptor?.length ?? Infinity) > x.c.receptor.length) continue;
         const dims = narrowerDims(x.c.strata, y.c.strata);
         // A subgroup the question's own words reach (more of them than the broader claim shares) is what was asked.
         if (!dims.length || askedSubgroup(x.c, dims) || rawOverlap(x.c) > rawOverlap(y.c)) continue;

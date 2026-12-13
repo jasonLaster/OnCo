@@ -293,7 +293,8 @@ function residual(g: ArgumentGraph) {
 
 function pdl1Checks(g: ArgumentGraph) {
   const out: Observation[] = [];
-  const clone = new RegExp(`\\b(?:${[...DIMENSIONS.pdl1Assay, "73-10"].join("|")})\\b`, "i");
+  // Include verified published PD-L1 IHC clones outside the situation union (73-10; Diagomics QR1 in NEONIPIGA PMC9839243).
+  const clone = new RegExp(`\\b(?:${[...DIMENSIONS.pdl1Assay, "73-10", "QR1"].join("|")})\\b`, "i");
   const papers = new Map(graph().kind("paper").map(p => [p.pmid, p]));
   for (const [id, { pmid, result }] of g.results) {
     const b = g.bindings.get(id);

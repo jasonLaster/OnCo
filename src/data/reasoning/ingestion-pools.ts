@@ -59,3 +59,4 @@ import { pool228 } from "./ingestion-backfill-pool228-sarcoma-dipg-2026-12"; ing
 import { pool229 } from "./ingestion-backfill-pool229-risk-2026-12"; ingestionPools.push(pool229);
 import { pool230 } from "./ingestion-backfill-pool230-biomarkers-2026-12"; ingestionPools.push(pool230);
 import { pool231 } from "./ingestion-backfill-pool231-registry-care-2026-12"; ingestionPools.push(pool231);
+import { pool232 } from "./ingestion-backfill-pool232-pancreatic-2026-12"; ingestionPools.push(pool232);

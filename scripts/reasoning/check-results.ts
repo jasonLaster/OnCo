@@ -10,6 +10,7 @@ import { PaperResultSchema, unsourcedNumbers } from "../../src/lib/paper-result"
 
 const TIMED = new Set(["landmark-rate", "median-time-to-event", "restricted-mean-time"]);
 let problems = 0;
+let checked = 0;
 const ids = new Map<string, string>();
 for (const file of process.argv.slice(2)) {
   const batch = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown[]>;
@@ -26,6 +27,8 @@ for (const file of process.argv.slice(2)) {
       const r = parsed.data as Record<string, unknown>;
       const missing = unsourcedNumbers(parsed.data);
       if (missing.length) { problems++; console.log(`${where}: numbers not in source text: ${missing.join(", ")}`); }
+      // Diagnostic accuracy and other paper-level results pass both checks without an endpoint ID.
+      checked++;
       if (!("endpoint" in r)) return;
       if (!r.id) { problems++; console.log(`${where}: no id`); }
       else if (ids.has(r.id as string)) { problems++; console.log(`${where}: id ${r.id} also used at ${ids.get(r.id as string)}`); }
@@ -36,5 +39,5 @@ for (const file of process.argv.slice(2)) {
     });
   }
 }
-console.log(problems ? `${problems} problem(s)` : `ok: ${ids.size} results`);
+console.log(problems ? `${problems} problem(s)` : `ok: ${checked} results`);
 process.exit(problems ? 1 : 0);

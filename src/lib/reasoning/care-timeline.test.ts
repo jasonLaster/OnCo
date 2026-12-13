@@ -581,7 +581,7 @@ describe("red-team regressions", () => {
     expect(after.atoms.activeProbenecid).toBe("active");
   });
 
-  it("screens named anticoagulants and inhibitors only while active", () => {
+  it("screens named anticoagulants, inhibitors and inducers only while active", () => {
     const med = (drugId: string): CareEvent =>
       ({ ...day(drugId), kind: "comorbidity-or-context", context: "comedication", drugId, value: "active" });
     const read = (...events: CareEvent[]) => projectCareState(events, feb).toPatientInput({ cancer: "breast-cancer" });
@@ -589,7 +589,9 @@ describe("red-team regressions", () => {
       ["anticoagulation", "therapeutic", ["apixaban", "rivaroxaban", "edoxaban", "dabigatran", "warfarin"]],
       ["cyp2d6Comedication", "strong-inhibitor", ["paroxetine", "fluoxetine", "bupropion", "quinidine", "terbinafine", "cinacalcet"]],
       ["cyp3a4Comedication", "moderate-inhibitor", ["fluconazole", "diltiazem", "verapamil", "erythromycin", "aprepitant"]],
-      ["cyp3a4Comedication", "strong-inhibitor", ["itraconazole", "nirmatrelvir-ritonavir"]],
+      ["cyp3a4Comedication", "strong-inhibitor", ["itraconazole", "nirmatrelvir-ritonavir", "nefazodone"]],
+      ["cyp3a4Comedication", "strong-inducer", ["phenobarbital"]],
+      ["pgpComedication", "inhibitor", ["carvedilol", "verapamil"]],
       ["cyp2c8Comedication", "strong-inhibitor", ["gemfibrozil"]],
       ["cyp1a2Comedication", "strong-inhibitor", ["fluvoxamine"]],
     ] as const) for (const drugId of drugs) {
@@ -606,6 +608,11 @@ describe("red-team regressions", () => {
     const both = read(med("fluconazole"), med("itraconazole"));
     expect(both.patient.cyp3a4Comedication).toEqual(["strong-inhibitor"]);
     expect(both.safetyHolds).toEqual([]);
+    expect(read(med("verapamil"), med("nefazodone")).patient).toMatchObject({
+      cyp3a4Comedication: ["strong-inhibitor"], pgpComedication: ["inhibitor"],
+    });
+    expect(read(med("carvedilol")).patient.cyp3a4Comedication).toBeUndefined();
+    expect(read(med("nefazodone")).patient.pgpComedication).toBeUndefined();
     expect(read(med("fluconazole"), med("rifampin")).atoms.cyp3a4ComedicationConflict).toBe("hold");
   });
 

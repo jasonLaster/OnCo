@@ -230,6 +230,10 @@ describe("compiled safety rules: boundaries, exactly as each label words its cut
     ["bevacizumab", "priorBevacizumabGiPerforation", "hold", "939b5d1f-9fb2-4499-80ef-0607aa6b114e"],
     ["enfortumab-vedotin", "priorEnfortumabSjsGrade", "hold", "b5631d3e-4604-4363-8f20-11dfc5a4a8ed"],
     ["lenalidomide", "priorThalidomideRashGrade", "hold", "5fa97bf5-28a2-48f1-8955-f56012d296be"],
+    ["osimertinib", "priorOsimertinibSymptomaticChfGrade", "hold", "5e81b4a7-b971-45e1-9c31-29cea8c87ce7"],
+    ["dasatinib", "priorDasatinibPahGrade", "hold", "4764f37b-c9e6-4ede-bcc2-8a03b7c521df"],
+    ["trametinib", "priorTrametinibRvoGrade", "hold", "0002ad27-779d-42ab-83b5-bc65453412a1"],
+    ["sunitinib", "priorSunitinibTmaGrade", "hold", "43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c"],
   ])("blocks mandatory %s re-exposure and warns for an optional backbone", (drug, atom, severity, setid) => {
     const atoms = { [atom]: 4 };
     expect(run(opt([drug]), {}, atoms)).toMatchObject([{
@@ -240,6 +244,18 @@ describe("compiled safety rules: boundaries, exactly as each label words its cut
     }]);
     expect(run(opt([drug]), {}, { [atom]: 0 })).toEqual([]);
     expect(run(opt(["carboplatin"]), {}, atoms)).toEqual([]);
+  });
+
+  it("retains permanent discontinuation at the lowest positive grade for each attributed toxicity", () => {
+    const therapy = opt(["osimertinib", "dasatinib", "trametinib", "sunitinib"]);
+    for (const [atom, drug] of [
+      ["priorOsimertinibSymptomaticChfGrade", "osimertinib"], ["priorDasatinibPahGrade", "dasatinib"],
+      ["priorTrametinibRvoGrade", "trametinib"], ["priorSunitinibTmaGrade", "sunitinib"],
+    ]) {
+      expect(run(therapy, {}, { [atom]: 1 })).toMatchObject([{
+        drugs: [drug], severity: "hold", requiredCheck: expect.stringMatching(/^Permanently discontinue/),
+      }]);
+    }
   });
 
   it("distinguishes any confirmed SJS/TEN history, grade 4 thalidomide rash and active PML", () => {
@@ -483,6 +499,15 @@ describe("compiled safety rules: route, backbone, absence and lineage", () => {
       sourceBasis: { citation: "dailymed:741ff3e3-dc1a-45a6-84e5-2481b27131aa" },
     }]);
     expect(run(opt(["pacritinib"]), facts)).toEqual([]);
+    const everolimus = opt(["everolimus"]);
+    expect(run(everolimus, facts)).toMatchObject([{
+      gate: "drug-interaction-cyp3a4", severity: "warning", drugs: ["everolimus"],
+      sourceBasis: { citation: "dailymed:2150f73a-179b-4afc-b8ce-67c85cc72f04", section: "7.1" },
+      requiredCheck: expect.stringContaining("everolimus"),
+    }]);
+    expect(brief(run(everolimus, { ...facts, pgpComedication: ["inhibitor"] }))).toEqual([
+      "drug-interaction-cyp3a4:warning:everolimus", "pgp-inhibitor:warning:everolimus",
+    ]);
   });
 
   it("requires a confirmed simultaneous CYP3A4 exposure for the pharmacist hold", () => {

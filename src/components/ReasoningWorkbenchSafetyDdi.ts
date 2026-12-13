@@ -175,14 +175,11 @@ export function statedCyp3a4Gates(
       },
       basis: `A strong CYP3A4 inhibitor raises the exposure of drugs cleared by CYP3A4 (the substrates and inhibitor guidance of the interaction table, src/data/interactions.ts), and with it their toxicity. Their labels avoid the combination or reduce the dose; a pharmacist reviews the medicines before starting. For venetoclax the US label (Venclexta, sections 2.6, 4 and 7.1) contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL, for tumour lysis syndrome, and in AML reduces the dose instead. For pacritinib the US label (Vonjo, section 4) contraindicates a strong CYP3A4 inhibitor or inducer. ${CYP3A4_LABEL_QUOTES}`,
     },
-    {
+    ...MODERATE_CYP3A4.map(({ drug, review, basis }) => ({
       id: "drug-interaction-cyp3a4", kind: "contraindication", dimension: "cyp3a4Comedication", when: ["moderate-inhibitor"],
-      match: (drugs: readonly string[]) => {
-        const found = MODERATE_CYP3A4.drugs.filter(d => drugs.includes(d));
-        if (found.length) return { drugs: found, severity: "warning" as const, note: MODERATE_CYP3A4.review };
-      },
-      basis: `${MODERATE_CYP3A4.review} ${MODERATE_CYP3A4.basis}`,
-    },
+      match: (drugs: readonly string[]) => drugs.includes(drug) ? { drugs: [drug], severity: "warning" as const, note: review } : undefined,
+      basis: `${review} ${basis}`,
+    } as const)),
   ] as const;
 }
 

@@ -83,11 +83,15 @@ export const CYP_CONFLICT_REVIEW = "Both a strong CYP3A4 inducer and a CYP3A4 in
 export const cypConflictValues = (values?: string | readonly string[]) =>
   Array.isArray(values) && values.length ? [...values].sort() : ["hold"];
 // Only extend moderate inhibition to drugs whose label we have checked for this strength.
-export const MODERATE_CYP3A4 = {
-  drugs: ["olaparib"],
+export const MODERATE_CYP3A4 = [{
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor", drug: "olaparib",
   review: "Avoid combining olaparib with a moderate CYP3A inhibitor. If unavoidable, ask the team to review the olaparib dose before treatment.",
   basis: "Lynparza, sections 7.2 and 2.4 (DailyMed setid 741ff3e3-dc1a-45a6-84e5-2481b27131aa). Fluconazole, Drug Interactions, Olaparib (DailyMed setid 737e0fac-a2d2-4053-a0d7-edbfb6248f69).",
-} as const;
+}, {
+  ruleId: "drug-interaction-cyp3a4:moderate-inhibitor:everolimus", drug: "everolimus",
+  review: "Ask the pharmacist whether the moderate CYP3A4 inhibitor also inhibits P-gp. If it does, the Afinitor label calls for a lower everolimus dose.",
+  basis: "Afinitor, sections 7.1 and 12.3 (DailyMed setid 2150f73a-179b-4afc-b8ce-67c85cc72f04). Verapamil inhibits both and increased everolimus AUC 3.5-fold.",
+}] as const;
 
 export const BLEOMYCIN_REVIEW_UNITS = 400;
 export const BLEOMYCIN_REVIEW = `Review lung toxicity before further bleomycin. Risk increases above a cumulative dose of ${BLEOMYCIN_REVIEW_UNITS} units and can occur at lower doses.`;
@@ -299,6 +303,30 @@ export type LabelSpecificSafetyRule = typeof LABEL_SPECIFIC_SAFETY_RULES[number]
 // A positive grade here identifies an attributed reaction, even after resolution.
 // Both hypersensitivity contraindications refer to history. Avastin calls for discontinuation.
 export const RECHALLENGE_RULES = {
+  osimertinib: {
+    gate: "osimertinib-symptomatic-chf", drugs: ["osimertinib"], severity: "hold",
+    anyOf: [{ atom: "priorOsimertinibSymptomaticChfGrade", comparator: ">", cutoff: 0, unit: "grade" }],
+    detail: "Permanently discontinue osimertinib after symptomatic congestive heart failure, even after recovery.",
+    basis: "Tagrisso, section 5.3 (DailyMed setid 5e81b4a7-b971-45e1-9c31-29cea8c87ce7).",
+  },
+  dasatinib: {
+    gate: "dasatinib-pah", drugs: ["dasatinib"], severity: "hold",
+    anyOf: [{ atom: "priorDasatinibPahGrade", comparator: ">", cutoff: 0, unit: "grade" }],
+    detail: "Permanently discontinue dasatinib after confirmed pulmonary arterial hypertension, even after recovery.",
+    basis: "Sprycel, section 5.5 (DailyMed setid 4764f37b-c9e6-4ede-bcc2-8a03b7c521df).",
+  },
+  trametinib: {
+    gate: "trametinib-rvo", drugs: ["trametinib"], severity: "hold",
+    anyOf: [{ atom: "priorTrametinibRvoGrade", comparator: ">", cutoff: 0, unit: "grade" }],
+    detail: "Permanently discontinue trametinib after documented retinal vein occlusion, even after recovery.",
+    basis: "Mekinist, section 5.6 (DailyMed setid 0002ad27-779d-42ab-83b5-bc65453412a1).",
+  },
+  sunitinib: {
+    gate: "sunitinib-tma", drugs: ["sunitinib"], severity: "hold",
+    anyOf: [{ atom: "priorSunitinibTmaGrade", comparator: ">", cutoff: 0, unit: "grade" }],
+    detail: "Permanently discontinue sunitinib after thrombotic microangiopathy of any grade, even after recovery.",
+    basis: "Sutent, sections 5.7 and 2.4, Table 2 (DailyMed setid 43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c).",
+  },
   enfortumab: {
     gate: "enfortumab-sjs-ten", drugs: ["enfortumab-vedotin"], severity: "hold",
     anyOf: [{ atom: "priorEnfortumabSjsGrade", comparator: ">", cutoff: 0, unit: "grade" }],
@@ -1267,11 +1295,12 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     escalate: [{ drugs: ["pacritinib"], severity: "contraindicated" }, { drugs: ["venetoclax"], severity: "hold", unlessLineage: ["aml"] }],
     condition: { kind: "stated", dimension: "cyp3a4Comedication", when: ["strong-inhibitor"] }, requiredCheck: "pharmacist review of the co-medication", basisIndex: 1,
   });
-  gate({
-    ruleId: "drug-interaction-cyp3a4:moderate-inhibitor", gate: "drug-interaction-cyp3a4", family: "ddi", drugs: MODERATE_CYP3A4.drugs,
-    severity: "warning", mechanism: "cyp3a4-inhibitor", requiredCheck: MODERATE_CYP3A4.review, basisIndex: 2,
+  // Match statedCyp3a4Gates order after the two strong exposures so each drug cites its own label.
+  MODERATE_CYP3A4.forEach(({ ruleId, drug, review }, i) => gate({
+    ruleId, gate: "drug-interaction-cyp3a4", family: "ddi", drugs: [drug],
+    severity: "warning", mechanism: "cyp3a4-inhibitor", requiredCheck: review, basisIndex: 2 + i,
     condition: { kind: "stated", dimension: "cyp3a4Comedication", when: ["moderate-inhibitor"] },
-  });
+  }));
   // Pregnancy: every drug the option may give, backbones included, each on its route's label; an unread label holds.
   const P = source.pregnancy;
   const contra = sorted(P.contraindicated);

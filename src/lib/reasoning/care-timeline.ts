@@ -704,17 +704,24 @@ export const COMEDICATION_FACTS: Readonly<Record<string, readonly (readonly [Dim
   };
   // Paxlovid boxed warning and §7.3 (DailyMed setid 8a99d6d6-fd9e-45bb-b1bf-48c7f761232a).
   add([...agentsOfStrength(DDI_LITE.inhibitor, "strong"), "itraconazole", "nirmatrelvir-ritonavir"], "cyp3a4Comedication", "strong-inhibitor");
+  // Ibrance §7.1 (DailyMed setid fecbdd7d-b729-41b5-9872-231b8fe104ce).
+  add(["nefazodone"], "cyp3a4Comedication", "strong-inhibitor");
   // Tukysa §§7.1, 12.3 (DailyMed setid f27eb1b9-b7fc-424e-988f-84dd7bb195a3).
   add(["gemfibrozil"], "cyp2c8Comedication", "strong-inhibitor");
   // Voranigo §§7.1, 12.3 (DailyMed setid 31405fee-55b7-4857-987e-2724ee76be84).
   add(["fluvoxamine"], "cyp1a2Comedication", "strong-inhibitor");
   add([...agentsOfStrength(DDI_LITE.inhibitor, "moderate"), "verapamil", "erythromycin"], "cyp3a4Comedication", "moderate-inhibitor");
   add([...agentsOfStrength(DDI_LITE.inducer, "strong"), "rifampin"], "cyp3a4Comedication", "strong-inducer");
+  // Inlyta §7.2 (DailyMed setid 84137882-e000-47da-bd5b-fa76ab3c76f9).
+  add(["phenobarbital"], "cyp3a4Comedication", "strong-inducer");
   // FDA table above and paroxetine §5.12 (DailyMed setid 326e8ab0-6886-4749-9544-885b37070051).
   // For cinacalcet follow the Sensipar interaction label (45028573-13c4-4c8b-ae62-6c75bba97c81),
   // which calls inhibition strong. The FDA clinical table lists moderate. Both trigger tamoxifen review.
   add(["paroxetine", "fluoxetine", "bupropion", "quinidine", "terbinafine", "cinacalcet"], "cyp2d6Comedication", "strong-inhibitor");
   add(["itraconazole", "ketoconazole", "clarithromycin"], "pgpComedication", "inhibitor");
+  // Talzenna §7.1 (DailyMed setid f2423edd-6d24-495c-aec1-c2f457f08d9a) names both.
+  // Afinitor §12.3 (2150f73a-179b-4afc-b8ce-67c85cc72f04) also identifies verapamil as a moderate CYP3A inhibitor.
+  add(["carvedilol", "verapamil"], "pgpComedication", "inhibitor");
   add(PROTON_PUMP_INHIBITORS, "acidReducer", "ppi");
   add(H2_ANTAGONISTS, "acidReducer", "h2");
   // Use the treatment-dose screen unless a dose was recorded. Imbruvica §5.1 warns about
@@ -777,13 +784,13 @@ function projectToxicities(
     if (grade > 0 && canonicalDrug === "thalidomide" && cutaneousReactions.has(canonicalTerm))
       peak("priorThalidomideRashGrade", grade);
     if (grade > 0 && canonicalDrug === "osimertinib" && canonicalTerm === "symptomatic-chf")
-      peak("priorOsimertinibSymptomaticChfGrade", grade);
+      peak(RECHALLENGE_RULES.osimertinib.anyOf[0].atom, grade);
     if (grade > 0 && canonicalDrug === "dasatinib" && canonicalTerm === "pah")
-      peak("priorDasatinibPahGrade", grade);
+      peak(RECHALLENGE_RULES.dasatinib.anyOf[0].atom, grade);
     if (grade > 0 && canonicalDrug === "trametinib" && canonicalTerm === "rvo")
-      peak("priorTrametinibRvoGrade", grade);
+      peak(RECHALLENGE_RULES.trametinib.anyOf[0].atom, grade);
     if (grade > 0 && canonicalDrug === "sunitinib" && canonicalTerm === "tma")
-      peak("priorSunitinibTmaGrade", grade);
+      peak(RECHALLENGE_RULES.sunitinib.anyOf[0].atom, grade);
     // Both contraindications name a history of hypersensitivity. A rash alone does not establish it.
     // The attributed drug stays on the flag even when the label concerns another platinum.
     if (grade > 0 && canonicalDrug && ["anaphylaxis", "severe-hypersensitivity", "hypersensitivity"].includes(canonicalTerm) &&

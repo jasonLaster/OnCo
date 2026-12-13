@@ -289,6 +289,13 @@ describe("the section", () => {
     for (const [id, size] of Object.entries(sizes)) expect(size, `${id} section ${size} KB`).toBeLessThan(CEILING_KB);
   });
 
+  it("keeps every medicine under the same ceiling as the flagship pages", () => {
+    const sizes = modeledEntities().drugs.map(id => ({ id, kb: Buffer.byteLength(section(id), "utf8") / 1024 }));
+    const largest = sizes.sort((a, b) => b.kb - a.kb)[0];
+    console.info(`Largest of ${sizes.length} medicine sections: ${largest.id} ${largest.kb.toFixed(2)} KB`);
+    for (const { id, kb } of sizes) expect(Math.round(kb), id).toBeLessThan(CEILING_KB);
+  });
+
   it("a trial page shows its data cuts oldest first, the latest marked, and the claims with their ledgers", () => {
     const html = section("katherine");
     expect(html).toContain("How the results were updated");
@@ -306,6 +313,16 @@ describe("the section", () => {
       const links = html.split(`tab=claims&amp;cancer=${encodeURIComponent(c.cancer)}"`).length - 1;
       expect(links, c.cancer).toBe(lists.some(list => list.length > 1) ? 1 : 0);
     }
+  });
+
+  it("keeps the leading ledgers and links overflow once even for a single cancer", () => {
+    const html = section("abemaciclib");
+    const [c] = drugReasoningView("abemaciclib")!.byCancer;
+    for (const [lead] of [c.efficacy, c.overallSurvival, c.safety, c.absence]) {
+      expect(html).toContain(renderToStaticMarkup(lead.statement));
+      for (const step of lead.downgrades) expect(html).toContain(renderToStaticMarkup(step.reason));
+    }
+    expect(html.split(`tab=claims&amp;cancer=${encodeURIComponent(c.cancer)}"`).length - 1).toBe(1);
   });
 
   it("a medicine page groups its claims by cancer, and a cancer page counts its certainty and lists the open questions", () => {

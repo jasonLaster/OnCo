@@ -728,7 +728,9 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
       // With no cancer named, only a question about safety reaches a claim about harms that shares its words
       // ("olaparib safe with radiotherapy").
       if (C.length) qualifies = ov >= 2 || (intentCue && (ov >= 1 || endpointMatch(c))) || (settingCue && !!c.phase?.length);
-      else qualifies = safetyAsked && c.kind === "safety" && specificOverlap(c) >= 1;
+      // With no cancer or trial, incidental words like "months" cannot place a personal
+      // treatment question in the population of a particular safety study.
+      else qualifies = !personal && safetyAsked && c.kind === "safety" && specificOverlap(c) >= 1;
     }
     if (!qualifies) continue;
     let score = (trialHit ? 6 : 0) + drugHits * 2 + (C.length ? 1.5 : 0) + ov + (c.receptor && receptors.size ? 1 : 0);

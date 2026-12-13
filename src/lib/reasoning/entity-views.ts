@@ -248,9 +248,10 @@ export function drugReasoningView(drugId: string): DrugReasoningView | null {
     byCancer.set(v.cancer, slot);
     if (v.kind === "absence") slot.absence.push(v);
     else if (v.kind === "safety") slot.safety.push(v);
-    else if ((v.kind === "effect" || v.kind === "translation") && v.endpoint === "overall-survival") slot.overallSurvival.push(v);
-    else if (v.kind === "effect" || v.kind === "translation" || v.kind === "rate") slot.efficacy.push(v);
-    else continue;
+    else if (v.kind === "effect" || v.kind === "translation" || v.kind === "rate") {
+      if (v.endpoint === "overall-survival") slot.overallSurvival.push(v);
+      else slot.efficacy.push(v);
+    } else continue;
     for (const t of v.ongoingTrials) if (!slot.ongoingTrials.includes(t)) slot.ongoingTrials.push(t);
   }
   const groups = [...byCancer.values()].filter(c => c.efficacy.length + c.overallSurvival.length + c.safety.length + c.absence.length > 0);

@@ -134,15 +134,15 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-shing-hpv-related-cancers-south-africa-lancet-glob-health-2025", name: "Changes in incidence of HPV-related cancers in South Africa (2011-21): a cross-sectional analysis of the South African National Cancer Registry",
     journal: "Lancet Global Health", year: 2025, doi: "10.1016/S2214-109X(25)00065-8", pmid: "40412399", authors: "Shing JZ, Mashele S, Tsegaye AT, Da Costa Dias B, Engels EA, Chikandiwa A, Shiels MS, Mwansa-Kambafwile J, Stephens ES, Metekoua C, Liu D, Carvajal LJ, Kreimer AR, Muchengeti M", paperType: "observational",
-    tldr: "From 2011 to 2021, cervical cancer in South Africa's national registry ran at about 30 cases per 100,000 women a year and began to fall from 2016, while cancers of the vulva, vagina, penis and anus caused by the same virus rose.",
-    summary: "The authors used National Cancer Registry data and Statistics South Africa population estimates to calculate age-standardised incidence of cervical carcinoma and of vulvar, vaginal, penile, oropharyngeal and anal squamous cell carcinoma in people aged 15 and older, by sex, year, age and population group, with trends estimated by joinpoint regression.",
+    tldr: "South Africa's cancer registry recorded about 30 new cervical cancers per 100,000 women a year from 2011 to 2021. The rate fell after 2016. Rates of several other cancers linked to human papillomavirus rose over the study period.",
+    summary: "The authors studied laboratory diagnoses in South Africa's National Cancer Registry among people aged 15 and older from 2011 to 2021. They used national population estimates to calculate rates adjusted for age. They examined cervical carcinoma and squamous cell cancers of the vulva, vagina, penis, anus and oropharynx, the part of the throat behind the mouth.",
     findings: [
-      "Cervical carcinoma incidence was 30.4 per 100,000 person-years over 2011 to 2021, highest at ages 55 to 64 (58.5), stable to 2016 and then declining (average annual change -2.7%).",
-      "Vulvar squamous cell carcinoma rose 8.0% a year, vaginal 3.2%, female anal 8.5%, penile 6.9% and male anal 9.3%; oropharyngeal cancer was stable.",
+      "Cervical cancer incidence was 30.4 per 100,000 person-years, highest at ages 55 to 64 (58.5). The overall trend was uncertain, but the rate fell by an average of 2.7% a year from 2016 to 2021.",
+      "Over the full period, rates rose by an average of 8.0% a year for vulvar cancer, 3.2% for vaginal cancer and 6.9% for penile cancer. Rates of anal cancer rose by 8.5% a year in women and 9.3% in men. There was no clear change for oropharyngeal cancer in either sex.",
       "Cervical, vulvar and vaginal cancer incidence was highest among Black women and penile cancer among Black men.",
     ],
-    whatItMeans: "Cancers driven by HPV other than cervical cancer are rising quickly in South Africa, most among Black South Africans, which the authors link to high HPV and HIV co-infection; HIV prevention and HPV vaccination are the levers.",
-    caveats: ["The registry counts cancers confirmed by a laboratory, so cancers diagnosed only clinically are missed.", "Changes in diagnosis and reporting can affect trends."],
+    whatItMeans: "The registry shows which cancers were becoming more common and at what ages. For example, the rise in vulvar cancer was most pronounced among women younger than 55.",
+    caveats: ["The study grouped cancers by site and cell type. It had no tumour tests confirming human papillomavirus and no information about individual HIV status or treatment.", "The registry misses cancers diagnosed without a laboratory test. The authors estimated missing race information from surnames, and the tables still list cases with unknown race.", "The abstract and Table 1 give different units for penile cancer. The table and main text both report rates per 100,000 person-years."],
     cancers: ["cervical", "vulvar", "penile", "anal"], institutions: ["national-cancer-registry-south-africa"],
     links: [doi("10.1016/S2214-109X(25)00065-8", "Lancet Glob Health 2025"), pubmed("40412399")] }),
 

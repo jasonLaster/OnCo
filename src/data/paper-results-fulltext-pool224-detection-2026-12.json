@@ -1,0 +1,3957 @@
+{
+  "32345712": [
+    {
+      "id": "p224-detect-included",
+      "cohort": "p224-detect-enrolled",
+      "endpoint": "Included in the analysis",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (all enrolled women)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "All enrolled women",
+          "numerator": 9911,
+          "denominator": 10006,
+          "percent": 99.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Study participants",
+        "text": "The remaining 9,911 individuals (99.1% of the enrollees) were the participants assessed in this study.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Study participants",
+        "text": "Between September 2017 and May 2019, 10,006 participants were enrolled in the DETECT-A study at 18 clinical sites across the Geisinger catchment area"
+      }
+    },
+    {
+      "id": "p224-detect-loss",
+      "cohort": "p224-detect-enrolled",
+      "endpoint": "Withdrew or were lost to follow-up",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (all enrolled women)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "All enrolled women",
+          "numerator": 73,
+          "denominator": 10006
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Study participants",
+        "text": "Of these, 73 withdrew from the study or were lost to follow up, 12 were later found from medical records to have actually had a history of cancer prior to enrollment and were excluded, and ten did not have a complete clinical work-up (table S5).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Study participants",
+        "text": "Between September 2017 and May 2019, 10,006 participants were enrolled in the DETECT-A study at 18 clinical sites across the Geisinger catchment area"
+      }
+    },
+    {
+      "id": "p224-detect-prior",
+      "cohort": "p224-detect-enrolled",
+      "endpoint": "Excluded after records showed a prior cancer",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (all enrolled women)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "All enrolled women",
+          "numerator": 12,
+          "denominator": 10006
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Study participants",
+        "text": "Of these, 73 withdrew from the study or were lost to follow up, 12 were later found from medical records to have actually had a history of cancer prior to enrollment and were excluded, and ten did not have a complete clinical work-up (table S5).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Study participants",
+        "text": "Between September 2017 and May 2019, 10,006 participants were enrolled in the DETECT-A study at 18 clinical sites across the Geisinger catchment area"
+      }
+    },
+    {
+      "id": "p224-detect-incomplete",
+      "cohort": "p224-detect-enrolled",
+      "endpoint": "Clinical workup incomplete",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (all enrolled women)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "All enrolled women",
+          "numerator": 10,
+          "denominator": 10006
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Study participants",
+        "text": "Of these, 73 withdrew from the study or were lost to follow up, 12 were later found from medical records to have actually had a history of cancer prior to enrollment and were excluded, and ten did not have a complete clinical work-up (table S5).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Study participants",
+        "text": "Between September 2017 and May 2019, 10,006 participants were enrolled in the DETECT-A study at 18 clinical sites across the Geisinger catchment area"
+      }
+    },
+    {
+      "id": "p224-detect-response",
+      "cohort": "p224-detect-eligible",
+      "endpoint": "Completed the follow-up survey",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (participants who had reached the follow-up survey date)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At the one-year survey",
+      "groups": [
+        {
+          "group": "Participants who had reached the follow-up survey date",
+          "numerator": 6874,
+          "denominator": 7366,
+          "percent": 93.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Study participants",
+        "text": "To date, 12-month follow-up surveys have been completed for 6,874 of 7,366 (93.3%) eligible participants.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-follow-up",
+      "cohort": "p224-detect-short",
+      "endpoint": "Follow-up since enrollment",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (participants with less than a year of follow-up)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Duration of follow-up since enrollment",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Participants with less than a year of follow-up",
+          "summary": {
+            "statistic": "median",
+            "value": 9.7,
+            "spread": {
+              "type": "iqr",
+              "lower": 8.7,
+              "upper": 10.8
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Study participants",
+        "text": "For participants followed for less than 12 months, median follow-up time since enrollment was 9.7 months (inter-quartile range 8.7–10.8 months).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-baseline",
+      "cohort": "p224-detect-assessed",
+      "endpoint": "Positive initial blood test",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women included in the analysis)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women included in the analysis",
+          "numerator": 490,
+          "denominator": 9911,
+          "percent": 4.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Blood test results",
+        "text": "Of the 9,911 participants, 490 (4.9%) scored positive in the baseline test component of the blood test",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Study design",
+        "text": "Our goal was to enroll 10,000 women 65 to 75 years of age with no personal history of cancer from a population with high adherence to SOC screening"
+      }
+    },
+    {
+      "id": "p224-detect-confirmed",
+      "cohort": "p224-detect-assessed",
+      "endpoint": "Confirmed positive blood test",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women included in the analysis)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women included in the analysis",
+          "numerator": 134,
+          "denominator": 9911,
+          "percent": 1.35
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Blood test results",
+        "text": "Of these, 134 tests (1.35% of the 9,911 participants) were confirmed in the confirmation test component",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-retained",
+      "cohort": "p224-detect-baseline-positive",
+      "endpoint": "Positive result on confirmation",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women with a positive initial blood test)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women with a positive initial blood test",
+          "numerator": 134,
+          "denominator": 490
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Blood test results",
+        "text": "Of these, 134 tests (1.35% of the 9,911 participants) were confirmed in the confirmation test component",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Blood test results",
+        "text": "Of the 9,911 participants, 490 (4.9%) scored positive in the baseline test component of the blood test"
+      }
+    },
+    {
+      "id": "p224-detect-imaging",
+      "cohort": "p224-detect-positive",
+      "endpoint": "Evaluated by imaging of any kind",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women with a confirmed positive blood test)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women with a confirmed positive blood test",
+          "numerator": 127,
+          "denominator": 134,
+          "percent": 95
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Blood test results",
+        "text": "Of the 134 participants with positive blood testing, 127 (95%) were evaluated by imaging.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-concerning",
+      "cohort": "p224-detect-imaged",
+      "endpoint": "Imaging concerning for cancer",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women imaged after a confirmed positive blood test)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women imaged after a confirmed positive blood test",
+          "numerator": 64,
+          "denominator": 127,
+          "percent": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Blood test results",
+        "text": "Sixty-four (50%) of these 127 participants had imaging concerning for cancer.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-diagnosed",
+      "cohort": "p224-detect-suspicious",
+      "endpoint": "Cancer confirmed by biopsy or other unequivocal evidence",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women with a confirmed positive blood test and suspicious imaging)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women with a confirmed positive blood test and suspicious imaging",
+          "numerator": 26,
+          "denominator": 64,
+          "percent": 41
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Blood test results",
+        "text": "And of these 64 patients, 26 (41%) were subsequently shown to have cancer through biopsy (25 of 26 cases, 96%) or other unequivocal evidence (one of 26 cases, 4%",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-biopsy",
+      "cohort": "p224-detect-detected",
+      "endpoint": "Diagnosis confirmed by biopsy",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (cancer cases classified as first detected by blood testing)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Cancer cases classified as first detected by blood testing",
+          "numerator": 25,
+          "denominator": 26,
+          "percent": 96
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Blood test results",
+        "text": "And of these 64 patients, 26 (41%) were subsequently shown to have cancer through biopsy (25 of 26 cases, 96%) or other unequivocal evidence (one of 26 cases, 4%",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-symptoms",
+      "cohort": "p224-detect-detected",
+      "endpoint": "Sought care for symptoms before receiving blood test results",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (cancer cases classified as first detected by blood testing)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Cancer cases classified as first detected by blood testing",
+          "numerator": 11,
+          "denominator": 26
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Blood test results",
+        "text": "During this relatively long interval, eleven of the participants with a positive baseline test presented signs or symptoms concerning for cancer and sought clinical care from their primary physicians",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Blood test results",
+        "text": "All 26 participants with cancer first detected by blood testing, whether or not they were imaged by PET-CT, were reviewed by the MRC and reported to the IRB and Data Safety Monitoring Board."
+      }
+    },
+    {
+      "id": "p224-detect-early",
+      "cohort": "p224-detect-detected",
+      "endpoint": "Localized or regional cancer",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (cancer cases classified as first detected by blood testing)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Cancer cases classified as first detected by blood testing",
+          "numerator": 17,
+          "denominator": 26,
+          "percent": 65
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Blood test results",
+        "text": "Seventeen (65%) of the 26 cancers were localized or regional, including five patients with Stage I tumors",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-stage-one",
+      "cohort": "p224-detect-detected",
+      "endpoint": "Stage I cancer",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (cancer cases classified as first detected by blood testing)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Cancer cases classified as first detected by blood testing",
+          "numerator": 5,
+          "denominator": 26
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Blood test results",
+        "text": "Seventeen (65%) of the 26 cancers were localized or regional, including five patients with Stage I tumors",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-cases",
+      "cohort": "p224-detect-assessed",
+      "endpoint": "Cancer identified within a year of enrollment",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women included in the analysis)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women included in the analysis",
+          "numerator": 96,
+          "denominator": 9911,
+          "percent": 0.97
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Standard-of-care screening",
+        "text": "Ninety-six cancers among the 9,911 participants were identified within 12 months of enrollment",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Standard-of-care screening",
+        "text": "This number (0.97%) is consistent with the number of incident cancers expected from Centers for Disease Control (CDC) Surveillance, Epidemiology, and End Results (SEER) data during the achieved follow-up period in a well-screened population"
+      }
+    },
+    {
+      "id": "p224-detect-blood-first",
+      "cohort": "p224-detect-cancers",
+      "endpoint": "First detected by blood testing under the study definition",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (all cancers identified during initial follow-up)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Within a year of enrollment, with shorter follow-up for some participants",
+      "groups": [
+        {
+          "group": "All cancers identified during initial follow-up",
+          "numerator": 26,
+          "denominator": 96
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Standard-of-care screening",
+        "text": "These cases did not overlap with the 26 first detected by blood testing.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Standard-of-care screening",
+        "text": "Ninety-six cancers among the 9,911 participants were identified within 12 months of enrollment"
+      }
+    },
+    {
+      "id": "p224-detect-usual-first",
+      "cohort": "p224-detect-cancers",
+      "endpoint": "First detected by standard screening",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (all cancers identified during initial follow-up)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Within a year of enrollment, with shorter follow-up for some participants",
+      "groups": [
+        {
+          "group": "All cancers identified during initial follow-up",
+          "numerator": 24,
+          "denominator": 96
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Standard-of-care screening",
+        "text": "Twenty-four of these cancers were detected through SOC screening during the follow-up period.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Standard-of-care screening",
+        "text": "Ninety-six cancers among the 9,911 participants were identified within 12 months of enrollment"
+      }
+    },
+    {
+      "id": "p224-detect-neither-first",
+      "cohort": "p224-detect-cancers",
+      "endpoint": "First detected by neither screening approach",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (all cancers identified during initial follow-up)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Within a year of enrollment, with shorter follow-up for some participants",
+      "groups": [
+        {
+          "group": "All cancers identified during initial follow-up",
+          "numerator": 46,
+          "denominator": 96
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Standard-of-care screening",
+        "text": "The remaining 46 cancers were not first detected by either blood testing or by SOC screening.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Standard-of-care screening",
+        "text": "Ninety-six cancers among the 9,911 participants were identified within 12 months of enrollment"
+      }
+    },
+    {
+      "id": "p224-detect-usual-early",
+      "cohort": "p224-detect-usual",
+      "endpoint": "Localized or regional cancer",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (cancers first detected by recommended screening)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Cancers first detected by recommended screening",
+          "numerator": 22,
+          "denominator": 24,
+          "percent": 91.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Standard-of-care screening",
+        "text": "Twenty-two (91.7%) of the 24 SOC-detected cancers were localized or regional, including 16 Stage I breast cancers",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-neither-early",
+      "cohort": "p224-detect-neither",
+      "endpoint": "Localized or regional cancer",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (cancers first detected by neither screening approach)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Cancers first detected by neither screening approach",
+          "numerator": 38,
+          "denominator": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Standard-of-care screening",
+        "text": "Thirty-eight of these 46 cancers were localized or regional, and 26 were Stage I",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-false-positive",
+      "cohort": "p224-detect-positive",
+      "endpoint": "No cancer found after a positive blood test",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women with a confirmed positive blood test)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women with a confirmed positive blood test",
+          "numerator": 108,
+          "denominator": 134
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "Therefore, safety risk was concentrated in the 108 participants with positive blood testing but no cancer.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Blood test results",
+        "text": "Of the 134 participants with positive blood testing, 127 (95%) were evaluated by imaging."
+      }
+    },
+    {
+      "id": "p224-detect-no-referral",
+      "cohort": "p224-detect-false",
+      "endpoint": "No follow-up recommended by the review committee",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women with a confirmed positive blood test and no cancer identified)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women with a confirmed positive blood test and no cancer identified",
+          "numerator": 7,
+          "denominator": 108
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "Seven of these participants were not recommended for follow-up by the MRC (Table 2).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Feasibility and safety",
+        "text": "Therefore, safety risk was concentrated in the 108 participants with positive blood testing but no cancer."
+      }
+    },
+    {
+      "id": "p224-detect-pet-referral",
+      "cohort": "p224-detect-false",
+      "endpoint": "Referred for diagnostic PET-CT",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women with a confirmed positive blood test and no cancer identified)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women with a confirmed positive blood test and no cancer identified",
+          "numerator": 101,
+          "denominator": 108
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "The remaining 101 participants were recommended for evaluation by diagnostic PET-CT.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Feasibility and safety",
+        "text": "Therefore, safety risk was concentrated in the 108 participants with positive blood testing but no cancer."
+      }
+    },
+    {
+      "id": "p224-detect-no-further",
+      "cohort": "p224-detect-pet",
+      "endpoint": "No further follow-up after imaging",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women without identified cancer who underwent diagnostic PET-CT after positive blood testing)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women without identified cancer who underwent diagnostic PET-CT after positive blood testing",
+          "numerator": 63,
+          "denominator": 101,
+          "percent": 62
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "in 63 of 101 (62%) participants without cancer who received a diagnostic PET-CT, no additional follow-up was performed",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-procedures",
+      "cohort": "p224-detect-pet",
+      "endpoint": "Further procedures after imaging",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women without identified cancer who underwent diagnostic PET-CT after positive blood testing)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women without identified cancer who underwent diagnostic PET-CT after positive blood testing",
+          "numerator": 38,
+          "denominator": 101
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "There were only 38 participants without cancer who had any procedure subsequent to their PET-CT findings.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Feasibility and safety",
+        "text": "in 63 of 101 (62%) participants without cancer who received a diagnostic PET-CT, no additional follow-up was performed"
+      }
+    },
+    {
+      "id": "p224-detect-noninvasive",
+      "cohort": "p224-detect-further",
+      "endpoint": "Noninvasive testing alone",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women without identified cancer who had further procedures after PET-CT)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women without identified cancer who had further procedures after PET-CT",
+          "numerator": 16,
+          "denominator": 38,
+          "percent": 42
+        }
+      ],
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "Sixteen (42%) of these 38 participants received only non-invasive testing, and in 19 (50%), minimally-invasive procedures were suitable to conclude that a cancer was not present",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-minimally-invasive",
+      "cohort": "p224-detect-further",
+      "endpoint": "Minimally invasive procedures to exclude cancer",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women without identified cancer who had further procedures after PET-CT)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women without identified cancer who had further procedures after PET-CT",
+          "numerator": 19,
+          "denominator": 38,
+          "percent": 50
+        }
+      ],
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "Sixteen (42%) of these 38 participants received only non-invasive testing, and in 19 (50%), minimally-invasive procedures were suitable to conclude that a cancer was not present",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-surgery",
+      "cohort": "p224-detect-further",
+      "endpoint": "Surgery following imaging",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women without identified cancer who had further procedures after PET-CT)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women without identified cancer who had further procedures after PET-CT",
+          "numerator": 3,
+          "denominator": 38
+        }
+      ],
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "In only three of the 38 cases was surgery performed",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-other-diagnosis",
+      "cohort": "p224-detect-further",
+      "endpoint": "Clinically relevant finding after PET-CT",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women without identified cancer who had further procedures after PET-CT)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Women without identified cancer who had further procedures after PET-CT",
+          "numerator": 15,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "Furthermore, diagnostic PET-CT led to a clinically relevant diagnosis in 15 of the 38 cases",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-repeat",
+      "cohort": "p224-detect-controls",
+      "endpoint": "Positive repeat baseline test",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (study controls with a negative first test and a repeat baseline test)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During the initial screening and diagnostic workup",
+      "groups": [
+        {
+          "group": "Study controls with a negative first test and a repeat baseline test",
+          "numerator": 4,
+          "denominator": 498
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "Only four of the 498 study controls scored positive in the second blood sample",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-mammogram",
+      "cohort": "p224-detect-claims",
+      "endpoint": "Mammogram recorded in insurance claims",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (participants with health insurance claims data)",
+      "groupBasis": "repeated-measurement",
+      "kind": "reported-percentage",
+      "assessment": "One year before and one year after enrollment",
+      "groups": [
+        {
+          "group": "Before enrollment",
+          "denominator": 3295,
+          "percent": 30.5
+        },
+        {
+          "group": "After enrollment",
+          "denominator": 3295,
+          "percent": 28.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.12,
+        "relation": "equal",
+        "test": "McNemar"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "Of the 3,295 participants with available health insurance claims data, an orthogonal measure of screening rates, the percentage of participants that had a mammogram within one year prior to enrollment was 30.5%, while 28.7% of participants had a mammogram within one year after enrollment (McNemar χ2 = 2.4, p = 0.12",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Initial blood test without confirmation",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 5.9,
+          "numerator": 29,
+          "denominator": 490,
+          "confidenceInterval": {
+            "lower": 4.0,
+            "upper": 8.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Positive predictive value (PPV) (%) | 5.9% [4.0-8.4] (29/490) | 19.4% [13.1-27.1] (26/134) | 28.3% [16.8-42.3] (15/53) | 40.6% [28.5-53.6] (26/64)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 19.4,
+          "numerator": 26,
+          "denominator": 134,
+          "confidenceInterval": {
+            "lower": 13.1,
+            "upper": 27.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Positive predictive value (PPV) (%) | 5.9% [4.0-8.4] (29/490) | 19.4% [13.1-27.1] (26/134) | 28.3% [16.8-42.3] (15/53) | 40.6% [28.5-53.6] (26/64)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test plus diagnostic PET-CT, counting symptom-led diagnoses without PET-CT as missed",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 28.3,
+          "numerator": 15,
+          "denominator": 53,
+          "confidenceInterval": {
+            "lower": 16.8,
+            "upper": 42.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Positive predictive value (PPV) (%) | 5.9% [4.0-8.4] (29/490) | 19.4% [13.1-27.1] (26/134) | 28.3% [16.8-42.3] (15/53) | 40.6% [28.5-53.6] (26/64)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test plus any imaging, including imaging ordered for symptoms",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 40.6,
+          "numerator": 26,
+          "denominator": 64,
+          "confidenceInterval": {
+            "lower": 28.5,
+            "upper": 53.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Positive predictive value (PPV) (%) | 5.9% [4.0-8.4] (29/490) | 19.4% [13.1-27.1] (26/134) | 28.3% [16.8-42.3] (15/53) | 40.6% [28.5-53.6] (26/64)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Initial blood test without confirmation",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "specificity",
+          "percent": 95.3,
+          "numerator": 9354,
+          "denominator": 9815,
+          "confidenceInterval": {
+            "lower": 94.9,
+            "upper": 95.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Specificity (%) | 95.3% [94.9-95.7] (9,354/9,815) | 98.9% [98.7-99.1] (9,707/9,815) | 99.6% [99.5-99.7] (9,777/9,815) | 99.6% [99.5-99.7] (9,777/9,815)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "specificity",
+          "percent": 98.9,
+          "numerator": 9707,
+          "denominator": 9815,
+          "confidenceInterval": {
+            "lower": 98.7,
+            "upper": 99.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Specificity (%) | 95.3% [94.9-95.7] (9,354/9,815) | 98.9% [98.7-99.1] (9,707/9,815) | 99.6% [99.5-99.7] (9,777/9,815) | 99.6% [99.5-99.7] (9,777/9,815)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test plus diagnostic PET-CT, counting symptom-led diagnoses without PET-CT as missed",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "specificity",
+          "percent": 99.6,
+          "numerator": 9777,
+          "denominator": 9815,
+          "confidenceInterval": {
+            "lower": 99.5,
+            "upper": 99.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Specificity (%) | 95.3% [94.9-95.7] (9,354/9,815) | 98.9% [98.7-99.1] (9,707/9,815) | 99.6% [99.5-99.7] (9,777/9,815) | 99.6% [99.5-99.7] (9,777/9,815)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test plus any imaging, including imaging ordered for symptoms",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "specificity",
+          "percent": 99.6,
+          "numerator": 9777,
+          "denominator": 9815,
+          "confidenceInterval": {
+            "lower": 99.5,
+            "upper": 99.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Specificity (%) | 95.3% [94.9-95.7] (9,354/9,815) | 98.9% [98.7-99.1] (9,707/9,815) | 99.6% [99.5-99.7] (9,777/9,815) | 99.6% [99.5-99.7] (9,777/9,815)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Initial blood test without confirmation",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 99.3,
+          "numerator": 9354,
+          "denominator": 9421,
+          "confidenceInterval": {
+            "lower": 99.1,
+            "upper": 99.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Negative predictive value (NPV) (%) | 99.3% [99.1-99.4] (9,354/9,421) | 99.3% [99.1-99.4] (9,707/9,777) | 99.1% [99.0-99.3] (9,777/9858) | 99.3% [99.1-99.4] (9,777/9,847)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 99.3,
+          "numerator": 9707,
+          "denominator": 9777,
+          "confidenceInterval": {
+            "lower": 99.1,
+            "upper": 99.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Negative predictive value (NPV) (%) | 99.3% [99.1-99.4] (9,354/9,421) | 99.3% [99.1-99.4] (9,707/9,777) | 99.1% [99.0-99.3] (9,777/9858) | 99.3% [99.1-99.4] (9,777/9,847)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test plus diagnostic PET-CT, counting symptom-led diagnoses without PET-CT as missed",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 99.1,
+          "numerator": 9777,
+          "denominator": 9858,
+          "confidenceInterval": {
+            "lower": 99.0,
+            "upper": 99.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Negative predictive value (NPV) (%) | 99.3% [99.1-99.4] (9,354/9,421) | 99.3% [99.1-99.4] (9,707/9,777) | 99.1% [99.0-99.3] (9,777/9858) | 99.3% [99.1-99.4] (9,777/9,847)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test plus any imaging, including imaging ordered for symptoms",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 99.3,
+          "numerator": 9777,
+          "denominator": 9847,
+          "confidenceInterval": {
+            "lower": 99.1,
+            "upper": 99.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Negative predictive value (NPV) (%) | 99.3% [99.1-99.4] (9,354/9,421) | 99.3% [99.1-99.4] (9,707/9,777) | 99.1% [99.0-99.3] (9,777/9858) | 99.3% [99.1-99.4] (9,777/9,847)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Initial blood test without confirmation",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 30.2,
+          "numerator": 29,
+          "denominator": 96,
+          "confidenceInterval": {
+            "lower": 21.3,
+            "upper": 40.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | All included cancer types | 30.2% [21.3-40.4] (29/96) | 27.1% [18.5-37.1] (26/96) | 15.6% [9.0-24.5] (15/96) | 27.1% [18.5-37.1] (26/96)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 27.1,
+          "numerator": 26,
+          "denominator": 96,
+          "confidenceInterval": {
+            "lower": 18.5,
+            "upper": 37.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | All included cancer types | 30.2% [21.3-40.4] (29/96) | 27.1% [18.5-37.1] (26/96) | 15.6% [9.0-24.5] (15/96) | 27.1% [18.5-37.1] (26/96)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test plus diagnostic PET-CT, counting symptom-led diagnoses without PET-CT as missed",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 15.6,
+          "numerator": 15,
+          "denominator": 96,
+          "confidenceInterval": {
+            "lower": 9.0,
+            "upper": 24.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | All included cancer types | 30.2% [21.3-40.4] (29/96) | 27.1% [18.5-37.1] (26/96) | 15.6% [9.0-24.5] (15/96) | 27.1% [18.5-37.1] (26/96)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test plus any imaging, including imaging ordered for symptoms",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 27.1,
+          "numerator": 26,
+          "denominator": 96,
+          "confidenceInterval": {
+            "lower": 18.5,
+            "upper": 37.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Sensitivity (%) | All included cancer types | 30.2% [21.3-40.4] (29/96) | 27.1% [18.5-37.1] (26/96) | 15.6% [9.0-24.5] (15/96) | 27.1% [18.5-37.1] (26/96)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Initial blood test without confirmation",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 27.5,
+          "numerator": 14,
+          "denominator": 51,
+          "confidenceInterval": {
+            "lower": 15.9,
+            "upper": 41.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Cancer types with recommended standard screening",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Cancer types with recommended SOC screening available | 27.5% [15.9-41.7] (14/51) | 23.5% [12.8-37.5] (12/51) | 15.7% [7.0-28.6] (8/51) | 23.5% [12.8-37.5] (12/51)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 23.5,
+          "numerator": 12,
+          "denominator": 51,
+          "confidenceInterval": {
+            "lower": 12.8,
+            "upper": 37.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Cancer types with recommended standard screening",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Cancer types with recommended SOC screening available | 27.5% [15.9-41.7] (14/51) | 23.5% [12.8-37.5] (12/51) | 15.7% [7.0-28.6] (8/51) | 23.5% [12.8-37.5] (12/51)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test plus diagnostic PET-CT, counting symptom-led diagnoses without PET-CT as missed",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 15.7,
+          "numerator": 8,
+          "denominator": 51,
+          "confidenceInterval": {
+            "lower": 7.0,
+            "upper": 28.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Cancer types with recommended standard screening",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Cancer types with recommended SOC screening available | 27.5% [15.9-41.7] (14/51) | 23.5% [12.8-37.5] (12/51) | 15.7% [7.0-28.6] (8/51) | 23.5% [12.8-37.5] (12/51)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test plus any imaging, including imaging ordered for symptoms",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 23.5,
+          "numerator": 12,
+          "denominator": 51,
+          "confidenceInterval": {
+            "lower": 12.8,
+            "upper": 37.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Cancer types with recommended standard screening",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Cancer types with recommended SOC screening available | 27.5% [15.9-41.7] (14/51) | 23.5% [12.8-37.5] (12/51) | 15.7% [7.0-28.6] (8/51) | 23.5% [12.8-37.5] (12/51)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Initial blood test without confirmation",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 33.3,
+          "numerator": 15,
+          "denominator": 45,
+          "confidenceInterval": {
+            "lower": 20.0,
+            "upper": 49.0,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Cancer types without recommended standard screening",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Cancer types with no recommended SOC screening available | 33.3% [20.0-49.0] (15/45) | 31.1% [18.2-46.6] (14/45) | 15.6% [6.5-29.5] (7/45) | 31.1% [18.2-46.6] (14/45)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 31.1,
+          "numerator": 14,
+          "denominator": 45,
+          "confidenceInterval": {
+            "lower": 18.2,
+            "upper": 46.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Cancer types without recommended standard screening",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Cancer types with no recommended SOC screening available | 33.3% [20.0-49.0] (15/45) | 31.1% [18.2-46.6] (14/45) | 15.6% [6.5-29.5] (7/45) | 31.1% [18.2-46.6] (14/45)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test plus diagnostic PET-CT, counting symptom-led diagnoses without PET-CT as missed",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 15.6,
+          "numerator": 7,
+          "denominator": 45,
+          "confidenceInterval": {
+            "lower": 6.5,
+            "upper": 29.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Cancer types without recommended standard screening",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Cancer types with no recommended SOC screening available | 33.3% [20.0-49.0] (15/45) | 31.1% [18.2-46.6] (14/45) | 15.6% [6.5-29.5] (7/45) | 31.1% [18.2-46.6] (14/45)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Confirmed blood test plus any imaging, including imaging ordered for symptoms",
+      "referenceStandard": "Cancer identified during initial follow-up within a year of enrollment",
+      "population": "Women aged 65 to 75 assessed in DETECT-A, with incomplete follow-up for some participants",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 31.1,
+          "numerator": 14,
+          "denominator": 45,
+          "confidenceInterval": {
+            "lower": 18.2,
+            "upper": 46.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Cancer types without recommended standard screening",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Cancer types with no recommended SOC screening available | 33.3% [20.0-49.0] (15/45) | 31.1% [18.2-46.6] (14/45) | 15.6% [6.5-29.5] (7/45) | 31.1% [18.2-46.6] (14/45)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Brackets indicate 95% confidence interval."
+      }
+    },
+    {
+      "id": "p224-detect-physician-interval",
+      "cohort": "p224-detect-physician",
+      "endpoint": "Time from baseline test to symptom-led diagnostic procedures",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (women who sought care for symptoms before disclosure of the blood test result)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Time from baseline test to symptom-led diagnostic procedures",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Women who sought care for symptoms before disclosure of the blood test result",
+          "summary": {
+            "statistic": "median",
+            "value": 4.3,
+            "spread": {
+              "type": "iqr",
+              "lower": 1.7,
+              "upper": 6.2
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Blood test results",
+        "text": "Diagnostic procedures in these eleven participants occurred at a median of 4.3 months (IQR 1.7 to 6.2 months) after their baseline test",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-review-interval",
+      "cohort": "p224-detect-review",
+      "endpoint": "Time from first blood draw to presentation of results to the review committee",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (results presented to the multidisciplinary review committee)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Time from first blood draw to presentation of results to the review committee",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Results presented to the multidisciplinary review committee",
+          "summary": {
+            "statistic": "mean",
+            "value": 7,
+            "spread": {
+              "type": "iqr",
+              "lower": 5.7,
+              "upper": 8.3
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Blood test results",
+        "text": "Results were presented to the MRC an average of 7.0 months (IQR 5.7 to 8.3) following the first blood draw.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      }
+    },
+    {
+      "id": "p224-detect-regret",
+      "cohort": "p224-detect-respondents",
+      "endpoint": "Felt that joining the study was the wrong decision",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (participants who completed the one-year survey)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "One year after enrollment",
+      "groups": [
+        {
+          "group": "Participants who completed the one-year survey",
+          "denominator": 6874,
+          "percent": 0.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "Only 0.3% of respondents felt that they had made the wrong decision by participating in the study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Study participants",
+        "text": "To date, 12-month follow-up surveys have been completed for 6,874 of 7,366 (93.3%) eligible participants."
+      }
+    },
+    {
+      "id": "p224-detect-return",
+      "cohort": "p224-detect-respondents",
+      "endpoint": "Would decline a similar study in future",
+      "population": "Women aged 65 to 75 in the Geisinger DETECT-A study (participants who completed the one-year survey)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "One year after enrollment",
+      "groups": [
+        {
+          "group": "Participants who completed the one-year survey",
+          "denominator": 6874,
+          "percent": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Feasibility and safety",
+        "text": "only 1.0% of respondents stated they would not join a similar, subsequent study if it were offered to them again",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509949/"
+      },
+      "context": {
+        "location": "Study participants",
+        "text": "To date, 12-month follow-up surveys have been completed for 6,874 of 7,366 (93.3%) eligible participants."
+      }
+    }
+  ],
+  "28057044": [
+    {
+      "id": "p224-tosca-included",
+      "cohort": "p224-tosca-recruited",
+      "endpoint": "Baseline records available at the September 2014 cutoff",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (all recruits)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "All recruits",
+          "numerator": 2093,
+          "denominator": 2223
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "TOSCA recruited a total of 2223 patients from 170 centers in 31 countries"
+      }
+    },
+    {
+      "id": "p224-tosca-pediatric-clinics",
+      "cohort": "p224-tosca-recruited",
+      "endpoint": "Recruited from pediatric or pediatric neurology clinics",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (all recruits)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "All recruits",
+          "denominator": 2223,
+          "percent": 57
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Overall findings",
+        "text": "over half of them (57%) from neuropediatric/pediatric clinics",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "TOSCA recruited a total of 2223 patients from 170 centers in 31 countries"
+      }
+    },
+    {
+      "id": "p224-tosca-inclusion-age",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Age at enrollment",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at enrollment",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "summary": {
+            "statistic": "median",
+            "value": 13,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 71
+            }
+          },
+          "n": 2093
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Overall findings",
+        "text": "Median age at inclusion in TOSCA was 13 years (range, 0–71).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-diagnosis-age",
+      "cohort": "p224-tosca-diagnosis",
+      "endpoint": "Age at diagnosis of tuberous sclerosis",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with a recorded age at diagnosis)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis of tuberous sclerosis",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with a recorded age at diagnosis",
+          "summary": {
+            "statistic": "median",
+            "value": 1,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 69
+            }
+          },
+          "n": 2054
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "Age at diagnosis of TSC,a years, median (range) | 1.0 (0-69)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 1, footnote a",
+        "text": "aData available for 2054 patients"
+      }
+    },
+    {
+      "id": "p224-tosca-children",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Age 18 years or younger at enrollment",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "denominator": 2093,
+          "percent": 63.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Overall findings",
+        "text": "≤18 years, 63.3%; > 18 years, 36.7%",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-prenatal",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Tuberous sclerosis diagnosed before birth",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 124,
+          "denominator": 2093,
+          "percent": 5.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "Patients with prenatal diagnosis, n (%) | 124 (5.9)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-molecular",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Molecular testing performed",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 902,
+          "denominator": 2093,
+          "percent": 43.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "Patients with molecular testing, n (%) | 902 (43.1)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-tsc1",
+      "cohort": "p224-tosca-tested",
+      "endpoint": "TSC1 mutation identified",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants who had molecular testing)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants who had molecular testing",
+          "numerator": 178,
+          "denominator": 902,
+          "percent": 19.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "TSC1 mutation | 178 (19.7)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Patients with molecular testing, n (%) | 902 (43.1)"
+      }
+    },
+    {
+      "id": "p224-tosca-tsc2",
+      "cohort": "p224-tosca-tested",
+      "endpoint": "TSC2 mutation identified",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants who had molecular testing)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants who had molecular testing",
+          "numerator": 571,
+          "denominator": 902,
+          "percent": 63.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "TSC2 mutation | 571 (63.3)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Patients with molecular testing, n (%) | 902 (43.1)"
+      }
+    },
+    {
+      "id": "p224-tosca-none",
+      "cohort": "p224-tosca-tested",
+      "endpoint": "No mutation identified",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants who had molecular testing)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants who had molecular testing",
+          "numerator": 125,
+          "denominator": 902,
+          "percent": 13.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "text": "No mutation identified | 125 (13.9)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Patients with molecular testing, n (%) | 902 (43.1)"
+      }
+    },
+    {
+      "id": "p224-tosca-both",
+      "cohort": "p224-tosca-tested",
+      "endpoint": "Mutations reported in both TSC1 and TSC2",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants who had molecular testing)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants who had molecular testing",
+          "numerator": 5,
+          "denominator": 902
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Overall findings",
+        "text": "Five patients had both TSC1 and TSC2 mutations.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Patients with molecular testing, n (%) | 902 (43.1)"
+      }
+    },
+    {
+      "id": "p224-tosca-sega-ever",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Ever diagnosed with a subependymal giant cell astrocytoma using a definition without size or growth criteria reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 510,
+          "denominator": 2093,
+          "percent": 24.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "SEGA | 510 (24.4)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-tuber",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Cortical tuber reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 1721,
+          "denominator": 2093,
+          "percent": 82.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Cortical tuber | 1721 (82.2)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-sen",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Subependymal nodule reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 1636,
+          "denominator": 2093,
+          "percent": 78.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "SEN | 1636 (78.2)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-migration",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Cerebral white matter radial migration lines reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 429,
+          "denominator": 2093,
+          "percent": 20.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Cerebral white matter radial migration lines | 429 (20.5)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-renal-aml",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Renal angiomyolipoma reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 987,
+          "denominator": 2093,
+          "percent": 47.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Renal angiomyolipoma | 987 (47.2)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-cysts",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Multiple renal cysts reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 477,
+          "denominator": 2093,
+          "percent": 22.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Multiple renal cysts | 477 (22.8)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-polycystic",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Polycystic kidneys reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 73,
+          "denominator": 2093,
+          "percent": 3.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Polycystic kidneys | 73 (3.5)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-function",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Impaired renal function unrelated to angiomyolipoma reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 43,
+          "denominator": 2093,
+          "percent": 2.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Impaired renal function | 43 (2.1)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-cancer",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Renal malignancy reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 24,
+          "denominator": 2093,
+          "percent": 1.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Renal malignancy | 24 (1.1)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-lam-reported",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Lymphangioleiomyomatosis reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 144,
+          "denominator": 2093,
+          "percent": 6.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Lymphangioleiomyomatosis | 144 (6.9)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-rhabdomyoma",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Cardiac rhabdomyoma reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 717,
+          "denominator": 2093,
+          "percent": 34.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Cardiac rhabdomyoma | 717 (34.3)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-macules",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "At least three hypomelanotic macules reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 1399,
+          "denominator": 2093,
+          "percent": 66.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "≥ 3 hypomelanotic macules | 1399 (66.8)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-angiofibroma",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Facial angiofibroma reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 1199,
+          "denominator": 2093,
+          "percent": 57.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Facial angiofibroma | 1199 (57.3)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-shagreen",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Shagreen patch reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 573,
+          "denominator": 2093,
+          "percent": 27.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Shagreen patch | 573 (27.4)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-fibroma",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Ungual or periungual fibromas reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 350,
+          "denominator": 2093,
+          "percent": 16.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Ungual or periungual fibromas | 350 (16.7)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-plaque",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Forehead plaque reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 295,
+          "denominator": 2093,
+          "percent": 14.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Forehead plaque | 295 (14.1)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-confetti",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Confetti lesions reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 179,
+          "denominator": 2093,
+          "percent": 8.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Confetti lesions | 179 (8.6)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-retina",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Retinal hamartoma reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 294,
+          "denominator": 2093,
+          "percent": 14.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Retinal hamartoma | 294 (14.0)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-epilepsy-reported",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Epilepsy reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 1748,
+          "denominator": 2093,
+          "percent": 83.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "text": "Epilepsy | 1748 (83.5)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-sega-age",
+      "cohort": "p224-tosca-sega",
+      "endpoint": "Age at first diagnosis of subependymal giant cell astrocytoma",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants ever diagnosed with a subependymal giant cell astrocytoma under the broad registry definition)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at first diagnosis of subependymal giant cell astrocytoma",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants ever diagnosed with a subependymal giant cell astrocytoma under the broad registry definition",
+          "summary": {
+            "statistic": "median",
+            "value": 8,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 51
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Neurological manifestations",
+        "text": "Median age at SEGA diagnosis was 8 years (range 0–51)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Neurological manifestations",
+        "text": "For TOSCA, a broad definition of SEGA was adopted, based on the presence of a lesion near the foramen of Monro without specific criteria for size or growth."
+      }
+    },
+    {
+      "id": "p224-tosca-sega-present",
+      "cohort": "p224-tosca-sega",
+      "endpoint": "Tumor still present at enrollment",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants ever diagnosed with a subependymal giant cell astrocytoma under the broad registry definition)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants ever diagnosed with a subependymal giant cell astrocytoma under the broad registry definition",
+          "numerator": 422,
+          "denominator": 510,
+          "percent": 82.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Neurological manifestations",
+        "text": "SEGA was present at the time of recruitment in TOSCA in 422 (82.7%) patients.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Neurological manifestations",
+        "text": "A total of 510 (24.4%) patients had ever been diagnosed with SEGA (Table 2)."
+      }
+    },
+    {
+      "id": "p224-tosca-sega-bilateral",
+      "cohort": "p224-tosca-present",
+      "endpoint": "Bilateral tumors",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with a subependymal giant cell astrocytoma present at enrollment)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with a subependymal giant cell astrocytoma present at enrollment",
+          "numerator": 195,
+          "denominator": 422,
+          "percent": 46.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Neurological manifestations",
+        "text": "Of these, 195 (46.2%) were bilateral and 155 (36.7%) showed growth since the previous scan.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Neurological manifestations",
+        "text": "SEGA was present at the time of recruitment in TOSCA in 422 (82.7%) patients."
+      }
+    },
+    {
+      "id": "p224-tosca-sega-growth",
+      "cohort": "p224-tosca-present",
+      "endpoint": "Growth since the previous scan",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with a subependymal giant cell astrocytoma present at enrollment)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with a subependymal giant cell astrocytoma present at enrollment",
+          "numerator": 155,
+          "denominator": 422,
+          "percent": 36.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Neurological manifestations",
+        "text": "Of these, 195 (46.2%) were bilateral and 155 (36.7%) showed growth since the previous scan.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Neurological manifestations",
+        "text": "SEGA was present at the time of recruitment in TOSCA in 422 (82.7%) patients."
+      }
+    },
+    {
+      "id": "p224-tosca-growth-adult",
+      "cohort": "p224-tosca-adult",
+      "endpoint": "Growth recorded after adult diagnosis",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants in the growth analysis with a subependymal giant cell astrocytoma diagnosed after age 18)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants in the growth analysis with a subependymal giant cell astrocytoma diagnosed after age 18",
+          "numerator": 10,
+          "denominator": 93
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Neurological manifestations",
+        "text": "Growth was reported in 10 out of 93 patients with SEGA diagnosed after age 18 years.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Neurological manifestations",
+        "text": "SEGA was diagnosed before age 2 years in 132 (26.4%), before age 18 years in 278 (55.6%), and after age 18 years in 90 (18%) patients."
+      }
+    },
+    {
+      "id": "p224-tosca-scan-interval",
+      "cohort": "p224-tosca-scanned",
+      "endpoint": "Time between scans",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with serial scans for subependymal giant cell astrocytoma)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Time between scans",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with serial scans for subependymal giant cell astrocytoma",
+          "summary": {
+            "statistic": "median",
+            "value": 1,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 22
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Neurological manifestations",
+        "text": "The median time between scans was 1 year (range 0–22).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-sega-asymptomatic",
+      "cohort": "p224-tosca-sega-assessed",
+      "endpoint": "No symptoms at assessment",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants assessed for symptoms of subependymal giant cell astrocytoma)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants assessed for symptoms of subependymal giant cell astrocytoma",
+          "percent": 70.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Neurological manifestations",
+        "text": "The majority (70.9%) of the patients with SEGA were asymptomatic at the time of assessment.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-focal",
+      "cohort": "p224-tosca-epilepsy",
+      "endpoint": "Focal seizures",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with epilepsy)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with epilepsy",
+          "numerator": 1169,
+          "denominator": 1748,
+          "percent": 66.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Neurological manifestations",
+        "text": "The most common seizure type was focal seizures (1169 [66.9%]).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Epilepsy | 1748 (83.5)"
+      }
+    },
+    {
+      "id": "p224-tosca-spasms",
+      "cohort": "p224-tosca-epilepsy",
+      "endpoint": "Infantile spasms",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with epilepsy)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with epilepsy",
+          "numerator": 679,
+          "denominator": 1748,
+          "percent": 38.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Neurological manifestations",
+        "text": "The next most common seizure type reported was infantile spasms (679 [38.8%]).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Epilepsy | 1748 (83.5)"
+      }
+    },
+    {
+      "id": "p224-tosca-focal-age",
+      "cohort": "p224-tosca-focal-seizures",
+      "endpoint": "Age at diagnosis of focal seizures",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with focal seizures)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis of focal seizures",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with focal seizures",
+          "summary": {
+            "statistic": "median",
+            "value": 1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Neurological manifestations",
+        "text": "The median age at diagnosis of focal seizures was 1 year.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-renal-age",
+      "cohort": "p224-tosca-aml",
+      "endpoint": "Age at diagnosis of renal angiomyolipoma",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with renal angiomyolipoma)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis of renal angiomyolipoma",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with renal angiomyolipoma",
+          "summary": {
+            "statistic": "median",
+            "value": 13,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 67
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Renal manifestations",
+        "text": "Renal angiomyolipomas were reported in 987 (47.2%; males, 42.5% and females, 57.5%) patients and diagnosed at a mean age of 17.4 years (median age 13.0 years; range 0–67)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-prior-aml",
+      "cohort": "p224-tosca-aml",
+      "endpoint": "Diagnosed before recruitment",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with renal angiomyolipoma)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with renal angiomyolipoma",
+          "numerator": 946,
+          "denominator": 987,
+          "percent": 95.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Renal manifestations",
+        "text": "The majority of angiomyolipomas (946 patients, 95.8%) recorded at baseline were diagnosed prior to recruitment, most (792 patients, 83.7%) of which were without any signs and symptoms at the time of assessment.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Renal angiomyolipoma | 987 (47.2)"
+      }
+    },
+    {
+      "id": "p224-tosca-silent-aml",
+      "cohort": "p224-tosca-prior",
+      "endpoint": "Without signs or symptoms at assessment",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with renal angiomyolipoma diagnosed before recruitment)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with renal angiomyolipoma diagnosed before recruitment",
+          "numerator": 792,
+          "denominator": 946,
+          "percent": 83.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Renal manifestations",
+        "text": "The majority of angiomyolipomas (946 patients, 95.8%) recorded at baseline were diagnosed prior to recruitment, most (792 patients, 83.7%) of which were without any signs and symptoms at the time of assessment.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-treated-aml",
+      "cohort": "p224-tosca-aml",
+      "endpoint": "Received treatment for renal angiomyolipoma",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with renal angiomyolipoma)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with renal angiomyolipoma",
+          "numerator": 274,
+          "denominator": 987,
+          "percent": 27.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Renal manifestations",
+        "text": "Renal angiomyolipomas were treated in 274 (27.8%) patients.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Renal angiomyolipoma | 987 (47.2)"
+      }
+    },
+    {
+      "id": "p224-tosca-lam-age",
+      "cohort": "p224-tosca-lam",
+      "endpoint": "Age at diagnosis of lymphangioleiomyomatosis",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with lymphangioleiomyomatosis)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis of lymphangioleiomyomatosis",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with lymphangioleiomyomatosis",
+          "summary": {
+            "statistic": "median",
+            "value": 35,
+            "spread": {
+              "type": "range",
+              "lower": 9,
+              "upper": 61
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Pulmonary manifestations",
+        "text": "Mean age at diagnosis was 36.7 years (median age 35.0 years; range 9–61).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-lam-adults",
+      "cohort": "p224-tosca-lam",
+      "endpoint": "Diagnosed after age 18",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with lymphangioleiomyomatosis)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with lymphangioleiomyomatosis",
+          "numerator": 142,
+          "denominator": 144,
+          "percent": 98.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Pulmonary manifestations",
+        "text": "Almost all patients (142 of 144) were diagnosed with LAM when they were > 18 years of age.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Pulmonary manifestations",
+        "text": "Lymphangioleiomyomatosis (LAM) was reported in 144 (6.9%) patients of whom 142 (98.6%) were adults >18 years (Table 2)."
+      }
+    },
+    {
+      "id": "p224-tosca-lam-symptoms",
+      "cohort": "p224-tosca-lam",
+      "endpoint": "Signs or symptoms attributed to lymphangioleiomyomatosis",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with lymphangioleiomyomatosis)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with lymphangioleiomyomatosis",
+          "numerator": 58,
+          "denominator": 144,
+          "percent": 40.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Pulmonary manifestations",
+        "text": "LAM caused signs and/or symptoms in 58 (40.3%) patients.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Lymphangioleiomyomatosis | 144 (6.9)"
+      }
+    },
+    {
+      "id": "p224-tosca-cardiac-age",
+      "cohort": "p224-tosca-cardiac",
+      "endpoint": "Age at diagnosis of cardiac rhabdomyoma",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with cardiac rhabdomyoma)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis of cardiac rhabdomyoma",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with cardiac rhabdomyoma",
+          "summary": {
+            "statistic": "mean",
+            "value": 3.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Cardiovascular manifestations",
+        "text": "Cardiac rhabdomyomas, which were the most frequent cardiovascular manifestations found in 717 (34.3%) patients (Table 2). These were diagnosed at a mean age of 3.1 years.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-cardiac-present",
+      "cohort": "p224-tosca-cardiac",
+      "endpoint": "Still present at assessment",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with cardiac rhabdomyoma)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with cardiac rhabdomyoma",
+          "numerator": 483,
+          "denominator": 717,
+          "percent": 67.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Cardiovascular manifestations",
+        "text": "Cardiac rhabdomyomas reported earlier and were still present in 483 (67.4%) patients at the time of assessment, resolved spontaneously in 208 (29%) patients, and resolved after treatment in 24 (3.3%) patients.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Cardiac rhabdomyoma | 717 (34.3)"
+      }
+    },
+    {
+      "id": "p224-tosca-cardiac-spontaneous",
+      "cohort": "p224-tosca-cardiac",
+      "endpoint": "Resolved spontaneously",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with cardiac rhabdomyoma)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with cardiac rhabdomyoma",
+          "numerator": 208,
+          "denominator": 717,
+          "percent": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Cardiovascular manifestations",
+        "text": "Cardiac rhabdomyomas reported earlier and were still present in 483 (67.4%) patients at the time of assessment, resolved spontaneously in 208 (29%) patients, and resolved after treatment in 24 (3.3%) patients.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Cardiac rhabdomyoma | 717 (34.3)"
+      }
+    },
+    {
+      "id": "p224-tosca-cardiac-treated",
+      "cohort": "p224-tosca-cardiac",
+      "endpoint": "Resolved after treatment",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with cardiac rhabdomyoma)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with cardiac rhabdomyoma",
+          "numerator": 24,
+          "denominator": 717,
+          "percent": 3.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Cardiovascular manifestations",
+        "text": "Cardiac rhabdomyomas reported earlier and were still present in 483 (67.4%) patients at the time of assessment, resolved spontaneously in 208 (29%) patients, and resolved after treatment in 24 (3.3%) patients.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Cardiac rhabdomyoma | 717 (34.3)"
+      }
+    },
+    {
+      "id": "p224-tosca-iq-measured",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "IQ test results available",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 822,
+          "denominator": 2093
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "TSC-associated neuropsychiatric disorders (TAND)",
+        "text": "Of the 822 (39.2%) patients who had been evaluated using intelligent quotient (IQ)-type tests, 451 (54.9%) patients had mild to profound intellectual disability.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-disability",
+      "cohort": "p224-tosca-iq",
+      "endpoint": "Mild to profound intellectual disability",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with IQ test results)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with IQ test results",
+          "numerator": 451,
+          "denominator": 822,
+          "percent": 54.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "TSC-associated neuropsychiatric disorders (TAND)",
+        "text": "Of the 822 (39.2%) patients who had been evaluated using intelligent quotient (IQ)-type tests, 451 (54.9%) patients had mild to profound intellectual disability.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-asd-missing",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Missing information on autism spectrum disorder",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 687,
+          "denominator": 2093,
+          "percent": 32.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "ASD | 291 (20.7) | 1406 (67.1) | 687 (32.8)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-asd-reported",
+      "cohort": "p224-tosca-asd-known",
+      "endpoint": "Autism spectrum disorder reported among those with available data",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with data on autism spectrum disorder)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with data on autism spectrum disorder",
+          "numerator": 291,
+          "denominator": 1406,
+          "percent": 20.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "ASD | 291 (20.7) | 1406 (67.1) | 687 (32.8)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "TAND features | Patients with manifestation, n/patients with available data (%) | Patients with available data, n/2093 (%) | Missing data, n/2093 (%)"
+      }
+    },
+    {
+      "id": "p224-tosca-adhd-missing",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Missing information on attention deficit hyperactivity disorder",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 764,
+          "denominator": 2093,
+          "percent": 36.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "ADHD | 260 (19.6) | 1329 (63.4) | 764 (36.5)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-adhd-reported",
+      "cohort": "p224-tosca-adhd-known",
+      "endpoint": "Attention deficit hyperactivity disorder reported among those with available data",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with data on attention deficit hyperactivity disorder)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with data on attention deficit hyperactivity disorder",
+          "numerator": 260,
+          "denominator": 1329,
+          "percent": 19.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "ADHD | 260 (19.6) | 1329 (63.4) | 764 (36.5)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "TAND features | Patients with manifestation, n/patients with available data (%) | Patients with available data, n/2093 (%) | Missing data, n/2093 (%)"
+      }
+    },
+    {
+      "id": "p224-tosca-anxiety-missing",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Missing information on anxiety disorder",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 799,
+          "denominator": 2093,
+          "percent": 38.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Anxiety | 118 (9.1) | 1294 (61.8) | 799 (38.2)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-anxiety-reported",
+      "cohort": "p224-tosca-anxiety-known",
+      "endpoint": "Anxiety disorder reported among those with available data",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with data on anxiety disorder)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with data on anxiety disorder",
+          "numerator": 118,
+          "denominator": 1294,
+          "percent": 9.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Anxiety | 118 (9.1) | 1294 (61.8) | 799 (38.2)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "TAND features | Patients with manifestation, n/patients with available data (%) | Patients with available data, n/2093 (%) | Missing data, n/2093 (%)"
+      }
+    },
+    {
+      "id": "p224-tosca-depression-missing",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Missing information on depressive disorder",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 792,
+          "denominator": 2093,
+          "percent": 37.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Depression | 80 (6.1) | 1301 (62.1) | 792 (37.8)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-depression-reported",
+      "cohort": "p224-tosca-depression-known",
+      "endpoint": "Depressive disorder reported among those with available data",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with data on depressive disorder)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with data on depressive disorder",
+          "numerator": 80,
+          "denominator": 1301,
+          "percent": 6.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Depression | 80 (6.1) | 1301 (62.1) | 792 (37.8)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "TAND features | Patients with manifestation, n/patients with available data (%) | Patients with available data, n/2093 (%) | Missing data, n/2093 (%)"
+      }
+    },
+    {
+      "id": "p224-tosca-school-missing",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Missing information on academic difficulties",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 914,
+          "denominator": 2093,
+          "percent": 43.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Patients ever had difficulties in academic performance | 682 (57.8) | 1179 (56.3) | 914 (43.7)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-school-reported",
+      "cohort": "p224-tosca-school-known",
+      "endpoint": "Academic difficulties reported among those with available data",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with data on academic difficulties)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with data on academic difficulties",
+          "numerator": 682,
+          "denominator": 1179,
+          "percent": 57.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Patients ever had difficulties in academic performance | 682 (57.8) | 1179 (56.3) | 914 (43.7)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "TAND features | Patients with manifestation, n/patients with available data (%) | Patients with available data, n/2093 (%) | Missing data, n/2093 (%)"
+      }
+    },
+    {
+      "id": "p224-tosca-skills-missing",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Missing information on assessment of neuropsychological skills",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 823,
+          "denominator": 2093,
+          "percent": 39.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Patients ever had any neuropsychological skill assessed | 510 (40.1) | 1270 (60.6) | 823 (39.3)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-skills-reported",
+      "cohort": "p224-tosca-skills-known",
+      "endpoint": "Assessment of neuropsychological skills reported among those with available data",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with data on assessment of neuropsychological skills)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with data on assessment of neuropsychological skills",
+          "numerator": 510,
+          "denominator": 1270,
+          "percent": 40.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Patients ever had any neuropsychological skill assessed | 510 (40.1) | 1270 (60.6) | 823 (39.3)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "TAND features | Patients with manifestation, n/patients with available data (%) | Patients with available data, n/2093 (%) | Missing data, n/2093 (%)"
+      }
+    },
+    {
+      "id": "p224-tosca-overactivity-missing",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Missing information on overactivity",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 560,
+          "denominator": 2093,
+          "percent": 26.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Overactivity | 317 (20.7) | 1533 (73.2) | 560 (26.8)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-overactivity-reported",
+      "cohort": "p224-tosca-overactivity-known",
+      "endpoint": "Overactivity reported among those with available data",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with data on overactivity)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with data on overactivity",
+          "numerator": 317,
+          "denominator": 1533,
+          "percent": 20.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Overactivity | 317 (20.7) | 1533 (73.2) | 560 (26.8)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "TAND features | Patients with manifestation, n/patients with available data (%) | Patients with available data, n/2093 (%) | Missing data, n/2093 (%)"
+      }
+    },
+    {
+      "id": "p224-tosca-sleep-missing",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Missing information on sleep difficulties",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 553,
+          "denominator": 2093,
+          "percent": 26.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Sleep difficulties | 301 (19.5) | 1540 (73.6) | 553 (26.4)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-sleep-reported",
+      "cohort": "p224-tosca-sleep-known",
+      "endpoint": "Sleep difficulties reported among those with available data",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with data on sleep difficulties)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with data on sleep difficulties",
+          "numerator": 301,
+          "denominator": 1540,
+          "percent": 19.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Sleep difficulties | 301 (19.5) | 1540 (73.6) | 553 (26.4)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "TAND features | Patients with manifestation, n/patients with available data (%) | Patients with available data, n/2093 (%) | Missing data, n/2093 (%)"
+      }
+    },
+    {
+      "id": "p224-tosca-impulsive-missing",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Missing information on impulsivity",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 560,
+          "denominator": 2093,
+          "percent": 26.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Impulsivity | 297 (19.4) | 1533 (73.2) | 560 (26.8)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-impulsive-reported",
+      "cohort": "p224-tosca-impulsive-known",
+      "endpoint": "Impulsivity reported among those with available data",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with data on impulsivity)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with data on impulsivity",
+          "numerator": 297,
+          "denominator": 1533,
+          "percent": 19.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Impulsivity | 297 (19.4) | 1533 (73.2) | 560 (26.8)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "TAND features | Patients with manifestation, n/patients with available data (%) | Patients with available data, n/2093 (%) | Missing data, n/2093 (%)"
+      }
+    },
+    {
+      "id": "p224-tosca-school-assessed",
+      "cohort": "p224-tosca-academic",
+      "endpoint": "Assessed for academic difficulties",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with reported academic difficulties)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with reported academic difficulties",
+          "numerator": 332,
+          "denominator": 682,
+          "percent": 48.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Patients assessed for academic difficulties | 332 (48.6% of those with reported difficulties) | 332 (15.9) | NA",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Patients ever had difficulties in academic performance | 682 (57.8) | 1179 (56.3) | 914 (43.7)"
+      }
+    },
+    {
+      "id": "p224-tosca-low-performance",
+      "cohort": "p224-tosca-assessed",
+      "endpoint": "Performance below the fifth percentile",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants who had neuropsychological skills assessed)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants who had neuropsychological skills assessed",
+          "numerator": 281,
+          "denominator": 510,
+          "percent": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "TSC-associated neuropsychiatric disorders (TAND)",
+        "text": "Neuropsychological skills were assessed in 510 patients of whom 281 (55%) patients had performance < 5th percentile.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-asd-age",
+      "cohort": "p224-tosca-asd-diagnosed",
+      "endpoint": "Age at diagnosis of autism spectrum disorder",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with a recorded diagnosis of autism spectrum disorder)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis of autism spectrum disorder",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with a recorded diagnosis of autism spectrum disorder",
+          "summary": {
+            "statistic": "median",
+            "value": 5,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 38
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "TSC-associated neuropsychiatric disorders (TAND)",
+        "text": "The mean (median [range]) age at diagnosis of neuropsychiatric disorders were — ASD, 7.6 (5 [0–38]); ADHD, 7.7 (6 [0–38]); anxiety, 17.8 (15 [0–50]); depression, 24.4 (21 [3–49]) years (Additional file 1).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-adhd-age",
+      "cohort": "p224-tosca-adhd-diagnosed",
+      "endpoint": "Age at diagnosis of attention deficit hyperactivity disorder",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with a recorded diagnosis of attention deficit hyperactivity disorder)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis of attention deficit hyperactivity disorder",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with a recorded diagnosis of attention deficit hyperactivity disorder",
+          "summary": {
+            "statistic": "median",
+            "value": 6,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 38
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "TSC-associated neuropsychiatric disorders (TAND)",
+        "text": "The mean (median [range]) age at diagnosis of neuropsychiatric disorders were — ASD, 7.6 (5 [0–38]); ADHD, 7.7 (6 [0–38]); anxiety, 17.8 (15 [0–50]); depression, 24.4 (21 [3–49]) years (Additional file 1).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-anxiety-age",
+      "cohort": "p224-tosca-anxiety-diagnosed",
+      "endpoint": "Age at diagnosis of anxiety disorder",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with a recorded diagnosis of anxiety disorder)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis of anxiety disorder",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with a recorded diagnosis of anxiety disorder",
+          "summary": {
+            "statistic": "median",
+            "value": 15,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 50
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "TSC-associated neuropsychiatric disorders (TAND)",
+        "text": "The mean (median [range]) age at diagnosis of neuropsychiatric disorders were — ASD, 7.6 (5 [0–38]); ADHD, 7.7 (6 [0–38]); anxiety, 17.8 (15 [0–50]); depression, 24.4 (21 [3–49]) years (Additional file 1).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-depression-age",
+      "cohort": "p224-tosca-depression-diagnosed",
+      "endpoint": "Age at diagnosis of depressive disorder",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with a recorded diagnosis of depressive disorder)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis of depressive disorder",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with a recorded diagnosis of depressive disorder",
+          "summary": {
+            "statistic": "median",
+            "value": 21,
+            "spread": {
+              "type": "range",
+              "lower": 3,
+              "upper": 49
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "TSC-associated neuropsychiatric disorders (TAND)",
+        "text": "The mean (median [range]) age at diagnosis of neuropsychiatric disorders were — ASD, 7.6 (5 [0–38]); ADHD, 7.7 (6 [0–38]); anxiety, 17.8 (15 [0–50]); depression, 24.4 (21 [3–49]) years (Additional file 1).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-sega-before-two",
+      "cohort": "p224-tosca-age-report",
+      "endpoint": "Subependymal giant cell astrocytoma diagnosed before age two",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants in the registry report of age at diagnosis of subependymal giant cell astrocytoma)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants in the registry report of age at diagnosis of subependymal giant cell astrocytoma",
+          "numerator": 132,
+          "percent": 26.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Neurological manifestations",
+        "text": "SEGA was diagnosed before age 2 years in 132 (26.4%), before age 18 years in 278 (55.6%), and after age 18 years in 90 (18%) patients.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Neurological manifestations",
+        "text": "For TOSCA, a broad definition of SEGA was adopted, based on the presence of a lesion near the foramen of Monro without specific criteria for size or growth."
+      }
+    },
+    {
+      "id": "p224-tosca-sega-adult-diagnosis",
+      "cohort": "p224-tosca-age-report",
+      "endpoint": "Subependymal giant cell astrocytoma diagnosed after age eighteen",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants in the registry report of age at diagnosis of subependymal giant cell astrocytoma)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants in the registry report of age at diagnosis of subependymal giant cell astrocytoma",
+          "numerator": 90,
+          "percent": 18
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Neurological manifestations",
+        "text": "SEGA was diagnosed before age 2 years in 132 (26.4%), before age 18 years in 278 (55.6%), and after age 18 years in 90 (18%) patients.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Neurological manifestations",
+        "text": "For TOSCA, a broad definition of SEGA was adopted, based on the presence of a lesion near the foramen of Monro without specific criteria for size or growth."
+      }
+    },
+    {
+      "id": "p224-tosca-retinal-age",
+      "cohort": "p224-tosca-retinal-diagnosis",
+      "endpoint": "Age at diagnosis of retinal hamartoma",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with retinal hamartoma)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis of retinal hamartoma",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with retinal hamartoma",
+          "summary": {
+            "statistic": "median",
+            "value": 5,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 50
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Ophthalmological manifestations",
+        "text": "Retinal hamartomas, the most frequent ophthalmological manifestation, were reported in 294 (14%) patients, and diagnosed at a mean age of 8.3 years (median age 5.0 years; range 0–50).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-skin-age",
+      "cohort": "p224-tosca-skin-diagnosis",
+      "endpoint": "Age at onset of facial angiofibroma",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with facial angiofibroma)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at onset of facial angiofibroma",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with facial angiofibroma",
+          "summary": {
+            "statistic": "median",
+            "value": 6,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 67
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Dermatological and dental manifestations",
+        "text": "The median age at onset of facial angiofibroma was 6.0 years (range 0–67).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-liver-age",
+      "cohort": "p224-tosca-liver-diagnosis",
+      "endpoint": "Age at diagnosis of liver hamartoma",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with liver hamartoma)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis of liver hamartoma",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Participants with liver hamartoma",
+          "summary": {
+            "statistic": "median",
+            "value": 22,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 61
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Other manifestations",
+        "text": "Liver hamartomas were reported in 190 (9.1%) patients, with a higher frequency in female patients (73.7% of those with liver hamartomas), and diagnosed at a mean age of 23.3 years (median age 22 years; range 0–61).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      }
+    },
+    {
+      "id": "p224-tosca-liver-hamartoma",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Liver hamartoma reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 190,
+          "denominator": 2093,
+          "percent": 9.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Other manifestations",
+        "text": "Liver hamartomas were reported in 190 (9.1%) patients, with a higher frequency in female patients (73.7% of those with liver hamartomas), and diagnosed at a mean age of 23.3 years (median age 22 years; range 0–61).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    },
+    {
+      "id": "p224-tosca-pnet",
+      "cohort": "p224-tosca-baseline",
+      "endpoint": "Pancreatic neuroendocrine tumor reported at baseline",
+      "population": "People with tuberous sclerosis in the TOSCA specialist clinic registry (participants with baseline data at the cutoff)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "At registry baseline",
+      "groups": [
+        {
+          "group": "Participants with baseline data at the cutoff",
+          "numerator": 5,
+          "denominator": 2093
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Other manifestations",
+        "text": "spleen angiomyolipoma in 5 patients, pancreatic neuroendocrine tumor in 5 patients, and hemihypertrophy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217262/"
+      },
+      "context": {
+        "location": "Overall findings",
+        "text": "At the cut-off date September 30, 2014, complete baseline data from 2093 patients (1009 male and 1084 female) were available."
+      }
+    }
+  ]
+}

@@ -17,6 +17,12 @@ describe("controlled toxicity terms", () => {
     ["severe hypersensitivity", "severe-hypersensitivity"], ["severe hypersensitivity reaction", "severe-hypersensitivity"],
     ["hypersensitivity reaction", "hypersensitivity"],
     ["gastrointestinal perforation", "gastrointestinal-perforation"], ["GI perforation", "gastrointestinal-perforation"],
+    ["Stevens-Johnson syndrome", "sjs"], ["Stevens–Johnson syndrome", "sjs"], ["SJS", "sjs"],
+    ["Stevens Johnson syndrome (SJS)", "sjs"], ["SJS/TEN", "sjs-ten"], ["SJS/TEN overlap", "sjs-ten"],
+    ["toxic epidermal necrolysis", "ten"], ["Toxic epidermal necrolysis (TEN)", "ten"], ["TEN", "ten"],
+    ["progressive multifocal leukoencephalopathy", "pml"], ["Progressive multifocal leukoencephalopathy (PML)", "pml"],
+    ["PML", "pml"], ["severe rash", "rash"], ["skin rash", "rash"],
+    ["severe cutaneous reaction", "cutaneous-reaction"], ["severe cutaneous adverse reaction", "cutaneous-reaction"],
   ])("retains the original term for %s", (toxicity, canonicalTerm) => {
     const source = { toxicity, grade: 4, resolved: true };
     expect(normalizeToxicity(source)).toMatchObject({ ...source, canonicalTerm, rawTerm: toxicity });
@@ -30,9 +36,11 @@ describe("controlled toxicity terms", () => {
   });
 
   it.each(["no pneumonitis", "radiation-pneumonitis", "pneumonia", "optic-neuropathy", "rash", "wild",
-    "no drug-induced ILD", "no anaphylaxis", "possible severe hypersensitivity", "no GI perforation", "ear drum perforation"])(
+    "no drug-induced ILD", "no anaphylaxis", "possible severe hypersensitivity", "no GI perforation", "ear drum perforation",
+    "no SJS", "possible Stevens-Johnson syndrome", "tenderness", "no TEN", "PML-RARA", "PML ruled out", "leukoencephalopathy"])(
     "does not match fragments of %s", toxicity => {
-      expect(["ild", "neuropathy", "anaphylaxis", "severe-hypersensitivity", "hypersensitivity", "gastrointestinal-perforation"])
+      expect(["ild", "neuropathy", "anaphylaxis", "severe-hypersensitivity", "hypersensitivity", "gastrointestinal-perforation",
+        "sjs", "ten", "sjs-ten", "pml"])
         .not.toContain(normalizeToxicity({ toxicity, grade: 3 }).canonicalTerm);
     },
   );

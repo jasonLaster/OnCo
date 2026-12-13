@@ -739,8 +739,15 @@ export type ClinicalFlag = {
 
 const HERCEPTIN_BASIS = "Herceptin US prescribing information, sections 7 and 8.3 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=492dbdb2-077e-4064-bff3-372d6af0a7a2).";
 
-const toxicityDrugs = [...CHECKPOINT_INHIBITORS, ...ILD_HIGH_RISK_ADCS, "paclitaxel", ...DRUG_CLASSES.platinum, "bevacizumab"];
+const toxicityDrugs = [
+  ...CHECKPOINT_INHIBITORS, ...ILD_HIGH_RISK_ADCS, "paclitaxel", ...DRUG_CLASSES.platinum, "bevacizumab",
+  "enfortumab-vedotin", "rituximab", "thalidomide",
+];
 const normalizeEvent = (event: EventOf<"toxicity">) => normalizeToxicity(event, toxicityDrugs);
+const sjsTen = new Set(["sjs", "ten", "sjs-ten"]);
+const cutaneousReactions = new Set([
+  ...sjsTen, "rash", "exfoliative-rash", "exfoliative-dermatitis", "skin-exfoliation", "bullous-rash", "cutaneous-reaction",
+]);
 const adcIld = new Map([
   ["trastuzumab-deruxtecan", { atom: "priorTdxdIldGrade", label: "ENHERTU", setId: "7e67e73e-ddf4-4e4d-8b50-09d7514910b6" }],
   ["datopotamab-deruxtecan", { atom: "priorDatoDxdIldGrade", label: "DATROWAY", setId: "2950227c-6230-4ca4-a135-46e44d9424a0" }],
@@ -754,8 +761,16 @@ function projectToxicities(
 ): ClinicalFlag[] {
   const flags: ClinicalFlag[] = [];
   const peak = (key: string, grade: number) => { atoms[key] = Math.max(Number(atoms[key] ?? 0), grade); };
+  // PML is a current condition regardless of cause. On the latest clinical date, a simultaneous
+  // resolved entry cannot cancel an active report without an explicit correction.
+  const pml = history.filter(e => e.canonicalTerm === "pml");
+  if (pml.some(e => e.effectiveAt === pml.at(-1)?.effectiveAt && e.grade > 0 && !e.resolved)) atoms.activePml = "present";
   for (const e of history) {
     const { canonicalTerm, canonicalDrug, grade } = e;
+    if (grade > 0 && canonicalDrug === "enfortumab-vedotin" && sjsTen.has(canonicalTerm))
+      peak("priorEnfortumabSjsGrade", grade);
+    if (grade > 0 && canonicalDrug === "thalidomide" && cutaneousReactions.has(canonicalTerm))
+      peak("priorThalidomideRashGrade", grade);
     // Both contraindications name a history of hypersensitivity. A rash alone does not establish it.
     // The attributed drug stays on the flag even when the label concerns another platinum.
     if (grade > 0 && canonicalDrug && ["anaphylaxis", "severe-hypersensitivity", "hypersensitivity"].includes(canonicalTerm) &&
@@ -1124,6 +1139,11 @@ function project(h: History, q: Query, heads: CareEvent[]) {
       if (childPughMetric(e.metric)) continue;
       if (Object.hasOwn(observationDimensions, e.metric)) delete patient[observationDimensions[e.metric]];
       if (!e.stale || e.carriedForward) applyObservation(e, patient, atoms);
+    }
+    // Preserve the disagreement for drug-specific checks without claiming either QTc as definitive.
+    if (conflictingObservations.some(c => c.metric === "qtc")) {
+      delete patient.baselineQtc;
+      atoms.qtcConflict = "conflict";
     }
     const conflicts: ProjectionConflict[] = [];
     projectChildPugh(childScores, childFacts, hepaticFacts, patient, atoms, conflicts);

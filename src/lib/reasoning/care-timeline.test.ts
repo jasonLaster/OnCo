@@ -1116,6 +1116,89 @@ describe("attributed rechallenge holds and disputed medicine status (v15 B01–B
   });
 });
 
+describe("skin reaction history, active PML and simultaneous QTc reports (v16 B01–B04)", () => {
+  const base = { cancer: "breast-cancer" };
+  const tox = (id: string, drugId: string, toxicity: string, grade: number, resolved = true) =>
+    ({ ...day(id), kind: "toxicity" as const, drugId, toxicity, grade, resolved });
+
+  it.each([
+    ["enfortumab-vedotin", "Stevens-Johnson syndrome", 3, true, "priorEnfortumabSjsGrade", 3],
+    ["rituximab", "progressive multifocal leukoencephalopathy", 4, false, "activePml", "present"],
+    ["thalidomide", "rash", 4, true, "priorThalidomideRashGrade", 4],
+  ] as const)("projects %s toxicity only while clinically visible, known and uncorrected", (drug, term, grade, resolved, atom, value) => {
+    const event = { ...tox("tox", drug, term, grade, resolved), ...day("tox", "2025-01-10", "2025-01-12") };
+    const events = [event, { ...event, id: "fix", knownAt: "2025-01-14", supersedesEventId: "tox", grade: 0 }];
+    const read = (asOfKnown: string, asOfClinical = feb.asOfClinical) =>
+      projectCareState(events, { asOfClinical, asOfKnown }).toPatientInput(base);
+    expect(read("2025-01-11").atoms[atom]).toBeUndefined();
+    expect(read("2025-01-12", "2025-01-09").atoms[atom]).toBeUndefined();
+    const visible = read("2025-01-12");
+    expect(visible.atoms[atom]).toBe(value);
+    expect(visible.timeline.toxicityHistory).toMatchObject([{ ...event, rawTerm: term, canonicalDrug: drug }]);
+    expect(read("2025-01-14").atoms[atom]).toBeUndefined();
+  });
+
+  it.each(["exfoliative dermatitis", "exfoliative rash", "severe cutaneous reaction", "rash"])(
+    "keeps peak attributed grades after recovery from TEN and %s", term => {
+      const events: CareEvent[] = [
+        { ...day("ten"), kind: "toxicity", causality: "Enfortumab-vedotin", toxicity: "TEN", grade: 4, resolved: true },
+        { ...day("skin"), kind: "toxicity", causality: "Thalidomide", toxicity: term, grade: 4, resolved: true },
+        { ...tox("sjs", "enfortumab-vedotin", "SJS", 3), ...day("sjs", feb.asOfClinical) },
+        { ...tox("mild", "thalidomide", "rash", 1), ...day("mild", feb.asOfClinical) },
+      ];
+      expect(projectCareState(events.reverse(), feb).toPatientInput(base).atoms).toEqual({
+        priorEnfortumabSjsGrade: 4, priorThalidomideRashGrade: 4,
+      });
+    },
+  );
+
+  it("keeps mild rash distinct from SJS and does not infer drug attribution from a course", () => {
+    const events: CareEvent[] = [
+      { ...day("start"), kind: "treatment-start", drugs: ["enfortumab-vedotin", "thalidomide"] },
+      { ...day("unknown"), kind: "toxicity", toxicity: "TEN", grade: 4 },
+      { ...day("possible"), kind: "toxicity", toxicity: "rash", grade: 4, causality: "possibly thalidomide" },
+      tox("other", "paclitaxel", "SJS", 4), tox("mild", "enfortumab-vedotin", "rash", 1),
+      tox("rash", "thalidomide", "rash", 1), tox("past", "rituximab", "PML", 4),
+    ];
+    const input = projectCareState(events, jan).toPatientInput(base);
+    expect(input.atoms).toEqual({ priorThalidomideRashGrade: 1 });
+    expect(input.safetyHolds).toEqual([]);
+  });
+
+  it("tracks active PML across drugs until a later resolution becomes known", () => {
+    const events = [
+      tox("active", "obinutuzumab", "PML", 3, false), tox("past", "rituximab", "PML", 4),
+      { ...tox("resolved", "obinutuzumab", "PML", 3), ...day("resolved", "2025-01-10", "2025-01-12") },
+    ];
+    expect(projectCareState(events, { ...feb, asOfKnown: "2025-01-11" }).toPatientInput(base).atoms.activePml).toBe("present");
+    expect(projectCareState(events, feb).toPatientInput(base).atoms.activePml).toBeUndefined();
+  });
+
+  const qtc = (id: string, value: number) => ({ ...day(id), kind: "observation" as const, metric: "qtc", unit: "ms", value });
+  it.each([["a", "z"], ["z", "a"]])("preserves the QTc conflict for %s=510 and %s=430 in either order", (high, low) => {
+    const a = qtc(high, 510), b = qtc(low, 430);
+    for (const events of [[a, b], [b, a]]) {
+      const state = projectCareState(events, jan);
+      expect(state.conflictingObservations).toEqual([{ metric: "qtc", effectiveAt: jan.asOfClinical, eventIds: ["a", "z"] }]);
+      expect(state.latestObservations.qtc).toBeUndefined();
+      const input = state.toPatientInput({ ...base, baselineQtc: ["qtc-480-or-below"] });
+      expect(input.atoms).toEqual({ qtcConflict: "conflict" });
+      expect(input.patient.baselineQtc).toBeUndefined();
+    }
+  });
+
+  it("clears the QTc conflict on correction or repeat and accepts matching reports", () => {
+    const high = qtc("a", 510), low = qtc("z", 430);
+    const correction = { ...low, supersedesEventId: high.id, knownAt: "2025-01-02" };
+    expect(projectCareState([correction, high], jan).toPatientInput(base).atoms).toEqual({ qtcMs: 510 });
+    for (const events of [[correction, high], [low, qtc("same", 430)], [high, low, { ...low, ...day("repeat", "2025-01-02") }]]) {
+      const state = projectCareState(events, { asOfClinical: "2025-01-02" });
+      expect(state.conflictingObservations).toEqual([]);
+      expect(state.toPatientInput(base).atoms).toEqual({ qtcMs: 430 });
+    }
+  });
+});
+
 describe("Child-Pugh scores, classifications and discrepancies (v14 B04)", () => {
   const score = (value: number, categorical?: string, metric = "childPugh") =>
     ({ ...day("score"), kind: "observation" as const, metric, value, unit: "points", categorical });

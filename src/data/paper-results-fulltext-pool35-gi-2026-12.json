@@ -1,0 +1,2654 @@
+{
+ "40592848": [
+  {
+   "id": "p35-liv-orr",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "percent": 17.2,
+     "denominator": 29,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.8,
+      "upper": 35.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "Among the 29 enrolled patients, the investigator determined confirmed ORR of 17.2% (95% CI 5.8%-35.8%), included 1 complete response (CR) and 4 partial responses (PR) (Fig. 1a)."
+   },
+   "context": {
+    "location": "Methods, Study design and endpoints",
+    "text": "The primary endpoint was the confirmed objective response rate (ORR) per Response Evaluation Criteria in Solid Tumors (RECIST) 1.1 of all evaluable patients receiving at least one dose of domvanalimab and zimberelimab. ORR was defined as number of patients with a complete response (CR) or partial response (PR) that was confirmed on imaging greater than or equal to 4 weeks after initial response."
+   },
+   "analysis": "primary",
+   "reader": "local"
+  },
+  {
+   "id": "p35-liv-cr",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "Best response during treatment",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "numerator": 1,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "Among the 29 enrolled patients, the investigator determined confirmed ORR of 17.2% (95% CI 5.8%-35.8%), included 1 complete response (CR) and 4 partial responses (PR) (Fig. 1a)."
+   },
+   "context": {
+    "location": "Methods, Study design and endpoints",
+    "text": "The primary endpoint was the confirmed objective response rate (ORR) per Response Evaluation Criteria in Solid Tumors (RECIST) 1.1 of all evaluable patients receiving at least one dose of domvanalimab and zimberelimab. ORR was defined as number of patients with a complete response (CR) or partial response (PR) that was confirmed on imaging greater than or equal to 4 weeks after initial response."
+   },
+   "reader": "local"
+  },
+  {
+   "id": "p35-liv-pr",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Partial response",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "Best response during treatment",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "numerator": 4,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "Among the 29 enrolled patients, the investigator determined confirmed ORR of 17.2% (95% CI 5.8%-35.8%), included 1 complete response (CR) and 4 partial responses (PR) (Fig. 1a)."
+   },
+   "context": {
+    "location": "Methods, Study design and endpoints",
+    "text": "The primary endpoint was the confirmed objective response rate (ORR) per Response Evaluation Criteria in Solid Tumors (RECIST) 1.1 of all evaluable patients receiving at least one dose of domvanalimab and zimberelimab. ORR was defined as number of patients with a complete response (CR) or partial response (PR) that was confirmed on imaging greater than or equal to 4 weeks after initial response."
+   },
+   "reader": "local"
+  },
+  {
+   "id": "p35-liv-pfs",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "median": 4.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.1,
+      "upper": 4.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "The 6-month PFS rate was 40.4% (95% CI, 21.6–58.5%) and the median PFS was 4.4 months (95% CI, 4.1–4.6 months) (Fig. 1b)."
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "PFS was estimated using the Kaplan-Meier method. 95% confidence intervals for the median PFS and 6-month PFS rate were calculated using the Greenwood method. Descriptive analyses were used to describe treatment-related adverse events."
+   },
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "estimator": "kaplan-meier"
+  },
+  {
+   "id": "p35-liv-pfs-six",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "percent": 40.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21.6,
+      "upper": 58.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "The 6-month PFS rate was 40.4% (95% CI, 21.6–58.5%) and the median PFS was 4.4 months (95% CI, 4.1–4.6 months) (Fig. 1b)."
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "PFS was estimated using the Kaplan-Meier method. 95% confidence intervals for the median PFS and 6-month PFS rate were calculated using the Greenwood method. Descriptive analyses were used to describe treatment-related adverse events."
+   },
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "p35-liv-any",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment-emergent adverse events of any cause",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "percent": 86.2,
+     "numerator": 25,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "Among the 29 enrolled patients, treatment-emergent adverse events of any cause were observed in 25 patients (86.2%) and serious adverse events (SAEs) of any cause were observed in 15 patients (51.7%)."
+   },
+   "context": {
+    "location": "Methods, safety analysis",
+    "text": "All patients receiving at least one dose of study drugs were evaluated in the safety analysis regardless of their evaluability for the primary ORR endpoint."
+   },
+   "analysis": "secondary"
+  },
+  {
+   "id": "p35-liv-serious",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Serious adverse events of any cause",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "percent": 51.7,
+     "numerator": 15,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "Among the 29 enrolled patients, treatment-emergent adverse events of any cause were observed in 25 patients (86.2%) and serious adverse events (SAEs) of any cause were observed in 15 patients (51.7%)."
+   },
+   "context": {
+    "location": "Methods, safety analysis",
+    "text": "All patients receiving at least one dose of study drugs were evaluated in the safety analysis regardless of their evaluability for the primary ORR endpoint."
+   },
+   "analysis": "secondary"
+  },
+  {
+   "id": "p35-liv-severe",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "percent": 55.2,
+     "numerator": 16,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "Among the 29 enrolled patients, treatment-emergent adverse events of any cause were observed in 25 patients (86.2%) and serious adverse events (SAEs) of any cause were observed in 15 patients (51.7%). Treatment-emergent AEs that were grade 3 or greater occurred in 16 patients (55.2%)."
+   },
+   "context": {
+    "location": "Methods, safety analysis",
+    "text": "All patients receiving at least one dose of study drugs were evaluated in the safety analysis regardless of their evaluability for the primary ORR endpoint."
+   },
+   "analysis": "secondary",
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "p35-liv-related",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "percent": 58.6,
+     "numerator": 17,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "Treatment-related adverse events (TRAE) defined as any adverse event that was at least possibly attributed to domvanalimab plus zimberelimab by the treating investigator and an independent safety committee occurred in 17 patients (58.6%)."
+   },
+   "context": {
+    "location": "Results, Efficacy and safety",
+    "text": "Among the 29 enrolled patients, treatment-emergent adverse events of any cause were observed in 25 patients (86.2%) and serious adverse events (SAEs) of any cause were observed in 15 patients (51.7%)."
+   },
+   "analysis": "secondary",
+   "sourceConflict": {
+    "location": "Abstract",
+    "text": "Treatment-related adverse events occurred in 16 patients (55.2%).",
+    "note": "The Results use attribution by the investigator and an independent committee. The abstract gives a different count."
+   }
+  },
+  {
+   "id": "p35-liv-related-severe",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "percent": 13.8,
+     "numerator": 4,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "Grade 3 and 4 TRAEs occurred in 4 patients (13.8%) including pneumonitis, adrenal insufficiency (3.4%), hepatic failure (3.4%), and pancreatitis (3.4%)."
+   },
+   "context": {
+    "location": "Results, Efficacy and safety",
+    "text": "Among the 29 enrolled patients, treatment-emergent adverse events of any cause were observed in 25 patients (86.2%) and serious adverse events (SAEs) of any cause were observed in 15 patients (51.7%)."
+   },
+   "analysis": "secondary",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "sourceConflict": {
+    "location": "Discussion",
+    "text": "In contrast, the rate of grade 3–4 TRAEs observed with domvanalimab plus zimberelimab was only 10.3%, which is more in line with rates of high grade TRAEs observed in prior monotherapy trials of nivolumab (16%) and pembrolizumab (24%)24,25.",
+    "note": "The Results give a count and percentage for grades 3 and 4. The Discussion gives a different percentage."
+   }
+  },
+  {
+   "id": "p35-liv-adrenal",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 treatment-related adrenal insufficiency",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "percent": 3.4,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "Grade 3 and 4 TRAEs occurred in 4 patients (13.8%) including pneumonitis, adrenal insufficiency (3.4%), hepatic failure (3.4%), and pancreatitis (3.4%)."
+   },
+   "context": {
+    "location": "Results, Efficacy and safety",
+    "text": "Among the 29 enrolled patients, treatment-emergent adverse events of any cause were observed in 25 patients (86.2%) and serious adverse events (SAEs) of any cause were observed in 15 patients (51.7%)."
+   },
+   "analysis": "secondary",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  },
+  {
+   "id": "p35-liv-liver",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 treatment-related hepatic failure",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "percent": 3.4,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "Grade 3 and 4 TRAEs occurred in 4 patients (13.8%) including pneumonitis, adrenal insufficiency (3.4%), hepatic failure (3.4%), and pancreatitis (3.4%)."
+   },
+   "context": {
+    "location": "Results, Efficacy and safety",
+    "text": "Among the 29 enrolled patients, treatment-emergent adverse events of any cause were observed in 25 patients (86.2%) and serious adverse events (SAEs) of any cause were observed in 15 patients (51.7%)."
+   },
+   "analysis": "secondary",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  },
+  {
+   "id": "p35-liv-pancreas",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or 4 treatment-related pancreatitis",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "percent": 3.4,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "Grade 3 and 4 TRAEs occurred in 4 patients (13.8%) including pneumonitis, adrenal insufficiency (3.4%), hepatic failure (3.4%), and pancreatitis (3.4%)."
+   },
+   "context": {
+    "location": "Results, Efficacy and safety",
+    "text": "Among the 29 enrolled patients, treatment-emergent adverse events of any cause were observed in 25 patients (86.2%) and serious adverse events (SAEs) of any cause were observed in 15 patients (51.7%)."
+   },
+   "analysis": "secondary",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   }
+  },
+  {
+   "id": "p35-liv-hepatic",
+   "cohort": "p35-liv-treated",
+   "population": "LIVERTI, advanced hepatocellular carcinoma after progression on anti-PD-1 or anti-PD-L1 therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Hepatic function or decompensation events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Domvanalimab plus zimberelimab",
+     "percent": 17.2,
+     "numerator": 5,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219336/",
+    "location": "Results, Efficacy and safety",
+    "text": "Adverse events in the safety period related to hepatic function and decompensation including worsening ascites, ALT/AST increase, hepatic failure, and hyperbilirubinemia occurred in 5 patients (17.2%), and 4 of these events were attributed to disease progression."
+   },
+   "context": {
+    "location": "Results, Efficacy and safety",
+    "text": "Among the 29 enrolled patients, treatment-emergent adverse events of any cause were observed in 25 patients (86.2%) and serious adverse events (SAEs) of any cause were observed in 15 patients (51.7%)."
+   },
+   "analysis": "secondary"
+  }
+ ],
+ "41526345": [
+  {
+   "id": "p35-mount-pfs",
+   "cohort": "mcrc-mount",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, locally HER2-positive disease",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "median": 8.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.2,
+      "upper": 10.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Results, Efficacy",
+    "text": "Among the patients who were HER2+ in Cohorts A + B (n = 84) who received tucatinib plus trastuzumab, the cORR by BICR was 39.3% (95% confidence interval [CI]: 28.8−50.5%) with a median DOR of 15.2 months (95% CI: 8.9−20.5). Median PFS by BICR was 8.1 months (95% CI: 4.2−10.2), and median OS was 23.9 months (95% CI: 18.7−28.3) (Fig. 2)."
+   },
+   "context": {
+    "location": "Methods, Endpoints",
+    "text": "Secondary endpoints for Cohorts A + B included DOR, defined as the time from the first confirmed objective response until progressive disease, assessed per BICR, or death from any cause, whichever occurred first, ORR per BICR at 12 weeks, PFS, defined as the time from start of study treatment (Cohort A) or randomization (Cohort B) to progressive disease, assessed per BICR, or death from any cause, whichever occurred first, and OS."
+   },
+   "analysis": "secondary",
+   "reader": "central",
+   "endpointDefinition": "From treatment start in cohort A or randomisation in cohort B to progression by blinded central review or death."
+  },
+  {
+   "id": "p35-mount-fish",
+   "cohort": "p35-mount-fish",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, evaluable baseline FISH",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Confirmed responses by blinded independent central review",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 41.5,
+     "denominator": 65,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 29.4,
+      "upper": 54.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Results, Exploratory analyses",
+    "text": "The cORR for all patients with evaluable FISH results (N = 65) was 41.5% (95% CI: 29.4−54.4%)."
+   },
+   "context": {
+    "location": "Methods, Exploratory analyses of HER2 testing methods",
+    "text": "IHC staining was performed using the Roche Pathway anti-HER-2/neu (4B5) rabbit monoclonal antibody on the Ventana Benchmark Ultra (Ventana Medical Systems, Tucson, AZ, USA). For FISH, Dako HER2 IQFISH pharmDX (Dako North America, Carpinteria, CA, USA) was used per package insert instructions."
+   },
+   "analysis": "exploratory",
+   "reader": "central",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Evaluable FISH results"
+   }
+  },
+  {
+   "id": "p35-mount-copy",
+   "cohort": "p35-mount-fish",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, evaluable baseline FISH",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Confirmed responses by blinded independent central review",
+   "groups": [
+    {
+     "group": "ERBB2 copy number > 9.45",
+     "percent": 45.6,
+     "denominator": 57,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32.4,
+      "upper": 59.3
+     }
+    },
+    {
+     "group": "ERBB2 copy number ≤ 9.45",
+     "percent": 12.5,
+     "denominator": 8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.3,
+      "upper": 52.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Results, Exploratory analyses",
+    "text": "In patients with ERBB2 copy number > 9.45 (n = 57), cORR was 45.6% (95% CI: 32.4−59.3%), whereas it was 12.5% (95% CI: 0.3−52.7%) in those with ERBB2 copy number ≤ 9.45 (n = 8)."
+   },
+   "context": {
+    "location": "Methods, Exploratory analyses of HER2 testing methods",
+    "text": "IHC staining was performed using the Roche Pathway anti-HER-2/neu (4B5) rabbit monoclonal antibody on the Ventana Benchmark Ultra (Ventana Medical Systems, Tucson, AZ, USA). For FISH, Dako HER2 IQFISH pharmDX (Dako North America, Carpinteria, CA, USA) was used per package insert instructions."
+   },
+   "analysis": "exploratory",
+   "reader": "central",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   }
+  },
+  {
+   "id": "p35-mount-ratio",
+   "cohort": "p35-mount-fish",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, evaluable baseline FISH",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Confirmed responses by blinded independent central review",
+   "groups": [
+    {
+     "group": "ERBB2:CEN17 ratio > 5",
+     "percent": 48,
+     "denominator": 50,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33.7,
+      "upper": 62.6
+     }
+    },
+    {
+     "group": "ERBB2:CEN17 ratio ≤ 5",
+     "percent": 20,
+     "denominator": 15,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.3,
+      "upper": 48.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Results, Exploratory analyses",
+    "text": "In patients with ERBB2:CEN17 ratio > 5 (n = 50), cORR was 48.0% (95% CI: 33.7−62.6%), whereas in those with ERBB2:CEN17 ratio ≤ 5 (n = 15), cORR was 20.0% (95% CI: 4.3−48.1%)."
+   },
+   "context": {
+    "location": "Methods, Exploratory analyses of HER2 testing methods",
+    "text": "IHC staining was performed using the Roche Pathway anti-HER-2/neu (4B5) rabbit monoclonal antibody on the Ventana Benchmark Ultra (Ventana Medical Systems, Tucson, AZ, USA). For FISH, Dako HER2 IQFISH pharmDX (Dako North America, Carpinteria, CA, USA) was used per package insert instructions."
+   },
+   "analysis": "exploratory",
+   "reader": "central",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   }
+  },
+  {
+   "id": "p35-mount-any",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Any treatment-emergent adverse event",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 95.3,
+     "numerator": 82,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Table 1",
+    "text": "Any TEAE | 82 (95.3)",
+    "tableHeader": "n (%) | Cohorts A + B(n = 86)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   }
+  },
+  {
+   "id": "p35-mount-g3",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 33.7,
+     "numerator": 29,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Table 1",
+    "text": "Grade 3 | 29 (33.7)",
+    "tableHeader": "n (%) | Cohorts A + B(n = 86)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   }
+  },
+  {
+   "id": "p35-mount-g4",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 4 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 7,
+     "numerator": 6,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Table 1",
+    "text": "Grade 4 | 6 (7.0)a",
+    "tableHeader": "n (%) | Cohorts A + B(n = 86)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   },
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   }
+  },
+  {
+   "id": "p35-mount-serious",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Serious treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 23.3,
+     "numerator": 20,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Table 1",
+    "text": "Any serious TEAE | 20 (23.3)",
+    "tableHeader": "n (%) | Cohorts A + B(n = 86)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   }
+  },
+  {
+   "id": "p35-mount-trast-stop",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Discontinuation of trastuzumab due to adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 3.5,
+     "numerator": 3,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Table 1",
+    "text": "Discontinued trastuzumab | 3 (3.5)",
+    "tableHeader": "n (%) | Cohorts A + B(n = 86)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   }
+  },
+  {
+   "id": "p35-mount-modify",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Tucatinib dose modification due to adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 29.1,
+     "numerator": 25,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Table 1",
+    "text": "TEAE leading to tucatinib dose modification | 25 (29.1)",
+    "tableHeader": "n (%) | Cohorts A + B(n = 86)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   }
+  },
+  {
+   "id": "p35-mount-hold",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Tucatinib dose held due to adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 26.7,
+     "numerator": 23,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Table 1",
+    "text": "Dose held | 23 (26.7)",
+    "tableHeader": "n (%) | Cohorts A + B(n = 86)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   }
+  },
+  {
+   "id": "p35-mount-reduce",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Tucatinib dose reduction due to adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 10.5,
+     "numerator": 9,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Table 1",
+    "text": "Dose reduced | 9 (10.5)",
+    "tableHeader": "n (%) | Cohorts A + B(n = 86)"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   }
+  },
+  {
+   "id": "p35-mount-bp",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 hypertension",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 7,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Results, Safety",
+    "text": "The most common grade 3 TEAEs were hypertension (7.0%), diarrhea (3.5%) and abdominal pain (3.5%)."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   }
+  },
+  {
+   "id": "p35-mount-diarrhoea",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 diarrhoea",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 3.5,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Results, Safety",
+    "text": "The most common grade 3 TEAEs were hypertension (7.0%), diarrhea (3.5%) and abdominal pain (3.5%)."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   }
+  },
+  {
+   "id": "p35-mount-pain",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 abdominal pain",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 3.5,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Results, Safety",
+    "text": "The most common grade 3 TEAEs were hypertension (7.0%), diarrhea (3.5%) and abdominal pain (3.5%)."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   }
+  },
+  {
+   "id": "p35-mount-alt",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 4 alanine aminotransferase elevation",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 2.3,
+     "numerator": 2,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Results, Safety",
+    "text": "Grade 4 TEAEs that occurred in more than one patient included elevated alanine aminotransferase in two patients (2.3%), elevated aspartate aminotransferase in two patients (2.3%), and COVID-19 pneumonia in two patients (2.3%)."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   },
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   }
+  },
+  {
+   "id": "p35-mount-ast",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 4 aspartate aminotransferase elevation",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 2.3,
+     "numerator": 2,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Results, Safety",
+    "text": "Grade 4 TEAEs that occurred in more than one patient included elevated alanine aminotransferase in two patients (2.3%), elevated aspartate aminotransferase in two patients (2.3%), and COVID-19 pneumonia in two patients (2.3%)."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   },
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   }
+  },
+  {
+   "id": "p35-mount-pneumonia",
+   "cohort": "mcrc-mount-treated",
+   "population": "MOUNTAINEER, tucatinib plus trastuzumab in chemorefractory RAS wild-type metastatic colorectal cancer, all treated in cohorts A and B",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 4 COVID-19 pneumonia",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 2.3,
+     "numerator": 2,
+     "denominator": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12852713/",
+    "location": "Results, Safety",
+    "text": "Grade 4 TEAEs that occurred in more than one patient included elevated alanine aminotransferase in two patients (2.3%), elevated aspartate aminotransferase in two patients (2.3%), and COVID-19 pneumonia in two patients (2.3%)."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "In Cohorts A + B (n = 86), the most commonly reported treatment-emergent adverse events (TEAEs) were diarrhea (66.3%), fatigue (44.2%) and nausea (34.9%) (Table 1)."
+   },
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   }
+  }
+ ],
+ "42013403": [
+  {
+   "id": "p35-ami-a-orr",
+   "cohort": "p35-ami-a",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, left-sided without prior anti-EGFR treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 29,
+     "denominator": 17,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10,
+      "upper": 56
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Efficacy, cohort A",
+    "text": "The investigator-assessed ORR was 29% (95% CI, 10 to 56)."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "primary",
+   "reader": "local"
+  },
+  {
+   "id": "p35-ami-a-pfs",
+   "cohort": "p35-ami-a",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, left-sided without prior anti-EGFR treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "median": 5.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.6,
+      "upper": 7.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Efficacy, cohort A",
+    "text": "The median DoR was 9.0 months (95% CI, 7.3 to not estimable [NE]; Data Supplement, Fig S1A), the CBR was 71% (95% CI, 44 to 90), and the median PFS was 5.7 months (95% CI, 3.6 to 7.4)."
+   },
+   "context": {
+    "location": "Methods, End Points and Assessments",
+    "text": "Secondary end points included duration of response (DoR), clinical benefit rate (CBR; defined as complete response [CR], partial response [PR], or stable disease [SD] lasting ≥11 weeks), progression-free survival (PFS) per RECIST version 1.1 as determined by the investigator, and incidence of adverse events (AEs)."
+   },
+   "analysis": "secondary",
+   "reader": "local",
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p35-ami-b-orr",
+   "cohort": "p35-ami-b",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, left-sided with prior anti-EGFR treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 19,
+     "denominator": 54,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9,
+      "upper": 31
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Efficacy, cohort B",
+    "text": "The investigator-assessed ORR was 19% (95% CI, 9 to 31)."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "primary",
+   "reader": "local"
+  },
+  {
+   "id": "p35-ami-b-pfs",
+   "cohort": "p35-ami-b",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, left-sided with prior anti-EGFR treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "median": 4.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.5,
+      "upper": 5.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Efficacy, cohort B",
+    "text": "The median DoR was 6.1 months (95% CI, 1.9 to 8.9; Data Supplement, Fig S1B), the CBR was 52% (95% CI, 38 to 66), and the median PFS was 4.6 months (95% CI, 3.5 to 5.6)."
+   },
+   "context": {
+    "location": "Methods, End Points and Assessments",
+    "text": "Secondary end points included duration of response (DoR), clinical benefit rate (CBR; defined as complete response [CR], partial response [PR], or stable disease [SD] lasting ≥11 weeks), progression-free survival (PFS) per RECIST version 1.1 as determined by the investigator, and incidence of adverse events (AEs)."
+   },
+   "analysis": "secondary",
+   "reader": "local",
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p35-ami-b-interval",
+   "cohort": "p35-ami-b",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, left-sided with prior anti-EGFR treatment",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Response by interval since stopping prior anti-EGFR therapy",
+   "groups": [
+    {
+     "group": "More than 8.8 months",
+     "percent": 32,
+     "denominator": 25,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.9,
+      "upper": 53.5
+     }
+    },
+    {
+     "group": "8.8 months or less",
+     "percent": 7,
+     "denominator": 29,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.8,
+      "upper": 22.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, EGFR Rechallenge Analysis in Cohort B",
+    "text": "The ORR was 32% (95% CI, 14.9 to 53.5) versus 7% (95% CI, 0.8 to 22.8) among those with >8.8 months versus ≤8.8 months, respectively, since discontinuation of prior anti-EGFR treatment."
+   },
+   "context": {
+    "location": "Results, EGFR Rechallenge Analysis in Cohort B",
+    "text": "In cohort B, 29 participants were rechallenged with amivantamab ≤8.8 months (≤2 MD half-lives for RAS and EGFR-mutant clones17) and 25 participants rechallenged >8.8 months (>2 MD half-lives) since discontinuation of prior anti-EGFR therapy."
+   },
+   "subgroup": {
+    "definition": "Interval since anti-EGFR treatment ended in left-sided disease",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p35-ami-c-orr",
+   "cohort": "p35-ami-c",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, right-sided with or without prior anti-EGFR treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 22,
+     "denominator": 23,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8,
+      "upper": 44
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Efficacy, cohort C",
+    "text": "The investigator-assessed ORR was 22% (95% CI, 8 to 44)."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "primary",
+   "reader": "local"
+  },
+  {
+   "id": "p35-ami-c-pfs",
+   "cohort": "p35-ami-c",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, right-sided with or without prior anti-EGFR treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "median": 3.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.4,
+      "upper": 5.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Efficacy, cohort C",
+    "text": "The median DoR was 9.8 months (95% CI, 3.7 to NE; Data Supplement, Fig S1C), the CBR was 48% (95% CI, 27 to 69), and the median PFS was 3.7 months (95% CI, 3.4 to 5.5)."
+   },
+   "context": {
+    "location": "Methods, End Points and Assessments",
+    "text": "Secondary end points included duration of response (DoR), clinical benefit rate (CBR; defined as complete response [CR], partial response [PR], or stable disease [SD] lasting ≥11 weeks), progression-free survival (PFS) per RECIST version 1.1 as determined by the investigator, and incidence of adverse events (AEs)."
+   },
+   "analysis": "secondary",
+   "reader": "local",
+   "timeOrigin": "not-stated"
+  },
+  {
+   "id": "p35-ami-c-cr",
+   "cohort": "p35-ami-c",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, right-sided with or without prior anti-EGFR treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 4,
+     "numerator": 1,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Efficacy, cohort C",
+    "text": "CR was observed in 1 (4%) participant, PR in 4 (17%) participants, SD in 13 (57%) participants, and PD in 5 (22%) participants (Fig 2C and Table 2)."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "reader": "local"
+  },
+  {
+   "id": "p35-ami-g3",
+   "cohort": "p35-ami-treated",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, all monotherapy cohorts",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 41,
+     "numerator": 39,
+     "denominator": 94
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Safety",
+    "text": "Among all treatment-emergent adverse events (TEAEs), 50% (47 of 94) were grades 1-2, 41% (39 of 94) were grade 3, and 7% (7 of 94) were grades 4-5; TEAEs were expected because of EGFR and MET inhibition."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "secondary",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   }
+  },
+  {
+   "id": "p35-ami-g45",
+   "cohort": "p35-ami-treated",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, all monotherapy cohorts",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 4 or 5 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 7,
+     "numerator": 7,
+     "denominator": 94
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Safety",
+    "text": "Among all treatment-emergent adverse events (TEAEs), 50% (47 of 94) were grades 1-2, 41% (39 of 94) were grade 3, and 7% (7 of 94) were grades 4-5; TEAEs were expected because of EGFR and MET inhibition."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "secondary",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 5
+   }
+  },
+  {
+   "id": "p35-ami-severe",
+   "cohort": "p35-ami-treated",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, all monotherapy cohorts",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 49,
+     "numerator": 46,
+     "denominator": 94
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Safety",
+    "text": "Grade ≥3 TEAEs were reported in 46 (49%) participants."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "secondary",
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "p35-ami-related",
+   "cohort": "p35-ami-treated",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, all monotherapy cohorts",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 27,
+     "numerator": 25,
+     "denominator": 94
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Safety",
+    "text": "Grade ≥3 TEAEs were reported in 46 (49%) participants. Among these participants, 25 (27%) experienced grade ≥3 treatment-related AEs."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "secondary",
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "p35-ami-serious",
+   "cohort": "p35-ami-treated",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, all monotherapy cohorts",
+   "groupBasis": "single-group",
+   "endpoint": "Serious treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 32,
+     "numerator": 30,
+     "denominator": 94
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Safety",
+    "text": "Serious TEAEs were reported for 30 (32%) participants, 6 (6%) of which were considered related to treatment."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "secondary"
+  },
+  {
+   "id": "p35-ami-serious-related",
+   "cohort": "p35-ami-treated",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, all monotherapy cohorts",
+   "groupBasis": "single-group",
+   "endpoint": "Serious treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 6,
+     "numerator": 6,
+     "denominator": 94
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Safety",
+    "text": "Serious TEAEs were reported for 30 (32%) participants, 6 (6%) of which were considered related to treatment."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "secondary"
+  },
+  {
+   "id": "p35-ami-hold",
+   "cohort": "p35-ami-treated",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, all monotherapy cohorts",
+   "groupBasis": "single-group",
+   "endpoint": "Dose interruption due to adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 44,
+     "numerator": 41,
+     "denominator": 94
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Safety",
+    "text": "Dose interruptions, reductions, and discontinuations because of TEAEs were seen in 41 (44%), 11 (12%), and 2 (2%) participants, respectively."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "secondary"
+  },
+  {
+   "id": "p35-ami-reduce",
+   "cohort": "p35-ami-treated",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, all monotherapy cohorts",
+   "groupBasis": "single-group",
+   "endpoint": "Dose reduction due to adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 12,
+     "numerator": 11,
+     "denominator": 94
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Safety",
+    "text": "Dose interruptions, reductions, and discontinuations because of TEAEs were seen in 41 (44%), 11 (12%), and 2 (2%) participants, respectively."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "secondary"
+  },
+  {
+   "id": "p35-ami-stop",
+   "cohort": "p35-ami-treated",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, all monotherapy cohorts",
+   "groupBasis": "single-group",
+   "endpoint": "Discontinuation due to treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 2,
+     "numerator": 2,
+     "denominator": 94
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Safety",
+    "text": "Dose interruptions, reductions, and discontinuations because of TEAEs were seen in 41 (44%), 11 (12%), and 2 (2%) participants, respectively."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "secondary"
+  },
+  {
+   "id": "p35-ami-dermatitis",
+   "cohort": "p35-ami-treated",
+   "population": "OrigAMI-1, chemorefractory RAS and BRAF wild-type metastatic colorectal cancer, all monotherapy cohorts",
+   "groupBasis": "single-group",
+   "endpoint": "Discontinuation due to treatment-related dermatitis",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Amivantamab",
+     "percent": 1,
+     "numerator": 1,
+     "denominator": 94
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13258113/",
+    "location": "Results, Safety",
+    "text": "Discontinuation because of a treatment-related AE (dermatitis) occurred in 1 (1%) participant."
+   },
+   "context": {
+    "location": "Results, participants",
+    "text": "As of October 31, 2024, 94 participants received amivantamab monotherapy (cohort A: 17, cohort B: 54, cohort C: 23)."
+   },
+   "analysis": "secondary"
+  }
+ ],
+ "42834033": [
+  {
+   "id": "p35-rat-os",
+   "cohort": "oes-rat",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, all randomised patients",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "median": 17.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.8,
+      "upper": 20.1
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "median": 10.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.3,
+      "upper": 12
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Overall survival",
+    "text": "After the longer follow-up, improvement in OS was maintained with tislelizumab plus chemotherapy versus placebo plus chemotherapy in the ITT population, with median OS 17.2 months (95% CI, 15.8–20.1) versus 10.6 months (95% CI, 9.3–12.0) respectively (stratified HR, 0.70; 95% CI, 0.59–0.83; one-sided nominal P value < 0.0001) (Fig. 1a)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "A total of 649 patients were randomly assigned to receive tislelizumab plus chemotherapy (n = 326) or placebo plus chemotherapy (n = 323) in the intent-to-treat (ITT) population. At data cutoff on 24 November 2023, the minimum study follow-up (defined as the difference between the date of cutoff and the date of last patient randomized) was 36.0 months (range, 0.1–59.2)."
+   },
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 36,
+    "unit": "months"
+   },
+   "estimator": "kaplan-meier"
+  },
+  {
+   "id": "p35-rat-os-12",
+   "cohort": "oes-rat",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, all randomised patients",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 65
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 44.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Overall survival",
+    "text": "Higher OS rates were observed in the tislelizumab plus chemotherapy arm versus the placebo plus chemotherapy arm at 12 months (65.0% versus 44.7%), 24 months (37.9% versus 24.8%) and 36 months (22.1% versus 14.1%) (Fig. 1a)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "A total of 649 patients were randomly assigned to receive tislelizumab plus chemotherapy (n = 326) or placebo plus chemotherapy (n = 323) in the intent-to-treat (ITT) population. At data cutoff on 24 November 2023, the minimum study follow-up (defined as the difference between the date of cutoff and the date of last patient randomized) was 36.0 months (range, 0.1–59.2)."
+   },
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 36,
+    "unit": "months"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "p35-rat-os-24",
+   "cohort": "oes-rat",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, all randomised patients",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 37.9
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 24.8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Overall survival",
+    "text": "Higher OS rates were observed in the tislelizumab plus chemotherapy arm versus the placebo plus chemotherapy arm at 12 months (65.0% versus 44.7%), 24 months (37.9% versus 24.8%) and 36 months (22.1% versus 14.1%) (Fig. 1a)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "A total of 649 patients were randomly assigned to receive tislelizumab plus chemotherapy (n = 326) or placebo plus chemotherapy (n = 323) in the intent-to-treat (ITT) population. At data cutoff on 24 November 2023, the minimum study follow-up (defined as the difference between the date of cutoff and the date of last patient randomized) was 36.0 months (range, 0.1–59.2)."
+   },
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 36,
+    "unit": "months"
+   },
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "p35-rat-os-36",
+   "cohort": "oes-rat",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, all randomised patients",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 22.1
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 14.1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Overall survival",
+    "text": "Higher OS rates were observed in the tislelizumab plus chemotherapy arm versus the placebo plus chemotherapy arm at 12 months (65.0% versus 44.7%), 24 months (37.9% versus 24.8%) and 36 months (22.1% versus 14.1%) (Fig. 1a)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "A total of 649 patients were randomly assigned to receive tislelizumab plus chemotherapy (n = 326) or placebo plus chemotherapy (n = 323) in the intent-to-treat (ITT) population. At data cutoff on 24 November 2023, the minimum study follow-up (defined as the difference between the date of cutoff and the date of last patient randomized) was 36.0 months (range, 0.1–59.2)."
+   },
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 36,
+    "unit": "months"
+   },
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   }
+  },
+  {
+   "id": "p35-rat-pfs",
+   "cohort": "oes-rat",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, all randomised patients",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "median": 7.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.9,
+      "upper": 8.3
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "median": 5.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.9,
+      "upper": 6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Progression-free survival",
+    "text": "Median investigator-assessed PFS with tislelizumab plus chemotherapy versus placebo plus chemotherapy was 7.3 months (95% CI, 6.9–8.3) versus 5.6 months (95% CI, 4.9–6.0), respectively (HR, 0.60; 95% CI, 0.50–0.72; one-sided nominal P value < 0.0001)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "A total of 649 patients were randomly assigned to receive tislelizumab plus chemotherapy (n = 326) or placebo plus chemotherapy (n = 323) in the intent-to-treat (ITT) population. At data cutoff on 24 November 2023, the minimum study follow-up (defined as the difference between the date of cutoff and the date of last patient randomized) was 36.0 months (range, 0.1–59.2)."
+   },
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 36,
+    "unit": "months"
+   },
+   "estimator": "kaplan-meier",
+   "reader": "local"
+  },
+  {
+   "id": "p35-rat-pfs-12",
+   "cohort": "oes-rat",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, all randomised patients",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 30.4
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 15.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Progression-free survival",
+    "text": "The PFS rate was higher among patients treated with tislelizumab plus chemotherapy than with placebo plus chemotherapy at 12 months (30.4% versus 15.7%), 24 months (18.1% versus 7.2%) and 36 months (15.0% versus 2.9%; Fig. 2a)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "A total of 649 patients were randomly assigned to receive tislelizumab plus chemotherapy (n = 326) or placebo plus chemotherapy (n = 323) in the intent-to-treat (ITT) population. At data cutoff on 24 November 2023, the minimum study follow-up (defined as the difference between the date of cutoff and the date of last patient randomized) was 36.0 months (range, 0.1–59.2)."
+   },
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 36,
+    "unit": "months"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "reader": "local"
+  },
+  {
+   "id": "p35-rat-pfs-24",
+   "cohort": "oes-rat",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, all randomised patients",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 18.1
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 7.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Progression-free survival",
+    "text": "The PFS rate was higher among patients treated with tislelizumab plus chemotherapy than with placebo plus chemotherapy at 12 months (30.4% versus 15.7%), 24 months (18.1% versus 7.2%) and 36 months (15.0% versus 2.9%; Fig. 2a)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "A total of 649 patients were randomly assigned to receive tislelizumab plus chemotherapy (n = 326) or placebo plus chemotherapy (n = 323) in the intent-to-treat (ITT) population. At data cutoff on 24 November 2023, the minimum study follow-up (defined as the difference between the date of cutoff and the date of last patient randomized) was 36.0 months (range, 0.1–59.2)."
+   },
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 36,
+    "unit": "months"
+   },
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "reader": "local"
+  },
+  {
+   "id": "p35-rat-pfs-36",
+   "cohort": "oes-rat",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, all randomised patients",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 15
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 2.9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Progression-free survival",
+    "text": "The PFS rate was higher among patients treated with tislelizumab plus chemotherapy than with placebo plus chemotherapy at 12 months (30.4% versus 15.7%), 24 months (18.1% versus 7.2%) and 36 months (15.0% versus 2.9%; Fig. 2a)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "A total of 649 patients were randomly assigned to receive tislelizumab plus chemotherapy (n = 326) or placebo plus chemotherapy (n = 323) in the intent-to-treat (ITT) population. At data cutoff on 24 November 2023, the minimum study follow-up (defined as the difference between the date of cutoff and the date of last patient randomized) was 36.0 months (range, 0.1–59.2)."
+   },
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "minimum",
+    "value": 36,
+    "unit": "months"
+   },
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "reader": "local"
+  },
+  {
+   "id": "p35-rat-orr",
+   "cohort": "oes-rat",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, all randomised patients",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 63.5,
+     "numerator": 207,
+     "denominator": 326
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 42.4,
+     "numerator": 137,
+     "denominator": 323
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Antitumor activity",
+    "text": "Investigator-assessed objective responses were achieved by 63.5% (207/326) of patients treated with tislelizumab plus chemotherapy versus 42.4% (137/323) treated with placebo plus chemotherapy (a complete response was observed in 4.6% (15/326) versus 2.5% (8/323) of patients receiving tislelizumab plus chemotherapy versus placebo plus chemotherapy, respectively), with an odds ratio of 2.38 (95% CI, 1.73–3.27) (Supplementary Table S5)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "A total of 649 patients were randomly assigned to receive tislelizumab plus chemotherapy (n = 326) or placebo plus chemotherapy (n = 323) in the intent-to-treat (ITT) population. At data cutoff on 24 November 2023, the minimum study follow-up (defined as the difference between the date of cutoff and the date of last patient randomized) was 36.0 months (range, 0.1–59.2)."
+   },
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "reader": "local"
+  },
+  {
+   "id": "p35-rat-cr",
+   "cohort": "oes-rat",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, all randomised patients",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Best response during treatment",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 4.6,
+     "numerator": 15,
+     "denominator": 326
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 2.5,
+     "numerator": 8,
+     "denominator": 323
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Antitumor activity",
+    "text": "Investigator-assessed objective responses were achieved by 63.5% (207/326) of patients treated with tislelizumab plus chemotherapy versus 42.4% (137/323) treated with placebo plus chemotherapy (a complete response was observed in 4.6% (15/326) versus 2.5% (8/323) of patients receiving tislelizumab plus chemotherapy versus placebo plus chemotherapy, respectively), with an odds ratio of 2.38 (95% CI, 1.73–3.27) (Supplementary Table S5)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "A total of 649 patients were randomly assigned to receive tislelizumab plus chemotherapy (n = 326) or placebo plus chemotherapy (n = 323) in the intent-to-treat (ITT) population. At data cutoff on 24 November 2023, the minimum study follow-up (defined as the difference between the date of cutoff and the date of last patient randomized) was 36.0 months (range, 0.1–59.2)."
+   },
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "reader": "local"
+  },
+  {
+   "id": "p35-rat-tap-ten",
+   "cohort": "p35-rat-tap-ten",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, PD-L1 TAP score ≥10%",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Overall survival",
+    "text": "Median OS in the tislelizumab plus chemotherapy versus placebo plus chemotherapy arms in patients with a PD-L1 TAP score ≥10% was 16.6 months (95% CI, 15.3–23.4) and 10.0 months (95% CI, 8.6–13.3), respectively, with an unstratified HR of 0.71 (95% CI, 0.53–0.95) and one-sided nominal P value = 0.0113 (Fig. 1b)."
+   },
+   "context": {
+    "location": "Methods, Endpoints and assessments",
+    "text": "All available tumor samples were centrally assessed retrospectively for PD-L1 TAP score by pathologists using an investigational use–only version of the VENTANA PD-L1 (SP263) Assay."
+   },
+   "subgroup": {
+    "definition": "PD-L1 TAP score ≥10%",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "analysis": "exploratory",
+   "measure": "hazard-ratio",
+   "group": "Tislelizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.71,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 0.95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0113,
+    "relation": "equal",
+    "sidedness": "one-sided"
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "id": "p35-rat-cps-ten",
+   "cohort": "p35-rat-cps-ten",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, PD-L1 CPS ≥10",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Overall survival",
+    "text": "Post hoc analysis demonstrated a median OS of 17.2 months (95% CI, 15.3–24.1) and 9.4 months (95% CI, 8.5–12.3), with an unstratified HR of 0.64 (95% CI, 0.48–0.86) and one-sided nominal P value = 0.0013 in patients with a PD-L1 CPS ≥10 in the tislelizumab plus chemotherapy versus placebo plus chemotherapy arms, respectively (Fig. 1c)."
+   },
+   "context": {
+    "location": "Discussion",
+    "text": "CPS was scored retrospectively on slides stained using an investigational use–only version of the VENTANA PD-L1 (SP263) CDx Assay (Roche Diagnostics, Indianapolis, IN) that were previously assessed by TAP score. This retrospective nature of CPS scoring introduces potential bias that may impact the interpretation of concordance between TAP and CPS. Additionally, while we observed good correlation between these scoring methods as reported by Moehler et al.14, we did not perform formal interaction tests between PD-L1 subgroups in the current analysis, which limits the statistical rigor of these comparisons."
+   },
+   "subgroup": {
+    "definition": "PD-L1 CPS ≥10",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization"
+   },
+   "analysis": "post-hoc",
+   "measure": "hazard-ratio",
+   "group": "Tislelizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.48,
+    "upper": 0.86
+   },
+   "hypothesisTest": {
+    "pValue": 0.0013,
+    "relation": "equal",
+    "sidedness": "one-sided"
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "id": "p35-rat-tap-one",
+   "cohort": "p35-rat-tap-one",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, PD-L1 TAP score ≥1%",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Overall survival",
+    "text": "In patients with a PD-L1 TAP score ≥1%, median OS was 16.8 months (95% CI, 15.3–20.8) with tislelizumab plus chemotherapy versus 9.6 months (95% CI, 8.9–11.8) with placebo plus chemotherapy (HR, 0.68; 95% CI, 0.55–0.83; one-sided nominal P value < 0.0001)."
+   },
+   "context": {
+    "location": "Methods, Endpoints and assessments",
+    "text": "All available tumor samples were centrally assessed retrospectively for PD-L1 TAP score by pathologists using an investigational use–only version of the VENTANA PD-L1 (SP263) Assay."
+   },
+   "subgroup": {
+    "definition": "PD-L1 TAP score ≥1%",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization"
+   },
+   "analysis": "post-hoc",
+   "measure": "hazard-ratio",
+   "group": "Tislelizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 0.83
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "sidedness": "one-sided"
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "id": "p35-rat-cps-one",
+   "cohort": "p35-rat-cps-one",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, PD-L1 CPS ≥1",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Overall survival",
+    "text": "Similarly, in patients with a PD-L1 CPS ≥1, median OS was 16.8 months (95% CI, 15.3–20.8) in the tislelizumab plus chemotherapy arm versus 9.6 months (95% CI, 8.9–11.8) in the placebo plus chemotherapy arm (HR, 0.67; 95% CI, 0.55–0.82; one-sided nominal P value < 0.0001)."
+   },
+   "context": {
+    "location": "Discussion",
+    "text": "CPS was scored retrospectively on slides stained using an investigational use–only version of the VENTANA PD-L1 (SP263) CDx Assay (Roche Diagnostics, Indianapolis, IN) that were previously assessed by TAP score. This retrospective nature of CPS scoring introduces potential bias that may impact the interpretation of concordance between TAP and CPS. Additionally, while we observed good correlation between these scoring methods as reported by Moehler et al.14, we did not perform formal interaction tests between PD-L1 subgroups in the current analysis, which limits the statistical rigor of these comparisons."
+   },
+   "subgroup": {
+    "definition": "PD-L1 CPS ≥1",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization"
+   },
+   "analysis": "post-hoc",
+   "measure": "hazard-ratio",
+   "group": "Tislelizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.55,
+    "upper": 0.82
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "sidedness": "one-sided"
+   },
+   "timeOrigin": "randomization"
+  },
+  {
+   "id": "p35-rat-any",
+   "cohort": "oes-rat-safety",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Any treatment-emergent adverse event",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 99.7,
+     "numerator": 323,
+     "denominator": 324
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 99.4,
+     "numerator": 319,
+     "denominator": 321
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Safety and tolerability",
+    "text": "At least one treatment-emergent adverse event (TEAE) was reported in 99.7% (323/324) of patients in the tislelizumab plus chemotherapy arm and in 99.4% (319/321) of patients in the placebo plus chemotherapy arm."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "The safety population included 99.4% of patients (645/649; ITT population) in the tislelizumab plus chemotherapy (324/326) and placebo plus chemotherapy (321/323) arms who received at least one dose of study treatment."
+   }
+  },
+  {
+   "id": "p35-rat-drug",
+   "cohort": "oes-rat-safety",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or higher events related to tislelizumab or placebo",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 32.1,
+     "numerator": 104,
+     "denominator": 324
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 20.2,
+     "numerator": 65,
+     "denominator": 321
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Safety and tolerability",
+    "text": "Grade ≥3 TEAEs related to tislelizumab/placebo treatment were observed in 32.1% (104/324) versus 20.2% (65/321) of patients in the tislelizumab plus chemotherapy arm versus the placebo plus chemotherapy arm."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "The safety population included 99.4% of patients (645/649; ITT population) in the tislelizumab plus chemotherapy (324/326) and placebo plus chemotherapy (321/323) arms who received at least one dose of study treatment."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "p35-rat-serious",
+   "cohort": "oes-rat-safety",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Serious adverse events related to any study treatment component",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 29.9,
+     "numerator": 97,
+     "denominator": 324
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 19.6,
+     "numerator": 63,
+     "denominator": 321
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Safety and tolerability",
+    "text": "A higher proportion of patients treated with tislelizumab plus chemotherapy than placebo plus chemotherapy had serious TEAEs related to any study treatment component: 29.9% (97/324) versus 19.6% (63/321) of patients."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "The safety population included 99.4% of patients (645/649; ITT population) in the tislelizumab plus chemotherapy (324/326) and placebo plus chemotherapy (321/323) arms who received at least one dose of study treatment."
+   }
+  },
+  {
+   "id": "p35-rat-modify",
+   "cohort": "oes-rat-safety",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Dose modification of tislelizumab or placebo due to adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 53.7,
+     "numerator": 174,
+     "denominator": 324
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 39.9,
+     "numerator": 128,
+     "denominator": 321
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Safety and tolerability",
+    "text": "Dose modification of tislelizumab/placebo due to TEAEs occurred in 53.7% (174/324) versus 39.9% (128/321) of patients in the tislelizumab plus chemotherapy versus placebo plus chemotherapy arms (Supplementary Table S6)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "The safety population included 99.4% of patients (645/649; ITT population) in the tislelizumab plus chemotherapy (324/326) and placebo plus chemotherapy (321/323) arms who received at least one dose of study treatment."
+   }
+  },
+  {
+   "id": "p35-rat-neut",
+   "cohort": "oes-rat-safety",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or higher treatment-related decrease in neutrophil count",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 30.9,
+     "numerator": 100,
+     "denominator": 324
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 32.7,
+     "numerator": 105,
+     "denominator": 321
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Safety and tolerability",
+    "text": "The most common grade ≥3 TRAEs were decreased neutrophil count (30.9% (100/324) in the tislelizumab plus chemotherapy arm versus 32.7% (105/321) in the placebo plus chemotherapy arm), anemia (14.8% (48/324) versus 12.8% (41/321)) and decreased white blood cell count (10.8% (35/324) versus 15.6% (50/321)) (Supplementary Table S7)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "The safety population included 99.4% of patients (645/649; ITT population) in the tislelizumab plus chemotherapy (324/326) and placebo plus chemotherapy (321/323) arms who received at least one dose of study treatment."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "p35-rat-anaemia",
+   "cohort": "oes-rat-safety",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or higher treatment-related anaemia",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 14.8,
+     "numerator": 48,
+     "denominator": 324
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 12.8,
+     "numerator": 41,
+     "denominator": 321
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Safety and tolerability",
+    "text": "The most common grade ≥3 TRAEs were decreased neutrophil count (30.9% (100/324) in the tislelizumab plus chemotherapy arm versus 32.7% (105/321) in the placebo plus chemotherapy arm), anemia (14.8% (48/324) versus 12.8% (41/321)) and decreased white blood cell count (10.8% (35/324) versus 15.6% (50/321)) (Supplementary Table S7)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "The safety population included 99.4% of patients (645/649; ITT population) in the tislelizumab plus chemotherapy (324/326) and placebo plus chemotherapy (321/323) arms who received at least one dose of study treatment."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "p35-rat-wbc",
+   "cohort": "oes-rat-safety",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or higher treatment-related decrease in white blood cell count",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 10.8,
+     "numerator": 35,
+     "denominator": 324
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 15.6,
+     "numerator": 50,
+     "denominator": 321
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Safety and tolerability",
+    "text": "The most common grade ≥3 TRAEs were decreased neutrophil count (30.9% (100/324) in the tislelizumab plus chemotherapy arm versus 32.7% (105/321) in the placebo plus chemotherapy arm), anemia (14.8% (48/324) versus 12.8% (41/321)) and decreased white blood cell count (10.8% (35/324) versus 15.6% (50/321)) (Supplementary Table S7)."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "The safety population included 99.4% of patients (645/649; ITT population) in the tislelizumab plus chemotherapy (324/326) and placebo plus chemotherapy (321/323) arms who received at least one dose of study treatment."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "p35-rat-fatal",
+   "cohort": "oes-rat-safety",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Treatment-related adverse events leading to death",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 1.9,
+     "numerator": 6,
+     "denominator": 324
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 1.2,
+     "numerator": 4,
+     "denominator": 321
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Safety and tolerability",
+    "text": "TRAEs leading to death occurred in six (1.9%) patients in the tislelizumab plus chemotherapy arm and four (1.2%) patients in the placebo plus chemotherapy arm."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "The safety population included 99.4% of patients (645/649; ITT population) in the tislelizumab plus chemotherapy (324/326) and placebo plus chemotherapy (321/323) arms who received at least one dose of study treatment."
+   }
+  },
+  {
+   "id": "p35-rat-immune",
+   "cohort": "oes-rat-safety",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Immune-mediated adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 21.6,
+     "numerator": 70,
+     "denominator": 324
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 5.9,
+     "numerator": 19,
+     "denominator": 321
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Safety and tolerability",
+    "text": "Immune-mediated adverse events (imAEs) were reported in 21.6% (70/324) of patients in the tislelizumab plus chemotherapy arm compared with 5.9% (19/321) in the placebo plus chemotherapy arm."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "The safety population included 99.4% of patients (645/649; ITT population) in the tislelizumab plus chemotherapy (324/326) and placebo plus chemotherapy (321/323) arms who received at least one dose of study treatment."
+   }
+  },
+  {
+   "id": "p35-rat-immune-severe",
+   "cohort": "oes-rat-safety",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or higher immune-mediated adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 8.6,
+     "numerator": 28,
+     "denominator": 324
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 1.6,
+     "numerator": 5,
+     "denominator": 321
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Safety and tolerability",
+    "text": "Immune-mediated adverse events (imAEs) were reported in 21.6% (70/324) of patients in the tislelizumab plus chemotherapy arm compared with 5.9% (19/321) in the placebo plus chemotherapy arm. The most common imAEs were hypothyroidism (8.0%), skin adverse reactions (4.0%), and pneumonitis (2.8%). Grade ≥3 imAEs occurred in 8.6% (28/324) versus 1.6% (5/321) of patients, respectively. imAEs leading to treatment discontinuation occurred in 3.7% (12/324) versus 0.6% (2/321) of patients."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "The safety population included 99.4% of patients (645/649; ITT population) in the tislelizumab plus chemotherapy (324/326) and placebo plus chemotherapy (321/323) arms who received at least one dose of study treatment."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "p35-rat-immune-stop",
+   "cohort": "oes-rat-safety",
+   "population": "RATIONALE-306, first-line treatment for advanced or metastatic oesophageal squamous cell carcinoma, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Discontinuation due to immune-mediated adverse events",
+   "endpointType": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During safety follow-up",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Tislelizumab plus chemotherapy",
+     "percent": 3.7,
+     "numerator": 12,
+     "denominator": 324
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 0.6,
+     "numerator": 2,
+     "denominator": 321
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13639055/",
+    "location": "Results, Safety and tolerability",
+    "text": "Immune-mediated adverse events (imAEs) were reported in 21.6% (70/324) of patients in the tislelizumab plus chemotherapy arm compared with 5.9% (19/321) in the placebo plus chemotherapy arm. The most common imAEs were hypothyroidism (8.0%), skin adverse reactions (4.0%), and pneumonitis (2.8%). Grade ≥3 imAEs occurred in 8.6% (28/324) versus 1.6% (5/321) of patients, respectively. imAEs leading to treatment discontinuation occurred in 3.7% (12/324) versus 0.6% (2/321) of patients."
+   },
+   "context": {
+    "location": "Results, Patient demographics and baseline characteristics",
+    "text": "The safety population included 99.4% of patients (645/649; ITT population) in the tislelizumab plus chemotherapy (324/326) and placebo plus chemotherapy (321/323) arms who received at least one dose of study treatment."
+   }
+  }
+ ]
+}

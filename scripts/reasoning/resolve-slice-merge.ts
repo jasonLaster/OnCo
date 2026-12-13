@@ -2,7 +2,8 @@
  * Deterministic merge-conflict resolver and registry consistency checker for the 5 shared additive
  * reasoning and corpus registry files touched by parallel slice and backfill branches:
  *
- *   - src/data/paper-results.ts       (JSON batch imports + `batches` array)
+ *   - src/data/paper-results.ts       (JSON batch imports + `batches` array; --check also follows `batches.push`
+ *                                      lines and the pools in src/data/reasoning/ingestion-pools.ts)
  *   - src/data/reasoning/index.ts     (slice/backfill imports + `rawSlices` / `namedSlices` tuples)
  *   - src/data/spikes/index.ts        (spike imports + `spikes` array)
  *   - scripts/spike-sources.ts        (spike imports + single-line/multi-line `SPIKE_FILES` map + `NON_SPIKE_FILES`)
@@ -1694,6 +1695,64 @@ function checkImportsForDuplicates(label: string, src: string, problems: string[
   return all;
 }
 
+const INGESTION_POOLS = "src/data/reasoning/ingestion-pools.ts";
+
+/**
+ * The paper-results JSON files that reach `batches` through the ingestion-pool registry, by file name, each with the
+ * pool binding that carries it. Empty when paper-results.ts does not merge the registry. Problems found on the way
+ * (a pool pushed but not imported, imported but not pushed, pushed twice, or not passing a JSON batch as `results`)
+ * are reported, and such a pool registers nothing.
+ */
+function collectRegistryPoolBatches(rootDir: string, paperResultsSrc: string, problems: string[]): Map<string, string> {
+  const files = new Map<string, string>();
+  const importsRegistry = /import\s*\{\s*ingestionPools\s*\}\s*from\s*["']\.\/reasoning\/ingestion-pools["']/.test(paperResultsSrc);
+  const mergesRegistry = /for\s*\(\s*const\s+([A-Za-z_$][\w$]*)\s+of\s+ingestionPools\s*\)\s*\{?\s*batches\.push\(\s*\1\.results\s*\)/.test(paperResultsSrc);
+  if (!importsRegistry || !mergesRegistry) return files;
+  const registryPath = join(rootDir, INGESTION_POOLS);
+  if (!existsSync(registryPath)) {
+    problems.push(`${INGESTION_POOLS}: missing, but src/data/paper-results.ts merges it`);
+    return files;
+  }
+  const registrySrc = stripCommentsAndNormalizeWs(readFileSync(registryPath, "utf8"));
+  const imported = new Map<string, string>();
+  for (const m of registrySrc.matchAll(/import\s*\{\s*([A-Za-z_$][\w$]*)\s*\}\s*from\s*["'](\.\/[^"']+)["']/g)) {
+    imported.set(m[1], m[2]);
+  }
+  const pushed = [...registrySrc.matchAll(/\bingestionPools\.push\(\s*([A-Za-z_$][\w$]*)\s*\)/g)].map((m) => m[1]);
+  for (const dup of findDuplicateStrings(pushed)) {
+    problems.push(`${INGESTION_POOLS}: pool "${dup}" is pushed more than once`);
+  }
+  for (const binding of imported.keys()) {
+    if (!pushed.includes(binding)) problems.push(`${INGESTION_POOLS}: pool "${binding}" is imported but never pushed`);
+  }
+  const dataDir = join(rootDir, "src/data");
+  for (const binding of new Set(pushed)) {
+    const specifier = imported.get(binding);
+    if (!specifier) {
+      problems.push(`${INGESTION_POOLS}: pool "${binding}" is pushed but not imported`);
+      continue;
+    }
+    const modulePath = join(dirname(registryPath), `${specifier}.ts`);
+    if (!existsSync(modulePath)) {
+      problems.push(`${INGESTION_POOLS}: pool module ${specifier} does not exist`);
+      continue;
+    }
+    const moduleSrc = stripCommentsAndNormalizeWs(readFileSync(modulePath, "utf8"));
+    const json = [...moduleSrc.matchAll(/import\s+([A-Za-z_$][\w$]*)\s+from\s*["']([^"']*paper-results[^"']*\.json)["']/g)]
+      .find((m) => new RegExp(`\\bresults\\s*:\\s*${m[1]}\\b`).test(moduleSrc));
+    const jsonPath = json ? resolve(dirname(modulePath), json[2]) : undefined;
+    if (!json || !jsonPath || dirname(jsonPath) !== resolve(dataDir)) {
+      problems.push(`${INGESTION_POOLS}: pool "${binding}" (${specifier}) does not pass a src/data paper-results JSON as its results`);
+      continue;
+    }
+    const file = basename(jsonPath);
+    const other = files.get(file);
+    if (other) problems.push(`${INGESTION_POOLS}: pools "${other}" and "${binding}" both carry src/data/${file}`);
+    else files.set(file, binding);
+  }
+  return files;
+}
+
 export function checkRegistries(rootDir: string = resolve(dirname(fileURLToPath(import.meta.url)), "../..")): RegistryCheckReport {
   const problems: string[] = [];
   const summary: RegistryCheckReport["summary"] = {
@@ -1764,8 +1823,20 @@ export function checkRegistries(rootDir: string = resolve(dirname(fileURLToPath(
       : [];
     summary.paperResultsOnDisk = onDiskJson.length;
 
+    // Since the pool generator (7f4e40dcf), a pool written with `definePool` is not imported here at all: it is one
+    // line in src/data/reasoning/ingestion-pools.ts, and paper-results.ts merges every pool there with
+    // `for (const pool of ingestionPools) batches.push(pool.results)`. Its JSON is registered only if that loop is
+    // present and the registry both imports and pushes the pool, and the pool passes that JSON as `results`. A JSON
+    // file reached neither way is still an unregistered batch.
+    const registryFiles = collectRegistryPoolBatches(rootDir, paperResultsSrc, problems);
+    for (const [file, pool] of registryFiles) {
+      if (importedFiles.has(file)) {
+        problems.push(`src/data/paper-results.ts: batch src/data/${file} is merged twice: imported here and by pool "${pool}" in src/data/reasoning/ingestion-pools.ts`);
+      }
+    }
+
     for (const file of onDiskJson) {
-      if (!importedFiles.has(file)) {
+      if (!importedFiles.has(file) && !registryFiles.has(file)) {
         problems.push(`src/data/paper-results.ts: unregistered paper-results batch on disk: src/data/${file}`);
       }
     }
@@ -1774,20 +1845,35 @@ export function checkRegistries(rootDir: string = resolve(dirname(fileURLToPath(
         problems.push(`src/data/paper-results.ts: imported JSON batch does not exist on disk: src/data/${file}`);
       }
     }
+    for (const [file] of registryFiles) {
+      if (!existsSync(join(dataDir, file))) {
+        problems.push(`src/data/reasoning/ingestion-pools.ts: pool JSON batch does not exist on disk: src/data/${file}`);
+      }
+    }
 
     const batchesDecl = locateBracketedDecl(paperResultsSrc, BATCHES_ANCHOR, "[", "]");
     if (!batchesDecl) {
       problems.push("src/data/paper-results.ts: could not locate `const batches = [...]`");
     } else {
-      const batchIds = splitTopLevel(batchesDecl.inner).items.map((it) => it.code.trim());
-      summary.paperResultsBatches = batchIds.length;
+      // A batch is registered by the `batches` literal (one line or many) or, since the literal stopped growing, by a
+      // `batches.push(binding)` statement after it, where a TS wrapper may be called: `batches.push(pool177Results())`.
+      // Both count; anything else that names `batches` (the registry loop's `pool.results`) is not a binding.
+      const afterBatches = paperResultsSrc.slice(batchesDecl.end);
+      const pushedIds = [...afterBatches.matchAll(/\bbatches\.push\(\s*([A-Za-z_$][\w$]*)\s*(?:\(\s*\))?\s*\)/g)].map((m) => m[1]);
+      const batchIds = [...splitTopLevel(batchesDecl.inner).items.map((it) => it.code.trim()), ...pushedIds];
+      summary.paperResultsBatches = batchIds.length + registryFiles.size;
       for (const dup of findDuplicateStrings(batchIds)) {
         problems.push(`src/data/paper-results.ts: duplicate identifier "${dup}" in batches array`);
       }
       const batchSet = new Set(batchIds);
-      const afterBatches = paperResultsSrc.slice(batchesDecl.end);
       for (const [file, binding] of importedFiles) {
-        const customMerged = new RegExp(`Object\\.entries\\(\\s*${binding}\\s*\\)`).test(afterBatches);
+        // Some batches skip `batches` and are merged straight into `byPmid`: iterated with `Object.entries(binding)`,
+        // a wrapper called on it (`appendPool77Results(byPmid)`), or passed to such a call alongside it
+        // (`registerPool104(byPmid, pool104GuMelResults)`). Each is registered by that call and by nothing else.
+        const customMerged =
+          new RegExp(`Object\\.entries\\(\\s*${binding}\\s*\\)`).test(afterBatches) ||
+          new RegExp(`\\b${binding}\\(\\s*byPmid\\b`).test(afterBatches) ||
+          new RegExp(`\\b[A-Za-z_$][\\w$]*\\(\\s*byPmid\\s*,[^;)]*\\b${binding}\\b`).test(afterBatches);
         if (customMerged && !batchSet.has(binding)) {
           summary.paperResultsBatches += 1;
         } else if (!batchSet.has(binding)) {

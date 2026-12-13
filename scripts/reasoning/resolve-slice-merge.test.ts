@@ -522,6 +522,66 @@ describe("resolve-slice-merge: diff3 markers, malformed markers, in-place file r
   });
 });
 
+describe("resolve-slice-merge: --check counts every way paper-results.ts registers a batch", () => {
+  function writePoolFixture(root: string, registryLines: string[]): void {
+    mkdirSync(join(root, "src/data/reasoning"), { recursive: true });
+    for (const f of ["paper-results.json", "paper-results-pushed.json", "paper-results-wrapped.json",
+      "paper-results-direct.json", "paper-results-fulltext-pool1.json", "paper-results-fulltext-pool2.json"]) {
+      writeFileSync(join(root, "src/data", f), "{}");
+    }
+    writeFileSync(
+      join(root, "src/data/paper-results.ts"),
+      [
+        'import reviewed from "./paper-results.json";',
+        "const batches: Record<string, unknown[]>[] = [",
+        "  reviewed,",
+        "];",
+        'import pushed from "./paper-results-pushed.json"; batches.push(pushed);',
+        'import { wrappedResults } from "./reasoning/wrapped"; batches.push(wrappedResults());',
+        'import { ingestionPools } from "./reasoning/ingestion-pools"; for (const pool of ingestionPools) batches.push(pool.results);',
+        "const byPmid: Record<string, unknown[]> = {};",
+        'import direct from "./paper-results-direct.json"; import { registerDirect } from "./reasoning/direct"; registerDirect(byPmid, direct);',
+        "",
+      ].join("\n"),
+    );
+    writeFileSync(join(root, "src/data/reasoning/wrapped.ts"), 'import batch from "../paper-results-wrapped.json";\nexport const wrappedResults = () => batch;\n');
+    writeFileSync(join(root, "src/data/reasoning/direct.ts"), "export function registerDirect() {}\n");
+    for (const n of [1, 2]) {
+      writeFileSync(
+        join(root, `src/data/reasoning/pool${n}.ts`),
+        `import batch from "../paper-results-fulltext-pool${n}.json";\nexport const pool${n} = definePool({ pool: ${n}, results: batch, readings: [] });\n`,
+      );
+    }
+    writeFileSync(
+      join(root, "src/data/reasoning/ingestion-pools.ts"),
+      ["export const ingestionPools: IngestionPool[] = [];", ...registryLines, ""].join("\n"),
+    );
+  }
+  const paperResultsProblems = (root: string) =>
+    checkRegistries(root).problems.filter((p) => p.startsWith("src/data/paper-results.ts") || p.startsWith("src/data/reasoning/ingestion-pools.ts"));
+
+  it("accepts the literal, push lines, wrapper calls, direct byPmid merges and registry pools", () => {
+    const root = makeTempDir();
+    writePoolFixture(root, [
+      'import { pool1 } from "./pool1"; ingestionPools.push(pool1);',
+      'import { pool2 } from "./pool2"; ingestionPools.push(pool2);',
+    ]);
+    expect(paperResultsProblems(root)).toEqual([]);
+    expect(checkRegistries(root).summary.paperResultsBatches).toBe(6);
+  });
+
+  it("still fails a JSON batch on disk that nothing registers, and a registry pool that is imported but never pushed", () => {
+    const root = makeTempDir();
+    writePoolFixture(root, ['import { pool1 } from "./pool1"; ingestionPools.push(pool1);', 'import { pool2 } from "./pool2";']);
+    writeFileSync(join(root, "src/data/paper-results-fulltext-stray.json"), "{}");
+    expect(paperResultsProblems(root).sort()).toEqual([
+      "src/data/paper-results.ts: unregistered paper-results batch on disk: src/data/paper-results-fulltext-pool2.json",
+      "src/data/paper-results.ts: unregistered paper-results batch on disk: src/data/paper-results-fulltext-stray.json",
+      'src/data/reasoning/ingestion-pools.ts: pool "pool2" is imported but never pushed',
+    ]);
+  });
+});
+
 describe("resolve-slice-merge: round-trip conflict simulation on all 5 real repository files", () => {
   it("resolves synthetic two-branch conflicts injected into the live 5 registry files", () => {
     // 1. Live src/data/paper-results.ts
@@ -531,12 +591,16 @@ describe("resolve-slice-merge: round-trip conflict simulation on all 5 real repo
         /^import /m,
         '<<<<<<< HEAD\nimport syntheticA from "./paper-results-synthetic-a.json";\n=======\nimport syntheticB from "./paper-results-synthetic-b.json";\n>>>>>>> wave-b\nimport ',
       )
+      // The `batches` literal now spans many lines (one entry per line at its end), so the two branches each append
+      // an entry before its closing bracket, which is where a parallel round adds one.
       .replace(
-        /(const batches[^\n]*)\];/,
-        "<<<<<<< HEAD\n$1, syntheticA];\n=======\n$1, syntheticB];\n>>>>>>> wave-b",
+        /(const batches[^\n]*\n[\s\S]*?)\n\];/,
+        "$1\n<<<<<<< HEAD\n  syntheticA,\n=======\n  syntheticB,\n>>>>>>> wave-b\n];",
       );
+    expect(prConflicted).toContain("  syntheticA,\n=======");
     const prResolved = resolveRegistryText("src/data/paper-results.ts", prConflicted);
-    expect(prResolved.resolved).toContain("syntheticA, syntheticB];");
+    expect(prResolved.resolved).toContain("  syntheticA,\n  syntheticB,\n];");
+    expect(prResolved.resolved).not.toContain("<<<<<<<");
 
     // 2. Live src/data/reasoning/index.ts
     const liveReasoning = readFileSync(join(REPO_ROOT, "src/data/reasoning/index.ts"), "utf8");
@@ -554,12 +618,21 @@ describe("resolve-slice-merge: round-trip conflict simulation on all 5 real repo
 
     // 3. Live src/data/spikes/index.ts
     const liveSpikes = readFileSync(join(REPO_ROOT, "src/data/spikes/index.ts"), "utf8");
-    const siConflicted = liveSpikes.replace(
-      /(const spikes:\s*Spike\[\]\s*=\s*\[[^\n]*)\];/,
-      '<<<<<<< HEAD\nimport synSpikeA from "./syn-a";\n$1, synSpikeA];\n=======\nimport synSpikeB from "./syn-b";\n$1, synSpikeB];\n>>>>>>> wave-b',
-    );
+    // The `spikes` literal spans many lines too, so each branch adds an import and an entry before its closing bracket.
+    const siConflicted = liveSpikes
+      .replace(
+        /^import /m,
+        '<<<<<<< HEAD\nimport synSpikeA from "./syn-a";\n=======\nimport synSpikeB from "./syn-b";\n>>>>>>> wave-b\nimport ',
+      )
+      .replace(
+        /(const spikes:\s*Spike\[\]\s*=\s*\[[^\n]*\n[\s\S]*?)\n\];/,
+        "$1\n<<<<<<< HEAD\n  synSpikeA,\n=======\n  synSpikeB,\n>>>>>>> wave-b\n];",
+      );
+    expect(siConflicted).toContain("  synSpikeA,\n=======");
     const siResolved = resolveRegistryText("src/data/spikes/index.ts", siConflicted);
-    expect(siResolved.resolved).toContain("synSpikeA, synSpikeB];");
+    expect(siResolved.resolved).toContain("  synSpikeA,\n  synSpikeB,\n];");
+    expect(siResolved.resolved).toContain('import synSpikeA from "./syn-a";');
+    expect(siResolved.resolved).toContain('import synSpikeB from "./syn-b";');
 
     // 4. Live scripts/spike-sources.ts
     const liveSpikeSources = readFileSync(join(REPO_ROOT, "scripts/spike-sources.ts"), "utf8");

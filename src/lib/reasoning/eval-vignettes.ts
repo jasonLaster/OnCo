@@ -1547,6 +1547,36 @@ sequencing.push(
       { applies: ["sgc-dxd"], excludes: ["sgc-cab", "sgc-enza", "sgc-tdm"], against: [["sgc-dxd", "sgc-lung"]] })],
 );
 
+const nmModel = "nmibc-treatment-decision";
+const nmCase = (risk: NonNullable<Situation["nmibcRisk"]>[number],
+  bcg: NonNullable<Situation["nmibcBcgStatus"]>[number] = "naive"): Situation =>
+  ({ cancer: "non-muscle-invasive-bladder-cancer", nmibcRisk: [risk], nmibcBcgStatus: [bcg] });
+const nmCis = nmCase("high", "unresponsive-cis");
+boundaries.push(
+  ["nmibc-resection", "After TURBT, when is a single immediate dose appropriate and when is a course discussed?",
+    single(nmModel, { ...nmCase("low"), nmibcInstillation: ["safe"] }, { applies: ["nmibc-resection", "nmibc-gem", "nmibc-mmc"],
+      excludes: ["nmibc-course-gem", "nmibc-short"] }),
+    single(nmModel, { ...nmCase("low"), nmibcInstillation: ["avoid"] }, { applies: ["nmibc-resection"], excludes: ["nmibc-gem", "nmibc-mmc"] }),
+    single(nmModel, nmCase("intermediate"), { applies: ["nmibc-resection", "nmibc-course-gem", "nmibc-course-mmc", "nmibc-short"],
+      excludes: ["nmibc-long", "nmibc-potomac"] })],
+  ["nmibc-first", "What changes with high-risk disease before any BCG?",
+    single(nmModel, nmCase("high"), { applies: ["nmibc-long", "nmibc-potomac", "nmibc-crest"], excludes: ["nmibc-pembro", "nmibc-short"],
+      against: [["nmibc-potomac", "nmibc-toxicity"]], open: [["nmibc-long", "nmibc-duration-subgroup"]] }),
+    single(nmModel, nmCase("high", "other"), { excludes: ["nmibc-long", "nmibc-crest", "nmibc-pembro"] })],
+  ["nmibc-cis", "After adequate BCG, how do carcinoma in situ and the decision about cystectomy affect the evidence?",
+    single(nmModel, nmCis, { applies: ["nmibc-standard"], unknown: { "nmibc-pembro": ["nmibcSurgery"] } }),
+    single(nmModel, { ...nmCis, nmibcSurgery: ["declined"] }, {
+      applies: ["nmibc-standard", "nmibc-pembro", "nmibc-nado", "nmibc-quilt", "nmibc-device", "nmibc-bond", "nmibc-sequential"],
+      excludes: ["nmibc-long", "nmibc-potomac"], open: [["nmibc-pembro", "nmibc-pembro-no-control"], ["nmibc-device", "p14-gu-sun-c2-cr-no-control"]],
+    }),
+    single(nmModel, { ...nmCase("high", "unresponsive-papillary"), nmibcSurgery: ["unfit"] }, {
+      applies: ["nmibc-sequential"], excludes: ["nmibc-pembro", "nmibc-nado", "nmibc-device", "nmibc-bond"],
+    })],
+  ["nmibc-adverse", "Does persistent high-grade T1 or an aggressive variant prompt early cystectomy review?",
+    single(nmModel, nmCase("very-high"), { applies: ["nmibc-resection", "nmibc-early"], excludes: ["nmibc-long", "nmibc-potomac", "nmibc-gem"] }),
+    single(nmModel, nmCase("high"), { applies: ["nmibc-long"], excludes: ["nmibc-early"] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

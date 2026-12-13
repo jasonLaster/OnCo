@@ -8,6 +8,7 @@ import { lungEarlyStageCompiledConfig } from "./lung-early-stage";
 import { pancreaticFirstTreatmentCompiledConfig } from "./pancreatic-first-treatment";
 import { gtnTreatmentConfig } from "./gtn-treatment";
 import { salivaryGlandConfig } from "./salivary-gland";
+import { nmibcTreatmentConfig } from "./nmibc-treatment";
 import { penileCancerConfig } from "./penile-cancer";
 import { prostateLocalisedCompiledConfig } from "./prostate-localised";
 import { tnbcAfterChemotherapyCompiledConfig } from "./tnbc-after-chemotherapy";
@@ -28,6 +29,7 @@ export const COMPILED_TOOL_CONFIGS: Record<string, CompileConfig> = {
   "pancreatic-first-decision": pancreaticFirstTreatmentCompiledConfig,
   "gtn-treatment-decision": gtnTreatmentConfig,
   "salivary-gland-decision": salivaryGlandConfig,
+  "nmibc-treatment-decision": nmibcTreatmentConfig,
   "penile-cancer-decision": penileCancerConfig,
   "prostate-localised-decision": prostateLocalisedCompiledConfig,
   "tnbc-residual-adjuvant-decision": tnbcAfterChemotherapyCompiledConfig,

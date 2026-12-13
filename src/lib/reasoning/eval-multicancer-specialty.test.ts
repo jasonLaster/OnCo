@@ -1,18 +1,19 @@
 import { beforeAll, describe, expect, it } from "vitest";
+import { decisionModels } from "@/data/reasoning";
 import { axes, failureKey, runSpecialtyEval, samplingGroups, specialtyCases, summarizeSpecialties } from "./eval-multicancer-specialty";
 
 describe("synthetic multi-cancer specialty evaluation", () => {
   let report: ReturnType<typeof runSpecialtyEval>;
   beforeAll(() => { report = runSpecialtyEval(); }, 120_000);
 
-  it("counts 96 distinct question families once, with twelve in each of eight groups", () => {
-    expect(new Set(specialtyCases.map(c => c.id)).size).toBe(96);
-    expect(new Set(specialtyCases.map(c => c.question)).size).toBe(96);
-    expect(report.overall.total).toBe(96);
+  it("counts 128 distinct question families once, with sixteen in each of eight groups", () => {
+    expect(new Set(specialtyCases.map(c => c.id)).size).toBe(128);
+    expect(new Set(specialtyCases.map(c => c.question)).size).toBe(128);
+    expect(report.overall.total).toBe(128);
     expect(report.groups.map(g => g.group)).toEqual(samplingGroups);
-    expect(report.groups.map(g => g.total)).toEqual(Array(8).fill(12));
-    expect(report.overall.specialties).toBeGreaterThanOrEqual(34);
-    expect(report.modelCount).toBeGreaterThanOrEqual(60);
+    expect(report.groups.map(g => g.total)).toEqual(Array(8).fill(16));
+    expect(report.overall.specialties).toBeGreaterThanOrEqual(53);
+    expect(report.modelCount).toBeGreaterThanOrEqual(70);
     expect(report.provenance).toContain("Authored synthetic clinical scenarios");
     expect(report.provenance).toContain("No real patient submissions");
     expect(report.provenance).toContain("Descriptive 95% Wilson intervals only. No estimate of clinical benefit.");
@@ -21,13 +22,46 @@ describe("synthetic multi-cancer specialty evaluation", () => {
   it("keeps the new disease slices represented even if the overall model count grows", () => {
     const models = new Set(report.results.flatMap(r => r.models));
     expect(models.size).toBe(report.modelCount);
+    expect(report.missingModels).toEqual([]);
+    expect([...models].sort()).toEqual(decisionModels.map(m => m.id).sort());
     for (const model of [
+      "rectal-neoadjuvant", "follicular-lymphoma", "mantle-cell-lymphoma", "vulvar-cancer", "hnscc-treatment",
+      "nasopharyngeal-carcinoma", "melanoma-stage-iii-perioperative", "tnbc-neoadjuvant-backbone", "metastatic-tnbc-sequencing",
       "thymic-tumours", "anal-scc", "incidental-gallbladder", "gallbladder-polyp", "testicular-gct",
       "pcnsl-treatment", "t-cell-lymphoma", "waldenstrom-treatment", "cml-treatment", "mpn-treatment", "all-treatment",
       "idh-mutant-glioma", "adrenocortical-carcinoma", "kaposi-sarcoma", "bone-sarcoma", "soft-tissue-sarcoma",
       "uveal-melanoma", "cutaneous-scc", "merkel-cell", "bcc-treatment", "mastectomy-type", "breast-axilla-nodal-rt",
       "breast-radiotherapy", "breast-survivorship", "metastatic-her2", "metastatic-hrpos-sequencing",
     ]) expect(models.has(model + "-decision"), model).toBe(true);
+  });
+
+  it("preserves the original 96 passes and exercises a withheld fact, exclusion and safety challenge in each addition", () => {
+    const original = report.results.filter(r => Number(r.id.slice(1)) <= 12);
+    expect(summarizeSpecialties(original)).toMatchObject({ total: 96, passed: 96, specialties: 47, criticalSafetyMisses: 0 });
+    expect(new Set(original.flatMap(r => r.models)).size).toBe(61);
+    for (const [index, prefix] of [..."TIUHGCRB"].entries()) {
+      for (let n = 1; n <= 16; n++) {
+        const id = prefix + n;
+        const result = report.results.find(r => r.id === id)!;
+        expect(result.group, id).toBe(samplingGroups[index]);
+        if (n <= 12) {
+          expect(result.passed, id).toBe(true);
+          continue;
+        }
+        const checks = result.checks;
+        expect(checks.some(c => c.expected === "applies/applies/applies" && c.pass), id).toBe(true);
+        expect(checks.some(c => c.expected === "ineligible/ineligible/ineligible" && c.pass), id).toBe(true);
+        expect(checks.some(c => c.label.endsWith(" missing/board/nextTests") && c.pass), id).toBe(true);
+        expect(checks.some(c => c.label.includes(" challenge ") && c.label.endsWith(" server/browser/board")), id).toBe(true);
+      }
+    }
+  });
+
+  it("checks repeat exposure separately from missing prerequisites", () => {
+    for (const [id, relation] of [["U16", "same-class"], ["B14", "same-drug"]]) {
+      const checks = report.results.find(r => r.id === id)!.checks.filter(c => c.label.includes(" rechallenge "));
+      expect(checks.map(c => c.observed), id).toEqual(["none", relation + "/undetermined", relation + "/warning", relation + "/exposure"]);
+    }
   });
 
   it("replays the complete ordered scorecard and every observed check deterministically", () => {
@@ -89,14 +123,21 @@ describe("synthetic multi-cancer specialty evaluation", () => {
     expect(failures.map(r => [r.id, r.checks.filter(c => !c.pass).map(failureKey)])).toEqual([]);
     expect(report.overall.unexpectedFailures).toBe(0);
     expect(report.staleGaps).toEqual([]);
-    // Wave 26A closed every declared gap: nothing is excused, and the browser matches the server on every visit.
-    expect(report.overall.knownGaps).toBe(0);
-    expect(report.overall.passed).toBe(report.overall.total);
-    expect(report.parity.matched).toBe(report.parity.total);
+    expect(report.overall.knownGaps).toBe(report.results.filter(r => r.knownGap).length);
+    for (const r of report.results.filter(r => r.knownGap)) {
+      expect(r.passed, r.id).toBe(false);
+      if (r.checks.some(c => c.axis === "safety" && !c.pass)) expect(r.critical, r.id).toBe(true);
+    }
     expect(report.strictPass).toBe(report.overall.criticalSafetyMisses === 0);
     for (const s of [report.overall, ...report.groups]) {
       expect(s.passed + s.knownGaps + s.unexpectedFailures).toBe(s.total);
     }
+  });
+
+  it("requires full passes and alert parity even with declared gaps", () => {
+    expect(report.overall.knownGaps).toBe(0);
+    expect(report.overall.passed).toBe(report.overall.total);
+    expect(report.parity.matched).toBe(report.parity.total);
   });
 
   it("blocks every critical safety miss even when the failure is known", () => {

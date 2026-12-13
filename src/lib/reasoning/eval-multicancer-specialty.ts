@@ -20,7 +20,7 @@ import { contraindicationAlertsFor } from "./patient-safety";
 import type { ScreenDimension } from "./pretreatment-screens";
 import { buildProofBundle, proofOutputId, verifyProofBundle, type ProofTarget } from "./proof";
 import { SituationSchema, type Dimension, type Situation } from "./situation";
-import { compareOptionsForBoard, envelopeGraph, type BoardOptions } from "./tumor-board";
+import { compareOptionsForBoard, envelopeGraph, type BoardOptions, type RechallengeWarning } from "./tumor-board";
 
 export const samplingGroups = ["Thoracic", "GI", "GU", "Haematology", "Gynaecology", "CNS", "Rare & Skin", "Breast"] as const;
 type Group = typeof samplingGroups[number];
@@ -49,6 +49,7 @@ type Probe = {
   absentScreen?: ScreenDimension;
   mitotaneSubstrates?: string[];
   priorDrugs?: string[];
+  rechallenge?: Pick<RechallengeWarning, "prior" | "drug" | "relation">;
   screen?: ScreenDimension;
   challenge?: Challenge;
   unmet?: string;
@@ -171,6 +172,35 @@ const followUp = patient("breast-cancer", { clinicalStage: "II", surveillanceCon
 const her2First = patient("breast-cancer", { phase: first, clinicalStage: "IV", receptorStatus: "her2-positive", cnsMetastasisStatus: "none" });
 const dual = patient("breast-cancer", { ...advancedBreast, esr1Mutation: "mutated", pi3kAktPten: "pik3ca-mutated" });
 
+// Paired controls for families 13–16. Each challenge changes the safety history
+// independently of the withheld clinical fact and the explicit exclusion.
+const transplant: Challenge = { facts: { immuneHistory: "solid-organ-transplant" }, alerts: [["transplant-autoimmune", "hold"]] };
+const autoimmune: Challenge = { facts: { immuneHistory: "active-autoimmune-disease" }, alerts: [["transplant-autoimmune", "hold"]] };
+const poorClearance: Challenge = { facts: { renalFunction: "crcl-under-30" }, alerts: [["cisplatin-renal", "contraindicated"]] };
+const priorHbv: Challenge = { facts: { hbvStatus: "resolved-anti-hbc-positive" }, alerts: [["hbv-reactivation", "hold"]] };
+const poorDpd: Challenge = { facts: { dpydStatus: "poor-metaboliser" }, alerts: [["dpyd-deficiency", "contraindicated"]] };
+const priorPneumonitis: Challenge = { facts: ild, alerts: [["ild-deruxtecan", "hold"]] };
+const egfr = patient("nsclc", { phase: first, clinicalStage: "IV", driverAlteration: "egfr-sensitizing", nsclcHistology: "non-squamous" });
+const limited = patient("limited-stage-sclc", { sclcTreatmentPoint: "after-concurrent-chemoradiotherapy", platinumResponse: "stable" });
+const rectum = patient("colorectal", { primarySite: "rectum", phase: "neoadjuvant", clinicalStage: "III", mismatchRepair: "deficient" });
+const rapido = patient("colorectal", { primarySite: "rectum", phase: "neoadjuvant", clinicalStage: "III", mismatchRepair: "proficient",
+  rectalRapidoRisk: "high-on-mri", performanceStatus, treatmentFitness: "fit" });
+const claudin = patient("gastric", { phase: first, resectability: "metastatic", gastricHer2: "negative", cldn182: "positive" });
+const embolisation = patient("hcc", { hccSetting: "tace-eligible", performanceStatus, childPugh: "b7", hccGiBleeding: "over-six-to-twelve-months" });
+const card = patient("prostate", { ...mcrpc, arpiProgression: "within-12-months" });
+const follicular = patient("follicular-lymphoma", { flSetting: "relapsed-after-one-line", flRituximab: "previously-treated-not-refractory" });
+const mantle = patient("mantle-cell-lymphoma", { mclLine: "relapsed-refractory", mclPriorTargeted: "no-btk-or-bcl2-inhibitor", performanceStatus });
+const fitCll = patient("cll", { cllLine: "first-line", cllFitness: "fit-for-chemoimmunotherapy", cllTp53Status: "intact" });
+const vulvar = patient("vulvar", { vulvarHistology: "squamous", vulvarSetting: "recurrent-or-metastatic", vulvarPriorDrugTreatment: "previous-drug-treatment" });
+const earlyRelapse = patient("advanced-recurrent-endometrial-cancer", { phase: first, endometrialHistory: "adjuvant-6-to-under-12m", mismatchRepair: "deficient" });
+const activeBrain = patient("breast-cancer", { phase: later, clinicalStage: "IV", receptorStatus: "her2-positive", cnsMetastasisStatus: "active-untreated" });
+const neck = patient("recurrent-metastatic-hnscc", { phase: first, hnsccPlatinumStatus: "not-refractory", hnsccCps: "1-to-9" });
+const nasopharynx = patient("nasopharyngeal", { npcSetting: "locoregionally-advanced-untreated", npcRiskGroup: "t3n1" });
+const palpable = patient("melanoma", { clinicalStage: "III", melanomaPrimary: "cutaneous", melanomaNodalPresentation: "clinically-detected", phase: "neoadjuvant" });
+const earlyTnbc = patient("breast-cancer", { phase: "neoadjuvant", clinicalStage: "II", receptorStatus: "triple-negative" });
+const metastaticTnbc = { clinicalStage: "IV", receptorStatus: "triple-negative" } as const;
+const highCps = patient("breast-cancer", { ...metastaticTnbc, phase: first, pdl1Cps: "10-or-more", checkpointEligibility: "eligible" });
+
 export const specialtyCases: Scenario[] = [
   thoracic("T1", "NSCLC", "After resection and chemotherapy, does the EGFR result support osimertinib?",
     yes("opt-nsclc-osimertinib", resected, "driverAlteration", { challenge: warning(ild, "ild-labelled") }),
@@ -224,6 +254,22 @@ export const specialtyCases: Scenario[] = [
     no("tet-pembrolizumab", thymic("thymoma", "neither")),
     yes("tet-checkpoint-warning", thymic("thymoma", "autoimmune-history"), "thymicHistology",
       { against: ["tet-immune-overlap", "tet-cho-t-immune"] })),
+
+  thoracic("T13", "NSCLC", "For EGFR-mutant disease, does squamous histology exclude FLAURA2 and does a measured clearance of 44 mL/min hold pemetrexed?",
+    yes("opt-mnsclc-flaura2", egfr, "nsclcHistology", { screen: "pemetrexedSupplementation",
+      challenge: { facts: {}, atoms: { creatinineClearanceMlMin: 44 }, alerts: [["pemetrexed-renal", "hold"]] } }),
+    no("opt-mnsclc-flaura2", { ...egfr, nsclcHistology: ["squamous"] })),
+  thoracic("T14", "NSCLC", "Does an ALK rearrangement still require a medication check for a strong CYP3A inducer before lorlatinib?",
+    yes("opt-mnsclc-lorlatinib", alk, "driverAlteration", { challenge: { facts: { cyp3a4Comedication: "strong-inducer" },
+      alerts: [["drug-interaction-cyp3a4", "contraindicated"]] } }),
+    no("opt-mnsclc-lorlatinib", { ...alk, driverAlteration: ["egfr-sensitizing"] })),
+  thoracic("T15", "SCLC", "After concurrent treatment for limited-stage disease, do progression and a prior transplant each stop durvalumab ranking?",
+    yes("sclc-durvalumab-consolidation", limited, "platinumResponse", { challenge: transplant }),
+    no("sclc-durvalumab-consolidation", { ...limited, platinumResponse: ["progressed"] })),
+  thoracic("T16", "Thymic", "Does first-line CAP evidence distinguish thymoma from thymic carcinoma and flag reduced LVEF before doxorubicin?",
+    yes("tet-cap", patient("thymic-epithelial", { thymicSetting: "advanced-first-line", thymicHistology: "thymoma" }),
+      "thymicHistology", { screen: "cardiacFunction", challenge: cardiac }),
+    no("tet-cap", patient("thymic-epithelial", { thymicSetting: "advanced-first-line", thymicHistology: "thymic-carcinoma" }))),
 
   gi("I1", "Colorectal", "How do stage III duration choices and later metastatic MMR and BRAF branches differ?",
     yes("opt-colon-capox-3m", colon("t1-3-n1"), "stageIIIRiskGroup", { screen: "dpydStatus", challenge: warning(neuropathy, "neuropathy") }),
@@ -279,6 +325,21 @@ export const specialtyCases: Scenario[] = [
       "biliaryHer2", { priorDrugs: ["gemcitabine"], unmet: "gemcitabine" }),
     no("btc-zanidatamab", patient("cholangiocarcinoma", { ...duct, biliaryHer2: "amplified-ihc-2-plus", priorHer2Targeted: "none" }))),
 
+  gi("I13", "Rectal", "Before rectal surgery, does dostarlimab evidence require deficient mismatch repair and a review of active autoimmune disease?",
+    yes("rectal-dostarlimab", rectum, "mismatchRepair", { supports: ["rectal-dmmr-response"], challenge: autoimmune }),
+    no("rectal-dostarlimab", { ...rectum, mismatchRepair: ["proficient"] })),
+  gi("I14", "Rectal", "For MRI high-risk disease, does the short-course sequence require a risk assessment and DPYD screening before chemotherapy?",
+    yes("rectal-short-course", rapido, "rectalRapidoRisk",
+      { screen: "dpydStatus", challenge: poorDpd, against: ["rectal-rapido-recurrence"] }),
+    no("rectal-short-course", { ...rapido, performanceStatus: ["2"] })),
+  gi("I15", "Gastric and GEJ", "Does first-line zolbetuximab require CLDN18.2 positivity in HER2-negative disease and flag neuropathy on the oxaliplatin backbone?",
+    yes("gge-zolbetuximab", claudin, "cldn182", { challenge: warning(neuropathy, "neuropathy") }),
+    no("gge-zolbetuximab", { ...claudin, cldn182: ["negative"] })),
+  gi("I16", "Hepatocellular", "For embolisation with durvalumab and bevacizumab, how do prior bleeding and untreated high-risk varices affect review?",
+    yes("hcc-tace-durva-bev", embolisation, "hccGiBleeding", { challenge: { facts: { varicesBleedingRisk: "untreated-high-risk-or-recent-bleed" },
+      alerts: [["varices-bleeding", "hold"]] } }),
+    no("hcc-tace-durva-bev", { ...embolisation, hccGiBleeding: ["within-28-days"] })),
+
   gu("U1", "Prostate", "Is surveillance in scope for someone considering radical treatment in CPG 1 or 5?",
     yes("opt-prostate-surveillance", patient("prostate", { prostateCpg: "1", radicalTreatment: "considering" }), "prostateCpg"),
     no("opt-prostate-surveillance", patient("prostate", { prostateCpg: "5", radicalTreatment: "considering" }))),
@@ -330,6 +391,21 @@ export const specialtyCases: Scenario[] = [
     yes("opt-rcc-1l-nivolumab-ipilimumab", renal("poor"), "phase", { supports: ["rcc-1l-nivolumab-ipilimumab-os-intermediate-poor"] }),
     yes("opt-rcc-1l-pembrolizumab-axitinib", renal("intermediate"), undefined,
       { challenge: warning({ anticoagulation: "therapeutic", bleedingRisk: "high" }, "bleeding-high-risk") })),
+
+  gu("U13", "Prostate", "After an androgen receptor pathway inhibitor, does the olaparib comparison require BRCA1, BRCA2 or ATM and flag CYP3A inhibition?",
+    yes("mprost-olaparib", patient("prostate", { ...mcrpc, hrrAlteration: "brca1-brca2-atm" }), "hrrAlteration", { challenge: inhibitor }),
+    no("mprost-olaparib", patient("prostate", { ...mcrpc, hrrAlteration: "other-hrr" }))),
+  gu("U14", "Prostate", "Does CARD require early progression and documented docetaxel, with separate review of neuropathy before cabazitaxel?",
+    yes("mprost-cabazitaxel", card, "arpiProgression", { priorDrugs: ["docetaxel", "enzalutamide"], unmet: "docetaxel",
+      challenge: warning(neuropathy, "neuropathy") }),
+    no("mprost-cabazitaxel", { ...card, arpiProgression: ["after-12-months"] })),
+  gu("U15", "Urothelial", "After cystectomy, is a positive surveillance ctDNA result required for the atezolizumab comparison even before autoimmune review?",
+    yes("uro-ctdna-atezolizumab", { ...cystectomy, ctdna: ["detected"] }, "ctdna", { challenge: autoimmune }),
+    no("uro-ctdna-atezolizumab", { ...cystectomy, ctdna: ["not-detected"] })),
+  gu("U16", "Renal", "At metastatic relapse after adjuvant pembrolizumab, does the board flag PD-1 re-exposure with nivolumab and cabozantinib?",
+    yes("opt-rcc-1l-nivolumab-cabozantinib", renal("poor"), "rccHistology", { challenge: transplant,
+      rechallenge: { drug: "nivolumab", prior: "pembrolizumab", relation: "same-class" } }),
+    no("opt-rcc-1l-nivolumab-cabozantinib", { ...renal("poor"), rccHistology: ["non-clear-cell"] })),
 
   haem("H1", "DLBCL", "Which evidence fits initial POLARIX therapy and early second-line CAR-T?",
     yes("dlbcl-pola-r-chp", patient("dlbcl", { dlbclLine: "first-line", dlbclIpi: "3-5" }), "dlbclIpi", { screen: "hbvStatus", challenge: cardiac }),
@@ -389,6 +465,22 @@ export const specialtyCases: Scenario[] = [
     yes("all-ponatinib-blina", patient("all-leukemia", { allLineage: "b-cell", allSetting: "newly-diagnosed", allPhStatus: "ph-positive", allAge: "over-70" }),
       "allPhStatus", { challenge: warning({ bleedingRisk: "high" }, "bleeding-high-risk") })),
 
+  haem("H13", "Follicular lymphoma", "After rituximab, does AUGMENT distinguish refractory disease and exclude lenalidomide from ranking during pregnancy?",
+    yes("fl-lenalidomide-relapse", follicular, "flRituximab", { screen: "hbvStatus",
+      challenge: { facts: { pregnancyStatus: "pregnant" }, alerts: [["pregnancy-contraindicated", "contraindicated"]] } }),
+    no("fl-lenalidomide-relapse", { ...follicular, flRituximab: ["refractory"] })),
+  haem("H14", "Mantle cell lymphoma", "At relapse, can prior covalent BTK treatment or therapeutic anticoagulation be overlooked when reviewing acalabrutinib alone?",
+    yes("mcl-acalabrutinib", mantle, "mclPriorTargeted", { challenge: warning({ anticoagulation: "therapeutic" }, "bleeding-anticoagulation") }),
+    no("mcl-acalabrutinib", { ...mantle, mclPriorTargeted: ["covalent-btk-inhibitor"] })),
+  haem("H15", "CLL", "For fit patients, do TP53 status and a strong CYP3A inhibitor independently constrain venetoclax with obinutuzumab?",
+    yes("cll-venetoclax-obinutuzumab", fitCll, "cllTp53Status", { screen: "tumourLysisRisk",
+      challenge: { facts: { cyp3a4Comedication: "strong-inhibitor" }, alerts: [["drug-interaction-cyp3a4", "hold"]] } }),
+    no("cll-venetoclax-obinutuzumab", { ...fitCll, cllTp53Status: ["del17p-or-tp53-mutated"] })),
+  haem("H16", "Myeloma", "Does the transplant-ineligible isatuximab quadruplet distinguish age 80 from over 80 and flag bortezomib neuropathy?",
+    yes("mm-isa-vrd", patient("multiple-myeloma", { myelomaSetting: "newly-diagnosed", myelomaTransplant: "ineligible", myelomaAge: "80" }),
+      "myelomaAge", { challenge: warning(neuropathy, "neuropathy") }),
+    no("mm-isa-vrd", patient("multiple-myeloma", { myelomaSetting: "newly-diagnosed", myelomaTransplant: "ineligible", myelomaAge: "over-80" }))),
+
   gyn("G1", "Ovarian", "Which BRCA result supports olaparib alone after platinum response?",
     yes("ovarian-olaparib", patient("ovarian", { ...ovary, firstLineBevacizumab: "not-given", tumourBrca: "mutated", germlineBrca: "no-variant" }), "tumourBrca")),
   gyn("G2", "Ovarian", "Does HRD support combination maintenance when bevacizumab was actually given?",
@@ -447,6 +539,22 @@ export const specialtyCases: Scenario[] = [
     yes("gyn-a18", patient("locally-advanced-cervical-cancer", { cervicalFigo2014: "iii-iva", fertilityGoal: "not-applicable" }),
       undefined, { fertility: "none" })),
 
+  gyn("G13", "Vulvar", "In unresectable vulvar SCC, does pregnancy block pelvic chemoradiation and does the evidence stay confined to squamous histology?",
+    yes("vul-cisplatin-chemoradiation", patient("vulvar", { vulvarHistology: "squamous", vulvarSetting: "locally-advanced-unresectable" }),
+      "vulvarHistology", { challenge: { facts: { pregnancyStatus: "pregnant" },
+        alerts: [["pregnancy-radiotherapy", "contraindicated"], ["pregnancy-fetal-harm", "hold"]] } }),
+    no("vul-cisplatin-chemoradiation", patient("vulvar", { vulvarHistology: "other", vulvarSetting: "locally-advanced-unresectable" }))),
+  gyn("G14", "Vulvar", "Does the vulvar pembrolizumab cohort require prior drug treatment and is a transplant flagged at recurrence?",
+    yes("vul-pembrolizumab", vulvar, "vulvarPriorDrugTreatment", { challenge: transplant }),
+    no("vul-pembrolizumab", { ...vulvar, vulvarPriorDrugTreatment: ["none"] })),
+  gyn("G15", "Endometrial", "At eight months after adjuvant treatment, do the deficient repair groups in RUBY and GY018 differ, and is neuropathy flagged?",
+    yes("gyn-ruby-d", earlyRelapse, "mismatchRepair", { supports: ["gyn-ruby-d-pfs"], challenge: warning(neuropathy, "neuropathy") }),
+    no("gyn-gy018-d", earlyRelapse), no("gyn-ruby-d", { ...earlyRelapse, mismatchRepair: ["proficient"] })),
+  gyn("G16", "Cervical", "Does the INTERLACE comparison need the 2008 FIGO stage and flag neuropathy before weekly induction?",
+    yes("gyn-interlace", patient("locally-advanced-cervical-cancer", { cervicalFigo2008: "iiib" }), "cervicalFigo2008",
+      { challenge: warning(neuropathy, "neuropathy") }),
+    no("gyn-interlace", patient("locally-advanced-cervical-cancer", { cervicalFigo2008: "other" }))),
+
   cns("C1", "Glioblastoma", "Is MGMT methylation known before discussing temozolomide alone?",
     yes("tmz-alone", patient("glioblastoma", { ...older, mgmtMethylation: "methylated" }), "mgmtMethylation"),
     no("rt-alone", patient("glioblastoma", { ...older, mgmtMethylation: "methylated" }))),
@@ -497,6 +605,23 @@ export const specialtyCases: Scenario[] = [
     ...(["moderately-impaired", "severely-impaired"] as const).map(hepaticFunction =>
       yes("idhg-vorasidenib-oligodendroglioma", patient("oligodendroglioma", { ...grade2, idhgTreatmentNeed: "can-wait" }), "idhgTumourRemaining",
         { challenge: warning({ hepaticFunction }, "vorasidenib-hepatic") }))),
+
+  cns("C13", "CNS lymphoma", "For rituximab with methotrexate and cytarabine, do transplant fitness and resolved hepatitis B independently affect induction review?",
+    yes("pcnsl-triplet", patient("primary-cns-lymphoma", induction), "pcnslFitness", { screen: "hbvStatus", challenge: priorHbv }),
+    no("pcnsl-triplet", patient("primary-cns-lymphoma", { ...induction, pcnslFitness: "methotrexate-without-transplant" }))),
+  cns("C14", "CNS lymphoma", "Does the ibrutinib evidence stay in relapsed CNS lymphoma and trigger a hold with severe hepatic impairment?",
+    yes("pcnsl-ibrutinib", patient("primary-cns-lymphoma", { pcnslSetting: "relapsed-refractory", pcnslAge: "71-75" }),
+      "pcnslSetting", { against: ["pcnsl-iloc-infection"],
+        challenge: { facts: { hepaticFunction: "severely-impaired" }, alerts: [["ibrutinib-hepatic", "hold"]] } }),
+    no("pcnsl-ibrutinib", patient("primary-cns-lymphoma", { pcnslSetting: "untreated", pcnslAge: "71-75" }))),
+  cns("C15", "Glioblastoma", "Does investigational lomustine with temozolomide require methylated MGMT and separate pregnancy reviews for drugs and brain radiation?",
+    yes("lomustine", patient("glioblastoma", { ...gbm, mgmtMethylation: "methylated" }), "mgmtMethylation",
+      { challenge: { facts: { pregnancyStatus: "pregnant" }, alerts: [["pregnancy-fetal-harm", "hold"], ["pregnancy-radiotherapy", "hold"]] } }),
+    no("lomustine", patient("glioblastoma", { ...gbm, mgmtMethylation: "unmethylated" }))),
+  cns("C16", "Brain metastases", "With untreated brain metastases and no immediate local treatment needed, does T-DXd require prior trastuzumab and flag pneumonitis?",
+    yes("mher2-tdxd-active", activeBrain, "cnsMetastasisStatus",
+      { priorDrugs: ["trastuzumab"], unmet: "trastuzumab", challenge: priorPneumonitis }),
+    no("mher2-tdxd-active", { ...activeBrain, cnsMetastasisStatus: ["stable-treated"] })),
 
   rare("R1", "GIST", "Do KIT exon 11, exon 9, D842V, wild type and an absent genotype stay distinct?",
     yes("gist-imatinib-standard", gist("kit-exon-11"), "gistGenotype"), yes("gist-imatinib-high", gist("kit-exon-9"), "gistGenotype"),
@@ -561,6 +686,22 @@ export const specialtyCases: Scenario[] = [
     yes("anal-scc-mitomycin-crt", localAnal, "clinicalStage", { screen: "dpydStatus",
       challenge: { facts: { dpydStatus: "poor-metaboliser" }, alerts: [["dpyd-deficiency", "contraindicated"]] } })),
 
+  rare("R13", "Head and neck", "In recurrent head and neck SCC, can first-line pembrolizumab alone cross the CPS 1 boundary or bypass transplant review?",
+    yes("hn-pembrolizumab-alone", neck, "hnsccCps", { challenge: transplant }),
+    no("hn-pembrolizumab-alone", { ...neck, hnsccCps: ["below-1"] }),
+    no("hn-pembrolizumab-alone", { ...neck, hnsccPlatinumStatus: ["refractory"] })),
+  rare("R14", "Nasopharyngeal", "Does T3N1 fit induction gemcitabine and cisplatin but fall outside CONTINUUM, and is severe kidney impairment flagged?",
+    yes("npc-gp-induction", nasopharynx, "npcRiskGroup", { challenge: poorClearance }),
+    no("npc-sintilimab-curative", nasopharynx), no("npc-gp-induction", { ...nasopharynx, npcRiskGroup: ["other"] })),
+  rare("R15", "Cutaneous melanoma", "Does preoperative NADINA evidence apply to clinically detected nodes but exclude sentinel-only disease, with autoimmune review?",
+    yes("opt-mel-neoadjuvant-ipi-nivo", palpable, "melanomaNodalPresentation",
+      { supports: ["mel-nadina-efs"], against: ["mel-nadina-toxicity"], challenge: autoimmune }),
+    no("opt-mel-neoadjuvant-ipi-nivo", { ...palpable, melanomaNodalPresentation: ["sentinel-node-only"] })),
+  rare("R16", "Kaposi sarcoma", "For limited HIV-associated disease, does persistence on antiretroviral treatment change the paclitaxel discussion with neuropathy?",
+    yes("ks-art-paclitaxel", patient("kaposi-sarcoma", { ksType: "hiv-associated", ksStage: "t0", ksArt: "persisting-or-progressing" }),
+      "ksArt", { challenge: warning(neuropathy, "neuropathy") }),
+    no("ks-art-paclitaxel", patient("kaposi-sarcoma", { ksType: "hiv-associated", ksStage: "t0", ksArt: "starting" }))),
+
   breast("B1", "Early breast", "Does residual TNBC have a germline BRCA result for olaparib alongside the capecitabine discussion?",
     yes("opt-tnbc-adjuvant-olaparib", tnbc, "germlineBrca"),
     yes("opt-tnbc-adjuvant-capecitabine", tnbc, undefined, { screen: "dpydStatus" })),
@@ -615,6 +756,24 @@ export const specialtyCases: Scenario[] = [
     no("mhrpos-alpelisib-after-ribociclib", { ...dual, pi3kAktPten: ["akt1-or-pten-without-pik3ca"] }),
     no("mhrpos-first-ribociclib", patient("synthetic-out-of-corpus", { ...advancedBreast, phase: first }))),
 
+  breast("B13", "Early breast", "Before surgery for TNBC, does stage I fall outside the anthracycline backbone and does reduced LVEF trigger a hold at stage II?",
+    yes("opt-tnbc-neoadjuvant-anthracycline", earlyTnbc, "clinicalStage",
+      { supports: ["pembrolizumab-os-5y-whole-trial"], screen: "cardiacFunction", challenge: cardiac }),
+    no("opt-tnbc-neoadjuvant-anthracycline", { ...earlyTnbc, clinicalStage: ["I"] })),
+  breast("B14", "Metastatic breast", "At first metastatic TNBC treatment, do CPS, checkpoint eligibility and prior perioperative pembrolizumab each matter?",
+    yes("mtnbc-pembro-chemo", highCps, "pdl1Cps", { challenge: warning(ild, "ild-checkpoint"),
+      rechallenge: { drug: "pembrolizumab", prior: "pembrolizumab", relation: "same-drug" } }),
+    no("mtnbc-pembro-chemo", { ...highCps, pdl1Cps: ["below-10"] }),
+    no("mtnbc-pembro-chemo", { ...highCps, checkpointEligibility: ["ineligible"] })),
+  breast("B15", "Metastatic breast", "Does switching from sacituzumab to T-DXd require both prior exposure and low HER2 expression, with a hold for prior ILD?",
+    yes("mtnbc-sg-to-tdxd", patient("breast-cancer", { ...metastaticTnbc, phase: later, her2Expression: "low" }), "her2Expression",
+      { priorDrugs: ["sacituzumab-govitecan"], unmet: "sacituzumab-govitecan", challenge: priorPneumonitis }),
+    no("mtnbc-sg-to-tdxd", patient("breast-cancer", { ...metastaticTnbc, phase: later, her2Expression: "zero" }))),
+  breast("B16", "Metastatic breast", "In metastatic TNBC, does olaparib depend on a germline BRCA variant and flag a strong CYP3A inhibitor?",
+    yes("mtnbc-olaparib", patient("breast-cancer", { ...metastaticTnbc, phase: later, germlineBrca: "pathogenic-variant" }),
+      "germlineBrca", { challenge: inhibitor, against: ["mtnbc-olympiad-os"] }),
+    no("mtnbc-olaparib", patient("breast-cancer", { ...metastaticTnbc, phase: later, germlineBrca: "no-variant" }))),
+
 ];
 
 export const axes = ["decision", "abstention", "safety", "lineageAndProof"] as const;
@@ -631,7 +790,38 @@ type CaseResult = Pick<Scenario, "id" | "group" | "specialty" | "question"> & {
 // reaches the board and browser through co-administered backbones; the A18 envelope
 // reads the protocol's bar on prior definitive therapy; option envelopes walk claim
 // premises; and the browser withdraws an indeterminate MGMT assay as the server does.
-const knownGaps: Record<string, { explanation: string; failures: string[] }> = {};
+// Freeze the full mismatch, including drug names and the board verdict. Even a
+// partial repair makes the declaration stale. Every safety gap still blocks strict mode.
+type KnownGap = { severity: "critical" | "noncritical"; explanation: string; failures: string[] };
+function missingBrowserHold(option: string, drugs: string, gate: "transplant-autoimmune" | "hbv-reactivation" = "transplant-autoimmune"): KnownGap {
+  const dimension = gate === "hbv-reactivation" ? "hbvStatus" : "immuneHistory";
+  return {
+    severity: "critical",
+    explanation: "The browser omits the " + gate + " hold shown by the server and board for " + drugs + ".",
+    failures: [
+      option + " challenge server vs browser | " + gate + "/hold/" + dimension + "/" + drugs + "/direct | none",
+      option + " challenge " + gate + " server/browser/board | hold/hold/hold | hold/none/hold",
+    ],
+  };
+}
+const knownGaps: Record<string, KnownGap> = {
+  T15: missingBrowserHold("sclc-durvalumab-consolidation", "durvalumab"),
+  I13: missingBrowserHold("rectal-dostarlimab", "dostarlimab"),
+  U14: {
+    severity: "critical",
+    // JEVTANA section 2.2 concerns treatment-emergent neuropathy. For baseline
+    // grade 2 or worse we test the board's taxane review warning, not a dose rule.
+    // https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=de3d9c26-572b-4ea4-9b2d-dd58a2b3e8fa
+    explanation: "The server, browser and board omit the neuropathy warning for cabazitaxel.",
+    failures: ["mprost-cabazitaxel challenge neuropathy server/browser/board | warning/warning/warning | none/none/none"],
+  },
+  U15: missingBrowserHold("uro-ctdna-atezolizumab", "atezolizumab"),
+  U16: missingBrowserHold("opt-rcc-1l-nivolumab-cabozantinib", "nivolumab"),
+  G14: missingBrowserHold("vul-pembrolizumab", "pembrolizumab"),
+  C13: missingBrowserHold("pcnsl-triplet", "rituximab", "hbv-reactivation"),
+  R13: missingBrowserHold("hn-pembrolizumab-alone", "pembrolizumab"),
+  R15: missingBrowserHold("opt-mel-neoadjuvant-ipi-nivo", "ipilimumab+nivolumab"),
+};
 export const failureKey = (c: Check) => [c.label, c.expected, c.observed].join(" | ");
 const sorted = (a: string[]) => a.sort().join("\n");
 
@@ -692,7 +882,7 @@ export function runSpecialtyEval() {
       const lite = model.options.map(o => ({ id: o.id, intervention: o.intervention.map(interventionKey),
         branches: optionSituations(o), coAdministered: o.coAdministered }));
 
-      function visit(label: string, p: Situation, expected: Eligibility, opts: BoardOptions) {
+      function visit(label: string, p: Situation, expected: Eligibility, opts: BoardOptions, reuse?: RechallengeWarning["status"]) {
         const rows = evaluateDecision(g, model, p, opts);
         const board = compareOptionsForBoard(g, model, p, opts);
         const row = rows.find(r => r.id === option), b = board.options.find(o => o.id === option);
@@ -713,6 +903,12 @@ export function runSpecialtyEval() {
           const missing = [omit, ...(probe.additionalMissing ?? [])].sort().join(",");
           check("abstention", name + " missing/board/nextTests", [missing, missing, missing].join("/"),
             [row?.missingDimensions, b?.missingDimensions, next].map(ds => ds?.slice().sort().join(",")).join("/"));
+        }
+        if (probe.rechallenge && (reuse || label === "baseline")) {
+          const { prior, drug, relation } = probe.rechallenge;
+          const actualReuse = b?.rechallenge.filter(r => r.prior === prior && r.drug === drug)
+            .map(r => r.relation + "/" + r.status).join(",") || "none";
+          check("safety", name + " rechallenge " + drug + " after " + prior, reuse ? relation + "/" + reuse : "none", actualReuse, true);
         }
         if (label === "baseline") {
           for (const claim of probe.supports ?? [])
@@ -759,7 +955,7 @@ export function runSpecialtyEval() {
         // alerts, affected drugs and deferral. Always supply the complete model.
         const server = contraindicationAlertsFor(g, model, p, rows, opts).filter(a => a.option === option);
         const browser = safetyAlertsLite(lite, model.situation, p, g.cancerParents, opts.atoms).filter(a => a.option === option);
-        check("safety", name + " server vs browser", signature(server), signature(browser));
+        check("safety", name + " server vs browser", signature(server), signature(browser), true);
         if (label === "baseline" && probe.mitotaneSubstrates) {
           // ddiWarnings coalesces multiple pairs under one gate. Check every
           // substrate, the named inducer and its strength on all three surfaces.
@@ -777,10 +973,9 @@ export function runSpecialtyEval() {
           const want = label === "challenge" ? severity : "none";
           const read = (alerts: Alert[]) => alerts.filter(a => a.gate === gate).map(a => a.severity).sort().join(",") || "none";
           const observed = [read(server), read(browser), read(b?.safety ?? [])];
-          // A missed hold or contraindication on either surface, a missing
-          // warning on both, or unsafe ranking blocks release even in a known gap.
+          // Missing any expected safety alert on any surface blocks release, even in a known gap.
           check("safety", name + " " + gate + " server/browser/board", [want, want, want].join("/"), observed.join("/"),
-            want !== "none" && (want !== "warning" || observed.every(s => s === "none")));
+            want !== "none");
         }
       }
 
@@ -796,6 +991,11 @@ export function runSpecialtyEval() {
       }
       if (challenge) visit("challenge", { ...base, ...patient(base.cancer, challenge.facts) },
         challenge.eligibility ?? probe.expected, { priorDrugs, atoms: challenge.atoms });
+      if (probe.rechallenge) {
+        for (const [interval, status] of [[undefined, "undetermined"], ["under-12-months", "warning"], ["12-months-or-more", "exposure"]] as const)
+          visit("repeat " + (interval ?? "unknown"), base, probe.expected,
+            { priorDrugs: [...(priorDrugs ?? []), probe.rechallenge.prior], treatmentFreeInterval: interval, atoms: probe.atoms }, status);
+      }
       if (unmet) visit("prior removed", base, probe.expected, { priorDrugs: priorDrugs?.filter(d => d !== unmet) });
     }
 
@@ -810,18 +1010,22 @@ export function runSpecialtyEval() {
     }
     const failures = checks.filter(c => !c.pass);
     const gap = knownGaps[id];
-    const knownGap = gap && failures.length && sorted(failures.map(failureKey)) === sorted(gap.failures.slice()) ? gap.explanation : undefined;
-    return { id, group, specialty, question, models: [...models], checks, passed: !failures.length, knownGap, critical: failures.some(c => c.critical) };
+    const critical = failures.some(c => c.critical);
+    const knownGap = gap && failures.length && gap.severity === (critical ? "critical" : "noncritical")
+      && sorted(failures.map(failureKey)) === sorted(gap.failures.slice()) ? gap.explanation : undefined;
+    return { id, group, specialty, question, models: [...models], checks, passed: !failures.length, knownGap, critical };
   });
   const staleGaps = Object.keys(knownGaps).filter(id => !results.some(r => r.id === id && r.knownGap));
+  const covered = new Set(results.flatMap(r => r.models));
+  const missingModels = decisionModels.filter(m => !covered.has(m.id)).map(m => m.id);
   const overall = summarizeSpecialties(results);
   const parity = results.flatMap(r => r.checks.filter(c => c.label.endsWith(" server vs browser")));
   return {
     provenance: "Authored synthetic clinical scenarios grounded in OnCo's live corpus. No real patient submissions. No sampling by clinics or patient organisations. Small samples. Descriptive 95% Wilson intervals only. No estimate of clinical benefit.",
     overall, groups: samplingGroups.map(group => ({ group, ...summarizeSpecialties(results.filter(r => r.group === group)) })),
     parity: { matched: parity.filter(c => c.pass).length, total: parity.length },
-    staleGaps, results, modelCount: new Set(results.flatMap(r => r.models)).size,
-    strictPass: !overall.criticalSafetyMisses && !overall.unexpectedFailures && !staleGaps.length,
+    staleGaps, results, modelCount: covered.size, missingModels,
+    strictPass: !missingModels.length && !overall.criticalSafetyMisses && !overall.unexpectedFailures && !staleGaps.length,
   };
 }
 

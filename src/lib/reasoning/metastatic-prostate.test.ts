@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { evaluateDecision } from "./decision";
-import type { Situation } from "./situation";
+import { within, type Situation } from "./situation";
 
 const graph = argumentGraph();
 const model = decisionModels.find(m => m.id === "metastatic-prostate-decision")!;
@@ -10,6 +10,21 @@ const eligible = (patient: Omit<Situation, "cancer">) =>
 const hormoneSensitive = ["adt-abiraterone", "adt-alone", "adt-apalutamide", "adt-enzalutamide", "triplet-darolutamide"];
 
 describe("metastatic prostate intensification and sequencing", () => {
+  it("limits the abiraterone food study to castration resistance without requiring metastasis", () => {
+    const patient: Situation = { cancer: "prostate", priorArpi: ["not-given"] };
+    const claims = [...graph.claims.values()].filter(c => c.id.startsWith("p206-abi-"));
+    expect(claims.length).toBeGreaterThan(0);
+    for (const claim of claims) {
+      expect(within(patient, claim.situation)).toBe(false);
+      expect(within({ ...patient, prostateDiseaseState: ["mhspc"] }, claim.situation)).toBe(false);
+      for (const state of ["mcrpc", "nmcrpc"] as const) {
+        expect(within({ ...patient, prostateDiseaseState: [state] }, claim.situation)).toBe(true);
+        expect(within({ ...patient, prostateDiseaseState: [state], priorArpi: ["given"] }, claim.situation)).toBe(false);
+      }
+    }
+    expect(eligible({ prostateDiseaseState: ["nmcrpc"], priorArpi: ["not-given"] })).toEqual([]);
+  });
+
   it("scopes each triplet and the docetaxel doublet to the population its trial enrolled", () => {
     const deNovoHigh = eligible({ prostateDiseaseState: ["mhspc"], mhspcPresentation: ["de-novo"], metastaticVolume: ["high"] });
     expect(deNovoHigh).toEqual([...hormoneSensitive, "adt-docetaxel", "triplet-abiraterone"].sort());

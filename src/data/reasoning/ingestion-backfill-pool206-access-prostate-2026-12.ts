@@ -11,9 +11,11 @@ import { PROSTATE } from "./metastatic-prostate/situations";
 // Only rows with an endpointType enter definePool's completeness check.
 
 // https://clinicaltrials.gov/study/NCT01543776 lists PMID 29590007 and both schedules.
-// Entry required progressive castration-resistant disease, without an explicit metastasis
-// requirement. The situation vocabulary has no stage-independent castration-resistant band.
-const population = { ...PROSTATE, priorArpi: ["not-given"] } satisfies PoolDesign["population"];
+// Patient Selection required progressive castration-resistant disease and permitted
+// PSA progression alone. These are eligibility bounds, not separate subgroup estimates.
+const population = {
+  ...PROSTATE, prostateDiseaseState: ["mcrpc", "nmcrpc"], priorArpi: ["not-given"],
+} satisfies PoolDesign["population"];
 const slice = "metastatic-prostate";
 const additions: Record<string, SliceAddition> = {
   [slice]: { bindings: [], claims: [], defeaters: [], cohorts: [

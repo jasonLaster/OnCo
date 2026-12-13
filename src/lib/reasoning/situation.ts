@@ -258,8 +258,9 @@ export const DIMENSIONS = {
    * takes precedence over the parenchymal values because trials that admit brain metastases usually exclude it.
    */
   cnsMetastasisStatus: ["none", "stable-treated", "active-untreated", "active-progressing", "leptomeningeal"],
-  // Metastatic prostate cancer. A dimension left open counts both values.
-  prostateDiseaseState: ["mhspc", "mcrpc"],
+  // A study requiring castration resistance but no specific metastatic status
+  // can include both resistant states without including hormone-sensitive disease.
+  prostateDiseaseState: ["mhspc", "mcrpc", "nmcrpc"],
   /** CHAARTED volume: visceral metastases or four or more bone metastases with one beyond the spine and pelvis. */
   metastaticVolume: ["high", "low"],
   /** Metastatic at first diagnosis, or after earlier treatment of localised disease. */

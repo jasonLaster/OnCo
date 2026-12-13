@@ -2,13 +2,14 @@
  * CLOVES syndrome and the PIK3CA-related overgrowth spectrum (PROS), for the rare-disease prototype at /rare/
  * (8 December 2026). Neither is a cancer, so there is no cancer record: the conditions are glossary records, as the
  * hereditary syndromes are. Every paper was found and its abstract read through Europe PMC; every trial was read on
- * the ClinicalTrials.gov v2 API. Figures come from abstracts and posted results, not full texts. Most studies enrolled
+ * the ClinicalTrials.gov v2 API. The sirolimus results also use the full text and Supplementary Table S4. Most studies enrolled
  * PROS as a whole, and each record says when a figure is not about CLOVES alone.
  */
 import type { PaperInput, TermInput, TrialInput } from "@/lib/schema";
 
 const asOf = "2026-12-08";
 const provenance = { editedBy: "OnCo (Europe PMC abstracts, ClinicalTrials.gov v2)", editedOn: asOf };
+const sirolimusReview = { editedBy: "OnCo (full article and supplementary tables)", editedOn: "2026-12-13" };
 const HUB = "cloves-syndrome";
 const PROS = "pik3ca-related-overgrowth-spectrum";
 const doi = (label: string, d: string) => ({ label, url: `https://doi.org/${d}` });
@@ -89,14 +90,14 @@ export const clovesTerms: TermInput[] = [
     summary: "In the 18 people described in 2009, the fatty mass spread into neighbouring spaces and came with capillary, lymphatic, venous and arteriovenous malformations. Hands and feet were often large and wide, with macrodactyly and a wide sandal gap; scoliosis and muscle, nerve, kidney and skin malformations were also seen.\n\nThe 2007 report separating it from Proteus syndrome noted that the bone distortion typical of Proteus appeared in this condition only after major surgery.",
     links: [L.alomari, doi("Sapp, American Journal of Medical Genetics A 2007: CLOVE syndrome in seven people", "10.1002/ajmg.a.32023")] }),
 
-  t({ id: "pros-medicines", name: "Medicines for PIK3CA-related overgrowth", category: "pharmacology", related: [HUB, PROS], drugs: ["alpelisib", "sirolimus", "zovegalisib"], trials: trialIds, keyPapers: [P.venot, P.canaud, P.sirolimus],
+  t({ id: "pros-medicines", provenance: sirolimusReview, name: "Medicines for PIK3CA-related overgrowth", category: "pharmacology", related: [HUB, PROS], drugs: ["alpelisib", "sirolimus", "zovegalisib"], trials: trialIds, keyPapers: [P.venot, P.canaud, P.sirolimus],
     tldr: "Alpelisib (Vijoice) is the medicine approved for severe PIK3CA-related overgrowth, including CLOVES. It shrinks the overgrowth by a fifth or more in a minority of people, and some feel better without that much shrinkage. Sirolimus is also used, and newer medicines are in trials.",
-    summary: "Alpelisib: 19 people improved in the first report (2018). The United States approval of 5 April 2022 rests on EPIK-P1, a review of records, where 27% of 37 people had shrinkage of at least 20% at week 24; the published primary analysis gave 12 of 32 (37.5%). In the later EPIK-P2 trial, confirmed response up to week 48 was 16.7% in adults and 23.2% in those aged 6 to 17; at week 16, 11.1% and 8.9%, against none on placebo. The European Union authorised it conditionally on 15 July 2026. Common side effects are diarrhoea, mouth sores and high blood sugar.\n\nSirolimus: affected tissue shrank by 7.2% on average in 23 people who could be assessed, but seven of 39 were withdrawn because of side effects.\n\nOthers: taselisib was stopped for safety and the main miransertib trial ended for business reasons. Zovegalisib, risovalisib (CYH33) and KP-001 are in trials.",
+    summary: "Alpelisib: 19 people improved in the first report (2018). The United States approval of 5 April 2022 rests on EPIK-P1, a review of records, where 27% of 37 people had shrinkage of at least 20% at week 24; the published primary analysis gave 12 of 32 (37.5%). In the later EPIK-P2 trial, confirmed response up to week 48 was 16.7% in adults and 23.2% in those aged 6 to 17; at week 16, 11.1% and 8.9%, against none on placebo. The European Union authorised it conditionally on 15 July 2026. Common side effects are diarrhoea, mouth sores and high blood sugar.\n\nIn 23 people with paired scans, affected tissue grew by 7.9% on average over 26 weeks before sirolimus and by 0.71% over 26 weeks on it. Seven of 39 stopped because of adverse events.\n\nOthers: taselisib was stopped for safety and the main miransertib trial ended for business reasons. Zovegalisib, risovalisib (CYH33) and KP-001 are in trials.",
     links: [L.fda, L.ema, L.venot, L.canaud, L.sirolimus, { label: "EPIK-P2 posted results", url: "https://clinicaltrials.gov/study/NCT04589650" }] }),
 ];
 
 type T = Omit<TrialInput, "kind" | "asOf" | "id" | "links"> & { nct: string };
-const tr = (x: T): TrialInput => ({ kind: "trial", asOf, provenance, ...x, id: x.nct.toLowerCase(), targets: x.nct === "NCT07285005" ? [] : ["pik3ca"], terms: x.nct === "NCT07285005" ? [HUB] : [HUB, PROS], tags: ["rare-disease"], links: [{ label: `ClinicalTrials.gov ${x.nct}`, url: `https://clinicaltrials.gov/study/${x.nct}` }] });
+const tr = (x: T): TrialInput => ({ kind: "trial", asOf, provenance, ...x, id: x.nct.toLowerCase(), targets: x.nct === "NCT07285005" ? [] : ["pik3ca"], terms: x.nct === "NCT07285005" ? [HUB] : [HUB, PROS], tags: ["rare-disease"], links: [{ label: `ClinicalTrials.gov ${x.nct}`, url: `https://clinicaltrials.gov/study/${x.nct}` }, ...(x.nct === "NCT02428296" ? [L.sirolimus] : [])] });
 
 export const clovesTrials: TrialInput[] = [
   tr({ nct: "NCT04589650", name: "EPIK-P2: alpelisib in PIK3CA-related overgrowth", phase: "2", status: "active", started: "2021-04-19", startedType: "actual", enrolled: 236, sponsor: "Novartis", drugs: ["alpelisib"], companies: ["novartis"], setting: "Children and adults with PIK3CA-related overgrowth spectrum",
@@ -137,10 +138,10 @@ export const clovesTrials: TrialInput[] = [
   tr({ nct: "NCT02443818", name: "PROMISE: sirolimus in PIK3CA-related overgrowth (France)", phase: "2", status: "completed", started: "2015-05", startedType: "actual", enrolled: 16, sponsor: "Dijon University Hospital", drugs: ["sirolimus"], setting: "PIK3CA-related overgrowth, aged 3 to 65",
     tldr: "This small pilot study in France tested sirolimus in people with PIK3CA-related overgrowth, using scans to measure the overgrown tissue. It has finished.",
     summary: "Pilot study. The primary endpoint is change in excess tissue volume on MRI at 6 and 12 months. No results are posted on the registry." }),
-  tr({ nct: "NCT02428296", name: "Sirolimus for segmental overgrowth (National Institutes of Health)", phase: "2", status: "completed", started: "2015-04-23", startedType: "actual", enrolled: 39, yearReported: 2019, sponsor: "National Human Genome Research Institute", drugs: ["sirolimus"], keyPapers: [P.sirolimus], setting: "PIK3CA-related overgrowth, aged 3 to 65",
-    tldr: "This study tested low-dose sirolimus in 39 people with PIK3CA-related overgrowth. The overgrown tissue shrank slightly on average, but side effects were common and seven people had to stop.",
-    summary: "Twenty-six weeks without treatment, then 26 weeks on sirolimus. Mean tissue volume changed by -7.2% at affected sites (SD 16.0, p=0.04) and +1.7% at unaffected sites, in 23 people who could be assessed. Of 39, 28 had an adverse event related to sirolimus and seven were withdrawn because of one.",
-    result: "Affected tissue shrank by 7.2% on average over 26 weeks; seven of 39 stopped because of side effects." }),
+  tr({ nct: "NCT02428296", provenance: sirolimusReview, name: "Sirolimus for segmental overgrowth (National Institutes of Health)", phase: "2", status: "completed", started: "2015-04-23", startedType: "actual", enrolled: 39, yearReported: 2019, sponsor: "National Human Genome Research Institute", drugs: ["sirolimus"], keyPapers: [P.sirolimus], setting: "PIK3CA-related overgrowth, aged 3 to 65",
+    tldr: "Across three centres, affected tissue grew more slowly on low-dose sirolimus. Seven of 39 participants stopped because of adverse events.",
+    summary: "Researchers pooled results from the United States, France and the United Kingdom. They measured tissue at the start, after 26 weeks without treatment and after another 26 weeks on sirolimus. Among 23 people with paired scans, average growth at affected sites fell from 7.9% to 0.71%. The difference was 7.2 percentage points. There was no placebo group.",
+    result: "Affected tissue still grew on average, but more slowly during treatment. Seven of 39 people stopped because of adverse events." }),
 ];
 
 type Pa = Omit<PaperInput, "kind" | "asOf" | "links"> & { doi: string; pmid: string };
@@ -180,10 +181,29 @@ export const clovesPapers: PaperInput[] = [
     tldr: "A cancer medicine, alpelisib, was given to 19 people with PIK3CA-related overgrowth after it worked in mice. The authors report that symptoms improved in all 19.",
     summary: "A mouse model of PROS and CLOVES improved on BYL719 (alpelisib), and 19 people were then treated.",
     findings: ["The authors report smaller vascular tumours, improved heart failure and less scoliosis."], whatItMeans: "It opened the way to the first approved medicine for these conditions.", caveats: ["No comparison group; later studies found measurable shrinkage in a minority.", ABSTRACT] }),
-  p({ id: P.sirolimus, name: "Safety and efficacy of low-dose sirolimus in the PIK3CA-related overgrowth spectrum", journal: "Genetics in Medicine", year: 2019, doi: "10.1038/s41436-018-0297-9", pmid: "30270358", authors: "Parker VER, Keppler-Noreuil KM, Faivre L, et al.", paperType: "observational", participants: 39, drugs: ["sirolimus"], terms: [PROS, "pros-medicines"],
-    tldr: "Low-dose sirolimus slightly shrank overgrown tissue in people with PIK3CA-related overgrowth, but side effects were common.",
-    summary: "Pooled open-label studies at three centres: 39 people enrolled, 30 finished and 23 could be assessed.",
-    findings: ["Affected tissue changed by -7.2% (p=0.04) and unaffected tissue by +1.7%.", "28 of 39 had a side effect from sirolimus, and seven were withdrawn."], whatItMeans: "It can help a little, so the benefit has to be weighed for each person.", caveats: ["No placebo group.", "All PROS, not CLOVES alone.", ABSTRACT] }),
+  p({ id: P.sirolimus, provenance: sirolimusReview, name: "Safety and efficacy of low-dose sirolimus in the PIK3CA-related overgrowth spectrum", journal: "Genetics in Medicine", year: 2019, doi: "10.1038/s41436-018-0297-9", pmid: "30270358", authors: "Parker VER, Keppler-Noreuil KM, Faivre L, et al.", paperType: "nonrandomized-trial", studyRole: "pooled-analysis", trials: ["nct02428296", "nct02443818"], participants: 39, drugs: ["sirolimus"], terms: [PROS, "pros-medicines"],
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT02443818", url: "https://clinicaltrials.gov/study/NCT02443818", relation: "primary-study", statedIn: "methods", note: "France" },
+      { registry: "EudraCT", id: "2014-000484-41", relation: "primary-study", statedIn: "methods", note: "United Kingdom" },
+      { registry: "ClinicalTrials.gov", id: "NCT02428296", url: "https://clinicaltrials.gov/study/NCT02428296", relation: "primary-study", statedIn: "methods", note: "United States" },
+    ],
+    sampleFlow: [
+      { stage: "Screened", n: 41 },
+      { stage: "Enrolled across all three centres", n: 39 },
+      { stage: "Finished 26 weeks of dosing", n: 30, excluded: [{ reason: "Adverse events", n: 7 }, { reason: "Dosing paused at one centre after 23 weeks", n: 2 }] },
+    ],
+    cohorts: [
+      { name: "Safety analysis", role: "study-cohort", n: 39, subgroups: [{ label: "Children under 16", n: 22 }, { label: "Participants aged 16 or older", n: 17 }] },
+      { name: "Paired measurements of affected and unaffected tissue by DXA", role: "study-cohort", n: 23, period: "Weeks 0, 26 and 52", subgroups: [{ label: "Predominantly fatty tissue overgrowth", n: 17 }, { label: "Other patterns of overgrowth", n: 6 }] },
+      { name: "Usable serial MRI scans", role: "study-cohort", n: 10, description: "Of 20 participants considered for MRI analysis, ten had usable scans and six had scans covering both affected and unaffected sites." },
+      { name: "Adults with quality of life scores", role: "study-cohort", n: 9, dataType: "WHOQOL-BREF" },
+      { name: "Children with quality of life scores", role: "study-cohort", n: 15, dataType: "PedsQL" },
+    ],
+    tldr: "In people with PIK3CA-related overgrowth, affected tissue grew more slowly on low-dose sirolimus. Side effects were common.",
+    summary: "The three centres enrolled 39 people. Thirty completed 26 weeks of treatment and 23 had scans that allowed a comparison of affected and unaffected sites. The researchers measured tissue at the start, after 26 weeks without treatment and after 26 weeks on sirolimus.\n\nSupplementary Table S4 shows that affected tissue grew by 7.9% on average before treatment and by 0.71% during treatment. The difference of 7.2 percentage points describes a slowing of growth. Unaffected tissue grew by 4.8% and 6.5% over the same periods.",
+    findings: ["The change in growth was statistically significant at affected sites (p=0.04). At unaffected sites it was not (p=0.48).", "The researchers found no clear change in quality of life in adults or children.", "Of 39 people, 28 had at least one adverse event that researchers judged possibly, probably or definitely related to sirolimus. Seven stopped because of adverse events."],
+    whatItMeans: "The scans suggest that growth slowed. They do not show that existing overgrowth shrank on average.",
+    caveats: ["Everyone had the untreated period first. Without a placebo group, the study cannot separate the effect of treatment from changes in growth over time.", "The study included several forms of PIK3CA-related overgrowth, including CLOVES.", "Table 2 reports serious adverse events in 11 people. The text counts 12 across both periods and does not explain the difference."] }),
   p({ id: P.canaud, name: "Alpelisib for treatment of patients with PIK3CA-related overgrowth spectrum (PROS)", journal: "Genetics in Medicine", year: 2023, doi: "10.1016/j.gim.2023.100969", pmid: "37634128", authors: "Canaud G, Lopez Gutierrez JC, Irvine AD, et al.", paperType: "real-world", participants: 57, changedPractice: true, drugs: ["alpelisib"], terms: [PROS, "pros-medicines"],
     tldr: "Records of 57 people given alpelisib showed the overgrowth shrank by at least a fifth in 12 of the 32 with complete records.",
     summary: "EPIK-P1, a retrospective chart review of compassionate use in severe or life-threatening PROS.",

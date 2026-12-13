@@ -235,7 +235,7 @@ const cloves: Dossier = {
   },
   treatments: [
     { name: "Alpelisib (Vijoice)", use: "Severe disease, from age two", shows: "Overgrowth shrank by a fifth or more in a minority; some felt better without that", watch: "High blood sugar, diarrhoea, mouth sores; harmful in pregnancy", standing: "Approved", src: "label", ref: "pros-medicines" },
-    { name: "Sirolimus", use: "Overgrowth and vessel malformations", shows: "Affected tissue shrank 7% on average", watch: "7 of 39 people stopped because of side effects", standing: "In use", src: "sirolimus", ref: "pros-medicines" },
+    { name: "Sirolimus", use: "Overgrowth and vessel malformations", shows: "In 23 people, average growth slowed from 7.9% to 0.71% over equal periods", watch: "7 of 39 people stopped because of side effects", standing: "In use", src: "sirolimus", ref: "pros-medicines" },
     { name: "Debulking surgery", use: "Pain or lost movement", shows: "Usually the first choice for fatty masses", watch: "Tissue can grow back; clots need preventing", standing: "In use", src: "consensus" },
     { name: "Sclerotherapy and embolisation", use: "Vein and lymph malformations", shows: "Shrinks vessels without open surgery", watch: "Scarring and swelling", standing: "In use", src: "consensus" },
     { name: "Compression, lymph drainage and laser", use: "Swelling and birthmarks", shows: "Eases symptoms", watch: "Weigh benefit and risk for each person", standing: "In use", src: "consensus" },

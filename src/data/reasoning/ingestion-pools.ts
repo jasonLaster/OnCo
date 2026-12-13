@@ -77,4 +77,5 @@ import { pool246 } from "./ingestion-backfill-pool246-skin-2026-12"; ingestionPo
 import { pool247 } from "./ingestion-backfill-pool247-tsc-2026-12"; ingestionPools.push(pool247);
 import { pool248 } from "./ingestion-backfill-pool248-saint-lucia-2026-12"; ingestionPools.push(pool248);
 import { pool249 } from "./ingestion-backfill-pool249-cervical-2026-12"; ingestionPools.push(pool249);
+import { pool250 } from "./ingestion-backfill-pool250-fight-pros-2026-12"; ingestionPools.push(pool250);
 import { pool251 } from "./ingestion-backfill-pool251-detection-2026-12"; ingestionPools.push(pool251);

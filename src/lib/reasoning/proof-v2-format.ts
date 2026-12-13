@@ -115,6 +115,50 @@ export const invalidProof = (): VerificationV2 => ({
   bundleIntegrity: "invalid", renderingReproduced: "not-checked", sourceMatched: "source-unavailable", sourceCurrent: "unknown",
 });
 
+// A bare number is not evidence of its role. In particular, a patient count
+// can equal the response rate in the opposite arm of the same comparison.
+function printedRole(before: string, value: string, after: string): string | undefined {
+  if (/\bp(?:[- ]?value)?\s*(?:[=<>≤≥]|was|of)\s*$/i.test(before)) return "probability";
+  if (/\b(?:HR|hazard ratio)\s*(?:[=:,]|was|of)?\s*$/i.test(before)) return "hazard-ratio";
+  if (/\bOR\s*(?:[=:,]|was|of)?\s*$/.test(before) || /\bodds ratio\s*(?:[=:,]|was|of)?\s*$/i.test(before)) return "odds-ratio";
+  if (value.endsWith("%") || /^\s*(?:%|per ?cent\b)/i.test(after)) {
+    // A confidence level and a negative difference are not an arm's rate.
+    if (/^\s*(?:CI|CrI|confidence interval|credible interval)\b/i.test(after) || /[-−]$/.test(before)) return;
+    return "%";
+  }
+  const duration = /^\s*[-‐‑]?(day|week|month|year)s?\b/i.exec(after);
+  if (duration) {
+    if (/follow[- ]?up(?: of| was)?\s*$/i.test(before) || /^\s*\w+ (?:of )?follow[- ]?up\b/i.test(after)) return;
+    return duration[1].toLowerCase() + "s";
+  }
+  if (/\bn\s*=\s*$/i.test(before) || /\d\s*(?:of|\/)\s*$/i.test(before)) return "denominator";
+  if (/^\s*(?:of\s+|\/)\d/.test(after)) return "numerator";
+}
+
+function cellRole(cell: ResultCell): string | undefined {
+  const field = cell.resultField.split(".").at(-1);
+  if (field === "n" || field === "denominator") return "denominator";
+  if (field === "numerator") return "numerator";
+  if (field === "percent" || field === "estimatedPercent") return "%";
+  if (field === "pValue") return "probability";
+  if (field === "estimate" && (cell.unit === "hazard-ratio" || cell.unit === "odds-ratio")) return cell.unit;
+  if (field === "estimate" || field === "median" || field === "mean" || field === "value") {
+    if (cell.unit && /^(?:days|weeks|months|years|%)$/.test(cell.unit)) return cell.unit;
+  }
+}
+
+// A directly labelled arm ("Placebo (n=...)" or "Drug A: ...%") constrains
+// even a unique numeric match. Never infer arm order from position in prose.
+function labelledArm(before: string, cells: ResultCell[]): string | undefined {
+  const prefix = before.replace(/\bn\s*=\s*$/i, "").replace(/[\s(:,]+$/, "").toLowerCase();
+  let arm: string | undefined;
+  for (const { group } of cells) {
+    if (!group || (arm && arm.length >= group.length) || !prefix.endsWith(group.toLowerCase())) continue;
+    if (!/[a-z0-9]/.test(prefix[prefix.length - group.length - 1] ?? "")) arm = group;
+  }
+  return arm;
+}
+
 /**
  * A receipt covers one card's text and its position among the witness's results. Sibling text belongs to
  * sibling receipts. Preserve numeric spelling, units and position, including repeated values and denominators.
@@ -136,12 +180,18 @@ export function projectRendering({ card, caveats, quoteCells }: Replay, cardIds:
   const slotBindings = fields.flatMap(([field, text]) => {
     const quote = /^quotes\.(\d+)\.text$/.exec(field);
     const cells = quote ? quoteCells[Number(quote[1])] : [];
-    const tokens = [...text.matchAll(/\d+(?:[.,]\d+)*%?/g)];
-    return tokens.map(m => {
+    // Keep leading decimal points (P=.66) and typographical decimal dots (0·66)
+    // in the slot so the verifier never sees an integer fragment of a decimal.
+    const tokens = [...text.matchAll(/(?:\d+(?:[.,·]\d+)*|[.·]\d+)%?/g)].map(m => {
       const slot = { field, offset: m.index!, value: m[0] };
-      if (!cells.length || tokens.some(other => other !== m && other[0] === m[0])) return slot;
-      const printed = Number(m[0].replace(/%$/, "").replace(/,(?=\d{3}\b)/g, ""));
-      const matches = cells.filter(c => c.number === printed && (!m[0].endsWith("%") || c.unit === "%"));
+      const role = printedRole(text.slice(0, slot.offset), slot.value, text.slice(slot.offset + slot.value.length));
+      const printed = Number(slot.value.replace(/%$/, "").replace(/·/g, ".").replace(/,(?=\d{3}\b)/g, ""));
+      return { slot, role, printed };
+    });
+    return tokens.map(({ slot, role, printed }) => {
+      if (!role || !cells.length || tokens.some(t => t.slot !== slot && t.role === role && t.printed === printed)) return slot;
+      const arm = labelledArm(text.slice(0, slot.offset), cells);
+      const matches = cells.filter(c => c.number === printed && cellRole(c) === role && (!arm || c.group === arm));
       if (matches.length !== 1) return slot;
       const { resultId, resultField, group, unit, timePoint } = matches[0];
       return { ...slot, resultId, resultField, group, unit, timePoint };

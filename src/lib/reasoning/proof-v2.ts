@@ -296,7 +296,7 @@ export function buildReleaseManifestV2(g: ArgumentGraph, bundles: readonly Proof
   for (const s of ctx.registry.records) if (s.supersedes) superseded.add(`statement:${s.supersedes}`);
   const body = {
     schemaVersion: "onco.release.v2" as const, graphSha256, contentRoots, superseded: [...superseded].sort(),
-    compilerVersion: "onco.decision-compiler.G4", projectionVersion: "onco.card-rendering.2",
+    compilerVersion: "onco.decision-compiler.G4", projectionVersion: "onco.card-rendering.3",
     safetyRulePackSha256: digest(compileSafetyRulePack(safetySource(g, ctx.models), { includeBasisText: true })),
     sourceInventorySha256: digest({
       snapshots: ledger.papers, regulatory: ctx.regulatory, statements: ctx.registry.records,

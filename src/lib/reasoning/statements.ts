@@ -578,8 +578,8 @@ export type RegulatoryReplay = {
   current: string;
   transitions: RegulatoryTransition[];
   /**
-   * Status of each record that differs between the two dates. `not-recorded` means no record we hold was in force
-   * yet: the first label or version we hold may not be the first that existed.
+   * Changes in confirmed status. `not-recorded` means no record was definitely in force yet. A partial
+   * publication date can still yield a possible transition before the status is confirmed.
    */
   statusChanges: { recordId: string; asOf: RegulatoryRecord["status"] | "not-recorded"; current: RegulatoryRecord["status"] }[];
   affectedClaims: string[];
@@ -594,7 +594,8 @@ const inForce = (r: RegulatoryRecord): RegulatoryRecord["status"] => (r.status =
 /** Status of a record at a date, given what supersedes it. */
 function statusAt(rec: RegulatoryRecord, date: string, successors: RegulatoryRecord[]): RegulatoryRecord["status"] | "not-recorded" {
   if (!rec.effectiveDate) return inForce(rec);
-  if (dateSpan(rec.effectiveDate).first > date) return "not-recorded";
+  // Use the same inclusive end of the span for publication and supersession.
+  if (dateSpan(rec.effectiveDate).last > date) return "not-recorded";
   for (const s of successors) if (s.effectiveDate && dateSpan(s.effectiveDate).last <= date) return "superseded";
   // A record stored as superseded was in force, under its own status, until its successor arrived.
   return inForce(rec);

@@ -15,7 +15,7 @@ import { regionCode, regionFromQuestion, shortName, type AskIndexEntry } from ".
 import { INTENT_LABEL, type Intent } from "./ask-intent";
 import { GRADE_META, gradeFromTags, type EvidenceGrade } from "./complementary";
 import { tokenize } from "./semantic";
-import type { ReasoningCard } from "./ask-reasoning";
+import { ASK_INDICATIONS, type ReasoningCard } from "./ask-reasoning";
 import type { Kind } from "./kinds";
 import { REGION_META, REGIONS, regionalApprovals, type Region, type RegionalEntry } from "@/data/regional-approvals";
 import { SURVIVAL_SITES } from "@/data/survival-map";
@@ -704,13 +704,45 @@ function tEvidence(c: Ctx, r: AskEntityRecord): boolean {
   return true;
 }
 
+// A product may still be licensed in the region for another cancer. Use exact
+// indications here, never an ancestor (e.g. a thyroid label for a medullary tumour).
+const indications = Object.values(ASK_INDICATIONS);
+function decisionsFor(cancer: string, region: Region) {
+  return indications.filter(x => x.cancer === cancer && regionCode(x.decision.authority) === region);
+}
+
+function citeDecision(c: Ctx, row: typeof indications[number]) {
+  const { authority, effectiveDate, summary, url } = row.decision;
+  const drug = c.lookup(row.drug);
+  if (!drug) return;
+  const label = `${authority} record for ${drug.name} (${effectiveDate})`;
+  c.b.add(entrySource(drug), `${label}. ${summary}`, "regulatory claims");
+  c.readMore.push({ label, href: url });
+}
+
+/** Answer a named indication before any product-wide text, even without a reasoning card. */
+function tScopedApproval(c: Ctx, r: AskEntityRecord): boolean {
+  const region = regionFromQuestion(c.question) ?? c.region;
+  if (!region) return false;
+  const named = [r, ...c.secondary].map(x => x.entity);
+  const drugs = named.filter(e => e.kind === "drug");
+  const cancers = named.filter(e => e.kind === "cancer");
+  if (drugs.length !== 1 || cancers.length !== 1) return false;
+  for (const row of decisionsFor(cancers[0].id, region)) {
+    if (row.drug === drugs[0].id) citeDecision(c, row);
+  }
+  return c.b.sentences.length > 0;
+}
+
 /**
  * The products linked to a record that the index shows approved in a region. For the US and EU: standard-of-care
  * products first, then the rest. For any other region: the regulator's own approvals first (products approved there
  * but not in the US or EU, which is what "what did China approve" is after), then the standard of care, then the rest.
  */
 export function regionDrugs(r: AskEntityRecord, lookup: ComposeInput["lookup"], region: Region): Neighbour[] {
-  const linked = (r.neighbours.drug ?? []).filter((d) => lookup(d.id)?.regions?.includes(region));
+  const excluded = new Set<string>(decisionsFor(r.entity.id, region)
+    .filter(x => x.decision.status === "withdrawn").map(x => x.drug));
+  const linked = (r.neighbours.drug ?? []).filter(d => !excluded.has(d.id) && lookup(d.id)?.regions?.includes(region));
   const byName = (a: Neighbour, b: Neighbour) => a.name.localeCompare(b.name);
   const key = keyDrugs(r, lookup).filter((d) => linked.some((x) => x.id === d.id));
   const keyIds = new Set(key.map((d) => d.id));
@@ -730,6 +762,9 @@ function tRegionalApprovals(c: Ctx, r: AskEntityRecord): boolean {
   if (!region) return tApproval(c, r);
   c.b.add(s, e.tldr, "TL;DR");
   const label = regionName(region), reg = regulator(region);
+  for (const row of decisionsFor(e.id, region)) {
+    if (row.decision.status === "withdrawn") citeDecision(c, row);
+  }
   const all = regionDrugs(r, c.lookup, region);
   const loaded = c.related.filter((x) => x.entity.kind === "drug" && all.some((d) => d.id === x.entity.id));
   const describe = (id: string, name: string): string => {
@@ -955,6 +990,7 @@ export function composeTemplated(input: ComposeInput): AskAnswer {
     // something else (a comparison, who makes it, cost, trials, the companies or investors around it).
     const GRADE_FIRST = new Set<Intent>(["define", "general", "treatments", "results", "side-effects", "approval", "mechanism", "biomarkers", "prognosis", "evidence", "regional-approvals"]);
     if (GRADE_FIRST.has(intent) && gradeOf(primary, input.lookup)) pick(tEvidence, "evidence");
+    if (!applied && (intent === "approval" || intent === "regional-approvals")) pick(tScopedApproval, "indication-status");
     if (!applied) switch (intent) {
       case "define": pick(tDefine, "define"); break;
       case "evidence": pick(tEvidence, "evidence"); break;
@@ -981,12 +1017,13 @@ export function composeTemplated(input: ComposeInput): AskAnswer {
     if (!applied && intent === "general") { if (b.add(toSource(primary), primary.entity.tldr, "TL;DR")) { template = "orientation"; applied = true; } }
   }
 
-  // The other records the question named, in one plain sentence each.
-  for (const r of input.secondary.slice(0, 2)) if (b.sentences.length < 9 && r.entity.id !== primary?.entity.id) b.add(toSource(r), r.entity.tldr, "TL;DR");
+  // Unscoped summaries and search snippets can reintroduce the very approval we just excluded.
+  const scoped = template === "indication-status";
+  if (!scoped) for (const r of input.secondary.slice(0, 2)) if (b.sentences.length < 9 && r.entity.id !== primary?.entity.id) b.add(toSource(r), r.entity.tldr, "TL;DR");
 
   let answer: Answer;
   if (applied) {
-    addDetails(c, all, intent === "general" ? 5 : Math.max(0, Math.min(3, 7 - b.sentences.length)));
+    if (!scoped) addDetails(c, all, intent === "general" ? 5 : Math.max(0, Math.min(3, 7 - b.sentences.length)));
     const confidence: Answer["confidence"] = input.primaryStrong ? "high" : "medium";
     answer = { sentences: b.sentences, sources: b.sources, confidence, note: input.primaryStrong ? undefined : "No record in your question was recognised by name; the answer is built around the closest record search found. Check the chips above." };
   } else {

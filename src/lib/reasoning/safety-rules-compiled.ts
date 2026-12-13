@@ -13,7 +13,7 @@
  *   evaluateCompiledRules      one option, one patient, one rule set: the findings, sorted. Pure and deterministic;
  *                              the same function runs at build time and in the browser.
  *   sliceSafetyPack            only the rules a page's drugs can trip, so a static tool page ships no dead rules.
- *   encodeSafetyPack           a compact JSON wire form (string table plus tree), and `decodeSafetyPack` back.
+ *   encodeSafetyPack           a compact JSON wire form (row deltas and a string table), and `decodeSafetyPack` back.
  *   auditSafetyMirrorCoverage  every rule family against every decision model, with positive cases, negative
  *                              controls, absent facts, boundary values (cut - 1, cut, cut + 1) and conflicting inputs,
  *                              reporting any disagreement between a reference evaluator and a mirror by
@@ -65,6 +65,11 @@ export const METRIC_ATOMS = {
   bilirubinUmol: "bilirubinUmolL",
   childPugh: "childPugh",
   cisplatinCumulative: "priorCisplatinMgM2",
+  priorDoxorubicinMgM2: "priorDoxorubicinMgM2",
+  priorEpirubicinMgM2: "priorEpirubicinMgM2",
+  priorLiposomalDoxorubicinMgM2: "priorLiposomalDoxorubicinMgM2",
+  mediastinal: "priorMediastinalRadiotherapyGy",
+  platinumFreeMonths: "platinumFreeMonths",
 } as const;
 export type SafetyMetric = keyof typeof METRIC_ATOMS;
 
@@ -92,17 +97,19 @@ export type SafetyCondition =
     kind: "stated"; dimension: string; when: string[];
     /** The stated values must include one of these, and none of `forbid`. */
     requireAny?: string[]; forbid?: string[];
+    fitness?: "severe" | "reduced";
+    evidence?: "preoperative" | "plasma" | "pdl1";
     /** When every stated value is among `values`, this severity replaces the rule's; the first that applies wins. */
     severityIfAll?: { values: string[]; severity: CompiledSeverity }[];
     /** A measurement that replaces the stated band when given (`MEASURE_BANDS` names its band). */
     measured?: MeasuredCut & { severity?: CompiledSeverity };
   }
-  | ({ kind: "measured"; bandDimension?: string; suppressIf?: Suppression } & MeasuredCut)
+  | ({ kind: "measured"; require?: Suppression; bandDimension?: string; suppressIf?: Suppression } & MeasuredCut)
   | { kind: "grade"; metric: "childPugh"; grades: string[]; avoidSevere: boolean; bandDimension: string; suppressIf?: Suppression }
   | { kind: "range"; metric: SafetyMetric; ranges: [number, number][]; unit: string; suppressIf?: Suppression }
   | ({ kind: "qtc"; plausible: [number, number]; suppressIf?: Suppression } & MeasuredCut)
   | { kind: "implausible"; metric: SafetyMetric; plausible: [number, number]; unit: string }
-  | { kind: "exposure"; dimension: string; allIn: string[] }
+  | { kind: "exposure"; dimension: string; allIn: string[]; atom?: string }
   | {
     kind: "in-plan"; direction: "inducer" | "inhibitor"; perpetrators: Record<string, "strong" | "moderate">; substrates: string[];
     except?: { option: string; perpetrator: string; substrate: string }[];
@@ -130,6 +137,8 @@ export type CompiledSafetyRule = {
   route: SafetyRoute;
   /** Read each drug on its route's own label (`CompiledSafetyPack.routeLabels`). */
   readsRouteLabel?: boolean;
+  /** Systemic cytotoxics used to assess the intensity of a regimen. */
+  cytotoxic?: string[];
   appliesToBackbones: boolean;
   backbone: BackbonePolicy;
   condition: SafetyCondition;
@@ -193,11 +202,17 @@ export type CompiledOption = {
   modelReads?: readonly string[];
   /** The decision model's cancer, for a radiotherapy field. */
   modelCancer?: string;
+  /** Evidence read from the normalized option branches (the board audit holds eligibility open). */
+  preoperativeOnly?: boolean;
+  negativeAssays?: Readonly<Record<string, string>>;
+  pdl1Dimensions?: readonly string[];
 };
 
 export type CompiledPatient = {
   facts?: Readonly<Record<string, readonly string[] | undefined>>;
   atoms?: Readonly<Record<string, number | string | undefined>>;
+  /** From the same measuredSafetyFacts projection as the board. */
+  activeIld?: boolean;
   /** The patient's cancer and its ancestors, nearest first. */
   lineage?: readonly string[];
 };
@@ -262,6 +277,14 @@ function matchGate(rule: CompiledSafetyRule, input: readonly string[], ctx: Ctx)
   const found = unique(read.filter(d => covers(rule, labels?.[d] ?? d)));
   if (!found.length) return undefined;
   const c = rule.condition;
+  // safety-fitness.ts: only systemic agents count. A severe band holds an intensive regimen,
+  // while a less severe band warns only on cytotoxic or intensive treatment.
+  if (c.kind === "stated" && c.fitness) {
+    const cytotoxic = found.some(d => rule.cytotoxic?.includes(d));
+    const intensive = (cytotoxic && found.length >= 2) || found.length >= 4;
+    if (c.fitness === "reduced" && !cytotoxic && !intensive) return undefined;
+    return { drugs: found, severity: c.fitness === "severe" && intensive ? "hold" : "warning" };
+  }
   let severity = rule.severity;
   if (c.kind === "stated") {
     if (ctx.viaMeasure && c.measured?.severity) return { drugs: found, severity: c.measured.severity };
@@ -342,7 +365,21 @@ export function evaluateCompiledRules(
         { dimension: c.dimension, values: [...values] }, { deferredToModel: deferred }));
       continue;
     }
-    if (c.kind !== "stated" || (!own.length && !declared)) continue;
+    if (c.kind !== "stated") continue;
+    if (c.evidence) {
+      const values = stated(facts, c.dimension);
+      if (!values || modelReads.includes(c.dimension) || !values.every(v => c.when.includes(v))) continue;
+      const emit = (drugs: string[]) => out.push(finding(option, rule, rule.severity, drugs, { dimension: c.dimension, values: [...values] }));
+      if (c.evidence === "preoperative" && option.preoperativeOnly) emit(own);
+      if (c.evidence === "pdl1" && option.pdl1Dimensions?.some(d => reads.includes(d) && stated(facts, d))) emit([]);
+      if (c.evidence === "plasma") {
+        for (const [d, negative] of Object.entries(option.negativeAssays ?? {})) {
+          if (reads.includes(d) && stated(facts, d)?.every(v => v === negative)) emit([]);
+        }
+      }
+      continue;
+    }
+    if (!own.length && !declared) continue;
     let values: readonly string[] | undefined;
     let viaMeasure = false;
     let measuredValue: number | undefined;
@@ -372,13 +409,15 @@ export function evaluateCompiledRules(
         viaBackbone = true;
       }
     }
-    if (!m || fired.has(rule.gate)) continue;
-    fired.add(rule.gate);
+    const key = c.fitness ? c.dimension : rule.gate;
+    if (!m || fired.has(key)) continue;
+    fired.add(key);
     const deferred = modelReads.includes(c.dimension);
     const trigger: SafetyFinding["trigger"] = viaMeasure
       ? { dimension: c.dimension, values: [...values], metric: c.measured!.metric, value: measuredValue }
       : { dimension: c.dimension, values: [...values] };
-    out.push(finding(option, rule, deferred ? "warning" : m.severity, m.drugs, trigger, { viaBackbone, deferredToModel: deferred }));
+    const activeIld = patient.activeIld && c.dimension === "priorIld" && !viaBackbone;
+    out.push(finding(option, rule, deferred ? "warning" : activeIld ? "hold" : m.severity, m.drugs, trigger, { viaBackbone, deferredToModel: deferred }));
   }
 
   // Organ and blood-count screens over every regimen. A board gate of the same id has already spoken.
@@ -392,6 +431,8 @@ export function evaluateCompiledRules(
       let severity = hit.severity ?? rule.severity;
       if (severity !== "warning" && !regimens.every(r => r.includes(drug))) severity = "warning";
       out.push(finding(option, rule, severity, [drug], hit.trigger, { viaBackbone: !own.includes(drug) }));
+      // Ordered label floors (e.g. gemcitabine) speak once per drug, at the first crossed floor.
+      spoken.add(rule.gate);
     }
   }
 
@@ -400,11 +441,11 @@ export function evaluateCompiledRules(
     if (rule.mode !== "interaction") continue;
     const c = rule.condition;
     if (c.kind === "exposure") {
-      const values = stated(facts, c.dimension);
-      if (!values || !values.every(v => c.allIn.includes(v))) continue;
+      const values = c.atom ? [atoms[c.atom]] : stated(facts, c.dimension);
+      if (!values?.length || !values.every(v => typeof v === "string" && c.allIn.includes(v))) continue;
       const found = routed(rule, everyDrug, option).filter(d => covers(rule, d));
       if (found.length) {
-        out.push(finding(option, rule, rule.severity, found, { dimension: c.dimension, values: [...values] },
+        out.push(finding(option, rule, rule.severity, found, { dimension: c.dimension, values: values.map(String) },
           { viaBackbone: found.every(d => !own.includes(d)) }));
       }
     } else if (c.kind === "in-plan") {
@@ -424,12 +465,14 @@ export function evaluateCompiledRules(
     }
   }
 
-  // Measurements against the option's own drugs.
+  // Measurements use the option's own drugs unless a rule explicitly includes backbones.
   const perDrug: { rule: CompiledSafetyRule; drugs: string[]; value: number }[] = [];
   for (const rule of list) {
     if (rule.mode !== "own-measure") continue;
     const c = rule.condition;
-    const found = own.filter(d => covers(rule, d));
+    const ownHits = own.filter(d => covers(rule, d));
+    const found = rule.backbone === "as-own" || (rule.backbone === "downgrade" && !ownHits.length)
+      ? everyDrug.filter(d => covers(rule, d)) : ownHits;
     if (!found.length) continue;
     if (c.kind === "qtc") {
       const n = finite(atoms[METRIC_ATOMS[c.metric]]);
@@ -442,7 +485,10 @@ export function evaluateCompiledRules(
       }
     } else if (c.kind === "measured") {
       const n = finite(atoms[METRIC_ATOMS[c.metric]]);
-      if (n !== undefined && compare(n, c.comparator, c.cutoff)) out.push(finding(option, rule, rule.severity, found, { metric: c.metric, value: n }));
+      if (n !== undefined && compare(n, c.comparator, c.cutoff) && !fired.has(rule.gate)) {
+        fired.add(rule.gate);
+        out.push(finding(option, rule, rule.severity, found, { metric: c.metric, value: n }, { viaBackbone: !ownHits.length }));
+      }
     }
   }
   for (const { rule, drugs, value } of perDrug) {
@@ -458,6 +504,21 @@ export function evaluateCompiledRules(
   return sortFindings(out);
 }
 
+/** The board's structured alert fields alongside the complete finding, including its check and source.
+ * Narrative detail and expanded basis text are distinct from this projection. */
+export function evaluateCompiledSafetyPack(option: CompiledOption, patient: CompiledPatient, pack: CompiledSafetyPack) {
+  return evaluateCompiledRules(option, patient, pack).map(f => {
+    const c = pack.rules.find(r => r.ruleId === f.ruleId)!.condition;
+    const kind = c.kind === "stated" && c.fitness ? "unverified-fitness"
+      : c.kind === "stated" && (c.evidence === "plasma" || c.evidence === "pdl1") ? "assay-sensitivity" : "contraindication";
+    const { metric, value } = f.trigger;
+    const dimension = f.trigger.dimension ?? (metric === "childPugh" ? "hepaticFunction" : metric === "qtc" ? "baselineQtc"
+      : metric?.startsWith("bilirubin") ? "bilirubin" : metric ? METRIC_ATOMS[metric] : "cyp3a4Comedication");
+    const values = f.trigger.values ?? (value === undefined ? [] : [String(value)]);
+    return { ...f, kind, dimension, values };
+  });
+}
+
 const isRuleList = (x: CompiledSafetyPack | readonly CompiledSafetyRule[]): x is readonly CompiledSafetyRule[] => Array.isArray(x);
 
 /** Whether a screen's measurement or band is met, with the severity it implies when that is not the rule's. */
@@ -465,7 +526,7 @@ function screenHit(
   c: SafetyCondition, facts: CompiledPatient["facts"], atoms: NonNullable<CompiledPatient["atoms"]>,
 ): { severity?: CompiledSeverity; trigger: SafetyFinding["trigger"] } | undefined {
   if (c.kind === "measured") {
-    if (suppressed(c.suppressIf, facts)) return undefined;
+    if (suppressed(c.suppressIf, facts) || (c.require && !suppressed(c.require, facts))) return undefined;
     const n = nonNegative(atoms[METRIC_ATOMS[c.metric]]);
     if (n !== undefined) return compare(n, c.comparator, c.cutoff) ? { trigger: { metric: c.metric, value: n } } : undefined;
     if (!c.bandDimension) return undefined;
@@ -520,7 +581,7 @@ export function validateCompiledSafetyPack(pack: CompiledSafetyPack): string[] {
     if (!COMPILED_SEVERITIES.includes(r.severity)) problems.push(`${id}: severity ${r.severity}`);
     if (!MODES_BY_KIND[r.condition.kind]?.includes(r.mode)) problems.push(`${id}: mode ${r.mode} with ${r.condition.kind}`);
     if (!["any", "systemic", "topical"].includes(r.route)) problems.push(`${id}: route ${r.route}`);
-    if (!r.drugs.length && !r.anyDrugExcept && r.condition.kind !== "radiotherapy-site" && r.condition.kind !== "in-plan") problems.push(`${id}: no drugs`);
+    if (!r.drugs.length && !r.anyDrugExcept && r.condition.kind !== "radiotherapy-site" && r.condition.kind !== "in-plan" && !(r.condition.kind === "stated" && r.condition.evidence)) problems.push(`${id}: no drugs`);
     if (!r.requiredCheck) problems.push(`${id}: no requiredCheck`);
     if (!r.sourceBasis?.citation) problems.push(`${id}: no sourceBasis`);
     if (r.appliesToBackbones !== (r.backbone !== "none")) problems.push(`${id}: appliesToBackbones ${r.appliesToBackbones} with ${r.backbone}`);
@@ -575,6 +636,17 @@ export type CountRuleSource = Partial<Record<"anc" | "platelets", { floor: numbe
  * patient-safety-ddi.ts, reproductive-safety.ts and safety-fitness.ts, so that this module needs none of them.
  */
 export type SafetyRuleSource = {
+  /** Additional reviewed tables supplied by board-aware callers. Older proof builders supply the original tables only. */
+  board?: {
+    cytotoxic: readonly string[];
+    platinums: readonly string[];
+    anthracyclineLimits: readonly { atom: "priorDoxorubicinMgM2" | "priorEpirubicinMgM2" | "priorLiposomalDoxorubicinMgM2"; holdAtMgM2: number }[];
+    renal: Readonly<Record<string, RenalRuleSource>>;
+    anc: readonly {
+      drug: string; floor: number; inclusive?: boolean; hold: boolean; basis: string;
+      when?: (patient: Readonly<Record<string, unknown>>) => boolean;
+    }[];
+  };
   lists: {
     checkpoint: readonly string[]; anthracyclines: readonly string[]; her2Directed: readonly string[];
     lvefLabelled: readonly string[]; neurotoxic: readonly string[]; ildAdcs: readonly string[]; ildLabelled: readonly string[];
@@ -653,16 +725,17 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     ruleId?: string; gate: string; family: SafetyRuleFamily; drugs: readonly string[]; severity: CompiledSeverity;
     condition: Extract<SafetyCondition, { kind: "stated" }>; requiredCheck: string; basisIndex?: number;
   } & Partial<Pick<CompiledSafetyRule,
-    "route" | "procedure" | "escalate" | "downgradeIfPresent" | "swap" | "mechanism" | "gene" | "phenotype" | "anyDrugExcept" | "readsRouteLabel" | "backbone">>;
+    "route" | "procedure" | "cytotoxic" | "escalate" | "downgradeIfPresent" | "swap" | "mechanism" | "gene" | "phenotype" | "anyDrugExcept" | "readsRouteLabel" | "backbone">>;
   const gate = (s: GateSpec) => {
     const backbone = s.backbone ?? "downgrade";
     const rule: CompiledSafetyRule = {
       ruleId: s.ruleId ?? s.gate, gate: s.gate, family: s.family, mode: "gate", drugs: sorted(s.drugs),
       ...(s.anyDrugExcept ? { anyDrugExcept: sorted(s.anyDrugExcept) } : {}),
+      ...(s.cytotoxic ? { cytotoxic: s.cytotoxic } : {}),
       ...(s.procedure ? { procedure: s.procedure } : {}),
       route: s.route ?? "any",
       ...(s.readsRouteLabel ? { readsRouteLabel: true } : {}),
-      appliesToBackbones: true, backbone, condition: s.condition, severity: s.severity,
+      appliesToBackbones: backbone !== "none", backbone, condition: s.condition, severity: s.severity,
       ...(s.escalate ? { escalate: s.escalate } : {}),
       ...(s.downgradeIfPresent ? { downgradeIfPresent: s.downgradeIfPresent } : {}),
       ...(s.swap ? { swap: s.swap } : {}),
@@ -678,7 +751,7 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     : "below" in r ? { metric: r.kind === "egfr" ? "egfr" : "crcl", comparator: "<", cutoff: r.below, unit: r.kind === "egfr" ? "mL/min/1.73 m²" : "mL/min" }
       : { metric: r.kind === "egfr" ? "egfr" : "crcl", comparator: "<=", cutoff: r.through, unit: r.kind === "egfr" ? "mL/min/1.73 m²" : "mL/min" };
   const measuredRenal = (drug: string): MeasuredCut | undefined => {
-    const r = source.organ.renal[drug];
+    const r = source.organ.renal[drug] ?? source.board?.renal[drug];
     return r && r.kind !== "egfr" ? crclCut(r) : undefined;
   };
   const RENAL = ["crcl-30-to-59", "crcl-under-30"];
@@ -719,6 +792,7 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
   renalGate("ifosfamide", "warning");
   renalGate("mitomycin", "warning", { ifAll: UNDER_30 });
   renalGate("pemetrexed", "warning", { ifAll: UNDER_30, measuredSeverity: "hold" });
+  if (source.board?.renal.methotrexate) renalGate("methotrexate", "warning", { ifAll: UNDER_30 });
   // Heart, nerves, lungs.
   const LVEF = { kind: "stated" as const, dimension: "cardiacFunction", when: ["lvef-reduced"] };
   gate({ gate: "cardiac-lvef", family: "comorbidity-or-exposure", drugs: [...L.anthracyclines, ...L.her2Directed], severity: "hold", condition: LVEF, requiredCheck: "LVEF (echocardiogram or MUGA)" });
@@ -877,6 +951,35 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     requiredCheck: "medical physics estimate of fetal dose", sourceBasis: { citation: "pmid:11108925" },
   });
 
+  if (source.board) {
+    // The first matching fitness gate on a dimension speaks, as in safety-fitness.ts.
+    for (const [dimension, severe, reduced, first, second] of [
+      ["hepaticFunction", "severely-impaired", "moderately-impaired", "hepatic-function", "hepatic-function"],
+      ["treatmentFitness", "not-fit", "less-fit", "fitness-not-fit", "fitness-less-fit"],
+      ["performanceStatus", "3-4", "2", "performance-status-3-4", "performance-status-2"],
+    ] as const) {
+      for (const fitness of ["severe", "reduced"] as const) {
+        const id = fitness === "severe" ? first : second;
+        gate({
+          ruleId: `${id}:${fitness}`, gate: id, family: dimension === "hepaticFunction" ? "organ-hepatic" : "comorbidity-or-exposure",
+          drugs: [], anyDrugExcept: [...L.nonSystemic], route: "systemic", severity: "warning", cytotoxic: sorted(source.board.cytotoxic),
+          condition: { kind: "stated", dimension, when: fitness === "severe" ? [severe] : [reduced, severe], fitness },
+          basisIndex: first === second && fitness === "reduced" ? 1 : 0, requiredCheck: "fitness for systemic treatment",
+        });
+      }
+    }
+    for (const [id, dimension, when, evidence, requiredCheck] of [
+      ["preoperative-unresectable", "resectability", ["locally-advanced", "metastatic"], "preoperative", "resectability"],
+      ["plasma-ctdna-negative", "specimenSource", ["plasma-ctdna-negative-tissue-untested"], "plasma", "confirmatory specimen"],
+      ["pdl1-assay", "pdl1Assay", ["22c3", "28-8", "sp142", "sp263"], "pdl1", "PD-L1 assay and cut-point"],
+    ] as const) {
+      gate({
+        gate: id, family: "comorbidity-or-exposure", drugs: [], backbone: "none", severity: evidence === "preoperative" ? "contraindicated" : "warning",
+        condition: { kind: "stated", dimension, when: [...when], evidence }, requiredCheck,
+      });
+    }
+  }
+
   // Organ screens: eGFR rows, liver rows and blood-count floors, one rule per drug.
   const screen = (r: Omit<CompiledSafetyRule, "mode" | "route" | "appliesToBackbones" | "backbone">) =>
     rules.push({ ...r, mode: "screen", route: "any", appliesToBackbones: true, backbone: "every-regimen" });
@@ -912,10 +1015,30 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
       });
     }
   }
+  // ReasoningWorkbenchSafetyOrgan.LABEL_ANC_FLOORS takes precedence over a general dosing row.
+  const labelled = new Set<string>();
+  for (const row of source.board?.anc ?? []) {
+    const id = `${row.drug}-anc`;
+    // Project the complementary paclitaxel predicates without sending functions over the wire.
+    const hivKs: Suppression = { dimension: "ksType", values: ["hiv-associated"], how: "all" };
+    if (row.when && (row.drug !== "paclitaxel" || row.when({}) === row.when({ ksType: hivKs.values }))) {
+      throw new Error(`unrecognized ANC label predicate for ${row.drug}`);
+    }
+    labelled.add(row.drug);
+    if (opts.includeBasisText) bases[`${id}#${row.floor}`] = row.basis;
+    screen({
+      ruleId: `${id}:${row.floor}`, gate: id, family: "organ-haematologic", drugs: [row.drug], severity: row.hold ? "hold" : "warning",
+      condition: {
+        kind: "measured", metric: "anc", comparator: row.inclusive ? "<=" : "<", cutoff: row.floor, unit: "/µL", bandDimension: "anc",
+        ...(row.when ? row.when({}) ? { suppressIf: hivKs } : { require: hivKs } : {}),
+      },
+      requiredCheck: "absolute neutrophil count", sourceBasis: basisFrom(row.basis, BOARD),
+    });
+  }
   for (const drug of Object.keys(source.organ.counts).sort()) {
     for (const metric of ["anc", "platelets"] as const) {
       const r = source.organ.counts[drug][metric];
-      if (!r) continue;
+      if (!r || (metric === "anc" && labelled.has(drug))) continue;
       screen({
         ruleId: `${drug}-${metric}`, gate: `${drug}-${metric}`, family: "organ-haematologic", drugs: [drug], severity: r.hold ? "hold" : "warning",
         condition: { kind: "measured", metric, comparator: "<", cutoff: r.floor, unit: "/µL", bandDimension: metric },
@@ -935,6 +1058,20 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     ruleId: "acid-suppression", gate: "acid-suppression", drugs: acid, route: "systemic", mechanism: "acid-reducer",
     condition: { kind: "exposure", dimension: "acidReducer", allIn: ["ppi", "h2", "antacid"] }, requiredCheck: "acid reducer and dose timing", sourceBasis: table,
   });
+  if (source.board) interaction({
+    ruleId: "methotrexate-ppi", gate: "methotrexate-ppi", drugs: ["methotrexate"], route: "systemic", mechanism: "ppi",
+    condition: { kind: "exposure", dimension: "acidReducer", allIn: ["ppi"] }, requiredCheck: "pharmacist review of the proton pump inhibitor",
+    sourceBasis: { ...gateBasis("methotrexate-renal"), section: "7.1" },
+  });
+  // ReasoningWorkbenchSafetyDdi.ddiWarnings also accepts a measured P-gp exposure for sirolimus.
+  if (source.board) for (const direction of ["inducer", "inhibitor"] as const) {
+    interaction({
+      ruleId: `pgp-${direction}:sirolimus`, gate: `pgp-${direction}`, drugs: ["sirolimus"], route: "systemic", mechanism: `p-gp-${direction}`,
+      condition: { kind: "exposure", atom: "pgpComedication", dimension: "pgpComedication", allIn: [`strong-${direction}`] },
+      requiredCheck: "pharmacist review of P-gp interaction strength",
+      sourceBasis: { citation: "dailymed:3275b824-3f82-4151-2ab2-0036a9ba0acc", section: "5.20" },
+    });
+  }
   const exposures = [
     ["pgp-inhibitor", D.pgp, "pgpComedication", "inhibitor", "p-gp-inhibitor"],
     ["cyp2c8-inhibitor", D.cyp2c8, "cyp2c8Comedication", "strong-inhibitor", "cyp2c8-inhibitor"],
@@ -999,6 +1136,22 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     requiredCheck: "nerve symptoms, hearing and kidney function", sourceBasis: { citation: "pmc:PMC10891440" },
   });
 
+  if (source.board) {
+    for (const { atom, holdAtMgM2 } of source.board.anthracyclineLimits) own({
+      ruleId: `anthracycline-cumulative:${atom}`, gate: "anthracycline-cumulative", family: "comorbidity-or-exposure",
+      drugs: sorted(L.anthracyclines), severity: "hold", requiredCheck: "cumulative anthracycline exposure", sourceBasis: gateBasis("anthracycline-cumulative"),
+      condition: { kind: "measured", metric: atom, comparator: ">=", cutoff: holdAtMgM2, unit: "mg/m²" },
+    });
+    // patient-safety.ts platinumFreeIntervalFinding and mediastinalRadiotherapyFinding include backbones.
+    for (const [id, drugs, metric, comparator, cutoff, unit, backbone] of [
+      ["platinum-free-interval", source.board.platinums, "platinumFreeMonths", "<", 6, "months", "downgrade"],
+      ["anthracycline-after-mediastinal-radiotherapy", L.anthracyclines, "mediastinal", ">", 0, "Gy", "as-own"],
+    ] as const) rules.push({
+      ruleId: id, gate: id, family: "comorbidity-or-exposure", mode: "own-measure", route: "any", appliesToBackbones: true, backbone,
+      drugs: sorted(drugs), condition: { kind: "measured", metric, comparator, cutoff, unit },
+      severity: "warning", requiredCheck: METRIC_ATOMS[metric], sourceBasis: gateBasis(id),
+    });
+  }
   const routeLabels = Object.fromEntries(Object.entries(source.pregnancy.routeLabels).map(([o, m]) => [o, { ...m }]));
   const pack: CompiledSafetyPack = {
     schema: SAFETY_PACK_SCHEMA, rules,
@@ -1038,6 +1191,7 @@ export function sliceSafetyPack(
   const keep = (xs: readonly string[]) => xs.filter(d => ids.has(d));
   const rules = pack.rules.flatMap((rule): CompiledSafetyRule[] => {
     const c = rule.condition;
+    if (c.kind === "stated" && c.evidence) return [rule];
     if (c.kind === "radiotherapy-site") return scope.radiotherapy ? [rule] : [];
     if (c.kind === "in-plan") {
       const perpetrators = Object.fromEntries(Object.entries(c.perpetrators).filter(([d]) => ids.has(d)));
@@ -1058,6 +1212,7 @@ export function sliceSafetyPack(
     const down = downgradeIfPresent && keep(downgradeIfPresent);
     return [{
       ...rest, drugs,
+      ...(rule.cytotoxic ? { cytotoxic: keep(rule.cytotoxic) } : {}),
       ...(esc?.length ? { escalate: esc } : {}),
       ...(down?.length ? { downgradeIfPresent: down } : {}),
       ...(swap ? { swap: { ...swap, barred: keep(swap.barred) } } : {}),
@@ -1077,19 +1232,18 @@ export function sliceSafetyPack(
   };
 }
 
-const WIRE = "onco-safety-pack/1";
+const WIRE_V1 = "onco-safety-pack/1";
+const WIRE = "onco-safety-pack/2";
 /** The fields every rule has, written as a row in this order; any others follow as one object. */
 const RULE_ROW = [
   "ruleId", "gate", "family", "mode", "drugs", "route", "appliesToBackbones", "backbone", "condition", "severity", "requiredCheck", "sourceBasis",
 ] as const;
-const toRows = (pack: CompiledSafetyPack) => ({
-  ...pack,
-  rules: pack.rules.map(r => {
-    const row: unknown[] = RULE_ROW.map(k => r[k]);
-    const rest = Object.fromEntries(Object.entries(r).filter(([k, v]) => v !== undefined && !(RULE_ROW as readonly string[]).includes(k)));
-    return Object.keys(rest).length ? [...row, rest] : row;
-  }),
-});
+function ruleRow(r: CompiledSafetyRule): unknown[] {
+  const rest = Object.fromEntries(Object.entries(r).filter(([k, v]) => v !== undefined && !(RULE_ROW as readonly string[]).includes(k)));
+  // Always include the tail. An empty tail must clear inherited optional fields.
+  return [...RULE_ROW.map(k => r[k]), rest];
+}
+
 const fromRows = (wire: Record<string, unknown>): CompiledSafetyPack => ({
   ...wire,
   rules: (wire.rules as unknown[][]).map(row => ({
@@ -1099,25 +1253,120 @@ const fromRows = (wire: Record<string, unknown>): CompiledSafetyPack => ({
 }) as CompiledSafetyPack;
 
 /**
- * A compact JSON form of a pack: each rule as a row of its fields, every string once in a table ordered by frequency,
- * and the tree with each string replaced by its index (object keys by the index in base 36) and each number written as
- * a string. `decodeSafetyPack` inverts it exactly.
+ * The compiler already contains the shared check wording, condition shapes and gate defaults. Run it once
+ * with empty external tables to make a dictionary, never an evaluable pack. Placeholder numeric inputs
+ * are only for constructing rows. Each differing cell (including a whole condition) travels on the wire.
+ * Binding the dictionary digest prevents a cached browser from interpreting another build's row numbers.
  */
+let dictionary: { digest: string; rows: unknown[][] };
+function wireDictionary() {
+  if (!dictionary) {
+    const empty = compileSafetyRulePack({
+      board: {
+        cytotoxic: [], platinums: [], renal: {}, anc: [],
+        anthracyclineLimits: [
+          { atom: "priorDoxorubicinMgM2", holdAtMgM2: 0 }, { atom: "priorEpirubicinMgM2", holdAtMgM2: 0 },
+          { atom: "priorLiposomalDoxorubicinMgM2", holdAtMgM2: 0 },
+        ],
+      },
+      lists: {
+        checkpoint: [], anthracyclines: [], her2Directed: [], lvefLabelled: [], neurotoxic: [], ildAdcs: [], ildLabelled: [],
+        antiVegf: [], fluoropyrimidines: [], sn38: [], qtMonitored: [], qtProlonging: [], antiCd20: [], hbvLabelled: [],
+        hormonal: [], nonSystemic: [], btk: [], bleeding: [], bleedingHighRisk: [], hepaticDeliveryProcedures: [],
+        cyp3a4InducerTargets: [], cyp3a4InhibitorTargets: [],
+      },
+      qt: { startLimitMs: {}, barredAtLimit: [], plausibleMs: [0, 0] }, cisplatinCumulativeReviewMgM2: 0,
+      // Blank ids instantiate the generic per-drug row shapes without embedding a drug list.
+      organ: {
+        renal: { "": { kind: "severe" } }, liver: { "": { kind: "grades", grades: "", avoidSevere: false } },
+        counts: { "": { anc: { floor: 0, hold: true }, platelets: { floor: 0, hold: true } } },
+      },
+      ddi: { acid: {}, pgp: [], cyp2c8: [], cyp1a2: [], substrates: [], inducer: {}, inhibitor: {}, inr: [], inPlanExceptions: [] },
+      pregnancy: { contraindicated: [], fetalHarm: [], noStatement: [], notDrugs: [], routeLabels: {} },
+      radiotherapy: { pelvicWords: [], pelvicIds: [], pelvicCancers: [], abdominalIds: [] },
+      regimens: {}, topical: {},
+    });
+    dictionary = { digest: empty.digest, rows: empty.rules.map(ruleRow) };
+  }
+  return dictionary;
+}
+
+/**
+ * Each row references either a shared template or an earlier row in this pack. A bit set in the mask
+ * replaces that column with the next literal. Compare canonical cells, never just gate or drug names.
+ * A new rule needs no dictionary entry: even replacing every column is lossless.
+ */
+function deltaRows(rules: CompiledSafetyRule[]): unknown[][] {
+  const templates = wireDictionary().rows;
+  const keys = (row: unknown[]) => row.map(v => JSON.stringify(canonical(v)));
+  const prior = templates.map(keys);
+  return rules.map(rule => {
+    const row = ruleRow(rule);
+    const cells = keys(row);
+    let best = 0, saved = -1;
+    for (let i = 0; i < prior.length; i++) {
+      let score = 0;
+      for (let j = 0; j < cells.length; j++) if (cells[j] === prior[i][j]) score += Math.min(cells[j].length, 32);
+      if (score > saved) { best = i; saved = score; }
+    }
+    let mask = 0;
+    const values = row.filter((_, j) => {
+      if (cells[j] === prior[best][j]) return false;
+      mask |= 1 << j;
+      return true;
+    });
+    prior.push(cells);
+    return [best, mask, ...values];
+  });
+}
+
+function expandRows(rows: unknown[][]): unknown[][] {
+  const prior = [...wireDictionary().rows];
+  return rows.map(([base, mask, ...values]) => {
+    if (typeof base !== "number" || !prior[base] || typeof mask !== "number" || !Number.isInteger(mask)
+      || mask < 0 || mask >= 1 << (RULE_ROW.length + 1)) throw new Error("invalid safety row reference");
+    let next = 0;
+    const row = prior[base].map((v, j) => mask & (1 << j) ? values[next++] : v);
+    if (next !== values.length) throw new Error("invalid safety row length");
+    prior.push(row);
+    return row;
+  });
+}
+
+// An array entry in the string table stores the suffix of this repeated label URL, verbatim.
+const LABEL_QUERY = "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=";
+
+/** Intern strings in the delta tree in frequency order. Numbers are decimal strings, distinct from indices. */
 export function encodeSafetyPack(input: CompiledSafetyPack): string {
-  const pack = toRows(input);
+  const pack = canonical({ ...input, rules: deltaRows(input.rules) });
   const counts = new Map<string, number>();
+  // A model's systemic drug set recurs across risk dimensions. Negative indices distinguish
+  // shared string arrays from single strings (nonnegative) and measured numbers (decimal text).
+  const lists = new Map<string, number>();
   const count = (v: unknown): void => {
     if (typeof v === "string") counts.set(v, (counts.get(v) ?? 0) + 1);
-    else if (Array.isArray(v)) v.forEach(count);
+    else if (Array.isArray(v)) {
+      if (v.length >= 3 && v.every(x => typeof x === "string")) {
+        const key = JSON.stringify(v);
+        lists.set(key, (lists.get(key) ?? 0) + 1);
+      }
+      v.forEach(count);
+    }
     else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (x !== undefined) { counts.set(k, (counts.get(k) ?? 0) + 1); count(x); }
   };
   count(pack);
   const table = [...counts.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([s]) => s);
   const index = new Map(table.map((s, i) => [s, i]));
+  const shared = [...lists].filter(([, n]) => n > 1).map(([key]) => key);
+  const refs = new Map(shared.map((key, i) => [key, -1 - i]));
+  const arrays = shared.map(key => (JSON.parse(key) as string[]).map(x => index.get(x)!));
   const enc = (v: unknown): unknown => {
     if (typeof v === "string") return index.get(v)!;
     if (typeof v === "number") return String(v);
-    if (Array.isArray(v)) return v.map(enc);
+    if (Array.isArray(v)) {
+      const ref = v.length >= 3 && v.every(x => typeof x === "string") ? refs.get(JSON.stringify(v)) : undefined;
+      return ref ?? v.map(enc);
+    }
     if (v && typeof v === "object") {
       const o: Record<string, unknown> = {};
       for (const [k, x] of Object.entries(v)) if (x !== undefined) o[index.get(k)!.toString(36)] = enc(x);
@@ -1125,24 +1374,35 @@ export function encodeSafetyPack(input: CompiledSafetyPack): string {
     }
     return v;
   };
-  return JSON.stringify({ f: WIRE, s: table, b: enc(pack) });
+  const strings = table.map(s => s.startsWith(LABEL_QUERY) ? [s.slice(LABEL_QUERY.length)] : s);
+  return JSON.stringify({ f: WIRE, d: wireDictionary().digest, a: arrays, s: strings, b: enc(pack) });
 }
 
 export function decodeSafetyPack(wire: string): CompiledSafetyPack {
-  const { f, s, b } = JSON.parse(wire) as { f: string; s: string[]; b: unknown };
-  if (f !== WIRE) throw new Error(`not a safety pack: ${f}`);
+  const { f, d, a, s: strings, b } = JSON.parse(wire) as {
+    f: string; d?: string; a: number[][]; s: (string | [string])[]; b: unknown;
+  };
+  if (f !== WIRE && f !== WIRE_V1) throw new Error(`not a safety pack: ${f}`);
+  if (f === WIRE && d !== wireDictionary().digest) throw new Error("safety dictionary mismatch");
+  const s = strings.map(entry => typeof entry === "string" ? entry : LABEL_QUERY + entry[0]);
   const dec = (v: unknown): unknown => {
-    if (typeof v === "number") return s[v];
+    if (typeof v === "number") return v < 0 ? a[-1 - v].map(i => s[i]) : s[v];
     if (typeof v === "string") return Number(v);
     if (Array.isArray(v)) return v.map(dec);
     if (v && typeof v === "object") {
-      const o: Record<string, unknown> = {};
-      for (const [k, x] of Object.entries(v)) o[s[parseInt(k, 36)]] = dec(x);
-      return o;
+      return Object.fromEntries(Object.entries(v).map(([k, x]) => [s[parseInt(k, 36)], dec(x)]));
     }
     return v;
   };
-  return fromRows(dec(b) as Record<string, unknown>);
+  const tree = dec(b) as Record<string, unknown>;
+  if (f === WIRE) {
+    // Materialize independent cells. A caller editing one decoded condition must never mutate a
+    // sibling rule, another model's pack or the shared dictionary.
+    tree.rules = canonical(expandRows(tree.rules as unknown[][]));
+  }
+  const pack = fromRows(tree);
+  if (digestRules(pack.rules) !== pack.digest) throw new Error("safety rule digest mismatch");
+  return pack;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -1189,6 +1449,10 @@ export function mirrorCases(pack: Pick<CompiledSafetyPack, "rules">, dimensionVa
       whens.push([c.dimension, c.when]);
       if (c.kind === "stated" && c.measured) cut(c.measured.metric, c.measured.cutoff);
     } else if (c.kind === "exposure") {
+      if (c.atom) {
+        for (const value of c.allIn) add("positive", {}, { [c.atom]: value });
+        continue;
+      }
       const set = acted.get(c.dimension) ?? acted.set(c.dimension, new Set()).get(c.dimension)!;
       c.allIn.forEach(v => set.add(v));
       whens.push([c.dimension, c.allIn]);

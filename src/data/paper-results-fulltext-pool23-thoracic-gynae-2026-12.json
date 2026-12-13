@@ -1,0 +1,2144 @@
+{
+  "34103352": [
+    {
+      "id": "p23-tg-ph-d-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response by iRECIST",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ph-d",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with dMMR",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 36,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Durvalumab, dMMR",
+          "numerator": 17,
+          "denominator": 36,
+          "percent": 47,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32,
+            "upper": 63
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, enrolment",
+        "text": "A total of 74 women were enrolled from 10 Australian centers between February 2017 and September 2018: 36 in the dMMR cohort (including 1 who was reassigned from pMMR to dMMR after central pathology review) and 35 in the pMMR cohort, where 71 were eligible and included for analysis (figure 1)."
+      },
+      "analysis": "primary",
+      "sourceConflict": {
+        "location": "Abstract, results",
+        "text": "Seventy-one women were recruited: 35 dMMR and 36 pMMR.",
+        "note": "The abstract lists the cohort sizes in reverse order. The enrolment paragraph documents reassignment after pathology review. The response denominators match Table 2."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Results, tumour response",
+        "text": "In the dMMR cohort, the OTRR (iRECIST) was 47% (95% CI 32% to 63%; 17/36, including 6 CR and 11 PR; figure 2). In the pMMR cohort, the OTRR was 3% (95% CI 1% to 15%, 1/35 with PR)."
+      }
+    },
+    {
+      "id": "p23-tg-ph-d-pfs-six",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival by iRECIST",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ph-d",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with dMMR",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 36,
+      "timeOrigin": "registration",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Durvalumab, dMMR",
+          "percent": 53,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36,
+            "upper": 67
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, enrolment",
+        "text": "A total of 74 women were enrolled from 10 Australian centers between February 2017 and September 2018: 36 in the dMMR cohort (including 1 who was reassigned from pMMR to dMMR after central pathology review) and 35 in the pMMR cohort, where 71 were eligible and included for analysis (figure 1)."
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Results, progression",
+        "text": "The 6-month PFS rate based on iRECIST was 53% (95% CI 36% to 67%) in the dMMR cohort and 14% (95% CI 5% to 28%) in the pMMR cohort (figure 3). Median PFS based on iRECIST was 8.3 months (95% CI 2.4 to NR) in the dMMR cohort and 1.8 months (95% CI 1.8 to 2.0) in the pMMR cohort."
+      }
+    },
+    {
+      "id": "p23-tg-ph-d-pfs",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ph-d",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with dMMR",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 36,
+      "unit": "months",
+      "timeOrigin": "registration",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Durvalumab, dMMR",
+          "median": 8.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.4,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, enrolment",
+        "text": "A total of 74 women were enrolled from 10 Australian centers between February 2017 and September 2018: 36 in the dMMR cohort (including 1 who was reassigned from pMMR to dMMR after central pathology review) and 35 in the pMMR cohort, where 71 were eligible and included for analysis (figure 1)."
+      },
+      "analysis": "secondary",
+      "endpointDefinition": "iRECIST progression or death from registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Results, progression",
+        "text": "The 6-month PFS rate based on iRECIST was 53% (95% CI 36% to 67%) in the dMMR cohort and 14% (95% CI 5% to 28%) in the pMMR cohort (figure 3). Median PFS based on iRECIST was 8.3 months (95% CI 2.4 to NR) in the dMMR cohort and 1.8 months (95% CI 1.8 to 2.0) in the pMMR cohort."
+      }
+    },
+    {
+      "id": "p23-tg-ph-d-os-year",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p23-tg-ph-d",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with dMMR",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 36,
+      "timeOrigin": "registration",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Durvalumab, dMMR",
+          "percent": 71
+        }
+      ],
+      "context": {
+        "location": "Results, enrolment",
+        "text": "A total of 74 women were enrolled from 10 Australian centers between February 2017 and September 2018: 36 in the dMMR cohort (including 1 who was reassigned from pMMR to dMMR after central pathology review) and 35 in the pMMR cohort, where 71 were eligible and included for analysis (figure 1)."
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Results, overall survival",
+        "text": "The 12-month OS rates were 71% in the dMMR cohort and 51% in the pMMR cohort (figure 3), with median OS not reached for dMMR vs 12.1 months for pMMR."
+      }
+    },
+    {
+      "id": "p23-tg-ph-d-os",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p23-tg-ph-d",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with dMMR",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 36,
+      "unit": "months",
+      "timeOrigin": "registration",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Durvalumab, dMMR",
+          "median": "not-reached"
+        }
+      ],
+      "context": {
+        "location": "Results, enrolment",
+        "text": "A total of 74 women were enrolled from 10 Australian centers between February 2017 and September 2018: 36 in the dMMR cohort (including 1 who was reassigned from pMMR to dMMR after central pathology review) and 35 in the pMMR cohort, where 71 were eligible and included for analysis (figure 1)."
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Results, overall survival",
+        "text": "The 12-month OS rates were 71% in the dMMR cohort and 51% in the pMMR cohort (figure 3), with median OS not reached for dMMR vs 12.1 months for pMMR."
+      }
+    },
+    {
+      "id": "p23-tg-ph-d-irae",
+      "kind": "reported-percentage",
+      "endpoint": "Immune-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-ph-d-treated",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with dMMR, treated",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 35,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Durvalumab, dMMR",
+          "numerator": 7,
+          "denominator": 35,
+          "percent": 20
+        }
+      ],
+      "context": {
+        "location": "Table 3, headings and treated denominators",
+        "text": "dMMR | pMMR | Any grade | Grade 3 or higher | Any grade | Grade 3 or higher | Eligible patients who received at least one dose of study treatment | 35 | 34"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Table 3",
+        "text": "Patients who experienced at least one immune-related event, n (%) | 7 (20) |  | 7 (21) | 1 (3)"
+      }
+    },
+    {
+      "id": "p23-tg-ph-p-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response by iRECIST",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ph-p",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with pMMR",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 35,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Durvalumab, pMMR",
+          "numerator": 1,
+          "denominator": 35,
+          "percent": 3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1,
+            "upper": 15
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, enrolment",
+        "text": "A total of 74 women were enrolled from 10 Australian centers between February 2017 and September 2018: 36 in the dMMR cohort (including 1 who was reassigned from pMMR to dMMR after central pathology review) and 35 in the pMMR cohort, where 71 were eligible and included for analysis (figure 1)."
+      },
+      "analysis": "primary",
+      "sourceConflict": {
+        "location": "Abstract, results",
+        "text": "Seventy-one women were recruited: 35 dMMR and 36 pMMR.",
+        "note": "The abstract lists the cohort sizes in reverse order. The enrolment paragraph documents reassignment after pathology review. The response denominators match Table 2."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Results, tumour response",
+        "text": "In the dMMR cohort, the OTRR (iRECIST) was 47% (95% CI 32% to 63%; 17/36, including 6 CR and 11 PR; figure 2). In the pMMR cohort, the OTRR was 3% (95% CI 1% to 15%, 1/35 with PR)."
+      }
+    },
+    {
+      "id": "p23-tg-ph-p-pfs-six",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival by iRECIST",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ph-p",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with pMMR",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 35,
+      "timeOrigin": "registration",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Durvalumab, pMMR",
+          "percent": 14,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5,
+            "upper": 28
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, enrolment",
+        "text": "A total of 74 women were enrolled from 10 Australian centers between February 2017 and September 2018: 36 in the dMMR cohort (including 1 who was reassigned from pMMR to dMMR after central pathology review) and 35 in the pMMR cohort, where 71 were eligible and included for analysis (figure 1)."
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Results, progression",
+        "text": "The 6-month PFS rate based on iRECIST was 53% (95% CI 36% to 67%) in the dMMR cohort and 14% (95% CI 5% to 28%) in the pMMR cohort (figure 3). Median PFS based on iRECIST was 8.3 months (95% CI 2.4 to NR) in the dMMR cohort and 1.8 months (95% CI 1.8 to 2.0) in the pMMR cohort."
+      }
+    },
+    {
+      "id": "p23-tg-ph-p-pfs",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ph-p",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with pMMR",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 35,
+      "unit": "months",
+      "timeOrigin": "registration",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Durvalumab, pMMR",
+          "median": 1.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.8,
+            "upper": 2
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, enrolment",
+        "text": "A total of 74 women were enrolled from 10 Australian centers between February 2017 and September 2018: 36 in the dMMR cohort (including 1 who was reassigned from pMMR to dMMR after central pathology review) and 35 in the pMMR cohort, where 71 were eligible and included for analysis (figure 1)."
+      },
+      "analysis": "secondary",
+      "endpointDefinition": "iRECIST progression or death from registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Results, progression",
+        "text": "The 6-month PFS rate based on iRECIST was 53% (95% CI 36% to 67%) in the dMMR cohort and 14% (95% CI 5% to 28%) in the pMMR cohort (figure 3). Median PFS based on iRECIST was 8.3 months (95% CI 2.4 to NR) in the dMMR cohort and 1.8 months (95% CI 1.8 to 2.0) in the pMMR cohort."
+      }
+    },
+    {
+      "id": "p23-tg-ph-p-os-year",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p23-tg-ph-p",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with pMMR",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 35,
+      "timeOrigin": "registration",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Durvalumab, pMMR",
+          "percent": 51
+        }
+      ],
+      "context": {
+        "location": "Results, enrolment",
+        "text": "A total of 74 women were enrolled from 10 Australian centers between February 2017 and September 2018: 36 in the dMMR cohort (including 1 who was reassigned from pMMR to dMMR after central pathology review) and 35 in the pMMR cohort, where 71 were eligible and included for analysis (figure 1)."
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Results, overall survival",
+        "text": "The 12-month OS rates were 71% in the dMMR cohort and 51% in the pMMR cohort (figure 3), with median OS not reached for dMMR vs 12.1 months for pMMR."
+      }
+    },
+    {
+      "id": "p23-tg-ph-p-os",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p23-tg-ph-p",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with pMMR",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 35,
+      "unit": "months",
+      "timeOrigin": "registration",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Durvalumab, pMMR",
+          "median": 12.1
+        }
+      ],
+      "context": {
+        "location": "Results, enrolment",
+        "text": "A total of 74 women were enrolled from 10 Australian centers between February 2017 and September 2018: 36 in the dMMR cohort (including 1 who was reassigned from pMMR to dMMR after central pathology review) and 35 in the pMMR cohort, where 71 were eligible and included for analysis (figure 1)."
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Results, overall survival",
+        "text": "The 12-month OS rates were 71% in the dMMR cohort and 51% in the pMMR cohort (figure 3), with median OS not reached for dMMR vs 12.1 months for pMMR."
+      }
+    },
+    {
+      "id": "p23-tg-ph-p-irae",
+      "kind": "reported-percentage",
+      "endpoint": "Immune-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-ph-p-treated",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with pMMR, treated",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 34,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Durvalumab, pMMR",
+          "numerator": 7,
+          "denominator": 34,
+          "percent": 21
+        }
+      ],
+      "context": {
+        "location": "Table 3, headings and treated denominators",
+        "text": "dMMR | pMMR | Any grade | Grade 3 or higher | Any grade | Grade 3 or higher | Eligible patients who received at least one dose of study treatment | 35 | 34"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Table 3",
+        "text": "Patients who experienced at least one immune-related event, n (%) | 7 (20) |  | 7 (21) | 1 (3)"
+      }
+    },
+    {
+      "id": "p23-tg-ph-p-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher immune-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-ph-p-treated",
+      "population": "PHAEDRA, advanced or recurrent endometrial cancer with pMMR, treated",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 34,
+      "assessment": "During follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Durvalumab, pMMR",
+          "numerator": 1,
+          "denominator": 34,
+          "percent": 3
+        }
+      ],
+      "context": {
+        "location": "Table 3, headings and treated denominators",
+        "text": "dMMR | pMMR | Any grade | Grade 3 or higher | Any grade | Grade 3 or higher | Eligible patients who received at least one dose of study treatment | 35 | 34"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190057/",
+        "location": "Table 3",
+        "text": "Patients who experienced at least one immune-related event, n (%) | 7 (20) |  | 7 (21) | 1 (3)"
+      }
+    }
+  ],
+  "37710001": [
+    {
+      "id": "p23-tg-ch-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-assessed objective response",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ch",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy",
+      "groupBasis": "single-group",
+      "nAnalysed": 45,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "denominator": 45,
+          "percent": 36,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22,
+            "upper": 51
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, investigator assessment",
+        "text": "At a median follow-up of 11.1 months, the investigator-assessed overall response rate (ORR) in the osimertinib-relapsed cohort was 36% (95% confidence interval (CI), 22–51) with one complete response (CR) and 15 partial responses (PRs) (Table 3)."
+      }
+    },
+    {
+      "id": "p23-tg-ch-pfs",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ch",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy",
+      "groupBasis": "single-group",
+      "nAnalysed": 45,
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "median": 4.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.7,
+            "upper": 9.5
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, time to event",
+        "text": "The median PFS was 4.9 months (95% CI, 3.7–9.5); for patients who had received osimertinib as either first-line or second-line therapy, median PFS was 6.8 months and 2.9 months, respectively (Extended Data Fig. 1a). Median OS was NC (Extended Data Fig. 1b)."
+      }
+    },
+    {
+      "id": "p23-tg-ch-os",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p23-tg-ch",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy",
+      "groupBasis": "single-group",
+      "nAnalysed": 45,
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "median": "not-estimable"
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, time to event",
+        "text": "The median PFS was 4.9 months (95% CI, 3.7–9.5); for patients who had received osimertinib as either first-line or second-line therapy, median PFS was 6.8 months and 2.9 months, respectively (Extended Data Fig. 1a). Median OS was NC (Extended Data Fig. 1b)."
+      }
+    },
+    {
+      "id": "p23-tg-ch-rash",
+      "kind": "reported-percentage",
+      "endpoint": "Rash-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-ch",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 45,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "numerator": 36,
+          "denominator": 45,
+          "percent": 80
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, safety in the osimertinib-relapsed cohort",
+        "text": "In the osimertinib-relapsed cohort, rash-related AEs occurred in 36 patients (80%), with two patients (4%) experiencing grade ≥3 events (Table 2)."
+      }
+    },
+    {
+      "id": "p23-tg-ch-rash-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher rash-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-ch",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 45,
+      "assessment": "During follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "numerator": 2,
+          "denominator": 45,
+          "percent": 4
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, safety in the osimertinib-relapsed cohort",
+        "text": "In the osimertinib-relapsed cohort, rash-related AEs occurred in 36 patients (80%), with two patients (4%) experiencing grade ≥3 events (Table 2)."
+      }
+    },
+    {
+      "id": "p23-tg-ch-infusion",
+      "kind": "reported-percentage",
+      "endpoint": "Infusion-related reaction",
+      "endpointType": "safety",
+      "cohort": "p23-tg-ch",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 45,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "numerator": 35,
+          "denominator": 45,
+          "percent": 78
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, safety in the osimertinib-relapsed cohort",
+        "text": "Infusion-related reaction (IRR) was reported in 35 patients (78%) who all had events of grade 1 or 2 severity. IRRs occurred with the initial infusion on cycle 1, day 1 and did not lead to treatment discontinuations."
+      }
+    },
+    {
+      "id": "p23-tg-ch-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-ch",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 45,
+      "assessment": "During follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "numerator": 25,
+          "denominator": 45,
+          "percent": 56
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, safety in the osimertinib-relapsed cohort",
+        "text": "AEs of grade ≥3 severity were reported in 25 patients (56%), with seven patients (16%) experiencing grade ≥3 AEs that were considered to be treatment related (related to either or both amivantamab and lazertinib)."
+      }
+    },
+    {
+      "id": "p23-tg-ch-related",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-ch",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 45,
+      "assessment": "During follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "numerator": 7,
+          "denominator": 45,
+          "percent": 16
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, safety in the osimertinib-relapsed cohort",
+        "text": "AEs of grade ≥3 severity were reported in 25 patients (56%), with seven patients (16%) experiencing grade ≥3 AEs that were considered to be treatment related (related to either or both amivantamab and lazertinib)."
+      }
+    },
+    {
+      "id": "p23-tg-ch-serious",
+      "kind": "reported-percentage",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-ch",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 45,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "numerator": 17,
+          "denominator": 45,
+          "percent": 38
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, safety in the osimertinib-relapsed cohort",
+        "text": "Serious AEs occurred in 17 patients (38%), of whom two (4%; one pneumonitis and one dermatitis) had events that were considered to be treatment related."
+      }
+    },
+    {
+      "id": "p23-tg-ch-stop",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment discontinuation of any study drug due to treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-ch",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 45,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "numerator": 2,
+          "denominator": 45,
+          "percent": 4
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, safety in the osimertinib-relapsed cohort",
+        "text": "Treatment-related AEs that led to dose reduction and treatment discontinuation of any study agent occurred in eight patients (18%; one increased ALT, one increased aspartate aminotransferase (AST), one headache, three paronychia, two rash and three dermatitis acneiform) and two patients (4%; one pneumonitis and one dermatitis), respectively."
+      }
+    },
+    {
+      "id": "p23-tg-ch-del-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-assessed objective response",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ch-del",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy, exon 19 deletion",
+      "groupBasis": "single-group",
+      "nAnalysed": 30,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "denominator": 30,
+          "percent": 33,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17,
+            "upper": 53
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, genotype subsets",
+        "text": "For patients with EGFR ex19 del (n = 30) or L858R (n = 14), the ORR was 33% (95% CI, 17–53) and 43% (95% CI, 18–71), respectively."
+      },
+      "subgroup": {
+        "definition": "EGFR exon 19 deletion",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p23-tg-ch-l858r-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-assessed objective response",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ch-l858r",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy, L858R",
+      "groupBasis": "single-group",
+      "nAnalysed": 14,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "denominator": 14,
+          "percent": 43,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 18,
+            "upper": 71
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, genotype subsets",
+        "text": "For patients with EGFR ex19 del (n = 30) or L858R (n = 14), the ORR was 33% (95% CI, 17–53) and 43% (95% CI, 18–71), respectively."
+      },
+      "subgroup": {
+        "definition": "EGFR L858R",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p23-tg-ch-res-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-assessed objective response",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ch-res",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy, EGFR or MET resistance mechanism identified",
+      "groupBasis": "single-group",
+      "nAnalysed": 17,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "numerator": 8,
+          "denominator": 17,
+          "percent": 47,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 23,
+            "upper": 72
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, sequencing analysis",
+        "text": "Among the 17 patients with EGFR-based and/or MET-based osimertinib resistance, eight achieved a response based on investigator assessment for an ORR of 47% (95% CI, 23–72), with a median duration of response of 10.4 months (95% CI, 2.7–NC). The CBR was 82% (95% CI, 57–96), and the median PFS was 6.7 months (95% CI, 3.4–12.5) (Supplementary Table 5)."
+      },
+      "subgroup": {
+        "definition": "EGFR or MET resistance mechanism identified",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p23-tg-ch-res-pfs",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ch-res",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy, EGFR or MET resistance mechanism identified",
+      "groupBasis": "single-group",
+      "nAnalysed": 17,
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "median": 6.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.4,
+            "upper": 12.5
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, dose expansion",
+        "text": "In parallel, the osimertinib-relapsed cohort (also known as cohort E) in the dose-expansion phase of the study enrolled patients globally whose disease had relapsed on osimertinib without intervening platinum-based chemotherapy (n = 45; Fig. 1a)."
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, sequencing analysis",
+        "text": "Among the 17 patients with EGFR-based and/or MET-based osimertinib resistance, eight achieved a response based on investigator assessment for an ORR of 47% (95% CI, 23–72), with a median duration of response of 10.4 months (95% CI, 2.7–NC). The CBR was 82% (95% CI, 57–96), and the median PFS was 6.7 months (95% CI, 3.4–12.5) (Supplementary Table 5)."
+      },
+      "subgroup": {
+        "definition": "EGFR or MET resistance mechanism identified",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p23-tg-ch-other-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-assessed objective response",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ch-other",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy, no EGFR or MET resistance mechanism identified",
+      "groupBasis": "single-group",
+      "nAnalysed": 28,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "numerator": 8,
+          "denominator": 28,
+          "percent": 29,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13,
+            "upper": 49
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, sequencing analysis",
+        "text": "Of the remaining 28 patients who did not have an identified EGFR-based and/or MET-based osimertinib resistance mechanism, 18 had unknown mechanisms (of these, one had neither tissue nor ctDNA and 13 had ctDNA testing but no tumor testing), and 10 had EGFR-independent and/or MET-independent resistance mechanisms, such as alterations in PIK3CA, KRAS and PTEN, and mutations in cell cycle genes, identified by NGS (Fig. 2d and Supplementary Table 7)."
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, sequencing analysis",
+        "text": "The investigator-assessed ORR in this subgroup of patients was 29% (95% CI, 13–49), with eight of 28 patients achieving responses. The median duration of response was 8.3 months (95% CI, 2.6–NC). The CBR was 54% (95% CI, 34–73), and the median PFS was 4.1 months (95% CI, 1.4–9.5) (Supplementary Table 5)."
+      },
+      "subgroup": {
+        "definition": "No EGFR or MET resistance mechanism identified",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p23-tg-ch-other-pfs",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-ch-other",
+      "population": "CHRYSALIS cohort E, EGFR-mutated advanced NSCLC after osimertinib without intervening platinum chemotherapy, no EGFR or MET resistance mechanism identified",
+      "groupBasis": "single-group",
+      "nAnalysed": 28,
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Amivantamab plus lazertinib",
+          "median": 4.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.4,
+            "upper": 9.5
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, sequencing analysis",
+        "text": "Of the remaining 28 patients who did not have an identified EGFR-based and/or MET-based osimertinib resistance mechanism, 18 had unknown mechanisms (of these, one had neither tissue nor ctDNA and 13 had ctDNA testing but no tumor testing), and 10 had EGFR-independent and/or MET-independent resistance mechanisms, such as alterations in PIK3CA, KRAS and PTEN, and mutations in cell cycle genes, identified by NGS (Fig. 2d and Supplementary Table 7)."
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579096/",
+        "location": "Results, sequencing analysis",
+        "text": "The investigator-assessed ORR in this subgroup of patients was 29% (95% CI, 13–49), with eight of 28 patients achieving responses. The median duration of response was 8.3 months (95% CI, 2.6–NC). The CBR was 54% (95% CI, 34–73), and the median PFS was 4.1 months (95% CI, 1.4–9.5) (Supplementary Table 5)."
+      },
+      "subgroup": {
+        "definition": "No EGFR or MET resistance mechanism identified",
+        "basis": "measured-characteristic"
+      }
+    }
+  ],
+  "39761483": [
+    {
+      "id": "p23-tg-tr-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response by blinded central review",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-tr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy",
+      "groupBasis": "single-group",
+      "nAnalysed": 137,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "numerator": 49,
+          "denominator": 137,
+          "percent": 35.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 27.8,
+            "upper": 44.4
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | Overall (N = 137) | EGFR Mutations (n = 78) | ALK Rearrangements (n = 34)"
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Table 2, confirmed response and confidence interval",
+        "text": "Confirmed ORR, No. (%) 49 (35.8) 34 (43.6) 8 (23.5) 95% CIa 27.8 to 44.4 32.4 to 55.3 10.7 to 41.2",
+        "tableHeader": "Variable | Overall (N = 137) | EGFR Mutations (n = 78) | ALK Rearrangements (n = 34)"
+      }
+    },
+    {
+      "id": "p23-tg-tr-pfs",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-tr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy",
+      "groupBasis": "single-group",
+      "nAnalysed": 137,
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "median": 5.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.7,
+            "upper": 7
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | Overall (N = 137) | EGFR Mutations (n = 78) | ALK Rearrangements (n = 34)"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Results, efficacy",
+        "text": "At data cutoff, the median PFS was 5.4 months (95% CI, 4.7 to 7.0; number of patients with events, 99 [72%]; Fig 3A) and median OS was 13.6 months (95% CI, 9.9 to not evaluable [NE]; number of censored patients, 69 [50%]; Fig 3B)."
+      }
+    },
+    {
+      "id": "p23-tg-tr-os",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p23-tg-tr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy",
+      "groupBasis": "single-group",
+      "nAnalysed": 137,
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "median": 13.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.9,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | Overall (N = 137) | EGFR Mutations (n = 78) | ALK Rearrangements (n = 34)"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Results, efficacy",
+        "text": "At data cutoff, the median PFS was 5.4 months (95% CI, 4.7 to 7.0; number of patients with events, 99 [72%]; Fig 3A) and median OS was 13.6 months (95% CI, 9.9 to not evaluable [NE]; number of censored patients, 69 [50%]; Fig 3B)."
+      }
+    },
+    {
+      "id": "p23-tg-tr-egfr-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response by blinded central review",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-tr-egfr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy, EGFR mutations",
+      "groupBasis": "single-group",
+      "nAnalysed": 78,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "numerator": 34,
+          "denominator": 78,
+          "percent": 43.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32.4,
+            "upper": 55.3
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | Overall (N = 137) | EGFR Mutations (n = 78) | ALK Rearrangements (n = 34)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Table 2, confirmed response and confidence interval",
+        "text": "Confirmed ORR, No. (%) 49 (35.8) 34 (43.6) 8 (23.5) 95% CIa 27.8 to 44.4 32.4 to 55.3 10.7 to 41.2",
+        "tableHeader": "Variable | Overall (N = 137) | EGFR Mutations (n = 78) | ALK Rearrangements (n = 34)"
+      },
+      "subgroup": {
+        "definition": "EGFR mutations",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      }
+    },
+    {
+      "id": "p23-tg-tr-egfr-pfs",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-tr-egfr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy, EGFR mutations",
+      "groupBasis": "single-group",
+      "nAnalysed": 78,
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "median": 5.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.4,
+            "upper": 8.3
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | Overall (N = 137) | EGFR Mutations (n = 78) | ALK Rearrangements (n = 34)"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Results, preplanned subsets",
+        "text": "Median PFS was 5.8 months (95% CI, 5.4 to 8.3) in patients with EGFR mutations and 4.3 months (95% CI, 2.6 to 6.9) in patients with ALK rearrangements (Table 2). Median OS was 18.3 (95% CI, 12.4 to NE) and 9.3 (95% CI, 5.8 to 18.3) months for patients with EGFR mutations and ALK rearrangements, respectively."
+      },
+      "subgroup": {
+        "definition": "EGFR mutations",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      }
+    },
+    {
+      "id": "p23-tg-tr-egfr-os",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p23-tg-tr-egfr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy, EGFR mutations",
+      "groupBasis": "single-group",
+      "nAnalysed": 78,
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "median": 18.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.4,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | Overall (N = 137) | EGFR Mutations (n = 78) | ALK Rearrangements (n = 34)"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Results, preplanned subsets",
+        "text": "Median PFS was 5.8 months (95% CI, 5.4 to 8.3) in patients with EGFR mutations and 4.3 months (95% CI, 2.6 to 6.9) in patients with ALK rearrangements (Table 2). Median OS was 18.3 (95% CI, 12.4 to NE) and 9.3 (95% CI, 5.8 to 18.3) months for patients with EGFR mutations and ALK rearrangements, respectively."
+      },
+      "subgroup": {
+        "definition": "EGFR mutations",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      }
+    },
+    {
+      "id": "p23-tg-tr-alk-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response by blinded central review",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-tr-alk",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy, ALK rearrangements",
+      "groupBasis": "single-group",
+      "nAnalysed": 34,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "numerator": 8,
+          "denominator": 34,
+          "percent": 23.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.7,
+            "upper": 41.2
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | Overall (N = 137) | EGFR Mutations (n = 78) | ALK Rearrangements (n = 34)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Table 2, confirmed response and confidence interval",
+        "text": "Confirmed ORR, No. (%) 49 (35.8) 34 (43.6) 8 (23.5) 95% CIa 27.8 to 44.4 32.4 to 55.3 10.7 to 41.2",
+        "tableHeader": "Variable | Overall (N = 137) | EGFR Mutations (n = 78) | ALK Rearrangements (n = 34)"
+      },
+      "subgroup": {
+        "definition": "ALK rearrangements",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      }
+    },
+    {
+      "id": "p23-tg-tr-alk-pfs",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p23-tg-tr-alk",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy, ALK rearrangements",
+      "groupBasis": "single-group",
+      "nAnalysed": 34,
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "median": 4.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.6,
+            "upper": 6.9
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | Overall (N = 137) | EGFR Mutations (n = 78) | ALK Rearrangements (n = 34)"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Results, preplanned subsets",
+        "text": "Median PFS was 5.8 months (95% CI, 5.4 to 8.3) in patients with EGFR mutations and 4.3 months (95% CI, 2.6 to 6.9) in patients with ALK rearrangements (Table 2). Median OS was 18.3 (95% CI, 12.4 to NE) and 9.3 (95% CI, 5.8 to 18.3) months for patients with EGFR mutations and ALK rearrangements, respectively."
+      },
+      "subgroup": {
+        "definition": "ALK rearrangements",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      }
+    },
+    {
+      "id": "p23-tg-tr-alk-os",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p23-tg-tr-alk",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy, ALK rearrangements",
+      "groupBasis": "single-group",
+      "nAnalysed": 34,
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "median": 9.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.8,
+            "upper": 18.3
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | Overall (N = 137) | EGFR Mutations (n = 78) | ALK Rearrangements (n = 34)"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Results, preplanned subsets",
+        "text": "Median PFS was 5.8 months (95% CI, 5.4 to 8.3) in patients with EGFR mutations and 4.3 months (95% CI, 2.6 to 6.9) in patients with ALK rearrangements (Table 2). Median OS was 18.3 (95% CI, 12.4 to NE) and 9.3 (95% CI, 5.8 to 18.3) months for patients with EGFR mutations and ALK rearrangements, respectively."
+      },
+      "subgroup": {
+        "definition": "ALK rearrangements",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      }
+    },
+    {
+      "id": "p23-tg-tr-any",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-tr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 137,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "numerator": 129,
+          "denominator": 137,
+          "percent": 94.2
+        }
+      ],
+      "context": {
+        "location": "Results, safety",
+        "text": "All 137 patients were included in the safety population."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Results, safety",
+        "text": "All 137 patients were included in the safety population. Overall, 129 (94.2%) and 39 (28.5%) patients had any grade and grade ≥3 treatment-related adverse events (TRAEs; as assessed by investigator), respectively (Table 3). TRAEs led to dose reductions in 27 (19.7%) patients, dose delays in 29 (21.2%) patients, and discontinuations in seven (5.1%) patients."
+      }
+    },
+    {
+      "id": "p23-tg-tr-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-tr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 137,
+      "assessment": "During follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "numerator": 39,
+          "denominator": 137,
+          "percent": 28.5
+        }
+      ],
+      "context": {
+        "location": "Results, safety",
+        "text": "All 137 patients were included in the safety population."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Results, safety",
+        "text": "All 137 patients were included in the safety population. Overall, 129 (94.2%) and 39 (28.5%) patients had any grade and grade ≥3 treatment-related adverse events (TRAEs; as assessed by investigator), respectively (Table 3). TRAEs led to dose reductions in 27 (19.7%) patients, dose delays in 29 (21.2%) patients, and discontinuations in seven (5.1%) patients."
+      }
+    },
+    {
+      "id": "p23-tg-tr-stop",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation due to treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-tr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 137,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "numerator": 7,
+          "denominator": 137,
+          "percent": 5.1
+        }
+      ],
+      "context": {
+        "location": "Results, safety",
+        "text": "All 137 patients were included in the safety population."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Table 3",
+        "text": "Treatment discontinuation | 7 (5.1) | 1 (0.7) | 1 (0.7) | 0",
+        "tableHeader": "Any Grade | Grade 3 | Grade 4 | Grade 5"
+      }
+    },
+    {
+      "id": "p23-tg-tr-serious",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-tr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 137,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "numerator": 11,
+          "denominator": 137,
+          "percent": 8
+        }
+      ],
+      "context": {
+        "location": "Results, safety",
+        "text": "All 137 patients were included in the safety population."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Table 3",
+        "text": "Serious TRAEs | 11 (8.0) | 6 (4.4) | 1 (0.7) | 0",
+        "tableHeader": "Any Grade | Grade 3 | Grade 4 | Grade 5"
+      }
+    },
+    {
+      "id": "p23-tg-tr-stomatitis",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related stomatitis",
+      "endpointType": "safety",
+      "cohort": "p23-tg-tr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 137,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "numerator": 77,
+          "denominator": 137,
+          "percent": 56.2
+        }
+      ],
+      "context": {
+        "location": "Results, safety",
+        "text": "All 137 patients were included in the safety population."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Table 4",
+        "text": "Stomatitis (PT) | 77 (56.2) | 37 (27.0) | 27 (19.7) | 13 (9.5)",
+        "tableHeader": "Any Grade | Grade 1 | Grade 2 | Grade ≥3"
+      }
+    },
+    {
+      "id": "p23-tg-tr-stomatitis-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related stomatitis",
+      "endpointType": "safety",
+      "cohort": "p23-tg-tr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 137,
+      "assessment": "During follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "numerator": 13,
+          "denominator": 137,
+          "percent": 9.5
+        }
+      ],
+      "context": {
+        "location": "Table 4, treated population and grades",
+        "text": "TRAE | N = 137, No. (%) | Any Grade | Grade 1 | Grade 2 | Grade ≥3"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Table 4",
+        "text": "Stomatitis (PT) | 77 (56.2) | 37 (27.0) | 27 (19.7) | 13 (9.5)",
+        "tableHeader": "Any Grade | Grade 1 | Grade 2 | Grade ≥3"
+      }
+    },
+    {
+      "id": "p23-tg-tr-ild",
+      "kind": "reported-percentage",
+      "endpoint": "Adjudicated treatment-related interstitial lung disease or pneumonitis",
+      "endpointType": "safety",
+      "cohort": "p23-tg-tr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 137,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "numerator": 5,
+          "denominator": 137,
+          "percent": 3.6
+        }
+      ],
+      "context": {
+        "location": "Results, safety",
+        "text": "All 137 patients were included in the safety population."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Table 3",
+        "text": "Adjudicated ILD/pneumonitis | 5 (3.6) | 0 | 0 | 1 (0.7)",
+        "tableHeader": "Any Grade | Grade 3 | Grade 4 | Grade 5"
+      }
+    },
+    {
+      "id": "p23-tg-tr-fatal",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 5 adjudicated treatment-related interstitial lung disease or pneumonitis",
+      "endpointType": "safety",
+      "cohort": "p23-tg-tr",
+      "population": "TROPION-Lung05, advanced NSCLC with actionable genomic alterations after targeted therapy and platinum chemotherapy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 137,
+      "assessment": "During follow-up",
+      "adverseEventGrade": {
+        "minimum": 5
+      },
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "numerator": 1,
+          "denominator": 137,
+          "percent": 0.7
+        }
+      ],
+      "context": {
+        "location": "Table 3, treated population and grades",
+        "text": "Adverse Event | N = 137, No. (%) | Any Grade | Grade 3 | Grade 4 | Grade 5"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949215/",
+        "location": "Table 3",
+        "text": "Adjudicated ILD/pneumonitis | 5 (3.6) | 0 | 0 | 1 (0.7)",
+        "tableHeader": "Any Grade | Grade 3 | Grade 4 | Grade 5"
+      }
+    }
+  ],
+  "39876075": [
+    {
+      "id": "p23-tg-de-crs",
+      "kind": "reported-percentage",
+      "endpoint": "Cytokine release syndrome",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 70,
+          "denominator": 133,
+          "percent": 53
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, cytokine release syndrome",
+        "text": "In the DeLLphi‐301 trial, CRS occurred in 70 of 133 patients (53%) who received tarlatamab 10 mg (Table 1)."
+      }
+    },
+    {
+      "id": "p23-tg-de-first",
+      "kind": "reported-percentage",
+      "endpoint": "Cytokine release syndrome after the first dose",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "After the first dose",
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 54,
+          "denominator": 133,
+          "percent": 41
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, cytokine release syndrome",
+        "text": "CRS was reported in 54 of 133 patients (41%) after the first dose and in 39 of 133 patients (29%) after the second dose (Figure 2)."
+      }
+    },
+    {
+      "id": "p23-tg-de-second",
+      "kind": "reported-percentage",
+      "endpoint": "Cytokine release syndrome after the second dose",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "After the second dose",
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 39,
+          "denominator": 133,
+          "percent": 29
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, cytokine release syndrome",
+        "text": "CRS was reported in 54 of 133 patients (41%) after the first dose and in 39 of 133 patients (29%) after the second dose (Figure 2)."
+      }
+    },
+    {
+      "id": "p23-tg-de-recurrent",
+      "kind": "reported-percentage",
+      "endpoint": "Recurrent cytokine release syndrome",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 33,
+          "denominator": 133,
+          "percent": 25
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, recurrent cytokine release syndrome",
+        "text": "Recurrent CRS occurred in 33 of 133 patients (25%). All patients with recurrent CRS had experienced their first CRS event during cycle 1. Recurrent CRS primarily occurred in cycle 1 and was grade 1 (88%) or grade 2 (12%; Table 3)."
+      }
+    },
+    {
+      "id": "p23-tg-de-taste",
+      "kind": "reported-percentage",
+      "endpoint": "Altered taste",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 42,
+          "denominator": 133,
+          "percent": 32
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, taste changes",
+        "text": "In the DeLLphi‐301 trial, dysgeusia was reported in 42 of 133 patients (32%), with a median time to onset of 34 days (IQR, 21–51 days; Figure 1)."
+      }
+    },
+    {
+      "id": "p23-tg-de-neutropenia",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent neutropenia",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 21,
+          "denominator": 133,
+          "percent": 16
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, neutropenia",
+        "text": "In the DeLLphi‐301 trial, treatment‐emergent neutropenia was reported in 21 of 133 patients (16%)."
+      }
+    },
+    {
+      "id": "p23-tg-de-alt",
+      "kind": "reported-percentage",
+      "endpoint": "Raised alanine aminotransferase",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 15,
+          "denominator": 133,
+          "percent": 11.3
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, liver enzymes",
+        "text": "An alanine aminotransferase (ALT) increase was observed in 15 patients (11.3%), and two patients (1.5%) experienced a grade 3 event."
+      }
+    },
+    {
+      "id": "p23-tg-de-alt-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 elevation of alanine aminotransferase",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "During follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 2,
+          "denominator": 133,
+          "percent": 1.5
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, liver enzymes",
+        "text": "An alanine aminotransferase (ALT) increase was observed in 15 patients (11.3%), and two patients (1.5%) experienced a grade 3 event."
+      }
+    },
+    {
+      "id": "p23-tg-de-ast",
+      "kind": "reported-percentage",
+      "endpoint": "Raised aspartate aminotransferase",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 14,
+          "denominator": 133,
+          "percent": 10.5
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, liver enzymes",
+        "text": "For the 14 patients (10.5%) who had increased aspartate aminotransferase (AST) levels, the median time to onset was 51 days (IQR, 3–196 days)."
+      }
+    },
+    {
+      "id": "p23-tg-de-appetite",
+      "kind": "reported-percentage",
+      "endpoint": "Decreased appetite",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 48,
+          "denominator": 133,
+          "percent": 36
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, other adverse events",
+        "text": "In DeLLphi‐301, decreased appetite was reported in 48 of 133 patients (36%), and fatigue was reported in 32 of 133 patients (24%)."
+      }
+    },
+    {
+      "id": "p23-tg-de-fatigue",
+      "kind": "reported-percentage",
+      "endpoint": "Fatigue",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 32,
+          "denominator": 133,
+          "percent": 24
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, other adverse events",
+        "text": "In DeLLphi‐301, decreased appetite was reported in 48 of 133 patients (36%), and fatigue was reported in 32 of 133 patients (24%)."
+      }
+    },
+    {
+      "id": "p23-tg-de-anaemia",
+      "kind": "reported-percentage",
+      "endpoint": "Anaemia",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 40,
+          "denominator": 133,
+          "percent": 30
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, other adverse events",
+        "text": "Anemia was observed in 40 patients (30%), with a median time to onset of 13.0 days (range, 1–275 days) from the first tarlatamab dose. (Figure 1)."
+      }
+    },
+    {
+      "id": "p23-tg-de-infections",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-emergent infections",
+      "endpointType": "safety",
+      "cohort": "sclc-dellphi301-safety",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 133,
+      "assessment": "During follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 17,
+          "denominator": 133,
+          "percent": 13
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, infections",
+        "text": "Grade ≥3 treatment‐emergent infections, including opportunistic infections, occurred in 17 of 133 patients (13%)."
+      }
+    },
+    {
+      "id": "p23-tg-de-hypotension",
+      "kind": "reported-percentage",
+      "endpoint": "Hypotension among people with cytokine release syndrome",
+      "endpointType": "safety",
+      "cohort": "p23-tg-de-crs",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy, participants with cytokine release syndrome",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 70,
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 14,
+          "denominator": 70,
+          "percent": 20
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, cytokine release syndrome",
+        "text": "The most common CRS symptom, other than fever, was hypotension (14 of 70 patients; 20%; Table 1)."
+      }
+    },
+    {
+      "id": "p23-tg-de-crs-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 cytokine release syndrome among those with the syndrome",
+      "endpointType": "safety",
+      "cohort": "p23-tg-de-crs",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy, participants with cytokine release syndrome",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 70,
+      "assessment": "During follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 1,
+          "denominator": 70,
+          "percent": 1.4
+        }
+      ],
+      "context": {
+        "location": "Introduction, safety population",
+        "text": "In the phase 2 DeLLphi‐301 trial in patients with previously treated SCLC, 133 patients received at least one dose of tarlatamab 10 mg."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Adverse events, cytokine release syndrome",
+        "text": "CRS was predominantly grade 1 (42 of 70 patients; 60%) or grade 2 (fever with hypoxia and/or hypotension not requiring vasopressors; 27 of 70 patients; 39%), and one patient (1.4%) experienced grade 3 CRS (Table 2). There were no grade 4 or 5 CRS events."
+      }
+    },
+    {
+      "id": "p23-tg-de-icans-mild",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 1 among people with ICANS or associated neurologic events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-de-icans",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy, participants with ICANS or associated neurologic events",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 13,
+      "assessment": "During follow-up",
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 7,
+          "denominator": 13,
+          "percent": 54
+        }
+      ],
+      "context": {
+        "location": "Neurologic events",
+        "text": "In the DeLLphi‐301 trial, ICANS and associated neurologic events (henceforth referred to as ICANS) occurred in 13 of 133 patients (10%) who were treated with tarlatamab 10 mg (Table 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Neurologic events",
+        "text": "All ICANS events were grade 1 (seven of 13 patients; 54%) or grade 2 (six of 13 patients; 46%) in severity (Table 2) and mostly occurred during cycle 1 or 2."
+      }
+    },
+    {
+      "id": "p23-tg-de-icans-moderate",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 2 among people with ICANS or associated neurologic events",
+      "endpointType": "safety",
+      "cohort": "p23-tg-de-icans",
+      "population": "DeLLphi-301, previously treated small cell lung cancer, lower-dose safety population including the monitoring substudy, participants with ICANS or associated neurologic events",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "nAnalysed": 13,
+      "assessment": "During follow-up",
+      "adverseEventGrade": {
+        "minimum": 2,
+        "maximum": 2
+      },
+      "groups": [
+        {
+          "group": "Tarlatamab 10 mg",
+          "numerator": 6,
+          "denominator": 13,
+          "percent": 46
+        }
+      ],
+      "context": {
+        "location": "Neurologic events",
+        "text": "In the DeLLphi‐301 trial, ICANS and associated neurologic events (henceforth referred to as ICANS) occurred in 13 of 133 patients (10%) who were treated with tarlatamab 10 mg (Table 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775405/",
+        "location": "Neurologic events",
+        "text": "All ICANS events were grade 1 (seven of 13 patients; 54%) or grade 2 (six of 13 patients; 46%) in severity (Table 2) and mostly occurred during cycle 1 or 2."
+      }
+    }
+  ]
+}

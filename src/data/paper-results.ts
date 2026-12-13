@@ -168,6 +168,7 @@ const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticN
   pool23ThoracicGynaeResults,
   pool21UnreadResults,
 ];
+import pool28CnsRareResults from "./paper-results-fulltext-pool28-cns-rare-2026-12.json"; batches.push(pool28CnsRareResults);
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {

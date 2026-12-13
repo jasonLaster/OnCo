@@ -32,9 +32,9 @@ agent spends re-reading documents.
    forest-plot values as "picture text". Its built-in OCR read 36 of 278 and turned "≥10%" into "210%". PyMuPDF is
    AGPL-3.0 or commercial; OnCo is MIT. Using it as a tool does not obviously trigger the AGPL, but that is the
    owner's call.
-5. **Mistral OCR is the paid comparator worth one run**, for scans and figures only. At $4 per 1,000 pages
-   (OCR 4.1), the whole benchmark below would cost under $0.50. The run is designed below and needs a key from the
-   owner. It was not called.
+5. **Mistral OCR is not adopted.** One run with the owner's key (below) matched the text layer on two born-digital
+   tables, but on a page of three Kaplan-Meier panels it got 26 of 54 numbers-at-risk cells right, invented every
+   time row, and returned panel A's numbers for panel C. That fails the decision rule below: it adds foreign numbers.
 
 Not recommended: camelot (fast and MIT, but it silently dropped the top three lines of a continued table),
 pdfplumber's table extraction (it cut borderless tables mid-cell), and unstructured `hi_res`. On a born-digital page
@@ -222,6 +222,26 @@ full supplements: 111 pages, or $0.44 at OCR 4.1. All are open access (CC BY or 
 4. Decision rule: adopt Mistral for image-only pages only if it beats marker on the scans *and* has zero foreign
    numbers. Anything it reads remains a lead under the rules below.
 
+### The Mistral run, 12 December 2026
+
+Run by the coordinator with the owner's key, on a different paper from the benchmark above: the JAMA Network Open
+supplement `s002.pdf` of PMC12449725 (a cervical cancer boost-radiotherapy RCT), pages 3, 4 and 8, model
+`mistral-ocr-latest`, `table_format: markdown`, one request, 26.7 seconds. Numbers were scored as a multiset against
+the page's PyMuPDF text layer, and page 8 by eye against a 400 dpi render.
+
+| Page | Text-layer numbers | Mistral: numbers, of them in the layer, recall | PyMuPDF `find_tables`: numbers, in layer, recall |
+|---|---|---|---|
+| 3, eTable 2 subgroup hazard ratios | 57 | 59, 57, 100% (one stray "0") | 55, 55, 96.5% |
+| 4, eTable 3 haematological toxicity | 24 | 26, 24, 100% (one stray "1") | 22, 22, 91.7% |
+| 8, eFigure 3, three KM panels | (fragmentary) | 26 of 54 at-risk cells correct by eye | no table |
+
+On page 8 the truth is: panels A and B, boost 233 222 182 123 54 2 and non-boost 233 214 170 128 62 4; panel C,
+boost 233 232 206 142 60 3 and non-boost 233 233 199 143 74 7; months 0 to 50 by 10. Mistral returned one table three
+times: 233 222 163 123 54 3 / 233 214 170 128 62 4, with a time row of 0 18 26 19 48 69. The page's own text layer
+holds these numbers only in fragments (some digits are drawn as paths), so the text layer cannot verify them either.
+Mistral on figures is the failure AGENTS.md describes: fluent, formatted and wrong. On born-digital tables it is a
+usable second reader for cells a local parser dropped, provided every cell it adds is then found in the text layer.
+
 ## Provenance: using extracted text without breaking "verified quote"
 
 `verify-fulltext-spans.ts` already treats figure and appendix locations as leads ("Figure and appendix locations
@@ -266,7 +286,8 @@ Rules that follow:
 - **MinerU** (4.4.5, "MinerU Open Source License", a custom licence), **olmOCR** (0.4.27, Apache-2.0) and
   **Tabula** were not run. They are worth a look only if marker's weights licence is refused and docling's speed
   is a problem.
-- **Mistral OCR, Textract, LlamaParse and Azure** were not called (no keys, by instruction).
+- **Textract, LlamaParse and Azure** were not called (no keys). Mistral OCR was called once, by the coordinator,
+  with the owner's key: see "The Mistral run" above.
 
 ## Smallest next step
 

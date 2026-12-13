@@ -1,0 +1,3914 @@
+{
+ "27310713": [
+  {
+   "id": "p112-tn-os-pam50",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by PAM50",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.2,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "groups": [
+    "Basal",
+    "Non-basal"
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "There were no significant differences in overall survival for TNBC patients when stratified by PAM50 (p = 0.20), TNBCtype (p = 0.19) or TNBCtype-4 (p = 0.10) (Fig 3D–3F)."
+   }
+  },
+  {
+   "id": "p112-tn-os-tnbctype",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by TNBCtype",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.19,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "groups": [
+    "BL1",
+    "BL2",
+    "IM",
+    "M",
+    "MSL",
+    "LAR"
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "There were no significant differences in overall survival for TNBC patients when stratified by PAM50 (p = 0.20), TNBCtype (p = 0.19) or TNBCtype-4 (p = 0.10) (Fig 3D–3F)."
+   }
+  },
+  {
+   "id": "p112-tn-os-tnbctype-4",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by TNBCtype-4",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.1,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "groups": [
+    "BL1",
+    "BL2",
+    "M",
+    "LAR"
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "There were no significant differences in overall survival for TNBC patients when stratified by PAM50 (p = 0.20), TNBCtype (p = 0.19) or TNBCtype-4 (p = 0.10) (Fig 3D–3F)."
+   }
+  },
+  {
+   "id": "p112-tn-rfs-pam50",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Relapse-free survival by PAM50",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.16,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "groups": [
+    "Basal",
+    "Non-basal"
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Relapse-free survival did not significantly differ in patients stratified by PAM50 (p = 0.16), TNBCtype (p = 0.23), and TNBCtype-4 (p = 0.35) (Fig 3G–3I)."
+   }
+  },
+  {
+   "id": "p112-tn-rfs-tnbctype",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Relapse-free survival by TNBCtype",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.23,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "groups": [
+    "BL1",
+    "BL2",
+    "IM",
+    "M",
+    "MSL",
+    "LAR"
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Relapse-free survival did not significantly differ in patients stratified by PAM50 (p = 0.16), TNBCtype (p = 0.23), and TNBCtype-4 (p = 0.35) (Fig 3G–3I)."
+   }
+  },
+  {
+   "id": "p112-tn-rfs-tnbctype-4",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Relapse-free survival by TNBCtype-4",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.35,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "groups": [
+    "BL1",
+    "BL2",
+    "M",
+    "LAR"
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Relapse-free survival did not significantly differ in patients stratified by PAM50 (p = 0.16), TNBCtype (p = 0.23), and TNBCtype-4 (p = 0.35) (Fig 3G–3I)."
+   }
+  },
+  {
+   "id": "p112-tn-os-bl1",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by TNBCtype-4",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.037,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "groups": [
+    "BL1",
+    "Other refined subtypes"
+   ],
+   "direction": "Longer for BL1",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "However, overall survival for BL1 patients was significantly better than all other TNBCtype-4 subtypes combined (p = 0.037) (Fig 3F)."
+   }
+  },
+  {
+   "id": "p112-tn-rfs-pam-med",
+   "kind": "median-time-to-event",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Median relapse-free survival by PAM50",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Basal",
+     "median": "not-reached"
+    },
+    {
+     "group": "Non-basal",
+     "median": "not-reached"
+    }
+   ],
+   "unit": "years",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "When stratified by PAM50, non-basal TNBC patients tended to have better RFS survival than basal TNBC, however at 10 years follow up, neither reached median survival (Fig 3G)."
+   }
+  },
+  {
+   "id": "p112-tn-rfs-med",
+   "kind": "median-time-to-event",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Median relapse-free survival by original TNBCtype",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "BL2",
+     "median": 1.58
+    },
+    {
+     "group": "LAR",
+     "median": 3.47
+    },
+    {
+     "group": "M",
+     "median": 4.25
+    }
+   ],
+   "unit": "years",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Stratification of patients by TNBCtype resulted in three subtypes in which median RFS was reached before 5 years (BL2 1.58, LAR 3.47 and M 4.25), in contrast to BL1, IM and MSL (Fig 3H)."
+   }
+  },
+  {
+   "id": "p112-tn-rfs-bl1",
+   "kind": "continuous-summary",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "single-group",
+   "endpoint": "Approximate relapse-free survival for BL1",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "BL1",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "BL1",
+     "summary": {
+      "statistic": "observed",
+      "value": 60,
+      "relation": "approximately"
+     }
+    }
+   ],
+   "measure": "Relapse-free survival",
+   "measureUnit": "percent",
+   "timepoint": "Ten years",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "BL1 patients displayed better relapse-free survival with near 60% survival even at 10 years when stratified by TNBCtype or TNBCtype-4 (Fig 3H and 3I)."
+   }
+  },
+  {
+   "id": "p112-tn-os-im",
+   "kind": "stated-comparison",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by original TNBCtype",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "IM"
+    },
+    {
+     "group": "Other original subtypes"
+    }
+   ],
+   "direction": "Best in the immunomodulatory subtype",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "The IM subtype displayed the best overall and relapse-free survival (Fig 3E and 3H)."
+   }
+  },
+  {
+   "id": "p112-tn-os-cox",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Association of immunomodulatory centroid correlation with overall survival",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.0742,
+    "relation": "equal",
+    "test": "likelihood ratio"
+   },
+   "groups": [
+    "Cox model with continuous IM correlation",
+    "Model without IM correlation"
+   ],
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Correlation to the immunomodulatory centroid"
+    ]
+   },
+   "direction": "Higher correlation associated with longer overall survival",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "COX proportional hazard modeling survival using correlation to the IM centroid as a continuous variable demonstrated significant increases in relapse-free survival (likelihood ratio p = 0.0494) and trend for increased overall survival (likelihood ratio p = 0.0742) (S3 Fig)."
+   }
+  },
+  {
+   "id": "p112-tn-rfs-im",
+   "kind": "stated-comparison",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Relapse-free survival by original TNBCtype",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "IM"
+    },
+    {
+     "group": "Other original subtypes"
+    }
+   ],
+   "direction": "Best in the immunomodulatory subtype",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "The IM subtype displayed the best overall and relapse-free survival (Fig 3E and 3H)."
+   }
+  },
+  {
+   "id": "p112-tn-rfs-cox",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-series",
+   "population": "Triple-negative breast cancer in the combined microarray and TCGA series. Availability of follow-up varied.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Association of immunomodulatory centroid correlation with relapse-free survival",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.0494,
+    "relation": "equal",
+    "test": "likelihood ratio"
+   },
+   "groups": [
+    "Cox model with continuous IM correlation",
+    "Model without IM correlation"
+   ],
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Correlation to the immunomodulatory centroid"
+    ]
+   },
+   "direction": "Higher correlation associated with longer relapse-free survival",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "COX proportional hazard modeling survival using correlation to the IM centroid as a continuous variable demonstrated significant increases in relapse-free survival (likelihood ratio p = 0.0494) and trend for increased overall survival (likelihood ratio p = 0.0742) (S3 Fig)."
+   }
+  },
+  {
+   "id": "p112-tn-brain",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-sites",
+   "population": "Triple-negative breast cancer with site-specific metastasis data in three public datasets.",
+   "groupBasis": "single-group",
+   "endpoint": "Brain metastasis",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Triple-negative disease",
+     "percent": 11
+    }
+   ],
+   "assessment": "Site-specific metastasis records",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Overall in TNBC, the incidence of brain (11%), bone (19%) and lung (31%) metastasis were similar to a previous report of 10.9%, 16.6% and 18.5% to brain, bone and lung, respectively[28]."
+   }
+  },
+  {
+   "id": "p112-tn-brain-test",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-sites",
+   "population": "Triple-negative breast cancer with site-specific metastasis data in three public datasets.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Brain metastasis by subtype",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.1238,
+    "relation": "equal"
+   },
+   "groups": [
+    "BL1",
+    "BL2",
+    "M",
+    "LAR"
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Stratification by TNBCs subtype did not show any statistical differences in brain (p = 0.1238) and lung (p = 0.0776) metastasis (S5 Table)."
+   }
+  },
+  {
+   "id": "p112-tn-bone",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-sites",
+   "population": "Triple-negative breast cancer with site-specific metastasis data in three public datasets.",
+   "groupBasis": "single-group",
+   "endpoint": "Bone metastasis",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Triple-negative disease",
+     "percent": 19
+    }
+   ],
+   "assessment": "Site-specific metastasis records",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Overall in TNBC, the incidence of brain (11%), bone (19%) and lung (31%) metastasis were similar to a previous report of 10.9%, 16.6% and 18.5% to brain, bone and lung, respectively[28]."
+   }
+  },
+  {
+   "id": "p112-tn-bone-test",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-sites",
+   "population": "Triple-negative breast cancer with site-specific metastasis data in three public datasets.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Bone metastasis by subtype",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.0398,
+    "relation": "equal"
+   },
+   "groups": [
+    "BL1",
+    "BL2",
+    "M",
+    "LAR"
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Metastasis to the bone was significantly different among TNBC subtypes (p = 0.0398)."
+   }
+  },
+  {
+   "id": "p112-tn-lung",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-sites",
+   "population": "Triple-negative breast cancer with site-specific metastasis data in three public datasets.",
+   "groupBasis": "single-group",
+   "endpoint": "Lung metastasis",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Triple-negative disease",
+     "percent": 31
+    }
+   ],
+   "assessment": "Site-specific metastasis records",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Overall in TNBC, the incidence of brain (11%), bone (19%) and lung (31%) metastasis were similar to a previous report of 10.9%, 16.6% and 18.5% to brain, bone and lung, respectively[28]."
+   }
+  },
+  {
+   "id": "p112-tn-lung-test",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-sites",
+   "population": "Triple-negative breast cancer with site-specific metastasis data in three public datasets.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Lung metastasis by subtype",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.0776,
+    "relation": "equal"
+   },
+   "groups": [
+    "BL1",
+    "BL2",
+    "M",
+    "LAR"
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Stratification by TNBCs subtype did not show any statistical differences in brain (p = 0.1238) and lung (p = 0.0776) metastasis (S5 Table)."
+   }
+  },
+  {
+   "id": "p112-tn-lung-contrast",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-sites",
+   "population": "Triple-negative breast cancer with site-specific metastasis data in three public datasets.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Lung metastasis by subtype",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.0388,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "M",
+     "percent": 46
+    },
+    {
+     "group": "Other subtypes",
+     "percent": 25
+    }
+   ],
+   "assessment": "Site-specific metastasis records",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "However, the M subtype displayed a significantly higher frequency of lung metastasis (46%) compared to all other subtypes (25%) (p = 0.0388)."
+   }
+  },
+  {
+   "id": "p112-tn-bone-contrast",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-sites",
+   "population": "Triple-negative breast cancer with site-specific metastasis data in three public datasets.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Bone metastasis by subtype",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.0456,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "LAR",
+     "percent": 46
+    },
+    {
+     "group": "Other subtypes",
+     "percent": 16
+    }
+   ],
+   "assessment": "Site-specific metastasis records",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "For example, the incidence of bone metastasis was significantly higher for the LAR subtype (46%) as compared to all other subtypes 16% (p = 0.0456), consistent with the preference of hormonally-regulated cancers to metastasize to bone [30]."
+   }
+  },
+  {
+   "id": "p112-tn-md-pcr",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-md",
+   "population": "MD Anderson dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by receptor status",
+   "endpointType": "surrogate",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "equal",
+    "test": "Fisher's exact"
+   },
+   "groups": [
+    {
+     "group": "Triple-negative",
+     "percent": 34
+    },
+    {
+     "group": "Other breast cancers",
+     "percent": 11
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "assessment": "At surgery following neoadjuvant chemotherapy",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Consistent with previous reports, TNBC patients had higher pCR than non-TNBC patients (34% vs. 11%; p = 0.0001), in the GE25066 dataset (Fig 4A)[12]."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "GSE25066 (MDACC) | 508 (488) | 182 (176) | 35.8 | AT | Hatzis et al."
+   }
+  },
+  {
+   "id": "p112-tn-xena-pcr",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-xena",
+   "population": "XeNA dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by receptor status",
+   "endpointType": "surrogate",
+   "groups": [
+    {
+     "group": "Triple-negative",
+     "percent": 17
+    },
+    {
+     "group": "Other breast cancers",
+     "percent": 6
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "assessment": "At surgery following neoadjuvant chemotherapy",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "TNBC patients displayed higher pCR than non-TNBC patients across each dataset (GSE22358; 17% vs. 6%, GSE22226; 32% vs. 19%, and GSE32646; 36% vs. 19% and GSE41998; 36% vs. 15%, regardless of chemotherapy regimens (S5 Fig)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "GSE22358 (XeNA) | 154 (122) | 62 (46) | 40.3 | Capecitabine + D | Glück et al."
+   }
+  },
+  {
+   "id": "p112-tn-xena-pam50",
+   "kind": "stated-comparison",
+   "cohort": "p112-tn-xena",
+   "population": "XeNA dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by PAM50",
+   "endpointType": "surrogate",
+   "subgroup": {
+    "definition": "Triple-negative disease",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Basal"
+    },
+    {
+     "group": "Non-basal"
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "direction": "No significant difference reported",
+   "statedSignificance": "not-significant",
+   "numbersIn": "S5 Fig",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "TNBC patients were then subtyped by either TNBCtype-4 or PAM50 and response to chemotherapy evaluated in each dataset (S7 Table). There were no significant differences in pCR to neoadjuvant chemotherapy for either PAM50 or TNBCtype-4 subtypes in each data set alone (S5 Fig)."
+   }
+  },
+  {
+   "id": "p112-tn-xena-tnbctype-4",
+   "kind": "stated-comparison",
+   "cohort": "p112-tn-xena",
+   "population": "XeNA dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by TNBCtype-4",
+   "endpointType": "surrogate",
+   "subgroup": {
+    "definition": "Triple-negative disease",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "BL1"
+    },
+    {
+     "group": "BL2"
+    },
+    {
+     "group": "M"
+    },
+    {
+     "group": "LAR"
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "direction": "No significant difference reported",
+   "statedSignificance": "not-significant",
+   "numbersIn": "S5 Fig",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "TNBC patients were then subtyped by either TNBCtype-4 or PAM50 and response to chemotherapy evaluated in each dataset (S7 Table). There were no significant differences in pCR to neoadjuvant chemotherapy for either PAM50 or TNBCtype-4 subtypes in each data set alone (S5 Fig)."
+   }
+  },
+  {
+   "id": "p112-tn-ispy-pcr",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-ispy",
+   "population": "I-SPY dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by receptor status",
+   "endpointType": "surrogate",
+   "groups": [
+    {
+     "group": "Triple-negative",
+     "percent": 32
+    },
+    {
+     "group": "Other breast cancers",
+     "percent": 19
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "assessment": "At surgery following neoadjuvant chemotherapy",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "TNBC patients displayed higher pCR than non-TNBC patients across each dataset (GSE22358; 17% vs. 6%, GSE22226; 32% vs. 19%, and GSE32646; 36% vs. 19% and GSE41998; 36% vs. 15%, regardless of chemotherapy regimens (S5 Fig)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "GSE22226 (I-SPY-1) | 149 (144) | 34 (34) | 22.8 | AT | Essermann et al."
+   }
+  },
+  {
+   "id": "p112-tn-ispy-pam50",
+   "kind": "stated-comparison",
+   "cohort": "p112-tn-ispy",
+   "population": "I-SPY dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by PAM50",
+   "endpointType": "surrogate",
+   "subgroup": {
+    "definition": "Triple-negative disease",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Basal"
+    },
+    {
+     "group": "Non-basal"
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "direction": "No significant difference reported",
+   "statedSignificance": "not-significant",
+   "numbersIn": "S5 Fig",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "TNBC patients were then subtyped by either TNBCtype-4 or PAM50 and response to chemotherapy evaluated in each dataset (S7 Table). There were no significant differences in pCR to neoadjuvant chemotherapy for either PAM50 or TNBCtype-4 subtypes in each data set alone (S5 Fig)."
+   }
+  },
+  {
+   "id": "p112-tn-ispy-tnbctype-4",
+   "kind": "stated-comparison",
+   "cohort": "p112-tn-ispy",
+   "population": "I-SPY dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by TNBCtype-4",
+   "endpointType": "surrogate",
+   "subgroup": {
+    "definition": "Triple-negative disease",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "BL1"
+    },
+    {
+     "group": "BL2"
+    },
+    {
+     "group": "M"
+    },
+    {
+     "group": "LAR"
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "direction": "No significant difference reported",
+   "statedSignificance": "not-significant",
+   "numbersIn": "S5 Fig",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "TNBC patients were then subtyped by either TNBCtype-4 or PAM50 and response to chemotherapy evaluated in each dataset (S7 Table). There were no significant differences in pCR to neoadjuvant chemotherapy for either PAM50 or TNBCtype-4 subtypes in each data set alone (S5 Fig)."
+   }
+  },
+  {
+   "id": "p112-tn-osaka-pcr",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-osaka",
+   "population": "Osaka dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by receptor status",
+   "endpointType": "surrogate",
+   "groups": [
+    {
+     "group": "Triple-negative",
+     "percent": 36
+    },
+    {
+     "group": "Other breast cancers",
+     "percent": 19
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "assessment": "At surgery following neoadjuvant chemotherapy",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "TNBC patients displayed higher pCR than non-TNBC patients across each dataset (GSE22358; 17% vs. 6%, GSE22226; 32% vs. 19%, and GSE32646; 36% vs. 19% and GSE41998; 36% vs. 15%, regardless of chemotherapy regimens (S5 Fig)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "GSE32646 (Osaka) | 115 (115) | 31(31) | 27.0 | T + 5-FU/E/C | Miyake et al."
+   }
+  },
+  {
+   "id": "p112-tn-osaka-pam50",
+   "kind": "stated-comparison",
+   "cohort": "p112-tn-osaka",
+   "population": "Osaka dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by PAM50",
+   "endpointType": "surrogate",
+   "subgroup": {
+    "definition": "Triple-negative disease",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Basal"
+    },
+    {
+     "group": "Non-basal"
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "direction": "No significant difference reported",
+   "statedSignificance": "not-significant",
+   "numbersIn": "S5 Fig",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "TNBC patients were then subtyped by either TNBCtype-4 or PAM50 and response to chemotherapy evaluated in each dataset (S7 Table). There were no significant differences in pCR to neoadjuvant chemotherapy for either PAM50 or TNBCtype-4 subtypes in each data set alone (S5 Fig)."
+   }
+  },
+  {
+   "id": "p112-tn-osaka-tnbctype-4",
+   "kind": "stated-comparison",
+   "cohort": "p112-tn-osaka",
+   "population": "Osaka dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by TNBCtype-4",
+   "endpointType": "surrogate",
+   "subgroup": {
+    "definition": "Triple-negative disease",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "BL1"
+    },
+    {
+     "group": "BL2"
+    },
+    {
+     "group": "M"
+    },
+    {
+     "group": "LAR"
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "direction": "No significant difference reported",
+   "statedSignificance": "not-significant",
+   "numbersIn": "S5 Fig",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "TNBC patients were then subtyped by either TNBCtype-4 or PAM50 and response to chemotherapy evaluated in each dataset (S7 Table). There were no significant differences in pCR to neoadjuvant chemotherapy for either PAM50 or TNBCtype-4 subtypes in each data set alone (S5 Fig)."
+   }
+  },
+  {
+   "id": "p112-tn-bms-pcr",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-bms",
+   "population": "BMS dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by receptor status",
+   "endpointType": "surrogate",
+   "groups": [
+    {
+     "group": "Triple-negative",
+     "percent": 36
+    },
+    {
+     "group": "Other breast cancers",
+     "percent": 15
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "assessment": "At surgery following neoadjuvant chemotherapy",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "TNBC patients displayed higher pCR than non-TNBC patients across each dataset (GSE22358; 17% vs. 6%, GSE22226; 32% vs. 19%, and GSE32646; 36% vs. 19% and GSE41998; 36% vs. 15%, regardless of chemotherapy regimens (S5 Fig)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "GSE41998 (BMS) | 279 (273) | 144 (130) | 51.6 | AC + 1:1 IXA or T | Horak et al."
+   }
+  },
+  {
+   "id": "p112-tn-bms-pam50",
+   "kind": "stated-comparison",
+   "cohort": "p112-tn-bms",
+   "population": "BMS dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by PAM50",
+   "endpointType": "surrogate",
+   "subgroup": {
+    "definition": "Triple-negative disease",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Basal"
+    },
+    {
+     "group": "Non-basal"
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "direction": "No significant difference reported",
+   "statedSignificance": "not-significant",
+   "numbersIn": "S5 Fig",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "TNBC patients were then subtyped by either TNBCtype-4 or PAM50 and response to chemotherapy evaluated in each dataset (S7 Table). There were no significant differences in pCR to neoadjuvant chemotherapy for either PAM50 or TNBCtype-4 subtypes in each data set alone (S5 Fig)."
+   }
+  },
+  {
+   "id": "p112-tn-bms-tnbctype-4",
+   "kind": "stated-comparison",
+   "cohort": "p112-tn-bms",
+   "population": "BMS dataset with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by TNBCtype-4",
+   "endpointType": "surrogate",
+   "subgroup": {
+    "definition": "Triple-negative disease",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "BL1"
+    },
+    {
+     "group": "BL2"
+    },
+    {
+     "group": "M"
+    },
+    {
+     "group": "LAR"
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "direction": "No significant difference reported",
+   "statedSignificance": "not-significant",
+   "numbersIn": "S5 Fig",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "TNBC patients were then subtyped by either TNBCtype-4 or PAM50 and response to chemotherapy evaluated in each dataset (S7 Table). There were no significant differences in pCR to neoadjuvant chemotherapy for either PAM50 or TNBCtype-4 subtypes in each data set alone (S5 Fig)."
+   }
+  },
+  {
+   "id": "p112-tn-md-pam",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-md-tn",
+   "population": "MD Anderson triple-negative cases with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by PAM50",
+   "endpointType": "surrogate",
+   "hypothesisTest": {
+    "pValue": 0.1135,
+    "relation": "equal"
+   },
+   "groups": [
+    "Basal",
+    "Non-basal"
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "PAM50 subtyping of tumors in to basal and non-basal subtypes did not result in significant differences in pCR (p = 0.1135; Fig 4B). TNBCtype-4 subtyping did not result in significant differences in pCR for TNBC patients treated with neoadjuvant chemotherapy (p = 0.1074; Fig 4C), the pCR incidence for the subtypes displayed shows similar trends to previous studies, with BL1 displaying the greatest response and BL2 and LAR with lower pCR."
+   }
+  },
+  {
+   "id": "p112-tn-md-refined",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-md-tn",
+   "population": "MD Anderson triple-negative cases with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by TNBCtype-4",
+   "endpointType": "surrogate",
+   "hypothesisTest": {
+    "pValue": 0.1074,
+    "relation": "equal"
+   },
+   "groups": [
+    "BL1",
+    "BL2",
+    "M",
+    "LAR"
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "PAM50 subtyping of tumors in to basal and non-basal subtypes did not result in significant differences in pCR (p = 0.1135; Fig 4B). TNBCtype-4 subtyping did not result in significant differences in pCR for TNBC patients treated with neoadjuvant chemotherapy (p = 0.1074; Fig 4C), the pCR incidence for the subtypes displayed shows similar trends to previous studies, with BL1 displaying the greatest response and BL2 and LAR with lower pCR."
+   }
+  },
+  {
+   "id": "p112-tn-md-bl1",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-md-tn",
+   "population": "MD Anderson triple-negative cases with neoadjuvant chemotherapy response information.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by TNBCtype-4",
+   "endpointType": "surrogate",
+   "hypothesisTest": {
+    "pValue": 0.0441,
+    "relation": "equal",
+    "test": "Fisher's exact"
+   },
+   "groups": [
+    {
+     "group": "BL1",
+     "percent": 49
+    },
+    {
+     "group": "Other subtypes",
+     "percent": 31
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "assessment": "At surgery following neoadjuvant chemotherapy",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "However, compared to all other subtypes, BL1 patients had significantly higher pCR (49% vs. 31%; p = 0.0441)."
+   }
+  },
+  {
+   "id": "p112-tn-drfs-status",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-md-surv",
+   "population": "MD Anderson breast cancer series assessed for distant relapse after neoadjuvant chemotherapy.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Distant relapse-free survival by receptor status",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 1.8e-06,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "groups": [
+    "Triple-negative",
+    "Other breast cancers"
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Despite having better pCR to neoadjuvant chemotherapy (34% vs. 11%), TNBC patients had significantly worse DRFS survival compared to non-TNBC (p = 1.8e-6; Fig 4D)."
+   }
+  },
+  {
+   "id": "p112-tn-drfs-response",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-md-surv",
+   "population": "MD Anderson breast cancer series assessed for distant relapse after neoadjuvant chemotherapy.",
+   "groupBasis": "observed-outcome",
+   "endpoint": "Distant relapse-free survival by response",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Triple-negative disease",
+    "basis": "measured-characteristic"
+   },
+   "hypothesisTest": {
+    "pValue": 3.78e-08,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "groups": [
+    "Pathological complete response",
+    "Residual disease"
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "However, TNBC patients that responded to chemotherapy and achieved a pCR clearly had a far better DRFS compared to those patients that did not, with 95% of patients surviving seven years after treatment compared to a median survival of 2.7 y (p = 3.78e-8; Fig 4E)."
+   }
+  },
+  {
+   "id": "p112-tn-drfs-pam",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-md-surv",
+   "population": "MD Anderson breast cancer series assessed for distant relapse after neoadjuvant chemotherapy.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Distant relapse-free survival by PAM50",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Triple-negative disease",
+    "basis": "measured-characteristic"
+   },
+   "hypothesisTest": {
+    "pValue": 0.41,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "groups": [
+    "Basal",
+    "Non-basal"
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "While there were no differences in DRFS between basal and non-basal PAM50 subtypes (p = 0.41), stratification by TNBCtype-4 trended towards significance (p = 0.09), with BL2 patients displaying the worst outcome with a median survival of 2.4 y compared to a median survival for unselected TNBC being greater than 7 y (Fig 4F and 4D)."
+   }
+  },
+  {
+   "id": "p112-tn-drfs-refined",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-md-surv",
+   "population": "MD Anderson breast cancer series assessed for distant relapse after neoadjuvant chemotherapy.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Distant relapse-free survival by TNBCtype-4",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Triple-negative disease",
+    "basis": "measured-characteristic"
+   },
+   "hypothesisTest": {
+    "pValue": 0.09,
+    "relation": "equal",
+    "test": "log-rank"
+   },
+   "groups": [
+    "BL1",
+    "BL2",
+    "M",
+    "LAR"
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "While there were no differences in DRFS between basal and non-basal PAM50 subtypes (p = 0.41), stratification by TNBCtype-4 trended towards significance (p = 0.09), with BL2 patients displaying the worst outcome with a median survival of 2.4 y compared to a median survival for unselected TNBC being greater than 7 y (Fig 4F and 4D)."
+   }
+  },
+  {
+   "id": "p112-tn-drfs-pcr",
+   "kind": "landmark-rate",
+   "cohort": "p112-tn-md-surv",
+   "population": "MD Anderson breast cancer series assessed for distant relapse after neoadjuvant chemotherapy.",
+   "groupBasis": "single-group",
+   "endpoint": "Distant relapse-free survival",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Triple-negative disease with pathological complete response",
+    "basis": "observed-outcome"
+   },
+   "groups": [
+    {
+     "group": "pathological complete response",
+     "percent": 95
+    }
+   ],
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "timeOrigin": "post-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "However, TNBC patients that responded to chemotherapy and achieved a pCR clearly had a far better DRFS compared to those patients that did not, with 95% of patients surviving seven years after treatment compared to a median survival of 2.7 y (p = 3.78e-8; Fig 4E)."
+   }
+  },
+  {
+   "id": "p112-tn-drfs-bl1",
+   "kind": "landmark-rate",
+   "cohort": "p112-tn-md-surv",
+   "population": "MD Anderson breast cancer series assessed for distant relapse after neoadjuvant chemotherapy.",
+   "groupBasis": "single-group",
+   "endpoint": "Distant relapse-free survival",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Triple-negative disease with BL1 disease",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "BL1 disease",
+     "percent": 72
+    }
+   ],
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "In contrast, the BL1 subtype displayed the highest pCR (49%) and also the best long-term DRFS with 72% of patients relapse-free at 7 y follow up (Fig 4G)."
+   }
+  },
+  {
+   "id": "p112-tn-drfs-residual",
+   "kind": "median-time-to-event",
+   "cohort": "p112-tn-md-surv",
+   "population": "MD Anderson breast cancer series assessed for distant relapse after neoadjuvant chemotherapy.",
+   "groupBasis": "single-group",
+   "endpoint": "Distant relapse-free survival",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Triple-negative disease with residual disease",
+    "basis": "observed-outcome"
+   },
+   "groups": [
+    {
+     "group": "residual disease",
+     "median": 2.7
+    }
+   ],
+   "unit": "years",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "However, TNBC patients that responded to chemotherapy and achieved a pCR clearly had a far better DRFS compared to those patients that did not, with 95% of patients surviving seven years after treatment compared to a median survival of 2.7 y (p = 3.78e-8; Fig 4E)."
+   }
+  },
+  {
+   "id": "p112-tn-drfs-bl2",
+   "kind": "median-time-to-event",
+   "cohort": "p112-tn-md-surv",
+   "population": "MD Anderson breast cancer series assessed for distant relapse after neoadjuvant chemotherapy.",
+   "groupBasis": "single-group",
+   "endpoint": "Distant relapse-free survival",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Triple-negative disease with BL2 disease",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "BL2 disease",
+     "median": 2.4
+    }
+   ],
+   "unit": "years",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "While there were no differences in DRFS between basal and non-basal PAM50 subtypes (p = 0.41), stratification by TNBCtype-4 trended towards significance (p = 0.09), with BL2 patients displaying the worst outcome with a median survival of 2.4 y compared to a median survival for unselected TNBC being greater than 7 y (Fig 4F and 4D)."
+   }
+  },
+  {
+   "id": "p112-tn-drfs-bound",
+   "kind": "duration-bound",
+   "cohort": "p112-tn-md-surv",
+   "population": "MD Anderson breast cancer series assessed for distant relapse after neoadjuvant chemotherapy.",
+   "groupBasis": "single-group",
+   "endpoint": "Median distant relapse-free survival",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Triple-negative disease",
+    "basis": "measured-characteristic"
+   },
+   "value": 7,
+   "unit": "years",
+   "relation": "greater-than",
+   "sourceConflict": {
+    "text": "These data are also supported by decreased relapse-free survival in the GSE25066 cohort, with a less than a 3 y median survival compared to a 7 y for unselected TNBC, and highlight the unmet medical need to identify alternative therapeutic strategies for this patient population.",
+    "location": "Discussion",
+    "note": "The Discussion uses a point value where the Results give a lower bound."
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "While there were no differences in DRFS between basal and non-basal PAM50 subtypes (p = 0.41), stratification by TNBCtype-4 trended towards significance (p = 0.09), with BL2 patients displaying the worst outcome with a median survival of 2.4 y compared to a median survival for unselected TNBC being greater than 7 y (Fig 4F and 4D)."
+   }
+  },
+  {
+   "id": "p112-tn-pool-compare",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-pooled",
+   "population": "Combined neoadjuvant series with selected datasets and the paclitaxel arm of the BMS study.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by receptor status",
+   "endpointType": "surrogate",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "Triple-negative",
+     "percent": 33
+    },
+    {
+     "group": "Other breast cancers",
+     "percent": 16
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "assessment": "At surgery following neoadjuvant chemotherapy",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "In the combined cohort of 306 TNBC patients, the overall response to neoadjuvant chemotherapy was 21%, with TNBC tumors having a higher pCR than non-TNBC (33% vs. 16%, p = 0.0001; Fig 5A)."
+   }
+  },
+  {
+   "id": "p112-tn-pool-overall",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-pooled",
+   "population": "Combined neoadjuvant series with selected datasets and the paclitaxel arm of the BMS study.",
+   "groupBasis": "single-group",
+   "endpoint": "Overall response to neoadjuvant chemotherapy as reported",
+   "endpointType": "surrogate",
+   "groups": [
+    {
+     "group": "Overall, denominator unclear",
+     "percent": 21
+    }
+   ],
+   "assessment": "At surgery following neoadjuvant chemotherapy",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "In the combined cohort of 306 TNBC patients, the overall response to neoadjuvant chemotherapy was 21%, with TNBC tumors having a higher pCR than non-TNBC (33% vs. 16%, p = 0.0001; Fig 5A)."
+   }
+  },
+  {
+   "id": "p112-tn-pool-pam",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-pooled-tn",
+   "population": "Triple-negative cases in the combined neoadjuvant analysis as reported by the authors.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by PAM50",
+   "endpointType": "surrogate",
+   "hypothesisTest": {
+    "pValue": 0.0175,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "Basal",
+     "percent": 36
+    },
+    {
+     "group": "Non-basal",
+     "percent": 20
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "assessment": "At surgery following neoadjuvant chemotherapy",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Basal TNBC tumors had a greater response to neoadjuvant chemotherapy than non-basal TNBC (36% vs. 20%, p = 0.0175; Fig 5B)."
+   }
+  },
+  {
+   "id": "p112-tn-pool-subtypes",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-pooled-tn",
+   "population": "Triple-negative cases in the combined neoadjuvant analysis as reported by the authors.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by subtype",
+   "endpointType": "surrogate",
+   "hypothesisTest": {
+    "pValue": 0.0282,
+    "relation": "equal",
+    "test": "chi-square"
+   },
+   "groups": [
+    "BL1",
+    "BL2",
+    "M",
+    "LAR"
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Stratification of pretreatment biopsies by TNBCtype showed significant (chi-square p = 0.0282) differences in chemotherapy response, with pCR for BL2 (18%) far below unselected TNBC (33%) or even PAM50 non-basal TNBC (20%) (Fig 5C)."
+   }
+  },
+  {
+   "id": "p112-tn-pool-rates",
+   "kind": "reported-percentage",
+   "cohort": "p112-tn-pooled-tn",
+   "population": "Triple-negative cases in the combined neoadjuvant analysis as reported by the authors.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by TNBCtype-4",
+   "endpointType": "surrogate",
+   "groups": [
+    {
+     "group": "BL1",
+     "percent": 41,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33,
+      "upper": 51
+     }
+    },
+    {
+     "group": "BL2",
+     "percent": 18,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9,
+      "upper": 28
+     }
+    },
+    {
+     "group": "LAR",
+     "percent": 29,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17,
+      "upper": 41
+     }
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "assessment": "At surgery following neoadjuvant chemotherapy",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Stratification of pretreatment biopsies by TNBCtype showed significant (chi-square p = 0.0282) differences in chemotherapy response, with pCR for BL2 (18%) far below unselected TNBC (33%) or even PAM50 non-basal TNBC (20%) (Fig 5C). In contrast, tumors stratified into the BL1 subtype had a greater pCR (41%) compared to unselected TNBC (33%) or PAM50 basal TNBC (36%) (Fig 5C)."
+   },
+   "context": {
+    "location": "Abstract, combined analysis, LAR rate and confidence intervals",
+    "text": "Combined analysis of TNBC patients demonstrated that TNBC subtypes significantly differ in response to similar neoadjuvant chemotherapy with 41% of BL1 patients achieving a pathological complete response compared to 18% for BL2 and 29% for LAR with 95% confidence intervals (CIs; [33, 51], [9, 28], [17, 41], respectively)."
+   }
+  },
+  {
+   "id": "p112-tn-pool-bl1-test",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-pooled-tn",
+   "population": "Triple-negative cases in the combined neoadjuvant analysis as reported by the authors.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by subtype",
+   "endpointType": "surrogate",
+   "hypothesisTest": {
+    "pValue": 0.0256,
+    "relation": "equal"
+   },
+   "groups": [
+    "BL1",
+    "Other subtypes"
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "direction": "Higher for BL1",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Compared to all other subtypes, BL1 had a significantly greater rate of pCR (p = 0.0256), while the BL2 subtype had a significantly lower rate of pCR (p = 0.0185)."
+   }
+  },
+  {
+   "id": "p112-tn-pool-bl2-test",
+   "kind": "comparison-test",
+   "cohort": "p112-tn-pooled-tn",
+   "population": "Triple-negative cases in the combined neoadjuvant analysis as reported by the authors.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response by subtype",
+   "endpointType": "surrogate",
+   "hypothesisTest": {
+    "pValue": 0.0185,
+    "relation": "equal"
+   },
+   "groups": [
+    "BL2",
+    "Other subtypes"
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "direction": "Lower for BL2",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Compared to all other subtypes, BL1 had a significantly greater rate of pCR (p = 0.0256), while the BL2 subtype had a significantly lower rate of pCR (p = 0.0185)."
+   }
+  },
+  {
+   "id": "p112-tn-pool-or-pam",
+   "kind": "continuous-summary",
+   "cohort": "p112-tn-pooled-tn",
+   "population": "Triple-negative cases in the combined neoadjuvant analysis as reported by the authors.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response odds ratios by PAM50",
+   "endpointType": "surrogate",
+   "groups": [
+    {
+     "group": "Basal",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 1.17
+     }
+    },
+    {
+     "group": "Non-basal",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 0.5
+     }
+    },
+    {
+     "group": "Unselected triple-negative disease",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 1
+     }
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "measure": "Odds ratio for pathological complete response",
+   "referenceGroup": "Unselected triple-negative disease",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Stratifying TNBC by PAM50 into basal (OR, 1.17) was slightly more likely to achieve pCR while non-basal TNBC (OR, 0.50) was less likely to achieve pCR than unselected TNBC (OR, 1.00) (Fig 5D)."
+   }
+  },
+  {
+   "id": "p112-tn-pool-or-refined",
+   "kind": "continuous-summary",
+   "cohort": "p112-tn-pooled-tn",
+   "population": "Triple-negative cases in the combined neoadjuvant analysis as reported by the authors.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response odds ratios by TNBCtype-4",
+   "endpointType": "surrogate",
+   "groups": [
+    {
+     "group": "BL1",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 1.44
+     }
+    },
+    {
+     "group": "M",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 1.21
+     }
+    },
+    {
+     "group": "BL2",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 0.44
+     }
+    },
+    {
+     "group": "LAR",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 0.81
+     }
+    },
+    {
+     "group": "Unselected triple-negative disease",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 1
+     }
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "measure": "Odds ratio for pathological complete response",
+   "referenceGroup": "Unselected triple-negative disease",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "Stratification of tumors by TNBCtype resulted in BL1 (OR, 1.44) and M (OR, 1.21) tumors with greater odds and both BL2 (OR, 0.44) and LAR (OR, 0.81) tumor with lower odds of achieving a pCR compared to unselected TNBC (OR, 1.00) (Fig 5E)."
+   }
+  },
+  {
+   "id": "p112-tn-pool-relative",
+   "kind": "continuous-summary",
+   "cohort": "p112-tn-pooled",
+   "population": "Combined neoadjuvant series with selected datasets and the paclitaxel arm of the BMS study.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Pathological complete response in triple-negative versus other disease",
+   "endpointType": "surrogate",
+   "groups": [
+    {
+     "group": "Triple-negative versus other disease",
+     "summary": {
+      "statistic": "observed",
+      "value": 2.5
+     }
+    }
+   ],
+   "endpointDefinition": "No residual invasive adenocarcinoma in the breast or axillary nodes after neoadjuvant chemotherapy.",
+   "measure": "Reported multiple for pathological complete response",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4911051/",
+    "location": "Results",
+    "text": "In the combined dataset of 306 TNBC patients, unselected TNBC patients were 2.5 times more likely to achieve pCR than non-TNBC."
+   }
+  }
+ ],
+ "39806275": [
+  {
+   "id": "p112-sl-mast",
+   "kind": "reported-percentage",
+   "cohort": "p112-sl-all",
+   "population": "Patients with breast cancer and complete records at Connaught Hospital in Sierra Leone from 2018 to 2021.",
+   "groupBasis": "single-group",
+   "endpoint": "Mastectomy",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Connaught Hospital",
+     "percent": 48,
+     "numerator": 120
+    }
+   ],
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11727676/",
+    "location": "Table 4, percent of cases",
+    "text": "Mastectomy | 120(25.2) | 48.0%",
+    "tableHeader": "Types on management | Responses n (%) | Percent of cases"
+   },
+   "context": {
+    "location": "Management of breast cancer patients",
+    "text": "Table 4 shows the different treatment regimens used. Surgery was the primary modality of treatment; (n = 120, 48%) patients who had mastectomy and (n = 12, 4.8%) had wide local excision and axillary clearance for early breast cancer. Among (n = 35, 14%) patients, palliative care was initiated at the first review, while (n = 38, 15.2%) patients did not initiate treatment after breast cancer diagnosis, and (n = 14, 5.6%) patients sought medical treatment abroad. Among the patients who received chemotherapy, 73 (29.2%) received neoadjuvant chemotherapy, and 84 (33.6%) received adjuvant chemotherapy. Approximately 98 (39.2%) of the patients received hormonal therapy, mainly tamoxifen."
+   }
+  },
+  {
+   "id": "p112-sl-wle",
+   "kind": "reported-percentage",
+   "cohort": "p112-sl-all",
+   "population": "Patients with breast cancer and complete records at Connaught Hospital in Sierra Leone from 2018 to 2021.",
+   "groupBasis": "single-group",
+   "endpoint": "Wide local excision with axillary clearance",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Connaught Hospital",
+     "percent": 4.8,
+     "numerator": 12
+    }
+   ],
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11727676/",
+    "location": "Table 4, percent of cases",
+    "text": "WLE | 12(2.5) | 4.8%",
+    "tableHeader": "Types on management | Responses n (%) | Percent of cases"
+   },
+   "context": {
+    "location": "Management of breast cancer patients",
+    "text": "Table 4 shows the different treatment regimens used. Surgery was the primary modality of treatment; (n = 120, 48%) patients who had mastectomy and (n = 12, 4.8%) had wide local excision and axillary clearance for early breast cancer. Among (n = 35, 14%) patients, palliative care was initiated at the first review, while (n = 38, 15.2%) patients did not initiate treatment after breast cancer diagnosis, and (n = 14, 5.6%) patients sought medical treatment abroad. Among the patients who received chemotherapy, 73 (29.2%) received neoadjuvant chemotherapy, and 84 (33.6%) received adjuvant chemotherapy. Approximately 98 (39.2%) of the patients received hormonal therapy, mainly tamoxifen."
+   }
+  },
+  {
+   "id": "p112-sl-none",
+   "kind": "reported-percentage",
+   "cohort": "p112-sl-all",
+   "population": "Patients with breast cancer and complete records at Connaught Hospital in Sierra Leone from 2018 to 2021.",
+   "groupBasis": "single-group",
+   "endpoint": "No treatment started",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Connaught Hospital",
+     "percent": 15.2,
+     "numerator": 38
+    }
+   ],
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11727676/",
+    "location": "Table 4, percent of cases",
+    "text": "Refused | 38(8.0) | 15.2%",
+    "tableHeader": "Types on management | Responses n (%) | Percent of cases"
+   },
+   "context": {
+    "location": "Management of breast cancer patients",
+    "text": "Table 4 shows the different treatment regimens used. Surgery was the primary modality of treatment; (n = 120, 48%) patients who had mastectomy and (n = 12, 4.8%) had wide local excision and axillary clearance for early breast cancer. Among (n = 35, 14%) patients, palliative care was initiated at the first review, while (n = 38, 15.2%) patients did not initiate treatment after breast cancer diagnosis, and (n = 14, 5.6%) patients sought medical treatment abroad. Among the patients who received chemotherapy, 73 (29.2%) received neoadjuvant chemotherapy, and 84 (33.6%) received adjuvant chemotherapy. Approximately 98 (39.2%) of the patients received hormonal therapy, mainly tamoxifen."
+   }
+  },
+  {
+   "id": "p112-sl-neo",
+   "kind": "reported-percentage",
+   "cohort": "p112-sl-all",
+   "population": "Patients with breast cancer and complete records at Connaught Hospital in Sierra Leone from 2018 to 2021.",
+   "groupBasis": "single-group",
+   "endpoint": "Neoadjuvant chemotherapy",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Connaught Hospital",
+     "percent": 29.2,
+     "numerator": 73
+    }
+   ],
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11727676/",
+    "location": "Table 4, percent of cases",
+    "text": "Neoadjuvant | 73(15.3) | 29.2%",
+    "tableHeader": "Types on management | Responses n (%) | Percent of cases"
+   },
+   "context": {
+    "location": "Management of breast cancer patients",
+    "text": "Table 4 shows the different treatment regimens used. Surgery was the primary modality of treatment; (n = 120, 48%) patients who had mastectomy and (n = 12, 4.8%) had wide local excision and axillary clearance for early breast cancer. Among (n = 35, 14%) patients, palliative care was initiated at the first review, while (n = 38, 15.2%) patients did not initiate treatment after breast cancer diagnosis, and (n = 14, 5.6%) patients sought medical treatment abroad. Among the patients who received chemotherapy, 73 (29.2%) received neoadjuvant chemotherapy, and 84 (33.6%) received adjuvant chemotherapy. Approximately 98 (39.2%) of the patients received hormonal therapy, mainly tamoxifen."
+   }
+  },
+  {
+   "id": "p112-sl-pall",
+   "kind": "reported-percentage",
+   "cohort": "p112-sl-all",
+   "population": "Patients with breast cancer and complete records at Connaught Hospital in Sierra Leone from 2018 to 2021.",
+   "groupBasis": "single-group",
+   "endpoint": "Palliative care",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Connaught Hospital",
+     "percent": 14,
+     "numerator": 35
+    }
+   ],
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11727676/",
+    "location": "Table 4, percent of cases",
+    "text": "Palliative | 35(7.3) | 14.0%",
+    "tableHeader": "Types on management | Responses n (%) | Percent of cases"
+   },
+   "context": {
+    "location": "Management of breast cancer patients",
+    "text": "Table 4 shows the different treatment regimens used. Surgery was the primary modality of treatment; (n = 120, 48%) patients who had mastectomy and (n = 12, 4.8%) had wide local excision and axillary clearance for early breast cancer. Among (n = 35, 14%) patients, palliative care was initiated at the first review, while (n = 38, 15.2%) patients did not initiate treatment after breast cancer diagnosis, and (n = 14, 5.6%) patients sought medical treatment abroad. Among the patients who received chemotherapy, 73 (29.2%) received neoadjuvant chemotherapy, and 84 (33.6%) received adjuvant chemotherapy. Approximately 98 (39.2%) of the patients received hormonal therapy, mainly tamoxifen."
+   }
+  },
+  {
+   "id": "p112-sl-adj",
+   "kind": "reported-percentage",
+   "cohort": "p112-sl-all",
+   "population": "Patients with breast cancer and complete records at Connaught Hospital in Sierra Leone from 2018 to 2021.",
+   "groupBasis": "single-group",
+   "endpoint": "Adjuvant chemotherapy",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Connaught Hospital",
+     "percent": 33.6,
+     "numerator": 84
+    }
+   ],
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11727676/",
+    "location": "Table 4, percent of cases",
+    "text": "Adjuvant | 84(17.6) | 33.6%",
+    "tableHeader": "Types on management | Responses n (%) | Percent of cases"
+   },
+   "context": {
+    "location": "Management of breast cancer patients",
+    "text": "Table 4 shows the different treatment regimens used. Surgery was the primary modality of treatment; (n = 120, 48%) patients who had mastectomy and (n = 12, 4.8%) had wide local excision and axillary clearance for early breast cancer. Among (n = 35, 14%) patients, palliative care was initiated at the first review, while (n = 38, 15.2%) patients did not initiate treatment after breast cancer diagnosis, and (n = 14, 5.6%) patients sought medical treatment abroad. Among the patients who received chemotherapy, 73 (29.2%) received neoadjuvant chemotherapy, and 84 (33.6%) received adjuvant chemotherapy. Approximately 98 (39.2%) of the patients received hormonal therapy, mainly tamoxifen."
+   }
+  },
+  {
+   "id": "p112-sl-hormone",
+   "kind": "reported-percentage",
+   "cohort": "p112-sl-all",
+   "population": "Patients with breast cancer and complete records at Connaught Hospital in Sierra Leone from 2018 to 2021.",
+   "groupBasis": "single-group",
+   "endpoint": "Hormonal therapy",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Connaught Hospital",
+     "percent": 39.2,
+     "numerator": 98
+    }
+   ],
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11727676/",
+    "location": "Table 4, percent of cases",
+    "text": "Hormone | 98(20.5) | 39.2%",
+    "tableHeader": "Types on management | Responses n (%) | Percent of cases"
+   },
+   "context": {
+    "location": "Management of breast cancer patients",
+    "text": "Table 4 shows the different treatment regimens used. Surgery was the primary modality of treatment; (n = 120, 48%) patients who had mastectomy and (n = 12, 4.8%) had wide local excision and axillary clearance for early breast cancer. Among (n = 35, 14%) patients, palliative care was initiated at the first review, while (n = 38, 15.2%) patients did not initiate treatment after breast cancer diagnosis, and (n = 14, 5.6%) patients sought medical treatment abroad. Among the patients who received chemotherapy, 73 (29.2%) received neoadjuvant chemotherapy, and 84 (33.6%) received adjuvant chemotherapy. Approximately 98 (39.2%) of the patients received hormonal therapy, mainly tamoxifen."
+   }
+  },
+  {
+   "id": "p112-sl-abroad",
+   "kind": "reported-percentage",
+   "cohort": "p112-sl-all",
+   "population": "Patients with breast cancer and complete records at Connaught Hospital in Sierra Leone from 2018 to 2021.",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment abroad",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Connaught Hospital",
+     "percent": 5.6,
+     "numerator": 14
+    }
+   ],
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11727676/",
+    "location": "Table 4, percent of cases",
+    "text": "Overseas | 14(2.9) | 5.6%",
+    "tableHeader": "Types on management | Responses n (%) | Percent of cases"
+   },
+   "context": {
+    "location": "Management of breast cancer patients",
+    "text": "Table 4 shows the different treatment regimens used. Surgery was the primary modality of treatment; (n = 120, 48%) patients who had mastectomy and (n = 12, 4.8%) had wide local excision and axillary clearance for early breast cancer. Among (n = 35, 14%) patients, palliative care was initiated at the first review, while (n = 38, 15.2%) patients did not initiate treatment after breast cancer diagnosis, and (n = 14, 5.6%) patients sought medical treatment abroad. Among the patients who received chemotherapy, 73 (29.2%) received neoadjuvant chemotherapy, and 84 (33.6%) received adjuvant chemotherapy. Approximately 98 (39.2%) of the patients received hormonal therapy, mainly tamoxifen."
+   }
+  },
+  {
+   "id": "p112-sl-mortality",
+   "kind": "reported-percentage",
+   "cohort": "p112-sl-all",
+   "population": "Patients with breast cancer and complete records at Connaught Hospital in Sierra Leone from 2018 to 2021.",
+   "groupBasis": "single-group",
+   "endpoint": "Deaths recorded during the study period",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Connaught Hospital",
+     "percent": 21.7
+    }
+   ],
+   "assessment": "During the study period",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11727676/",
+    "location": "Results",
+    "text": "The mortality recorded during the four years was 21.7%, and similar results were obtained in studies conducted in other tertiary health facilities in Nigeria and Uganda [28, 41]."
+   }
+  },
+  {
+   "id": "p112-sl-deaths-2018",
+   "kind": "reported-percentage",
+   "cohort": "p112-sl-2018",
+   "population": "Connaught Hospital cohort in 2018.",
+   "groupBasis": "single-group",
+   "endpoint": "Deaths by annual cohort",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Connaught Hospital cohort in 2018",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Connaught Hospital cohort in 2018",
+     "percent": 27.8,
+     "numerator": 10
+    }
+   ],
+   "assessment": "During the study period",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11727676/",
+    "location": "Results, Outcome of breast cancer patients",
+    "text": "Figure 1 illustrates the outcomes of breast cancer patients during the period under review (2018–2021). The cohort in 2019 had the highest number of deaths (n = 19, 32.8%) and the lowest number of deaths (n = 10, 27.8%) in 2018."
+   }
+  },
+  {
+   "id": "p112-sl-deaths-2019",
+   "kind": "reported-percentage",
+   "cohort": "p112-sl-2019",
+   "population": "Connaught Hospital cohort in 2019.",
+   "groupBasis": "single-group",
+   "endpoint": "Deaths by annual cohort",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Connaught Hospital cohort in 2019",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Connaught Hospital cohort in 2019",
+     "percent": 32.8,
+     "numerator": 19
+    }
+   ],
+   "assessment": "During the study period",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11727676/",
+    "location": "Results, Outcome of breast cancer patients",
+    "text": "Figure 1 illustrates the outcomes of breast cancer patients during the period under review (2018–2021). The cohort in 2019 had the highest number of deaths (n = 19, 32.8%) and the lowest number of deaths (n = 10, 27.8%) in 2018."
+   }
+  }
+ ],
+ "41827629": [
+  {
+   "id": "p112-pr-delay-overall",
+   "kind": "reported-percentage",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "single-group",
+   "endpoint": "Delay of more than sixty days from mammography to pathological diagnosis",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Puerto Rico cohort",
+     "percent": 25.89,
+     "numerator": 946,
+     "denominator": 3654
+    }
+   ],
+   "assessment": "From the last mammogram to pathological diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Table 1, Delay in diagnosis",
+    "text": ">60 days | 946 | 25.89"
+   },
+   "context": {
+    "location": "Table 1, total",
+    "text": "TOTAL | 3654 | 100.00"
+   }
+  },
+  {
+   "id": "p112-pr-delay-q3",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Delay of more than sixty days from mammography to pathological diagnosis",
+   "endpointType": "clinical",
+   "measure": "odds-ratio",
+   "group": "Average deprivation",
+   "referenceGroup": "Lowest deprivation",
+   "estimate": 1.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.23,
+    "upper": 2.18
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Delay from Detection to Diagnosis",
+    "text": "In our analysis of diagnostic delay by deprivation quintile, the logistic regression model showed that patients living in neighborhoods with average and above-average deprivation were 64% (aOR: 1.64; 95% CI: 1.23–2.18) and 62% (aOR: 1.62; 95% CI: 1.22–2.15) more likely to experience diagnostic delay, respectively, than patients living in neighborhoods with the lowest deprivation."
+   }
+  },
+  {
+   "id": "p112-pr-delay-q4",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Delay of more than sixty days from mammography to pathological diagnosis",
+   "endpointType": "clinical",
+   "measure": "odds-ratio",
+   "group": "Above-average deprivation",
+   "referenceGroup": "Lowest deprivation",
+   "estimate": 1.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.22,
+    "upper": 2.15
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Delay from Detection to Diagnosis",
+    "text": "In our analysis of diagnostic delay by deprivation quintile, the logistic regression model showed that patients living in neighborhoods with average and above-average deprivation were 64% (aOR: 1.64; 95% CI: 1.23–2.18) and 62% (aOR: 1.62; 95% CI: 1.22–2.15) more likely to experience diagnostic delay, respectively, than patients living in neighborhoods with the lowest deprivation."
+   }
+  },
+  {
+   "id": "p112-pr-delay-q5",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Delay of more than sixty days from mammography to pathological diagnosis",
+   "endpointType": "clinical",
+   "measure": "odds-ratio",
+   "group": "Highest deprivation",
+   "referenceGroup": "Lowest deprivation",
+   "estimate": 1.93,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.45,
+    "upper": 2.58
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Delay from Detection to Diagnosis",
+    "text": "Furthermore, patients living in the highest deprivation neighborhoods have almost twice the delay (aOR: 1.93; 95% CI: 1.45–2.58) as those living in neighborhoods with the lowest deprivation (Figure A1)."
+   }
+  },
+  {
+   "id": "p112-pr-delay-private",
+   "kind": "reported-percentage",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Delay of more than sixty days from mammography to pathological diagnosis by neighbourhood deprivation",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "private coverage",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Lowest to average",
+     "percent": 18,
+     "numerator": 117
+    },
+    {
+     "group": "Above-average to highest",
+     "percent": 25,
+     "numerator": 72
+    }
+   ],
+   "assessment": "From the last mammogram to pathological diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Table 2, Private, Delay columns",
+    "text": "Private | 549 | 82% | 117 | 18% | 218 | 75% | 72 | 25% | 7%"
+   }
+  },
+  {
+   "id": "p112-pr-delay-medicare",
+   "kind": "reported-percentage",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Delay of more than sixty days from mammography to pathological diagnosis by neighbourhood deprivation",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Medicare coverage",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Lowest to average",
+     "percent": 20,
+     "numerator": 147
+    },
+    {
+     "group": "Above-average to highest",
+     "percent": 28,
+     "numerator": 119
+    }
+   ],
+   "assessment": "From the last mammogram to pathological diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Table 2, Medicare, Delay columns",
+    "text": "Medicare | 592 | 80% | 147 | 20% | 310 | 72% | 119 | 28% | 8%"
+   }
+  },
+  {
+   "id": "p112-pr-delay-dual",
+   "kind": "reported-percentage",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Delay of more than sixty days from mammography to pathological diagnosis by neighbourhood deprivation",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "dual Medicare and Medicaid coverage",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Lowest to average",
+     "percent": 32,
+     "numerator": 94
+    },
+    {
+     "group": "Above-average to highest",
+     "percent": 33,
+     "numerator": 96
+    }
+   ],
+   "assessment": "From the last mammogram to pathological diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Table 2, Dual, Delay columns",
+    "text": "Dual | 196 | 68% | 94 | 32% | 197 | 67% | 96 | 33% | 0%"
+   }
+  },
+  {
+   "id": "p112-pr-delay-medicaid",
+   "kind": "reported-percentage",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Delay of more than sixty days from mammography to pathological diagnosis by neighbourhood deprivation",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Medicaid coverage",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Lowest to average",
+     "percent": 31,
+     "numerator": 133
+    },
+    {
+     "group": "Above-average to highest",
+     "percent": 32,
+     "numerator": 168
+    }
+   ],
+   "assessment": "From the last mammogram to pathological diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Table 2, Medicaid, Delay columns",
+    "text": "Medicaid | 295 | 69% | 133 | 31% | 351 | 68% | 168 | 32% | 1%"
+   }
+  },
+  {
+   "id": "p112-pr-low-os-2y",
+   "kind": "landmark-rate",
+   "cohort": "p112-pr-low",
+   "population": "Puerto Rico registry participants in areas with lowest to average deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from lowest to average",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Dual",
+     "percent": 90.69
+    },
+    {
+     "group": "Medicaid",
+     "percent": 92.06
+    },
+    {
+     "group": "Medicare",
+     "percent": 95.4
+    },
+    {
+     "group": "Private",
+     "percent": 96.4
+    }
+   ],
+   "timeOrigin": "diagnosis",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Table 3, lowest to average deprivation",
+    "text": "Lowest to average Dual 90.69 82.41 74.14 Medicaid 92.06 84.35 79.21 Medicare 95.40 87.69 81.19 Private 96.40 92.49 90.24"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "2 Years | 4 Years | 6 Years"
+   }
+  },
+  {
+   "id": "p112-pr-low-os-4y",
+   "kind": "landmark-rate",
+   "cohort": "p112-pr-low",
+   "population": "Puerto Rico registry participants in areas with lowest to average deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from lowest to average",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Dual",
+     "percent": 82.41
+    },
+    {
+     "group": "Medicaid",
+     "percent": 84.35
+    },
+    {
+     "group": "Medicare",
+     "percent": 87.69
+    },
+    {
+     "group": "Private",
+     "percent": 92.49
+    }
+   ],
+   "timeOrigin": "diagnosis",
+   "landmark": {
+    "value": 4,
+    "unit": "years"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Table 3, lowest to average deprivation",
+    "text": "Lowest to average Dual 90.69 82.41 74.14 Medicaid 92.06 84.35 79.21 Medicare 95.40 87.69 81.19 Private 96.40 92.49 90.24"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "2 Years | 4 Years | 6 Years"
+   }
+  },
+  {
+   "id": "p112-pr-low-os-6y",
+   "kind": "landmark-rate",
+   "cohort": "p112-pr-low",
+   "population": "Puerto Rico registry participants in areas with lowest to average deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from lowest to average",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Dual",
+     "percent": 74.14
+    },
+    {
+     "group": "Medicaid",
+     "percent": 79.21
+    },
+    {
+     "group": "Medicare",
+     "percent": 81.19
+    },
+    {
+     "group": "Private",
+     "percent": 90.24
+    }
+   ],
+   "timeOrigin": "diagnosis",
+   "landmark": {
+    "value": 6,
+    "unit": "years"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Table 3, lowest to average deprivation",
+    "text": "Lowest to average Dual 90.69 82.41 74.14 Medicaid 92.06 84.35 79.21 Medicare 95.40 87.69 81.19 Private 96.40 92.49 90.24"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "2 Years | 4 Years | 6 Years"
+   }
+  },
+  {
+   "id": "p112-pr-low-survival-test",
+   "kind": "comparison-test",
+   "cohort": "p112-pr-low",
+   "population": "Puerto Rico registry participants in areas with lowest to average deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from lowest to average",
+    "basis": "measured-characteristic"
+   },
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "relation": "less-than",
+    "test": "log-rank"
+   },
+   "groups": [
+    "Dual",
+    "Medicaid",
+    "Medicare",
+    "Private"
+   ],
+   "timeOrigin": "diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Survival",
+    "text": "Among patients with the lowest to average deprivation, those with Medicaid, dual insurance, and Medicare had lower six-year survival probabilities (79.21%, 74.14%, and 81.19%, respectively) compared to those with private insurance (90.24%) (Log-Rank Test p-value < 0.05)."
+   }
+  },
+  {
+   "id": "p112-pr-low-hr-medicaid",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-low",
+   "population": "Puerto Rico registry participants in areas with lowest to average deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from lowest to average",
+    "basis": "measured-characteristic"
+   },
+   "timeOrigin": "diagnosis",
+   "measure": "hazard-ratio",
+   "group": "Medicaid",
+   "referenceGroup": "Private insurance",
+   "estimate": 2.07,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.5,
+    "upper": 2.84
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Stage at diagnosis"
+    ],
+    "stratifiedBy": [
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Risk of Death",
+    "text": "We found that the patients from the lowest to average deprivation neighborhoods with Medicaid insurance had over twice the risk of death compared to those with private insurance (aHR: 2.07; 95% CI: 1.50–2.84). Patients with dual insurance had an 84% higher risk of death (aHR: 1.84; 95% CI: 1.28–2.65), and those with Medicare had a 42% higher risk (aHR: 1.42; 95% CI: 1.02–1.97) than privately insured patients, respectively (Figure 4b)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "Risk of Death Analysis: Cox regression analysis was performed to assess whether neighborhood deprivation modifies the association between insurance type and risk of death over a 6-year follow-up period. In the adjusted models, we included age group, comorbidity index, marital status, and stage at diagnosis. Results are presented as adjusted hazard ratios (aHR) with 95% confidence intervals and p-values."
+   }
+  },
+  {
+   "id": "p112-pr-low-hr-dual",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-low",
+   "population": "Puerto Rico registry participants in areas with lowest to average deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from lowest to average",
+    "basis": "measured-characteristic"
+   },
+   "timeOrigin": "diagnosis",
+   "measure": "hazard-ratio",
+   "group": "dual Medicare and Medicaid",
+   "referenceGroup": "Private insurance",
+   "estimate": 1.84,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.28,
+    "upper": 2.65
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Stage at diagnosis"
+    ],
+    "stratifiedBy": [
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Risk of Death",
+    "text": "We found that the patients from the lowest to average deprivation neighborhoods with Medicaid insurance had over twice the risk of death compared to those with private insurance (aHR: 2.07; 95% CI: 1.50–2.84). Patients with dual insurance had an 84% higher risk of death (aHR: 1.84; 95% CI: 1.28–2.65), and those with Medicare had a 42% higher risk (aHR: 1.42; 95% CI: 1.02–1.97) than privately insured patients, respectively (Figure 4b)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "Risk of Death Analysis: Cox regression analysis was performed to assess whether neighborhood deprivation modifies the association between insurance type and risk of death over a 6-year follow-up period. In the adjusted models, we included age group, comorbidity index, marital status, and stage at diagnosis. Results are presented as adjusted hazard ratios (aHR) with 95% confidence intervals and p-values."
+   }
+  },
+  {
+   "id": "p112-pr-low-hr-medicare",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-low",
+   "population": "Puerto Rico registry participants in areas with lowest to average deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from lowest to average",
+    "basis": "measured-characteristic"
+   },
+   "timeOrigin": "diagnosis",
+   "measure": "hazard-ratio",
+   "group": "Medicare",
+   "referenceGroup": "Private insurance",
+   "estimate": 1.42,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.02,
+    "upper": 1.97
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Stage at diagnosis"
+    ],
+    "stratifiedBy": [
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Risk of Death",
+    "text": "We found that the patients from the lowest to average deprivation neighborhoods with Medicaid insurance had over twice the risk of death compared to those with private insurance (aHR: 2.07; 95% CI: 1.50–2.84). Patients with dual insurance had an 84% higher risk of death (aHR: 1.84; 95% CI: 1.28–2.65), and those with Medicare had a 42% higher risk (aHR: 1.42; 95% CI: 1.02–1.97) than privately insured patients, respectively (Figure 4b)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "Risk of Death Analysis: Cox regression analysis was performed to assess whether neighborhood deprivation modifies the association between insurance type and risk of death over a 6-year follow-up period. In the adjusted models, we included age group, comorbidity index, marital status, and stage at diagnosis. Results are presented as adjusted hazard ratios (aHR) with 95% confidence intervals and p-values."
+   }
+  },
+  {
+   "id": "p112-pr-low-or-medicaid",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-low",
+   "population": "Puerto Rico registry participants in areas with lowest to average deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Delay of more than sixty days from mammography to pathological diagnosis",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from lowest to average",
+    "basis": "measured-characteristic"
+   },
+   "measure": "odds-ratio",
+   "group": "Medicaid",
+   "referenceGroup": "Private insurance",
+   "estimate": 2.09,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.56,
+    "upper": 2.78
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Delay from Detection to Diagnosis",
+    "text": "The results of the logistic regression model showed that neighborhood deprivation modifies the relationship between health insurance and delays in diagnosis. We found that in the lowest to average deprivation neighborhoods, patients with dual insurance were 87% more likely to experience a delay than those with private insurance (aOR: 1.87; 95% CI: 1.31–2.66), and Medicaid patients were more than twice as likely to experience delays (aOR: 2.09; 95% CI: 1.56–2.78) (Figure 2a)."
+   }
+  },
+  {
+   "id": "p112-pr-low-or-dual",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-low",
+   "population": "Puerto Rico registry participants in areas with lowest to average deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Delay of more than sixty days from mammography to pathological diagnosis",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from lowest to average",
+    "basis": "measured-characteristic"
+   },
+   "measure": "odds-ratio",
+   "group": "dual Medicare and Medicaid",
+   "referenceGroup": "Private insurance",
+   "estimate": 1.87,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.31,
+    "upper": 2.66
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Delay from Detection to Diagnosis",
+    "text": "The results of the logistic regression model showed that neighborhood deprivation modifies the relationship between health insurance and delays in diagnosis. We found that in the lowest to average deprivation neighborhoods, patients with dual insurance were 87% more likely to experience a delay than those with private insurance (aOR: 1.87; 95% CI: 1.31–2.66), and Medicaid patients were more than twice as likely to experience delays (aOR: 2.09; 95% CI: 1.56–2.78) (Figure 2a)."
+   }
+  },
+  {
+   "id": "p112-pr-high-os-2y",
+   "kind": "landmark-rate",
+   "cohort": "p112-pr-high",
+   "population": "Puerto Rico registry participants in areas with above-average to highest deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from above-average to highest",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Dual",
+     "percent": 89.42
+    },
+    {
+     "group": "Medicaid",
+     "percent": 94.61
+    },
+    {
+     "group": "Medicare",
+     "percent": 95.1
+    },
+    {
+     "group": "Private",
+     "percent": 95.86
+    }
+   ],
+   "timeOrigin": "diagnosis",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Table 3, above-average to highest deprivation",
+    "text": "Above-average to highest Dual 89.42 83.62 76.79 Medicaid 94.61 88.05 82.85 Medicare 95.10 89.04 83.92 Private 95.86 89.31 86.21"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "2 Years | 4 Years | 6 Years"
+   }
+  },
+  {
+   "id": "p112-pr-high-os-4y",
+   "kind": "landmark-rate",
+   "cohort": "p112-pr-high",
+   "population": "Puerto Rico registry participants in areas with above-average to highest deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from above-average to highest",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Dual",
+     "percent": 83.62
+    },
+    {
+     "group": "Medicaid",
+     "percent": 88.05
+    },
+    {
+     "group": "Medicare",
+     "percent": 89.04
+    },
+    {
+     "group": "Private",
+     "percent": 89.31
+    }
+   ],
+   "timeOrigin": "diagnosis",
+   "landmark": {
+    "value": 4,
+    "unit": "years"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Table 3, above-average to highest deprivation",
+    "text": "Above-average to highest Dual 89.42 83.62 76.79 Medicaid 94.61 88.05 82.85 Medicare 95.10 89.04 83.92 Private 95.86 89.31 86.21"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "2 Years | 4 Years | 6 Years"
+   }
+  },
+  {
+   "id": "p112-pr-high-os-6y",
+   "kind": "landmark-rate",
+   "cohort": "p112-pr-high",
+   "population": "Puerto Rico registry participants in areas with above-average to highest deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from above-average to highest",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Dual",
+     "percent": 76.79
+    },
+    {
+     "group": "Medicaid",
+     "percent": 82.85
+    },
+    {
+     "group": "Medicare",
+     "percent": 83.92
+    },
+    {
+     "group": "Private",
+     "percent": 86.21
+    }
+   ],
+   "timeOrigin": "diagnosis",
+   "landmark": {
+    "value": 6,
+    "unit": "years"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Table 3, above-average to highest deprivation",
+    "text": "Above-average to highest Dual 89.42 83.62 76.79 Medicaid 94.61 88.05 82.85 Medicare 95.10 89.04 83.92 Private 95.86 89.31 86.21"
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "2 Years | 4 Years | 6 Years"
+   }
+  },
+  {
+   "id": "p112-pr-high-survival-test",
+   "kind": "comparison-test",
+   "cohort": "p112-pr-high",
+   "population": "Puerto Rico registry participants in areas with above-average to highest deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from above-average to highest",
+    "basis": "measured-characteristic"
+   },
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "relation": "less-than",
+    "test": "log-rank"
+   },
+   "groups": [
+    "Dual",
+    "Medicaid",
+    "Medicare",
+    "Private"
+   ],
+   "timeOrigin": "diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Survival",
+    "text": "In contrast, among patients in the above-average to highest deprivation neighborhood, those with private, Medicare, and Medicaid insurance had similar survival probabilities at six years (86.21%, 83.92%, and 82.85%, respectively), while patients with dual insurance showed a lower survival probability of 76.8% (Log-Rank Test p-value < 0.05)."
+   }
+  },
+  {
+   "id": "p112-pr-high-hr-medicaid",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-high",
+   "population": "Puerto Rico registry participants in areas with above-average to highest deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from above-average to highest",
+    "basis": "measured-characteristic"
+   },
+   "timeOrigin": "diagnosis",
+   "measure": "hazard-ratio",
+   "group": "Medicaid",
+   "referenceGroup": "Private insurance",
+   "estimate": 1.12,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.77,
+    "upper": 1.64
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Stage at diagnosis"
+    ],
+    "stratifiedBy": [
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Risk of Death",
+    "text": "Among patients living in above-average to highest deprivation neighborhoods, the difference in health insurance was not significant. Patients insured with Medicaid had 12% (aHR: 1.12; 95% CI: 0.77–1.64) and those with dual insurance had 35% (aHR: 1.35; 95% CI: 0.89–2.05) higher risk of death compared to those with private insurance, respectively. Meanwhile, patients insured with Medicare had a 23% lower risk of death (aHR: 0.77; 95% CI: 0.50–1.18) when compared with those with private insurance (Figure 4b)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "Risk of Death Analysis: Cox regression analysis was performed to assess whether neighborhood deprivation modifies the association between insurance type and risk of death over a 6-year follow-up period. In the adjusted models, we included age group, comorbidity index, marital status, and stage at diagnosis. Results are presented as adjusted hazard ratios (aHR) with 95% confidence intervals and p-values."
+   }
+  },
+  {
+   "id": "p112-pr-high-hr-dual",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-high",
+   "population": "Puerto Rico registry participants in areas with above-average to highest deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from above-average to highest",
+    "basis": "measured-characteristic"
+   },
+   "timeOrigin": "diagnosis",
+   "measure": "hazard-ratio",
+   "group": "dual Medicare and Medicaid",
+   "referenceGroup": "Private insurance",
+   "estimate": 1.35,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.89,
+    "upper": 2.05
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Stage at diagnosis"
+    ],
+    "stratifiedBy": [
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Risk of Death",
+    "text": "Among patients living in above-average to highest deprivation neighborhoods, the difference in health insurance was not significant. Patients insured with Medicaid had 12% (aHR: 1.12; 95% CI: 0.77–1.64) and those with dual insurance had 35% (aHR: 1.35; 95% CI: 0.89–2.05) higher risk of death compared to those with private insurance, respectively. Meanwhile, patients insured with Medicare had a 23% lower risk of death (aHR: 0.77; 95% CI: 0.50–1.18) when compared with those with private insurance (Figure 4b)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "Risk of Death Analysis: Cox regression analysis was performed to assess whether neighborhood deprivation modifies the association between insurance type and risk of death over a 6-year follow-up period. In the adjusted models, we included age group, comorbidity index, marital status, and stage at diagnosis. Results are presented as adjusted hazard ratios (aHR) with 95% confidence intervals and p-values."
+   }
+  },
+  {
+   "id": "p112-pr-high-hr-medicare",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-high",
+   "population": "Puerto Rico registry participants in areas with above-average to highest deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from above-average to highest",
+    "basis": "measured-characteristic"
+   },
+   "timeOrigin": "diagnosis",
+   "measure": "hazard-ratio",
+   "group": "Medicare",
+   "referenceGroup": "Private insurance",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 1.18
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Stage at diagnosis"
+    ],
+    "stratifiedBy": [
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Risk of Death",
+    "text": "Among patients living in above-average to highest deprivation neighborhoods, the difference in health insurance was not significant. Patients insured with Medicaid had 12% (aHR: 1.12; 95% CI: 0.77–1.64) and those with dual insurance had 35% (aHR: 1.35; 95% CI: 0.89–2.05) higher risk of death compared to those with private insurance, respectively. Meanwhile, patients insured with Medicare had a 23% lower risk of death (aHR: 0.77; 95% CI: 0.50–1.18) when compared with those with private insurance (Figure 4b)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "Risk of Death Analysis: Cox regression analysis was performed to assess whether neighborhood deprivation modifies the association between insurance type and risk of death over a 6-year follow-up period. In the adjusted models, we included age group, comorbidity index, marital status, and stage at diagnosis. Results are presented as adjusted hazard ratios (aHR) with 95% confidence intervals and p-values."
+   }
+  },
+  {
+   "id": "p112-pr-high-or-medicaid",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-high",
+   "population": "Puerto Rico registry participants in areas with above-average to highest deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Delay of more than sixty days from mammography to pathological diagnosis",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from above-average to highest",
+    "basis": "measured-characteristic"
+   },
+   "measure": "odds-ratio",
+   "group": "Medicaid",
+   "referenceGroup": "Private insurance",
+   "estimate": 1.44,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.04,
+    "upper": 2
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Delay from Detection to Diagnosis",
+    "text": "In above-average to highest deprivation neighborhoods, there were also significant differences in diagnostic delay for patients with either Medicaid or dual insurance compared with those with private insurance (Figure 2b). Patients with Medicaid were 44% more likely (aOR: 1.44; 95% CI: 1.04–2.00), and those with dual insurance were 54% more likely (aOR: 1.54; 95% CI: 1.05–2.26), to experience a delay in diagnosis than patients with private insurance."
+   }
+  },
+  {
+   "id": "p112-pr-high-or-dual",
+   "kind": "relative-effect",
+   "cohort": "p112-pr-high",
+   "population": "Puerto Rico registry participants in areas with above-average to highest deprivation.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Delay of more than sixty days from mammography to pathological diagnosis",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Neighbourhood deprivation from above-average to highest",
+    "basis": "measured-characteristic"
+   },
+   "measure": "odds-ratio",
+   "group": "dual Medicare and Medicaid",
+   "referenceGroup": "Private insurance",
+   "estimate": 1.54,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.05,
+    "upper": 2.26
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Age group"
+    ]
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Delay from Detection to Diagnosis",
+    "text": "In above-average to highest deprivation neighborhoods, there were also significant differences in diagnostic delay for patients with either Medicaid or dual insurance compared with those with private insurance (Figure 2b). Patients with Medicaid were 44% more likely (aOR: 1.44; 95% CI: 1.04–2.00), and those with dual insurance were 54% more likely (aOR: 1.54; 95% CI: 1.05–2.26), to experience a delay in diagnosis than patients with private insurance."
+   }
+  },
+  {
+   "id": "p112-pr-within-strata",
+   "kind": "interaction-test",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Overall survival by insurance within each neighbourhood deprivation stratum",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "relation": "greater-than"
+   },
+   "contrast": "Insurance type",
+   "modifier": "Other independent variables within each deprivation stratum",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Comorbidity index",
+     "Marital status",
+     "Stage at diagnosis"
+    ],
+    "stratifiedBy": [
+     "Age group"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Risk of Death",
+    "text": "Additionally, within each Cox model (lowest to average deprivation and above-average to highest deprivation), no significant interaction terms were observed between health insurance and the other independent variables (p-value > 0.05)."
+   }
+  },
+  {
+   "id": "p112-pr-modifier-survival",
+   "kind": "effect-modification-claim",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Insurance and risk of death across deprivation strata",
+   "endpointType": "clinical",
+   "contrast": "Health insurance type",
+   "modifier": "Neighbourhood deprivation",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "Lowest to average",
+    "Above-average to highest"
+   ],
+   "claim": "differs",
+   "support": "stratum-estimates",
+   "timeOrigin": "diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results",
+    "text": "The results of the adjusted Cox model show that neighborhood deprivation modifies the statistical relationship between type of health insurance and the risk of death (Figure 4)."
+   }
+  },
+  {
+   "id": "p112-pr-modifier-delay",
+   "kind": "effect-modification-claim",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Insurance and diagnostic delay across deprivation strata",
+   "endpointType": "clinical",
+   "contrast": "Health insurance type",
+   "modifier": "Neighbourhood deprivation",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "Lowest to average",
+    "Above-average to highest"
+   ],
+   "claim": "differs",
+   "support": "stratum-estimates",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results",
+    "text": "The results of the logistic regression model showed that neighborhood deprivation modifies the relationship between health insurance and delays in diagnosis."
+   }
+  },
+  {
+   "id": "p112-pr-os-private-gap",
+   "kind": "continuous-summary",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Reported survival difference between private insurance and Medicaid by deprivation",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Lowest to average deprivation",
+     "summary": {
+      "statistic": "observed",
+      "value": 11
+     }
+    },
+    {
+     "group": "Above-average to highest deprivation",
+     "summary": {
+      "statistic": "observed",
+      "value": 3.36
+     }
+    }
+   ],
+   "measure": "Reported survival gap",
+   "measureUnit": "percent as reported",
+   "timeOrigin": "diagnosis",
+   "timepoint": "Six years",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Survival",
+    "text": "In contrast, patients with private insurance in areas with the lowest to average deprivation had 11% higher survival probability at six years compared to those with Medicaid. When comparing patients with private insurance and Medicaid in above-average to highest deprivation areas, the difference decreased from 11% to 3.36%."
+   }
+  },
+  {
+   "id": "p112-pr-os-medicare-gap",
+   "kind": "continuous-summary",
+   "cohort": "p112-pr-all",
+   "population": "Women with breast cancer in the linked Puerto Rico registry and insurance cohort diagnosed from 2012 to 2016.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Reported difference in survival between Medicare and dual coverage",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Lowest to average deprivation",
+     "summary": {
+      "statistic": "observed",
+      "relation": "approximately",
+      "value": 7
+     }
+    },
+    {
+     "group": "Above-average to highest deprivation",
+     "summary": {
+      "statistic": "observed",
+      "relation": "approximately",
+      "value": 7
+     }
+    }
+   ],
+   "measure": "Reported survival gap",
+   "measureUnit": "percent as reported",
+   "timeOrigin": "diagnosis",
+   "timepoint": "Six years",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12984756/",
+    "location": "Results, Survival",
+    "text": "Notably, among patients residing in areas with the lowest to average deprivation and with above-average to highest deprivation, there was approximately a 7% difference in survival probability at six years between those covered by age-based insurance programs (Medicare and dual insurance)."
+   }
+  }
+ ],
+ "42236771": [
+  {
+   "id": "p112-bh-os-1y",
+   "kind": "landmark-rate",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Sarajevo cohort",
+     "percent": 97,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 94,
+      "upper": 99
+     }
+    }
+   ],
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "timeOrigin": "diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Survival analysis",
+    "text": "Survival analysis was performed using the Kaplan–Meier estimator method. Within the first year following diagnosis, the observed overall survival (OS) was 97% (95% CI: 94–99), with three-year survival of 86% (95% CI: 80.5–91.9) and five-year survival of 84% (95% CI: 78.8–91.1)."
+   }
+  },
+  {
+   "id": "p112-bh-os-3y",
+   "kind": "landmark-rate",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Sarajevo cohort",
+     "percent": 86,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 80.5,
+      "upper": 91.9
+     }
+    }
+   ],
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "timeOrigin": "diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Survival analysis",
+    "text": "Survival analysis was performed using the Kaplan–Meier estimator method. Within the first year following diagnosis, the observed overall survival (OS) was 97% (95% CI: 94–99), with three-year survival of 86% (95% CI: 80.5–91.9) and five-year survival of 84% (95% CI: 78.8–91.1)."
+   }
+  },
+  {
+   "id": "p112-bh-os-5y",
+   "kind": "landmark-rate",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Sarajevo cohort",
+     "percent": 84,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 78.8,
+      "upper": 91.1
+     }
+    }
+   ],
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "diagnosis",
+   "sourceConflict": {
+    "text": "The estimated five-year PFS was 77.3% and OS 83.7%.",
+    "location": "Discussion",
+    "note": "The Discussion gives different five-year estimates. The Results include confidence intervals."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Survival analysis",
+    "text": "Survival analysis was performed using the Kaplan–Meier estimator method. Within the first year following diagnosis, the observed overall survival (OS) was 97% (95% CI: 94–99), with three-year survival of 86% (95% CI: 80.5–91.9) and five-year survival of 84% (95% CI: 78.8–91.1)."
+   }
+  },
+  {
+   "id": "p112-bh-pfs-1y",
+   "kind": "landmark-rate",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Sarajevo cohort",
+     "percent": 96.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 94.3,
+      "upper": 99.1
+     }
+    }
+   ],
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Survival analysis",
+    "text": "The observed progression-free survival (PFS) was 96.7% (95% CI: 94.3–99.1) at one year, decreasing to 78.9% (95% CI: 72.4–86.1) at three years and 75.8% (95% CI: 68.4–84.1) at five years (Fig. 5)."
+   }
+  },
+  {
+   "id": "p112-bh-pfs-3y",
+   "kind": "landmark-rate",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Sarajevo cohort",
+     "percent": 78.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 72.4,
+      "upper": 86.1
+     }
+    }
+   ],
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "sourceConflict": {
+    "text": "Three-year progression-free survival was 85.7%, and overall three-year survival was 86%.",
+    "location": "Abstract",
+    "note": "The abstract gives a different three-year estimate from the detailed survival analysis."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Survival analysis",
+    "text": "The observed progression-free survival (PFS) was 96.7% (95% CI: 94.3–99.1) at one year, decreasing to 78.9% (95% CI: 72.4–86.1) at three years and 75.8% (95% CI: 68.4–84.1) at five years (Fig. 5)."
+   }
+  },
+  {
+   "id": "p112-bh-pfs-5y",
+   "kind": "landmark-rate",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Sarajevo cohort",
+     "percent": 75.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 68.4,
+      "upper": 84.1
+     }
+    }
+   ],
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "sourceConflict": {
+    "text": "The estimated five-year PFS was 77.3% and OS 83.7%.",
+    "location": "Discussion",
+    "note": "The Discussion gives different five-year estimates. The Results include confidence intervals."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Survival analysis",
+    "text": "The observed progression-free survival (PFS) was 96.7% (95% CI: 94.3–99.1) at one year, decreasing to 78.9% (95% CI: 72.4–86.1) at three years and 75.8% (95% CI: 68.4–84.1) at five years (Fig. 5)."
+   }
+  },
+  {
+   "id": "p112-bh-mast",
+   "kind": "reported-percentage",
+   "cohort": "p112-bh-surgery",
+   "population": "Women undergoing breast surgery in the Sarajevo series.",
+   "groupBasis": "single-group",
+   "endpoint": "Radical mastectomy",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Women undergoing surgery",
+     "percent": 60,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 55,
+      "upper": 66
+     }
+    }
+   ],
+   "sourceConflict": {
+    "text": "Among all women undergoing surgery, radical mastectomy was performed in 61% (95% CI: 55–66), while among women with stage 1–2 disease, 55% (95% CI: 48–62) underwent radical mastectomy.",
+    "location": "Abstract",
+    "note": "The abstract reports a slightly higher percentage than the Results."
+   },
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results",
+    "text": "More women underwent radical mastectomy than breast-conserving surgery (60%, 95% CI 55–66 vs. 39%, 95% CI 34–45)."
+   }
+  },
+  {
+   "id": "p112-bh-bcs",
+   "kind": "reported-percentage",
+   "cohort": "p112-bh-surgery",
+   "population": "Women undergoing breast surgery in the Sarajevo series.",
+   "groupBasis": "single-group",
+   "endpoint": "Breast-conserving surgery",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Women undergoing surgery",
+     "percent": 39,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34,
+      "upper": 45
+     }
+    }
+   ],
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results",
+    "text": "More women underwent radical mastectomy than breast-conserving surgery (60%, 95% CI 55–66 vs. 39%, 95% CI 34–45)."
+   }
+  },
+  {
+   "id": "p112-bh-mast-early",
+   "kind": "reported-percentage",
+   "cohort": "p112-bh-early",
+   "population": "Women with stage I or II disease undergoing surgery in Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Radical mastectomy",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Stage I or II",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Stage I or II",
+     "percent": 55,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 48,
+      "upper": 62
+     }
+    }
+   ],
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results",
+    "text": "Nevertheless, 55% (95% CI 48–62) of women with stage 1–2 cancers who underwent surgery still had a radical mastectomy."
+   }
+  },
+  {
+   "id": "p112-bh-stage",
+   "kind": "comparison-test",
+   "cohort": "p112-bh-surgery",
+   "population": "Women undergoing breast surgery in the Sarajevo series.",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Breast-conserving surgery by stage",
+   "endpointType": "clinical",
+   "hypothesisTest": {
+    "pValue": 0.00073,
+    "relation": "equal"
+   },
+   "groups": [
+    "Stage I or II",
+    "Stage III or IV"
+   ],
+   "direction": "More common with early-stage disease",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results",
+    "text": "Women with early-stage cancer (stage 1–2) were significantly more likely to receive breast-conserving surgery than those with late-stage disease (stage 3–4) (p = 0.00073)."
+   }
+  },
+  {
+   "id": "p112-bh-ct-wait",
+   "kind": "continuous-summary",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Time to initiation of chemotherapy",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Chemotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 12.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 11.2,
+       "upper": 13.9
+      }
+     }
+    }
+   ],
+   "measure": "Time to treatment",
+   "measureUnit": "days",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Treatment intervals",
+    "text": "The mean time to treatment initiation was 12.5 days for chemotherapy (95% CI 11.2–13.9), 34.3 days for radiotherapy (95% CI 31.4–37.2), and 30.2 days for surgery (95% CI 28.5–32.2) (Fig. 4)."
+   }
+  },
+  {
+   "id": "p112-bh-rt-wait",
+   "kind": "continuous-summary",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Time to initiation of radiotherapy",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 34.3,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 31.4,
+       "upper": 37.2
+      }
+     }
+    }
+   ],
+   "measure": "Time to treatment",
+   "measureUnit": "days",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Treatment intervals",
+    "text": "The mean time to treatment initiation was 12.5 days for chemotherapy (95% CI 11.2–13.9), 34.3 days for radiotherapy (95% CI 31.4–37.2), and 30.2 days for surgery (95% CI 28.5–32.2) (Fig. 4)."
+   }
+  },
+  {
+   "id": "p112-bh-op-wait",
+   "kind": "continuous-summary",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Time to initiation of surgery",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Surgery",
+     "summary": {
+      "statistic": "mean",
+      "value": 30.2,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 28.5,
+       "upper": 32.2
+      }
+     }
+    }
+   ],
+   "measure": "Time to treatment",
+   "measureUnit": "days",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Treatment intervals",
+    "text": "The mean time to treatment initiation was 12.5 days for chemotherapy (95% CI 11.2–13.9), 34.3 days for radiotherapy (95% CI 31.4–37.2), and 30.2 days for surgery (95% CI 28.5–32.2) (Fig. 4)."
+   }
+  },
+  {
+   "id": "p112-bh-ct-complete",
+   "kind": "reported-percentage",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Completion of prescribed chemotherapy",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Chemotherapy recipients",
+    "basis": "received-treatment"
+   },
+   "groups": [
+    {
+     "group": "Chemotherapy",
+     "percent": 78,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 72,
+      "upper": 84
+     }
+    }
+   ],
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Treatment duration and compliance",
+    "text": "Compliance - defined as completing treatment as prescribed - was higher for radiotherapy (99.5%, 95% CI 98–100) than for chemotherapy that included both neoadjuvant and adjuvant treatments (78%, 95% CI 72–84)."
+   }
+  },
+  {
+   "id": "p112-bh-rt-complete",
+   "kind": "reported-percentage",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Completion of prescribed radiotherapy",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Radiotherapy recipients",
+    "basis": "received-treatment"
+   },
+   "groups": [
+    {
+     "group": "Radiotherapy",
+     "percent": 99.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 98,
+      "upper": 100
+     }
+    }
+   ],
+   "assessment": "During the study period",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Treatment duration and compliance",
+    "text": "Compliance - defined as completing treatment as prescribed - was higher for radiotherapy (99.5%, 95% CI 98–100) than for chemotherapy that included both neoadjuvant and adjuvant treatments (78%, 95% CI 72–84)."
+   }
+  },
+  {
+   "id": "p112-bh-ct-duration",
+   "kind": "continuous-summary",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Duration of chemotherapy",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Chemotherapy recipients",
+    "basis": "received-treatment"
+   },
+   "groups": [
+    {
+     "group": "Chemotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.7,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 3.4,
+       "upper": 4.1
+      }
+     }
+    }
+   ],
+   "measure": "Treatment duration",
+   "measureUnit": "months",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Treatment duration and compliance",
+    "text": "Treatment duration was right-skewed, with a mean of 3.7 months (95% CI 3.4–4.1) for chemotherapy and 0.48 months (95% CI 0.26–0.69) for radiotherapy, Table 1."
+   }
+  },
+  {
+   "id": "p112-bh-rt-duration",
+   "kind": "continuous-summary",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Duration of radiotherapy",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Radiotherapy recipients",
+    "basis": "received-treatment"
+   },
+   "groups": [
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.48,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 0.26,
+       "upper": 0.69
+      }
+     }
+    }
+   ],
+   "measure": "Treatment duration",
+   "measureUnit": "months",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Treatment duration and compliance",
+    "text": "Treatment duration was right-skewed, with a mean of 3.7 months (95% CI 3.4–4.1) for chemotherapy and 0.48 months (95% CI 0.26–0.69) for radiotherapy, Table 1."
+   }
+  },
+  {
+   "id": "p112-bh-et-duration",
+   "kind": "continuous-summary",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Duration of hormonal therapy",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Hormonal therapy recipients",
+    "basis": "received-treatment"
+   },
+   "groups": [
+    {
+     "group": "Hormonal therapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 40.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 37.9,
+       "upper": 43.2
+      }
+     }
+    }
+   ],
+   "measure": "Treatment duration",
+   "measureUnit": "months",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Treatment duration and compliance",
+    "text": "The mean duration of hormonal therapy, for those patients who had both the date of initiation and completion recorded, was 40.5 months (95% CI 37.9–43.2; n = 242), and for targeted therapy, 13.5 months (95% CI 11.8–15.1; n = 73)."
+   }
+  },
+  {
+   "id": "p112-bh-target-duration",
+   "kind": "continuous-summary",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Duration of targeted therapy",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Targeted therapy recipients",
+    "basis": "received-treatment"
+   },
+   "groups": [
+    {
+     "group": "Targeted therapy",
+     "summary": {
+      "statistic": "mean",
+      "value": 13.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 11.8,
+       "upper": 15.1
+      }
+     }
+    }
+   ],
+   "measure": "Treatment duration",
+   "measureUnit": "months",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Results, Treatment duration and compliance",
+    "text": "The mean duration of hormonal therapy, for those patients who had both the date of initiation and completion recorded, was 40.5 months (95% CI 37.9–43.2; n = 242), and for targeted therapy, 13.5 months (95% CI 11.8–15.1; n = 73)."
+   }
+  },
+  {
+   "id": "p112-bh-ct-median",
+   "kind": "continuous-summary",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Duration of chemotherapy",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Chemotherapy recipients",
+    "basis": "received-treatment"
+   },
+   "groups": [
+    {
+     "group": "Chemotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 4
+     }
+    }
+   ],
+   "measure": "Treatment duration",
+   "measureUnit": "months",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Table 1, median duration, chemotherapy",
+    "text": "Duration in months, median and IQR | 4; 3 | 0;1 | 50; 39 | 12; 2",
+    "tableHeader": "Parameter | Chemotherapy (n = 133) | Radiotherapy (n = 184) | Hormonal therapy (n = 242) | Target therapy(n = 73)"
+   }
+  },
+  {
+   "id": "p112-bh-rt-median",
+   "kind": "continuous-summary",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Duration of radiotherapy",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Radiotherapy recipients",
+    "basis": "received-treatment"
+   },
+   "groups": [
+    {
+     "group": "Radiotherapy",
+     "summary": {
+      "statistic": "median",
+      "value": 0
+     }
+    }
+   ],
+   "measure": "Treatment duration",
+   "measureUnit": "months",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Table 1, median duration, radiotherapy",
+    "text": "Duration in months, median and IQR | 4; 3 | 0;1 | 50; 39 | 12; 2",
+    "tableHeader": "Parameter | Chemotherapy (n = 133) | Radiotherapy (n = 184) | Hormonal therapy (n = 242) | Target therapy(n = 73)"
+   }
+  },
+  {
+   "id": "p112-bh-et-median",
+   "kind": "continuous-summary",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Duration of hormonal therapy",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Hormonal therapy recipients",
+    "basis": "received-treatment"
+   },
+   "groups": [
+    {
+     "group": "Hormonal therapy",
+     "summary": {
+      "statistic": "median",
+      "value": 50
+     }
+    }
+   ],
+   "measure": "Treatment duration",
+   "measureUnit": "months",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Table 1, median duration, hormonal therapy",
+    "text": "Duration in months, median and IQR | 4; 3 | 0;1 | 50; 39 | 12; 2",
+    "tableHeader": "Parameter | Chemotherapy (n = 133) | Radiotherapy (n = 184) | Hormonal therapy (n = 242) | Target therapy(n = 73)"
+   }
+  },
+  {
+   "id": "p112-bh-target-median",
+   "kind": "continuous-summary",
+   "cohort": "p112-bh-all",
+   "population": "Women with breast cancer treated at the Clinical Centre University of Sarajevo.",
+   "groupBasis": "single-group",
+   "endpoint": "Duration of targeted therapy",
+   "endpointType": "clinical",
+   "subgroup": {
+    "definition": "Targeted therapy recipients",
+    "basis": "received-treatment"
+   },
+   "groups": [
+    {
+     "group": "Targeted therapy",
+     "summary": {
+      "statistic": "median",
+      "value": 12
+     }
+    }
+   ],
+   "measure": "Treatment duration",
+   "measureUnit": "months",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13473604/",
+    "location": "Table 1, median duration, targeted therapy",
+    "text": "Duration in months, median and IQR | 4; 3 | 0;1 | 50; 39 | 12; 2",
+    "tableHeader": "Parameter | Chemotherapy (n = 133) | Radiotherapy (n = 184) | Hormonal therapy (n = 242) | Target therapy(n = 73)"
+   }
+  }
+ ]
+}

@@ -3,6 +3,7 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { enrolmentEnvelopesWave16 } from "@/data/reasoning/enrolment-envelopes-wave16";
 import { CohortSchema, EnrolmentEnvelopeSchema, type ArgumentGraph, type Cohort, type EnrolmentEnvelope } from "./argument";
 import { optionSituations } from "./decision";
+import { validatePlan } from "./reasoner";
 import {
   ENVELOPE_CRITERIA, auditEnvelopeGrounding, auditEnvelopeSituationAgreement, encodedCriteria, envelopeNumberGrounding, envelopeRootCohorts,
   envelopeSituationDisagreements, envelopeVerdict, evaluateEnrolmentEnvelope, optionEnrolment, optionEnvelopeCohorts, optionRootCohorts, quoteNumbers,
@@ -444,6 +445,26 @@ describe("guard 4: a cohort's situation agrees with its envelope", () => {
 describe("the corpus", () => {
   let g: ArgumentGraph;
   beforeAll(() => { g = argumentGraph(); }, 300_000);
+
+  it("treats the ANBL0032 maximum age as an inclusive enrolment limit without blocking treatment", () => {
+    const model = decisionModels.find(m => m.id === "neuroblastoma-treatment-decision")!;
+    const option = model.options.find(o => o.id === "nbl-immunotherapy")!;
+    const patient = optionSituations(option)[0];
+    for (const ageYears of [30, 31]) {
+      const options = { atoms: { ageYears } };
+      const board = compareOptionsForBoard(g, model, patient, options);
+      const row = board.options.find(o => o.id === option.id)!;
+      const cohort = row.enrolment!.cohorts.find(c => c.cohort === "nbl-anbl0032")!;
+      const outside = ageYears > 30;
+      expect(cohort.findings.find(f => f.criterion === "age")).toMatchObject({
+        via: "atom", patient: ageYears, fit: outside ? "outside" : "inside", bound: "aged 30 or younger",
+      });
+      expect(board.outsideEnrolment.includes(option.id)).toBe(outside);
+      expect(row.caveats.filter(c => c.dimension === "ageBand")).toEqual(outside
+        ? [expect.objectContaining({ kind: "enrolment-outside", cohorts: expect.arrayContaining(["nbl-anbl0032"]) })] : []);
+      expect(validatePlan(g, model, patient, [option.id], [], options).valid).toBe(true);
+    }
+  });
 
   it("carries CUPISCO's enrolment limit through randomisation to the guided treatment option", () => {
     const model = decisionModels.find(m => m.id === "cup-treatment-decision")!;

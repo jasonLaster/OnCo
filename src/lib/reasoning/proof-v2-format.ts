@@ -149,14 +149,23 @@ function cellRole(cell: ResultCell): string | undefined {
 
 // A directly labelled arm ("Placebo (n=...)" or "Drug A: ...%") constrains
 // even a unique numeric match. Never infer arm order from position in prose.
-function labelledArm(before: string, cells: ResultCell[]): string | undefined {
+function labelledArm(before: string, cells: ResultCell[], role?: string): string | undefined {
   const prefix = before.replace(/\bn\s*=\s*$/i, "").replace(/[\s(:,]+$/, "").toLowerCase();
   let arm: string | undefined;
   for (const { group } of cells) {
     if (!group || (arm && arm.length >= group.length) || !prefix.endsWith(group.toLowerCase())) continue;
     if (!/[a-z0-9]/.test(prefix[prefix.length - group.length - 1] ?? "")) arm = group;
   }
+  // In "40% (30-50) for A, 60% for B", A belongs to the preceding rate.
+  if (role === "%" && arm && /,\s*$/.test(before) &&
+    /(?:%|\bper ?cent)\s*(?:\([^()]*\)\s*)?for\s+$/i.test(prefix.slice(0, -arm.length))) return;
   return arm;
+}
+
+function trailingRateArm(after: string, cells: ResultCell[]): string | undefined {
+  const label = /^\s*(?:(?:%|per ?cent\b)\s*)?(?:\([^()]*\)\s*)?for\s+([^,;().”]+)/i.exec(after)?.[1].trim().toLowerCase();
+  if (!label) return;
+  return cells.find(c => c.group?.toLowerCase() === label)?.group ?? undefined;
 }
 
 // In "X (rate; confidence interval) of Y patients" the parenthesis qualifies X.
@@ -214,7 +223,10 @@ export function projectRendering({ card, caveats, quoteCells }: Replay, cardIds:
     });
     return tokens.map(({ slot, role, printed, count }) => {
       if (count === null || !role || !cells.length || tokens.some(t => t.slot !== slot && t.role === role && t.printed === printed)) return slot;
-      const arm = labelledArm(text.slice(0, slot.offset), cells);
+      const preceding = labelledArm(text.slice(0, slot.offset), cells, role);
+      const following = role === "%" ? trailingRateArm(text.slice(slot.offset + slot.value.length), cells) : undefined;
+      if (preceding && following && preceding !== following) return slot;
+      const arm = preceding ?? following;
       const matches = count ? [count] : cells.filter(c => c.number === printed && cellRole(c) === role && (!arm || c.group === arm));
       if (matches.length !== 1) return slot;
       const { resultId, resultField, group, unit, timePoint } = matches[0];

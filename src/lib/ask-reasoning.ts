@@ -209,6 +209,12 @@ export const REASONING_INDEX_URL = "/api/v1/ask-reasoning.json";
  * unrelated FDA decisions can share both a URL and an affectedClaims list.
  */
 export const ASK_INDICATIONS = {
+  "fda-trodelvy-urothelial-withdrawn-2024-11-22": {
+    drug: "sacituzumab-govitecan", cancer: "urothelial",
+    decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2024-11-22",
+      url: "https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-sacituzumab-govitecan-advanced-urothelial-cancer",
+      summary: "The FDA withdrew accelerated approval of sacituzumab govitecan (Trodelvy) for adults with locally advanced or metastatic urothelial cancer previously treated with platinum chemotherapy and a PD-1 or PD-L1 inhibitor." },
+  },
   "fda-zepzelca-relapse-withdrawn-2026-09-30": {
     drug: "lurbinectedin", cancer: "sclc",
     decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2026-09-30",

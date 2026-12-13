@@ -3155,6 +3155,9 @@ const RECORDS: RegulatoryRecordInput[] = [
     url: "https://www.fda.gov/drugs/cancer-approvals/fda-approves-atezolizumab-adjuvant-treatment-muscle-invasive-bladder-cancer-patients-molecular",
     summary: "The FDA approved adjuvant atezolizumab with or without hyaluronidase for adults with muscle-invasive bladder cancer after cystectomy when an FDA-authorised circulating tumour DNA test detects molecular residual disease.",
     affectedClaims: ["uro-reg-fda-atezolizumab-bladder"], affectedToolCards: [] },
+  { id: "fda-trodelvy-urothelial-withdrawn-2024-11-22", ...ASK_INDICATIONS["fda-trodelvy-urothelial-withdrawn-2024-11-22"].decision,
+    identifier: "Trodelvy, final withdrawal of the urothelial cancer indication", checkedOn: "2026-12-12",
+    affectedClaims: ["uro-reg-fda-sacituzumab-withdrawn"], affectedToolCards: [] },
   { id: "fda-nivolumab-cisplatin-urothelial-2024-03-06", authority: "FDA", identifier: "nivolumab with cisplatin and gemcitabine for urothelial carcinoma, approval", status: "active-label", effectiveDate: "2024-03-06", checkedOn: "2026-12-12",
     url: "https://www.fda.gov/drugs/cancer-approvals/fda-approves-nivolumab-combination-cisplatin-and-gemcitabine-unresectable-or-metastatic-urothelial",
     summary: "The FDA approved nivolumab with cisplatin and gemcitabine for first-line treatment of adults with unresectable or metastatic urothelial carcinoma.",
@@ -5936,6 +5939,8 @@ export const REGULATORY_CLAIMS: Partial<Record<string, ClaimInput[]>> = {
       ]),
   ],
   "urothelial-treatment": [
+    practice("fda-trodelvy-urothelial-withdrawn-2024-11-22", "uro-reg-fda-sacituzumab-withdrawn", "urothelial", ["sacituzumab-govitecan"],
+      "On November 22, 2024, the FDA announced the final withdrawal of the approval of sacituzumab govitecan-hziy (Trodelvy) for adult patients with locally advanced or metastatic urothelial cancer (mUC) who previously received a platinum-containing chemotherapy and either a programmed death receptor-1 (PD-1) or a programmed death-ligand 1 (PD-L1) inhibitor."),
     practice("fda-erdafitinib-2024-01-19", "uro-reg-fda-erdafitinib", { cancer: "urothelial", phase: ["metastatic-later-line"] }, ["erdafitinib"],
       "On January 19, 2024, the Food and Drug Administration approved erdafitinib (Balversa, Janssen Biotech) for adult patients with locally advanced or metastatic urothelial carcinoma (mUC) with susceptible FGFR3 genetic alterations, as determined by an FDA-approved companion diagnostic test, whose disease has progressed on or after at least one line of prior systemic therapy. Erdafitinib is not recommended for the treatment of patients who are eligible for and have not received prior PD-1 or PD-L1 inhibitor therapy."),
     practice("fda-durvalumab-cisplatin-bladder-2025-03-28", "uro-reg-fda-durvalumab-cisplatin-bladder", { cancer: "muscle-invasive-bladder-cancer", phase: ["neoadjuvant", "post-neoadjuvant"], platinumFitness: ["cisplatin"] }, ["durvalumab", "gemcitabine", "cisplatin"],

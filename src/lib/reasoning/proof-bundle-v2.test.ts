@@ -15,6 +15,24 @@ function slots(text: string, cells: ResultCell[]): Rendering["slotBindings"] {
 }
 
 describe("semantic roles in proof v2 quote slots", () => {
+  it("binds each percentage to its own trailing arm across a list with confidence intervals", () => {
+    const text = "Rates were 39% (95% CI 24-61) for A, 78% (60-100) for B, 84% (70-100) for C, and 60% (37-97) for D.";
+    const cells = [39, 78, 84, 60].map((n, i) => ({
+      ...cell(n, `groups.${i}.percent`, "%", "ABCD"[i]), timePoint: "1 years",
+    }));
+    const rows = slots(text, [...cells].reverse());
+    expect(rows.filter(s => s.resultId)).toEqual(cells.map(({ number, ...binding }) => ({
+      ...binding, field: "quotes.0.text", value: number + "%", offset: 1 + text.indexOf(number + "%"),
+    })));
+  });
+
+  it("leaves conflicting or repeated rates unbound instead of inferring arm order", () => {
+    const cells = [cell(40, "groups.0.percent", "%"), cell(60, "groups.1.percent", "%", "B")];
+    for (const text of ["60% for A, 40% for B", "A: 40% for B", "A: 60%", "40% for A, 40% for B"]) {
+      expect(slots(text, cells).filter(s => s.resultId), text).toEqual([]);
+    }
+  });
+
   it.each(["39 (41%; 95% CI 30·7-51·1) of 96 patients", "39 of 96 patients"])("binds the two patient counts in %s at their rendered offsets", text => {
     const counts = [cell(39, "groups.0.numerator", "patients"), cell(96, "groups.0.denominator", "patients")];
     const rows = slots(text, counts.map(c => ({ ...c, resultId: "nmibc-pembro" })));
@@ -65,6 +83,7 @@ describe("semantic roles in proof v2 quote slots", () => {
   it("refuses a unique denominator when the printed arm names the other group", () => {
     const cells = [cell(138, "groups.0.n", "patients", "Drug A"), cell(132, "groups.1.n", "patients", "Placebo")];
     expect(slots("Placebo (n=138)", cells)[0].resultId).toBeUndefined();
+    expect(slots("40% for Placebo (n=138)", cells)[1].resultId).toBeUndefined();
     expect(slots("Drug A (n=138)", cells)[0].resultField).toBe("groups.0.n");
   });
 

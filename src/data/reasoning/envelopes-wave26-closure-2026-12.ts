@@ -1,7 +1,7 @@
 import { registry, type Wave16Envelope } from "./enrolment-envelopes-schema";
 
 /** ClinicalTrials.gov v2, 12 December 2026. Quotes retain the eligibilityCriteria
- * text and Markdown escapes. Ages from separate form fields alone are omitted.
+ * text and Markdown escapes. Separate age fields are labelled explicitly.
  * Keep alternative tests, age at diagnosis and limits in months in their original terms.
  */
 export const envelopesWave26Closure: Wave16Envelope[] = [
@@ -121,7 +121,7 @@ export const envelopesWave26Closure: Wave16Envelope[] = [
   },
   {
     cohortId: "nbl-anbl0032", nctId: "NCT00026312",
-    kpsMin: 50,
+    ageMax: 30, kpsMin: 50,
     enrolled: {},
     unverified: {
       ecogMax: "The trial used Lansky or Karnofsky scores.",
@@ -131,6 +131,7 @@ export const envelopesWave26Closure: Wave16Envelope[] = [
       ageMin: "The eligibility text gives no minimum age in years.",
     },
     sources: [
+      registry("NCT00026312", "inclusion", ["ageMax"], "30 Years", "maximum age field"),
       registry("NCT00026312", "inclusion", ["kpsMin", "unverified.ecogMax"], "Patients must have a Lansky or Karnofsky performance scale score of \\>= 50% and patients must have a life expectancy of \\>= 2 months"),
       registry("NCT00026312", "inclusion", ["unverified.renalMinCrCl"], "Creatinine clearance or radioisotope glomerular filtration rate (GFR) \\>= 70 mL/min/1.73 m\\^2 or a serum creatinine based on age/gender as follows:"),
       registry("NCT00026312", "inclusion", ["unverified.lvefMin"], "Shortening fraction of \\>= 27% by echocardiogram, or if shortening fraction abnormal, ejection fraction of \\>= 55% by gated radionuclide study or echocardiogram; note: the echocardiogram or gated radionuclide study must be performed within 4 weeks prior to enrollment"),

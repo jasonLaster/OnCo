@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { graph } from "./graph";
 import { askHarness } from "./ask-harness";
+import { regionDrugs } from "./ask-compose";
 import { analyseQuestion } from "./ask-intent";
 import { AskReasoningCard } from "@/components/AskReasoningCard";
 import { buildReasoningAskIndex, splitReasoningIndex, type ReasoningCorpus } from "./reasoning/ask-reasoning-build";
@@ -293,6 +294,24 @@ describe("it says nothing when it should say nothing", () => {
 });
 
 describe("through Ask OnCo's pipeline", () => {
+  it("removes only the withdrawn US urothelial indication for sacituzumab govitecan", async () => {
+    const h = askHarness();
+    const lookup = (id: string) => h.index.entries.find(e => e.id === id);
+    const products = (cancer: string) => regionDrugs(h.load(cancer)!, lookup, "US").map(d => d.id);
+    expect(products("urothelial")).not.toContain("sacituzumab-govitecan");
+    expect(products("tnbc")).toContain("sacituzumab-govitecan");
+
+    const uro = await h.ask("Is sacituzumab govitecan approved in the US for urothelial cancer?");
+    expect(uro.sentences.map(s => s.text)).toEqual([
+      expect.stringMatching(/FDA.*2024-11-22.*withdrew.*sacituzumab govitecan.*urothelial cancer/i),
+    ]);
+    expect(uro.readMore.some(r => r.href.endsWith("sacituzumab-govitecan-advanced-urothelial-cancer"))).toBe(true);
+    const breast = await h.ask("Is sacituzumab govitecan approved in the US for triple-negative breast cancer?");
+    expect(breast.sentences.some(s => /TNBC approved.*FDA.*sacituzumab govitecan/i.test(s.text))).toBe(true);
+    const cll = await h.ask("Is ibrutinib approved in the US for CLL?");
+    expect(cll.sentences.some(s => /ibrutinib is FDA approved.*CLL/i.test(s.text))).toBe(true);
+  });
+
   it("attaches the card beside an answer that is otherwise unchanged", async () => {
     const h = askHarness();
     const q = "T-DXd vs T-DM1 in HER2 breast cancer";

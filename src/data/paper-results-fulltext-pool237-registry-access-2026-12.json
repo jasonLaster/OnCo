@@ -1,0 +1,2548 @@
+{
+  "41521374": [
+    {
+      "id": "p237-traced",
+      "cohort": "p237-cotonou-registry",
+      "population": "Women registered with breast cancer in Cotonou, Benin, from 2014 to 2019",
+      "endpoint": "Medical record located",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 528,
+      "kind": "observed-proportion",
+      "assessment": "Retrospective registry review",
+      "groups": [
+        {
+          "group": "Women in the city registry",
+          "numerator": 277,
+          "denominator": 528
+        }
+      ]
+    },
+    {
+      "id": "p237-age",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Age at diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "Age at diagnosis ranged from 20 to 91 years, with a mean of 49.6 ± 11.9 years (Table 2)."
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "summary": {
+            "statistic": "mean",
+            "value": 49.6,
+            "spread": {
+              "type": "sd",
+              "value": 11.9
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "p237-stage-0",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Breast cancer stage 0",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, UICC",
+        "text": "Stage 0 | 3 | 1.1"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 3,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-stage-i",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Breast cancer stage I",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, UICC",
+        "text": "Stage I | 20 | 7.2"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 20,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-stage-ii",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Breast cancer stage II",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, UICC",
+        "text": "Stage II | 29 | 10.5"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 29,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-stage-iii",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Breast cancer stage III",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, UICC",
+        "text": "Stage III | 91 | 32.8"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 91,
+          "denominator": 277
+        }
+      ],
+      "sourceConflict": {
+        "location": "Results, Clinical and Therapeutic Characteristics",
+        "text": "Tumors were predominantly diagnosed at advanced stages; among the 75.1% of cases with available staging, 32.8% were classified as stage III and 23.5% as stage IV (Fig. 2).",
+        "note": "The text refers to staged cases, but Table 3 includes cases with unknown stage in the denominator. Counts here use all traced records."
+      }
+    },
+    {
+      "id": "p237-stage-iv",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Breast cancer stage IV",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, UICC",
+        "text": "Stage IV | 65 | 23.5"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 65,
+          "denominator": 277
+        }
+      ],
+      "sourceConflict": {
+        "location": "Results, Clinical and Therapeutic Characteristics",
+        "text": "Tumors were predominantly diagnosed at advanced stages; among the 75.1% of cases with available staging, 32.8% were classified as stage III and 23.5% as stage IV (Fig. 2).",
+        "note": "The text refers to staged cases, but Table 3 includes cases with unknown stage in the denominator. Counts here use all traced records."
+      }
+    },
+    {
+      "id": "p237-stage-unspecified",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Breast cancer stage missing",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, UICC",
+        "text": "Not specified | 69 | 24.9"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 69,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-t4",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "T4 primary tumour",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, TNM Classification",
+        "text": "T4 | 115 | 41.5"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 115,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-m1",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Distant metastasis recorded as M1",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, TNM Classification",
+        "text": "M1 | 66 | 23.8"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 66,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-grade-missing",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Histological grade missing",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, SBR",
+        "text": "Not specified | 128 | 46.2"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 128,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-subtype-missing",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Molecular subtype unspecified",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, Molecular subtype",
+        "text": "Not specified | 133 | 48.0"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 133,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-subtype-unclassified",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Molecular subtype unclassifiable",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, Molecular subtype",
+        "text": "Unclassifiable | 3 | 1.1"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 3,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-tested",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Tumour staining results available",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Results, Clinical and Therapeutic Characteristics",
+        "text": "Immunohistochemistry results were available for 144 patients, of whom 49 had triple-negative breast cancers and 41 had luminal A breast cancers (Table 3)."
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "Review of tumour testing",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 144,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-chemo",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Chemotherapy recorded as given",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, Chemotherapy performed",
+        "text": "Yes | 178 | 64.3"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the retrospective review",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 178,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-chemo-missing",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Chemotherapy status unspecified",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, Chemotherapy performed",
+        "text": "Not specified | 62 | 22.4"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the retrospective review",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 62,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-surgery",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Surgery recorded as given",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, Surgery",
+        "text": "Yes | 144 | 51.9"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the retrospective review",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 144,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-surgery-missing",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Surgery status unspecified",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, Surgery",
+        "text": "Not specified | 72 | 25.9"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the retrospective review",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 72,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-rt",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Radiotherapy recorded as given",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, Radiotherapy performed",
+        "text": "Yes | 32 | 115"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the retrospective review",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 32,
+          "denominator": 277
+        }
+      ],
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "Radiotherapy was administered to only 11.5% of patients",
+        "note": "The table prints 115 in the percentage column. Only the count is used here."
+      }
+    },
+    {
+      "id": "p237-rt-missing",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Radiotherapy status unspecified",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, Radiotherapy performed",
+        "text": "Not specified | 100 | 36.1"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the retrospective review",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 100,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-hormone",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Hormone therapy recorded as given",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, Hormone therapy performed",
+        "text": "Yes | 4 | 1.4"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the retrospective review",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 4,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-hormone-missing",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Hormone therapy status unspecified",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Table 3, Hormone therapy performed",
+        "text": "Not specified | 130 | 46.9"
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "nAnalysed": 277,
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the retrospective review",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "numerator": 130,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p237-os-1y",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Results, Overall Survival",
+        "text": "The 1-year overall survival rate was 57%, decreasing slightly to 54% at 2 years, then declining to 44% at 3 years, and further to 37% at 5 years."
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "percent": 57
+        }
+      ]
+    },
+    {
+      "id": "p237-os-2y",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Results, Overall Survival",
+        "text": "The 1-year overall survival rate was 57%, decreasing slightly to 54% at 2 years, then declining to 44% at 3 years, and further to 37% at 5 years."
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "percent": 54
+        }
+      ]
+    },
+    {
+      "id": "p237-os-3y",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Results, Overall Survival",
+        "text": "The 1-year overall survival rate was 57%, decreasing slightly to 54% at 2 years, then declining to 44% at 3 years, and further to 37% at 5 years."
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "percent": 44
+        }
+      ]
+    },
+    {
+      "id": "p237-os-5y",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Results, Overall Survival",
+        "text": "The 1-year overall survival rate was 57%, decreasing slightly to 54% at 2 years, then declining to 44% at 3 years, and further to 37% at 5 years."
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "percent": 37
+        }
+      ]
+    },
+    {
+      "id": "p237-os-median",
+      "cohort": "p237-cotonou-records",
+      "population": "Women with breast cancer in Cotonou, 2014 to 2019, whose records could be traced",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Results, Overall Survival",
+        "text": "The median survival time was 37 months."
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients with Breast Cancer",
+        "text": "We were able to trace the medical records of 277 out of the 528 female patients listed in the Cotonou Cancer Registry."
+      },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Women with traced records",
+          "median": 37
+        }
+      ],
+      "sourceConflict": {
+        "location": "Results, Overall Survival",
+        "text": "The 1-year overall survival rate was 57%, decreasing slightly to 54% at 2 years, then declining to 44% at 3 years, and further to 37% at 5 years.",
+        "note": "The reported median falls after the point when the survival estimate was already below half. The paper does not explain this discrepancy."
+      }
+    },
+    {
+      "id": "p237-tnbc",
+      "cohort": "p237-cotonou-ihc",
+      "population": "Women in the Cotonou registry review with tumour staining results available",
+      "endpoint": "Triple-negative breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Results, Clinical and Therapeutic Characteristics",
+        "text": "Immunohistochemistry results were available for 144 patients, of whom 49 had triple-negative breast cancers and 41 had luminal A breast cancers (Table 3)."
+      },
+      "nAnalysed": 144,
+      "kind": "observed-proportion",
+      "assessment": "Review of tumour staining results",
+      "groups": [
+        {
+          "group": "Women with staining results",
+          "numerator": 49,
+          "denominator": 144
+        }
+      ]
+    },
+    {
+      "id": "p237-luminal-a",
+      "cohort": "p237-cotonou-ihc",
+      "population": "Women in the Cotonou registry review with tumour staining results available",
+      "endpoint": "Luminal A breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/",
+        "location": "Results, Clinical and Therapeutic Characteristics",
+        "text": "Immunohistochemistry results were available for 144 patients, of whom 49 had triple-negative breast cancers and 41 had luminal A breast cancers (Table 3)."
+      },
+      "nAnalysed": 144,
+      "kind": "observed-proportion",
+      "assessment": "Review of tumour staining results",
+      "groups": [
+        {
+          "group": "Women with staining results",
+          "numerator": 41,
+          "denominator": 144
+        }
+      ]
+    }
+  ],
+  "41467612": [
+    {
+      "id": "p237-included",
+      "cohort": "p237-survey-registers",
+      "population": "Patients registered with one of the six study cancers in the participating African registries in 2018 or 2019",
+      "endpoint": "Questionnaire included among registered cases",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Methods, Data collection",
+        "text": "In total, 5955 patients with one of the respective cancer types were registered during the study timeframe, of which 553 questionnaires were included in this study (Data S1A,B)."
+      },
+      "nAnalysed": 5955,
+      "kind": "observed-proportion",
+      "assessment": "Inclusion in the telephone survey after sampling and replacement, not a response rate",
+      "groups": [
+        {
+          "group": "Registered patients",
+          "numerator": 553,
+          "denominator": 5955
+        }
+      ]
+    },
+    {
+      "id": "p237-registry-brazzaville",
+      "cohort": "p237-registry-brazzaville",
+      "population": "Brazzaville registry cases for the selected cancers and diagnosis periods in Supplement B",
+      "endpoint": "Interviews included among cases registered at this site",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement B, IJC-158-2684-s001.pdf, PDF page 3, Brazzaville",
+        "text": "Rep. of the Brazzaville 0.57 (low) 0.00 2019 11 (186) 11 (101) 13 (43) 10 (130) 0 (3) 12 (26) 57 (489)"
+      },
+      "context": {
+        "location": "Methods, Data collection",
+        "text": "In total, 5955 patients with one of the respective cancer types were registered during the study timeframe, of which 553 questionnaires were included in this study (Data S1A,B)."
+      },
+      "nAnalysed": 489,
+      "kind": "observed-proportion",
+      "assessment": "Inclusion in the telephone survey after sampling and replacement, not a response rate",
+      "groups": [
+        {
+          "group": "Brazzaville registry",
+          "numerator": 57,
+          "denominator": 489
+        }
+      ]
+    },
+    {
+      "id": "p237-registry-addis-ababa",
+      "cohort": "p237-registry-addis-ababa",
+      "population": "Addis Ababa registry cases for the selected cancers and diagnosis periods in Supplement B",
+      "endpoint": "Interviews included among cases registered at this site",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement B, IJC-158-2684-s001.pdf, PDF page 3, Addis Ababa",
+        "text": "Ethiopia Addis 0.50 (low) 0.01 2019 10 (501) 10 (186) 10 (206) 10 (72) 0 (5) 9 (36) 49 (1006)"
+      },
+      "context": {
+        "location": "Methods, Data collection",
+        "text": "In total, 5955 patients with one of the respective cancer types were registered during the study timeframe, of which 553 questionnaires were included in this study (Data S1A,B)."
+      },
+      "nAnalysed": 1006,
+      "kind": "observed-proportion",
+      "assessment": "Inclusion in the telephone survey after sampling and replacement, not a response rate",
+      "groups": [
+        {
+          "group": "Addis Ababa registry",
+          "numerator": 49,
+          "denominator": 1006
+        }
+      ]
+    },
+    {
+      "id": "p237-registry-libreville",
+      "cohort": "p237-registry-libreville",
+      "population": "Libreville registry cases for the selected cancers and diagnosis periods in Supplement B",
+      "endpoint": "Interviews included among cases registered at this site",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement B, IJC-158-2684-s001.pdf, PDF page 3, Libreville",
+        "text": "Gabon Libreville 0.71 (high) 1.13 2019; NHL + 12 (143) 11 (84) 13 (40) 10 (45) 9 (13) 9 (12) 64 (337)"
+      },
+      "context": {
+        "location": "Methods, Data collection",
+        "text": "In total, 5955 patients with one of the respective cancer types were registered during the study timeframe, of which 553 questionnaires were included in this study (Data S1A,B)."
+      },
+      "nAnalysed": 337,
+      "kind": "observed-proportion",
+      "assessment": "Inclusion in the telephone survey after sampling and replacement, not a response rate",
+      "groups": [
+        {
+          "group": "Libreville registry",
+          "numerator": 64,
+          "denominator": 337
+        }
+      ]
+    },
+    {
+      "id": "p237-registry-eldoret",
+      "cohort": "p237-registry-eldoret",
+      "population": "Eldoret registry cases for the selected cancers and diagnosis periods in Supplement B",
+      "endpoint": "Interviews included among cases registered at this site",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement B, IJC-158-2684-s001.pdf, PDF page 3, Eldoret",
+        "text": "Kenya Eldoret 0.60 0.25 2018-2019 8 (43) 10 (33) 5 (19) 13 (40) 8 (16) 7 (25) 51 (176)"
+      },
+      "context": {
+        "location": "Methods, Data collection",
+        "text": "In total, 5955 patients with one of the respective cancer types were registered during the study timeframe, of which 553 questionnaires were included in this study (Data S1A,B)."
+      },
+      "nAnalysed": 176,
+      "kind": "observed-proportion",
+      "assessment": "Inclusion in the telephone survey after sampling and replacement, not a response rate",
+      "groups": [
+        {
+          "group": "Eldoret registry",
+          "numerator": 51,
+          "denominator": 176
+        }
+      ]
+    },
+    {
+      "id": "p237-registry-bamako",
+      "cohort": "p237-registry-bamako",
+      "population": "Bamako registry cases for the selected cancers and diagnosis periods in Supplement B",
+      "endpoint": "Interviews included among cases registered at this site",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement B, IJC-158-2684-s001.pdf, PDF page 3, Bamako",
+        "text": "Mali Bamako 0.43 (low) 0.07 2018-2019 11 (641) 10 (631) 9 (228) 10 (142) 0 (6) 10 (81) 50 (1729)"
+      },
+      "context": {
+        "location": "Methods, Data collection",
+        "text": "In total, 5955 patients with one of the respective cancer types were registered during the study timeframe, of which 553 questionnaires were included in this study (Data S1A,B)."
+      },
+      "nAnalysed": 1729,
+      "kind": "observed-proportion",
+      "assessment": "Inclusion in the telephone survey after sampling and replacement, not a response rate",
+      "groups": [
+        {
+          "group": "Bamako registry",
+          "numerator": 50,
+          "denominator": 1729
+        }
+      ]
+    },
+    {
+      "id": "p237-registry-calabar",
+      "cohort": "p237-registry-calabar",
+      "population": "Calabar registry cases for the selected cancers and diagnosis periods in Supplement B",
+      "endpoint": "Interviews included among cases registered at this site",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement B, IJC-158-2684-s001.pdf, PDF page 3, Calabar",
+        "text": "Nigeria Calabar 0.51 (low) 0.08 2019; 10 (169) 9 (51) 0 (24) 3 (81) 0 (6) 0 (14) 22 (345)"
+      },
+      "context": {
+        "location": "Methods, Data collection",
+        "text": "In total, 5955 patients with one of the respective cancer types were registered during the study timeframe, of which 553 questionnaires were included in this study (Data S1A,B)."
+      },
+      "nAnalysed": 345,
+      "kind": "observed-proportion",
+      "assessment": "Inclusion in the telephone survey after sampling and replacement, not a response rate",
+      "groups": [
+        {
+          "group": "Calabar registry",
+          "numerator": 22,
+          "denominator": 345
+        }
+      ]
+    },
+    {
+      "id": "p237-registry-ekiti",
+      "cohort": "p237-registry-ekiti",
+      "population": "Ekiti registry cases for the selected cancers and diagnosis periods in Supplement B",
+      "endpoint": "Interviews included among cases registered at this site",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement B, IJC-158-2684-s001.pdf, PDF page 3, Ekiti",
+        "text": "Nigeria Ekiti 0.51 (low) 0.08 2018-2019 15 (172) 15 (29) 14 (40) 16 (167) 0 (0) 0 (0) 60 (408)"
+      },
+      "context": {
+        "location": "Methods, Data collection",
+        "text": "In total, 5955 patients with one of the respective cancer types were registered during the study timeframe, of which 553 questionnaires were included in this study (Data S1A,B)."
+      },
+      "nAnalysed": 408,
+      "kind": "observed-proportion",
+      "assessment": "Inclusion in the telephone survey after sampling and replacement, not a response rate",
+      "groups": [
+        {
+          "group": "Ekiti registry",
+          "numerator": 60,
+          "denominator": 408
+        }
+      ]
+    },
+    {
+      "id": "p237-registry-mbeya",
+      "cohort": "p237-registry-mbeya",
+      "population": "Mbeya registry cases for the selected cancers and diagnosis periods in Supplement B",
+      "endpoint": "Interviews included among cases registered at this site",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement B, IJC-158-2684-s001.pdf, PDF page 3, Mbeya",
+        "text": "Tanzania Mbeya 0.55 (low) 0.16 2019; 10 (30) 12 (109) 6 (17) 6 (17) 10 (24) 6 (12) 50 (209)"
+      },
+      "context": {
+        "location": "Methods, Data collection",
+        "text": "In total, 5955 patients with one of the respective cancer types were registered during the study timeframe, of which 553 questionnaires were included in this study (Data S1A,B)."
+      },
+      "nAnalysed": 209,
+      "kind": "observed-proportion",
+      "assessment": "Inclusion in the telephone survey after sampling and replacement, not a response rate",
+      "groups": [
+        {
+          "group": "Mbeya registry",
+          "numerator": 50,
+          "denominator": 209
+        }
+      ]
+    },
+    {
+      "id": "p237-registry-kilimanjaro",
+      "cohort": "p237-registry-kilimanjaro",
+      "population": "Kilimanjaro registry cases for the selected cancers and diagnosis periods in Supplement B",
+      "endpoint": "Interviews included among cases registered at this site",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement B, IJC-158-2684-s001.pdf, PDF page 3, Kilimanjaro",
+        "text": "Tanzania Kilimanjaro 0.55 (low) 0.16 2019 9 (94) 10 (131) 9 (41) 10 (172) 0 (10) 10 (20) 49 (468)"
+      },
+      "context": {
+        "location": "Methods, Data collection",
+        "text": "In total, 5955 patients with one of the respective cancer types were registered during the study timeframe, of which 553 questionnaires were included in this study (Data S1A,B)."
+      },
+      "nAnalysed": 468,
+      "kind": "observed-proportion",
+      "assessment": "Inclusion in the telephone survey after sampling and replacement, not a response rate",
+      "groups": [
+        {
+          "group": "Kilimanjaro registry",
+          "numerator": 49,
+          "denominator": 468
+        }
+      ]
+    },
+    {
+      "id": "p237-registry-kampala",
+      "cohort": "p237-registry-kampala",
+      "population": "Kampala registry cases for the selected cancers and diagnosis periods in Supplement B",
+      "endpoint": "Interviews included among cases registered at this site",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement B, IJC-158-2684-s001.pdf, PDF page 3, Kampala",
+        "text": "Uganda Kampala 0.53 (low) 0.03 2019 10 (67) 10 (125) 10 (31) 10 (62) 10 (59) 10 (13) 60 (357)"
+      },
+      "context": {
+        "location": "Methods, Data collection",
+        "text": "In total, 5955 patients with one of the respective cancer types were registered during the study timeframe, of which 553 questionnaires were included in this study (Data S1A,B)."
+      },
+      "nAnalysed": 357,
+      "kind": "observed-proportion",
+      "assessment": "Inclusion in the telephone survey after sampling and replacement, not a response rate",
+      "groups": [
+        {
+          "group": "Kampala registry",
+          "numerator": 60,
+          "denominator": 357
+        }
+      ]
+    },
+    {
+      "id": "p237-registry-harare",
+      "cohort": "p237-registry-harare",
+      "population": "Harare registry cases for the selected cancers and diagnosis periods in Supplement B",
+      "endpoint": "Interviews included among cases registered at this site",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement B, IJC-158-2684-s001.pdf, PDF page 3, Harare",
+        "text": "Zimbabwe Harare 0.60 0.38 2018-2019; 10 (95) 10 (155) 0 (NA) 10 (138) 12 (43) 0 (NA) 42 (431)"
+      },
+      "context": {
+        "location": "Methods, Data collection",
+        "text": "In total, 5955 patients with one of the respective cancer types were registered during the study timeframe, of which 553 questionnaires were included in this study (Data S1A,B)."
+      },
+      "nAnalysed": 431,
+      "kind": "observed-proportion",
+      "assessment": "Inclusion in the telephone survey after sampling and replacement, not a response rate",
+      "groups": [
+        {
+          "group": "Harare registry",
+          "numerator": 42,
+          "denominator": 431
+        }
+      ]
+    },
+    {
+      "id": "p237-respondent-caregiver",
+      "cohort": "p237-survey",
+      "population": "Patient and caregiver interviews from eleven registries in nine African countries",
+      "endpoint": "Interview answered by the caregiver",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Results, Patient characteristics",
+        "text": "We included 553 interviews. Approximately half of the interviews were conducted with caretakers (54.8%, n = 303), while the remainder were conducted with the patients themselves (45.2%, n = 250)."
+      },
+      "nAnalysed": 553,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "All interviews",
+          "numerator": 303,
+          "denominator": 553
+        }
+      ]
+    },
+    {
+      "id": "p237-respondent-patient",
+      "cohort": "p237-survey",
+      "population": "Patient and caregiver interviews from eleven registries in nine African countries",
+      "endpoint": "Interview answered by the patient",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Results, Patient characteristics",
+        "text": "We included 553 interviews. Approximately half of the interviews were conducted with caretakers (54.8%, n = 303), while the remainder were conducted with the patients themselves (45.2%, n = 250)."
+      },
+      "nAnalysed": 553,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "All interviews",
+          "numerator": 250,
+          "denominator": 553
+        }
+      ]
+    },
+    {
+      "id": "p237-dead",
+      "cohort": "p237-survey",
+      "population": "Patient and caregiver interviews from eleven registries in nine African countries",
+      "endpoint": "Patient had died by the survey",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 2, Patient characteristics",
+        "text": "Dead | 211 (38.2)"
+      },
+      "context": {
+        "location": "Table 2, Patient characteristics",
+        "text": "Characteristics | All n = 553 (%) | Breast n = 116 (%) | Cervix n = 118 (%) | CRC n = 89 (%) | Prostate n = 108 (%) | Kaposi n = 49 (%) | NHL n = 73 (%)"
+      },
+      "nAnalysed": 553,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "All interviews",
+          "numerator": 211,
+          "denominator": 553
+        }
+      ]
+    },
+    {
+      "id": "p237-education",
+      "cohort": "p237-survey",
+      "population": "Patient and caregiver interviews from eleven registries in nine African countries",
+      "endpoint": "Education question unanswered",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 2, Patient characteristics",
+        "text": "NA | 2 (0.4)"
+      },
+      "context": {
+        "location": "Table 2, Patient characteristics",
+        "text": "Characteristics | All n = 553 (%) | Breast n = 116 (%) | Cervix n = 118 (%) | CRC n = 89 (%) | Prostate n = 108 (%) | Kaposi n = 49 (%) | NHL n = 73 (%)"
+      },
+      "nAnalysed": 553,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "All interviews",
+          "numerator": 2,
+          "denominator": 553
+        }
+      ]
+    },
+    {
+      "id": "p237-wealth",
+      "cohort": "p237-survey",
+      "population": "Patient and caregiver interviews from eleven registries in nine African countries",
+      "endpoint": "Perceived wealth question unanswered",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 2, Patient characteristics",
+        "text": "NA | 40 (7.2)"
+      },
+      "context": {
+        "location": "Table 2, Patient characteristics",
+        "text": "Characteristics | All n = 553 (%) | Breast n = 116 (%) | Cervix n = 118 (%) | CRC n = 89 (%) | Prostate n = 108 (%) | Kaposi n = 49 (%) | NHL n = 73 (%)"
+      },
+      "nAnalysed": 553,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "All interviews",
+          "numerator": 40,
+          "denominator": 553
+        }
+      ]
+    },
+    {
+      "id": "p237-recommendation",
+      "cohort": "p237-survey",
+      "population": "Patient and caregiver interviews from eleven registries in nine African countries",
+      "endpoint": "Chemotherapy recommendation reported",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Results, Patient characteristics",
+        "text": "Chemotherapy was recommended for 71.8% (n = 399) of patients, and 58.6% (n = 326) received the treatment. Consequently, 13.2% (n = 73) were recommended chemotherapy but did not receive it."
+      },
+      "context": {
+        "location": "Table 2, Patient characteristics",
+        "text": "Characteristics | All n = 553 (%) | Breast n = 116 (%) | Cervix n = 118 (%) | CRC n = 89 (%) | Prostate n = 108 (%) | Kaposi n = 49 (%) | NHL n = 73 (%)"
+      },
+      "nAnalysed": 553,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "All interviews",
+          "numerator": 399,
+          "denominator": 553
+        }
+      ],
+      "sourceConflict": {
+        "location": "Table 2, Patient characteristics",
+        "text": "Characteristics | All n = 553 (%) | Breast n = 116 (%) | Cervix n = 118 (%) | CRC n = 89 (%) | Prostate n = 108 (%) | Kaposi n = 49 (%) | NHL n = 73 (%)",
+        "note": "The printed percentage does not agree with the reported count and interview total. This result uses the counts."
+      }
+    },
+    {
+      "id": "p237-survey-received",
+      "cohort": "p237-survey",
+      "population": "Patient and caregiver interviews from eleven registries in nine African countries",
+      "endpoint": "Reported receipt of chemotherapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 2, Chemotherapy: treatment status",
+        "text": "Received | 326 (58.6) | 83 (71.6) | 59 (50.0) | 63 (70.8) | 34 (31.5) | 35 (32.4) | 52 (71.2)"
+      },
+      "context": {
+        "location": "Table 2, Patient characteristics",
+        "text": "Characteristics | All n = 553 (%) | Breast n = 116 (%) | Cervix n = 118 (%) | CRC n = 89 (%) | Prostate n = 108 (%) | Kaposi n = 49 (%) | NHL n = 73 (%)"
+      },
+      "nAnalysed": 553,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "All interviews",
+          "numerator": 326,
+          "denominator": 553
+        }
+      ],
+      "sourceConflict": {
+        "location": "Results, Patient characteristics",
+        "text": "Chemotherapy was recommended for 71.8% (n = 399) of patients, and 58.6% (n = 326) received the treatment. Consequently, 13.2% (n = 73) were recommended chemotherapy but did not receive it.",
+        "note": "The printed receipt percentage does not agree with the interview total. The counts are consistent across the treatment status categories."
+      }
+    },
+    {
+      "id": "p237-cancer-received",
+      "cohort": "p237-survey",
+      "population": "Patient and caregiver interviews from eleven registries in nine African countries",
+      "endpoint": "Reported receipt of chemotherapy by cancer type",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 2, Chemotherapy: treatment status",
+        "text": "Received | 326 (58.6) | 83 (71.6) | 59 (50.0) | 63 (70.8) | 34 (31.5) | 35 (32.4) | 52 (71.2)"
+      },
+      "context": {
+        "location": "Table 2, Patient characteristics",
+        "text": "Characteristics | All n = 553 (%) | Breast n = 116 (%) | Cervix n = 118 (%) | CRC n = 89 (%) | Prostate n = 108 (%) | Kaposi n = 49 (%) | NHL n = 73 (%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Breast",
+          "numerator": 83,
+          "denominator": 116
+        },
+        {
+          "group": "Cervical",
+          "numerator": 59,
+          "denominator": 118
+        },
+        {
+          "group": "Colorectal",
+          "numerator": 63,
+          "denominator": 89
+        },
+        {
+          "group": "Prostate",
+          "numerator": 34,
+          "denominator": 108
+        },
+        {
+          "group": "Kaposi sarcoma",
+          "numerator": 35,
+          "denominator": 49
+        },
+        {
+          "group": "Non-Hodgkin lymphoma",
+          "numerator": 52,
+          "denominator": 73
+        }
+      ]
+    },
+    {
+      "id": "p237-survey-unmet",
+      "cohort": "p237-survey",
+      "population": "Patient and caregiver interviews from eleven registries in nine African countries",
+      "endpoint": "Chemotherapy reported as recommended but not received",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 2, Chemotherapy: treatment status",
+        "text": "Recommended but not received | 73 (13.2) | 17 (14.7) | 25 (21.2) | 14 (15.7) | 6 (5.6) | 2 (1.9) | 9 (12.3)"
+      },
+      "context": {
+        "location": "Table 2, Patient characteristics",
+        "text": "Characteristics | All n = 553 (%) | Breast n = 116 (%) | Cervix n = 118 (%) | CRC n = 89 (%) | Prostate n = 108 (%) | Kaposi n = 49 (%) | NHL n = 73 (%)"
+      },
+      "nAnalysed": 553,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "All interviews",
+          "numerator": 73,
+          "denominator": 553
+        }
+      ]
+    },
+    {
+      "id": "p237-cancer-unmet",
+      "cohort": "p237-survey",
+      "population": "Patient and caregiver interviews from eleven registries in nine African countries",
+      "endpoint": "Chemotherapy reported as recommended but not received by cancer type",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 2, Chemotherapy: treatment status",
+        "text": "Recommended but not received | 73 (13.2) | 17 (14.7) | 25 (21.2) | 14 (15.7) | 6 (5.6) | 2 (1.9) | 9 (12.3)"
+      },
+      "context": {
+        "location": "Table 2, Patient characteristics",
+        "text": "Characteristics | All n = 553 (%) | Breast n = 116 (%) | Cervix n = 118 (%) | CRC n = 89 (%) | Prostate n = 108 (%) | Kaposi n = 49 (%) | NHL n = 73 (%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Breast",
+          "numerator": 17,
+          "denominator": 116
+        },
+        {
+          "group": "Cervical",
+          "numerator": 25,
+          "denominator": 118
+        },
+        {
+          "group": "Colorectal",
+          "numerator": 14,
+          "denominator": 89
+        },
+        {
+          "group": "Prostate",
+          "numerator": 6,
+          "denominator": 108
+        },
+        {
+          "group": "Kaposi sarcoma",
+          "numerator": 2,
+          "denominator": 49
+        },
+        {
+          "group": "Non-Hodgkin lymphoma",
+          "numerator": 9,
+          "denominator": 73
+        }
+      ]
+    },
+    {
+      "id": "p237-survey-not-recommended",
+      "cohort": "p237-survey",
+      "population": "Patient and caregiver interviews from eleven registries in nine African countries",
+      "endpoint": "No chemotherapy recommendation reported",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 2, Chemotherapy: treatment status",
+        "text": "Not Recommended | 154 (27.8) | 16 (13.8) | 34 (28.8) | 12 (13.5) | 68 (63.0) | 12 (11.1) | 12 (16.4)"
+      },
+      "context": {
+        "location": "Table 2, Patient characteristics",
+        "text": "Characteristics | All n = 553 (%) | Breast n = 116 (%) | Cervix n = 118 (%) | CRC n = 89 (%) | Prostate n = 108 (%) | Kaposi n = 49 (%) | NHL n = 73 (%)"
+      },
+      "nAnalysed": 553,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "All interviews",
+          "numerator": 154,
+          "denominator": 553
+        }
+      ]
+    },
+    {
+      "id": "p237-cancer-not-recommended",
+      "cohort": "p237-survey",
+      "population": "Patient and caregiver interviews from eleven registries in nine African countries",
+      "endpoint": "No chemotherapy recommendation reported by cancer type",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 2, Chemotherapy: treatment status",
+        "text": "Not Recommended | 154 (27.8) | 16 (13.8) | 34 (28.8) | 12 (13.5) | 68 (63.0) | 12 (11.1) | 12 (16.4)"
+      },
+      "context": {
+        "location": "Table 2, Patient characteristics",
+        "text": "Characteristics | All n = 553 (%) | Breast n = 116 (%) | Cervix n = 118 (%) | CRC n = 89 (%) | Prostate n = 108 (%) | Kaposi n = 49 (%) | NHL n = 73 (%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Breast",
+          "numerator": 16,
+          "denominator": 116
+        },
+        {
+          "group": "Cervical",
+          "numerator": 34,
+          "denominator": 118
+        },
+        {
+          "group": "Colorectal",
+          "numerator": 12,
+          "denominator": 89
+        },
+        {
+          "group": "Prostate",
+          "numerator": 68,
+          "denominator": 108
+        },
+        {
+          "group": "Kaposi sarcoma",
+          "numerator": 12,
+          "denominator": 49
+        },
+        {
+          "group": "Non-Hodgkin lymphoma",
+          "numerator": 12,
+          "denominator": 73
+        }
+      ]
+    },
+    {
+      "id": "p237-severe-fear",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Fear rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Fear",
+        "text": "Fear | Severe | 197 (35.8) | 56 (36.8) | 30 (41.1) | 111 (34.0)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "nAnalysed": 551,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Interviews in Table 4",
+          "numerator": 197,
+          "denominator": 551
+        }
+      ]
+    },
+    {
+      "id": "p237-status-fear",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Fear rated as a severe problem by reported chemotherapy status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Fear",
+        "text": "Fear | Severe | 197 (35.8) | 56 (36.8) | 30 (41.1) | 111 (34.0)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Not recommended",
+          "numerator": 56,
+          "denominator": 152
+        },
+        {
+          "group": "Recommended but not received",
+          "numerator": 30,
+          "denominator": 73
+        },
+        {
+          "group": "Received",
+          "numerator": 111,
+          "denominator": 326
+        }
+      ]
+    },
+    {
+      "id": "p237-severe-cost",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Cost of treatment rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Cost of treatment",
+        "text": "Cost of treatment | Severe | 185 (33.6) | 67 (44.1) | 36 (49.3) | 82 (25.2)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "nAnalysed": 551,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Interviews in Table 4",
+          "numerator": 185,
+          "denominator": 551
+        }
+      ]
+    },
+    {
+      "id": "p237-status-cost",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Cost of treatment rated as a severe problem by reported chemotherapy status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Cost of treatment",
+        "text": "Cost of treatment | Severe | 185 (33.6) | 67 (44.1) | 36 (49.3) | 82 (25.2)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Not recommended",
+          "numerator": 67,
+          "denominator": 152
+        },
+        {
+          "group": "Recommended but not received",
+          "numerator": 36,
+          "denominator": 73
+        },
+        {
+          "group": "Received",
+          "numerator": 82,
+          "denominator": 326
+        }
+      ]
+    },
+    {
+      "id": "p237-severe-transport-cost",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Cost of transport rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Cost of transport",
+        "text": "Cost of transport | Severe | 111 (20.1) | 59 (38.8) | 13 (17.8) | 39 (12.0)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "nAnalysed": 551,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Interviews in Table 4",
+          "numerator": 111,
+          "denominator": 551
+        }
+      ]
+    },
+    {
+      "id": "p237-status-transport-cost",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Cost of transport rated as a severe problem by reported chemotherapy status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Cost of transport",
+        "text": "Cost of transport | Severe | 111 (20.1) | 59 (38.8) | 13 (17.8) | 39 (12.0)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Not recommended",
+          "numerator": 59,
+          "denominator": 152
+        },
+        {
+          "group": "Recommended but not received",
+          "numerator": 13,
+          "denominator": 73
+        },
+        {
+          "group": "Received",
+          "numerator": 39,
+          "denominator": 326
+        }
+      ]
+    },
+    {
+      "id": "p237-severe-away-cost",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Cost of absence from home rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Cost of absence from home",
+        "text": "Cost of absence from home | Severe | 107 (19.4) | 60 (39.5) | 11 (15.1) | 36 (11.0)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "nAnalysed": 551,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Interviews in Table 4",
+          "numerator": 107,
+          "denominator": 551
+        }
+      ]
+    },
+    {
+      "id": "p237-status-away-cost",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Cost of absence from home rated as a severe problem by reported chemotherapy status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Cost of absence from home",
+        "text": "Cost of absence from home | Severe | 107 (19.4) | 60 (39.5) | 11 (15.1) | 36 (11.0)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Not recommended",
+          "numerator": 60,
+          "denominator": 152
+        },
+        {
+          "group": "Recommended but not received",
+          "numerator": 11,
+          "denominator": 73
+        },
+        {
+          "group": "Received",
+          "numerator": 36,
+          "denominator": 326
+        }
+      ]
+    },
+    {
+      "id": "p237-severe-knowledge",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Lack of information rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Knowledge/awareness",
+        "text": "Knowledge/awareness | Severe | 124 (22.5) | 71 (46.7) | 12 (16.4) | 41 (12.6)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "nAnalysed": 551,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Interviews in Table 4",
+          "numerator": 124,
+          "denominator": 551
+        }
+      ]
+    },
+    {
+      "id": "p237-status-knowledge",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Lack of information rated as a severe problem by reported chemotherapy status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Knowledge/awareness",
+        "text": "Knowledge/awareness | Severe | 124 (22.5) | 71 (46.7) | 12 (16.4) | 41 (12.6)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Not recommended",
+          "numerator": 71,
+          "denominator": 152
+        },
+        {
+          "group": "Recommended but not received",
+          "numerator": 12,
+          "denominator": 73
+        },
+        {
+          "group": "Received",
+          "numerator": 41,
+          "denominator": 326
+        }
+      ]
+    },
+    {
+      "id": "p237-severe-transport",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Availability of transport rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Availability of transport",
+        "text": "Availability of transport | Severe | 64 (11.6) | 45 (29.6) | 9 (12.3) | 10 (3.1)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "nAnalysed": 551,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Interviews in Table 4",
+          "numerator": 64,
+          "denominator": 551
+        }
+      ]
+    },
+    {
+      "id": "p237-status-transport",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Availability of transport rated as a severe problem by reported chemotherapy status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Availability of transport",
+        "text": "Availability of transport | Severe | 64 (11.6) | 45 (29.6) | 9 (12.3) | 10 (3.1)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Not recommended",
+          "numerator": 45,
+          "denominator": 152
+        },
+        {
+          "group": "Recommended but not received",
+          "numerator": 9,
+          "denominator": 73
+        },
+        {
+          "group": "Received",
+          "numerator": 10,
+          "denominator": 326
+        }
+      ]
+    },
+    {
+      "id": "p237-severe-leaving",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Leaving home for treatment rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Leaving home for treatment",
+        "text": "Leaving home for treatment | Severe | 90 (16.3) | 49 (32.2) | 10 (13.7) | 31 (9.5)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "nAnalysed": 551,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Interviews in Table 4",
+          "numerator": 90,
+          "denominator": 551
+        }
+      ]
+    },
+    {
+      "id": "p237-status-leaving",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Leaving home for treatment rated as a severe problem by reported chemotherapy status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Leaving home for treatment",
+        "text": "Leaving home for treatment | Severe | 90 (16.3) | 49 (32.2) | 10 (13.7) | 31 (9.5)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Not recommended",
+          "numerator": 49,
+          "denominator": 152
+        },
+        {
+          "group": "Recommended but not received",
+          "numerator": 10,
+          "denominator": 73
+        },
+        {
+          "group": "Received",
+          "numerator": 31,
+          "denominator": 326
+        }
+      ]
+    },
+    {
+      "id": "p237-severe-waiting",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Waiting time rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Waiting time",
+        "text": "Waiting time | Severe | 83 (15.1) | 64 (42.1) | 11 (15.1) | 8 (2.5)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "nAnalysed": 551,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Interviews in Table 4",
+          "numerator": 83,
+          "denominator": 551
+        }
+      ]
+    },
+    {
+      "id": "p237-status-waiting",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Waiting time rated as a severe problem by reported chemotherapy status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Waiting time",
+        "text": "Waiting time | Severe | 83 (15.1) | 64 (42.1) | 11 (15.1) | 8 (2.5)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Not recommended",
+          "numerator": 64,
+          "denominator": 152
+        },
+        {
+          "group": "Recommended but not received",
+          "numerator": 11,
+          "denominator": 73
+        },
+        {
+          "group": "Received",
+          "numerator": 8,
+          "denominator": 326
+        }
+      ]
+    },
+    {
+      "id": "p237-severe-trust",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Trust in health workers rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Trust in health workers",
+        "text": "Trust in health workers | Severe | 96 (17.4) | 55 (36.2) | 13 (17.8) | 28 (8.6)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "nAnalysed": 551,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Interviews in Table 4",
+          "numerator": 96,
+          "denominator": 551
+        }
+      ]
+    },
+    {
+      "id": "p237-status-trust",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Trust in health workers rated as a severe problem by reported chemotherapy status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Trust in health workers",
+        "text": "Trust in health workers | Severe | 96 (17.4) | 55 (36.2) | 13 (17.8) | 28 (8.6)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Not recommended",
+          "numerator": 55,
+          "denominator": 152
+        },
+        {
+          "group": "Recommended but not received",
+          "numerator": 13,
+          "denominator": 73
+        },
+        {
+          "group": "Received",
+          "numerator": 28,
+          "denominator": 326
+        }
+      ]
+    },
+    {
+      "id": "p237-severe-facility",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Availability of chemotherapy facility rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Availability of chemotherapy facility",
+        "text": "Availability of chemotherapy facility | Severe | 83 (15.1) | 49 (32.2) | 13 (17.8) | 21 (6.5)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Respondents to this item",
+          "percent": 15.1
+        }
+      ]
+    },
+    {
+      "id": "p237-severe-alternative",
+      "cohort": "p237-access-items",
+      "population": "Interviews in the chemotherapy barrier table, including people who reported no recommendation",
+      "endpoint": "Use of alternative medicine rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 4, Use of alternative medicine",
+        "text": "Use of alternative medicine | Severe | 118 (21.7) | 43 (28.7) | 19 (26.0) | 56 (17.4)"
+      },
+      "context": {
+        "location": "Table 4, treatment status",
+        "text": "Total (n = 551) | Not recommended (n = 152; 27.6%) | Recommended but not received (n = 73; 13.2%) | Received (n = 326; 59.2%)"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Respondents to this item",
+          "percent": 21.7
+        }
+      ]
+    },
+    {
+      "id": "p237-brazzaville-c1",
+      "cohort": "p237-brazzaville-c1",
+      "population": "Brazzaville registry, all respondents in the chemotherapy survey",
+      "endpoint": "Treatment cost rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement C1, IJC-158-2684-s001.pdf, PDF page 4, Brazzaville, Treatment cost",
+        "text": "Very 185 33,6% 53 93,0% 13 26,5% 1 1,6% 21 41,2% 8 16,0% 39 48,8% 32 32,7% 2 3,3% 16 38,1%"
+      },
+      "context": {
+        "location": "Supplement C1, IJC-158-2684-s001.pdf, PDF page 4, Brazzaville column heading",
+        "text": "n (n=57)%"
+      },
+      "nAnalysed": 57,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Brazzaville interviews",
+          "numerator": 53,
+          "denominator": 57
+        }
+      ],
+      "sourceConflict": {
+        "location": "Results, Barriers to receiving chemotherapy by country",
+        "text": "In the Republic of Congo, all patients rated the cost of treatment as severely problematic.",
+        "note": "Supplement C1 shows some respondents rated cost unproblematic. The count comes from the supplement."
+      }
+    },
+    {
+      "id": "p237-libreville-c1",
+      "cohort": "p237-libreville-c1",
+      "population": "Libreville registry, all respondents in the chemotherapy survey",
+      "endpoint": "Fear of treatment rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement C1, IJC-158-2684-s001.pdf, PDF page 4, Libreville, Fear of treatment",
+        "text": "Very 197 35,8% 21 36,8% 8 16,3% 53 82,8% 26 51,0% 15 30,0% 47 58,8% 8 8,2% 13 21,7% 6 14,3%"
+      },
+      "context": {
+        "location": "Supplement C1, IJC-158-2684-s001.pdf, PDF page 4, Libreville column heading",
+        "text": "n (n=64)%"
+      },
+      "nAnalysed": 64,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Libreville interviews",
+          "numerator": 53,
+          "denominator": 64
+        }
+      ]
+    },
+    {
+      "id": "p237-brazzaville-c2",
+      "cohort": "p237-brazzaville-c2",
+      "population": "Brazzaville registry, respondents reporting a recommendation in the chemotherapy survey",
+      "endpoint": "Treatment cost rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement C2, IJC-158-2684-s001.pdf, PDF page 5, Brazzaville, Treatment cost",
+        "text": "Cost of Very problematic 118 29,6% 45 93,8% 10 34,5% 1 2,8% 12 30,8% 2 5,1% 37 56,9% 9 14,3% 1 1,9% 1 3,8%"
+      },
+      "context": {
+        "location": "Supplement C2, IJC-158-2684-s001.pdf, PDF page 5, Brazzaville column heading",
+        "text": "n (n=48)"
+      },
+      "nAnalysed": 48,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Brazzaville interviews",
+          "numerator": 45,
+          "denominator": 48
+        }
+      ]
+    },
+    {
+      "id": "p237-libreville-c2",
+      "cohort": "p237-libreville-c2",
+      "population": "Libreville registry, respondents reporting a recommendation in the chemotherapy survey",
+      "endpoint": "Fear of treatment rated as a severe problem",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Supplement C2, IJC-158-2684-s001.pdf, PDF page 5, Libreville, Fear of treatment",
+        "text": "Fear Very problematic 141 35,3% 18 37,5% 7 24,1% 29 80,6% 16 41,0% 14 35,9% 33 50,8% 8 12,7% 11 20,4% 5 19,2%"
+      },
+      "context": {
+        "location": "Supplement C2, IJC-158-2684-s001.pdf, PDF page 5, Libreville column heading",
+        "text": "n (n=36)"
+      },
+      "nAnalysed": 36,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Libreville interviews",
+          "numerator": 29,
+          "denominator": 36
+        }
+      ]
+    },
+    {
+      "id": "p237-unmet-recommended",
+      "cohort": "p237-survey-recommended",
+      "population": "Patients whose interview indicated a recommendation for chemotherapy",
+      "endpoint": "Chemotherapy not received among those reporting a recommendation",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Results, Patient characteristics",
+        "text": "Chemotherapy was recommended for 71.8% (n = 399) of patients, and 58.6% (n = 326) received the treatment. Consequently, 13.2% (n = 73) were recommended chemotherapy but did not receive it."
+      },
+      "nAnalysed": 399,
+      "kind": "observed-proportion",
+      "assessment": "Telephone survey from January 2021 to June 2022",
+      "groups": [
+        {
+          "group": "Reported recommendation",
+          "numerator": 73,
+          "denominator": 399
+        }
+      ]
+    },
+    {
+      "id": "p237-receipt-transport-availability",
+      "cohort": "p237-survey-recommended",
+      "population": "Patients whose interview indicated a recommendation for chemotherapy",
+      "endpoint": "Reported chemotherapy receipt after recommendation",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Results, Factors associated with probability of receiving chemotherapy",
+        "text": "Being recommended chemotherapy and perceiving the availability of transport and the cost of treatment as more problematic were associated with a decreased likelihood of receiving treatment (OR, 0.37; 95% CI, 0.18–0.79 and OR, 0.45; 95% CI, 0.28–0.71)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "This analysis included only the subset of patients who reported having chemotherapy treatment recommended to them."
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Higher reported difficulty with transport availability",
+      "referenceGroup": "Lower reported difficulty with transport availability",
+      "estimate": 0.37,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.18,
+        "upper": 0.79
+      }
+    },
+    {
+      "id": "p237-receipt-treatment-cost",
+      "cohort": "p237-survey-recommended",
+      "population": "Patients whose interview indicated a recommendation for chemotherapy",
+      "endpoint": "Reported chemotherapy receipt after recommendation",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Results, Factors associated with probability of receiving chemotherapy",
+        "text": "Being recommended chemotherapy and perceiving the availability of transport and the cost of treatment as more problematic were associated with a decreased likelihood of receiving treatment (OR, 0.37; 95% CI, 0.18–0.79 and OR, 0.45; 95% CI, 0.28–0.71)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "This analysis included only the subset of patients who reported having chemotherapy treatment recommended to them."
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Higher reported difficulty with treatment cost",
+      "referenceGroup": "Lower reported difficulty with treatment cost",
+      "estimate": 0.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.28,
+        "upper": 0.71
+      }
+    },
+    {
+      "id": "p237-receipt-national-human-development-index",
+      "cohort": "p237-survey-recommended",
+      "population": "Patients whose interview indicated a recommendation for chemotherapy",
+      "endpoint": "Reported chemotherapy receipt after recommendation",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Results, Factors associated with probability of receiving chemotherapy",
+        "text": "Conversely, a higher HDI was associated with an increased likelihood of receiving treatment (OR, 1.95; 95% CI, 1.11–3.41)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "This analysis included only the subset of patients who reported having chemotherapy treatment recommended to them."
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Higher national human development index",
+      "referenceGroup": "Lower national human development index",
+      "estimate": 1.95,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.11,
+        "upper": 3.41
+      }
+    },
+    {
+      "id": "p237-receipt-transport-cost",
+      "cohort": "p237-survey-recommended",
+      "population": "Patients whose interview indicated a recommendation for chemotherapy",
+      "endpoint": "Reported chemotherapy receipt after recommendation",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Results, Factors associated with probability of receiving chemotherapy",
+        "text": "Interestingly, perceiving the cost of transport and leaving home for treatment as more problematic was linked to an increased likelihood of receiving treatment (OR, 2.59; 95% CI, 1.30–5.17 and OR, 1.96; 95% CI, 1.10–3.50) (Figure 2)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "This analysis included only the subset of patients who reported having chemotherapy treatment recommended to them."
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Higher reported difficulty with transport cost",
+      "referenceGroup": "Lower reported difficulty with transport cost",
+      "estimate": 2.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.3,
+        "upper": 5.17
+      }
+    },
+    {
+      "id": "p237-receipt-leaving-home-for-treatment",
+      "cohort": "p237-survey-recommended",
+      "population": "Patients whose interview indicated a recommendation for chemotherapy",
+      "endpoint": "Reported chemotherapy receipt after recommendation",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Results, Factors associated with probability of receiving chemotherapy",
+        "text": "Interestingly, perceiving the cost of transport and leaving home for treatment as more problematic was linked to an increased likelihood of receiving treatment (OR, 2.59; 95% CI, 1.30–5.17 and OR, 1.96; 95% CI, 1.10–3.50) (Figure 2)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "This analysis included only the subset of patients who reported having chemotherapy treatment recommended to them."
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Higher reported difficulty with leaving home for treatment",
+      "referenceGroup": "Lower reported difficulty with leaving home for treatment",
+      "estimate": 1.96,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.1,
+        "upper": 3.5
+      }
+    },
+    {
+      "id": "p237-proxy-cost",
+      "cohort": "p237-survey-respondent-model",
+      "population": "Barrier model in Table 3, which lists 309 other respondents and 241 patients answering for themselves",
+      "endpoint": "Greater difficulty paying for time away from home",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/",
+        "location": "Table 3, Responding person",
+        "text": "Other, n = 309 | 1.41 (0.89; 2.23) | 0.94 (0.63; 1.4) | 1.34 (0.94; 1.92) | 1.42 (1.0; 2.01) | 1.47 (1.03; 2.1)"
+      },
+      "context": {
+        "location": "Table 3, Responding person",
+        "text": "Responding person (self*, n = 241)"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "group": "Someone else answered",
+      "referenceGroup": "Patient answered",
+      "estimate": 1.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.03,
+        "upper": 2.1
+      },
+      "sourceConflict": {
+        "location": "Results, Patient characteristics",
+        "text": "We included 553 interviews. Approximately half of the interviews were conducted with caretakers (54.8%, n = 303), while the remainder were conducted with the patients themselves (45.2%, n = 250).",
+        "note": "Table 3 gives different respondent counts from the interview summary. The study does not explain the difference."
+      }
+    }
+  ]
+}

@@ -3,7 +3,8 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
 /**
  * Benin: the hospital and papers behind /countries/bj/ (wave 14) that the corpus did not hold. The hospital record was
  * written from the Government of Benin's own pages of 2 November 2025 and 25 April 2026, read raw on 16 November 2026;
- * the papers' DOIs were resolved through Europe PMC that day and their figures are taken from the indexed abstracts.
+ * the papers' DOIs were resolved through Europe PMC that day and the original figures came from the abstracts.
+ * The Cotonou breast cancer study was checked against the full paper on 13 December 2026.
  * The ministry, the regulator, the two registries and the two teaching hospitals already exist in
  * src/data/institutions/countries-2026-11-west-central-africa.ts and are linked, not rewritten.
  *
@@ -14,7 +15,7 @@ const asOf = "2026-11-16";
 type I = Omit<InstitutionInput, "kind" | "asOf">;
 const i = (x: I): InstitutionInput => ({ kind: "institution", asOf, ...x });
 type P = Omit<PaperInput, "kind" | "asOf">;
-const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
+const p = (x: P, reviewed = asOf): PaperInput => ({ kind: "paper", asOf: reviewed, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
 
@@ -50,13 +51,22 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-gnangnon-breast-cancer-cotonou-registry-aso-2026", name: "Epidemiology and clinical features of breast cancer in Cotonou, 2014 to 2019: a population-based registry study",
     journal: "Annals of Surgical Oncology", year: 2026, doi: "10.1245/s10434-025-18976-1", pmid: "41521374", authors: "Gnangnon FHR, Parenté A, Allayambaye TE, et al.", paperType: "observational", participants: 277,
-    tldr: "Among 277 women with breast cancer in the Cotonou registry, the mean age at diagnosis was 49.6 years and most were diagnosed at stage III or IV. Overall survival was 57% at one year and 37% at five years.",
-    summary: "A retrospective cohort of women living in Cotonou with breast cancer registered in the population-based registry between 1 January 2014 and 31 December 2019, with overall survival estimated by the Kaplan-Meier method.",
-    findings: ["Crude incidence rose from 16.8 per 100,000 in 2014 to 24.7 in 2019, with a peak of 38.9 in 2018.", "The mean age at diagnosis was 49.6 years (standard deviation 11.9).", "Most patients were diagnosed at stage III or IV, with T4 tumours the most frequent presentation; triple-negative breast cancer was the most prevalent subtype.", "Overall survival was 57% at 1 year and 37% at 5 years."],
-    whatItMeans: "Breast cancer in Cotonou affects relatively young women and is usually found late; the authors call for earlier detection as a public health priority.",
-    caveats: ["The abstract gives no percentages for stage or subtype.", "One city, and diagnoses from 2014 to 2019, before the government reported radiotherapy opening in Benin."],
+    tldr: "Researchers found medical records for 277 of 528 women with breast cancer in the Cotonou registry. At diagnosis, 91 had stage III disease and 65 had stage IV. The records gave no stage for 69 women.",
+    summary: "The registry counted breast cancers diagnosed among women living in Cotonou from 2014 to 2019. The researchers used the records they could trace to describe the women and their care. They checked whether women were still alive through records, phone calls and home visits.",
+    findings: [
+      "The city recorded 16.8 new cases per 100,000 women in 2014 and 24.7 in 2019, with a peak of 38.9 in 2018.",
+      "Among the 277 women whose records were found, the mean age at diagnosis was 49.6 years. The most common tumour category was T4, recorded for 115 women.",
+      "Of 144 women with tumour staining results, 49 had triple-negative breast cancer, the most common subtype in that group. The records gave no subtype for 133 women.",
+      "The researchers estimated that 57% of women were alive at one year and 37% at five years.",
+    ],
+    whatItMeans: "Many women in this study already had advanced breast cancer when they were diagnosed. The authors call for earlier detection in Cotonou.",
+    caveats: [
+      "Women whose records could be found may differ from those whose records were missing. The results describe one city and cannot establish rates for all of Benin.",
+      "Table 3 includes women with missing stage in the total. The text describes the percentages as if they applied only to women with a known stage.",
+      "The study stopped counting follow-up for women whose vital status was unknown. It does not specify when the survival clock began. The reported median of 37 months is hard to reconcile with only 44% alive at three years.",
+    ],
     cancers: ["breast-cancer", "tnbc"], institutions: ["cotonou-cancer-registry"], related: ["paper-egue-cotonou-cancer-incidence-canep-2019", "paper-schantz-oncology-access-benin-bmc-cancer-2025"],
-    links: [doi("10.1245/s10434-025-18976-1", "DOI"), pubmed("41521374")] }),
+    links: [doi("10.1245/s10434-025-18976-1", "DOI"), pubmed("41521374"), { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/" }] }, "2026-12-13"),
 
   p({ id: "paper-schantz-oncology-access-benin-bmc-cancer-2025", name: "Barriers and opportunities in access to oncology care in Benin: a qualitative study on breast cancer",
     journal: "BMC Cancer", year: 2025, doi: "10.1186/s12885-025-14325-3", pmid: "40426065", authors: "Schantz C, Gnangnon FHR, Aboubakar M, et al.", paperType: "observational", participants: 56,

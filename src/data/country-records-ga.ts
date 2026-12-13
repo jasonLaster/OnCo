@@ -6,6 +6,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * and are linked, not repeated. Each record was written from its own source, read as raw text on 16 November 2026:
  * the health ministry's news pages of 30 June and 10 November 2026 (sante.gouv.ga), the front page of the medicines
  * agency (anmaps.ga), and four papers resolved through Europe PMC with their abstracts and author affiliations read.
+ * The chemotherapy survey was checked against the full paper and supplement on 13 December 2026.
  * The two survey papers cover nine countries, the Republic of the Congo among them, and /countries/cg/ lists them too.
  * Coordinates are the approximate Libreville city point the corpus already uses, not building positions.
  */
@@ -13,7 +14,7 @@ const asOf = "2026-11-16";
 type I = Omit<InstitutionInput, "kind" | "asOf">;
 const i = (x: I): InstitutionInput => ({ kind: "institution", asOf, ...x });
 type P = Omit<PaperInput, "kind" | "asOf">;
-const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
+const p = (x: P, reviewed = asOf): PaperInput => ({ kind: "paper", asOf: reviewed, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
 
@@ -102,18 +103,22 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-konig-chemotherapy-barriers-africa-registries-ijc-2026", name: "Barriers to chemotherapy reported by patients and caregivers in nine sub-Saharan African countries",
     journal: "International Journal of Cancer", year: 2026, doi: BARR_CT_DOI, pmid: "41467612", authors: "König T, Mezger NCS, Stoeter O, et al.", paperType: "observational", participants: 553,
-    tldr: "A telephone survey of 553 people with cancer, or their carers, registered in 11 city cancer registries in nine African countries. Problems of cost were especially severe in the Republic of the Congo, and fear of treatment prevailed in Gabon.",
-    summary: "Published as \"Patient- and caregiver-reported barriers to chemotherapy in nine sub-Saharan African countries: a cross-sectional survey among population-based registries\". Randomly selected patients registered in 2018 and 2019 with breast, cervical, prostate or colorectal cancer, non-Hodgkin lymphoma or Kaposi sarcoma rated barriers on a three-point scale. Authors include staff of the Brazzaville Cancer Registry and of the Gabon cancer registry at the Institut de Cancérologie d'Akanda.",
+    tldr: "In 553 interviews across nine African countries, patients and carers most often named fear and treatment costs as barriers to chemotherapy. Of 399 patients reportedly advised to have chemotherapy, 73 did not receive it.",
+    summary: "Eleven cancer registries sampled people registered in 2018 or 2019 with breast, cervical, prostate or colorectal cancer, non-Hodgkin lymphoma or Kaposi sarcoma. Between January 2021 and June 2022, interviewers spoke by phone to 250 patients and 303 carers. Everyone rated barriers, including those who said chemotherapy had never been recommended.",
     findings: [
-      "58.6% of participants received chemotherapy; 13.2% were recommended it and did not receive it.",
-      "The main barriers were the cost of transport, the cost of treatment, being away from home, lack of knowledge and fear of treatment.",
-      "Affordability was especially severe in the Republic of the Congo; in Gabon fear of treatment prevailed.",
+      "Of 553 interviews, 326 indicated that the patient received chemotherapy, 73 that it was recommended but not received, and 154 that it was never recommended.",
+      "In the treatment status analysis, 197 of 551 respondents rated fear as a severe problem and 185 rated treatment costs as severe. Among the 73 who reported a recommendation but no treatment, the counts were 30 for fear and 36 for cost.",
+      "In Libreville, Gabon, 53 of 64 respondents rated fear as severe. In Brazzaville, Republic of the Congo, 53 of 57 rated treatment costs as severe. The paper says everyone in Brazzaville did so, but Supplement C1 lists four who did not.",
     ],
-    whatItMeans: "What keeps people from chemotherapy differs by country, so the authors call for locally adapted help: financial assistance for the most vulnerable, psychological support and education.",
-    caveats: ["A telephone survey; the abstract does not say how many of those selected could be reached.", "The abstract gives no percentages for single countries."],
+    whatItMeans: "The interviews suggest different needs for financial help, information and emotional support at different sites. They cannot establish why an individual missed treatment.",
+    caveats: [
+      "Most respondents lived in cities. The study replaced people with known metastases at diagnosis or who could not be reached after three attempts. The 5,955 registered cases were the pool for sampling, so the share interviewed is not a response rate or a national estimate.",
+      "The researchers could not verify treatment or recommendations against medical records. The percentages printed for receipt and recommendation do not match the counts out of 553.",
+      "The site counts in Supplement B do not add up to the stated interview total. Table 4 covers 551 interviews and some questions have fewer answers. Table 3 lists 241 patients and 309 other respondents, a different split from the interview summary.",
+    ],
     cancers: ["breast-cancer", "cervical", "colorectal", "prostate"],
     institutions: ["ica-akanda", "brazzaville-cancer-registry"], related: ["paper-kroeber-radiotherapy-barriers-africa-registries-ijc-2026"],
-    links: [doi(BARR_CT_DOI, "International Journal of Cancer 2026"), pubmed("41467612")] }),
+    links: [doi(BARR_CT_DOI, "International Journal of Cancer 2026"), pubmed("41467612"), { label: "Full text and supplement", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996735/" }] }, "2026-12-13"),
 ];
 
 /** Records behind /countries/ga/ (wave 14). */

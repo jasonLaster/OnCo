@@ -446,6 +446,7 @@ import { appendPool179 } from "./ingestion-backfill-pool179-floor-2026-12"; name
 import { appendPool180 } from "./ingestion-backfill-pool180-floor-2026-12"; namedSlices.forEach(([name, slice]) => appendPool180(name, slice));
 import { appendPool181 } from "./ingestion-backfill-pool181-thoracic-2026-12"; namedSlices.forEach(([name, slice]) => appendPool181(name, slice));
 import { appendPool182 } from "./ingestion-backfill-pool182-gynae-rare-2026-12"; namedSlices.forEach(([name, slice]) => appendPool182(name, slice, paperResults));
+import { appendPool183 } from "./ingestion-backfill-pool183-gu-2026-12"; namedSlices.forEach(([name, slice]) => appendPool183(name, slice));
 // Every pool registered in ingestion-pools.ts, in its order. Add a pool there, not here.
 import { ingestionPools } from "./ingestion-pools";
 for (const pool of ingestionPools) namedSlices.forEach(([name, slice]) => pool.append(name, slice, paperResults));

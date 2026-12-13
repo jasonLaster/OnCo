@@ -1,0 +1,2691 @@
+{
+  "28962635": [
+    {
+      "id": "p34-heme-mf-median",
+      "kind": "median-time-to-event",
+      "cohort": "mpn-comfort-pooled",
+      "population": "Pooled COMFORT trials in intermediate-2 or high-risk myelofibrosis",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622445/",
+        "location": "Results, Overall survival by IPSS risk status",
+        "text": "At the 5-year ITT analysis, 128 patients (42.5%) in the ruxolitinib group had died compared with 117 (51.5%) in the control group. The risk of death was reduced by 30% among patients randomized to ruxolitinib compared with patients in the control group (median OS, 5.3 vs 3.8 years, respectively; hazard ratio [HR; ruxolitinib vs control], 0.70 [95% CI, 0.54–0.91]; P = 0.0065; Fig. 1a [13])."
+      },
+      "context": {
+        "location": "Results, Disposition and baseline anemia",
+        "text": "This pooled analysis included 528 patients; 301 were originally randomized to ruxolitinib (COMFORT-I, n = 155; COMFORT-II, n = 146) and 227 were randomized to control (n = 154 and n = 73, respectively). Most patients in the control group crossed over to ruxolitinib during the study (69.6%)."
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "unit": "years",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "median": 5.3
+        },
+        {
+          "group": "Placebo or best available therapy",
+          "median": 3.8
+        }
+      ],
+      "analysisMethod": "itt",
+      "maturity": {
+        "note": "Five-year pooled analysis with crossover permitted in both trials."
+      }
+    },
+    {
+      "id": "p34-heme-mf-deaths",
+      "kind": "reported-percentage",
+      "cohort": "mpn-comfort-pooled",
+      "population": "Pooled COMFORT trials in intermediate-2 or high-risk myelofibrosis",
+      "endpoint": "Deaths from any cause",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622445/",
+        "location": "Results, Overall survival by IPSS risk status",
+        "text": "At the 5-year ITT analysis, 128 patients (42.5%) in the ruxolitinib group had died compared with 117 (51.5%) in the control group."
+      },
+      "context": {
+        "location": "Results, Disposition and baseline anemia",
+        "text": "This pooled analysis included 528 patients; 301 were originally randomized to ruxolitinib (COMFORT-I, n = 155; COMFORT-II, n = 146) and 227 were randomized to control (n = 154 and n = 73, respectively). Most patients in the control group crossed over to ruxolitinib during the study (69.6%)."
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "assessment": "At the five-year analysis",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "percent": 42.5,
+          "numerator": 128,
+          "denominator": 301
+        },
+        {
+          "group": "Placebo or best available therapy",
+          "percent": 51.5,
+          "numerator": 117,
+          "denominator": 227
+        }
+      ],
+      "analysisMethod": "itt",
+      "maturity": {
+        "note": "Five-year pooled analysis with crossover permitted in both trials."
+      }
+    },
+    {
+      "id": "p34-heme-mf-rpsft-hr",
+      "kind": "relative-effect",
+      "cohort": "mpn-comfort-pooled",
+      "population": "Pooled COMFORT trials in intermediate-2 or high-risk myelofibrosis",
+      "endpoint": "Overall survival adjusted for crossover",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622445/",
+        "location": "Results, Overall survival by IPSS risk status",
+        "text": "After correcting for crossover using RPSFT, the OS advantage was more pronounced in patients who were originally randomized to ruxolitinib compared with patients who crossed over from control to ruxolitinib (median OS, 5.3 vs 2.3 years; HR [ruxolitinib vs RPSFT], 0.35 [95% CI, 0.23–0.59]; Fig. 1b)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The crossover-corrected treatment effect was estimated using a rank-preserving structural failure time (RPSFT) method and through censorship of survival time at the time of crossover."
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "measure": "hazard-ratio",
+      "group": "Ruxolitinib",
+      "referenceGroup": "Placebo or best available therapy",
+      "estimate": 0.35,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.23,
+        "upper": 0.59
+      },
+      "analysisMethod": "rpsft"
+    },
+    {
+      "id": "p34-heme-mf-rpsft-median",
+      "kind": "median-time-to-event",
+      "cohort": "mpn-comfort-pooled",
+      "population": "Pooled COMFORT trials in intermediate-2 or high-risk myelofibrosis",
+      "endpoint": "Overall survival adjusted for crossover",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622445/",
+        "location": "Results, Overall survival by IPSS risk status",
+        "text": "After correcting for crossover using RPSFT, the OS advantage was more pronounced in patients who were originally randomized to ruxolitinib compared with patients who crossed over from control to ruxolitinib (median OS, 5.3 vs 2.3 years; HR [ruxolitinib vs RPSFT], 0.35 [95% CI, 0.23–0.59]; Fig. 1b)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The crossover-corrected treatment effect was estimated using a rank-preserving structural failure time (RPSFT) method and through censorship of survival time at the time of crossover."
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "unit": "years",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "median": 5.3
+        },
+        {
+          "group": "Placebo or best available therapy",
+          "median": 2.3
+        }
+      ],
+      "analysisMethod": "rpsft"
+    },
+    {
+      "id": "p34-heme-mf-censored-hr",
+      "kind": "relative-effect",
+      "cohort": "mpn-comfort-pooled",
+      "population": "Pooled COMFORT trials in intermediate-2 or high-risk myelofibrosis",
+      "endpoint": "Overall survival censoring at crossover",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622445/",
+        "location": "Results, Overall survival by IPSS risk status",
+        "text": "An analysis of OS censoring patients at the time of crossover also demonstrated that ruxolitinib prolonged survival compared with control (median OS, 5.3 vs 2.4 years; HR [ruxolitinib vs censored at crossover], 0.53 [95% CI, 0.36–0.78]; P = 0.0013; Fig. 1c)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The crossover-corrected treatment effect was estimated using a rank-preserving structural failure time (RPSFT) method and through censorship of survival time at the time of crossover."
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "measure": "hazard-ratio",
+      "group": "Ruxolitinib",
+      "referenceGroup": "Placebo or best available therapy",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 0.78
+      },
+      "hypothesisTest": {
+        "pValue": 0.0013,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "p34-heme-mf-censored-median",
+      "kind": "median-time-to-event",
+      "cohort": "mpn-comfort-pooled",
+      "population": "Pooled COMFORT trials in intermediate-2 or high-risk myelofibrosis",
+      "endpoint": "Overall survival censoring at crossover",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622445/",
+        "location": "Results, Overall survival by IPSS risk status",
+        "text": "An analysis of OS censoring patients at the time of crossover also demonstrated that ruxolitinib prolonged survival compared with control (median OS, 5.3 vs 2.4 years; HR [ruxolitinib vs censored at crossover], 0.53 [95% CI, 0.36–0.78]; P = 0.0013; Fig. 1c)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The crossover-corrected treatment effect was estimated using a rank-preserving structural failure time (RPSFT) method and through censorship of survival time at the time of crossover."
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "unit": "years",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "median": 5.3
+        },
+        {
+          "group": "Placebo or best available therapy",
+          "median": 2.4
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-mf-nonindependent-anaemia",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-mf-nonindependent-anaemia-set",
+      "population": "Pooled COMFORT trials in intermediate-2 or high-risk myelofibrosis, with baseline anaemia and not transfusion independent at week 24",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622445/",
+        "location": "Results, Overall survival by baseline anemia and week 24 transfusion status",
+        "text": "Among patients who were not transfusion independent at week 24, median OS favored ruxolitinib versus control in those with baseline anemia (200 vs 137 weeks) and those without baseline anemia (271 vs 166 weeks; overall P = 0.002)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Not transfusion independent at week 24: requiring RBC transfusions or hemoglobin levels < 8 g/dL during weeks 13 to 24."
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "median": 200
+        },
+        {
+          "group": "Placebo or best available therapy",
+          "median": 137
+        }
+      ],
+      "subgroup": {
+        "definition": "With baseline anaemia and not transfusion independent at week 24",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      }
+    },
+    {
+      "id": "p34-heme-mf-nonindependent-no-anaemia",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-mf-nonindependent-no-anaemia-set",
+      "population": "Pooled COMFORT trials in intermediate-2 or high-risk myelofibrosis, without baseline anaemia and not transfusion independent at week 24",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622445/",
+        "location": "Results, Overall survival by baseline anemia and week 24 transfusion status",
+        "text": "Among patients who were not transfusion independent at week 24, median OS favored ruxolitinib versus control in those with baseline anemia (200 vs 137 weeks) and those without baseline anemia (271 vs 166 weeks; overall P = 0.002)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Not transfusion independent at week 24: requiring RBC transfusions or hemoglobin levels < 8 g/dL during weeks 13 to 24."
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "median": 271
+        },
+        {
+          "group": "Placebo or best available therapy",
+          "median": 166
+        }
+      ],
+      "subgroup": {
+        "definition": "Without baseline anaemia and not transfusion independent at week 24",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      }
+    },
+    {
+      "id": "p34-heme-mf-dependent-anaemia",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-mf-dependent-anaemia-set",
+      "population": "Pooled COMFORT trials in intermediate-2 or high-risk myelofibrosis, with baseline anaemia and transfusion dependent at week 24",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622445/",
+        "location": "Results, Overall survival by baseline anemia and week 24 transfusion status",
+        "text": "Among patients who were transfusion dependent at week 24, ruxolitinib versus control treatment prolonged OS in those with baseline anemia (191 vs 127 weeks) and those without baseline anemia (not reached vs 90 weeks; overall P = 0.0014)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Transfusion dependence at week 24: requiring ≥ 4 units of RBCs or hemoglobin levels < 8 g/dL during weeks 17 to 24."
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "median": 191
+        },
+        {
+          "group": "Placebo or best available therapy",
+          "median": 127
+        }
+      ],
+      "subgroup": {
+        "definition": "With baseline anaemia and transfusion dependent at week 24",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      }
+    },
+    {
+      "id": "p34-heme-mf-dependent-no-anaemia",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-mf-dependent-no-anaemia-set",
+      "population": "Pooled COMFORT trials in intermediate-2 or high-risk myelofibrosis, without baseline anaemia and transfusion dependent at week 24",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5622445/",
+        "location": "Results, Overall survival by baseline anemia and week 24 transfusion status",
+        "text": "Among patients who were transfusion dependent at week 24, ruxolitinib versus control treatment prolonged OS in those with baseline anemia (191 vs 127 weeks) and those without baseline anemia (not reached vs 90 weeks; overall P = 0.0014)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Transfusion dependence at week 24: requiring ≥ 4 units of RBCs or hemoglobin levels < 8 g/dL during weeks 17 to 24."
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Ruxolitinib",
+          "median": "not-reached"
+        },
+        {
+          "group": "Placebo or best available therapy",
+          "median": 90
+        }
+      ],
+      "subgroup": {
+        "definition": "Without baseline anaemia and transfusion dependent at week 24",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      }
+    }
+  ],
+  "31609651": [
+    {
+      "id": "p34-heme-kn-phase-one-orr",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-kn-first",
+      "population": "KEYNOTE-013, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "The objective response rate by central review per International Working Group 2007 criteria was 48% (95% CI, 26% to 70%) in KEYNOTE-013 and 45% (95% CI, 32% to 60%) in KEYNOTE-170."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "Central review using International Working Group 2007 criteria",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 48,
+          "denominator": 21,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 26,
+            "upper": 70
+          }
+        }
+      ],
+      "reader": "central"
+    },
+    {
+      "id": "p34-heme-kn-phase-one-cr",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-kn-first",
+      "population": "KEYNOTE-013, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "Overall, 7 patients (33%) in KEYNOTE-013 and 7 patients (13%) in KEYNOTE-170 achieved a complete response; 11 patients (21%) had complete response by Lugano criteria in KEYNOTE-170."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "Central review using International Working Group 2007 criteria",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 33,
+          "numerator": 7,
+          "denominator": 21
+        }
+      ],
+      "reader": "central"
+    },
+    {
+      "id": "p34-heme-kn-phase-one-pfs",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-kn-first",
+      "population": "KEYNOTE-013, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "Median progression-free survival was 10.4 months (95% CI, 3.4 months to not reached) in KEYNOTE-013 and 5.5 months (95% CI, 2.8 to 12.1 months) in KEYNOTE-170."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "The median duration of follow-up (defined as the time from random assignment to death or the date of data cutoff for those who were alive) was 29.1 months (range, 0.6-49.6 months) as of April 4, 2018, in KEYNOTE-013 and 12.5 months (range, 0.1-25.6 months) as of April 13, 2018, in KEYNOTE-170."
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "median": 10.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.4,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 29.1,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-kn-phase-one-pfs-year",
+      "kind": "landmark-rate",
+      "cohort": "p34-heme-kn-first",
+      "population": "KEYNOTE-013, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "Estimated progression-free survival rates at 12 months were 47% and 38% in KEYNOTE-013 and KEYNOTE-170, respectively (Fig 3A)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "The median duration of follow-up (defined as the time from random assignment to death or the date of data cutoff for those who were alive) was 29.1 months (range, 0.6-49.6 months) as of April 4, 2018, in KEYNOTE-013 and 12.5 months (range, 0.1-25.6 months) as of April 13, 2018, in KEYNOTE-170."
+      },
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 47
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 29.1,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-kn-phase-one-os",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-kn-first",
+      "population": "KEYNOTE-013, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "Median overall survival was 31.4 months (95% CI, 4.9 months to not reached) in KEYNOTE-013 and was not reached (95% CI, 7.3 months to not reached) in KEYNOTE-170."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "The median duration of follow-up (defined as the time from random assignment to death or the date of data cutoff for those who were alive) was 29.1 months (range, 0.6-49.6 months) as of April 4, 2018, in KEYNOTE-013 and 12.5 months (range, 0.1-25.6 months) as of April 13, 2018, in KEYNOTE-170."
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "median": 31.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.9,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 29.1,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-kn-phase-one-os-year",
+      "kind": "landmark-rate",
+      "cohort": "p34-heme-kn-first",
+      "population": "KEYNOTE-013, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "The estimated percentages of patients alive at 12 months were 65% and 58% in KEYNOTE-013 and KEYNOTE-170, respectively (Fig 3B)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "The median duration of follow-up (defined as the time from random assignment to death or the date of data cutoff for those who were alive) was 29.1 months (range, 0.6-49.6 months) as of April 4, 2018, in KEYNOTE-013 and 12.5 months (range, 0.1-25.6 months) as of April 13, 2018, in KEYNOTE-170."
+      },
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 65
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 29.1,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-kn-phase-one-related",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-kn-first",
+      "population": "KEYNOTE-013, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Treatment-related adverse events of any grade",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Safety",
+        "text": "Treatment-related events of any grade occurred in 15 patients (71%) in KEYNOTE-013 and 30 patients (57%) in KEYNOTE-170 (Appendix Table A2, online only)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "During pembrolizumab treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 71,
+          "numerator": 15,
+          "denominator": 21
+        }
+      ],
+      "analysis": "primary"
+    },
+    {
+      "id": "p34-heme-kn-phase-one-severe",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-kn-first",
+      "population": "KEYNOTE-013, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Safety",
+        "text": "Grade 3 or 4 treatment-related adverse events occurred in 5 patients (24%) and 12 patients (23%) in KEYNOTE-013 and KEYNOTE-170, respectively; the most common adverse event (incidence ≥ 10%) was neutropenia, which occurred in 3 patients (14%) in KEYNOTE-013 and 7 patients (13%) in KEYNOTE-170."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "During pembrolizumab treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 24,
+          "numerator": 5,
+          "denominator": 21
+        }
+      ],
+      "analysis": "primary",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "p34-heme-kn-phase-one-interest",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-kn-first",
+      "population": "KEYNOTE-013, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Adverse events of special interest",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Safety",
+        "text": "Adverse events of interest, based on a list of terms specified by the sponsor and considered regardless of attribution by investigator, occurred in 4 patients (19%) in KEYNOTE-013 and 6 patients (11%) in KEYNOTE-170 (Appendix Table A2)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "During pembrolizumab treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 19,
+          "numerator": 4,
+          "denominator": 21
+        }
+      ],
+      "analysis": "primary"
+    },
+    {
+      "id": "p34-heme-kn-phase-one-immune",
+      "kind": "observed-proportion",
+      "cohort": "p34-heme-kn-first",
+      "population": "KEYNOTE-013, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Grade 3 myositis",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Safety",
+        "text": "Grade 3 myositis (KEYNOTE-013) and grade 4 pneumonitis (KEYNOTE-170) occurred in 1 patient each."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "During pembrolizumab treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "numerator": 1,
+          "denominator": 21
+        }
+      ],
+      "analysis": "primary",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p34-heme-kn-phase-two-orr",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-kn-second",
+      "population": "KEYNOTE-170, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "The objective response rate by central review per International Working Group 2007 criteria was 48% (95% CI, 26% to 70%) in KEYNOTE-013 and 45% (95% CI, 32% to 60%) in KEYNOTE-170."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "Central review using International Working Group 2007 criteria",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 45,
+          "denominator": 53,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32,
+            "upper": 60
+          }
+        }
+      ],
+      "reader": "central",
+      "analysis": "primary"
+    },
+    {
+      "id": "p34-heme-kn-phase-two-cr",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-kn-second",
+      "population": "KEYNOTE-170, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "Overall, 7 patients (33%) in KEYNOTE-013 and 7 patients (13%) in KEYNOTE-170 achieved a complete response; 11 patients (21%) had complete response by Lugano criteria in KEYNOTE-170."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "Central review using International Working Group 2007 criteria",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 13,
+          "numerator": 7,
+          "denominator": 53
+        }
+      ],
+      "reader": "central"
+    },
+    {
+      "id": "p34-heme-kn-phase-two-lugano",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-kn-second",
+      "population": "KEYNOTE-170, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Complete response by Lugano criteria",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "Overall, 7 patients (33%) in KEYNOTE-013 and 7 patients (13%) in KEYNOTE-170 achieved a complete response; 11 patients (21%) had complete response by Lugano criteria in KEYNOTE-170."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "Exploratory Lugano assessment",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 21,
+          "numerator": 11,
+          "denominator": 53
+        }
+      ],
+      "analysis": "exploratory"
+    },
+    {
+      "id": "p34-heme-kn-phase-two-pfs",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-kn-second",
+      "population": "KEYNOTE-170, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "Median progression-free survival was 10.4 months (95% CI, 3.4 months to not reached) in KEYNOTE-013 and 5.5 months (95% CI, 2.8 to 12.1 months) in KEYNOTE-170."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "The median duration of follow-up (defined as the time from random assignment to death or the date of data cutoff for those who were alive) was 29.1 months (range, 0.6-49.6 months) as of April 4, 2018, in KEYNOTE-013 and 12.5 months (range, 0.1-25.6 months) as of April 13, 2018, in KEYNOTE-170."
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "median": 5.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.8,
+            "upper": 12.1
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 12.5,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-kn-phase-two-pfs-year",
+      "kind": "landmark-rate",
+      "cohort": "p34-heme-kn-second",
+      "population": "KEYNOTE-170, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "Estimated progression-free survival rates at 12 months were 47% and 38% in KEYNOTE-013 and KEYNOTE-170, respectively (Fig 3A)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "The median duration of follow-up (defined as the time from random assignment to death or the date of data cutoff for those who were alive) was 29.1 months (range, 0.6-49.6 months) as of April 4, 2018, in KEYNOTE-013 and 12.5 months (range, 0.1-25.6 months) as of April 13, 2018, in KEYNOTE-170."
+      },
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 38
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 12.5,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-kn-phase-two-os",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-kn-second",
+      "population": "KEYNOTE-170, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "Median overall survival was 31.4 months (95% CI, 4.9 months to not reached) in KEYNOTE-013 and was not reached (95% CI, 7.3 months to not reached) in KEYNOTE-170."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "The median duration of follow-up (defined as the time from random assignment to death or the date of data cutoff for those who were alive) was 29.1 months (range, 0.6-49.6 months) as of April 4, 2018, in KEYNOTE-013 and 12.5 months (range, 0.1-25.6 months) as of April 13, 2018, in KEYNOTE-170."
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "median": "not-reached",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.3,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 12.5,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-kn-phase-two-os-year",
+      "kind": "landmark-rate",
+      "cohort": "p34-heme-kn-second",
+      "population": "KEYNOTE-170, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Efficacy",
+        "text": "The estimated percentages of patients alive at 12 months were 65% and 58% in KEYNOTE-013 and KEYNOTE-170, respectively (Fig 3B)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "The median duration of follow-up (defined as the time from random assignment to death or the date of data cutoff for those who were alive) was 29.1 months (range, 0.6-49.6 months) as of April 4, 2018, in KEYNOTE-013 and 12.5 months (range, 0.1-25.6 months) as of April 13, 2018, in KEYNOTE-170."
+      },
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 58
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 12.5,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-kn-phase-two-related",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-kn-second",
+      "population": "KEYNOTE-170, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Treatment-related adverse events of any grade",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Safety",
+        "text": "Treatment-related events of any grade occurred in 15 patients (71%) in KEYNOTE-013 and 30 patients (57%) in KEYNOTE-170 (Appendix Table A2, online only)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "During pembrolizumab treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 57,
+          "numerator": 30,
+          "denominator": 53
+        }
+      ],
+      "analysis": "secondary"
+    },
+    {
+      "id": "p34-heme-kn-phase-two-severe",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-kn-second",
+      "population": "KEYNOTE-170, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Safety",
+        "text": "Grade 3 or 4 treatment-related adverse events occurred in 5 patients (24%) and 12 patients (23%) in KEYNOTE-013 and KEYNOTE-170, respectively; the most common adverse event (incidence ≥ 10%) was neutropenia, which occurred in 3 patients (14%) in KEYNOTE-013 and 7 patients (13%) in KEYNOTE-170."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "During pembrolizumab treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 23,
+          "numerator": 12,
+          "denominator": 53
+        }
+      ],
+      "analysis": "secondary",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "p34-heme-kn-phase-two-interest",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-kn-second",
+      "population": "KEYNOTE-170, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Adverse events of special interest",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Safety",
+        "text": "Adverse events of interest, based on a list of terms specified by the sponsor and considered regardless of attribution by investigator, occurred in 4 patients (19%) in KEYNOTE-013 and 6 patients (11%) in KEYNOTE-170 (Appendix Table A2)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "During pembrolizumab treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 11,
+          "numerator": 6,
+          "denominator": 53
+        }
+      ],
+      "analysis": "secondary"
+    },
+    {
+      "id": "p34-heme-kn-phase-two-immune",
+      "kind": "observed-proportion",
+      "cohort": "p34-heme-kn-second",
+      "population": "KEYNOTE-170, adults with relapsed or refractory primary mediastinal large B-cell lymphoma",
+      "endpoint": "Grade 4 pneumonitis",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6881098/",
+        "location": "Results, Safety",
+        "text": "Grade 3 myositis (KEYNOTE-013) and grade 4 pneumonitis (KEYNOTE-170) occurred in 1 patient each."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "From February 14, 2014, to September 19, 2016, 21 patients with rrPMBCL were enrolled in KEYNOTE-013, and from February 16, 2016, to May 15, 2017, 53 patients with rrPMBCL were enrolled in KEYNOTE-170 (Fig 1)."
+      },
+      "assessment": "During pembrolizumab treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "numerator": 1,
+          "denominator": 53
+        }
+      ],
+      "analysis": "secondary",
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      }
+    }
+  ],
+  "33119479": [
+    {
+      "id": "p34-heme-aml-orr",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Overall response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Clinical Efficacy",
+        "text": "The ORR was 78.3% (18 of 23; 95% CI, 56.3% to 92.5%), which included CR (60.9%; 14 of 23; 95% CI, 38.5% to 80.3%), CR with incomplete hematologic or platelet recovery (CRi/CRp; 8.7%; 2 of 23), and morphologic leukemia-free state (8.7%; 2 of 23)."
+      },
+      "context": {
+        "location": "Methods, Clinical Activity",
+        "text": "Clinical activity was assessed by investigators using the modified International Working Group 2003 criteria for AML18; end points are detailed in the Data Supplement."
+      },
+      "assessment": "Best response by investigator assessment",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 78.3,
+          "numerator": 18,
+          "denominator": 23,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 56.3,
+            "upper": 92.5
+          }
+        }
+      ],
+      "reader": "local"
+    },
+    {
+      "id": "p34-heme-aml-cr",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Complete remission",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Clinical Efficacy",
+        "text": "The ORR was 78.3% (18 of 23; 95% CI, 56.3% to 92.5%), which included CR (60.9%; 14 of 23; 95% CI, 38.5% to 80.3%), CR with incomplete hematologic or platelet recovery (CRi/CRp; 8.7%; 2 of 23), and morphologic leukemia-free state (8.7%; 2 of 23)."
+      },
+      "context": {
+        "location": "Methods, Clinical Activity",
+        "text": "Clinical activity was assessed by investigators using the modified International Working Group 2003 criteria for AML18; end points are detailed in the Data Supplement."
+      },
+      "assessment": "Best response by investigator assessment",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 60.9,
+          "numerator": 14,
+          "denominator": 23,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 38.5,
+            "upper": 80.3
+          }
+        }
+      ],
+      "reader": "local"
+    },
+    {
+      "id": "p34-heme-aml-incomplete",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Complete remission with incomplete haematologic or platelet recovery",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Clinical Efficacy",
+        "text": "The ORR was 78.3% (18 of 23; 95% CI, 56.3% to 92.5%), which included CR (60.9%; 14 of 23; 95% CI, 38.5% to 80.3%), CR with incomplete hematologic or platelet recovery (CRi/CRp; 8.7%; 2 of 23), and morphologic leukemia-free state (8.7%; 2 of 23)."
+      },
+      "context": {
+        "location": "Methods, Clinical Activity",
+        "text": "Clinical activity was assessed by investigators using the modified International Working Group 2003 criteria for AML18; end points are detailed in the Data Supplement."
+      },
+      "assessment": "Best response by investigator assessment",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 8.7,
+          "numerator": 2,
+          "denominator": 23
+        }
+      ],
+      "reader": "local"
+    },
+    {
+      "id": "p34-heme-aml-mlfs",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Morphologic leukaemia-free state",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Clinical Efficacy",
+        "text": "The ORR was 78.3% (18 of 23; 95% CI, 56.3% to 92.5%), which included CR (60.9%; 14 of 23; 95% CI, 38.5% to 80.3%), CR with incomplete hematologic or platelet recovery (CRi/CRp; 8.7%; 2 of 23), and morphologic leukemia-free state (8.7%; 2 of 23)."
+      },
+      "context": {
+        "location": "Methods, Clinical Activity",
+        "text": "Clinical activity was assessed by investigators using the modified International Working Group 2003 criteria for AML18; end points are detailed in the Data Supplement."
+      },
+      "assessment": "Best response by investigator assessment",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 8.7,
+          "numerator": 2,
+          "denominator": 23
+        }
+      ],
+      "reader": "local"
+    },
+    {
+      "id": "p34-heme-aml-crh",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Complete remission with full or partial haematologic recovery",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Clinical Efficacy",
+        "text": "The ORR was 78.3% (18 of 23; 95% CI, 56.3% to 92.5%), which included CR (60.9%; 14 of 23; 95% CI, 38.5% to 80.3%), CR with incomplete hematologic or platelet recovery (CRi/CRp; 8.7%; 2 of 23), and morphologic leukemia-free state (8.7%; 2 of 23). The CR + CRh rate was 69.6% (95% CI, 47.1% to 86.8%; Table 3), including four of five patients with poor-risk cytogenetics at baseline."
+      },
+      "context": {
+        "location": "Methods, Clinical Activity",
+        "text": "CRh was derived by the study sponsor and defined as meeting all CR criteria except absolute neutrophil count > 0.5 × 109/L (500/μL) and platelet count > 50 × 109/L (50,000/μL)."
+      },
+      "assessment": "Combined remission endpoint",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 69.6,
+          "denominator": 23,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 47.1,
+            "upper": 86.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-aml-os",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Clinical Efficacy",
+        "text": "With a median follow-up of 16.1 months (range, 1.3-31.7 months), the median OS was not yet estimable (95% CI, 17.0 to not estimable [NE]; 17 patients censored; Data Supplement)."
+      },
+      "context": {
+        "location": "Methods, Clinical Activity",
+        "text": "Overall survival (OS) was calculated as time from first dose to death due to any cause."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "median": "not-estimable",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "followUp": {
+        "value": 16.1,
+        "statistic": "median",
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-aml-os-year",
+      "kind": "landmark-rate",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Clinical Efficacy",
+        "text": "With a median follow-up of 16.1 months (range, 1.3-31.7 months), the median OS was not yet estimable (95% CI, 17.0 to not estimable [NE]; 17 patients censored; Data Supplement). The 12-month survival estimate was 82.0% (95% CI, 58.8% to 92.8%)."
+      },
+      "context": {
+        "location": "Methods, Clinical Activity",
+        "text": "Overall survival (OS) was calculated as time from first dose to death due to any cause."
+      },
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 82,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 58.8,
+            "upper": 92.8
+          }
+        }
+      ],
+      "followUp": {
+        "value": 16.1,
+        "statistic": "median",
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-aml-marrow",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-remission",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction who achieved complete remission with full or partial blood count recovery",
+      "endpoint": "Mutant IDH1 clearance in bone marrow mononuclear cells",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Discussion",
+        "text": "Consistent with efficacy of the ivosidenib/azacitidine combination, the majority of patients achieving a CR or CRh in the current study had mIDH1 clearance in BMMCs (69% [11 of 16]) or PBMCs (75% [12 of 16]) by BEAMing (beads, emulsion, amplification, magnetics) digital polymerase chain reaction."
+      },
+      "context": {
+        "location": "Methods, Exploratory Analyses",
+        "text": "Exploratory analyses (not prespecified in the Protocol) included baseline comutations and mIDH1 variant allele frequency (VAF), as described in the Data Supplement."
+      },
+      "assessment": "Longitudinal BEAMing analysis",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 69,
+          "numerator": 11,
+          "denominator": 16
+        }
+      ],
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Complete remission with full or partial haematologic recovery",
+        "basis": "observed-outcome"
+      }
+    },
+    {
+      "id": "p34-heme-aml-blood",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-remission",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction who achieved complete remission with full or partial blood count recovery",
+      "endpoint": "Mutant IDH1 clearance in peripheral blood mononuclear cells",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Discussion",
+        "text": "Consistent with efficacy of the ivosidenib/azacitidine combination, the majority of patients achieving a CR or CRh in the current study had mIDH1 clearance in BMMCs (69% [11 of 16]) or PBMCs (75% [12 of 16]) by BEAMing (beads, emulsion, amplification, magnetics) digital polymerase chain reaction."
+      },
+      "context": {
+        "location": "Methods, Exploratory Analyses",
+        "text": "Exploratory analyses (not prespecified in the Protocol) included baseline comutations and mIDH1 variant allele frequency (VAF), as described in the Data Supplement."
+      },
+      "assessment": "Longitudinal BEAMing analysis",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 75,
+          "numerator": 12,
+          "denominator": 16
+        }
+      ],
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Complete remission with full or partial haematologic recovery",
+        "basis": "observed-outcome"
+      }
+    },
+    {
+      "id": "p34-heme-aml-mortality-30",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "30-day mortality",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Safety",
+        "text": "The 30-day and 60-day mortality rates were 0% (n = 0) and 4% (n = 1), respectively."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "By day 30",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 23
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-aml-mortality-60",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "60-day mortality",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Safety",
+        "text": "The 30-day and 60-day mortality rates were 0% (n = 0) and 4% (n = 1), respectively."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "By day 60",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 4,
+          "numerator": 1,
+          "denominator": 23
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-aml-severe",
+      "kind": "observed-proportion",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Safety",
+        "text": "All 23 patients experienced a grade ≥ 3 AE (Table 2)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "During study safety monitoring",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 23,
+          "denominator": 23
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p34-heme-aml-neutropenia",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Treatment-related grade 3 or higher neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Safety",
+        "text": "Treatment-related grade ≥ 3 AEs occurring in > 10% of patients were neutropenia (22%), anemia (13%), thrombocytopenia (13%), and electrocardiogram QT prolongation (13%)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "During study safety monitoring",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 22,
+          "denominator": 23
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p34-heme-aml-anaemia",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Treatment-related grade 3 or higher anaemia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Safety",
+        "text": "Treatment-related grade ≥ 3 AEs occurring in > 10% of patients were neutropenia (22%), anemia (13%), thrombocytopenia (13%), and electrocardiogram QT prolongation (13%)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "During study safety monitoring",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 13,
+          "denominator": 23
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p34-heme-aml-platelets",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Treatment-related grade 3 or higher thrombocytopenia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Safety",
+        "text": "Treatment-related grade ≥ 3 AEs occurring in > 10% of patients were neutropenia (22%), anemia (13%), thrombocytopenia (13%), and electrocardiogram QT prolongation (13%)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "During study safety monitoring",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 13,
+          "denominator": 23
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p34-heme-aml-qt",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Treatment-related grade 3 or higher QT prolongation",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Safety",
+        "text": "Treatment-related grade ≥ 3 AEs occurring in > 10% of patients were neutropenia (22%), anemia (13%), thrombocytopenia (13%), and electrocardiogram QT prolongation (13%)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "During study safety monitoring",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 13,
+          "denominator": 23
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p34-heme-aml-ds",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Differentiation syndrome of any grade",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, AEs of Special Interest",
+        "text": "IDH-DS (all grades) was observed in four patients (17%; grade ≥ 3 in two patients) and resolved in all cases."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "During study safety monitoring",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 17,
+          "numerator": 4,
+          "denominator": 23
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-aml-ds-severe",
+      "kind": "observed-proportion",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Grade 3 or higher differentiation syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, AEs of Special Interest",
+        "text": "IDH-DS (all grades) was observed in four patients (17%; grade ≥ 3 in two patients) and resolved in all cases."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "During study safety monitoring",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "numerator": 2,
+          "denominator": 23
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p34-heme-aml-white-cells",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Grade 3 or higher leukocytosis",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, AEs of Special Interest",
+        "text": "Leukocytosis of grade ≥ 3 was observed in two (9%) patients and reported as an SAE in one patient. Ivosidenib dosing was interrupted in one patient; neither of these events required dose reduction or permanent discontinuation."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "During study safety monitoring",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 9,
+          "numerator": 2,
+          "denominator": 23
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p34-heme-aml-hospital",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Hospitalisation for an adverse event",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Dose Modifications and Hospitalizations Owing to AEs",
+        "text": "Hospitalizations owing to AEs were reported for 15 patients (65%)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "During study safety monitoring",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 65,
+          "numerator": 15,
+          "denominator": 23
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-aml-ivo-pause",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Adverse events leading to interruption of ivosidenib",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Dose Modifications and Hospitalizations Owing to AEs",
+        "text": "AEs resulting in interruption of ivosidenib dosing were reported in 11 (48%) patients and of azacitidine dosing in six (26%) patients; dosing of both ivosidenib and azacitidine was interrupted in three (13%) patients."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "During study safety monitoring",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 48,
+          "numerator": 11,
+          "denominator": 23
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-aml-aza-pause",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Adverse events leading to interruption of azacitidine",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Dose Modifications and Hospitalizations Owing to AEs",
+        "text": "AEs resulting in interruption of ivosidenib dosing were reported in 11 (48%) patients and of azacitidine dosing in six (26%) patients; dosing of both ivosidenib and azacitidine was interrupted in three (13%) patients."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "During study safety monitoring",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 26,
+          "numerator": 6,
+          "denominator": 23
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-aml-both-pause",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-aml-treated",
+      "population": "Newly diagnosed IDH1-mutant acute myeloid leukaemia in adults ineligible for intensive induction",
+      "endpoint": "Adverse events leading to interruption of both agents",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771719/",
+        "location": "Results, Dose Modifications and Hospitalizations Owing to AEs",
+        "text": "AEs resulting in interruption of ivosidenib dosing were reported in 11 (48%) patients and of azacitidine dosing in six (26%) patients; dosing of both ivosidenib and azacitidine was interrupted in three (13%) patients."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "All 23 patients (100%) receiving ivosidenib and azacitidine experienced at least one AE."
+      },
+      "assessment": "During study safety monitoring",
+      "groups": [
+        {
+          "group": "Ivosidenib plus azacitidine",
+          "percent": 13,
+          "numerator": 3,
+          "denominator": 23
+        }
+      ]
+    }
+  ],
+  "41634395": [
+    {
+      "id": "p34-heme-ep-pr",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Partial response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Results, Long-term efficacy",
+        "text": "In the overall population (N = 157), the ORR by investigator’s assessment was 59% (n = 92) and the CR rate was 41% (n = 65); 17% (n = 27) of patients had a PR as best response (Table 2)."
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Best response by investigator assessment",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 17,
+          "numerator": 27,
+          "denominator": 157
+        }
+      ],
+      "reader": "local"
+    },
+    {
+      "id": "p34-heme-ep-diffuse-orr",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-ep-diffuse",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines, diffuse large B-cell lymphoma only",
+      "endpoint": "Overall response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 2, ORR [95% CI], n (%)",
+        "text": "ORR [95% CI], n (%) | 92 (59); [50.5–66.4] | 85 (57); [49.0–65.5] | 80 (58); [48.9–65.9]",
+        "tableHeader": " | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "Most patients (89%; n = 139) had DLBCL, 6% (n = 9) had HGBCL NOS, 3% (n = 4) had primary mediastinal LBCL, and 3% (n = 5) had FL G3B."
+      },
+      "subgroup": {
+        "definition": "Diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "assessment": "Best response by investigator assessment",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 58,
+          "numerator": 80,
+          "denominator": 139,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 48.9,
+            "upper": 65.9
+          }
+        }
+      ],
+      "reader": "local"
+    },
+    {
+      "id": "p34-heme-ep-diffuse-cr",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-ep-diffuse",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines, diffuse large B-cell lymphoma only",
+      "endpoint": "Complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 2, CR",
+        "text": "CR | 65 (41) | 60 (41) | 58 (42)",
+        "tableHeader": " | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "Most patients (89%; n = 139) had DLBCL, 6% (n = 9) had HGBCL NOS, 3% (n = 4) had primary mediastinal LBCL, and 3% (n = 5) had FL G3B."
+      },
+      "subgroup": {
+        "definition": "Diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "assessment": "Best response by investigator assessment",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 42,
+          "numerator": 58,
+          "denominator": 139
+        }
+      ],
+      "reader": "local"
+    },
+    {
+      "id": "p34-heme-ep-diffuse-pfs",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-ep-diffuse",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines, diffuse large B-cell lymphoma only",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 2, PFS, median (95% CI), months",
+        "text": "PFS, median (95% CI), months | 4.2 (2.8–5.5) | 4.0 (2.8–5.5) | 4.2 (2.8–7.9)",
+        "tableHeader": " | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "The median follow-up was 37.1 months (range, 0.3+ to 45.5)."
+      },
+      "subgroup": {
+        "definition": "Diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "median": 4.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.8,
+            "upper": 7.9
+          }
+        }
+      ],
+      "followUp": {
+        "value": 37.1,
+        "statistic": "median",
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-ep-diffuse-os",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-ep-diffuse",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines, diffuse large B-cell lymphoma only",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 2, OS, median (95% CI), months",
+        "text": "OS, median (95% CI), months | 18.5 (11.7–27.7) | 18.5 (11.3–26.9) | 19.4 (11.7–27.7)",
+        "tableHeader": " | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "The median follow-up was 37.1 months (range, 0.3+ to 45.5)."
+      },
+      "subgroup": {
+        "definition": "Diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "median": 19.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.7,
+            "upper": 27.7
+          }
+        }
+      ],
+      "followUp": {
+        "value": 37.1,
+        "statistic": "median",
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-ep-complete-pfs",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-ep-complete",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines, complete responders",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Results, Long-term efficacy",
+        "text": "The median PFS for patients with a CR (n = 65) was 37.3 months (95% CI, 26.0–NR) (Fig. 2a)."
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "The median follow-up was 37.1 months (range, 0.3+ to 45.5)."
+      },
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Patients who achieved a complete response",
+        "basis": "observed-outcome"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "median": 37.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 26,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "followUp": {
+        "value": 37.1,
+        "statistic": "median",
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-ep-complete-os",
+      "kind": "median-time-to-event",
+      "cohort": "p34-heme-ep-complete",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines, complete responders",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Results, Long-term efficacy",
+        "text": "The median OS was 18.5 months (95% CI, 11.7–27.7; Table 2; Supplementary Fig. 1b) for the overall population and was NR (95% CI, 36.4–NR) for patients with a CR (Table 2; Fig. 2b)."
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "The median follow-up was 37.1 months (range, 0.3+ to 45.5)."
+      },
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Patients who achieved a complete response",
+        "basis": "observed-outcome"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "median": "not-reached",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36.4,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "followUp": {
+        "value": 37.1,
+        "statistic": "median",
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p34-heme-ep-complete-pfs-rate",
+      "kind": "landmark-rate",
+      "cohort": "p34-heme-ep-complete",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines, complete responders",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 2, 36-month estimate (95% CI), %",
+        "text": "36-month estimate (95% CI), % | 53.4 (39.2–65.7) | 52.6 (38.2–65.2) | 50.9 (36.3–63.8)",
+        "tableHeader": " | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Long-term efficacy",
+        "text": "The median PFS for patients with a CR (n = 65) was 37.3 months (95% CI, 26.0–NR) (Fig. 2a). An estimated 53% of patients with a CR remained progression free at 3 years, and an estimated 75% of patients with a CR had not initiated a new anti-lymphoma therapy at 3 years."
+      },
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Patients who achieved a complete response",
+        "basis": "observed-outcome"
+      },
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 53.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 39.2,
+            "upper": 65.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-ep-complete-os-rate",
+      "kind": "landmark-rate",
+      "cohort": "p34-heme-ep-complete",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines, complete responders",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 2, 36-month estimate (95% CI), %",
+        "text": "36-month estimate (95% CI), % | 63.2 (50.0–73.8) | 61.9 (48.1–73.0) | 60.7 (46.7–72.1)",
+        "tableHeader": " | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Long-term efficacy",
+        "text": "The median OS was 18.5 months (95% CI, 11.7–27.7; Table 2; Supplementary Fig. 1b) for the overall population and was NR (95% CI, 36.4–NR) for patients with a CR (Table 2; Fig. 2b). An estimated 63% (95% CI, 50–74) of patients with a CR were alive at 3 years (Table 2)."
+      },
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Patients who achieved a complete response",
+        "basis": "observed-outcome"
+      },
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 63.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 50,
+            "upper": 73.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-ep-mrd",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-ep-evaluable",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines, evaluable plasma sample at any assessment",
+      "endpoint": "Measurable residual disease negativity",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Results, MRD",
+        "text": "In total, 119 patients were evaluable for MRD; 45% (n = 54) were MRD-negative at any timepoint assessed during the study, the same as at the time of the previous report [20]."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "MRD status was assessed via next-generation sequencing (NGS) of plasma circulating tumor DNA (ctDNA; clonoSEQ® [Adaptive Biotechnologies, Seattle, WA, USA])."
+      },
+      "assessment": "At any time during the study",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 45,
+          "numerator": 54,
+          "denominator": 119
+        }
+      ],
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Evaluable plasma sample at any assessment",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p34-heme-ep-cycle-mrd",
+      "kind": "reported-percentage",
+      "cohort": "p34-heme-ep-cycle",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines, evaluable plasma sample at the start of cycle thirteen",
+      "endpoint": "Measurable residual disease negativity",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Results, MRD",
+        "text": "In an exploratory analysis, 89% (31/35) of MRD-evaluable patients were MRD-negative at C13D1."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "MRD status was assessed via next-generation sequencing (NGS) of plasma circulating tumor DNA (ctDNA; clonoSEQ® [Adaptive Biotechnologies, Seattle, WA, USA])."
+      },
+      "assessment": "Cycle 13, day 1",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 89,
+          "numerator": 31,
+          "denominator": 35
+        }
+      ],
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Evaluable plasma sample at the start of cycle thirteen",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p34-heme-ep-serious",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Serious adverse event",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 3, Serious TEAE",
+        "text": "Serious TEAE | 109 (69) | 105 (71) | 99 (71)",
+        "tableHeader": "Patients with ≥ 1, n (%) | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 69,
+          "numerator": 109,
+          "denominator": 157
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-ep-serious-related",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Serious treatment-related adverse event",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 3, Serious treatment-related TEAE",
+        "text": "Serious treatment-related TEAE | 63 (40) | 60 (41) | 57 (41)",
+        "tableHeader": "Patients with ≥ 1, n (%) | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 40,
+          "numerator": 63,
+          "denominator": 157
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-ep-delay",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Dose delay due to an adverse event",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 3, TEAE leading to dose delay",
+        "text": "TEAE leading to dose delay | 71 (45) | 64 (43) | 60 (43)",
+        "tableHeader": "Patients with ≥ 1, n (%) | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 45,
+          "numerator": 71,
+          "denominator": 157
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-ep-fatal-related",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Fatal treatment-related adverse event",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 3, Fatal treatment-related TEAE",
+        "text": "Fatal treatment-related TEAE | 4 (3) | 4 (3) | 4 (3)",
+        "tableHeader": "Patients with ≥ 1, n (%) | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 3,
+          "numerator": 4,
+          "denominator": 157
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-ep-crs",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Cytokine release syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 3, CRS",
+        "text": "CRS | 80 (51) | 75 (51) | 69 (50)",
+        "tableHeader": "Patients with ≥ 1, n (%) | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 51,
+          "numerator": 80,
+          "denominator": 157
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-ep-neutropenia",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 3, Neutropenia",
+        "text": "Neutropenia | 37 (24) | 34 (23) | 34 (24)",
+        "tableHeader": "Patients with ≥ 1, n (%) | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 24,
+          "numerator": 37,
+          "denominator": 157
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-ep-anaemia",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Anaemia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Table 3, Anemia",
+        "text": "Anemia | 33 (21) | 33 (22) | 31 (22)",
+        "tableHeader": "Patients with ≥ 1, n (%) | LBCL (N = 157) | DLBCL + HGBCL (n = 148) | DLBCL (n = 139)"
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 21,
+          "numerator": 33,
+          "denominator": 157
+        }
+      ]
+    },
+    {
+      "id": "p34-heme-ep-fatal",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Grade 5 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Results, Long-term safety",
+        "text": "Grade 5 TEAEs occurred in 13% (n = 21) of patients, including an additional 4 fatal TEAEs that occurred since the last report (COVID-19 pneumonia [n = 2], and organ failure and pneumonia [n = 1 each])."
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 13,
+          "numerator": 21,
+          "denominator": 157
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      }
+    },
+    {
+      "id": "p34-heme-ep-cytopenia",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Grade 3 or higher cytopenias",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Results, Long-term safety",
+        "text": "Grade ≥ 3 cytopenias occurred most commonly during the first 12 weeks of treatment at a rate of 30%, before decreasing over time to 0%–13% in subsequent 12-week intervals up to week 144 (Supplementary Fig. 4)."
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "First 12 weeks of treatment",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 30
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p34-heme-ep-infection-3",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Grade 3 infection",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Results, Long-term safety",
+        "text": "Infections of any grade occurred in 57% (n = 90) of patients overall; 23% (n = 36) had a grade 1 infection, 34% (n = 53) had a grade 2 infection, 24% (n = 38) had a grade 3 infection, and 2% (n = 3) had a grade 4 infection."
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 24,
+          "numerator": 38,
+          "denominator": 157
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p34-heme-ep-infection-4",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Grade 4 infection",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Results, Long-term safety",
+        "text": "Infections of any grade occurred in 57% (n = 90) of patients overall; 23% (n = 36) had a grade 1 infection, 34% (n = 53) had a grade 2 infection, 24% (n = 38) had a grade 3 infection, and 2% (n = 3) had a grade 4 infection."
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 2,
+          "numerator": 3,
+          "denominator": 157
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "p34-heme-ep-infection-5",
+      "kind": "observed-proportion",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Grade 5 infection",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Results, Long-term safety",
+        "text": "Grade 5 infections occurred in 15 patients (coronavirus disease 2019 [COVID-19] and COVID-19 pneumonia [n = 11], pneumonia [n = 2], progressive multifocal leukoencephalopathy [n = 1], and bacterial pneumonia [n = 1])."
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "numerator": 15,
+          "denominator": 157
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      }
+    },
+    {
+      "id": "p34-heme-ep-stop",
+      "kind": "reported-percentage",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Discontinuation because of a treatment-emergent adverse event",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Results, Long-term safety",
+        "text": "TEAEs led to epcoritamab discontinuation in 17% (n = 27) of patients; 4 additional patients discontinued due to an AE since the last report (listed below)."
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "percent": 17,
+          "numerator": 27,
+          "denominator": 157
+        }
+      ],
+      "sourceConflict": {
+        "location": "Table 3, overall large B-cell lymphoma cohort",
+        "text": "TEAE leading to treatment discontinuation | 26 (17) | 26 (18) | 25 (18)",
+        "note": "The table gives 26 discontinuations and the safety narrative gives 27. Both report 17%."
+      }
+    },
+    {
+      "id": "p34-heme-ep-icans-stop",
+      "kind": "observed-proportion",
+      "cohort": "epcore-nhl-1-lbcl",
+      "population": "Relapsed or refractory large B-cell lymphoma after at least two prior lines",
+      "endpoint": "Discontinuation because of immune effector cell-associated neurotoxicity syndrome",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12868022/",
+        "location": "Results, Long-term safety",
+        "text": "TEAEs leading to treatment discontinuation were COVID-19 (including COVID-19 pneumonia; n = 13 [8%]), pneumonia (n = 4; including bacterial and pseudomonal [n = 1 each]), progressive multifocal leukoencephalopathy (n = 1), neoplasms benign, malignant, and/or unspecified (n = 4; including myelodysplastic syndrome [n = 2]), myocardial infarction (n = 1), myocarditis (n = 1), nervous system disorders (n = 2; including ICANS [n = 1]), fatigue, and CRS (n = 1 each)."
+      },
+      "context": {
+        "location": "Results, Baseline demographics and clinical characteristics",
+        "text": "A total of 157 patients with LBCL were enrolled and received epcoritamab monotherapy."
+      },
+      "analysis": "secondary",
+      "assessment": "Through the three-year update",
+      "groups": [
+        {
+          "group": "Epcoritamab",
+          "numerator": 1,
+          "denominator": 157
+        }
+      ]
+    }
+  ]
+}

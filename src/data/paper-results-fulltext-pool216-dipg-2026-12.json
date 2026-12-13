@@ -1,0 +1,595 @@
+{
+  "26399631": [
+    {
+      "id": "p216-os",
+      "cohort": "p216-os",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Children with biopsy-confirmed diffuse intrinsic pontine glioma and an H3.1 or H3.3 mutation with survival follow-up",
+      "groupBasis": "measured-characteristic",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 4.51e-05,
+        "test": "log-rank test"
+      },
+      "groups": [
+        {
+          "group": "H3.1 mutation",
+          "median": 15
+        },
+        {
+          "group": "H3.3 mutation",
+          "median": 9.2
+        }
+      ],
+      "context": {
+        "location": "Materials and methods, Survival curves comparisons",
+        "text": "Survival functions were estimated with the Kaplan–Meier method and all survival function estimate comparisons were performed using a log-rank test."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654747/",
+        "location": "Results, HIST1H3B K27M mutation is associated with a less aggressive behaviour in DIPG",
+        "text": "with a median OS of 15.0 months for patients with H3.1 mutations compared to 9.2 months for H3.3-mutated patients (Fig. 5c, d; p value = 4.51e−05, log-rank test)."
+      }
+    },
+    {
+      "id": "p216-rt",
+      "cohort": "p216-rt",
+      "kind": "reported-percentage",
+      "endpoint": "Good clinical response to radiotherapy",
+      "endpointType": "clinical",
+      "population": "Children with biopsy-confirmed diffuse intrinsic pontine glioma and an H3.1 or H3.3 mutation assessed for clinical improvement on stable or decreasing steroid doses",
+      "groupBasis": "measured-characteristic",
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.0263,
+        "test": "Fisher exact test"
+      },
+      "assessment": "Clinical assessment after radiotherapy",
+      "groups": [
+        {
+          "group": "H3.1 mutation",
+          "percent": 85
+        },
+        {
+          "group": "H3.3 mutation",
+          "percent": 55.3
+        }
+      ],
+      "context": {
+        "location": "Materials and methods, Radiological assessment",
+        "text": "Response to radiotherapy was judged by the clinical improvement only in patients with stable or decreasing doses of steroids to avoid misinterpretation of the radiology due to pseudoprogression [12]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654747/",
+        "location": "Results, HIST1H3B K27M mutation is associated with a less aggressive behaviour in DIPG",
+        "text": "H3.1 patients were associated with a better clinical response to radiotherapy (85 vs. 55.3 % of good clinical responders, p value = 0.0263)"
+      }
+    },
+    {
+      "id": "p216-relapse",
+      "cohort": "p216-mri",
+      "kind": "observed-proportion",
+      "endpoint": "Metastatic relapse",
+      "endpointType": "clinical",
+      "population": "Children with biopsy-confirmed diffuse intrinsic pontine glioma and an H3.1 or H3.3 mutation who had MRI within the last two months of life",
+      "groupBasis": "single-group",
+      "assessment": "Follow-up with MRI within the last two months of life",
+      "groups": [
+        {
+          "group": "Children with late MRI",
+          "numerator": 15,
+          "denominator": 41
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654747/",
+        "location": "Results, K27M mutations in H3.3 and H3.1 mutations drive two distinct oncogenic programmes",
+        "text": "This observation is fully concordant with our clinico-radiological follow-up of 41 DIPG patients who had an MRI within the last 2 months of life, which indicated that all but one of fifteen patients presenting a metastatic relapse belonged to the H3F3A-mutated subgroup (p value = 0.04)."
+      }
+    },
+    {
+      "id": "p216-symptoms",
+      "cohort": "p216-relapse",
+      "kind": "observed-proportion",
+      "endpoint": "Symptoms attributed to metastases before death",
+      "endpointType": "clinical",
+      "population": "Children with diffuse intrinsic pontine glioma and metastatic relapse in the late MRI cohort",
+      "groupBasis": "single-group",
+      "assessment": "Before death",
+      "groups": [
+        {
+          "group": "Children with metastatic relapse",
+          "numerator": 10,
+          "denominator": 15
+        }
+      ],
+      "context": {
+        "location": "Results, K27M mutations in H3.3 and H3.1 mutations drive two distinct oncogenic programmes",
+        "text": "This observation is fully concordant with our clinico-radiological follow-up of 41 DIPG patients who had an MRI within the last 2 months of life, which indicated that all but one of fifteen patients presenting a metastatic relapse belonged to the H3F3A-mutated subgroup (p value = 0.04)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654747/",
+        "location": "Results, K27M mutations in H3.3 and H3.1 mutations drive two distinct oncogenic programmes",
+        "text": "Ten of them had symptoms before death related to the metastases (seizures, raised intracranial pressure without hydrocephalus)"
+      }
+    },
+    {
+      "id": "p216-trimethylation",
+      "cohort": "p216-ihc",
+      "kind": "reported-percentage",
+      "endpoint": "Loss of H3K27 trimethylation by immunohistochemistry",
+      "endpointType": "biomarker",
+      "population": "Diagnostic biopsy samples from children with diffuse intrinsic pontine glioma tested for H3K27 trimethylation",
+      "groupBasis": "single-group",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Biopsy samples tested",
+          "numerator": 59,
+          "denominator": 62,
+          "percent": 95
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654747/",
+        "location": "Results, Loss of H3K27me3 and histone H3 mutation as hallmarks of DIPG",
+        "text": "We observed an H3K27me3 loss in 95 % of DIPG samples (59/62) (Fig. 1a, c)."
+      }
+    },
+    {
+      "id": "p216-gain-1q",
+      "cohort": "p216-cgh",
+      "kind": "reported-percentage",
+      "endpoint": "Gain of chromosome arm 1q",
+      "endpointType": "biomarker",
+      "population": "Children with biopsy-confirmed diffuse intrinsic pontine glioma and an H3.1 or H3.3 mutation with tumour copy number data",
+      "groupBasis": "measured-characteristic",
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.035
+      },
+      "assessment": "Comparative genomic hybridisation of biopsy tissue",
+      "groups": [
+        {
+          "group": "H3.1 mutation",
+          "percent": 83
+        },
+        {
+          "group": "H3.3 mutation",
+          "percent": 44
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654747/",
+        "location": "Results, Landscape of genomic alterations in H3.3- and H3.1-mutated DIPG",
+        "text": "We observed a more frequent gain of chromosomes 1q (83 vs. 44 %; p value = 0.035) and 2 (75 vs. 16 %; p value = 0.0008) in the H3.1 subgroup, whereas loss of 17p13.1 (8 vs. 48 %; p value = 0.0272) was preferentially found in H3.3 tumours (Fig. 2)."
+      }
+    },
+    {
+      "id": "p216-gain-2",
+      "cohort": "p216-cgh",
+      "kind": "reported-percentage",
+      "endpoint": "Gain of chromosome 2",
+      "endpointType": "biomarker",
+      "population": "Children with biopsy-confirmed diffuse intrinsic pontine glioma and an H3.1 or H3.3 mutation with tumour copy number data",
+      "groupBasis": "measured-characteristic",
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.0008
+      },
+      "assessment": "Comparative genomic hybridisation of biopsy tissue",
+      "groups": [
+        {
+          "group": "H3.1 mutation",
+          "percent": 75
+        },
+        {
+          "group": "H3.3 mutation",
+          "percent": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654747/",
+        "location": "Results, Landscape of genomic alterations in H3.3- and H3.1-mutated DIPG",
+        "text": "We observed a more frequent gain of chromosomes 1q (83 vs. 44 %; p value = 0.035) and 2 (75 vs. 16 %; p value = 0.0008) in the H3.1 subgroup, whereas loss of 17p13.1 (8 vs. 48 %; p value = 0.0272) was preferentially found in H3.3 tumours (Fig. 2)."
+      }
+    },
+    {
+      "id": "p216-loss-17p",
+      "cohort": "p216-cgh",
+      "kind": "reported-percentage",
+      "endpoint": "Loss of 17p13.1",
+      "endpointType": "biomarker",
+      "population": "Children with biopsy-confirmed diffuse intrinsic pontine glioma and an H3.1 or H3.3 mutation with tumour copy number data",
+      "groupBasis": "measured-characteristic",
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.0272
+      },
+      "assessment": "Comparative genomic hybridisation of biopsy tissue",
+      "groups": [
+        {
+          "group": "H3.1 mutation",
+          "percent": 8
+        },
+        {
+          "group": "H3.3 mutation",
+          "percent": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654747/",
+        "location": "Results, Landscape of genomic alterations in H3.3- and H3.1-mutated DIPG",
+        "text": "We observed a more frequent gain of chromosomes 1q (83 vs. 44 %; p value = 0.035) and 2 (75 vs. 16 %; p value = 0.0008) in the H3.1 subgroup, whereas loss of 17p13.1 (8 vs. 48 %; p value = 0.0272) was preferentially found in H3.3 tumours (Fig. 2)."
+      }
+    },
+    {
+      "id": "p216-atrx",
+      "cohort": "p216-atrx",
+      "kind": "reported-percentage",
+      "endpoint": "Loss of ATRX expression",
+      "endpointType": "biomarker",
+      "population": "Children with H3.3-mutated diffuse intrinsic pontine glioma assessed for ATRX expression",
+      "groupBasis": "single-group",
+      "assessment": "Immunohistochemistry of biopsy tissue",
+      "groups": [
+        {
+          "group": "H3.3-mutated tumours",
+          "percent": 24
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654747/",
+        "location": "Results, Landscape of genomic alterations in H3.3- and H3.1-mutated DIPG",
+        "text": "ATRX expression was also evaluated by IHC, and ATRX loss was only found in 24 % of H3.3-mutated tumours (suppl. Fig S3e, f)."
+      }
+    }
+  ],
+  "36259971": [
+    {
+      "id": "p216-bc-feasible",
+      "cohort": "p216-bc",
+      "kind": "observed-proportion",
+      "endpoint": "Manufacture of sufficient CAR T cells for the planned first two courses",
+      "endpointType": "clinical",
+      "population": "BrainChild-03 arm C, children and young adults with diffuse intrinsic pontine glioma after radiotherapy, initial five enrolled on the first dose regimen",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Product manufacture before treatment",
+      "groups": [
+        {
+          "group": "Initial arm C enrollees",
+          "numerator": 5,
+          "denominator": 5
+        }
+      ],
+      "context": {
+        "location": "Methods, Clinical Evaluations",
+        "text": "Feasibility is defined as generating sufficient therapeutic product to receive all scheduled doses in Courses 1 and 2 at the intended DL per assigned Dose Regimen after two attempts using a single apheresis product for starting material."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827115/",
+        "location": "Results, Manufacturing and phenotype of patient-derived B7-H3CAR T cell products",
+        "text": "All five DIPG patients enrolled on Arm C met feasibility for generating a specified CAR T cell product"
+      }
+    },
+    {
+      "id": "p216-bc-dlt",
+      "cohort": "p216-bc-eval",
+      "kind": "observed-proportion",
+      "endpoint": "Dose-limiting toxicity",
+      "endpointType": "safety",
+      "population": "BrainChild-03 arm C, children and young adults with diffuse intrinsic pontine glioma after radiotherapy, first three evaluable patients on the first dose regimen",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "maturity": {
+        "final": false
+      },
+      "assessment": "From first infusion through 28 days after the final infusion",
+      "groups": [
+        {
+          "group": "Intraventricular B7-H3 CAR T cells",
+          "numerator": 0,
+          "denominator": 3
+        }
+      ],
+      "context": {
+        "location": "Results, Repetitive intraventricular B7-H3-specific CAR T cell infusions",
+        "text": "The initial three evaluable patients with DIPG"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827115/",
+        "location": "Results, Repetitive intraventricular B7-H3-specific CAR T cell infusions",
+        "text": "No patient experienced a DLT; and while on protocol therapy no patients received anakinra, bevacizumab, dexamethasone, or tocilizumab and no patients required pediatric intensive care unit (PICU) admission."
+      }
+    },
+    {
+      "id": "p216-bc-headache",
+      "cohort": "p216-bc-eval",
+      "kind": "observed-proportion",
+      "endpoint": "Headache possibly, probably or definitely related to infusion",
+      "endpointType": "safety",
+      "population": "BrainChild-03 arm C, children and young adults with diffuse intrinsic pontine glioma after radiotherapy, first three evaluable patients on the first dose regimen",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "maturity": {
+        "final": false
+      },
+      "assessment": "Following infusions",
+      "groups": [
+        {
+          "group": "Intraventricular B7-H3 CAR T cells",
+          "numerator": 3,
+          "denominator": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827115/",
+        "location": "Results, Repetitive intraventricular B7-H3-specific CAR T cell infusions",
+        "text": "The most consistent adverse events possibly, probably, or definitely related to CAR T cell infusions were headache (3/3), nausea/vomiting (3/3), and fever (3/3) usually beginning within 24 hours of infusion and returning to baseline within 72 hours (Supplementary Figure 9, Supplementary Table 1)."
+      }
+    },
+    {
+      "id": "p216-bc-nausea",
+      "cohort": "p216-bc-eval",
+      "kind": "observed-proportion",
+      "endpoint": "Nausea or vomiting possibly, probably or definitely related to infusion",
+      "endpointType": "safety",
+      "population": "BrainChild-03 arm C, children and young adults with diffuse intrinsic pontine glioma after radiotherapy, first three evaluable patients on the first dose regimen",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "maturity": {
+        "final": false
+      },
+      "assessment": "Following infusions",
+      "groups": [
+        {
+          "group": "Intraventricular B7-H3 CAR T cells",
+          "numerator": 3,
+          "denominator": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827115/",
+        "location": "Results, Repetitive intraventricular B7-H3-specific CAR T cell infusions",
+        "text": "The most consistent adverse events possibly, probably, or definitely related to CAR T cell infusions were headache (3/3), nausea/vomiting (3/3), and fever (3/3) usually beginning within 24 hours of infusion and returning to baseline within 72 hours (Supplementary Figure 9, Supplementary Table 1)."
+      }
+    },
+    {
+      "id": "p216-bc-fever",
+      "cohort": "p216-bc-eval",
+      "kind": "observed-proportion",
+      "endpoint": "Fever possibly, probably or definitely related to infusion",
+      "endpointType": "safety",
+      "population": "BrainChild-03 arm C, children and young adults with diffuse intrinsic pontine glioma after radiotherapy, first three evaluable patients on the first dose regimen",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "maturity": {
+        "final": false
+      },
+      "assessment": "Following infusions",
+      "groups": [
+        {
+          "group": "Intraventricular B7-H3 CAR T cells",
+          "numerator": 3,
+          "denominator": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827115/",
+        "location": "Results, Repetitive intraventricular B7-H3-specific CAR T cell infusions",
+        "text": "The most consistent adverse events possibly, probably, or definitely related to CAR T cell infusions were headache (3/3), nausea/vomiting (3/3), and fever (3/3) usually beginning within 24 hours of infusion and returning to baseline within 72 hours (Supplementary Figure 9, Supplementary Table 1)."
+      }
+    },
+    {
+      "id": "p216-bc-picu",
+      "cohort": "p216-bc-eval",
+      "kind": "observed-proportion",
+      "endpoint": "Admission to paediatric intensive care",
+      "endpointType": "safety",
+      "population": "BrainChild-03 arm C, children and young adults with diffuse intrinsic pontine glioma after radiotherapy, first three evaluable patients on the first dose regimen",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "maturity": {
+        "final": false
+      },
+      "assessment": "During protocol therapy",
+      "groups": [
+        {
+          "group": "Intraventricular B7-H3 CAR T cells",
+          "numerator": 0,
+          "denominator": 3
+        }
+      ],
+      "context": {
+        "location": "Results, Repetitive intraventricular B7-H3-specific CAR T cell infusions",
+        "text": "The initial three evaluable patients with DIPG"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827115/",
+        "location": "Results, Repetitive intraventricular B7-H3-specific CAR T cell infusions",
+        "text": "No patient experienced a DLT; and while on protocol therapy no patients received anakinra, bevacizumab, dexamethasone, or tocilizumab and no patients required pediatric intensive care unit (PICU) admission."
+      }
+    },
+    {
+      "id": "p216-bc-pressure",
+      "cohort": "p216-bc-eval",
+      "kind": "observed-proportion",
+      "endpoint": "Radiographic evidence of elevated intracranial pressure",
+      "endpointType": "safety",
+      "population": "BrainChild-03 arm C, children and young adults with diffuse intrinsic pontine glioma after radiotherapy, first three evaluable patients on the first dose regimen",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "maturity": {
+        "final": false
+      },
+      "assessment": "During protocol follow-up",
+      "groups": [
+        {
+          "group": "Intraventricular B7-H3 CAR T cells",
+          "numerator": 0,
+          "denominator": 3
+        }
+      ],
+      "context": {
+        "location": "Results, Repetitive intraventricular B7-H3-specific CAR T cell infusions",
+        "text": "The initial three evaluable patients with DIPG"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827115/",
+        "location": "Results, Clinical and neuroimaging outcomes",
+        "text": "No patients demonstrated radiographic evidence of elevated intracranial pressure (ICP), clinical signs of herniation, or required acute neurosurgical interventions."
+      }
+    },
+    {
+      "id": "p216-bc-herniation",
+      "cohort": "p216-bc-eval",
+      "kind": "observed-proportion",
+      "endpoint": "Clinical signs of herniation",
+      "endpointType": "safety",
+      "population": "BrainChild-03 arm C, children and young adults with diffuse intrinsic pontine glioma after radiotherapy, first three evaluable patients on the first dose regimen",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "maturity": {
+        "final": false
+      },
+      "assessment": "During protocol follow-up",
+      "groups": [
+        {
+          "group": "Intraventricular B7-H3 CAR T cells",
+          "numerator": 0,
+          "denominator": 3
+        }
+      ],
+      "context": {
+        "location": "Results, Repetitive intraventricular B7-H3-specific CAR T cell infusions",
+        "text": "The initial three evaluable patients with DIPG"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827115/",
+        "location": "Results, Clinical and neuroimaging outcomes",
+        "text": "No patients demonstrated radiographic evidence of elevated intracranial pressure (ICP), clinical signs of herniation, or required acute neurosurgical interventions."
+      }
+    },
+    {
+      "id": "p216-bc-surgery",
+      "cohort": "p216-bc-eval",
+      "kind": "observed-proportion",
+      "endpoint": "Need for acute neurosurgical intervention",
+      "endpointType": "safety",
+      "population": "BrainChild-03 arm C, children and young adults with diffuse intrinsic pontine glioma after radiotherapy, first three evaluable patients on the first dose regimen",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "maturity": {
+        "final": false
+      },
+      "assessment": "During protocol follow-up",
+      "groups": [
+        {
+          "group": "Intraventricular B7-H3 CAR T cells",
+          "numerator": 0,
+          "denominator": 3
+        }
+      ],
+      "context": {
+        "location": "Results, Repetitive intraventricular B7-H3-specific CAR T cell infusions",
+        "text": "The initial three evaluable patients with DIPG"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827115/",
+        "location": "Results, Clinical and neuroimaging outcomes",
+        "text": "No patients demonstrated radiographic evidence of elevated intracranial pressure (ICP), clinical signs of herniation, or required acute neurosurgical interventions."
+      }
+    },
+    {
+      "id": "p216-bc-alive",
+      "cohort": "p216-bc-eval",
+      "kind": "observed-proportion",
+      "endpoint": "Alive at the preliminary report with unequal follow-up",
+      "endpointType": "clinical",
+      "population": "BrainChild-03 arm C, children and young adults with diffuse intrinsic pontine glioma after radiotherapy, first three evaluable patients on the first dose regimen",
+      "groupBasis": "single-group",
+      "analysis": "interim",
+      "timeOrigin": "diagnosis",
+      "maturity": {
+        "final": false
+      },
+      "assessment": "At the preliminary report, 20 to 36 months from diagnosis",
+      "groups": [
+        {
+          "group": "Intraventricular B7-H3 CAR T cells",
+          "numerator": 3,
+          "denominator": 3
+        }
+      ],
+      "context": {
+        "location": "Results, Repetitive intraventricular B7-H3-specific CAR T cell infusions",
+        "text": "The initial three evaluable patients with DIPG"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827115/",
+        "location": "Results, Clinical and neuroimaging outcomes",
+        "text": "S005 with progressive disease remains alive 17 months from enrollment and 36 months from diagnosis; S008 with stable disease remains alive 16 months from enrollment and 20 months from diagnosis. S014 with progressive disease remains alive 12 months from enrollment and 26 months from diagnosis."
+      }
+    },
+    {
+      "id": "p216-bc-csf",
+      "cohort": "p216-bc-eval",
+      "kind": "observed-proportion",
+      "endpoint": "CAR T cells detected in cerebrospinal fluid by flow cytometry",
+      "endpointType": "biomarker",
+      "population": "BrainChild-03 arm C, children and young adults with diffuse intrinsic pontine glioma after radiotherapy, first three evaluable patients on the first dose regimen",
+      "groupBasis": "single-group",
+      "assessment": "Available samples after infusion, with infrequent sampling in one patient",
+      "groups": [
+        {
+          "group": "Intraventricular B7-H3 CAR T cells",
+          "numerator": 2,
+          "denominator": 3
+        }
+      ],
+      "context": {
+        "location": "Results, B7-H3 CAR T cells were detectable in the CSF",
+        "text": "CSF biospecimens were infrequently available for S014 due to neurosurgical guidance not to draw back from her Ommaya (based on its location, though infusion was uncomplicated) and, in the few samples available, CAR T cells were not detected."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827115/",
+        "location": "Results, B7-H3 CAR T cells were detectable in the CSF of DIPG patients post infusion",
+        "text": "We detected circulating EGFRt+ CAR T cells in the CSF of 2 out of 3 evaluable patients"
+      }
+    }
+  ]
+}

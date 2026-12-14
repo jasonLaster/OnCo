@@ -574,7 +574,7 @@ function surfaces(ctx: ProbeContext) {
       if (bad.length) defBad.push(`${d.id}: [${bad}]`);
     }
     // These are findings: a defeater written from a paper the graph holds no quote or result of prints that paper's figures.
-    // The ratchet is the count on 11 December 2026; it can fall, and a new unsourced figure fails here.
+    // The ratchet is the count on 13 December 2026, when the last of them was sourced or reworded; a new unsourced figure fails here.
     L.note(`${defBad.length}/${g.defeaters.length} defeaters print a figure from a document the graph holds no result or quote of`);
     L.check(defBad.length <= DEFEATER_UNSOURCED_RATCHET, `${defBad.length} defeaters print an unsourced figure, over the ratchet of ${DEFEATER_UNSOURCED_RATCHET}: ${first(defBad, 4)}`);
     // 4. Input labels: a figure in a label is one of the input's values, the claim's, or a landmark of its results.
@@ -848,8 +848,8 @@ function surfaces(ctx: ProbeContext) {
   });
 }
 
-/** The count of defeaters printing a figure from a document the graph holds no result or quote of, on 11 December 2026. It falls; it does not rise. */
-export const DEFEATER_UNSOURCED_RATCHET = 18;
+/** The count of defeaters printing a figure from a document the graph holds no result or quote of. It was 18 on 11 December 2026 and 0 on 13 December; it does not rise. */
+export const DEFEATER_UNSOURCED_RATCHET = 0;
 /** The count of input labels printing a figure no value or claim of the input carries, on 11 December 2026. It falls; it does not rise. */
 export const INPUT_LABEL_UNSOURCED_RATCHET = 12;
 

@@ -1,0 +1,56 @@
+{
+  "paper-abramson-nature": {
+    "pmid": "38718835",
+    "replace": {
+      "asOf": "2026-12-13",
+      "paperType": "computational",
+      "tags": [],
+      "tldr": "AlphaFold 3 predicted how proteins and other molecules fit together. The researchers checked its predictions against structures measured in the lab.",
+      "summary": "The researchers compared predictions with 8,856 structures released by the Protein Data Bank between May 2022 and January 2023. They scored individual chains and the places where molecules meet, grouping similar examples together. In a separate test of 428 structures, AlphaFold 3 placed small molecules in the right part of a protein more often than the docking program Vina. For that test, the team used a version trained with an earlier cutoff so the test structures would be new to it.\n\nFor antibodies, the researchers studied 71 complexes with 166 contact surfaces grouped into 65 clusters. Choosing the highest ranked prediction from 1,000 runs improved accuracy compared with choosing from five. That improvement took more computing time and did not carry over to all types of molecules.",
+      "findings": [
+        "AlphaFold 3 predicted contacts between proteins more accurately than AlphaFold-Multimer in the comparison using structures with little similarity to the training data.",
+        "On the RNA targets shared with each competitor, AlphaFold 3 performed better on average than the automated methods tested. The best team with human input did better.",
+        "Even after the researchers penalised errors in molecular orientation, 4.4% of predictions in the docking benchmark had an error in the handedness of a molecule."
+      ],
+      "whatItMeans": "Researchers can use these predictions to decide which molecular structures to study in the lab. A predicted fit alone cannot tell someone whether a medicine will help them.",
+      "caveats": [
+        "The model can put atoms on top of one another or predict an ordered shape where the molecule is flexible. It can miss different shapes a molecule takes in solution.",
+        "The authors gave no statistical test for the small RNA competition. The text and methods differ on the number of targets, and each comparison used only shared predictions.",
+        "The main accuracy table is an image. The figures in that table could not be verified from its text."
+      ]
+    }
+  },
+  "paper-totem-genecast-bmc-cancer-2024": {
+    "pmid": "39009999",
+    "replace": {
+      "asOf": "2026-12-13",
+      "tldr": "In a test set of blood samples from people already known to have cancer, the blood test detected 67.3% of cancers overall and 45.7% of those at stage I or II.",
+      "summary": "Researchers at two hospitals in China collected blood before surgery or other treatment. They used 57 markers to look for cancer and 873 to predict where it started. The first group included 733 people with one of seven cancers and 500 healthy controls. Researchers used separate samples to develop and test the models. In testing, the blood test detected 148 of 220 cancers and gave a negative result for all 150 healthy controls. Among the 81 cancers known to be at stage I or II, it detected 45.7%.\n\nThe researchers then tested the fixed models in a separate group with only liver and stomach cancers. The test detected 54 of 79 liver cancers and 46 of 100 stomach cancers. It gave a negative result for 98.6% of the 143 healthy controls. The first prediction of where the cancer started was correct for 76% of the 100 cancers the test detected in this group.",
+      "findings": [
+        "The first prediction of cancer origin was correct for 77.7% of the 148 cancers detected in testing. One of the first two predictions was correct for 86.5%.",
+        "In the separate validation group, the test detected 55.9% of known cancers. Among those detected, one of the first two predictions identified the origin in 84%.",
+        "The researchers reported no significant difference by age in the blood test score within any of the three validation groups they checked."
+      ],
+      "whatItMeans": "The study asked how well a blood test recognised cancer in blood samples from people whose cancer status was already known. It cannot tell us how often a positive result in routine screening would turn out to be cancer or whether screening would help people live longer.",
+      "caveats": [
+        "Controls were healthy at enrolment, with no later check for missed cancers. The study did not test people with benign conditions that could resemble cancer.",
+        "Stage was unavailable for 132 of 513 training cases, 58 of 220 testing cases and 85 of 179 independent validation cases. The paper does not specify when stage was assigned.",
+        "Only liver and stomach cancers had independent validation. The validation controls were younger on average than the people with cancer.",
+        "The Results section and the abstract disagree on whether the smaller panel used seven or 21 markers for the reported detection scores. The stage I and II training sensitivity interval is reproduced as printed.",
+        "The authors include researchers affiliated with Genecast."
+      ],
+      "cohorts": [
+        { "name": "Training cases", "role": "training", "n": 513, "unit": "specimens", "description": "Breast, colorectal, oesophageal, liver, lung, pancreatic and stomach cancers", "subgroups": [{ "label": "Stage I or II", "n": 187 }, { "label": "Stage unavailable", "n": 132 }, { "label": "Detected cancers used for origin prediction", "n": 336 }] },
+        { "name": "Training controls", "role": "training", "n": 350, "unit": "specimens", "description": "Healthy at enrolment, used to set the score threshold" },
+        { "name": "Held-out testing cases", "role": "validation", "n": 220, "unit": "specimens", "description": "Random split by cancer type and stage", "subgroups": [{ "label": "Stage I or II", "n": 81 }, { "label": "Stage unavailable", "n": 58 }, { "label": "Detected cancers used for origin prediction", "n": 148 }] },
+        { "name": "Held-out testing controls", "role": "validation", "n": 150, "unit": "specimens" },
+        { "name": "Independent validation cases", "role": "external-validation", "n": 179, "unit": "specimens", "description": "Recruited after the models were fixed", "subgroups": [{ "label": "Liver cancer", "n": 79 }, { "label": "Stomach cancer", "n": 100 }, { "label": "Stage unavailable", "n": 85 }, { "label": "Detected cancers used for origin prediction", "n": 100 }] },
+        { "name": "Independent validation controls", "role": "external-validation", "n": 143, "unit": "specimens" }
+      ],
+      "biomarkerDefinitions": [
+        { "name": "TOTEM cancer detection", "method": "Targeted methylation sequencing with enzymatic conversion", "panelSize": 57, "specimen": "Plasma cell-free DNA", "timepoint": "Before surgery or other treatment", "positivity": "Score above 4.451, the 98th percentile among training controls", "cutoffBasis": "cohort-percentile" },
+        { "name": "TOTEM cancer origin", "method": "Ensemble classifier using methylation markers", "panelSize": 873, "specimen": "Plasma cell-free DNA", "timepoint": "Before surgery or other treatment", "cohort": "Cancers correctly detected by the first test" }
+      ]
+    }
+  }
+}

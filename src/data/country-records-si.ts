@@ -122,11 +122,11 @@ const institutions: InstitutionInput[] = [
 const papers: PaperInput[] = [
   p({ id: "paper-irzaldy-hpv-vaccination-cin2-slovenia-lanepe-2025", name: "Impact of Slovenia's national HPV vaccination programme for girls on cytology screening performance and CIN2+ incidence: five-year population-based results",
     journal: "The Lancet Regional Health: Europe", year: 2025, doi: "10.1016/j.lanepe.2024.101203", pmid: "39834615", authors: "Irzaldy A, Jerman T, de Kok IMCM, et al., Ivanuš U", paperType: "observational",
-    tldr: "In Slovenia's cervical screening registry, women in the first birth cohorts offered HPV vaccination as girls had 42% fewer high-grade cervical lesions than the cohort just before them, even though only about half were vaccinated.",
+    tldr: "In Slovenia's cervical screening registry, women in the first birth cohorts offered HPV vaccination as girls had a 42% lower rate of high-grade cervical lesions than the cohort just before them, even though only about half were vaccinated.",
     summary: "A cohort study using Slovenia's cervical screening registry, comparing women born 1998 to 2001, the first cohort targeted by the preadolescent HPV vaccination programme, with women born 1994 to 1997, the last cohort not targeted, in cytology screening, to which women in Slovenia are invited from age 20.",
-    findings: ["Annual quadrivalent vaccine coverage in the targeted cohort was between 48.7% and 55.2%.", "CIN2+ incidence was lower in the vaccine-targeted cohort (incidence rate ratio 0.58, 95% CI 0.49 to 0.69).", "The CIN2+ detection rate was 0.31% (79 of 25,185) against 0.55% (165 of 30,181), and the positive predictive value of an abnormal smear fell from 39.0% to 26.8%."],
-    whatItMeans: "Vaccination is already reducing precancer in young Slovenian women, and the authors argue that screening needs to change for vaccinated cohorts.",
-    caveats: ["Compares birth cohorts rather than vaccinated and unvaccinated individuals; funded by EU Horizon 2020."],
+    findings: ["Annual quadrivalent vaccine coverage in the targeted cohort was between 48.7% and 55.2%.", "CIN2+ incidence was lower in the vaccine-targeted cohort (incidence rate ratio 0.58, 95% CI 0.49 to 0.69).", "The CIN2+ detection rate was 0.31% (79 of 25,185) against 0.55% (165 of 30,181), and the share of high-grade smear results that proved to be CIN2+ (positive predictive value) was 26.8% against 39.0%."],
+    whatItMeans: "Young Slovenian women in the first cohorts offered vaccination had less cervical precancer, and the authors argue that screening needs to change for vaccinated cohorts.",
+    caveats: ["Compares birth cohorts rather than vaccinated and unvaccinated individuals; funded by EU Horizon 2020.", "The two cohorts were screened in different calendar years, and the study had no record of which women were vaccinated.", "The authors note that vaccinated women may be more likely to attend screening."],
     cancers: ["cervical"], links: [doi("10.1016/j.lanepe.2024.101203", "DOI"), pubmed("39834615")] }),
 ];
 

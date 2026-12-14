@@ -107,3 +107,4 @@ import { pool276 } from "./ingestion-backfill-pool276-quito-burosumab-2026-12"; 
 import { pool277 } from "./ingestion-backfill-pool277-population-2026-12"; ingestionPools.push(pool277);
 import { pool278 } from "./ingestion-backfill-pool278-beverages-sotorasib-2026-12"; ingestionPools.push(pool278);
 import { pool279 } from "./ingestion-backfill-pool279-population-2026-12"; ingestionPools.push(pool279);
+import { pool281 } from "./ingestion-backfill-pool281-entrectinib-2026-12"; ingestionPools.push(pool281);

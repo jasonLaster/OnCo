@@ -149,6 +149,10 @@ describe("argument graph: numbers and applicability", () => {
   it("keeps no applicability note for a gap that is not there", () => {
     const stale = claims.flatMap(c => c.evidence.flatMap(l => {
       const live = new Set(g.lineGaps(c, l).map(x => x.key));
+      // Time-specific notes address a doubt on this evidence line. A second time can clear it.
+      if ("time-specific" in l.applicability && g.doubts(c).some(d => d.key === `${c.id}/${l.result}/time-specific`)) {
+        live.add("time-specific");
+      }
       return Object.keys(l.applicability).filter(k => !live.has(k) && !DOUBT_NOTE_KEYS.has(k)).map(k => `${c.id} <- ${l.result ?? l.quote?.label}: ${k}`);
     }));
     expect(stale).toEqual([]);

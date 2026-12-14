@@ -16428,6 +16428,13 @@
    "model": {
     "type": "cox",
     "name": "Piecewise Cox"
+   },
+   "hazards": "non-proportional",
+   "effectTime": {
+    "until": {
+     "value": 1.85,
+     "unit": "months"
+    }
    }
   },
   {
@@ -16453,6 +16460,13 @@
    "model": {
     "type": "cox",
     "name": "Piecewise Cox"
+   },
+   "hazards": "non-proportional",
+   "effectTime": {
+    "from": {
+     "value": 1.85,
+     "unit": "months"
+    }
    }
   },
   {
@@ -87396,6 +87410,12 @@
    "context": {
     "location": "Methods, subgroup analyses",
     "text": "Additionally, Fine-Gray competing risks regression models, adjusted for relevant covariates and stratified by trial, were applied to estimate subdistribution hazard ratios (HRs) with 95% CIs."
+   },
+   "effectTime": {
+    "from": {
+     "value": 6,
+     "unit": "years"
+    }
    }
   },
   {
@@ -87432,6 +87452,12 @@
    "context": {
     "location": "Methods, subgroup analyses",
     "text": "Additionally, Fine-Gray competing risks regression models, adjusted for relevant covariates and stratified by trial, were applied to estimate subdistribution hazard ratios (HRs) with 95% CIs."
+   },
+   "effectTime": {
+    "from": {
+     "value": 6,
+     "unit": "years"
+    }
    }
   },
   {
@@ -87468,6 +87494,12 @@
    "context": {
     "location": "Methods, subgroup analyses",
     "text": "Additionally, Fine-Gray competing risks regression models, adjusted for relevant covariates and stratified by trial, were applied to estimate subdistribution hazard ratios (HRs) with 95% CIs."
+   },
+   "effectTime": {
+    "from": {
+     "value": 6,
+     "unit": "years"
+    }
    }
   },
   {
@@ -87505,6 +87537,12 @@
    "context": {
     "location": "Methods, subgroup analyses",
     "text": "Additionally, Fine-Gray competing risks regression models, adjusted for relevant covariates and stratified by trial, were applied to estimate subdistribution hazard ratios (HRs) with 95% CIs."
+   },
+   "effectTime": {
+    "from": {
+     "value": 6,
+     "unit": "years"
+    }
    }
   },
   {

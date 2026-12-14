@@ -737,7 +737,13 @@
         "text": "In the first 42 months (the point where the Kaplan–Meier curves intersected), the HR for participants randomly assigned to surgery and chemotherapy versus chemotherapy alone was 1·28 (95% CI 1·02 to 1·60, p=0·032), indicating a 28% increase in the risk of death in the surgery group.",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136673/"
       },
-      "timeOrigin": "randomization"
+      "timeOrigin": "randomization",
+      "effectTime": {
+        "until": {
+          "value": 42,
+          "unit": "months"
+        }
+      }
     },
     {
       "id": "meso-mars-median",

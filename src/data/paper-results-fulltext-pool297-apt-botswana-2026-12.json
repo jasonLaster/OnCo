@@ -1,0 +1,4267 @@
+{
+ "25564897": [
+  {
+   "id": "p297-apt-idfs-3y",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Survival free from invasive disease",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Efficacy",
+    "text": "According to the sequential Poisson test, the primary outcome was highly significant (P<0.001). The Kaplan–Meier plot and the 95% confidence interval for survival free from invasive disease (Fig. 2A) show a 3-year rate of 98.7% (95% confidence interval [CI], 97.6 to 99.8)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "endpointDefinition": "The P value is from a sequential Poisson test of the event count against a prespecified unacceptable three-year event rate, not from a comparison with another treatment.",
+   "analysis": "primary",
+   "timeOrigin": "not-stated",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 4.0,
+    "unit": "years"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "The median follow-up time was 4.0 years; the maximum follow-up period was 6.2 years."
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "percent": 98.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 97.6,
+      "upper": 99.8
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-apt-rfi-3y",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Recurrence-free interval",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Efficacy",
+    "text": "The 3-year rate of recurrence-free survival was 99.2% (95% CI, 98.4 to 100)"
+   },
+   "analysis": "exploratory",
+   "timeOrigin": "not-stated",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "context": {
+    "location": "Results, Efficacy",
+    "text": "The duration of the recurrence-free interval (which, unlike recurrence-free survival, did not include death from cancer other than breast cancer) according to standardized efficacy end points15 was considered to be an exploratory end point."
+   },
+   "sourceConflict": {
+    "text": "The 3-year rate of recurrence-free survival was 99.2% (95% CI, 98.4 to 100)",
+    "location": "Results, Efficacy and Figure 2B",
+    "note": "The sentence says recurrence-free survival; the preceding sentence and the Figure 2 legend define the analysis as the recurrence-free interval, which omits deaths from other cancers."
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "percent": 99.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 98.4,
+      "upper": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-apt-subgroup-bound",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Lower 95% confidence bound of 3-year survival free from invasive disease in every size and hormone-receptor subgroup",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Efficacy",
+    "text": "the lower boundaries of the 95% confidence interval for survival free of invasive disease at 3 years in the subgroups exceeded 96.0%"
+   },
+   "measure": "Lower 95% confidence bound at 3 years",
+   "measureUnit": "percent",
+   "timepoint": "3 years",
+   "groups": [
+    {
+     "group": "Each of: tumour 1 cm or less, tumour over 1 cm, hormone-receptor positive, hormone-receptor negative",
+     "summary": {
+      "statistic": "observed",
+      "value": 96.0,
+      "relation": "greater-than"
+     }
+    }
+   ],
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Planned subgroup analyses were performed in strata defined according to tumor size (≤1 cm or >1 cm) and hormone-receptor status"
+   }
+  },
+  {
+   "id": "p297-apt-events-any",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Invasive disease events or death from any cause",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 2",
+    "text": "Any recurrence or death | 12 (3.0) |"
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 12,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Table 2, heading",
+    "text": "Patients (N = 406)"
+   }
+  },
+  {
+   "id": "p297-apt-distant",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Distant metastases",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Efficacy",
+    "text": "A total of 12 patients had invasive disease events or died (Table 2): 2 had distant metastases (one of which was HER2-negative), 4 had local or regional recurrences, 4 had contralateral breast cancer (3 of whom had HER2-negative breast cancer), 1 died from a rapidly progressive primary ovarian cancer, and 1 died from a stroke after participating in the study for 71 months."
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 2,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-locoregional",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Local or regional recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Efficacy",
+    "text": "A total of 12 patients had invasive disease events or died (Table 2): 2 had distant metastases (one of which was HER2-negative), 4 had local or regional recurrences, 4 had contralateral breast cancer (3 of whom had HER2-negative breast cancer), 1 died from a rapidly progressive primary ovarian cancer, and 1 died from a stroke after participating in the study for 71 months."
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 4,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-contralateral",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Contralateral breast cancer",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Efficacy",
+    "text": "A total of 12 patients had invasive disease events or died (Table 2): 2 had distant metastases (one of which was HER2-negative), 4 had local or regional recurrences, 4 had contralateral breast cancer (3 of whom had HER2-negative breast cancer), 1 died from a rapidly progressive primary ovarian cancer, and 1 died from a stroke after participating in the study for 71 months."
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 4,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-contralateral-her2neg",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "HER2-negative contralateral breast cancer among all patients",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Efficacy",
+    "text": "A total of 12 patients had invasive disease events or died (Table 2): 2 had distant metastases (one of which was HER2-negative), 4 had local or regional recurrences, 4 had contralateral breast cancer (3 of whom had HER2-negative breast cancer), 1 died from a rapidly progressive primary ovarian cancer, and 1 died from a stroke after participating in the study for 71 months."
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 3,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-ovarian-death",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Death from primary ovarian cancer",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Efficacy",
+    "text": "A total of 12 patients had invasive disease events or died (Table 2): 2 had distant metastases (one of which was HER2-negative), 4 had local or regional recurrences, 4 had contralateral breast cancer (3 of whom had HER2-negative breast cancer), 1 died from a rapidly progressive primary ovarian cancer, and 1 died from a stroke after participating in the study for 71 months."
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 1,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-stroke-death",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Death from stroke",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Efficacy",
+    "text": "A total of 12 patients had invasive disease events or died (Table 2): 2 had distant metastases (one of which was HER2-negative), 4 had local or regional recurrences, 4 had contralateral breast cancer (3 of whom had HER2-negative breast cancer), 1 died from a rapidly progressive primary ovarian cancer, and 1 died from a stroke after participating in the study for 71 months."
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 1,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-rfi-events",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Local, regional or distant recurrence, or death from breast cancer",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Efficacy",
+    "text": "Six patients had a local or regional recurrence or a distant recurrence or died from breast cancer (Table 2)."
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 6,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-disease-specific",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Disease-specific events, excluding HER2-negative contralateral breast cancers and nonbreast cancers",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Abstract, Results",
+    "text": "Excluding contra-lateral HER2-negative breast cancers and nonbreast cancers, 7 disease-specific events were noted."
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 7,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-breast-deaths",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Breast-cancer-related death",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 2",
+    "text": "Breast-cancer-related | 0 |"
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 0,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-other-deaths",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Death not related to breast cancer",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 2",
+    "text": "Not breast-cancer-related | 2 (0.5) | 13, 71"
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 2,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Table 2, heading",
+    "text": "Patients (N = 406)"
+   }
+  },
+  {
+   "id": "p297-apt-second-primary",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Second nonbreast primary cancer, censored for the primary end point",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Efficacy",
+    "text": "Four patients had an event that was not considered to be a relapse of invasive disease (second, nonbreast primary cancers in the bladder, thyroid, or lung)"
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 4,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-dcis",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Ductal carcinoma in situ, not counted as a relapse",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Efficacy",
+    "text": "4 patients received a diagnosis of ductal carcinoma in situ (an event not categorized as a relapse of invasive disease)"
+   },
+   "assessment": "All follow-up to the April 2014 data cutoff",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 4,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-hr-positive",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Hormone-receptor-positive tumour",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 1, Hormone-receptor status",
+    "text": "Positive | 272 (67.0)"
+   },
+   "assessment": "At baseline",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 272,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Table 1, heading",
+    "text": "Patients (N = 406)"
+   }
+  },
+  {
+   "id": "p297-apt-hr-negative",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Hormone-receptor-negative tumour",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 1, Hormone-receptor status",
+    "text": "Negative | 134 (33.0)"
+   },
+   "assessment": "At baseline",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 134,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Table 1, heading",
+    "text": "Patients (N = 406)"
+   }
+  },
+  {
+   "id": "p297-apt-n1mic",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Nodal micrometastasis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 1, Nodal status",
+    "text": "N1mic | 6 (1.5)"
+   },
+   "assessment": "At baseline",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 6,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Table 1, heading",
+    "text": "Patients (N = 406)"
+   }
+  },
+  {
+   "id": "p297-apt-t1mic",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Primary tumour stage T1mic",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 1, Primary tumor size",
+    "text": "T1mic: ≤0.1 cm | 9 (2.2)"
+   },
+   "assessment": "At baseline",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 9,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Table 1, heading",
+    "text": "Patients (N = 406)"
+   }
+  },
+  {
+   "id": "p297-apt-t1a",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Primary tumour stage T1a",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 1, Primary tumor size",
+    "text": "T1a: >0.1 to ≤0.5 cm | 68 (16.7)"
+   },
+   "assessment": "At baseline",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 68,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Table 1, heading",
+    "text": "Patients (N = 406)"
+   }
+  },
+  {
+   "id": "p297-apt-t1b",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Primary tumour stage T1b",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 1, Primary tumor size",
+    "text": "T1b: >0.5 to ≤1.0 cm | 124 (30.5)"
+   },
+   "assessment": "At baseline",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 124,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Table 1, heading",
+    "text": "Patients (N = 406)"
+   }
+  },
+  {
+   "id": "p297-apt-t1c",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Primary tumour stage T1c",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 1, Primary tumor size",
+    "text": "T1c: >1.0 to ≤2.0 cm | 169 (41.6)"
+   },
+   "assessment": "At baseline",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 169,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Table 1, heading",
+    "text": "Patients (N = 406)"
+   }
+  },
+  {
+   "id": "p297-apt-t2",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Primary tumour stage T2",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 1, Primary tumor size",
+    "text": "T2: >2.0 to ≤3.0 cm | 36 (8.9)"
+   },
+   "assessment": "At baseline",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 36,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Table 1, heading",
+    "text": "Patients (N = 406)"
+   }
+  },
+  {
+   "id": "p297-apt-grade3-histology",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Histologic grade III",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 1, Histologic grade",
+    "text": "III: poorly differentiated | 228 (56.2)"
+   },
+   "assessment": "At baseline",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 228,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Table 1, heading",
+    "text": "Patients (N = 406)"
+   }
+  },
+  {
+   "id": "p297-apt-age",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Age at enrolment",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Patients",
+    "text": "The median age of patients in the study was 55 years (range, 24 to 85)."
+   },
+   "measure": "Age",
+   "measureUnit": "years",
+   "timepoint": "At baseline",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "n": 406,
+     "summary": {
+      "statistic": "median",
+      "value": 55,
+      "spread": {
+       "type": "range",
+       "lower": 24,
+       "upper": 85
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-neuropathy-g3-12w",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Grade 3 neuropathy during combined therapy",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Adverse events",
+    "text": "13 patients (3.2%; 95% CI, 1.7 to 5.4) reported at least one grade 3 episode of neuropathy"
+   },
+   "assessment": "During the 12 weeks of combined therapy",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "percent": 3.2,
+     "numerator": 13,
+     "denominator": 406,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.7,
+      "upper": 5.4
+     }
+    }
+   ],
+   "sourceConflict": {
+    "text": "Neuropathy | 39 (9.6) | 14 (3.4) | 0 | 53 (13.1)",
+    "location": "Table 3",
+    "note": "Table 3 counts grade 3 neuropathy over all protocol therapy as 14 patients; the text counts 13 during the 12 weeks of combined therapy."
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   }
+  },
+  {
+   "id": "p297-apt-neuropathy-g4",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Grade 4 neurotoxic effects",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Adverse events",
+    "text": "No grade 4 neurotoxic effects were reported (0%; 95% CI, 0 to 0.9)."
+   },
+   "assessment": "During the 12 weeks of combined therapy",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "percent": 0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-apt-lvsd-g3",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Grade 3 left ventricular systolic dysfunction (symptomatic heart failure)",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Adverse events",
+    "text": "Two patients (0.5%; 95% CI, 0.1 to 1.8) had grade 3 systolic dysfunction of the left ventricle (symptomatic congestive heart failure) during active therapy"
+   },
+   "assessment": "During active therapy, at 6 and 11 months; both recovered after trastuzumab was stopped",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "percent": 0.5,
+     "numerator": 2,
+     "denominator": 406,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.1,
+      "upper": 1.8
+     }
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   }
+  },
+  {
+   "id": "p297-apt-ef-decline",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Asymptomatic ejection fraction decline leading to trastuzumab interruption",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Adverse events",
+    "text": "led to an interruption in treatment with trastuzumab occurred in 13 patients (3.2%; 95% CI, 1.7 to 5.4)"
+   },
+   "assessment": "During protocol therapy",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "percent": 3.2,
+     "numerator": 13,
+     "denominator": 406,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.7,
+      "upper": 5.4
+     }
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-ef-not-normalised",
+   "cohort": "p297-apt-ef-decline",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Ejection fraction did not normalise and trastuzumab was not completed, among patients with asymptomatic decline",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Adverse events",
+    "text": "led to an interruption in treatment with trastuzumab occurred in 13 patients (3.2%; 95% CI, 1.7 to 5.4); in 2 of these patients, the ejection fraction did not normalize, and the patients were unable to complete the remaining year of trastuzumab therapy."
+   },
+   "assessment": "During protocol therapy",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 2,
+     "denominator": 13
+    }
+   ],
+   "analysisSet": "safety"
+  },
+  {
+   "id": "p297-apt-allergy-g3-4",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Grade 3 or 4 allergic reaction",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Adverse events",
+    "text": "A total of 7 patients had grade 3 or grade 4 allergic reactions to the study treatment, and only 1 of these patients was able to complete treatment."
+   },
+   "assessment": "During protocol therapy",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 7,
+     "denominator": 406
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-allergy-completed",
+   "cohort": "p297-apt-allergy",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Completed treatment after a grade 3 or 4 allergic reaction",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Adverse events",
+    "text": "A total of 7 patients had grade 3 or grade 4 allergic reactions to the study treatment, and only 1 of these patients was able to complete treatment."
+   },
+   "assessment": "During protocol therapy",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 1,
+     "denominator": 7
+    }
+   ],
+   "analysisSet": "safety"
+  },
+  {
+   "id": "p297-apt-completed",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Completed all 52 weeks of therapy",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   },
+   "assessment": "52 weeks of protocol therapy",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 356,
+     "denominator": 406
+    }
+   ]
+  },
+  {
+   "id": "p297-apt-stopped-protocol-toxicity",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Discontinued therapy for protocol-specified toxic effects",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Patients",
+    "text": "24 discontinued therapy because of protocol-specified toxic effects, and 6 patients discontinued because of other toxic effects"
+   },
+   "assessment": "52 weeks of protocol therapy",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 24,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   },
+   "sourceConflict": {
+    "text": "6% of patients withdrew from the study because of protocol-specified adverse events",
+    "location": "Abstract, Conclusions",
+    "note": "The abstract describes these as withdrawals from the study; the Results describe them as discontinuations of therapy and count study departures separately."
+   }
+  },
+  {
+   "id": "p297-apt-stopped-other-toxicity",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Discontinued therapy for other toxic effects",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Patients",
+    "text": "24 discontinued therapy because of protocol-specified toxic effects, and 6 patients discontinued because of other toxic effects"
+   },
+   "assessment": "52 weeks of protocol therapy",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 6,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-left-consent",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Withdrew consent",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Patients",
+    "text": "17 patients withdrew consent (4.2%)"
+   },
+   "assessment": "By the final analysis",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 17,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "id": "p297-apt-lost",
+   "cohort": "p297-apt",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "endpoint": "Lost to follow-up",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Results, Patients",
+    "text": "10 were lost to follow-up (2.5%)"
+   },
+   "assessment": "By the final analysis",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "numerator": 10,
+     "denominator": 406
+    }
+   ],
+   "context": {
+    "location": "Results, Patients",
+    "text": "Among the 406 patients who began the protocol therapy, 356 (87.7%) completed all 52 weeks of therapy"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "denominator": 406
+    }
+   ],
+   "events": [
+    {
+     "term": "Fatigue",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 81,
+       "percent": 20.0
+      }
+     ]
+    },
+    {
+     "term": "Fatigue",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 9,
+       "percent": 2.2
+      }
+     ]
+    },
+    {
+     "term": "Fatigue",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 3, Fatigue",
+    "text": "Fatigue | 81 (20.0) | 9 (2.2) | 0 | 90 (22.2)",
+    "tableHeader": "Event | Grade 2 | Grade 3 | Grade 4 | Total"
+   },
+   "context": {
+    "location": "Table 3 and Results",
+    "text": "Among the 406 patients who began the protocol therapy; Grade 2 | Grade 3 | Grade 4 | number of patients (percent)"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "denominator": 406
+    }
+   ],
+   "events": [
+    {
+     "term": "Diarrhea",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 47,
+       "percent": 11.6
+      }
+     ]
+    },
+    {
+     "term": "Diarrhea",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 6,
+       "percent": 1.5
+      }
+     ]
+    },
+    {
+     "term": "Diarrhea",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 3, Diarrhea",
+    "text": "Diarrhea | 47 (11.6) | 6 (1.5) | 0 | 53 (13.1)",
+    "tableHeader": "Event | Grade 2 | Grade 3 | Grade 4 | Total"
+   },
+   "context": {
+    "location": "Table 3 and Results",
+    "text": "Among the 406 patients who began the protocol therapy; Grade 2 | Grade 3 | Grade 4 | number of patients (percent)"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "denominator": 406
+    }
+   ],
+   "events": [
+    {
+     "term": "Neuropathy",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 39,
+       "percent": 9.6
+      }
+     ]
+    },
+    {
+     "term": "Neuropathy",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 14,
+       "percent": 3.4
+      }
+     ]
+    },
+    {
+     "term": "Neuropathy",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 3, Neuropathy",
+    "text": "Neuropathy | 39 (9.6) | 14 (3.4) | 0 | 53 (13.1)",
+    "tableHeader": "Event | Grade 2 | Grade 3 | Grade 4 | Total"
+   },
+   "context": {
+    "location": "Table 3 and Results",
+    "text": "Among the 406 patients who began the protocol therapy; Grade 2 | Grade 3 | Grade 4 | number of patients (percent)"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "denominator": 406
+    }
+   ],
+   "events": [
+    {
+     "term": "Neutropenia",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 26,
+       "percent": 6.4
+      }
+     ]
+    },
+    {
+     "term": "Neutropenia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 15,
+       "percent": 3.7
+      }
+     ]
+    },
+    {
+     "term": "Neutropenia",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 2,
+       "percent": 0.5
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 3, Neutropenia",
+    "text": "Neutropenia | 26 (6.4) | 15 (3.7) | 2 (0.5) | 43 (10.6)",
+    "tableHeader": "Event | Grade 2 | Grade 3 | Grade 4 | Total"
+   },
+   "context": {
+    "location": "Table 3 and Results",
+    "text": "Among the 406 patients who began the protocol therapy; Grade 2 | Grade 3 | Grade 4 | number of patients (percent)"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "denominator": 406
+    }
+   ],
+   "events": [
+    {
+     "term": "Hyperglycemia",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 35,
+       "percent": 8.6
+      }
+     ]
+    },
+    {
+     "term": "Hyperglycemia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 7,
+       "percent": 1.7
+      }
+     ]
+    },
+    {
+     "term": "Hyperglycemia",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 3, Hyperglycemia",
+    "text": "Hyperglycemia | 35 (8.6) | 7 (1.7) | 0 | 42 (10.3)",
+    "tableHeader": "Event | Grade 2 | Grade 3 | Grade 4 | Total"
+   },
+   "context": {
+    "location": "Table 3 and Results",
+    "text": "Among the 406 patients who began the protocol therapy; Grade 2 | Grade 3 | Grade 4 | number of patients (percent)"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "denominator": 406
+    }
+   ],
+   "events": [
+    {
+     "term": "Leukopenia",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 28,
+       "percent": 6.9
+      }
+     ]
+    },
+    {
+     "term": "Leukopenia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 10,
+       "percent": 2.5
+      }
+     ]
+    },
+    {
+     "term": "Leukopenia",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 3, Leukopenia",
+    "text": "Leukopenia | 28 (6.9) | 10 (2.5) | 0 | 38 (9.4)",
+    "tableHeader": "Event | Grade 2 | Grade 3 | Grade 4 | Total"
+   },
+   "context": {
+    "location": "Table 3 and Results",
+    "text": "Among the 406 patients who began the protocol therapy; Grade 2 | Grade 3 | Grade 4 | number of patients (percent)"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "denominator": 406
+    }
+   ],
+   "events": [
+    {
+     "term": "Allergic reaction",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 28,
+       "percent": 6.9
+      }
+     ]
+    },
+    {
+     "term": "Allergic reaction",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 6,
+       "percent": 1.5
+      }
+     ]
+    },
+    {
+     "term": "Allergic reaction",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 1,
+       "percent": 0.2
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 3, Allergic reaction",
+    "text": "Allergic reaction | 28 (6.9) | 6 (1.5) | 1 (0.2) | 35 (8.6)",
+    "tableHeader": "Event | Grade 2 | Grade 3 | Grade 4 | Total"
+   },
+   "context": {
+    "location": "Table 3 and Results",
+    "text": "Among the 406 patients who began the protocol therapy; Grade 2 | Grade 3 | Grade 4 | number of patients (percent)"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "denominator": 406
+    }
+   ],
+   "events": [
+    {
+     "term": "Elevated alanine aminotransferase",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 23,
+       "percent": 5.7
+      }
+     ]
+    },
+    {
+     "term": "Elevated alanine aminotransferase",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 7,
+       "percent": 1.7
+      }
+     ]
+    },
+    {
+     "term": "Elevated alanine aminotransferase",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 3, Elevated alanine aminotransferase",
+    "text": "Elevated alanine amino-transferase level | 23 (5.7) | 7 (1.7) | 0 | 30 (7.4)",
+    "tableHeader": "Event | Grade 2 | Grade 3 | Grade 4 | Total"
+   },
+   "context": {
+    "location": "Table 3 and Results",
+    "text": "Among the 406 patients who began the protocol therapy; Grade 2 | Grade 3 | Grade 4 | number of patients (percent)"
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Adults with node-negative (or one micrometastasis), HER2-positive breast cancer up to 3 cm given weekly paclitaxel and trastuzumab",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Paclitaxel plus trastuzumab",
+     "denominator": 406
+    }
+   ],
+   "events": [
+    {
+     "term": "Anemia",
+     "adverseEventGrade": {
+      "minimum": 2,
+      "maximum": 2
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 28,
+       "percent": 6.9
+      }
+     ]
+    },
+    {
+     "term": "Anemia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 1,
+       "percent": 0.2
+      }
+     ]
+    },
+    {
+     "term": "Anemia",
+     "adverseEventGrade": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Paclitaxel plus trastuzumab",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313867/",
+    "location": "Table 3, Anemia",
+    "text": "Anemia | 28 (6.9) | 1 (0.2) | 0 | 29 (7.1)",
+    "tableHeader": "Event | Grade 2 | Grade 3 | Grade 4 | Total"
+   },
+   "context": {
+    "location": "Table 3 and Results",
+    "text": "Among the 406 patients who began the protocol therapy; Grade 2 | Grade 3 | Grade 4 | number of patients (percent)"
+   }
+  }
+ ],
+ "26267867": [
+  {
+   "id": "p297-bw-women",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Share of recorded cancers in women",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancer cases",
+    "text": "From 2003 through 2008, 8479 new diagnoses of cancer were recorded, with 4615 (54.4%) cancer cases in women and 3864 (45.6%) in men."
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Women",
+     "percent": 54.4,
+     "numerator": 4615,
+     "denominator": 8479
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-men",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Share of recorded cancers in men",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancer cases",
+    "text": "From 2003 through 2008, 8479 new diagnoses of cancer were recorded, with 4615 (54.4%) cancer cases in women and 3864 (45.6%) in men."
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Men",
+     "percent": 45.6,
+     "numerator": 3864,
+     "denominator": 8479
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-age",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Age at cancer diagnosis",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancer cases",
+    "text": "The median age at time of cancer diagnosis was 47 years for women and 50 for men."
+   },
+   "measure": "Median age at diagnosis",
+   "measureUnit": "years",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Women",
+     "summary": {
+      "statistic": "median",
+      "value": 47
+     }
+    },
+    {
+     "group": "Men",
+     "summary": {
+      "statistic": "median",
+      "value": 50
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-dx-histology",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Diagnosis confirmed by histology",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancer cases",
+    "text": "The majority of diagnoses were pathologically confirmed by histology (69.7%) or by cytological or hematologic examination (8.5%)."
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "All recorded cancers",
+     "percent": 69.7
+    }
+   ],
+   "context": {
+    "location": "Results, Cancer cases",
+    "text": "From 2003 through 2008, 8479 new diagnoses of cancer were recorded"
+   }
+  },
+  {
+   "id": "p297-bw-dx-cytology",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Diagnosis confirmed by cytological or haematological examination",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancer cases",
+    "text": "The majority of diagnoses were pathologically confirmed by histology (69.7%) or by cytological or hematologic examination (8.5%)."
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "All recorded cancers",
+     "percent": 8.5
+    }
+   ],
+   "context": {
+    "location": "Results, Cancer cases",
+    "text": "From 2003 through 2008, 8479 new diagnoses of cancer were recorded"
+   }
+  },
+  {
+   "id": "p297-bw-dx-clinical",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Diagnosis by clinical or radiographic examination alone",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancer cases",
+    "text": "Clinical or radiographic examination alone was used to diagnose 1138 (13.4%) cancers, nearly all of which were Kaposi’s sarcoma (98.7%)."
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "All recorded cancers",
+     "percent": 13.4,
+     "numerator": 1138,
+     "denominator": 8479
+    }
+   ],
+   "context": {
+    "location": "Results, Cancer cases",
+    "text": "From 2003 through 2008, 8479 new diagnoses of cancer were recorded"
+   }
+  },
+  {
+   "id": "p297-bw-dx-clinical-ks",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Kaposi sarcoma share of clinically diagnosed cancers",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancer cases",
+    "text": "Clinical or radiographic examination alone was used to diagnose 1138 (13.4%) cancers, nearly all of which were Kaposi’s sarcoma (98.7%)."
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Cancers diagnosed clinically or radiographically",
+     "percent": 98.7
+    }
+   ],
+   "context": {
+    "location": "Results, Cancer cases",
+    "text": "From 2003 through 2008, 8479 new diagnoses of cancer were recorded"
+   }
+  },
+  {
+   "id": "p297-bw-dx-dco",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Cancer identified only through death certificate review",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancer cases",
+    "text": "A total of 660 cases (7.8%) were identified only through review of death certificates."
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "All recorded cancers",
+     "percent": 7.8,
+     "numerator": 660,
+     "denominator": 8479
+    }
+   ],
+   "context": {
+    "location": "Results, Cancer cases",
+    "text": "From 2003 through 2008, 8479 new diagnoses of cancer were recorded"
+   }
+  },
+  {
+   "id": "p297-bw-hiv-recorded-adc",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV status recorded, AIDS-defining cancers",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancer cases",
+    "text": "HIV status was recorded for 2438 (71.9%) cases of ADC and 1057 (20.8%) of nADC."
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "AIDS-defining cancers",
+     "percent": 71.9,
+     "numerator": 2438
+    }
+   ],
+   "context": {
+    "location": "Results, Cancer cases",
+    "text": "From 2003 through 2008, 8479 new diagnoses of cancer were recorded"
+   }
+  },
+  {
+   "id": "p297-bw-hiv-recorded-nadc",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV status recorded, non-AIDS-defining cancers",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancer cases",
+    "text": "HIV status was recorded for 2438 (71.9%) cases of ADC and 1057 (20.8%) of nADC."
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Non-AIDS-defining cancers",
+     "percent": 20.8,
+     "numerator": 1057
+    }
+   ],
+   "context": {
+    "location": "Results, Cancer cases",
+    "text": "From 2003 through 2008, 8479 new diagnoses of cancer were recorded"
+   }
+  },
+  {
+   "id": "p297-bw-hiv-positive-adc",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV infection among AIDS-defining cancers with recorded status",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancer cases",
+    "text": "Among cases with recorded HIV status, 92.6% of ADC and 52.0% nADC were in HIV-infected individuals."
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "AIDS-defining cancers with recorded HIV status",
+     "percent": 92.6
+    }
+   ],
+   "context": {
+    "location": "Results, Cancer cases",
+    "text": "From 2003 through 2008, 8479 new diagnoses of cancer were recorded"
+   }
+  },
+  {
+   "id": "p297-bw-hiv-positive-nadc",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV infection among non-AIDS-defining cancers with recorded status",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancer cases",
+    "text": "Among cases with recorded HIV status, 92.6% of ADC and 52.0% nADC were in HIV-infected individuals."
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Non-AIDS-defining cancers with recorded HIV status",
+     "percent": 52.0
+    }
+   ],
+   "context": {
+    "location": "Results, Cancer cases",
+    "text": "From 2003 through 2008, 8479 new diagnoses of cancer were recorded"
+   }
+  },
+  {
+   "id": "p297-bw-indicator-breast",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Trend in recorded incidence of breast cancer, a check on case capture",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Consistency of case capture",
+    "text": "breast (-1.4% annual, P = 0.38), colorectal (+1.0% annual, P = 0.76), melanoma (-4.6% annual, P = 0.29), prostate (-3.7% annual, P = 0.24). Considered together to increase power to observe smaller magnitude trends, no significant change (-1.7% annual, P = 0.18) was observed"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Breast",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -1.4
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.38,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-indicator-colorectal",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Trend in recorded incidence of colorectal cancer, a check on case capture",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Consistency of case capture",
+    "text": "breast (-1.4% annual, P = 0.38), colorectal (+1.0% annual, P = 0.76), melanoma (-4.6% annual, P = 0.29), prostate (-3.7% annual, P = 0.24). Considered together to increase power to observe smaller magnitude trends, no significant change (-1.7% annual, P = 0.18) was observed"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Colorectal",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 1.0
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.76,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-indicator-melanoma",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Trend in recorded incidence of melanoma cancer, a check on case capture",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Consistency of case capture",
+    "text": "breast (-1.4% annual, P = 0.38), colorectal (+1.0% annual, P = 0.76), melanoma (-4.6% annual, P = 0.29), prostate (-3.7% annual, P = 0.24). Considered together to increase power to observe smaller magnitude trends, no significant change (-1.7% annual, P = 0.18) was observed"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Melanoma",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -4.6
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.29,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-indicator-prostate",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Trend in recorded incidence of prostate cancer, a check on case capture",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Consistency of case capture",
+    "text": "breast (-1.4% annual, P = 0.38), colorectal (+1.0% annual, P = 0.76), melanoma (-4.6% annual, P = 0.29), prostate (-3.7% annual, P = 0.24). Considered together to increase power to observe smaller magnitude trends, no significant change (-1.7% annual, P = 0.18) was observed"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Prostate",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -3.7
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.24,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-indicator-combined",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Trend in recorded incidence of four indicator cancers combined cancer, a check on case capture",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Consistency of case capture",
+    "text": "breast (-1.4% annual, P = 0.38), colorectal (+1.0% annual, P = 0.76), melanoma (-4.6% annual, P = 0.29), prostate (-3.7% annual, P = 0.24). Considered together to increase power to observe smaller magnitude trends, no significant change (-1.7% annual, P = 0.18) was observed"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Four indicator cancers combined",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -1.7
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.18,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-dco-trend",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Cancers identified by death certificate only, by study half",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Consistency of case capture",
+    "text": "there was a significant decline in the proportion of cancers identified by death certificates only, 13.1% during the first half of the study period compared with 2.5% during the second half (P<0.001)"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "First half of the study",
+     "percent": 13.1
+    },
+    {
+     "group": "Second half of the study",
+     "percent": 2.5
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "p297-bw-childhood",
+   "cohort": "p297-bw-all",
+   "population": "Children under 15 in the Botswana registry",
+   "analysisUnit": "tumours",
+   "endpoint": "Recorded cancer incidence in children under 15, a check on case capture",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Consistency of case capture",
+    "text": "The incidence of cancer in children under the age of 15–6.2 for girls and 7.5 for boys (per 100,000)"
+   },
+   "measure": "Incidence in children under 15",
+   "measureUnit": "per 100,000",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Girls",
+     "summary": {
+      "statistic": "observed",
+      "value": 6.2
+     }
+    },
+    {
+     "group": "Boys",
+     "summary": {
+      "statistic": "observed",
+      "value": 7.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-hiv-prev-ipw",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV prevalence, weighted registry population in 2008",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Consistency of case capture",
+    "text": "HIV prevalence was similar in the IPW population in 2008, 57.2% (95% CI 55.6 to 58.9), and enrollees in the Princess Marina Hospital cohort enrolled from 2010 to 2012, 59.4% (95% 50.1 to 67.6%)."
+   },
+   "assessment": "2008",
+   "groups": [
+    {
+     "group": "Weighted registry population, 2008",
+     "percent": 57.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 55.6,
+      "upper": 58.9
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-hiv-prev-pmh",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV prevalence, Princess Marina Hospital reference cohort",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Consistency of case capture",
+    "text": "HIV prevalence was similar in the IPW population in 2008, 57.2% (95% CI 55.6 to 58.9), and enrollees in the Princess Marina Hospital cohort enrolled from 2010 to 2012, 59.4% (95% 50.1 to 67.6%)."
+   },
+   "assessment": "2010 to 2012",
+   "groups": [
+    {
+     "group": "Princess Marina Hospital cohort, 2010 to 2012",
+     "percent": 59.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 50.1,
+      "upper": 67.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-overall-hivpos",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in all-cancer incidence, people with HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Overall | 1.43 (0.38,5.74) | 61.6% | -8.3% (-14.1 to 2.1%) | 0.010 | 7.5% (1.4 to 15.2%) | 0.012",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "All cancers, HIV-infected",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -8.3,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -14.1,
+       "upper": -2.1
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Results, Overall cancer incidence",
+    "text": "age- and sex-adjusted cancer incidence declined by 8.3% (95% CI -14.1 to -2.1%) per year among HIV-infected individuals"
+   },
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "-8.3% (-14.1 to 2.1%)",
+    "location": "Table 1, Overall",
+    "note": "Table 1 prints a positive upper limit; the abstract and Results print -2.1. The text interval is kept."
+   }
+  },
+  {
+   "id": "p297-bw-overall-hivneg",
+   "cohort": "p297-bw-hivneg",
+   "population": "Botswana registry cancers in people without HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in all-cancer incidence, people without HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Overall | 1.43 (0.38,5.74) | 61.6% | -8.3% (-14.1 to 2.1%) | 0.010 | 7.5% (1.4 to 15.2%) | 0.012",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "All cancers, HIV-uninfected",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 7.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 1.4,
+       "upper": 15.2
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.012,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "incidence of non-viral associated cancers declined by 8.3% annually (95% CI -14.1 to -2.1%, data not shown) among the HIV-infected population and increased by 7.5% annually (95% CI +1.4 to 15.2%, data not shown) among the HIV-uninfected population",
+    "location": "Results, Cancers not associated with viral infection",
+    "note": "The paper prints the all-cancer figures again for non-viral cancers. No separate non-viral estimate is recorded."
+   }
+  },
+  {
+   "id": "p297-bw-sir",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Age-standardised cancer incidence ratio, HIV-infected against uninfected",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Overall cancer incidence",
+    "text": "the estimated age-standardized incidence ratio (SIR) comparing cancer incidence between the HIV-infected and HIV-uninfected populations fell from 11.1 to 4.4 for men and from 6.0 to 2.4 in for women (Fig 3, p<0.001)"
+   },
+   "measure": "Standardised incidence ratio",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Men, 2003",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 11.1
+     }
+    },
+    {
+     "group": "Men, 2008",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 4.4
+     }
+    },
+    {
+     "group": "Women, 2003",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 6.0
+     }
+    },
+    {
+     "group": "Women, 2008",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 2.4
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "p297-bw-count-hivpos",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in the number of new cancers, people with HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Overall cancer incidence",
+    "text": "remained constant (Fig 4), 0.0% annual change (95% CI -4.3 to +4.6%)"
+   },
+   "measure": "Annual change in the number of cancers",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "New cancers, HIV-infected",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 0.0,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -4.3,
+       "upper": 4.6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-share-hivpos",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Share of incident cancers arising in people with HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Overall cancer incidence",
+    "text": "an estimated 61.7% of incident cancers arose in HIV-infected individuals. HIV infection was attributable for 45.4% of all cancers in men and 36.4% of cancers in women"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "All incident cancers",
+     "percent": 61.7
+    }
+   ],
+   "sourceConflict": {
+    "text": "During this period 61.6% of cancers were diagnosed in HIV-infected individuals",
+    "location": "Abstract, Findings and Table 1",
+    "note": "The abstract and Table 1 print 61.6; the Results print 61.7."
+   }
+  },
+  {
+   "id": "p297-bw-paf-men",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Cancers attributable to HIV, men",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Overall cancer incidence",
+    "text": "an estimated 61.7% of incident cancers arose in HIV-infected individuals. HIV infection was attributable for 45.4% of all cancers in men and 36.4% of cancers in women"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Men",
+     "percent": 45.4
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-paf-women",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Cancers attributable to HIV, women",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Overall cancer incidence",
+    "text": "an estimated 61.7% of incident cancers arose in HIV-infected individuals. HIV infection was attributable for 45.4% of all cancers in men and 36.4% of cancers in women"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Women",
+     "percent": 36.4
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-adc-share",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "AIDS-defining cancers as a share of all cancers",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, AIDS-defining cancers",
+    "text": "AIDS-defining cancers—Kaposi’s sarcoma, cervical cancer, and non-Hodgkin’s lymphoma—accounted for 40.0% of total cancer cases"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "All recorded cancers",
+     "percent": 40.0
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-adc",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in AIDS-defining cancer incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, AIDS-defining cancers",
+    "text": "no significant change in the overall age-standardized incidence of ADC in the overall population, +0.4% annual change (95% CI -1.3 to + 2.1%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "AIDS-defining cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 0.4,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -1.3,
+       "upper": 2.1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-ks",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in Kaposi sarcoma incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, AIDS-defining cancers",
+    "text": "the incidence of Kaposi’s sarcoma fell by 4.6% annually during the study period (95% CI -6.9 to -2.2)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Kaposi sarcoma",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 4.6,
+      "direction": "decrease"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-cervix",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in cervical cancer incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, AIDS-defining cancers",
+    "text": "Incidence of cervical cancer increased by 3.0% annually (95% CI +0.3 to +5.7%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Cervical cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 3.0,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 0.3,
+       "upper": 5.7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-cervix-art",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in cervical cancer incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, AIDS-defining cancers",
+    "text": "and by 2.8% for every 10% increase in ART coverage (95% CI +0.7 to 4.8%)"
+   },
+   "measure": "Change in incidence per 10-point rise in antiretroviral coverage",
+   "measureUnit": "percent per 10 percent increase in ART coverage",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Cervical cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 2.8,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 0.7,
+       "upper": 4.8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-nhl",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in non-Hodgkin lymphoma incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, AIDS-defining cancers",
+    "text": "non-Hodgkin’s lymphoma with 11.5% annual increase (95% CI +6.3 to +17.0%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Non-Hodgkin lymphoma",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 11.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 6.3,
+       "upper": 17.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-nhl-art",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in non-Hodgkin lymphoma incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, AIDS-defining cancers",
+    "text": "10.0% increase per 10% increase in ART coverage (95% CI +5.7 to +14.4%)"
+   },
+   "measure": "Change in incidence per 10-point rise in antiretroviral coverage",
+   "measureUnit": "percent per 10 percent increase in ART coverage",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Non-Hodgkin lymphoma",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 10.0,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 5.7,
+       "upper": 14.4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-ks-hivpos",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in Kaposi sarcoma incidence, people with HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, AIDS-defining cancers",
+    "text": "there was also a substantial decrease in Kaposi’s sarcoma incidence among individuals with HIV, 6.5% annually (95% CI -11.1 to -1.6%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Kaposi sarcoma, HIV-infected",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 6.5,
+      "direction": "decrease"
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, Kaposi’s sarcoma",
+    "text": "Kaposi’s sarcoma | 0.42 (0.35,0.51) | 99.7% | -6.5% (-11.0 to -1.6%) | 0.010"
+   },
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "-6.5% (-11.0 to -1.6%)",
+    "location": "Table 1, Kaposi’s sarcoma",
+    "note": "Table 1 prints a lower limit of -11.0 where the Results print -11.1."
+   }
+  },
+  {
+   "id": "p297-bw-cervix-hivpos",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in cervical cancer, people with HIV incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, AIDS-defining cancers",
+    "text": "cervical cancer incidence was unchanged in the HIV population during the period of ART rollout (0.2% annual change, 95% CI -14.8 to +19.3)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Cervical cancer, people with HIV",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 0.2,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -14.8,
+       "upper": 19.3
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, Cervix",
+    "text": "Cervix | 0.96 (0.69,2.63) | 57.5% | -0.2% (-14.8 to 19.3%) | 0.99"
+   },
+   "hypothesisTest": {
+    "pValue": 0.99,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "-0.2% (-14.8 to 19.3%)",
+    "location": "Table 1, Cervix",
+    "note": "Table 1 prints -0.2 where the Results print 0.2. The direction is unclear and no direction is claimed."
+   }
+  },
+  {
+   "id": "p297-bw-nhl-hivpos-linear",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual term for non-Hodgkin lymphoma incidence, people with HIV, quadratic model",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1, footnote a",
+    "text": "a Quadratic term was significant for non-Hodgkin’s lymphoma among HIV-infected individuals-4.5% (95%CI -10.1 to 23.9%) per year and -9.45% (95%CI -19.5 to -1.2%) per year2."
+   },
+   "measure": "Linear term of a quadratic trend",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Linear term",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -4.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -10.1,
+       "upper": 23.9
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Results, AIDS-defining cancers",
+    "text": "p-value for annual and quadratic terms were 0.54 and 0.034, respectively"
+   },
+   "hypothesisTest": {
+    "pValue": 0.54,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-nhl-hivpos-quadratic",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Quadratic term for non-Hodgkin lymphoma incidence, people with HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1, footnote a",
+    "text": "a Quadratic term was significant for non-Hodgkin’s lymphoma among HIV-infected individuals-4.5% (95%CI -10.1 to 23.9%) per year and -9.45% (95%CI -19.5 to -1.2%) per year2."
+   },
+   "measure": "Quadratic term of the trend",
+   "measureUnit": "percent per year squared",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Quadratic term",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -9.45,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -19.5,
+       "upper": -1.2
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Results, AIDS-defining cancers",
+    "text": "p-value for annual and quadratic terms were 0.54 and 0.034, respectively"
+   },
+   "hypothesisTest": {
+    "pValue": 0.034,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-head-neck",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in head and neck cancer incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "head and neck cancers (+8.8% annually, 95% CI +4.7 and +13.1%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Head and neck cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 8.8,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 4.7,
+       "upper": 13.1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-anogenital",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in other anogenital cancer incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "other anogenital cancers (+12.4% annually, 95% CI +4.0 to 21.5%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Other anogenital cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 12.4,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 4.0,
+       "upper": 21.5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-hpv",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in HPV-associated cancer incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "all cancers associated with HPV (including cervical cancer) increased 3.9% annually (95% CI +1.4 to +6.5%) and 3.6% per increase of ART coverage by 10% (95% CI +1.6 to +5.7%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "HPV-associated cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 3.9,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 1.4,
+       "upper": 6.5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-hpv-art",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in HPV-associated cancer incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "all cancers associated with HPV (including cervical cancer) increased 3.9% annually (95% CI +1.4 to +6.5%) and 3.6% per increase of ART coverage by 10% (95% CI +1.6 to +5.7%)"
+   },
+   "measure": "Change in incidence per 10-point rise in antiretroviral coverage",
+   "measureUnit": "percent per 10 percent increase in ART coverage",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "HPV-associated cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 3.6,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 1.6,
+       "upper": 5.7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-hpv-share",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HPV-associated cancers as a share of all cancers",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "By the end of the surveillance period, HPV-associated cancers accounted for 27.2% of all malignancies in Botswana, increasing from 19.6% during the initial implementation of the ART program."
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Initial antiretroviral rollout",
+     "percent": 19.6
+    },
+    {
+     "group": "End of surveillance",
+     "percent": 27.2
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-hpv-hivpos",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in HPV-associated cancer, people with HIV incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "no change with ART expansion was detected for HPV-associated cancers among HIV-infected individuals (-1.2% annually, -11.9 to +12.3%, data not shown)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "HPV-associated cancer, people with HIV",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -1.2,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -11.9,
+       "upper": 12.3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-ebv",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in Epstein-Barr-virus-associated cancer incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "increased in incidence during expansion of ART, 11.0% annually (95% CI +6.3 to +15.8%) and 9.7% per 10% increase in ART coverage (95% CI +5.9% to +13.7%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Epstein-Barr-virus-associated cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 11.0,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 6.3,
+       "upper": 15.8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-ebv-art",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in Epstein-Barr-virus-associated cancer incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "increased in incidence during expansion of ART, 11.0% annually (95% CI +6.3 to +15.8%) and 9.7% per 10% increase in ART coverage (95% CI +5.9% to +13.7%)"
+   },
+   "measure": "Change in incidence per 10-point rise in antiretroviral coverage",
+   "measureUnit": "percent per 10 percent increase in ART coverage",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Epstein-Barr-virus-associated cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 9.7,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 5.9,
+       "upper": 13.7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-hodgkin",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in Hodgkin lymphoma incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "Incidence of Hodgkin’s lymphoma appeared stable (+4.0% annually, 95% CI -7.7 to +17.1%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Hodgkin lymphoma",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 4.0,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -7.7,
+       "upper": 17.1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-npc",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in nasopharyngeal carcinoma incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "nasopharyngeal carcinoma increased (+19.2% annually, 95% CI +0.3 to +41.6%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Nasopharyngeal carcinoma",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 19.2,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 0.3,
+       "upper": 41.6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-ebv-hivpos",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in Epstein-Barr-virus-associated cancer, people with HIV incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "EBV-associated cancers in HIV-infected individuals (+5.3 annually, 95% CI -6.5 to 22.2%, data not shown)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Epstein-Barr-virus-associated cancer, people with HIV",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 5.3,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -6.5,
+       "upper": 22.2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-liver",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in liver cancer incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "appeared to decline in the overall population, -6.6% annually (95% CI -12.0 to -1.0%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Liver cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -6.6,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -12.0,
+       "upper": -1.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-liver-hivpos",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in liver cancer, people with HIV incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Other virus-associated cancers",
+    "text": "the decline was not statistically significant (-43.4% annually, 95% CI -66.6% to +2.3%, data not shown)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Liver cancer, people with HIV",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -43.4,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -66.6,
+       "upper": 2.3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-lung",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in lung cancer incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancers not associated with viral infection",
+    "text": "increasing incidence of lung cancer (+9.9% annually, 95% CI +3.2 to 16.9%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Lung cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 9.9,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 3.2,
+       "upper": 16.9
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-oesophagus",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in oesophageal cancer incidence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Results, Cancers not associated with viral infection",
+    "text": "decreasing incidence of esophageal cancer (-6.3% annually, 95% CI -10.0 to -2.3%)"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Oesophageal cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -6.3,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -10.0,
+       "upper": -2.3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p297-bw-ks-hivneg",
+   "cohort": "p297-bw-hivneg",
+   "population": "Botswana registry cancers in people without HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in Kaposi sarcoma incidence, people without HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Kaposi’s sarcoma | 0.42 (0.35,0.51) | 99.7% | -6.5% (-11.0 to -1.6%) | 0.010 | 5.5% (-19.7 to 27.0%) | 0.78",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Kaposi sarcoma",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 5.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -19.7,
+       "upper": 27.0
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.78,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-nhl-hivneg",
+   "cohort": "p297-bw-hivneg",
+   "population": "Botswana registry cancers in people without HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in non-Hodgkin lymphoma incidence, people without HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Non-Hodgkin’s lymphoma | 0.91 (0.72,2.17) | 87.6% | - a | 0.034 | 2.0 (-27 to 78.7%) | 0.63",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Non-Hodgkin lymphoma",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 2.0,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -27,
+       "upper": 78.7
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.63,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-cervix-hivneg",
+   "cohort": "p297-bw-hivneg",
+   "population": "Botswana registry cancers in people without HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in cervical cancer incidence, people without HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Cervix | 0.96 (0.69,2.63) | 57.5% | -0.2% (-14.8 to 19.3%) | 0.99 | 0.3% (-10.8 to 12.8%) | 0.94",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Cervical cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 0.3,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -10.8,
+       "upper": 12.8
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.94,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-head-neck-hivpos",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in head and neck cancer incidence, people with HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Head and Neck | 1.50 (0.79,2.98) | 46.1% | -7.7% (-28.3 to 28.0%) | 0.68 | -1.5 (-19.7 to 27.0%) | 0.91",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Head and neck cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -7.7,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -28.3,
+       "upper": 28.0
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.68,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-head-neck-hivneg",
+   "cohort": "p297-bw-hivneg",
+   "population": "Botswana registry cancers in people without HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in head and neck cancer incidence, people without HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Head and Neck | 1.50 (0.79,2.98) | 46.1% | -7.7% (-28.3 to 28.0%) | 0.68 | -1.5 (-19.7 to 27.0%) | 0.91",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Head and neck cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -1.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -19.7,
+       "upper": 27.0
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.91,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-conjunctiva-hivpos",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in conjunctival cancer incidence, people with HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Conjunctiva | 1.43 (1.04,3.32) | 91.4% | -10.5% (-24.9 to 3.6%) | 0.15 | 3.7 (-46.8 to 184%) | 0.85",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Conjunctival cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -10.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -24.9,
+       "upper": 3.6
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.15,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-conjunctiva-hivneg",
+   "cohort": "p297-bw-hivneg",
+   "population": "Botswana registry cancers in people without HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in conjunctival cancer incidence, people without HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Conjunctiva | 1.43 (1.04,3.32) | 91.4% | -10.5% (-24.9 to 3.6%) | 0.15 | 3.7 (-46.8 to 184%) | 0.85",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Conjunctival cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 3.7,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -46.8,
+       "upper": 184
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.85,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-breast-hivpos",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in breast cancer incidence, people with HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Breast | 2.13 (1.10,6.2) | 42.8% | -20.8% (-37.9 to 4.9%) | 0.14 | -2.8 (-15.8 to 11.0%) | 0.94",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Breast cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -20.8,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -37.9,
+       "upper": 4.9
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.14,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "breast cancer (-20.8 annually, 95% CI -379.9 to 4.9%)",
+    "location": "Results, Cancers not associated with viral infection",
+    "note": "The text prints a lower limit of -379.9; Table 1 prints -37.9. The table is kept."
+   }
+  },
+  {
+   "id": "p297-bw-breast-hivneg",
+   "cohort": "p297-bw-hivneg",
+   "population": "Botswana registry cancers in people without HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in breast cancer incidence, people without HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Breast | 2.13 (1.10,6.2) | 42.8% | -20.8% (-37.9 to 4.9%) | 0.14 | -2.8 (-15.8 to 11.0%) | 0.94",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Breast cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -2.8,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -15.8,
+       "upper": 11.0
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.94,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-lung-hivpos",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in lung cancer incidence, people with HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Lung | 2.92 (1.38,6.72) | 46.0% | -13.1% (-37.2 to 48.3%) | 0.57 | 25.5 (5.2 to 61.9%) | 0.008",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Lung cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -13.1,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -37.2,
+       "upper": 48.3
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.57,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-lung-hivneg",
+   "cohort": "p297-bw-hivneg",
+   "population": "Botswana registry cancers in people without HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in lung cancer incidence, people without HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Lung | 2.92 (1.38,6.72) | 46.0% | -13.1% (-37.2 to 48.3%) | 0.57 | 25.5 (5.2 to 61.9%) | 0.008",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Lung cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 25.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 5.2,
+       "upper": 61.9
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.008,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-other-hivpos",
+   "cohort": "p297-bw-hivpos",
+   "population": "Botswana registry cancers in people with HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in other cancer incidence, people with HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Other | 2.73 (1.06,7.25) | 39.6% | -12.8% (-24.3 to 1.6%) | 0.094 | 13.5% (3.2 to 27.3%) | 0.008",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Other cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -12.8,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -24.3,
+       "upper": 1.6
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.094,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-other-hivneg",
+   "cohort": "p297-bw-hivneg",
+   "population": "Botswana registry cancers in people without HIV, inverse-probability-weighted analysis, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "Annual change in other cancer incidence, people without HIV",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Other | 2.73 (1.06,7.25) | 39.6% | -12.8% (-24.3 to 1.6%) | 0.094 | 13.5% (3.2 to 27.3%) | 0.008",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "measure": "Annual change in age-standardised incidence",
+   "measureUnit": "percent per year",
+   "timepoint": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Other cancer",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 13.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 3.2,
+       "upper": 27.3
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Table 1, column groups",
+    "text": "HIV-Infected | HIV-Uninfected; Annual change Percent (95%CI)"
+   },
+   "hypothesisTest": {
+    "pValue": 0.008,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "p297-bw-hivprev-ks",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV prevalence among people with Kaposi sarcoma, weighted analysis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Kaposi’s sarcoma | 0.42 (0.35,0.51) | 99.7% | -6.5% (-11.0 to -1.6%) | 0.010 | 5.5% (-19.7 to 27.0%) | 0.78",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Kaposi sarcoma",
+     "percent": 99.7
+    }
+   ],
+   "context": {
+    "location": "Table 1, column",
+    "text": "HIV prevalence percent"
+   }
+  },
+  {
+   "id": "p297-bw-hivprev-nhl",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV prevalence among people with non-Hodgkin lymphoma, weighted analysis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Non-Hodgkin’s lymphoma | 0.91 (0.72,2.17) | 87.6% | - a | 0.034 | 2.0 (-27 to 78.7%) | 0.63",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Non-Hodgkin lymphoma",
+     "percent": 87.6
+    }
+   ],
+   "context": {
+    "location": "Table 1, column",
+    "text": "HIV prevalence percent"
+   }
+  },
+  {
+   "id": "p297-bw-hivprev-cervix",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV prevalence among people with cervical cancer, weighted analysis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Cervix | 0.96 (0.69,2.63) | 57.5% | -0.2% (-14.8 to 19.3%) | 0.99 | 0.3% (-10.8 to 12.8%) | 0.94",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Cervical cancer",
+     "percent": 57.5
+    }
+   ],
+   "context": {
+    "location": "Table 1, column",
+    "text": "HIV prevalence percent"
+   }
+  },
+  {
+   "id": "p297-bw-hivprev-head-neck",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV prevalence among people with head and neck cancer, weighted analysis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Head and Neck | 1.50 (0.79,2.98) | 46.1% | -7.7% (-28.3 to 28.0%) | 0.68 | -1.5 (-19.7 to 27.0%) | 0.91",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Head and neck cancer",
+     "percent": 46.1
+    }
+   ],
+   "context": {
+    "location": "Table 1, column",
+    "text": "HIV prevalence percent"
+   }
+  },
+  {
+   "id": "p297-bw-hivprev-conjunctiva",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV prevalence among people with conjunctival cancer, weighted analysis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Conjunctiva | 1.43 (1.04,3.32) | 91.4% | -10.5% (-24.9 to 3.6%) | 0.15 | 3.7 (-46.8 to 184%) | 0.85",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Conjunctival cancer",
+     "percent": 91.4
+    }
+   ],
+   "context": {
+    "location": "Table 1, column",
+    "text": "HIV prevalence percent"
+   }
+  },
+  {
+   "id": "p297-bw-hivprev-breast",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV prevalence among people with breast cancer, weighted analysis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Breast | 2.13 (1.10,6.2) | 42.8% | -20.8% (-37.9 to 4.9%) | 0.14 | -2.8 (-15.8 to 11.0%) | 0.94",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Breast cancer",
+     "percent": 42.8
+    }
+   ],
+   "context": {
+    "location": "Table 1, column",
+    "text": "HIV prevalence percent"
+   }
+  },
+  {
+   "id": "p297-bw-hivprev-lung",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV prevalence among people with lung cancer, weighted analysis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Lung | 2.92 (1.38,6.72) | 46.0% | -13.1% (-37.2 to 48.3%) | 0.57 | 25.5 (5.2 to 61.9%) | 0.008",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Lung cancer",
+     "percent": 46.0
+    }
+   ],
+   "context": {
+    "location": "Table 1, column",
+    "text": "HIV prevalence percent"
+   }
+  },
+  {
+   "id": "p297-bw-hivprev-other",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV prevalence among people with other cancers, weighted analysis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Other | 2.73 (1.06,7.25) | 39.6% | -12.8% (-24.3 to 1.6%) | 0.094 | 13.5% (3.2 to 27.3%) | 0.008",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Other cancers",
+     "percent": 39.6
+    }
+   ],
+   "context": {
+    "location": "Table 1, column",
+    "text": "HIV prevalence percent"
+   }
+  },
+  {
+   "id": "p297-bw-hivprev-all",
+   "cohort": "p297-bw-all",
+   "population": "Incident cancers recorded by the Botswana National Cancer Registry, 2003 to 2008",
+   "analysisUnit": "tumours",
+   "endpoint": "HIV prevalence among all cancers, weighted analysis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4534370/",
+    "location": "Table 1",
+    "text": "Overall | 1.43 (0.38,5.74) | 61.6% | -8.3% (-14.1 to 2.1%) | 0.010 | 7.5% (1.4 to 15.2%) | 0.012",
+    "tableHeader": " | IP Weight median (5 and 95 percentile) | HIV prevalence percent | Annual change Percent (95%CI) | P-value | Annual change Percent (95%CI) | P-value"
+   },
+   "assessment": "2003 to 2008",
+   "groups": [
+    {
+     "group": "Overall",
+     "percent": 61.6
+    }
+   ],
+   "context": {
+    "location": "Table 1, column",
+    "text": "HIV prevalence percent"
+   }
+  }
+ ]
+}

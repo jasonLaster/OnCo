@@ -124,3 +124,4 @@ import { pool293 } from "./ingestion-backfill-pool293-genomic-profiling-2026-12"
 import { pool294 } from "./ingestion-backfill-pool294-glioma-guam-2026-12"; ingestionPools.push(pool294);
 import { pool295 } from "./ingestion-backfill-pool295-togo-merkel-2026-12"; ingestionPools.push(pool295);
 import { pool296 } from "./ingestion-backfill-pool296-crc-nairobi-2026-12"; ingestionPools.push(pool296);
+import { pool297 } from "./ingestion-backfill-pool297-apt-botswana-2026-12"; ingestionPools.push(pool297);

@@ -119,14 +119,20 @@ const papers: PaperInput[] = [
   p({ id: "paper-tsedendorj-mongolia-colorectal-cancer-2018-2022-apjcp-2024", name: "Colorectal cancer incidence and mortality in Mongolia by province, 2018 to 2022",
     journal: "Asian Pacific Journal of Cancer Prevention", year: 2024, doi: CRC_2024, pmid: "39068562", authors: "Tsedendorj Y, Zorigtbaatar S, Davaasuren NE, et al.", paperType: "observational", participants: 1316,
     tldr: "Hospitals across Mongolia recorded 1,316 new colorectal cancers and 782 deaths from 2018 to 2022, about 7.9 new cases and 4.7 deaths per 100,000 people a year.",
-    summary: "Published as \"Incidence and Mortality due to Colorectal Cancer in Mongolia, 2018-2022\". A descriptive study from the Mongolian National University of Medical Sciences using data collected from the 21 provincial general hospitals, nine district general hospitals and the National Cancer Center. OnCo read the abstract through Europe PMC.",
+    summary: "Published as \"Incidence and Mortality due to Colorectal Cancer in Mongolia, 2018-2022\". A descriptive study from the Mongolian National University of Medical Sciences using data collected from the 21 provincial general hospitals, nine district general hospitals and the National Cancer Center. OnCo read the full text in PubMed Central.",
     findings: [
       "1,316 new colorectal cancers were diagnosed and 782 deaths recorded in the five years 2018 to 2022.",
       "Incidence was 7.9 per 100,000 and mortality 4.7 per 100,000 as a mean annual rate.",
       "Incidence was highest in Orkhon (12), Khentii (11) and the province the abstract calls Central (10); incidence did not differ significantly between men and women.",
+      "Of the 1,316 cases, 576 were stage III and 456 stage IV.",
     ],
     whatItMeans: "A province-by-province picture of a cancer that Mongolia's 2025 to 2028 programme has added to its early detection plans, with a stool blood test proposed every two years for people over 45.",
-    caveats: ["Abstract only read.", "A descriptive study of hospital returns; the abstract does not describe how complete they were."],
+    caveats: [
+      "A descriptive study of hospital returns; the paper does not say how complete they were.",
+      "The paper reports that incidence and deaths rose over the period but gives no test of the trend.",
+      "The regional figures disagree with each other: the western region is called lowest although its value equals that of Ulaanbaatar and is above the national figure, and two different national averages are printed.",
+      "The survival table does not say what its values measure, so OnCo does not report survival from this paper.",
+    ],
     institutions: ["national-cancer-center-mongolia"], cancers: ["colorectal"],
     links: [doi(CRC_2024, "Asian Pacific Journal of Cancer Prevention 2024"), pubmed("39068562")] }),
 ];

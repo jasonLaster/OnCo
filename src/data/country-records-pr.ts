@@ -103,7 +103,13 @@ const papers: PaperInput[] = [
       "Mortality in that age group stayed stable over the period.",
     ],
     whatItMeans: "More cervical cancers are being found late in women who should have been screened, which the authors say may be a real increase; they call improved prevention an urgent priority.",
-    caveats: ["Registry data cannot show why the rise happened.", "The overall incidence trend's confidence interval includes no change."],
+    caveats: [
+      "Registry data cannot show why the rise happened.",
+      "The overall incidence trend's confidence interval includes no change.",
+      "No statistical test compared the trends between stages or age groups.",
+      "For regional-stage disease at ages 25 to 64 from 2001 to 2017, the printed interval does not contain the printed estimate.",
+      "Yearly death rates were higher in 2019 than in 2001 while the fitted trend was slightly downward and not significant.",
+    ],
     institutions: ["puerto-rico-central-cancer-registry", "upr-comprehensive-cancer-center"], cancers: ["cervical"],
     links: [doi("10.1186/s12916-024-03535-4", "BMC Med 2024"), pubmed("39135060")] }),
 

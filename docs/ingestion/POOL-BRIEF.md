@@ -34,6 +34,9 @@ Use `--supplement --inventory` for the page index. Keep arm counts,
 measurement timing and missingness with the analysis that reports them. Read sibling levels, null tests, notes
 and sensitivity analyses before making claims. Record inaccessible regions and conflicts in the handoff.
 Separate coefficients, effect sizes and interaction tests when the source prints them separately.
+For an omnibus test, name only the groups the paper says it tested. A test across all time periods
+does not compare the first period with the rest. If the groups cannot be represented faithfully,
+describe the test in the paper notes and flag it for backfill. Never borrow labels from a nearby test.
 Keep intervals with their estimates. Do not bury estimates in descriptions of the statistical model.
 Label counts by arm or subgroup. Leave the fitted sample size unknown unless the analysis supports it.
 Keep a shared bound linked to the variables it covers. Never duplicate it as separate measured p-values.

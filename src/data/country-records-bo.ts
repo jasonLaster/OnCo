@@ -83,15 +83,15 @@ const institutions: InstitutionInput[] = [
 const papers: PaperInput[] = [
   p({ id: "paper-huanca-challgua-cervical-screening-coverage-bolivia-rpsp-2025", name: "Geographical inequities in cervical cancer screening coverage in Bolivia",
     journal: "Revista Panamericana de Salud Pública", year: 2025, doi: "10.26633/RPSP.2025.44", pmid: "40433197", authors: "Huanca Challgua C, Linander I, Goicolea I, et al.", paperType: "observational",
-    tldr: "About 14% of Bolivian women aged 20 to 69 were screened for cervical cancer in 2022, with coverage ranging from 59% in some municipalities to under 1% in others.",
+    tldr: "Recorded cervical screening coverage among Bolivian women aged 20 to 69 was about 14% in 2022, ranging from 59% in some municipalities to under 1% in others.",
     summary: "A spatial, nationwide ecological study. The authors calculated directly standardised cervical screening coverage rates for Bolivia's departments and municipalities, tested for spatial clustering with the global Moran's I, and used the Getis-Ord Gi* statistic to find clusters of municipalities with high or low coverage.",
     findings: [
-      "Around 14% of women aged 20 to 69 were screened in Bolivia in 2022.",
+      "Recorded screening coverage was about 14% of women aged 20 to 69 in 2022.",
       "Coverage between municipalities ranged from 59% to below 1%.",
       "Clusters of higher coverage were found in Pando, Chuquisaca and Tarija, and of lower coverage in Beni and Santa Cruz.",
     ],
     whatItMeans: "Bolivia is far from WHO's target of 70% screening coverage, and the gaps are geographical, which shows where the screening programme most needs strengthening.",
-    caveats: ["An ecological study of coverage rates, not of individual women's screening histories."],
+    caveats: ["An ecological study of coverage rates, not of individual women's screening histories.", "The counts are mostly tests rather than different women, so someone tested twice can be counted twice, and private tests may be missing."],
     cancers: ["cervical"],
     links: [doi("10.26633/RPSP.2025.44", "Rev Panam Salud Publica 2025"), pubmed("40433197")] }),
 

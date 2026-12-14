@@ -173,10 +173,11 @@ const papers: PaperInput[] = [
     summary: "Published as \"Rural-urban variations in cervical cancer screening uptake among women in Ghana: Evidence from the 2022 Ghana Demographic and Health Survey\". A cross-sectional analysis of 14,973 women in the survey's women's file, with logistic regression for factors associated with screening.",
     findings: [
       "4.6% of the 14,973 women had been screened for cervical cancer: 6.3% of urban and 3.0% of rural women.",
-      "In both settings, age 40 to 49, tertiary education, the richest wealth quintile, access to mass media and enrolment in health insurance were associated with higher odds of screening.",
+      "In both settings, age 40 to 49, tertiary education, the richest wealth quintile and access to mass media were associated with higher odds of screening.",
+      "The paper's text says health insurance was too, in both settings, but its adjusted table shows that association among rural women only.",
     ],
     whatItMeans: "Without a national programme, very few Ghanaian women have ever been screened, and rural women least of all.",
-    caveats: ["Self-reported screening; the survey covers women of reproductive age, not older women."],
+    caveats: ["Self-reported screening; the survey covers women of reproductive age, not older women.", "The text and the adjusted table also disagree about which number of children was associated with screening among urban women."],
     institutions: ["ghana-ministry-of-health"], cancers: ["cervical"],
     links: [doi("10.1186/s12905-025-03802-3", "BMC Womens Health 2025"), pubmed("40420073")] }),
 

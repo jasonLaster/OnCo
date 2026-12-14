@@ -117,16 +117,16 @@ const institutions: InstitutionInput[] = [
 
 const papers: PaperInput[] = [
   p({ id: "paper-subedi-kathmandu-valley-pbcr-2018-jgo-2021", name: "Cancer in Kathmandu Valley in 2018, from Nepal's first population-based cancer registry",
-    journal: "JCO Global Oncology", year: 2021, doi: "10.1200/go.20.00574", pmid: "33788597", authors: "Subedi R, Dhimal M, Budukh A, et al.", paperType: "observational", participants: 2156,
+    journal: "JCO Global Oncology", year: 2021, doi: "10.1200/go.20.00574", pmid: "33788597", authors: "Subedi R, Dhimal M, Budukh A, et al.", paperType: "observational",
     tldr: "Nepal's first population-based registry counted 2,156 new cancers in Kathmandu Valley in 2018, an age-adjusted rate of 95.7 per 100,000; lung and stomach cancer led in men, breast and lung cancer in women, and gallbladder cancer was in the top five for both.",
-    summary: "Published as \"Epidemiologic Pattern of Cancer in Kathmandu Valley, Nepal: Findings of Population-Based Cancer Registry, 2018\". It describes how the registry was set up and reports incidence and mortality for Kathmandu, Lalitpur and Bhaktapur districts, about 10.5% of Nepal's estimated 29 million people in 2018. Data came actively from hospitals, pathology laboratories, hospices, Ayurvedic centres, households (through enumerators and female community health volunteers) and the government division that subsidises cancer treatment for poor patients.",
+    summary: "Published as \"Epidemiologic Pattern of Cancer in Kathmandu Valley, Nepal: Findings of Population-Based Cancer Registry, 2018\". It describes how the registry was set up and reports incidence and mortality for Kathmandu, Lalitpur and Bhaktapur districts, about 10.5% of Nepal's estimated 29 million people in 2018. Data came actively from hospitals, pathology laboratories, hospices, Ayurvedic centres, households (through enumerators and female community health volunteers) and the government division that subsidises cancer treatment for poor patients. The registry covered an estimated 3,071,932 residents. It counted new cancers in people who had lived in the area for at least six months before diagnosis and excluded borderline, in situ and benign cases.",
     findings: [
       "2,156 new cancers were registered, an age-adjusted incidence of 95.7 per 100,000 (95.3 in men, 98.1 in women).",
       "Age-adjusted mortality was 36.3 per 100,000 in men (365 deaths) and 27.0 in women (305 deaths).",
       "The commonest cancers were lung and stomach in men and breast and lung in women; gallbladder cancer was among the five commonest in both sexes.",
     ],
     whatItMeans: "The authors describe this as Nepal's first population-based cancer registry; they write that the country lacked one until 2018.",
-    caveats: ["Kathmandu Valley is mainly urban and has most of the country's diagnostic services, so it may not represent rural Nepal.", "Cancer is not recorded as a cause of death in civil registration, so deaths are likely under-counted."],
+    caveats: ["Kathmandu Valley is mainly urban and has most of the country's diagnostic services, so it may not represent rural Nepal.", "The registry recorded 670 cancer deaths through health facilities and communities. Civil registration did not identify cancer deaths, so some may be missing.", "The conclusion reverses the sex differences in incidence and mortality and lists different cancer sites. The figures here follow the numerical results.", "The reported percentages for tobacco-related cancers disagree with the case counts."],
     institutions: ["nepal-population-based-cancer-registry", "nhrc-nepal"], cancers: ["nsclc", "gastric", "breast-cancer", "gallbladder"],
     links: [doi("10.1200/go.20.00574", "JCO Glob Oncol 2021"), pubmed("33788597")] }),
 

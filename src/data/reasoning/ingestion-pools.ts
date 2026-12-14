@@ -103,3 +103,4 @@ import { pool272 } from "./ingestion-backfill-pool272-registries-screening-2026-
 import { pool273 } from "./ingestion-backfill-pool273-registries-2026-12"; ingestionPools.push(pool273);
 import { pool274 } from "./ingestion-backfill-pool274-observational-2026-12"; ingestionPools.push(pool274);
 import { pool275 } from "./ingestion-backfill-pool275-costs-incidence-2026-12"; ingestionPools.push(pool275);
+import { pool277 } from "./ingestion-backfill-pool277-population-2026-12"; ingestionPools.push(pool277);

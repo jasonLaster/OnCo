@@ -23,7 +23,7 @@
    ],
    "whatItMeans": "This is a research tool for reading DNA. A score from it is not a test result that a patient or doctor should act on.",
    "caveats": [
-    "The tests of harmful DNA changes used equal numbers of harmful and common changes. Real patient samples are not split that way, so the same accuracy should not be expected there.",
+    "The researchers tested equal numbers of harmful and common DNA changes. This does not tell us how often a change flagged in routine care would actually be harmful.",
     "The best result reported for the disease changes was picked from several models and scores tested on the same data, and no range of uncertainty is given.",
     "The text reports a squared correlation with negative values, which cannot be right as printed, so that figure is not recorded here.",
     "Numbers shown only in figures and in the supplementary files were not read."
@@ -59,10 +59,11 @@
    "paperType": "computational",
    "tags": [],
    "tldr": "A computer model read tissue slides and written reports to estimate how patients with cancer would fare. It was tested only on records collected in the past. It has not been shown to improve care.",
-   "summary": "The authors built a model called MUSK and trained it on pathology images and text. They tested it on several tasks, including predicting whether melanoma would come back, how long people with 16 types of cancer would live without dying of that cancer, and who would respond to immunotherapy.\n\nThe immunotherapy tests used records from one medical centre: 118 people with advanced non-small cell lung cancer and 101 with advanced cancer of the stomach or food pipe. People the model placed in the higher risk half had their cancer grow sooner than those in the lower risk half. The study did not test whether using the model to choose treatment helps anyone.",
+   "summary": "The authors built a model called MUSK and trained it on pathology images and text. They tested it on several tasks, including predicting whether melanoma would come back, the risk of dying from each of 16 cancers, and who would respond to immunotherapy.\n\nThe immunotherapy tests used records from one medical centre: 118 people with advanced non-small cell lung cancer and 101 with advanced cancer of the stomach or food pipe. People the model placed in the higher risk half had their cancer grow sooner than those in the lower risk half. The study did not test whether using the model to choose treatment helps anyone.",
    "findings": [
     "Across 16 cancer types, the model ranked patients by survival better on average than cancer stage did.",
     "In the lung cancer group, the middle time before the cancer grew or the person died was 4.3 months for the higher risk half and 13.4 months for the lower risk half.",
+    "Among people with lung cancer whose tumours had a PD-L1 score of zero, the model also separated people by how soon their cancer grew or they died. Everyone in this comparison received immunotherapy, so it cannot tell us who benefited from that treatment.",
     "In the stomach and food pipe cancer group, the same times were 3.6 months and 14.1 months."
    ],
    "whatItMeans": "The model is a research tool. It should not be used to decide whether someone gets immunotherapy.",
@@ -70,7 +71,7 @@
     "The immunotherapy results come from 219 people at one centre, looked back on after treatment, with no separate outside group to check them. The authors say larger studies and trials are needed.",
     "The risk groups were split at the middle score. Group sizes, numbers of events and missing test results are not given in the text that could be read.",
     "The text gives a gain of about 12% in ruling out melanoma return, while a figure caption gives about 15%.",
-    "Some patient subgroups, such as those defined by gene changes or treatment type, are said to be separated by the model but no numbers for them are in the text.",
+    "The text gives no subgroup estimates for PD-L1 positive lung cancer, EGFR mutations or specific treatment regimens. It reports no test of whether the association differed across these groups.",
     "The supplementary file could not be retrieved, so its tables were not read. The text read is the author manuscript."
    ]
   }

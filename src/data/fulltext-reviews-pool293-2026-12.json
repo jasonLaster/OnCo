@@ -1,0 +1,64 @@
+{
+  "paper-davies-nat-med": {
+    "pmid": "28288110",
+    "sourceTexts": [
+      "The 22 BRCA1/BRCA2 null tumours were used in a first training set to quantitatively define features of BRCA1/BRCA2 deficiency. They were contrasted to a cohort of 235 sporadic breast cancers with quiescent genomic profiles, distinct from BRCA1/BRCA2 null cancers.",
+      "In the final round of training, we included 77 samples with bi-allelic inactivation of BRCA1/BRCA2, and 234 quiescent tumours as negative examples. The number of BRCA1/BRCA2 proficient tumours differs by one sample between this and the previous training round because one of the samples with a quiescent genome, PD6042a, was subsequently found to have a biallelic mutation of BRCA2.",
+      "Although only 22 patients were originally recruited with known germline BRCA1/BRCA2 null cancers, HRDetect reveals an additional 33 germline, 22 somatic and 47 tumours where no mutation was detected – bringing the total to 124 (22%) BRCA1/BRCA2 deficient tumours.",
+      "We ultimately assessed the performance of HRDetect on 371 out of 560 breast cancer genomes, ignoring 2 samples with no HRD index and 187 with missing methylation data, as their BRCA status could not be verified.",
+      "These remaining tumours (5/340 ER positive and 42/143 ER negative) with high scores and neither germline nor somatic BRCA1/BRCA2 mutations and for which promoter hypermethylation of BRCA1 was either not observed (10) or not available for assessment (37), were investigated for inactivation of other genes involved in HR repair and for other germline susceptibility alleles.",
+      "Interestingly, four patients demonstrated complete responses to treatment and all had high HRDetect scores – two were confirmed to be germline BRCA1 mutation carriers and two were sporadic tumours (Figure 5C). By contrast, five patients that exhibited residual disease had low HRDetect probability scores.",
+      "Using a probabilistic cut-off of 70%, HRDetect predicts BRCA1/BRCA2 deficiency with a sensitivity of 98.7% in the cohort of 560 patients.",
+      "Thus, the sensitivity of HRDetect on this validation cohort was high at 86%.",
+      "By contrast, when HRDetect is used to assess BRCA1/BRCA2 deficiency on data that are representative of only coding sequences (whole exome sequencing, WES), the sensitivity of detection is affected considerably falling to 46.8%. This is because essential predictor components such as rearrangement signatures 3 and 5 are not available by WES, and substitutions/indels are restricted to only 1-1.5% of the footprint of the genome (Supplementary Information).",
+      "When the HRDetect algorithm is retrained taking WES-based data as input alone, the performance of the classifier is improved (sensitivity 73% (56/77)) although at the cost of calling 12 additional samples that were not previously identified as BRCA1/BRCA2 deficient (Supplementary Table 7)."
+    ],
+    "replace": {
+      "asOf": "2026-12-13",
+      "tldr": "HRDetect looks for patterns of damage in tumour DNA. In a separate group of 80 women with breast cancer, it picked up 86% of tumours known to have lost both working copies of BRCA1 or BRCA2.",
+      "summary": "The researchers used whole genomes from 560 breast cancers to develop a score based on six patterns of DNA damage. They first trained the model on 22 tumours with an inherited mutation and loss of the other copy of the gene, alongside 235 comparison tumours. After checking for further cases, they retrained it with 77 tumours with both copies inactivated and 234 comparison tumours.\n\nThe team scored all 560 tumours. They could check the score against evidence of gene inactivation in 371. Methylation data were missing for 187 and a measure of DNA damage was missing for two. The authors reported 98.7% sensitivity at a 70% cut-off in the original series. The separate breast cancer series gave a sensitivity of 86%. The team also applied the score to ovarian and pancreatic cancers.",
+      "findings": [
+        "The score distinguished tumours with and without confirmed loss of both gene copies with an area under the curve of 0.98 in 371 breast tumours. This group included training samples.",
+        "Among 47 additional high-scoring tumours, the researchers lacked a methylation result for 37. A high score alone could not confirm the underlying cause.",
+        "With data restricted to the protein-coding parts of genes, sensitivity fell to 46.8%. Retraining on those data raised it to 73% and flagged 12 additional samples."
+      ],
+      "whatItMeans": "A tumour can carry a pattern of DNA damage that prompts a closer look at how it repairs DNA. The score alone cannot tell someone whether they inherited a mutation or whether a particular drug will help.",
+      "caveats": [
+        "Scars can remain after a tumour regains the ability to repair DNA.",
+        "The small treatment series involved nine people receiving chemotherapy before surgery. It did not test whether a high score predicts benefit from a PARP inhibitor.",
+        "The authors report 124 high scores. The breakdown of confirmed and additional cases does not fully reconcile with the reported sensitivity.",
+        "The supplementary files were unavailable for this review."
+      ],
+      "tags": []
+    }
+  },
+  "paper-jordan-prospective-lung-adenocarcinoma-msk-cancer-discov-2017": {
+    "pmid": "28336552",
+    "sourceTexts": [
+      "At the time of analysis, the median follow up time from diagnosis of metastatic disease was 13 months (1–196 months) and 239 (27.8%) patients had died.",
+      "Potentially actionable somatic alterations, as defined by the OncoKB classification (15), were identified in 747 patients (86.9%), (Figure 1A, Supplementary Table S1).",
+      "Overall, 37.1% (319/860) of patients received a matched therapy guided by their tumor molecular profile with the likelihood of receiving a matched therapy correlating strongly with the level of evidence that the mutation identified predicts for drug response (p<0001, Figure 2A).",
+      "In summary, we find that 37.1% of lung cancer patients who underwent MSK-IMPACT testing received a matched therapy based on their mutational profile. Of these patients, 78.1% (249 patients) derived clinical benefit.",
+      "Excluding standard of care therapy (EGFR mutations, ALK and ROS1 fusions), 14.4% (69/478) of patients with a level 2–4 alteration as their highest actionable target received matched therapy with 52% (36/69) exhibiting clinical benefit.",
+      "In contrast to the high uptake of matched therapies in the standard-of-care setting (level 1 and 2A alterations), only 7.6% (31/407) of patients with level 2B-4 alterations received a matched therapy.",
+      "Patients were deemed to have derived clinical benefit if there was a reduction in tumor size on imaging and documented symptom improvement or stable disease on two consecutive imaging scans ≥30 days apart with symptom improvement."
+    ],
+    "replace": {
+      "asOf": "2026-12-13",
+      "tldr": "Of 860 people with advanced lung adenocarcinoma at one cancer centre, 319 received treatment matched to a genetic change in their tumour. The study could not tell how often testing changed the treatment plan.",
+      "summary": "Between January 2014 and March 2016, researchers at Memorial Sloan Kettering profiled 915 tumour samples from 860 people with recurrent or metastatic lung adenocarcinoma. They classified each person by the strongest evidence linking a genetic change to a treatment. The categories reflect the evidence available at the time.\n\nThe team found potentially actionable changes in 747 people. Of the 319 who received matched therapy, 249 met the study definition of clinical benefit. That required symptom improvement together with tumour shrinkage or stable disease on two consecutive scans at least 30 days apart. The researchers reviewed records over different lengths of time. Median follow-up from the diagnosis of metastatic disease was 13 months.",
+      "findings": [
+        "Overall, 319 of 860 people (37.1%) received matched therapy.",
+        "Among people whose strongest finding was in levels 2 to 4, 69 of 478 (14.4%) received matched therapy and 36 of those 69 (52%) met the definition of clinical benefit.",
+        "When researchers also excluded level 2A, 31 of 407 people (7.6%) received matched therapy.",
+        "STK11 and KEAP1 changes were more common in tumours without a recognised driver. The study did not establish that either change could guide treatment."
+      ],
+      "whatItMeans": "Finding a genetic change and receiving a drug matched to it were separate steps. Some people continued to do well on another treatment. Others became too unwell to start a matched drug or had limited access to one.",
+      "caveats": [
+        "Treatment was chosen in routine care or trials at a referral centre. There was no comparison group to show how much benefit came from matching.",
+        "The paper gives different rates across sections for level 1 treatment use and for benefit with sensitising EGFR mutations. The reported count without a known driver also differs from what the overall percentages imply.",
+        "The supplementary files were unavailable for this review."
+      ]
+    }
+  }
+}

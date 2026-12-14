@@ -110,16 +110,18 @@ const institutions: InstitutionInput[] = [
 
 const papers: PaperInput[] = [
   p({ id: "paper-cueva-quito-cancer-incidence-1985-2017-colomb-med-2022", name: "Cancer incidence and mortality in Quito, 1985 to 2017, from the Quito population-based registry",
-    journal: "Colombia Médica", year: 2022, doi: "10.25100/cm.v53i1.4929", pmid: "36415599", authors: "Cueva P, Tarupi W, Caballero H.", paperType: "observational", participants: 93821,
-    tldr: "Quito's cancer registry counted 93,821 new cancers from 1985 to 2017; incidence rose by about 2% a year in both sexes and mortality by 2.0% a year in men and 1.3% in women, with breast, prostate, colorectal, thyroid cancer and lymphoma increasing and the fall in cervical and stomach cancer stalling.",
-    summary: "Published as \"Cancer incidence and mortality in Quito: information to monitor cancer control policies\". The authors, from the Registro Nacional de Tumores at SOLCA Quito, analysed age-standardised incidence and mortality in the city of Quito from 1985 to 2017 with joinpoint regression, and discussed the results against Ecuador's 2017 national cancer strategy. Mortality figures come from the national statistics institute and are checked against the registry's own case records.",
+    journal: "Colombia Médica", year: 2022, doi: "10.25100/cm.v53i1.4929", pmid: "36415599", authors: "Cueva P, Tarupi W, Caballero H.", paperType: "observational",
+    tldr: "Quito recorded 93,821 new cancers from 1985 to 2017. Even after accounting for the city's changing age profile, cancer diagnoses and deaths became more common. The fall in stomach and cervical cancer diagnoses stalled.",
+    summary: "The researchers used Quito's population-based cancer registry to track new diagnoses. They checked death records from the national statistics institute against local medical records. They looked for changes in trends over time and adjusted rates to a common age distribution so that populations of different ages could be compared.",
+    cohorts: [{ name: "New cancer diagnoses among Quito residents", role: "study-cohort", n: 93821, period: "1985 to 2017", from: "Quito population-based cancer registry", description: "The registry counts new cancer cases. Death rates use the city population as the denominator." }],
     findings: [
-      "93,821 new cancers were diagnosed among Quito residents from 1985 to 2017, rising from 1,355 in 1985 to 5,846 in 2017.",
-      "Incidence rose by an annual 2.0% in men and 2.0% in women, and mortality by 2.0% in men and 1.3% in women.",
-      "For 2013 to 2017, incidence excluding non-melanoma skin cancer was 212.2 per 100,000 men and 227.3 per 100,000 women; thyroid (47.0) and breast (41.8) led in women, prostate (63.0) and stomach (19.5) in men.",
+      "The annual number of new cases rose from 1,355 in 1985 to 5,846 in 2017. The city also grew and aged.",
+      "The rise in incidence across cancer sites became statistically significant from 1996 in men and 2001 in women. The paper reports annual increases of 2.0% in men (95% confidence interval 1.7% to 2.4%) and 2.0% in women (1.4% to 2.6%).",
+      "Cancer death rates rose by 2.0% per year in men (95% confidence interval 1.8% to 2.3%) and 1.3% in women (1.1% to 1.6%) over the study period.",
+      "From 2013 to 2017, age-standardised rates per 100,000 person-years excluding non-melanoma skin cancer were 212.2 new cases and 123.6 deaths in men and 227.3 new cases and 107.9 deaths in women.",
     ],
-    whatItMeans: "The latest published rates from the Quito registry, which predates Ecuador's other population-based registries. They show thyroid cancer overtaking breast cancer in Quito's women and cervical and stomach cancer no longer falling, which the authors read as a reason to strengthen prevention.",
-    caveats: ["One city, about 1.9 million people in 2017; Quito's rates are higher than IARC's national estimate.", "Five high-quality registries cover 41.4% of Ecuador's population, so most of the country is not counted directly."],
+    whatItMeans: "From 2013 to 2017, thyroid cancer was the most frequently diagnosed cancer in women in Quito, while breast cancer caused the most cancer deaths in women. Prostate cancer led both measures in men. These figures can help local services plan care.",
+    caveats: ["These rates describe Quito. The five registries rated as high quality covered 41.4% of Ecuador's population.", "Deaths and diagnoses in the same period can involve different people. Their ratio cannot tell a person their chance of dying after diagnosis."],
     institutions: ["registro-nacional-de-tumores-ecuador", "solca-quito"], cancers: ["thyroid", "breast-cancer", "prostate", "gastric", "cervical", "colorectal"],
     links: [doi("10.25100/cm.v53i1.4929", "Colomb Med 2022"), pubmed("36415599"), { label: "Europe PMC full text (PMC9651078)", url: "https://europepmc.org/article/PMC/PMC9651078" }] }),
 

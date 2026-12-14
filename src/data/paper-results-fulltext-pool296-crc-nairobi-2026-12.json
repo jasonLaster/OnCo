@@ -1,0 +1,1877 @@
+{
+  "27149842": [
+    {
+      "id": "p296-coverage",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Overview of Approach and WES",
+        "text": "We performed WES on 619 cases with formalin-fixed paraffin-embedded (FFPE) tumor and matched normal tissue pairs from the NHS and the HPFS (Table S1). The average sequencing coverage across all samples was 90×, with an average of 87% of bases covered at 20× (Figure S1; Table S2)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Mean sequencing coverage",
+      "endpointType": "clinical",
+      "measure": "Mean sequencing coverage",
+      "measureUnit": "fold coverage",
+      "timepoint": "Sequencing of archived tumour and matched normal tissue",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All samples",
+          "summary": {
+            "statistic": "mean",
+            "value": 90
+          }
+        }
+      ],
+      "analysisUnit": "specimens"
+    },
+    {
+      "id": "p296-depth",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Overview of Approach and WES",
+        "text": "We performed WES on 619 cases with formalin-fixed paraffin-embedded (FFPE) tumor and matched normal tissue pairs from the NHS and the HPFS (Table S1). The average sequencing coverage across all samples was 90×, with an average of 87% of bases covered at 20× (Figure S1; Table S2)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Mean share of bases covered at least twentyfold",
+      "endpointType": "clinical",
+      "measure": "Mean share of bases covered at least twentyfold",
+      "measureUnit": "percent",
+      "timepoint": "Sequencing of archived tumour and matched normal tissue",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All samples",
+          "summary": {
+            "statistic": "mean",
+            "value": 87
+          }
+        }
+      ],
+      "analysisUnit": "specimens"
+    },
+    {
+      "kind": "correlation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Overview of Approach and WES",
+        "text": "The WES mean target coverage per sample and the library complexity obtained from these archived FFPE tissue blocks inversely correlated with the years since formalin fixation (Spearman’s rank correlation coefficient = 0.33, p value = 5.8 × 10−30 for coverage; Spearman’s rank correlation coefficient = 0.48, p value = 6.2 × 10−69 for complexity)—but not with the percentage of necrotic tissue within a block, as determined by pathologic examination (Figure S2)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study. The authors describe an inverse association but print a positive coefficient. Direction is unresolved.",
+      "variables": [
+        "Years since formalin fixation",
+        "Mean target coverage"
+      ],
+      "coefficient": "spearman",
+      "value": 0.33,
+      "analysisUnit": "specimens",
+      "hypothesisTest": {
+        "pValue": 5.8e-30,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Spearman rank correlation"
+      }
+    },
+    {
+      "kind": "correlation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Overview of Approach and WES",
+        "text": "The WES mean target coverage per sample and the library complexity obtained from these archived FFPE tissue blocks inversely correlated with the years since formalin fixation (Spearman’s rank correlation coefficient = 0.33, p value = 5.8 × 10−30 for coverage; Spearman’s rank correlation coefficient = 0.48, p value = 6.2 × 10−69 for complexity)—but not with the percentage of necrotic tissue within a block, as determined by pathologic examination (Figure S2)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study. The authors describe an inverse association but print a positive coefficient. Direction is unresolved.",
+      "variables": [
+        "Years since formalin fixation",
+        "Library complexity"
+      ],
+      "coefficient": "spearman",
+      "value": 0.48,
+      "analysisUnit": "specimens",
+      "hypothesisTest": {
+        "pValue": 6.2e-69,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Spearman rank correlation"
+      }
+    },
+    {
+      "id": "p296-mutated",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Significantly Mutated CRC Genes",
+        "text": "In 488 non-hypermutated tumors, we found 90 significantly mutated genes that include most genes observed in the Cancer Genome Atlas Network (2012) analysis of CRC, as well as RNF43, which we described to be frequently mutated in this disease (Giannakis et al., 2014)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Significantly mutated genes detected by MutSigCV",
+      "endpointType": "clinical",
+      "measure": "Significantly mutated genes detected by MutSigCV",
+      "measureUnit": "genes",
+      "timepoint": "Sequencing of archived tumour and matched normal tissue",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Non-hypermutated tumours",
+          "summary": {
+            "statistic": "observed",
+            "value": 90
+          }
+        }
+      ],
+      "nAnalysed": 488,
+      "analysisUnit": "tumours",
+      "subgroup": {
+        "definition": "Non-hypermutated tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "p296-crc"
+      }
+    },
+    {
+      "id": "p296-new",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Significantly Mutated CRC Genes",
+        "text": "Among these 90 genes, 73 genes were new to CRC in terms of statistical designation as driver genes (Figure 2)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "New statistical designation as a colorectal driver gene",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Sequencing of archived tumour and matched normal tissue",
+      "groups": [
+        {
+          "group": "Significantly mutated genes in non-hypermutated tumours",
+          "numerator": 73,
+          "denominator": 90
+        }
+      ]
+    },
+    {
+      "kind": "correlation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Experimental Procedures, Histopathologic Examination and Sample Characterization",
+        "text": "A subset of CRCs was examined independently by another pathologist (K.I.), and Spearman’s rank correlation coefficient was 0.59 for Crohn’s reaction, 0.67 for peritumoral reaction, 0.56 for intratumoral periglandular reaction, 0.64 for TILs, and 0.68 for the overall lymphocytic score."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study, independently reviewed subset. The methods do not give the size of the repeat review subset.",
+      "variables": [
+        "Crohn’s-like reaction by first pathologist",
+        "Crohn’s-like reaction by independent pathologist"
+      ],
+      "coefficient": "spearman",
+      "value": 0.59,
+      "analysisUnit": "tumours"
+    },
+    {
+      "kind": "correlation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Experimental Procedures, Histopathologic Examination and Sample Characterization",
+        "text": "A subset of CRCs was examined independently by another pathologist (K.I.), and Spearman’s rank correlation coefficient was 0.59 for Crohn’s reaction, 0.67 for peritumoral reaction, 0.56 for intratumoral periglandular reaction, 0.64 for TILs, and 0.68 for the overall lymphocytic score."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study, independently reviewed subset. The methods do not give the size of the repeat review subset.",
+      "variables": [
+        "Peritumoral reaction by first pathologist",
+        "Peritumoral reaction by independent pathologist"
+      ],
+      "coefficient": "spearman",
+      "value": 0.67,
+      "analysisUnit": "tumours"
+    },
+    {
+      "kind": "correlation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Experimental Procedures, Histopathologic Examination and Sample Characterization",
+        "text": "A subset of CRCs was examined independently by another pathologist (K.I.), and Spearman’s rank correlation coefficient was 0.59 for Crohn’s reaction, 0.67 for peritumoral reaction, 0.56 for intratumoral periglandular reaction, 0.64 for TILs, and 0.68 for the overall lymphocytic score."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study, independently reviewed subset. The methods do not give the size of the repeat review subset.",
+      "variables": [
+        "Intratumoral periglandular reaction by first pathologist",
+        "Intratumoral periglandular reaction by independent pathologist"
+      ],
+      "coefficient": "spearman",
+      "value": 0.56,
+      "analysisUnit": "tumours"
+    },
+    {
+      "kind": "correlation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Experimental Procedures, Histopathologic Examination and Sample Characterization",
+        "text": "A subset of CRCs was examined independently by another pathologist (K.I.), and Spearman’s rank correlation coefficient was 0.59 for Crohn’s reaction, 0.67 for peritumoral reaction, 0.56 for intratumoral periglandular reaction, 0.64 for TILs, and 0.68 for the overall lymphocytic score."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study, independently reviewed subset. The methods do not give the size of the repeat review subset.",
+      "variables": [
+        "Tumour-infiltrating lymphocyte score by first pathologist",
+        "Tumour-infiltrating lymphocyte score by independent pathologist"
+      ],
+      "coefficient": "spearman",
+      "value": 0.64,
+      "analysisUnit": "tumours"
+    },
+    {
+      "kind": "correlation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Experimental Procedures, Histopathologic Examination and Sample Characterization",
+        "text": "A subset of CRCs was examined independently by another pathologist (K.I.), and Spearman’s rank correlation coefficient was 0.59 for Crohn’s reaction, 0.67 for peritumoral reaction, 0.56 for intratumoral periglandular reaction, 0.64 for TILs, and 0.68 for the overall lymphocytic score."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study, independently reviewed subset. The methods do not give the size of the repeat review subset.",
+      "variables": [
+        "Overall lymphocytic score by first pathologist",
+        "Overall lymphocytic score by independent pathologist"
+      ],
+      "coefficient": "spearman",
+      "value": 0.68,
+      "analysisUnit": "tumours"
+    },
+    {
+      "kind": "correlation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "Integrating these pathologic and neoantigen data revealed that higher neoantigen load was associated with increased overall lymphocytic score in CRC (Spearman’s rank correlation coefficient = 0.29, p value = 2.6 × 10−11; Figure 4A)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study. Central review of archived tumour sections, with four components graded from absent to marked.. Only the subset with whole-section pathology was scored.",
+      "variables": [
+        "Predicted neoantigen count at 500 nM affinity cutoff",
+        "Overall lymphocytic score"
+      ],
+      "coefficient": "spearman",
+      "value": 0.29,
+      "analysisUnit": "tumours",
+      "n": 525,
+      "context": {
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "In 525 tumor-normal pairs that underwent WES, we performed pathologic examination on whole tumor tissue sections and graded each of four components of lymphocytic reactions (on a 0–3 scale) as previously described (Ogino et al., 2009)."
+      },
+      "hypothesisTest": {
+        "pValue": 2.6e-11,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Spearman rank correlation"
+      }
+    },
+    {
+      "kind": "correlation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "The correlation was also significant at two additional neopeptide affinity cutoffs of 150 and 50 nM (Spearman’s rank correlation coefficient = 0.30, p value = 1.5 × 10−12, and Spearman’s rank correlation coefficient = 0.32, p value = 9.3 × 10−14, respectively)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study. Alternative affinity cutoff applied to the same tissue series. Central review of archived tumour sections, with four components graded from absent to marked.. Only the subset with whole-section pathology was scored.",
+      "variables": [
+        "Predicted neoantigen count at 150 nM affinity cutoff",
+        "Overall lymphocytic score"
+      ],
+      "coefficient": "spearman",
+      "value": 0.3,
+      "analysisUnit": "tumours",
+      "n": 525,
+      "context": {
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "In 525 tumor-normal pairs that underwent WES, we performed pathologic examination on whole tumor tissue sections and graded each of four components of lymphocytic reactions (on a 0–3 scale) as previously described (Ogino et al., 2009)."
+      },
+      "hypothesisTest": {
+        "pValue": 1.5e-12,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Spearman rank correlation"
+      }
+    },
+    {
+      "kind": "correlation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "The correlation was also significant at two additional neopeptide affinity cutoffs of 150 and 50 nM (Spearman’s rank correlation coefficient = 0.30, p value = 1.5 × 10−12, and Spearman’s rank correlation coefficient = 0.32, p value = 9.3 × 10−14, respectively)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study. Alternative affinity cutoff applied to the same tissue series. Central review of archived tumour sections, with four components graded from absent to marked.. Only the subset with whole-section pathology was scored.",
+      "variables": [
+        "Predicted neoantigen count at 50 nM affinity cutoff",
+        "Overall lymphocytic score"
+      ],
+      "coefficient": "spearman",
+      "value": 0.32,
+      "analysisUnit": "tumours",
+      "n": 525,
+      "context": {
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "In 525 tumor-normal pairs that underwent WES, we performed pathologic examination on whole tumor tissue sections and graded each of four components of lymphocytic reactions (on a 0–3 scale) as previously described (Ogino et al., 2009)."
+      },
+      "hypothesisTest": {
+        "pValue": 9.3e-14,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Spearman rank correlation"
+      }
+    },
+    {
+      "kind": "correlation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "When we examined the individual lymphocytic reaction components, neoantigen load was most significantly associated with TILs and the Crohn’s-like reaction (Spearman’s rank correlation coefficient = 0.36, p value = 2.0 × 10−19, and Spearman’s rank correlation coefficient = 0.27, p value = 6.1 × 10−10, respectively; Figure 4B; Table S7)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study. Central review of archived tumour sections, with four components graded from absent to marked.. Only the subset with whole-section pathology was scored.",
+      "variables": [
+        "Predicted neoantigen count at 500 nM affinity cutoff",
+        "Tumour-infiltrating lymphocyte score"
+      ],
+      "coefficient": "spearman",
+      "value": 0.36,
+      "analysisUnit": "tumours",
+      "n": 525,
+      "context": {
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "In 525 tumor-normal pairs that underwent WES, we performed pathologic examination on whole tumor tissue sections and graded each of four components of lymphocytic reactions (on a 0–3 scale) as previously described (Ogino et al., 2009)."
+      },
+      "hypothesisTest": {
+        "pValue": 2e-19,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Spearman rank correlation"
+      }
+    },
+    {
+      "kind": "correlation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "When we examined the individual lymphocytic reaction components, neoantigen load was most significantly associated with TILs and the Crohn’s-like reaction (Spearman’s rank correlation coefficient = 0.36, p value = 2.0 × 10−19, and Spearman’s rank correlation coefficient = 0.27, p value = 6.1 × 10−10, respectively; Figure 4B; Table S7)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study. Central review of archived tumour sections, with four components graded from absent to marked.. Only the subset with whole-section pathology was scored.",
+      "variables": [
+        "Predicted neoantigen count at 500 nM affinity cutoff",
+        "Crohn’s-like reaction"
+      ],
+      "coefficient": "spearman",
+      "value": 0.27,
+      "analysisUnit": "tumours",
+      "n": 525,
+      "context": {
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "In 525 tumor-normal pairs that underwent WES, we performed pathologic examination on whole tumor tissue sections and graded each of four components of lymphocytic reactions (on a 0–3 scale) as previously described (Ogino et al., 2009)."
+      },
+      "hypothesisTest": {
+        "pValue": 6.1e-10,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Spearman rank correlation"
+      }
+    },
+    {
+      "id": "p296-mss-1",
+      "kind": "comparison-test",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "When we restricted our analysis to MSS POLE-wild-type cases, we found a significant association between high neoantigen load and high degree of TILs (p value = 0.035 and p value = 0.015 for the comparison of TIL 2+ to TIL 1 and TIL 0 samples, respectively; Wilcoxon rank-sum test; Figure 4D)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study, microsatellite stable and POLE wild type",
+      "cohort": "p296-crc",
+      "groups": [
+        "TIL grade 2+",
+        "TIL grade 1"
+      ],
+      "groupSizes": [
+        {
+          "group": "TIL grade 2+",
+          "n": 22
+        },
+        {
+          "group": "TIL grade 1",
+          "n": 56
+        }
+      ],
+      "context": {
+        "location": "Supplement mmc3.pdf, PDF page 6, Figure 4D",
+        "text": "0  1  2+  (340)  (56)  (22)"
+      },
+      "endpoint": "Predicted neoantigen count by tumour-infiltrating lymphocyte grade",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "hypothesisTest": {
+        "pValue": 0.035,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank-sum"
+      },
+      "subgroup": {
+        "definition": "Microsatellite stable and POLE wild type",
+        "basis": "measured-characteristic",
+        "containedIn": "p296-crc"
+      }
+    },
+    {
+      "id": "p296-mss-0",
+      "kind": "comparison-test",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "When we restricted our analysis to MSS POLE-wild-type cases, we found a significant association between high neoantigen load and high degree of TILs (p value = 0.035 and p value = 0.015 for the comparison of TIL 2+ to TIL 1 and TIL 0 samples, respectively; Wilcoxon rank-sum test; Figure 4D)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study, microsatellite stable and POLE wild type",
+      "cohort": "p296-crc",
+      "groups": [
+        "TIL grade 2+",
+        "TIL grade 0"
+      ],
+      "groupSizes": [
+        {
+          "group": "TIL grade 2+",
+          "n": 22
+        },
+        {
+          "group": "TIL grade 0",
+          "n": 340
+        }
+      ],
+      "context": {
+        "location": "Supplement mmc3.pdf, PDF page 6, Figure 4D",
+        "text": "0  1  2+  (340)  (56)  (22)"
+      },
+      "endpoint": "Predicted neoantigen count by tumour-infiltrating lymphocyte grade",
+      "analysisUnit": "tumours",
+      "groupBasis": "measured-characteristic",
+      "hypothesisTest": {
+        "pValue": 0.015,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank-sum"
+      },
+      "subgroup": {
+        "definition": "Microsatellite stable and POLE wild type",
+        "basis": "measured-characteristic",
+        "containedIn": "p296-crc"
+      }
+    },
+    {
+      "id": "p296-crc-hr",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Neoantigen Load and Survival",
+        "text": "We found that an elevated neoantigen load was associated with improved CRC-specific survival (log rank test, p value = 0.004; multivariate hazard ratio = 0.57 [95% confidence interval, 0.35–0.93], p value = 0.03; Figure 5A; Tables S8 and S9)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Colorectal cancer-specific survival",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "High predicted neoantigen count",
+      "referenceGroup": "Medium-low predicted neoantigen count",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.93
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Age",
+          "Gender",
+          "Tumour location",
+          "Tumour differentiation"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Stage-stratified Cox regression"
+      },
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "missingData": "Survival data were available for a subset. Follow-up ended at death or January 2012.",
+      "endpointDefinition": "High means more than 450 predicted neoantigens. The authors selected the cutoff by varying it from 200 to 4,000 in steps of 50. Deaths from other causes were censored. The fitted sample size was not verified.",
+      "context": {
+        "location": "Experimental Procedures, Statistical Analysis",
+        "text": "Specifically, we used a stage-stratified model, adjusting for age, gender, tumor location, and tumor differentiation. We verified that the proportionality assumptions for the Cox model were met. In the analysis of CRC-specific survival, deaths as a result of other causes were censored. Samples were classified as high for neoantigen load if they had more than 450 calculated neoantigens, and remaining samples were classified as medium-low for neoantigen load. This was the optimal cutoff derived from a sensitivity analysis with the division between the high and the medium-low neoantigen groups varying from 200 to 4,000 in neoantigen number with a step size of 50."
+      }
+    },
+    {
+      "id": "p296-crc-logrank",
+      "kind": "comparison-test",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Neoantigen Load and Survival",
+        "text": "We found that an elevated neoantigen load was associated with improved CRC-specific survival (log rank test, p value = 0.004; multivariate hazard ratio = 0.57 [95% confidence interval, 0.35–0.93], p value = 0.03; Figure 5A; Tables S8 and S9)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Colorectal cancer-specific survival",
+      "groups": [
+        "High predicted neoantigen count",
+        "Medium-low predicted neoantigen count"
+      ],
+      "groupSizes": [
+        {
+          "group": "High predicted neoantigen count",
+          "n": 149
+        },
+        {
+          "group": "Medium-low predicted neoantigen count",
+          "n": 448
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Log rank"
+      },
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "missingData": "Survival data were available for a subset. Follow-up ended at death or January 2012.",
+      "endpointDefinition": "High means more than 450 predicted neoantigens. The authors selected the cutoff by varying it from 200 to 4,000 in steps of 50.",
+      "context": {
+        "location": "Figure 5 caption",
+        "text": "High (n = 149) and medium-low (n = 448) neoantigen groups were classified as described in Experimental Procedures."
+      }
+    },
+    {
+      "id": "p296-os-logrank",
+      "kind": "comparison-test",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Supplement mmc3.pdf, PDF page 7, Figure 5B",
+        "text": "P = 0.004  P = 0.057"
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Overall survival",
+      "groups": [
+        "High predicted neoantigen count",
+        "Medium-low predicted neoantigen count"
+      ],
+      "groupSizes": [
+        {
+          "group": "High predicted neoantigen count",
+          "n": 149
+        },
+        {
+          "group": "Medium-low predicted neoantigen count",
+          "n": 448
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.057,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Log rank"
+      },
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "missingData": "Survival data were available for a subset. Follow-up ended at death or January 2012.",
+      "endpointDefinition": "High means more than 450 predicted neoantigens. The authors selected the cutoff by varying it from 200 to 4,000 in steps of 50.",
+      "context": {
+        "location": "Figure 5 caption",
+        "text": "High (n = 149) and medium-low (n = 448) neoantigen groups were classified as described in Experimental Procedures."
+      }
+    },
+    {
+      "id": "p296-follow",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Neoantigen Load and Survival",
+        "text": "No significant difference in overall survival was observed (Figure 5B; Tables S8 and S9); this may reflect the large number of non-cancer-related deaths in this population with a median follow-up of 9.4 years (interquartile range, 5.8–13.1 years)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Follow-up duration",
+      "endpointType": "clinical",
+      "measure": "Follow-up duration",
+      "measureUnit": "years",
+      "timepoint": "Through death or January 2012",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Participants with survival data",
+          "summary": {
+            "statistic": "median",
+            "value": 9.4,
+            "spread": {
+              "type": "iqr",
+              "lower": 5.8,
+              "upper": 13.1
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Experimental Procedures, Specimens and Survival Data",
+        "text": "Patients were followed until death or January 2012, whichever came first. The National Death Index was used to ascertain deaths of study participants, and survival data were obtained on 597 individuals."
+      },
+      "nAnalysed": 597,
+      "analysisUnit": "patients"
+    },
+    {
+      "id": "p296-hla",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Positive Selection for HLA and Antigen-Processing Machinery Mutations in Tumors with TILs",
+        "text": "We identified HLA class I mutations using a computational algorithm that we recently developed (Shukla et al., 2015) and found a total of 96 HLA mutations in 66 of 619 samples (11%). Of these, 27% (18 of 66 samples) had mutations in more than one HLA allele (Figure S4A)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Any class I HLA mutation",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Sequencing of archived tumour and matched normal tissue",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Sequenced tumours",
+          "numerator": 66,
+          "denominator": 619,
+          "percent": 11
+        }
+      ]
+    },
+    {
+      "id": "p296-multiple",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Positive Selection for HLA and Antigen-Processing Machinery Mutations in Tumors with TILs",
+        "text": "We identified HLA class I mutations using a computational algorithm that we recently developed (Shukla et al., 2015) and found a total of 96 HLA mutations in 66 of 619 samples (11%). Of these, 27% (18 of 66 samples) had mutations in more than one HLA allele (Figure S4A)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Mutations in multiple HLA alleles",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Sequencing of archived tumour and matched normal tissue",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "HLA-mutated tumours",
+          "numerator": 18,
+          "denominator": 66,
+          "percent": 27
+        }
+      ]
+    },
+    {
+      "id": "p296-hyper",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Positive Selection for HLA and Antigen-Processing Machinery Mutations in Tumors with TILs",
+        "text": "All 18 samples with multiple mutations in HLA alleles had the hypermutated phenotype, while 71% (34 of 48 samples) with only a single HLA mutation were hypermutated."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Hypermutated phenotype by HLA mutation multiplicity",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Sequencing of archived tumour and matched normal tissue",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Multiple HLA mutations",
+          "numerator": 18,
+          "denominator": 18
+        },
+        {
+          "group": "Single HLA mutation",
+          "numerator": 34,
+          "denominator": 48
+        }
+      ]
+    },
+    {
+      "id": "p296-lof",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Positive Selection for HLA and Antigen-Processing Machinery Mutations in Tumors with TILs",
+        "text": "The fraction of putative loss-of-function events (nonsense, splice site, and frameshift indels) was comparable between the hypermutated (56%) and the non-hypermutated (57%) groups."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Putative loss of function among HLA mutations",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Sequencing of archived tumour and matched normal tissue",
+      "analysisUnit": "variants",
+      "groups": [
+        {
+          "group": "Hypermutated tumours",
+          "percent": 56
+        },
+        {
+          "group": "Non-hypermutated tumours",
+          "percent": 57
+        }
+      ]
+    },
+    {
+      "id": "p296-binding",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Positive Selection for HLA and Antigen-Processing Machinery Mutations in Tumors with TILs",
+        "text": "Of the 39% (37 of 96) mutations in the peptide binding domains, 46% (17 of 37) mutations occurred in positions that come in direct contact with the peptide and would be expected to profoundly affect peptide binding, likely resulting in ineffective presentation of the HLA:peptide complex to the immune system."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Mutation in a peptide binding domain",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Sequencing of archived tumour and matched normal tissue",
+      "analysisUnit": "variants",
+      "groups": [
+        {
+          "group": "HLA mutations",
+          "numerator": 37,
+          "denominator": 96,
+          "percent": 39
+        }
+      ]
+    },
+    {
+      "id": "p296-contact",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Positive Selection for HLA and Antigen-Processing Machinery Mutations in Tumors with TILs",
+        "text": "Of the 39% (37 of 96) mutations in the peptide binding domains, 46% (17 of 37) mutations occurred in positions that come in direct contact with the peptide and would be expected to profoundly affect peptide binding, likely resulting in ineffective presentation of the HLA:peptide complex to the immune system."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Mutation at a peptide contact position",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Sequencing of archived tumour and matched normal tissue",
+      "analysisUnit": "variants",
+      "groups": [
+        {
+          "group": "HLA peptide binding domain mutations",
+          "numerator": 17,
+          "denominator": 37,
+          "percent": 46
+        }
+      ]
+    },
+    {
+      "id": "p296-alleles",
+      "kind": "comparison-test",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Positive Selection for HLA and Antigen-Processing Machinery Mutations in Tumors with TILs",
+        "text": "In addition, mutated HLA alleles across all samples were found to have more neoantigens than non-mutated alleles after normalizing for number of coding mutations in the patient (Wilcoxon rank-sum test, p value = 0.006), indicative of a selection process by which the likelihood of an allele being mutated is proportional to its contribution to the tumor’s immunogenicity."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Neoantigens per HLA allele normalised by patient coding mutation count",
+      "groups": [
+        "Mutated HLA alleles",
+        "Non-mutated HLA alleles"
+      ],
+      "groupBasis": "measured-characteristic",
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon rank-sum"
+      }
+    },
+    {
+      "id": "p296-apm-tap1",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Supplement mmc3.pdf, PDF page 8, Figure 6C",
+        "text": "TAP1(1/7)"
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "TAP1 mutation frequency by immune infiltration",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Pathology and exome analysis of archived colorectal tumours",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Non-infiltrated",
+          "percent": 1
+        },
+        {
+          "group": "Infiltrated",
+          "percent": 7
+        }
+      ],
+      "context": {
+        "location": "Figure 6 caption",
+        "text": "Numbers in parentheses indicate mutation frequencies (percentage) in non-infiltrated versus infiltrated tumors."
+      },
+      "missingData": "The panel reports percentages without group denominators."
+    },
+    {
+      "id": "p296-apm-hla-i",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Supplement mmc3.pdf, PDF page 8, Figure 6C",
+        "text": "HLA I (3/29)"
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "HLA I mutation frequency by immune infiltration",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Pathology and exome analysis of archived colorectal tumours",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Non-infiltrated",
+          "percent": 3
+        },
+        {
+          "group": "Infiltrated",
+          "percent": 29
+        }
+      ],
+      "context": {
+        "location": "Figure 6 caption",
+        "text": "Numbers in parentheses indicate mutation frequencies (percentage) in non-infiltrated versus infiltrated tumors."
+      },
+      "missingData": "The panel reports percentages without group denominators."
+    },
+    {
+      "id": "p296-apm-calr",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Supplement mmc3.pdf, PDF page 8, Figure 6C",
+        "text": "CALR(0/3)"
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "CALR mutation frequency by immune infiltration",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Pathology and exome analysis of archived colorectal tumours",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Non-infiltrated",
+          "percent": 0
+        },
+        {
+          "group": "Infiltrated",
+          "percent": 3
+        }
+      ],
+      "context": {
+        "location": "Figure 6 caption",
+        "text": "Numbers in parentheses indicate mutation frequencies (percentage) in non-infiltrated versus infiltrated tumors."
+      },
+      "missingData": "The panel reports percentages without group denominators."
+    },
+    {
+      "id": "p296-apm-tap2",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Supplement mmc3.pdf, PDF page 8, Figure 6C",
+        "text": "TAP2(1/5)"
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "TAP2 mutation frequency by immune infiltration",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Pathology and exome analysis of archived colorectal tumours",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Non-infiltrated",
+          "percent": 1
+        },
+        {
+          "group": "Infiltrated",
+          "percent": 5
+        }
+      ],
+      "context": {
+        "location": "Figure 6 caption",
+        "text": "Numbers in parentheses indicate mutation frequencies (percentage) in non-infiltrated versus infiltrated tumors."
+      },
+      "missingData": "The panel reports percentages without group denominators."
+    },
+    {
+      "id": "p296-apm-tapbp",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Supplement mmc3.pdf, PDF page 8, Figure 6C",
+        "text": "TAPBP(0/6)"
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "TAPBP mutation frequency by immune infiltration",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Pathology and exome analysis of archived colorectal tumours",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Non-infiltrated",
+          "percent": 0
+        },
+        {
+          "group": "Infiltrated",
+          "percent": 6
+        }
+      ],
+      "context": {
+        "location": "Figure 6 caption",
+        "text": "Numbers in parentheses indicate mutation frequencies (percentage) in non-infiltrated versus infiltrated tumors."
+      },
+      "missingData": "The panel reports percentages without group denominators."
+    },
+    {
+      "id": "p296-apm-canx",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Supplement mmc3.pdf, PDF page 8, Figure 6C",
+        "text": "CANX(0/5)"
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "CANX mutation frequency by immune infiltration",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Pathology and exome analysis of archived colorectal tumours",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Non-infiltrated",
+          "percent": 0
+        },
+        {
+          "group": "Infiltrated",
+          "percent": 5
+        }
+      ],
+      "context": {
+        "location": "Figure 6 caption",
+        "text": "Numbers in parentheses indicate mutation frequencies (percentage) in non-infiltrated versus infiltrated tumors."
+      },
+      "missingData": "The panel reports percentages without group denominators."
+    },
+    {
+      "id": "p296-apm-pdia3",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Supplement mmc3.pdf, PDF page 8, Figure 6C",
+        "text": "PDIA3(1/2)"
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "PDIA3 mutation frequency by immune infiltration",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Pathology and exome analysis of archived colorectal tumours",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Non-infiltrated",
+          "percent": 1
+        },
+        {
+          "group": "Infiltrated",
+          "percent": 2
+        }
+      ],
+      "context": {
+        "location": "Figure 6 caption",
+        "text": "Numbers in parentheses indicate mutation frequencies (percentage) in non-infiltrated versus infiltrated tumors."
+      },
+      "missingData": "The panel reports percentages without group denominators."
+    },
+    {
+      "id": "p296-apm-hspa5",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Supplement mmc3.pdf, PDF page 8, Figure 6C",
+        "text": "HSPA5(2/3)"
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "HSPA5 mutation frequency by immune infiltration",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Pathology and exome analysis of archived colorectal tumours",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Non-infiltrated",
+          "percent": 2
+        },
+        {
+          "group": "Infiltrated",
+          "percent": 3
+        }
+      ],
+      "context": {
+        "location": "Figure 6 caption",
+        "text": "Numbers in parentheses indicate mutation frequencies (percentage) in non-infiltrated versus infiltrated tumors."
+      },
+      "missingData": "The panel reports percentages without group denominators."
+    },
+    {
+      "id": "p296-apm-b2m",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Supplement mmc3.pdf, PDF page 8, Figure 6C",
+        "text": "B2M(2/17)"
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "B2M mutation frequency by immune infiltration",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Pathology and exome analysis of archived colorectal tumours",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Non-infiltrated",
+          "percent": 2
+        },
+        {
+          "group": "Infiltrated",
+          "percent": 17
+        }
+      ],
+      "context": {
+        "location": "Figure 6 caption",
+        "text": "Numbers in parentheses indicate mutation frequencies (percentage) in non-infiltrated versus infiltrated tumors."
+      },
+      "missingData": "The panel reports percentages without group denominators."
+    },
+    {
+      "id": "p296-available-ihc",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "To identify specific T cell subsets that might correlate with neoantigen load, for 299 samples, we quantified the densities of CD3+ (total), CD8+ (cytotoxic), CD45RO+ (memory), and FOXP3+ (regulatory) T cells by leveraging the TMA, immunohistochemistry, and computer-assisted image analysis performed previously on these cohorts (Nosho et al., 2010). We found that the neoantigen load correlated significantly with CD45RO+ T cell density but not significantly with CD8+, CD3+, or FOXP3+ T cell density (Figure 4C; Table S7)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Specimens assessed for total, cytotoxic, memory and regulatory T cell density by immunohistochemistry",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Image analysis of archived tissue microarrays",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Sequenced series",
+          "numerator": 299,
+          "denominator": 619
+        }
+      ],
+      "context": {
+        "location": "Results, Overview of Approach and WES",
+        "text": "We performed WES on 619 cases with formalin-fixed paraffin-embedded (FFPE) tumor and matched normal tissue pairs from the NHS and the HPFS (Table S1)."
+      },
+      "missingData": "Availability is specific to this assessment. The reason for each missing observation was not given in the quoted text."
+    },
+    {
+      "id": "p296-available-sections",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Results, Neoantigen Load and Immune-Cell Infiltration",
+        "text": "In 525 tumor-normal pairs that underwent WES, we performed pathologic examination on whole tumor tissue sections and graded each of four components of lymphocytic reactions (on a 0–3 scale) as previously described (Ogino et al., 2009)."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Tumours assessed for all four components of lymphocytic reaction",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Central review of whole tumour sections",
+      "analysisUnit": "tumours",
+      "groups": [
+        {
+          "group": "Sequenced series",
+          "numerator": 525,
+          "denominator": 619
+        }
+      ],
+      "context": {
+        "location": "Results, Overview of Approach and WES",
+        "text": "We performed WES on 619 cases with formalin-fixed paraffin-embedded (FFPE) tumor and matched normal tissue pairs from the NHS and the HPFS (Table S1)."
+      },
+      "missingData": "Availability is specific to this assessment. The reason for each missing observation was not given in the quoted text."
+    },
+    {
+      "id": "p296-available-survival",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4850357/",
+        "location": "Experimental Procedures, Specimens and Survival Data",
+        "text": "Patients were followed until death or January 2012, whichever came first. The National Death Index was used to ascertain deaths of study participants, and survival data were obtained on 597 individuals."
+      },
+      "population": "Colorectal cancers in the Nurses’ Health Study and Health Professionals Follow-up Study",
+      "cohort": "p296-crc",
+      "endpoint": "Individuals with survival data",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Follow-up to death or January 2012",
+      "analysisUnit": "patients",
+      "groups": [
+        {
+          "group": "Sequenced series",
+          "numerator": 597,
+          "denominator": 619
+        }
+      ],
+      "context": {
+        "location": "Results, Overview of Approach and WES",
+        "text": "We performed WES on 619 cases with formalin-fixed paraffin-embedded (FFPE) tumor and matched normal tissue pairs from the NHS and the HPFS (Table S1)."
+      },
+      "missingData": "Availability is specific to this assessment. The reason for each missing observation was not given in the quoted text."
+    }
+  ],
+  "27915004": [
+    {
+      "id": "p296-fund-kemri",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "Table A1, Nairobi Cancer Registry Total Resources by Source, U.S. Dollars.",
+        "text": "Kenya Medical Research Institute (KEMRI) | 26,317 | 30,388",
+        "tableHeader": " | July 2012–June 2013 | July 2013–June 2014"
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Kenya Medical Research Institute (KEMRI) resources",
+      "endpointType": "clinical",
+      "measure": "Kenya Medical Research Institute (KEMRI) resources",
+      "measureUnit": "US dollars",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "July 2012 to June 2013",
+          "summary": {
+            "statistic": "observed",
+            "value": 26317
+          }
+        },
+        {
+          "group": "July 2013 to June 2014",
+          "summary": {
+            "statistic": "observed",
+            "value": 30388
+          }
+        }
+      ],
+      "context": {
+        "location": "Table A1, Nairobi Cancer Registry Total Resources by Source, U.S. Dollars.",
+        "text": " | July 2012–June 2013 | July 2013–June 2014"
+      },
+      "endpointDefinition": "Annual registry resources including in-kind support. The authors estimated non-cash host contributions."
+    },
+    {
+      "id": "p296-fund-afcrn",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "Table A1, Nairobi Cancer Registry Total Resources by Source, U.S. Dollars.",
+        "text": "African Registry Network (AFCRN) | 26,281 | 12,414",
+        "tableHeader": " | July 2012–June 2013 | July 2013–June 2014"
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "African Registry Network (AFCRN) resources",
+      "endpointType": "clinical",
+      "measure": "African Registry Network (AFCRN) resources",
+      "measureUnit": "US dollars",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "July 2012 to June 2013",
+          "summary": {
+            "statistic": "observed",
+            "value": 26281
+          }
+        },
+        {
+          "group": "July 2013 to June 2014",
+          "summary": {
+            "statistic": "observed",
+            "value": 12414
+          }
+        }
+      ],
+      "context": {
+        "location": "Table A1, Nairobi Cancer Registry Total Resources by Source, U.S. Dollars.",
+        "text": " | July 2012–June 2013 | July 2013–June 2014"
+      },
+      "endpointDefinition": "Annual registry resources including in-kind support. The authors estimated non-cash host contributions."
+    },
+    {
+      "id": "p296-fund-iarc",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "Table A1, Nairobi Cancer Registry Total Resources by Source, U.S. Dollars.",
+        "text": "International Agency for Research on Cancer (IARC) | 2667 | 28,448",
+        "tableHeader": " | July 2012–June 2013 | July 2013–June 2014"
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "International Agency for Research on Cancer (IARC) resources",
+      "endpointType": "clinical",
+      "measure": "International Agency for Research on Cancer (IARC) resources",
+      "measureUnit": "US dollars",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "July 2012 to June 2013",
+          "summary": {
+            "statistic": "observed",
+            "value": 2667
+          }
+        },
+        {
+          "group": "July 2013 to June 2014",
+          "summary": {
+            "statistic": "observed",
+            "value": 28448
+          }
+        }
+      ],
+      "context": {
+        "location": "Table A1, Nairobi Cancer Registry Total Resources by Source, U.S. Dollars.",
+        "text": " | July 2012–June 2013 | July 2013–June 2014"
+      },
+      "endpointDefinition": "Annual registry resources including in-kind support. The authors estimated non-cash host contributions."
+    },
+    {
+      "id": "p296-fund-grants",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "Table A1, Nairobi Cancer Registry Total Resources by Source, U.S. Dollars.",
+        "text": "Grants/Other Research Studies | 27,440 | 35,779",
+        "tableHeader": " | July 2012–June 2013 | July 2013–June 2014"
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Grants/Other Research Studies resources",
+      "endpointType": "clinical",
+      "measure": "Grants/Other Research Studies resources",
+      "measureUnit": "US dollars",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "July 2012 to June 2013",
+          "summary": {
+            "statistic": "observed",
+            "value": 27440
+          }
+        },
+        {
+          "group": "July 2013 to June 2014",
+          "summary": {
+            "statistic": "observed",
+            "value": 35779
+          }
+        }
+      ],
+      "context": {
+        "location": "Table A1, Nairobi Cancer Registry Total Resources by Source, U.S. Dollars.",
+        "text": " | July 2012–June 2013 | July 2013–June 2014"
+      },
+      "endpointDefinition": "Annual registry resources including in-kind support. The authors estimated non-cash host contributions."
+    },
+    {
+      "id": "p296-fund-total",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "Table A1, Nairobi Cancer Registry Total Resources by Source, U.S. Dollars.",
+        "text": "Total Funding | 82,705 | 107,029",
+        "tableHeader": " | July 2012–June 2013 | July 2013–June 2014"
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Total funding",
+      "endpointType": "clinical",
+      "measure": "Total funding",
+      "measureUnit": "US dollars",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "July 2012 to June 2013",
+          "summary": {
+            "statistic": "observed",
+            "value": 82705
+          }
+        },
+        {
+          "group": "July 2013 to June 2014",
+          "summary": {
+            "statistic": "observed",
+            "value": 107029
+          }
+        }
+      ],
+      "context": {
+        "location": "Table A1, Nairobi Cancer Registry Total Resources by Source, U.S. Dollars.",
+        "text": " | July 2012–June 2013 | July 2013–June 2014"
+      },
+      "endpointDefinition": "Annual registry resources including in-kind support. The authors estimated non-cash host contributions."
+    },
+    {
+      "id": "p296-processed",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "For example, the registry processed 8381 cases during annual period 2012–2013, and 2000 cases in 2013–2014."
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Cases processed by registry staff",
+      "endpointType": "clinical",
+      "measure": "Cases processed by registry staff",
+      "measureUnit": "cases",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "July 2012 to June 2013",
+          "summary": {
+            "statistic": "observed",
+            "value": 8381
+          }
+        },
+        {
+          "group": "July 2013 to June 2014",
+          "summary": {
+            "statistic": "observed",
+            "value": 2000
+          }
+        }
+      ],
+      "context": {
+        "location": "4. Results",
+        "text": "Furthermore, case registration forms missing key information, such as date of diagnosis, are set aside without being entered into the registry database and are returned to the registrars for re-abstraction and validation."
+      },
+      "missingData": "Incomplete forms were returned for validation. Processing included backlog and can differ from incidence by year of diagnosis."
+    },
+    {
+      "id": "p296-incident",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "The Nairobi Cancer Registry records approximately 1870 incident cases for any given year of diagnosis. These data reflect the incidence per year, not the number potentially abstracted and processed."
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Incident cases recorded per diagnosis year",
+      "endpointType": "clinical",
+      "measure": "Incident cases recorded per diagnosis year",
+      "measureUnit": "cases",
+      "timepoint": "Annual approximation by diagnosis year",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Nairobi County",
+          "summary": {
+            "statistic": "observed",
+            "value": 1870,
+            "relation": "approximately"
+          }
+        }
+      ],
+      "context": {
+        "location": "3. Calculations, 3.1. Reporting of incident cases",
+        "text": "We generated numbers of cases registered with incidence dates from January 2012 through December 2013 from the CanReg5 database. We excluded cases registered during the period that had an incidence date outside the 2 years. These estimates would serve as the denominator to calculate the cost per case."
+      },
+      "endpointDefinition": "The cost denominator considers incidence dates in 2012 and 2013 irrespective of processing year.",
+      "missingData": "Forms lacking key data were held for re-abstraction."
+    },
+    {
+      "id": "p296-entry",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "For example, in the first year, 2.5 FTEs performed data entry, whereas in the second year, only about 0.5 FTEs were used."
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Staff time for data entry",
+      "endpointType": "clinical",
+      "measure": "Staff time for data entry",
+      "measureUnit": "full-time equivalents",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "July 2012 to June 2013",
+          "summary": {
+            "statistic": "observed",
+            "value": 2.5
+          }
+        },
+        {
+          "group": "July 2013 to June 2014",
+          "summary": {
+            "statistic": "observed",
+            "value": 0.5,
+            "relation": "approximately"
+          }
+        }
+      ],
+      "context": {
+        "location": "3. Calculations, 3.2. Cost and resource use",
+        "text": "We defined an FTE as a registry staff person who was employed full time and worked 40 h per week."
+      }
+    },
+    {
+      "id": "p296-abstract",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "Similarly, data abstraction differed by about 1.5 FTE between the 2 years."
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Absolute difference between years in staff time for data abstraction",
+      "endpointType": "clinical",
+      "measure": "Absolute difference between years in staff time for data abstraction",
+      "measureUnit": "full-time equivalents",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Between annual periods",
+          "summary": {
+            "statistic": "observed",
+            "value": 1.5,
+            "relation": "approximately"
+          }
+        }
+      ],
+      "context": {
+        "location": "3. Calculations, 3.2. Cost and resource use",
+        "text": "We defined an FTE as a registry staff person who was employed full time and worked 40 h per week."
+      },
+      "endpointDefinition": "The prose gives the magnitude only."
+    },
+    {
+      "id": "p296-iarc-share",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "The IARC contribution increased from 3% in the first annual period to 27% of the total in the second annual period."
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "IARC share of annual funding",
+      "endpointType": "clinical",
+      "measure": "IARC share of annual funding",
+      "measureUnit": "percent",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "July 2012 to June 2013",
+          "summary": {
+            "statistic": "observed",
+            "value": 3
+          }
+        },
+        {
+          "group": "July 2013 to June 2014",
+          "summary": {
+            "statistic": "observed",
+            "value": 27
+          }
+        }
+      ],
+      "context": {
+        "location": "4. Results",
+        "text": "Fig. 3a and b provides the sources of funding for the registry over each period, from July 2012 through June 2013 and July 2013 through June 2014."
+      }
+    },
+    {
+      "id": "p296-share-external",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "Funding from grants; research studies; and international organizations, including the IARC, AFCRN, and International Network for Cancer Treatment and Research (INCTR), accounted for about 70% of the registry operations’ cost. The other approximately 30% was supported by host institution contributions from KEMRI."
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Share of registry funding from Grants, research and international organisations",
+      "endpointType": "clinical",
+      "measure": "Share of registry funding from Grants, research and international organisations",
+      "measureUnit": "percent",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Grants, research and international organisations",
+          "summary": {
+            "statistic": "observed",
+            "value": 70,
+            "relation": "approximately"
+          }
+        }
+      ],
+      "endpointDefinition": "Grants and research studies are part of external funding."
+    },
+    {
+      "id": "p296-share-host",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "Funding from grants; research studies; and international organizations, including the IARC, AFCRN, and International Network for Cancer Treatment and Research (INCTR), accounted for about 70% of the registry operations’ cost. The other approximately 30% was supported by host institution contributions from KEMRI."
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Share of registry funding from Host institution",
+      "endpointType": "clinical",
+      "measure": "Share of registry funding from Host institution",
+      "measureUnit": "percent",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Host institution",
+          "summary": {
+            "statistic": "observed",
+            "value": 30,
+            "relation": "approximately"
+          }
+        }
+      ],
+      "endpointDefinition": "Grants and research studies are part of external funding."
+    },
+    {
+      "id": "p296-share-studies",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "Specific grants and research studies varied between the years, although altogether they made up about 33% of the funding in both rounds."
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Share of registry funding from Grants and research studies",
+      "endpointType": "clinical",
+      "measure": "Share of registry funding from Grants and research studies",
+      "measureUnit": "percent",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Grants and research studies",
+          "summary": {
+            "statistic": "observed",
+            "value": 33,
+            "relation": "approximately"
+          }
+        }
+      ],
+      "endpointDefinition": "Grants and research studies are part of external funding."
+    },
+    {
+      "id": "p296-budget-labour",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "Fig. 4 presents the distribution of registry resources by budget category as an average of total resources from July 2012 through June 2014. Labor used the largest amount of resources, with 56%, while computers, travel, training, and other materials used 30% of the registry resources. Indirect, administrative, and software used 9% of the registry resources while consultants used the smallest amount of resources, 5%"
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Average share of total registry resources for Labour",
+      "endpointType": "clinical",
+      "measure": "Average share of total registry resources for Labour",
+      "measureUnit": "percent",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Labour",
+          "summary": {
+            "statistic": "mean",
+            "value": 56
+          }
+        }
+      ]
+    },
+    {
+      "id": "p296-budget-materials",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "Fig. 4 presents the distribution of registry resources by budget category as an average of total resources from July 2012 through June 2014. Labor used the largest amount of resources, with 56%, while computers, travel, training, and other materials used 30% of the registry resources. Indirect, administrative, and software used 9% of the registry resources while consultants used the smallest amount of resources, 5%"
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Average share of total registry resources for Computers, travel, training and other materials",
+      "endpointType": "clinical",
+      "measure": "Average share of total registry resources for Computers, travel, training and other materials",
+      "measureUnit": "percent",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Computers, travel, training and other materials",
+          "summary": {
+            "statistic": "mean",
+            "value": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "p296-budget-admin",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "Fig. 4 presents the distribution of registry resources by budget category as an average of total resources from July 2012 through June 2014. Labor used the largest amount of resources, with 56%, while computers, travel, training, and other materials used 30% of the registry resources. Indirect, administrative, and software used 9% of the registry resources while consultants used the smallest amount of resources, 5%"
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Average share of total registry resources for Indirect costs, administration and software",
+      "endpointType": "clinical",
+      "measure": "Average share of total registry resources for Indirect costs, administration and software",
+      "measureUnit": "percent",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Indirect costs, administration and software",
+          "summary": {
+            "statistic": "mean",
+            "value": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "p296-budget-consultants",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "Fig. 4 presents the distribution of registry resources by budget category as an average of total resources from July 2012 through June 2014. Labor used the largest amount of resources, with 56%, while computers, travel, training, and other materials used 30% of the registry resources. Indirect, administrative, and software used 9% of the registry resources while consultants used the smallest amount of resources, 5%"
+      },
+      "population": "Nairobi Cancer Registry",
+      "cohort": "p296-nairobi",
+      "endpoint": "Average share of total registry resources for Consultants",
+      "endpointType": "clinical",
+      "measure": "Average share of total registry resources for Consultants",
+      "measureUnit": "percent",
+      "timepoint": "July 2012 through June 2014",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Consultants",
+          "summary": {
+            "statistic": "mean",
+            "value": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "p296-incidence-prostate",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "Prostate cancer was the top cancer in men with an age-standardized incidence rate of 40.6 per 100,000 (not shown in figure)."
+      },
+      "population": "Men in Nairobi County",
+      "cohort": "p296-nairobi",
+      "endpoint": "Prostate cancer incidence standardised to the world population",
+      "endpointType": "clinical",
+      "measure": "Prostate cancer incidence standardised to the world population",
+      "measureUnit": "cases per 100,000",
+      "timepoint": "2004 to 2008",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Men",
+          "summary": {
+            "statistic": "observed",
+            "value": 40.6
+          }
+        }
+      ],
+      "context": {
+        "location": "3. Calculations, 3.1. Reporting of incident cases",
+        "text": "We also report age-standardized incidence rates for the time period from 2004 to 2008. Age standardization was carried out by the direct method using the “world standard population” [12] to obtain the World age-standardized rate (ASR) per 100,000 populations. We used the 2009 census to generate the population estimates."
+      },
+      "endpointDefinition": "Direct age standardisation. The age-specific plots cover a different period.",
+      "missingData": "The study reports low compliance with cancer reporting."
+    },
+    {
+      "id": "p296-incidence-breast",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "Breast cancer was the most common cancer among women followed by cervical cancer. Breast cancer has an age-standardized incidence rate of 51.7 per 100,000 and cervical cancer has an age-standardized incidence rate of 46.1 per 100,000 [7]."
+      },
+      "population": "Women in Nairobi County",
+      "cohort": "p296-nairobi",
+      "endpoint": "Breast cancer incidence standardised to the world population",
+      "endpointType": "clinical",
+      "measure": "Breast cancer incidence standardised to the world population",
+      "measureUnit": "cases per 100,000",
+      "timepoint": "2004 to 2008",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Women",
+          "summary": {
+            "statistic": "observed",
+            "value": 51.7
+          }
+        }
+      ],
+      "context": {
+        "location": "3. Calculations, 3.1. Reporting of incident cases",
+        "text": "We also report age-standardized incidence rates for the time period from 2004 to 2008. Age standardization was carried out by the direct method using the “world standard population” [12] to obtain the World age-standardized rate (ASR) per 100,000 populations. We used the 2009 census to generate the population estimates."
+      },
+      "endpointDefinition": "Direct age standardisation. The age-specific plots cover a different period.",
+      "missingData": "The study reports low compliance with cancer reporting."
+    },
+    {
+      "id": "p296-incidence-cervical",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5840871/",
+        "location": "4. Results",
+        "text": "Breast cancer was the most common cancer among women followed by cervical cancer. Breast cancer has an age-standardized incidence rate of 51.7 per 100,000 and cervical cancer has an age-standardized incidence rate of 46.1 per 100,000 [7]."
+      },
+      "population": "Women in Nairobi County",
+      "cohort": "p296-nairobi",
+      "endpoint": "Cervical cancer incidence standardised to the world population",
+      "endpointType": "clinical",
+      "measure": "Cervical cancer incidence standardised to the world population",
+      "measureUnit": "cases per 100,000",
+      "timepoint": "2004 to 2008",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Women",
+          "summary": {
+            "statistic": "observed",
+            "value": 46.1
+          }
+        }
+      ],
+      "context": {
+        "location": "3. Calculations, 3.1. Reporting of incident cases",
+        "text": "We also report age-standardized incidence rates for the time period from 2004 to 2008. Age standardization was carried out by the direct method using the “world standard population” [12] to obtain the World age-standardized rate (ASR) per 100,000 populations. We used the 2009 census to generate the population estimates."
+      },
+      "endpointDefinition": "Direct age standardisation. The age-specific plots cover a different period.",
+      "missingData": "The study reports low compliance with cancer reporting."
+    }
+  ]
+}

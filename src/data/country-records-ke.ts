@@ -153,14 +153,14 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-korir-nairobi-cancer-registry-costs-2016", name: "Economic analysis of the Nairobi Cancer Registry",
     journal: "Cancer Epidemiology", year: 2016, doi: "10.1016/j.canep.2016.11.006", pmid: "27915004", authors: "Korir A, Gakunga R, Subramanian S, Okerosi N, Chesumbai G, Edwards P, Tangka F, Joseph R, Buziba N, Rono V, Parkin DM, Saraiya M", paperType: "observational",
-    tldr: "What it cost to run the Nairobi Cancer Registry in 2012 to 2014, measured with the CDC's registry costing tool: grants, research studies and international organisations paid 70% of the cost.",
-    summary: "The authors used the Centers for Disease Control and Prevention's International Registry Costing Tool to measure the funding, cost and labour used by the Nairobi Cancer Registry in two annual periods between July 2012 and June 2014.",
+    tldr: "Grants, research studies and international organisations paid about 70% of the cost of running the Nairobi Cancer Registry from July 2012 to June 2014.",
+    summary: "The authors used the Centers for Disease Control and Prevention's International Registry Costing Tool to measure the funding, cost and labour used by the Nairobi Cancer Registry in two annual periods between July 2012 and June 2014. Total resources rose from US$82,705 in the first year to US$107,029 in the second. Staff processed 8,381 cases in the first year and 2,000 in the second. Backlogs affected these counts, so they cannot tell us how cancer incidence changed.",
     findings: [
-      "Funding from grants, research studies and international organisations provided 70% of the registry's operating cost.",
+      "Funding from grants, research studies and international organisations provided about 70% of the registry's operating cost.",
       "The costliest activities were administration, management and training, and data acquisition (abstraction, entry and validation).",
     ],
-    whatItMeans: "Kenya's population-based cancer counting depended largely on outside money, which bears on how a national registry could be paid for.",
-    caveats: ["The costs are for 2012 to 2014.", "This record summarises the abstract; the full text was not read."],
+    whatItMeans: "The Nairobi registry relied heavily on outside funding. When money ran short, staff fell behind on collecting and processing records.",
+    caveats: ["Two years of costs in Nairobi may not reflect the cost of a national registry.", "The researchers estimated the value of facilities and other in-kind support. They did not assess the quality of records at reporting facilities."],
     institutions: ["nairobi-cancer-registry", "eldoret-cancer-registry"],
     links: [{ label: "Cancer Epidemiology 2016", url: KORIR_2016 }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/27915004/" }] }),
 

@@ -121,3 +121,4 @@ import { pool290 } from "./ingestion-backfill-pool290-breast-genetics-2026-12"; 
 import { pool291 } from "./ingestion-backfill-pool291-tosca-botswana-2026-12"; ingestionPools.push(pool291);
 import { pool292 } from "./ingestion-backfill-pool292-esophagus-lymphoma-2026-12"; ingestionPools.push(pool292);
 import { pool293 } from "./ingestion-backfill-pool293-genomic-profiling-2026-12"; ingestionPools.push(pool293);
+import { pool296 } from "./ingestion-backfill-pool296-crc-nairobi-2026-12"; ingestionPools.push(pool296);

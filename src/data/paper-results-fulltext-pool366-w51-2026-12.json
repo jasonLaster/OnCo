@@ -1,0 +1,1750 @@
+{
+ "35348669": [
+  {
+   "id": "p366-vave-q1-adults",
+   "cohort": "p366-vave-sessions",
+   "kind": "continuous-summary",
+   "endpoint": "Agreement with: Cancer only affects adults",
+   "endpointType": "patient-reported",
+   "population": "Samoan outreach session participants with matched surveys before and after the session",
+   "groupBasis": "repeated-measurement",
+   "measure": "Mean agreement score on a five-point Likert scale",
+   "measureUnit": "points",
+   "timepoint": "Before and after an outreach education session",
+   "groups": [
+    {
+     "group": "Before the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.573,
+      "spread": {
+       "type": "sd",
+       "value": 1.31
+      }
+     }
+    },
+    {
+     "group": "After the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.516,
+      "spread": {
+       "type": "sd",
+       "value": 1.44
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.734,
+    "relation": "equal",
+    "test": "Wilcoxon signed-rank"
+   },
+   "missingData": "Unmatched and largely incomplete surveys were removed; other missing values were imputed with the median of nearby points",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 1, item 1",
+    "text": "1. Cancer only affects adults | 2.573 (±1.31) | 2.516 (±1.44) | 2 | 2 | -0.340 | 0.734",
+    "tableHeader": "PreT/PosT items | T1 Mean (±SD) | T2 Mean (±SD) | T1 Median | T2 Median | Z | p value"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Prior to analysis, data were screened with non-matched and largely incomplete surveys removed (n = 94) resulting in a final sample of 116. Completed matched surveys with some missing values were retained and missing values imputed with the median of nearby points (missing rate of 5.15%)."
+   }
+  },
+  {
+   "id": "p366-vave-q2-smokers",
+   "cohort": "p366-vave-sessions",
+   "kind": "continuous-summary",
+   "endpoint": "Agreement with: Cancer only affects people who drink or smoke",
+   "endpointType": "patient-reported",
+   "population": "Samoan outreach session participants with matched surveys before and after the session",
+   "groupBasis": "repeated-measurement",
+   "measure": "Mean agreement score on a five-point Likert scale",
+   "measureUnit": "points",
+   "timepoint": "Before and after an outreach education session",
+   "groups": [
+    {
+     "group": "Before the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.526,
+      "spread": {
+       "type": "sd",
+       "value": 1.17
+      }
+     }
+    },
+    {
+     "group": "After the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.487,
+      "spread": {
+       "type": "sd",
+       "value": 1.24
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.605,
+    "relation": "equal",
+    "test": "Wilcoxon signed-rank"
+   },
+   "missingData": "Unmatched and largely incomplete surveys were removed; other missing values were imputed with the median of nearby points",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 1, item 2",
+    "text": "2. Cancer only affects people who drink or smoke | 2.526 (±1.17) | 2.487 (±1.24) | 2 | 2 | -0.518 | 0.605",
+    "tableHeader": "PreT/PosT items | T1 Mean (±SD) | T2 Mean (±SD) | T1 Median | T2 Median | Z | p value"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Prior to analysis, data were screened with non-matched and largely incomplete surveys removed (n = 94) resulting in a final sample of 116. Completed matched surveys with some missing values were retained and missing values imputed with the median of nearby points (missing rate of 5.15%)."
+   }
+  },
+  {
+   "id": "p366-vave-q3-early",
+   "cohort": "p366-vave-sessions",
+   "kind": "continuous-summary",
+   "endpoint": "Agreement with: If cancer is found early, it can be treated",
+   "endpointType": "patient-reported",
+   "population": "Samoan outreach session participants with matched surveys before and after the session",
+   "groupBasis": "repeated-measurement",
+   "measure": "Mean agreement score on a five-point Likert scale",
+   "measureUnit": "points",
+   "timepoint": "Before and after an outreach education session",
+   "groups": [
+    {
+     "group": "Before the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.853,
+      "spread": {
+       "type": "sd",
+       "value": 1.28
+      }
+     }
+    },
+    {
+     "group": "After the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.633,
+      "spread": {
+       "type": "sd",
+       "value": 1.03
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "relation": "equal",
+    "test": "Wilcoxon signed-rank"
+   },
+   "missingData": "Unmatched and largely incomplete surveys were removed; other missing values were imputed with the median of nearby points",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 1, item 3",
+    "text": "3. If cancer is found early, it can be treated | 3.853 (±1.28) | 4.633 (±1.03) | 4 | 4.5 | -2.862 | 0.004*",
+    "tableHeader": "PreT/PosT items | T1 Mean (±SD) | T2 Mean (±SD) | T1 Median | T2 Median | Z | p value"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Prior to analysis, data were screened with non-matched and largely incomplete surveys removed (n = 94) resulting in a final sample of 116. Completed matched surveys with some missing values were retained and missing values imputed with the median of nearby points (missing rate of 5.15%)."
+   }
+  },
+  {
+   "id": "p366-vave-q4-anybody",
+   "cohort": "p366-vave-sessions",
+   "kind": "continuous-summary",
+   "endpoint": "Agreement with: Cancer can affect anybody",
+   "endpointType": "patient-reported",
+   "population": "Samoan outreach session participants with matched surveys before and after the session",
+   "groupBasis": "repeated-measurement",
+   "measure": "Mean agreement score on a five-point Likert scale",
+   "measureUnit": "points",
+   "timepoint": "Before and after an outreach education session",
+   "groups": [
+    {
+     "group": "Before the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.634,
+      "spread": {
+       "type": "sd",
+       "value": 1.39
+      }
+     }
+    },
+    {
+     "group": "After the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.647,
+      "spread": {
+       "type": "sd",
+       "value": 1.38
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.921,
+    "relation": "equal",
+    "test": "Wilcoxon signed-rank"
+   },
+   "missingData": "Unmatched and largely incomplete surveys were removed; other missing values were imputed with the median of nearby points",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 1, item 4",
+    "text": "4. Cancer can affect anybody | 3.634 (±1.39) | 3.647 (±1.38) | 4 | 4 | -0.099 | 0.921",
+    "tableHeader": "PreT/PosT items | T1 Mean (±SD) | T2 Mean (±SD) | T1 Median | T2 Median | Z | p value"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Prior to analysis, data were screened with non-matched and largely incomplete surveys removed (n = 94) resulting in a final sample of 116. Completed matched surveys with some missing values were retained and missing values imputed with the median of nearby points (missing rate of 5.15%)."
+   }
+  },
+  {
+   "id": "p366-vave-q5-weight",
+   "cohort": "p366-vave-sessions",
+   "kind": "continuous-summary",
+   "endpoint": "Agreement with: Losing weight can be a symptom of cancer",
+   "endpointType": "patient-reported",
+   "population": "Samoan outreach session participants with matched surveys before and after the session",
+   "groupBasis": "repeated-measurement",
+   "measure": "Mean agreement score on a five-point Likert scale",
+   "measureUnit": "points",
+   "timepoint": "Before and after an outreach education session",
+   "groups": [
+    {
+     "group": "Before the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.034,
+      "spread": {
+       "type": "sd",
+       "value": 1.18
+      }
+     }
+    },
+    {
+     "group": "After the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.263,
+      "spread": {
+       "type": "sd",
+       "value": 1.22
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.059,
+    "relation": "equal",
+    "test": "Wilcoxon signed-rank"
+   },
+   "missingData": "Unmatched and largely incomplete surveys were removed; other missing values were imputed with the median of nearby points",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 1, item 5",
+    "text": "5. Losing weight can be a symptom of cancer | 3.034 (±1.18) | 3.263 (±1.22) | 3 | 3 | -1.888 | 0.059",
+    "tableHeader": "PreT/PosT items | T1 Mean (±SD) | T2 Mean (±SD) | T1 Median | T2 Median | Z | p value"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Prior to analysis, data were screened with non-matched and largely incomplete surveys removed (n = 94) resulting in a final sample of 116. Completed matched surveys with some missing values were retained and missing values imputed with the median of nearby points (missing rate of 5.15%)."
+   }
+  },
+  {
+   "id": "p366-vave-q6-smoking",
+   "cohort": "p366-vave-sessions",
+   "kind": "continuous-summary",
+   "endpoint": "Agreement with: Smoking is a risk factor for cancer",
+   "endpointType": "patient-reported",
+   "population": "Samoan outreach session participants with matched surveys before and after the session",
+   "groupBasis": "repeated-measurement",
+   "measure": "Mean agreement score on a five-point Likert scale",
+   "measureUnit": "points",
+   "timepoint": "Before and after an outreach education session",
+   "groups": [
+    {
+     "group": "Before the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.74,
+      "spread": {
+       "type": "sd",
+       "value": 1.35
+      }
+     }
+    },
+    {
+     "group": "After the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.67,
+      "spread": {
+       "type": "sd",
+       "value": 1.33
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.596,
+    "relation": "equal",
+    "test": "Wilcoxon signed-rank"
+   },
+   "missingData": "Unmatched and largely incomplete surveys were removed; other missing values were imputed with the median of nearby points",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 1, item 6",
+    "text": "6. Smoking is a risk factor for cancer | 3.74 (±1.35) | 3.67 (±1.33) | 4 | 4 | -0.530 | 0.596",
+    "tableHeader": "PreT/PosT items | T1 Mean (±SD) | T2 Mean (±SD) | T1 Median | T2 Median | Z | p value"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Prior to analysis, data were screened with non-matched and largely incomplete surveys removed (n = 94) resulting in a final sample of 116. Completed matched surveys with some missing values were retained and missing values imputed with the median of nearby points (missing rate of 5.15%)."
+   }
+  },
+  {
+   "id": "p366-vave-q7-traditional",
+   "cohort": "p366-vave-sessions",
+   "kind": "continuous-summary",
+   "endpoint": "Agreement with: Only traditional medicine can cure cancer",
+   "endpointType": "patient-reported",
+   "population": "Samoan outreach session participants with matched surveys before and after the session",
+   "groupBasis": "repeated-measurement",
+   "measure": "Mean agreement score on a five-point Likert scale",
+   "measureUnit": "points",
+   "timepoint": "Before and after an outreach education session",
+   "groups": [
+    {
+     "group": "Before the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 2.177,
+      "spread": {
+       "type": "sd",
+       "value": 0.99
+      }
+     }
+    },
+    {
+     "group": "After the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.945,
+      "spread": {
+       "type": "sd",
+       "value": 1.2
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.039,
+    "relation": "equal",
+    "test": "Wilcoxon signed-rank"
+   },
+   "missingData": "Unmatched and largely incomplete surveys were removed; other missing values were imputed with the median of nearby points",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 1, item 7",
+    "text": "7. Only traditional medicine can cure cancer | 2.177 (±0.99) | 1.945 (±1.20) | 2 | 2 | -2.069 | 0.039*",
+    "tableHeader": "PreT/PosT items | T1 Mean (±SD) | T2 Mean (±SD) | T1 Median | T2 Median | Z | p value"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Prior to analysis, data were screened with non-matched and largely incomplete surveys removed (n = 94) resulting in a final sample of 116. Completed matched surveys with some missing values were retained and missing values imputed with the median of nearby points (missing rate of 5.15%)."
+   }
+  },
+  {
+   "id": "p366-vave-q8-know",
+   "cohort": "p366-vave-sessions",
+   "kind": "continuous-summary",
+   "endpoint": "Agreement with: If I had a symptom of cancer, I would know what to do",
+   "endpointType": "patient-reported",
+   "population": "Samoan outreach session participants with matched surveys before and after the session",
+   "groupBasis": "repeated-measurement",
+   "measure": "Mean agreement score on a five-point Likert scale",
+   "measureUnit": "points",
+   "timepoint": "Before and after an outreach education session",
+   "groups": [
+    {
+     "group": "Before the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.366,
+      "spread": {
+       "type": "sd",
+       "value": 1.13
+      }
+     }
+    },
+    {
+     "group": "After the session",
+     "summary": {
+      "statistic": "mean",
+      "value": 3.772,
+      "spread": {
+       "type": "sd",
+       "value": 1.34
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal",
+    "test": "Wilcoxon signed-rank"
+   },
+   "missingData": "Unmatched and largely incomplete surveys were removed; other missing values were imputed with the median of nearby points",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 1, item 8",
+    "text": "8. If I had a symptom of cancer, I would know what to do | 3.366 (±1.13) | 3.772 (±1.34) | 3 | 4 | -2.576 | 0.010*",
+    "tableHeader": "PreT/PosT items | T1 Mean (±SD) | T2 Mean (±SD) | T1 Median | T2 Median | Z | p value"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Prior to analysis, data were screened with non-matched and largely incomplete surveys removed (n = 94) resulting in a final sample of 116. Completed matched surveys with some missing values were retained and missing values imputed with the median of nearby points (missing rate of 5.15%)."
+   }
+  },
+  {
+   "id": "p366-vave-remembered",
+   "cohort": "p366-vave-recall",
+   "kind": "observed-proportion",
+   "endpoint": "Remembered the campaign",
+   "endpointType": "patient-reported",
+   "population": "Convenience sample of adult residents surveyed around Apia after the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "All respondents",
+     "numerator": 141,
+     "denominator": 205
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "Two-thirds of respondents (68.8%, n = 141) remembered the campaign."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Two trained data collectors administered the survey to a convenience sample of 205 Samoan residents 18 years and older at various locations in the Apia town area."
+   }
+  },
+  {
+   "id": "p366-vave-heard-tv",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Heard about the campaign by television",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 114,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, TV",
+    "text": "TV | 114 | 80.8"
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-heard-radio",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Heard about the campaign by radio",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 65,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, Radio",
+    "text": "Radio | 65 | 46.1"
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-heard-sms",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Heard about the campaign by text message",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 18,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, SMS",
+    "text": "SMS | 18 | 12.8"
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-heard-social",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Heard about the campaign by social media",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 17,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, Social media",
+    "text": "Social media | 17 | 12.1"
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-heard-newspaper",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Heard about the campaign by newspaper",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 3,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, Newspaper",
+    "text": "Newspaper | 3 | 2.1"
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-messages",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Remembered one or more campaign messages",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 127,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "most respondents (90.1%, n = 127) who recalled the campaign, remembered one or more of the campaign messages"
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-msg-early",
+   "cohort": "p366-vave-message",
+   "kind": "observed-proportion",
+   "endpoint": "Recalled the message: Early detection",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered a campaign message",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered a message",
+     "numerator": 45,
+     "denominator": 127
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, Early detection",
+    "text": "Early detection | 45 | 35.4"
+   },
+   "context": {
+    "location": "Table 2, messages",
+    "text": "If yes, what messages (n = 127)"
+   }
+  },
+  {
+   "id": "p366-vave-msg-doctor",
+   "cohort": "p366-vave-message",
+   "kind": "observed-proportion",
+   "endpoint": "Recalled the message: See a doctor",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered a campaign message",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered a message",
+     "numerator": 101,
+     "denominator": 127
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, See a doctor",
+    "text": "See a doctor | 101 | 79.5"
+   },
+   "context": {
+    "location": "Table 2, messages",
+    "text": "If yes, what messages (n = 127)"
+   }
+  },
+  {
+   "id": "p366-vave-msg-call",
+   "cohort": "p366-vave-message",
+   "kind": "observed-proportion",
+   "endpoint": "Recalled the message: Call us",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered a campaign message",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered a message",
+     "numerator": 43,
+     "denominator": 127
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, Call us",
+    "text": "Call us | 43 | 33.9"
+   },
+   "context": {
+    "location": "Table 2, messages",
+    "text": "If yes, what messages (n = 127)"
+   }
+  },
+  {
+   "id": "p366-vave-types",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Remembered one or more targeted cancer types",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 134,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "Of those who remembered the campaign, a total of 134 participants (95.0%) remembered one or more of the cancer types targeted by the campaign."
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-type-prostate",
+   "cohort": "p366-vave-type",
+   "kind": "observed-proportion",
+   "endpoint": "Recalled prostate cancer as a campaign cancer type",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered a cancer type",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered a cancer type",
+     "numerator": 113,
+     "denominator": 134
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, Prostate cancer",
+    "text": "Prostate cancer | 113 | 84.3"
+   },
+   "context": {
+    "location": "Table 2, cancer types",
+    "text": "If yes, what types of cancer (n = 134)"
+   }
+  },
+  {
+   "id": "p366-vave-type-breast",
+   "cohort": "p366-vave-type",
+   "kind": "observed-proportion",
+   "endpoint": "Recalled breast cancer as a campaign cancer type",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered a cancer type",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered a cancer type",
+     "numerator": 64,
+     "denominator": 134
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, Breast cancer",
+    "text": "Breast cancer | 64 | 47.8"
+   },
+   "context": {
+    "location": "Table 2, cancer types",
+    "text": "If yes, what types of cancer (n = 134)"
+   }
+  },
+  {
+   "id": "p366-vave-type-lung",
+   "cohort": "p366-vave-type",
+   "kind": "observed-proportion",
+   "endpoint": "Recalled lung cancer as a campaign cancer type",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered a cancer type",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered a cancer type",
+     "numerator": 19,
+     "denominator": 134
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, Lung cancer",
+    "text": "Lung cancer | 19 | 14.2"
+   },
+   "context": {
+    "location": "Table 2, cancer types",
+    "text": "If yes, what types of cancer (n = 134)"
+   }
+  },
+  {
+   "id": "p366-vave-type-stomach",
+   "cohort": "p366-vave-type",
+   "kind": "observed-proportion",
+   "endpoint": "Recalled stomach cancer as a campaign cancer type",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered a cancer type",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered a cancer type",
+     "numerator": 1,
+     "denominator": 134
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, Stomach cancer",
+    "text": "Stomach cancer | 1 | 0.7"
+   },
+   "context": {
+    "location": "Table 2, cancer types",
+    "text": "If yes, what types of cancer (n = 134)"
+   }
+  },
+  {
+   "id": "p366-vave-know-early-agree",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Campaign increased knowledge of early detection and seeing a doctor: agreed",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 113,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "A total of 113 participants (80.1%) agreed that the campaign had increased their knowledge of the importance of (i) early detection and (ii) seeing a doctor, while 23 (16.3%) were unsure and only five (3.6%) disagreed."
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-know-early-unsure",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Campaign increased knowledge of early detection and seeing a doctor: unsure",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 23,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "A total of 113 participants (80.1%) agreed that the campaign had increased their knowledge of the importance of (i) early detection and (ii) seeing a doctor, while 23 (16.3%) were unsure and only five (3.6%) disagreed."
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-know-early-disagree",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Campaign increased knowledge of early detection and seeing a doctor: disagreed",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 5,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "A total of 113 participants (80.1%) agreed that the campaign had increased their knowledge of the importance of (i) early detection and (ii) seeing a doctor, while 23 (16.3%) were unsure and only five (3.6%) disagreed."
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-know-signs-agree",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Campaign increased knowledge of signs and symptoms: agreed",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 82,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "Survey results suggest the campaign was, by comparison, less effective in increasing knowledge about the signs and symptoms of cancer, although more than half of those who remembered the campaign agreed that they now knew more about signs and symptoms (58.1%, n = 82), while 40 (28.4%) were unsure and 19 (13.5%) disagreed."
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-know-signs-unsure",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Campaign increased knowledge of signs and symptoms: unsure",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 40,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "Survey results suggest the campaign was, by comparison, less effective in increasing knowledge about the signs and symptoms of cancer, although more than half of those who remembered the campaign agreed that they now knew more about signs and symptoms (58.1%, n = 82), while 40 (28.4%) were unsure and 19 (13.5%) disagreed."
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-know-signs-disagree",
+   "cohort": "p366-vave-remembered",
+   "kind": "observed-proportion",
+   "endpoint": "Campaign increased knowledge of signs and symptoms: disagreed",
+   "endpointType": "patient-reported",
+   "population": "Recall survey respondents who remembered the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Remembered the campaign",
+     "numerator": 19,
+     "denominator": 141
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "Survey results suggest the campaign was, by comparison, less effective in increasing knowledge about the signs and symptoms of cancer, although more than half of those who remembered the campaign agreed that they now knew more about signs and symptoms (58.1%, n = 82), while 40 (28.4%) were unsure and 19 (13.5%) disagreed."
+   },
+   "context": {
+    "location": "Table 2, how respondents heard",
+    "text": "If yes, how did they hear about it (n = 141)"
+   }
+  },
+  {
+   "id": "p366-vave-doctor-yes",
+   "cohort": "p366-vave-recall",
+   "kind": "observed-proportion",
+   "endpoint": "Would see a doctor about a worrying sign: yes",
+   "endpointType": "patient-reported",
+   "population": "Convenience sample of adult residents surveyed around Apia after the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "All respondents",
+     "numerator": 149,
+     "denominator": 205
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, Would you go to the doctor",
+    "text": "Yes | 149 | 72.7"
+   },
+   "context": {
+    "location": "Table 2, doctor question",
+    "text": "Would you go to the doctor if you were concerned about any signs and symptoms of cancer? (n = 205)"
+   }
+  },
+  {
+   "id": "p366-vave-doctor-unsure",
+   "cohort": "p366-vave-recall",
+   "kind": "observed-proportion",
+   "endpoint": "Would see a doctor about a worrying sign: unsure",
+   "endpointType": "patient-reported",
+   "population": "Convenience sample of adult residents surveyed around Apia after the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "All respondents",
+     "numerator": 31,
+     "denominator": 205
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, Would you go to the doctor",
+    "text": "Unsure | 31 | 15.1"
+   },
+   "context": {
+    "location": "Table 2, doctor question",
+    "text": "Would you go to the doctor if you were concerned about any signs and symptoms of cancer? (n = 205)"
+   }
+  },
+  {
+   "id": "p366-vave-doctor-no",
+   "cohort": "p366-vave-recall",
+   "kind": "observed-proportion",
+   "endpoint": "Would see a doctor about a worrying sign: no",
+   "endpointType": "patient-reported",
+   "population": "Convenience sample of adult residents surveyed around Apia after the campaign",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "All respondents",
+     "numerator": 25,
+     "denominator": 205
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Table 2, Would you go to the doctor",
+    "text": "No | 25 | 12.2"
+   },
+   "context": {
+    "location": "Table 2, doctor question",
+    "text": "Would you go to the doctor if you were concerned about any signs and symptoms of cancer? (n = 205)"
+   }
+  },
+  {
+   "id": "p366-vave-why-knowledge",
+   "cohort": "p366-vave-hesitant",
+   "kind": "observed-proportion",
+   "endpoint": "Reason given: lack of knowledge about signs or when to see a doctor",
+   "endpointType": "patient-reported",
+   "population": "Respondents who were unsure or would not see a doctor; not every one of them has a listed reason",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Unsure or would not see a doctor",
+     "numerator": 16,
+     "denominator": 56
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "The most common reasons for being unsure or not seeing a doctor included: lack of knowledge about the signs and symptoms of cancer or about when to see a doctor (n = 16); lack of trust in doctors and hospitals (n = 5); and preference for traditional Samoan healing (taulasea) (n = 5). Other stated reasons included: cancer having no cure (n = 2), fear of having an operation (n = 1) and one respondent stated that ‘no Dr is smarter than God’."
+   },
+   "context": {
+    "location": "Results, Campaign recall",
+    "text": "Finally, whether respondents remembered the campaign or not, they were asked whether they would see a doctor if they were concerned about a sign or symptom of cancer with almost three quarters indicating that they would (72.7%, n = 149) and 56 respondents stated they were unsure or would not see a doctor (15.1% and 12.2%, respectively)."
+   }
+  },
+  {
+   "id": "p366-vave-why-trust",
+   "cohort": "p366-vave-hesitant",
+   "kind": "observed-proportion",
+   "endpoint": "Reason given: lack of trust in doctors and hospitals",
+   "endpointType": "patient-reported",
+   "population": "Respondents who were unsure or would not see a doctor; not every one of them has a listed reason",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Unsure or would not see a doctor",
+     "numerator": 5,
+     "denominator": 56
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "The most common reasons for being unsure or not seeing a doctor included: lack of knowledge about the signs and symptoms of cancer or about when to see a doctor (n = 16); lack of trust in doctors and hospitals (n = 5); and preference for traditional Samoan healing (taulasea) (n = 5). Other stated reasons included: cancer having no cure (n = 2), fear of having an operation (n = 1) and one respondent stated that ‘no Dr is smarter than God’."
+   },
+   "context": {
+    "location": "Results, Campaign recall",
+    "text": "Finally, whether respondents remembered the campaign or not, they were asked whether they would see a doctor if they were concerned about a sign or symptom of cancer with almost three quarters indicating that they would (72.7%, n = 149) and 56 respondents stated they were unsure or would not see a doctor (15.1% and 12.2%, respectively)."
+   }
+  },
+  {
+   "id": "p366-vave-why-healing",
+   "cohort": "p366-vave-hesitant",
+   "kind": "observed-proportion",
+   "endpoint": "Reason given: preference for traditional Samoan healing",
+   "endpointType": "patient-reported",
+   "population": "Respondents who were unsure or would not see a doctor; not every one of them has a listed reason",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Unsure or would not see a doctor",
+     "numerator": 5,
+     "denominator": 56
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "The most common reasons for being unsure or not seeing a doctor included: lack of knowledge about the signs and symptoms of cancer or about when to see a doctor (n = 16); lack of trust in doctors and hospitals (n = 5); and preference for traditional Samoan healing (taulasea) (n = 5). Other stated reasons included: cancer having no cure (n = 2), fear of having an operation (n = 1) and one respondent stated that ‘no Dr is smarter than God’."
+   },
+   "context": {
+    "location": "Results, Campaign recall",
+    "text": "Finally, whether respondents remembered the campaign or not, they were asked whether they would see a doctor if they were concerned about a sign or symptom of cancer with almost three quarters indicating that they would (72.7%, n = 149) and 56 respondents stated they were unsure or would not see a doctor (15.1% and 12.2%, respectively)."
+   }
+  },
+  {
+   "id": "p366-vave-why-nocure",
+   "cohort": "p366-vave-hesitant",
+   "kind": "observed-proportion",
+   "endpoint": "Reason given: belief that cancer has no cure",
+   "endpointType": "patient-reported",
+   "population": "Respondents who were unsure or would not see a doctor; not every one of them has a listed reason",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Unsure or would not see a doctor",
+     "numerator": 2,
+     "denominator": 56
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "The most common reasons for being unsure or not seeing a doctor included: lack of knowledge about the signs and symptoms of cancer or about when to see a doctor (n = 16); lack of trust in doctors and hospitals (n = 5); and preference for traditional Samoan healing (taulasea) (n = 5). Other stated reasons included: cancer having no cure (n = 2), fear of having an operation (n = 1) and one respondent stated that ‘no Dr is smarter than God’."
+   },
+   "context": {
+    "location": "Results, Campaign recall",
+    "text": "Finally, whether respondents remembered the campaign or not, they were asked whether they would see a doctor if they were concerned about a sign or symptom of cancer with almost three quarters indicating that they would (72.7%, n = 149) and 56 respondents stated they were unsure or would not see a doctor (15.1% and 12.2%, respectively)."
+   }
+  },
+  {
+   "id": "p366-vave-why-operation",
+   "cohort": "p366-vave-hesitant",
+   "kind": "observed-proportion",
+   "endpoint": "Reason given: fear of an operation",
+   "endpointType": "patient-reported",
+   "population": "Respondents who were unsure or would not see a doctor; not every one of them has a listed reason",
+   "groupBasis": "single-group",
+   "assessment": "Survey after the campaign, May 2018",
+   "groups": [
+    {
+     "group": "Unsure or would not see a doctor",
+     "numerator": 1,
+     "denominator": 56
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Campaign recall",
+    "text": "The most common reasons for being unsure or not seeing a doctor included: lack of knowledge about the signs and symptoms of cancer or about when to see a doctor (n = 16); lack of trust in doctors and hospitals (n = 5); and preference for traditional Samoan healing (taulasea) (n = 5). Other stated reasons included: cancer having no cure (n = 2), fear of having an operation (n = 1) and one respondent stated that ‘no Dr is smarter than God’."
+   },
+   "context": {
+    "location": "Results, Campaign recall",
+    "text": "Finally, whether respondents remembered the campaign or not, they were asked whether they would see a doctor if they were concerned about a sign or symptom of cancer with almost three quarters indicating that they would (72.7%, n = 149) and 56 respondents stated they were unsure or would not see a doctor (15.1% and 12.2%, respectively)."
+   }
+  },
+  {
+   "id": "p366-vave-enquiry-rate",
+   "cohort": "p366-vave-enquiries",
+   "kind": "continuous-summary",
+   "endpoint": "Enquiries received by the Samoa Cancer Society per month",
+   "endpointType": "clinical",
+   "population": "Enquiries to the Samoa Cancer Society before and during the campaign",
+   "groupBasis": "repeated-measurement",
+   "measure": "Average enquiries per month",
+   "timepoint": "November 2016 to February 2017 against March 2017 to April 2018",
+   "groups": [
+    {
+     "group": "Before the campaign",
+     "summary": {
+      "statistic": "mean",
+      "value": 18
+     }
+    },
+    {
+     "group": "During the campaign",
+     "summary": {
+      "statistic": "mean",
+      "value": 45
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Vave-related enquiries",
+    "text": "Throughout the campaign a total of 629 enquiries were received. This is an average of 45 enquiries a month and represents an increase of 27 enquiries a month, attributable to the Vave campaign."
+   },
+   "context": {
+    "location": "Results, Vave-related enquiries",
+    "text": "In the 4-month leading up to the campaign (November 2016 to February 2017), SCS received a total of 70 enquiries, this is an average of 18 enquiries a month. Aligned with the intervention objective of ‘quickly call us’, the number of enquiries received at SCS experienced a marked increase during the period March 2017 to April 2018 (Figure 1)."
+   }
+  },
+  {
+   "id": "p366-vave-enquiry-share",
+   "cohort": "p366-vave-enquiries",
+   "kind": "observed-proportion",
+   "endpoint": "Share of enquiries related to the campaign",
+   "endpointType": "clinical",
+   "population": "Enquiries received by the Samoa Cancer Society in selected campaign months",
+   "groupBasis": "repeated-measurement",
+   "assessment": "Selected months of March 2017 to April 2018",
+   "groups": [
+    {
+     "group": "March 2017",
+     "numerator": 10,
+     "denominator": 24
+    },
+    {
+     "group": "April 2017",
+     "numerator": 24,
+     "denominator": 34
+    },
+    {
+     "group": "October 2017",
+     "numerator": 99,
+     "denominator": 112
+    },
+    {
+     "group": "March 2018",
+     "numerator": 109,
+     "denominator": 138
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308207/",
+    "location": "Results, Vave-related enquiries",
+    "text": "In the early stages of the campaign (March 2017), Vave-related enquiries represented 42% of the total number of enquiries received by SCS (10 of 24). This proportion increased to 60% in April (24 of 34), and peaked during October (coinciding with Pinktober—breast cancer awareness month) to represent 88% of enquiries (99 of 112) and again in March 2018 (following the prostate cancer campaign), representing 79% of enquiries (109 of 138)."
+   },
+   "sourceConflict": {
+    "text": "This proportion increased to 60% in April (24 of 34)",
+    "location": "Results, Vave-related enquiries",
+    "note": "The counts 24 of 34 are about 71%, not the printed 60%. The counts are kept."
+   }
+  }
+ ],
+ "36634294": [
+  {
+   "kind": "model-discrimination",
+   "model": "Sybil",
+   "predictionTask": "Future lung cancer risk from one low-dose CT",
+   "endpointDefinition": "Biopsy-confirmed lung cancer diagnosed within the prediction horizon after the scan",
+   "evaluationPopulation": "National Lung Screening Trial held-out test set",
+   "evaluationUnit": "low-dose CT examination",
+   "metric": "auroc",
+   "auroc": 0.92,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.88,
+    "upper": 0.95
+   },
+   "validation": "held-out",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "Examining Sybil's accuracy in predicting future lung cancer, the model achieved a 1-year AUC of 0.92 (95% CI, 0.88 to 0.95), a 2-year AUC of 0.86 (95% CI, 0.82 to 0.90), and a C-index over the 6 years of prediction of 0.75 (95% CI, 0.72 to 0.78)."
+   },
+   "horizon": {
+    "value": 1,
+    "unit": "years"
+   },
+   "n": 6282,
+   "context": {
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "Filtration for image and data suitability resulted in 28,162 LDCTs in the Sybil training set, 6,839 LDCTs in the development set, and 6,282 LDCTs in the test set, with 1,444 (5.1%), 337 (4.9%), and 299 (4.8%) positive LDCTs, corresponding to lung cancers diagnosed over the subsequent 6 years, respectively (Fig 1B, Appendix Table A1, online only)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Sybil",
+   "predictionTask": "Future lung cancer risk from one low-dose CT",
+   "endpointDefinition": "Biopsy-confirmed lung cancer diagnosed within the prediction horizon after the scan",
+   "evaluationPopulation": "National Lung Screening Trial held-out test set",
+   "evaluationUnit": "low-dose CT examination",
+   "metric": "auroc",
+   "auroc": 0.86,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.82,
+    "upper": 0.9
+   },
+   "validation": "held-out",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "Examining Sybil's accuracy in predicting future lung cancer, the model achieved a 1-year AUC of 0.92 (95% CI, 0.88 to 0.95), a 2-year AUC of 0.86 (95% CI, 0.82 to 0.90), and a C-index over the 6 years of prediction of 0.75 (95% CI, 0.72 to 0.78)."
+   },
+   "horizon": {
+    "value": 2,
+    "unit": "years"
+   },
+   "n": 6282,
+   "context": {
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "Filtration for image and data suitability resulted in 28,162 LDCTs in the Sybil training set, 6,839 LDCTs in the development set, and 6,282 LDCTs in the test set, with 1,444 (5.1%), 337 (4.9%), and 299 (4.8%) positive LDCTs, corresponding to lung cancers diagnosed over the subsequent 6 years, respectively (Fig 1B, Appendix Table A1, online only)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Sybil",
+   "predictionTask": "Future lung cancer risk from one low-dose CT",
+   "endpointDefinition": "Biopsy-confirmed lung cancer diagnosed within the prediction horizon after the scan",
+   "evaluationPopulation": "National Lung Screening Trial held-out test set",
+   "evaluationUnit": "low-dose CT examination",
+   "metric": "c-index",
+   "auroc": 0.75,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.72,
+    "upper": 0.78
+   },
+   "validation": "held-out",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "Examining Sybil's accuracy in predicting future lung cancer, the model achieved a 1-year AUC of 0.92 (95% CI, 0.88 to 0.95), a 2-year AUC of 0.86 (95% CI, 0.82 to 0.90), and a C-index over the 6 years of prediction of 0.75 (95% CI, 0.72 to 0.78)."
+   },
+   "n": 6282,
+   "context": {
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "Filtration for image and data suitability resulted in 28,162 LDCTs in the Sybil training set, 6,839 LDCTs in the development set, and 6,282 LDCTs in the test set, with 1,444 (5.1%), 337 (4.9%), and 299 (4.8%) positive LDCTs, corresponding to lung cancers diagnosed over the subsequent 6 years, respectively (Fig 1B, Appendix Table A1, online only)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Sybil",
+   "predictionTask": "Future lung cancer risk from one low-dose CT",
+   "endpointDefinition": "Biopsy-confirmed lung cancer diagnosed within the prediction horizon after the scan",
+   "evaluationPopulation": "Massachusetts General Hospital lung screening test set",
+   "evaluationUnit": "low-dose CT examination",
+   "metric": "c-index",
+   "auroc": 0.81,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.77,
+    "upper": 0.85
+   },
+   "validation": "external",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "Sybil's risk prediction in the MGH and CGMH cohorts was similar to its power in the NLST test set, with comparable C-indices of 0.81 (95% CI, 0.77 to 0.85) and 0.80 (95% CI, 0.75 to 0.86) in the MGH and CGHM sets, respectively (Table 2)."
+   },
+   "n": 8821,
+   "context": {
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "From MGH, we used 8,821 LDCTs, including 169 confirmed cancers (Fig 1B, Appendix Table A3, online only)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Sybil",
+   "predictionTask": "Future lung cancer risk from one low-dose CT",
+   "endpointDefinition": "Biopsy-confirmed lung cancer diagnosed within the prediction horizon after the scan",
+   "evaluationPopulation": "Chang Gung Memorial Hospital test set, Taiwan, open to adults without a smoking history",
+   "evaluationUnit": "low-dose CT examination",
+   "metric": "c-index",
+   "auroc": 0.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.75,
+    "upper": 0.86
+   },
+   "validation": "external",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "Sybil's risk prediction in the MGH and CGMH cohorts was similar to its power in the NLST test set, with comparable C-indices of 0.81 (95% CI, 0.77 to 0.85) and 0.80 (95% CI, 0.75 to 0.86) in the MGH and CGHM sets, respectively (Table 2)."
+   },
+   "n": 12280,
+   "context": {
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "From CGMH, we used 12,280 LDCTs including 101 cancers."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Sybil",
+   "predictionTask": "Future lung cancer risk from one low-dose CT",
+   "endpointDefinition": "Biopsy-confirmed lung cancer diagnosed within the prediction horizon after the scan",
+   "evaluationPopulation": "Massachusetts General Hospital lung screening test set",
+   "evaluationUnit": "low-dose CT examination",
+   "metric": "auroc",
+   "auroc": 0.86,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.82,
+    "upper": 0.9
+   },
+   "validation": "external",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Discussion",
+    "text": "Trained on data from the NLST, Sybil was able to predict cancer within 1 year with AUCs of 0.92 (95% CI, 0.88 to 0.95) on a heldout NLST test set, and 0.86 (95% CI, 0.82 to 0.90) and 0.94 (95% CI, 0.91 to 1.00) on the MGH and CGMH independent external validation sets, respectively."
+   },
+   "horizon": {
+    "value": 1,
+    "unit": "years"
+   },
+   "n": 8821,
+   "context": {
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "From MGH, we used 8,821 LDCTs, including 169 confirmed cancers (Fig 1B, Appendix Table A3, online only)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Sybil",
+   "predictionTask": "Future lung cancer risk from one low-dose CT",
+   "endpointDefinition": "Biopsy-confirmed lung cancer diagnosed within the prediction horizon after the scan",
+   "evaluationPopulation": "Chang Gung Memorial Hospital test set, Taiwan, open to adults without a smoking history",
+   "evaluationUnit": "low-dose CT examination",
+   "metric": "auroc",
+   "auroc": 0.94,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.91,
+    "upper": 1.0
+   },
+   "validation": "external",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Discussion",
+    "text": "Trained on data from the NLST, Sybil was able to predict cancer within 1 year with AUCs of 0.92 (95% CI, 0.88 to 0.95) on a heldout NLST test set, and 0.86 (95% CI, 0.82 to 0.90) and 0.94 (95% CI, 0.91 to 1.00) on the MGH and CGMH independent external validation sets, respectively."
+   },
+   "horizon": {
+    "value": 1,
+    "unit": "years"
+   },
+   "n": 12280,
+   "context": {
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "From CGMH, we used 12,280 LDCTs including 101 cancers."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Sybil",
+   "predictionTask": "Future lung cancer risk from one low-dose CT",
+   "endpointDefinition": "Biopsy-confirmed lung cancer diagnosed within the prediction horizon after the scan",
+   "evaluationPopulation": "Exploratory analysis: National Lung Screening Trial test set without cancers visible at their later location",
+   "evaluationUnit": "low-dose CT examination",
+   "metric": "auroc",
+   "auroc": 0.81,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.74,
+    "upper": 0.86
+   },
+   "validation": "held-out",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Results, Additional Analyses",
+    "text": "In this exploratory analysis, Sybil's performance was hampered by removing visible nodules, obtaining a 2-year AUC of 0.81 (95% CI, 0.74 to 0.86) and a 6-year AUC of 0.69 (95% CI, 0.63 to 0.74; Table A4, online only)."
+   },
+   "horizon": {
+    "value": 2,
+    "unit": "years"
+   },
+   "context": {
+    "location": "Results, Additional Analyses",
+    "text": "we analyzed the performance on the NLST test set after excluding cases annotated by our radiologists as having visible nodules in the exact location of subsequently proven cancers"
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Sybil",
+   "predictionTask": "Future lung cancer risk from one low-dose CT",
+   "endpointDefinition": "Biopsy-confirmed lung cancer diagnosed within the prediction horizon after the scan",
+   "evaluationPopulation": "Exploratory analysis: National Lung Screening Trial test set without cancers visible at their later location",
+   "evaluationUnit": "low-dose CT examination",
+   "metric": "auroc",
+   "auroc": 0.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 0.74
+   },
+   "validation": "held-out",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Results, Additional Analyses",
+    "text": "In this exploratory analysis, Sybil's performance was hampered by removing visible nodules, obtaining a 2-year AUC of 0.81 (95% CI, 0.74 to 0.86) and a 6-year AUC of 0.69 (95% CI, 0.63 to 0.74; Table A4, online only)."
+   },
+   "horizon": {
+    "value": 6,
+    "unit": "years"
+   },
+   "context": {
+    "location": "Results, Additional Analyses",
+    "text": "we analyzed the performance on the NLST test set after excluding cases annotated by our radiologists as having visible nodules in the exact location of subsequently proven cancers"
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Sybil",
+   "predictionTask": "Future lung cancer risk from one low-dose CT",
+   "endpointDefinition": "Biopsy-confirmed lung cancer diagnosed within the prediction horizon after the scan",
+   "evaluationPopulation": "National Lung Screening Trial test scans read as Lung-RADS 1 or 2",
+   "evaluationUnit": "low-dose CT examination",
+   "metric": "auroc",
+   "auroc": 0.86,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.76,
+    "upper": 1.0
+   },
+   "validation": "held-out",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Results, Examples of Clinical Application",
+    "text": "To provide a more global estimate of Sybil's ability to predict missed interval cancers despite adherence to annual LCS, we examined cases from the NLST test set with Lung-RADS scores 1 or 2 (n = 5,611). Among these, Sybil obtained a 1-year AUC of 0.86 (95% CI, 0.76 to 1.0) and a 2-year AUC of 0.79 (95% CI, 0.73 to 0.85)."
+   },
+   "horizon": {
+    "value": 1,
+    "unit": "years"
+   },
+   "n": 5611
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "Sybil",
+   "predictionTask": "Future lung cancer risk from one low-dose CT",
+   "endpointDefinition": "Biopsy-confirmed lung cancer diagnosed within the prediction horizon after the scan",
+   "evaluationPopulation": "National Lung Screening Trial test scans read as Lung-RADS 1 or 2",
+   "evaluationUnit": "low-dose CT examination",
+   "metric": "auroc",
+   "auroc": 0.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.73,
+    "upper": 0.85
+   },
+   "validation": "held-out",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Results, Examples of Clinical Application",
+    "text": "To provide a more global estimate of Sybil's ability to predict missed interval cancers despite adherence to annual LCS, we examined cases from the NLST test set with Lung-RADS scores 1 or 2 (n = 5,611). Among these, Sybil obtained a 1-year AUC of 0.86 (95% CI, 0.76 to 1.0) and a 2-year AUC of 0.79 (95% CI, 0.73 to 0.85)."
+   },
+   "horizon": {
+    "value": 2,
+    "unit": "years"
+   },
+   "n": 5611
+  },
+  {
+   "id": "p366-sybil-fpr-all",
+   "cohort": "p366-sybil-nodule",
+   "kind": "continuous-summary",
+   "endpoint": "False-positive rate at the same sensitivity",
+   "endpointType": "biomarker",
+   "population": "National Lung Screening Trial test scans that were either truly negative after six years or cancers with visible nodules",
+   "groupBasis": "repeated-measurement",
+   "measure": "False-positive rate (1 minus specificity) using one-year risk scores",
+   "measureUnit": "proportion",
+   "groups": [
+    {
+     "group": "Lung-RADS 1.0",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.1,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 0.09,
+       "upper": 0.11
+      }
+     }
+    },
+    {
+     "group": "Sybil",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.08,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 0.07,
+       "upper": 0.09
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "McNemar"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Results, Additional Analyses",
+    "text": "Among this cohort, Lung-RADS obtained a FPR of 0.10 (95% CI, 0.09 to 0.11), while Sybil yielded a FPR of 0.08 (95% CI, 0.07 to 0.09) at the same sensitivity level using the 1-year risk scores (P < .001; Appendix Table A5, online only)."
+   },
+   "context": {
+    "location": "Results, Additional Analyses",
+    "text": "Our NLST test set included 4,201 LDCTs that were known to either be truly negative for lung cancer after six complete years of follow-up or truly positive, with visible nodules that were biopsy-proven to be cancer (n = 93; Data Supplement)."
+   },
+   "nAnalysed": 4201
+  },
+  {
+   "id": "p366-sybil-fpr-baseline",
+   "cohort": "p366-sybil-nodule-baseline",
+   "kind": "continuous-summary",
+   "endpoint": "False-positive rate at the same sensitivity",
+   "endpointType": "biomarker",
+   "population": "Baseline scans from the same National Lung Screening Trial test subset",
+   "groupBasis": "repeated-measurement",
+   "measure": "False-positive rate (1 minus specificity) using one-year risk scores",
+   "measureUnit": "proportion",
+   "groups": [
+    {
+     "group": "Lung-RADS 1.0",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.14,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 0.13,
+       "upper": 0.16
+      }
+     }
+    },
+    {
+     "group": "Sybil",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.08,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 0.07,
+       "upper": 0.09
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "McNemar"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Results, Additional Analyses",
+    "text": "When considering baseline LDCTs only, Lung-RADS yielded a FPR of 0.14 (95% CI, 0.13 to 0.16) compared with Sybil's FPR of 0.08 (95% CI, 0.07 to 0.09; P < .001)."
+   },
+   "context": {
+    "location": "Materials and Methods, Additional Analyses",
+    "text": "we compared Sybil's false-positivity rate (FPR, defined as 1-specificity) to that of Lung-RADS 1.0 at the same sensitivity using the McNemar test."
+   }
+  },
+  {
+   "id": "p366-sybil-nlst-positives",
+   "cohort": "p366-sybil-nlst-all",
+   "kind": "observed-proportion",
+   "endpoint": "Examinations followed by a lung cancer diagnosis",
+   "endpointType": "clinical",
+   "population": "National Lung Screening Trial scans used to build and test the model",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Lung cancer diagnosed over the following six years",
+   "groups": [
+    {
+     "group": "Training set",
+     "numerator": 1444,
+     "denominator": 28162
+    },
+    {
+     "group": "Development set",
+     "numerator": 337,
+     "denominator": 6839
+    },
+    {
+     "group": "Test set",
+     "numerator": 299,
+     "denominator": 6282
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419602/",
+    "location": "Results, Future Lung Cancer Prediction",
+    "text": "Filtration for image and data suitability resulted in 28,162 LDCTs in the Sybil training set, 6,839 LDCTs in the development set, and 6,282 LDCTs in the test set, with 1,444 (5.1%), 337 (4.9%), and 299 (4.8%) positive LDCTs, corresponding to lung cancers diagnosed over the subsequent 6 years, respectively (Fig 1B, Appendix Table A1, online only)."
+   }
+  }
+ ]
+}

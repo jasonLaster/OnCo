@@ -133,7 +133,7 @@ const papers: PaperInput[] = [
       "Increases were larger at ages 50 and over than under 50 (men 5.39% against 3.69% a year); the odds of a localised-stage diagnosis rose by 5.8% a year.",
     ],
     whatItMeans: "Colorectal cancer is now the commonest cancer in Saudi men, and the author argues for age-targeted screening, stronger early detection pathways and continuity of diagnostic services.",
-    caveats: ["Registry data on diagnosed cases; changes in diagnosis and registration affect trends.", "A single author's analysis."],
+    caveats: ["Registry data on diagnosed cases; changes in diagnosis and registration affect trends.", "A single author's analysis.", "Counts cover Saudi nationals only.", "The planned stage analysis that leaves out unknown stage is described, but its result is not printed.", "For women before 2020 the joinpoint interval spans no change, although the separate time-series analysis reports a significant rise."],
     institutions: ["saudi-cancer-registry"], cancers: ["colorectal"],
     links: [doi("10.1016/j.pmedr.2026.103505", "Prev Med Rep 2026"), pubmed("42199669")] }),
 

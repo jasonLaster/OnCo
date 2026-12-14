@@ -1,0 +1,281 @@
+{
+ "42638967": [
+  {
+   "id": "42638967-patients-treated",
+   "cohort": "p319-mlh",
+   "endpointType": "clinical",
+   "endpoint": "Patients treated with radiotherapy per year",
+   "population": "Patients treated with radiotherapy at Mount Lebanon Hospital, one private tertiary centre in Greater Beirut",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "2018",
+     "events": 1186
+    },
+    {
+     "group": "2019",
+     "events": 1410
+    },
+    {
+     "group": "2022",
+     "events": 1498
+    },
+    {
+     "group": "2023",
+     "events": 1328
+    },
+    {
+     "group": "2024",
+     "events": 1399
+    },
+    {
+     "group": "2025",
+     "events": 1479
+    }
+   ],
+   "missingData": "The prose gives no totals for 2020 or 2021; monthly volumes are shown only in Figure 2",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500312/",
+    "location": "Results, Evolution of radiation therapy activity",
+    "text": "In 2018, MLH treated 1,186 patients, reflecting a stable pre-crisis baseline. RT utilization increased markedly from 2019 (1,410 patients) through 2022 (1,498 patients), despite macroeconomic collapse, reflecting delayed pricing rescaling (23), shortages of systemic therapies driving compensatory RT expansion (28, 29), and increased reliance on RT for curative and palliative indications."
+   },
+   "context": {
+    "text": "In 2023, activity declined modestly to 1,328 patients, amid cumulative workforce attrition, maintenance delays, and patient financial exhaustion, before recovering to 1,399 patients in 2024 and 1,479 patients in 2025.",
+    "location": "Results, Evolution of radiation therapy activity"
+   }
+  },
+  {
+   "id": "42638967-advanced-technique-share",
+   "cohort": "p319-mlh",
+   "endpointType": "clinical",
+   "endpoint": "Treated courses using IMRT, SBRT or SRS",
+   "population": "Patients treated with radiotherapy at Mount Lebanon Hospital, one private tertiary centre in Greater Beirut, treated courses",
+   "groupBasis": "measured-characteristic",
+   "kind": "reported-percentage",
+   "assessment": "Annual share of treated courses, 2018 to 2025; one patient may have more than one course",
+   "groups": [
+    {
+     "group": "2018",
+     "percent": 18.5
+    },
+    {
+     "group": "2019",
+     "percent": 16.0
+    },
+    {
+     "group": "2020",
+     "percent": 14.2
+    },
+    {
+     "group": "2021",
+     "percent": 29.4
+    },
+    {
+     "group": "2022",
+     "percent": 34.4
+    },
+    {
+     "group": "2023",
+     "percent": 39.6
+    },
+    {
+     "group": "2024",
+     "percent": 45.7
+    },
+    {
+     "group": "2025",
+     "percent": 56.8
+    }
+   ],
+   "missingData": "Annual course counts are not reported; no time-series or change-point test was done",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500312/",
+    "location": "Results, Transformation of treatment technique distribution",
+    "text": "In 2018, more than 80% of treatments were delivered using 3D-CRT, with advanced techniques (IMRT, SBRT, and SRS combined) accounting for 18.5% of treated courses. During the acute economic collapse phase (2019–2020), the advanced-technique share briefly contracted to 16.0% and 14.2% respectively, reflecting the deepest period of resource constraint. From 2021 onward, advanced-technique utilization expanded markedly: IMRT first, followed by rapid SBRT and SRS growth, reaching 29.4% in 2021, 34.4% in 2022, 39.6% in 2023, 45.7% in 2024, and 56.8% by 2025."
+   }
+  },
+  {
+   "id": "42638967-breast-hypofractionation",
+   "cohort": "p319-mlh",
+   "endpointType": "clinical",
+   "endpoint": "Breast radiotherapy given in 16 or fewer fractions",
+   "population": "Patients given breast radiotherapy at Mount Lebanon Hospital",
+   "groupBasis": "measured-characteristic",
+   "kind": "reported-percentage",
+   "assessment": "Annual share, 2023 to 2025",
+   "groups": [
+    {
+     "group": "2023",
+     "percent": 34.1
+    },
+    {
+     "group": "2024",
+     "percent": 58.6
+    },
+    {
+     "group": "2025",
+     "percent": 73.0
+    }
+   ],
+   "missingData": "The number of breast cancer patients is not reported; 2021 and 2022 are given only as part of a 32.2% to 37.9% range",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500312/",
+    "location": "Results, Temporal acceleration of hypofractionated breast radiotherapy",
+    "text": "Between 2021 and 2023, hypofractionated breast radiotherapy (≤16 fractions) demonstrated stable utilization ranging from 32.2% to 37.9% (Figure 3). A marked shift began in 2024, with total hypofractionation increasing from 34.1% (2023) to 58.6% (2024) and 73.0% (2025), with sustained levels above 70% in early 2026."
+   },
+   "sourceConflict": {
+    "text": "Departmental records were retrospectively reviewed for 2018–2025, encompassing pre-crisis baseline, acute economic collapse, subacute adaptive, and war-escalation phases.",
+    "location": "Materials and methods, Study period and data collection",
+    "note": "The stated study period ends in 2025, but the results also describe levels in early 2026. The 2026 observation is not typed."
+   }
+  },
+  {
+   "id": "42638967-rtt-per-linac",
+   "cohort": "p319-mlh",
+   "endpointType": "clinical",
+   "endpoint": "Radiation therapists per linear accelerator",
+   "endpointDefinition": "ESTRO-HERO benchmark 5 to 7",
+   "population": "Radiotherapy workforce in Lebanon",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Full-time equivalent staff per linear accelerator",
+   "timepoint": "Deficits the authors date to before 2019",
+   "groups": [
+    {
+     "group": "Lebanon",
+     "summary": {
+      "statistic": "observed",
+      "value": 3.9
+     }
+    }
+   ],
+   "missingData": "Staff and machine counts are not reported; full-time equivalents include estimates",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500312/",
+    "location": "Results, Workforce gap",
+    "text": "Radiation therapist availability (3.9 vs. 5–7 per LINAC) and medical physicist availability (0.8 vs. 1.2–1.7 per LINAC) represent the most critical deficits (21, 22). Radiation oncologist staffing (1.4 FTE per LINAC) approaches the lower range of European averages. These structural deficits were present before 2019 and significantly worsened during the economic crisis through brain drain and salary collapse (26)."
+   },
+   "context": {
+    "text": "Workforce full-time equivalent calculations include estimated figures and may only partially reflect crisis-related absenteeism1.",
+    "location": "Limitations"
+   }
+  },
+  {
+   "id": "42638967-physicists-per-linac",
+   "cohort": "p319-mlh",
+   "endpointType": "clinical",
+   "endpoint": "Medical physicists per linear accelerator",
+   "endpointDefinition": "ESTRO-HERO benchmark 1.2 to 1.7",
+   "population": "Radiotherapy workforce in Lebanon",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Full-time equivalent staff per linear accelerator",
+   "timepoint": "Deficits the authors date to before 2019",
+   "groups": [
+    {
+     "group": "Lebanon",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.8
+     }
+    }
+   ],
+   "missingData": "Staff and machine counts are not reported; full-time equivalents include estimates",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500312/",
+    "location": "Results, Workforce gap",
+    "text": "Radiation therapist availability (3.9 vs. 5–7 per LINAC) and medical physicist availability (0.8 vs. 1.2–1.7 per LINAC) represent the most critical deficits (21, 22). Radiation oncologist staffing (1.4 FTE per LINAC) approaches the lower range of European averages. These structural deficits were present before 2019 and significantly worsened during the economic crisis through brain drain and salary collapse (26)."
+   },
+   "context": {
+    "text": "Workforce full-time equivalent calculations include estimated figures and may only partially reflect crisis-related absenteeism1.",
+    "location": "Limitations"
+   }
+  },
+  {
+   "id": "42638967-oncologists-per-linac",
+   "cohort": "p319-mlh",
+   "endpointType": "clinical",
+   "endpoint": "Radiation oncologists per linear accelerator",
+   "endpointDefinition": "Described as approaching the lower range of European averages",
+   "population": "Radiotherapy workforce in Lebanon",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Full-time equivalent staff per linear accelerator",
+   "timepoint": "Deficits the authors date to before 2019",
+   "groups": [
+    {
+     "group": "Lebanon",
+     "summary": {
+      "statistic": "observed",
+      "value": 1.4,
+      "relation": "approximately"
+     }
+    }
+   ],
+   "missingData": "Staff and machine counts are not reported; full-time equivalents include estimates",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500312/",
+    "location": "Results, Workforce gap",
+    "text": "Radiation therapist availability (3.9 vs. 5–7 per LINAC) and medical physicist availability (0.8 vs. 1.2–1.7 per LINAC) represent the most critical deficits (21, 22). Radiation oncologist staffing (1.4 FTE per LINAC) approaches the lower range of European averages. These structural deficits were present before 2019 and significantly worsened during the economic crisis through brain drain and salary collapse (26)."
+   },
+   "context": {
+    "text": "Workforce full-time equivalent calculations include estimated figures and may only partially reflect crisis-related absenteeism1.",
+    "location": "Limitations"
+   }
+  },
+  {
+   "id": "42638967-oncologists-part-time",
+   "cohort": "p319-mlh",
+   "endpointType": "clinical",
+   "endpoint": "Radiation oncologists employed part-time",
+   "population": "Radiotherapy workforce in Lebanon",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Before 2019",
+   "groups": [
+    {
+     "group": "Lebanon",
+     "percent": 50
+    }
+   ],
+   "missingData": "Headcounts are not reported",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500312/",
+    "location": "Background, Radiation therapy landscape prior to 2019",
+    "text": "Critically, 50% of radiation oncologists and 40% of medical physicists were employed part-time, and no nationally accredited training or certification pathways existed."
+   }
+  },
+  {
+   "id": "42638967-physicists-part-time",
+   "cohort": "p319-mlh",
+   "endpointType": "clinical",
+   "endpoint": "Medical physicists employed part-time",
+   "population": "Radiotherapy workforce in Lebanon",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Before 2019",
+   "groups": [
+    {
+     "group": "Lebanon",
+     "percent": 40
+    }
+   ],
+   "missingData": "Headcounts are not reported",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500312/",
+    "location": "Background, Radiation therapy landscape prior to 2019",
+    "text": "Critically, 50% of radiation oncologists and 40% of medical physicists were employed part-time, and no nationally accredited training or certification pathways existed."
+   }
+  }
+ ]
+}

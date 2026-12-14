@@ -789,7 +789,7 @@
    "measure": "hazard-ratio",
    "id": "jia-idfs-hr-tdm1-vs-hp-residual-adjusted",
    "cohort": "jia-ac-naive",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "surgery",
    "endpoint": "Invasive disease-free survival",
    "endpointType": "clinical",
    "population": "Patients at three Chinese centres with HER2-positive early breast cancer and residual disease after anthracycline-free neoadjuvant chemotherapy with trastuzumab and pertuzumab, treated 2018-2024",
@@ -803,8 +803,10 @@
     "upper": 0.75
    },
    "source": {
-    "section": "abstract",
-    "text": "Multivariable Cox regression demonstrated superior iDFS with T-DM1 compared with HP (2-year iDFS: 97.6% vs. 89.5%; 3-year iDFS: 97.6% vs. 82.9%; HR = 0.17, 95% CI 0.04-0.75, p = 0.020)."
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13791737/",
+    "location": "Results",
+    "text": "In the multivariable model adjusting for cN stage, HR status, and LVI, T-DM1 emerged as an independent prognostic factor for superior iDFS (adjusted HR = 0.17, 95% CI 0.04–0.75; p = 0.020)"
    },
    "adjustment": "adjusted",
    "hypothesisTest": {
@@ -812,14 +814,33 @@
     "relation": "equal"
    },
    "context": {
-    "text": "In the AC-naïve cohort, 89 had T-DM1 as adjuvant treatment and 123 had HP instead. More iDFS events were observed in HP group than T-DM1 group (19 vs. 2 events respectively)."
+    "location": "Results",
+    "text": "During a median follow-up of 27.7 months (95% CI, 24.9–30.8 months), 21 iDFS events occurred among the primary cohort, with 2 events in the T-DM1 group and 19 in the HP group."
+   },
+   "analysis": "primary",
+   "endpointDefinition": "From surgery to invasive local, regional or distant recurrence, contralateral invasive breast cancer or death from any cause.",
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "clinical nodal stage",
+     "hormone receptor status",
+     "lymphovascular invasion"
+    ]
+   },
+   "maturity": {
+    "eventsObserved": 21
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 27.7,
+    "unit": "months"
    }
   },
   {
    "kind": "landmark-rate",
    "id": "jia-idfs-3y-tdm1-vs-hp-residual",
    "cohort": "jia-ac-naive",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "surgery",
    "endpoint": "Invasive disease-free survival",
    "endpointType": "clinical",
    "population": "Patients at three Chinese centres with HER2-positive early breast cancer and residual disease after anthracycline-free neoadjuvant chemotherapy with trastuzumab and pertuzumab, treated 2018-2024",
@@ -839,8 +860,16 @@
     }
    ],
    "source": {
-    "section": "abstract",
-    "text": "Multivariable Cox regression demonstrated superior iDFS with T-DM1 compared with HP (2-year iDFS: 97.6% vs. 89.5%; 3-year iDFS: 97.6% vs. 82.9%; HR = 0.17, 95% CI 0.04-0.75, p = 0.020)."
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13791737/",
+    "location": "Results",
+    "text": "The 2-year and 3-year iDFS were 97.6% and 97.6% in the T-DM1 group, respectively, and were 89.5% and 82.9% in the HP group."
+   },
+   "analysis": "primary",
+   "endpointDefinition": "From surgery to invasive local, regional or distant recurrence, contralateral invasive breast cancer or death from any cause.",
+   "context": {
+    "location": "Methods",
+    "text": "Invasive disease-free survival (iDFS) was defined as the interval between the date of surgery and the first event of ipsilateral invasive breast cancer recurrence, ipsilateral locoregional invasive breast cancer recurrence, contralateral invasive breast cancer, distant recurrence, or death from any cause [12]. The last follow-up was conducted on June 26, 2025."
    }
   }
  ]

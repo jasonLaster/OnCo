@@ -119,16 +119,28 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-thu-hospital-access-conflict-myanmar-2026", name: "Geographical accessibility to hospital care amid armed conflict in Myanmar, 2021 to 2024",
     journal: "BMJ Global Health", year: 2026, doi: "10.1136/bmjgh-2026-024615", pmid: "42680226", authors: "Thu H, Tin KK, Htoo AT", paperType: "observational",
-    tldr: "An analysis of Myanmar's 330 townships finding that the conflict after the February 2021 coup fell hardest on people who already lived furthest from a general hospital.",
-    summary: "Published as \"Geographical accessibility to hospital care amid armed conflict in Myanmar: a population-weighted analysis of compounding health inequality, 2021-2024\". The authors estimated travel time from every populated square kilometre to the nearest of 68 general hospitals, using the pre-coup facility registry, OpenStreetMap roads and WorldPop 2020, and set it against 35,647 battle and explosion events from the Armed Conflict Location and Event Data Project and 655 attacks on health facilities reported by the Safeguarding Health in Conflict Coalition, quarter by quarter from 2021 to 2024.",
-    findings: [
-      "Before the coup 5.8 million people (12%) lived more than 2 hours from a general hospital.",
-      "People with poor or very poor access who also lived with high or extreme conflict rose from 0.4 million in the first quarter of 2021 to 3.1 million in the first quarter of 2024.",
-      "Conflict events were concentrated among people with worse access (concentration index 0.126, 95% CI 0.053 to 0.199); attacks on facilities were not significantly concentrated.",
-      "About 8.4 million person-years of this double burden accumulated over 2021 to 2024.",
+    tldr: "In Myanmar, conflict events and deaths were concentrated in townships where residents already faced longer journeys to a general hospital.",
+    summary: "The researchers estimated travel time to the nearest of 68 public general hospitals across 330 townships. They used the pre-coup hospital network, road maps and WorldPop 2020 population estimates. They compared each township’s population-weighted median travel time with conflict records over 16 quarters from 2021 to 2024. They analysed 35,647 conflict events and separately examined 655 events involving physical attacks on health facilities.",
+    cohorts: [
+      { name: "Myanmar townships", role: "study-cohort", unit: "regions", n: 330, period: "First quarter of 2021 through last quarter of 2024",
+        description: "Township populations held at WorldPop 2020 estimates. Travel times assume pre-coup road conditions." },
+      { name: "Poor or very poor access to a general hospital", role: "reanalysis", unit: "regions", n: 64,
+        subgroups: [{ label: "Poor access", n: 52 }, { label: "Very poor access", n: 12 }] },
+      { name: "Poor or very poor access with high or extreme conflict in at least one quarter", role: "reanalysis", unit: "regions", n: 37 },
     ],
-    whatItMeans: "For a cancer patient, whose treatment depends on repeated trips to a hospital, the paper measures how conflict has added to distance as a barrier. It is about general hospitals, not cancer centres.",
-    caveats: ["Access is held at the pre-coup baseline, so the authors call their estimates optimistic bounds.", "Ecological analysis at township level."],
+    endpoints: [
+      { name: "General hospital access", role: "primary", definition: "Population-weighted median travel time within each township to the nearest public general hospital.", assessmentWindow: "Fixed pre-coup baseline" },
+      { name: "Combined deprivation", definition: "A township median journey of at least two hours and high or extreme conflict during the same quarter.", assessmentWindow: "Quarterly over 2021 to 2024" },
+      { name: "Concentration index", definition: "Positive values indicate a higher share of the burden among people with worse access.", assessmentWindow: "Quarterly and cumulatively over 2021 to 2024" },
+    ],
+    findings: [
+      "About 5.8 million people (12%) lived in townships where the estimated median trip to a general hospital took at least two hours.",
+      "The share living in those townships during high or extreme conflict rose from 0.8% in early 2021 to a peak of 6.5% in the first quarter of 2024, then fell to 4.9% by the last quarter.",
+      "The concentration index was 0.126 for conflict events (95% confidence interval 0.053 to 0.199) and 0.169 for fatalities (0.078 to 0.263). For physical attacks on facilities, the interval included zero (0.049, interval from minus 0.041 to 0.145).",
+      "Combined exposure totalled about 8.4 million person-years. Changing how the researchers scored conflict intensity gave estimates from 5.66 to 10.06 million person-years.",
+    ],
+    whatItMeans: "The study identifies areas where long journeys and conflict could both limit access to hospital care. It did not measure cancer treatment or individual trips.",
+    caveats: ["The model assumes roads were as passable as before the coup. It misses wartime travel delays and displacement.", "The model excludes private hospitals and services outside the public network."],
     related: ["paper-usmany-attacks-on-healthcare-five-conflicts-2025", "paper-than-non-state-actors-myanmar-2024", "global-oncology-access"],
     links: [doi("10.1136/bmjgh-2026-024615", "BMJ Glob Health 2026"), pubmed("42680226"), epmc("PMC13536129")] }),
 

@@ -5,8 +5,8 @@ import { doi, pubmed } from "./tnbc-evidence-shared";
 /**
  * Papers read for the adjuvant-treatment argument pilot on HER2-positive breast cancer with residual invasive disease
  * after neoadjuvant chemotherapy with HER2-directed treatment (src/data/reasoning/her2-residual). Each was resolved
- * through Europe PMC; titles, authors, journals, years, DOIs and PubMed ids are its metadata, and every figure is from
- * the indexed abstract, with the results and their verbatim sources in paper-results-her2-residual-2026-12.json.
+ * through Europe PMC; titles, authors, journals, years, DOIs and PubMed ids are its metadata, and the original figures are from
+ * indexed abstracts. Jia also uses the full text and supplementary tables in the pool 264 results.
  * Read December 2026.
  *
  * Papers the corpus already held are supplemented, not repeated: KATHERINE 2019 (paper-katherine-nejm-2019, given its
@@ -109,8 +109,8 @@ export const her2ResidualAdjuvantPapers: PaperInput[] = [
     drugs: ["neratinib", "trastuzumab"] }),
   p({ id: "paper-jia-adjuvant-t-dm1-versus-trastuzumab-pertuzumab-2026",
     name: "Adjuvant T-DM1 versus trastuzumab plus pertuzumab for residual disease after neoadjuvant dual HER2 blockade in HER2-positive early breast cancer: a multicenter real-world study",
-    tldr: "In three Chinese centres, people with residual HER2-positive disease after trastuzumab and pertuzumab before surgery had fewer early recurrences if they chose T-DM1 rather than continuing both antibodies.",
-    summary: "230 patients with residual disease after neoadjuvant chemotherapy with trastuzumab and pertuzumab, treated 2018 to 2024 at three centres in China, received adjuvant T-DM1 or trastuzumab plus pertuzumab. In the 212 whose chemotherapy had no anthracycline (89 T-DM1, 123 trastuzumab plus pertuzumab) there were 2 and 19 invasive disease-free survival events. Three-year invasive disease-free survival was 97.6 against 82.9 percent (multivariable hazard ratio 0.17, 95 percent confidence interval 0.04 to 0.75), and weighting, matching and penalized models agreed.",
+    tldr: "Among people with HER2-positive breast cancer still present at surgery, those given T-DM1 had fewer early recurrences, new invasive cancers or deaths than those who continued trastuzumab and pertuzumab.",
+    summary: "Three centres in China studied 230 people treated from 2018 to 2024. The main analysis included 212 who received trastuzumab, pertuzumab and chemotherapy without anthracyclines before surgery. Over a median follow-up of 27.7 months from surgery, there were 2 invasive disease-free survival events among 89 people given T-DM1 and 19 among 123 who continued both antibodies. The adjusted hazard ratio was 0.17 (95% confidence interval 0.04 to 0.75).",
     journal: "BMC Cancer",
     year: 2026,
     doi: "10.1186/s12885-026-16873-8",
@@ -118,9 +118,44 @@ export const her2ResidualAdjuvantPapers: PaperInput[] = [
     authors: "Jia Y, Liang S, et al.",
     paperType: "real-world",
     participants: 230,
-    findings: ["Three-year invasive disease-free survival was 97.6 percent with T-DM1 and 82.9 percent with trastuzumab plus pertuzumab (hazard ratio 0.17)."],
-    whatItMeans: "The only comparison found of the two usual adjuvant choices after dual blockade favours T-DM1, but it is observational, small and early.",
-    caveats: ["Treatment was chosen, not randomised.", "There were 21 events in the anthracycline-naive group.", "Results are reported at two and three years, and the hazard ratio is far larger than KATHERINE's randomised estimate."],
+    analysisTiming: {
+      population: "Patients who received no preoperative anthracycline", medianFollowUpMonths: 27.7,
+      spread: { type: "confidence-interval", lower: 24.9, upper: 30.8 },
+    },
+    sampleFlow: [
+      { stage: "Screened after neoadjuvant therapy", n: 794, excluded: [
+        { reason: "Pathological complete response", n: 326 },
+        { reason: "Other exclusions included progression before adjuvant treatment, incomplete records and fewer than seventeen cycles of HER2 therapy" },
+      ] },
+      { stage: "Eligible with residual disease", n: 230, excluded: [{ reason: "Preoperative anthracycline treatment", n: 18 }] },
+      { stage: "Primary analysis", n: 212 },
+    ],
+    cohorts: [
+      { name: "Primary cohort", role: "study-cohort", n: 212, period: "April 2018 to June 2024",
+        subgroups: [{ label: "T-DM1", n: 89 }, { label: "Trastuzumab plus pertuzumab", n: 123 }] },
+      { name: "Safety records available", role: "reanalysis", n: 129,
+        subgroups: [{ label: "T-DM1", n: 59 }, { label: "Trastuzumab plus pertuzumab", n: 70 }] },
+      { name: "Propensity-matched pairs in the main report", role: "reanalysis", n: 150 },
+      { name: "Expanded cohort including shorter courses", role: "reanalysis", n: 217,
+        subgroups: [{ label: "T-DM1", n: 91 }, { label: "Trastuzumab plus pertuzumab", n: 126 }] },
+    ],
+    endpoints: [
+      { name: "Invasive disease-free survival", role: "primary", endpointType: "clinical", definedBy: "retrospective",
+        clockStart: "Surgery", assessmentWindow: "Last follow-up on June 26, 2025",
+        components: ["Ipsilateral invasive recurrence", "Locoregional invasive recurrence", "Contralateral invasive cancer", "Distant recurrence", "Death from any cause"] },
+      { name: "Adverse events", endpointType: "safety", assessmentWindow: "During adjuvant treatment when documented in medical records" },
+      { name: "Neuropathy", role: "not-assessed", rationale: "Not systematically documented" },
+    ],
+    findings: [
+      "Estimated three-year invasive disease-free survival was 97.6% with T-DM1 and 82.9% with both antibodies.",
+      "Among people with safety records, 7 of 59 stopped T-DM1 and none of 70 stopped the antibody combination. Eight people on T-DM1 had grade four low platelet counts.",
+    ],
+    whatItMeans: "The association persisted after matching and weighting. Treatment choice and differences between the groups could still explain some of it.",
+    caveats: [
+      "The main analysis had only 21 events. Subgroup comparisons cannot establish who benefits more.",
+      "Safety records were missing for 30 people given T-DM1 and 53 given both antibodies. Neuropathy was not assessed systematically.",
+      "The authors report 75 matched pairs. Table S4 says 71 per group, although the age categories add to 75 per group. It also lists more grade III tumours than the original groups contained.",
+    ],
     links: [doi("10.1186/s12885-026-16873-8", "BMC Cancer 2026"), pubmed("43073908")],
     drugs: ["trastuzumab-emtansine", "trastuzumab", "pertuzumab"] }),
 ];

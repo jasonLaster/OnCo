@@ -1,0 +1,954 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article article-type="research-article" xml:lang="en" dtd-version="1.4"><front><journal-meta><journal-id journal-id-type="nlm-ta">Biostatistics</journal-id><journal-id journal-id-type="iso-abbrev">Biostatistics</journal-id><journal-id journal-id-type="pmc-domain-id">717</journal-id><journal-id journal-id-type="pmc-domain">biosts</journal-id><journal-id journal-id-type="nlm-id">100897327</journal-id><journal-id journal-id-type="publisher-id">biosts</journal-id><journal-title-group><journal-title>Biostatistics (Oxford, England)</journal-title></journal-title-group><issn pub-type="ppub">1465-4644</issn><issn pub-type="epub">1468-4357</issn><publisher><publisher-name>Oxford University Press</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC6409418</article-id><article-id pub-id-type="pmcid-ver">PMC6409418.1</article-id><article-id pub-id-type="pmcaid">6409418</article-id><article-id pub-id-type="pmcaiid">6409418</article-id><article-id pub-id-type="pmid">29394327</article-id><article-id pub-id-type="doi">10.1093/biostatistics/kxx069</article-id><article-id pub-id-type="publisher-id">kxx069</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="heading"><subject>Articles</subject></subj-group></article-categories><title-group><article-title>Estimation of clinical trial success rates and related parameters</article-title></title-group><contrib-group><contrib contrib-type="author"><name name-style="western"><surname>Wong</surname><given-names initials="CH">Chi Heem</given-names></name><xref ref-type="aff" rid="AFF1">1</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Siah</surname><given-names initials="KW">Kien Wei</given-names></name><xref ref-type="aff" rid="AFF1">1</xref></contrib></contrib-group><aff id="AFF1"><label>1</label>
+<italic toggle="yes">MIT Computer Science and Artificial Intelligence Laboratory &amp; Department of Electrical Engineering and Computer Science, Cambridge, MA 02139, USA and MIT Sloan School of Management and Laboratory for Financial Engineering, Cambridge, MA 02142, USA</italic>
+</aff><contrib-group><contrib contrib-type="author"><name name-style="western"><surname>Lo</surname><given-names initials="AW">Andrew W</given-names></name><xref ref-type="corresp" rid="COR1"/><xref ref-type="aff" rid="AFF2">2</xref></contrib></contrib-group><aff id="AFF2"><label>2</label>
+<italic toggle="yes">MIT Computer Science and Artificial Intelligence Laboratory &amp; Department of Electrical Engineering and Computer Science, Cambridge, MA 02139, USA, MIT Sloan School of Management and Laboratory for Financial Engineering, Cambridge, MA 02142, USA, and AlphaSimplex Group, LLC, Cambridge, MA 02142, USA</italic>
+</aff><author-notes><corresp id="COR1">To whom correspondence should be addressed. <email>alo-admin@mit.edu</email></corresp></author-notes><pub-date pub-type="ppub"><month>4</month><year>2019</year></pub-date><pub-date pub-type="epub" iso-8601-date="2018-01-31"><day>31</day><month>1</month><year>2018</year></pub-date><volume>20</volume><issue>2</issue><issue-id pub-id-type="pmc-issue-id">330776</issue-id><fpage>273</fpage><lpage>286</lpage><history><date date-type="received"><day>16</day><month>3</month><year>2017</year></date><date date-type="rev-request"><day>18</day><month>11</month><year>2017</year></date><date date-type="accepted"><day>26</day><month>11</month><year>2017</year></date></history><pub-history><event event-type="pmc-release"><date><day>31</day><month>01</month><year>2018</year></date></event><event event-type="pmc-live"><date><day>15</day><month>03</month><year>2019</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2019-03-16 00:19:22.710"><day>16</day><month>03</month><year>2019</year></date></event></pub-history><permissions><copyright-statement>© The Author 2018. Published by Oxford University Press.</copyright-statement><copyright-year>2018</copyright-year><license xmlns:xlink="http://www.w3.org/1999/xlink" license-type="cc-by" xlink:href="http://creativecommons.org/licenses/by/4.0/"><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>This is an Open Access article distributed under the terms of the Creative Commons Attribution License (<ext-link ext-link-type="uri" xlink:href="http://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</ext-link>), which permits unrestricted reuse, distribution, and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="kxx069.pdf"/><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="kxx069.pdf"/><related-article xmlns:xlink="http://www.w3.org/1999/xlink" related-article-type="correction-forward" xml:lang="en" xlink:title="correction" vol="20" journal-id="Biostatistics" journal-id-type="nlm-ta" ext-link-type="pmc" xlink:href="PMC6409416"><article-title>Corrigendum: Estimation of clinical trial success rates and related parameters</article-title><volume>20</volume><issue>2</issue><date><day>14</day><month>11</month><year>2018</year></date><fpage>366</fpage><lpage>366</lpage><source>Biostatistics (Oxford, England)</source><pub-id pub-id-type="doi">10.1093/biostatistics/kxy072</pub-id><pub-id pub-id-type="pmcid">PMC6409416</pub-id><pub-id pub-id-type="pmid">30445524</pub-id></related-article><abstract><title>SUMMARY</title><p>Previous estimates of drug development success rates rely on relatively small samples from databases curated by the pharmaceutical industry and are subject to potential selection biases. Using a sample of 406 038 entries of clinical trial data for over 21 143 compounds from January 1, 2000 to October 31, 2015, we estimate aggregate clinical trial success rates and durations. We also compute disaggregated estimates across several trial features including disease type, clinical phase, industry or academic sponsor, biomarker presence, lead indication status, and time. In several cases, our results differ significantly in detail from widely cited statistics. For example, oncology has a 3.4% success rate in our sample vs. 5.1% in prior studies. However, after declining to 1.7% in 2012, this rate has improved to 2.5% and 8.3% in 2014 and 2015, respectively. In addition, trials that use biomarkers in patient-selection have higher overall success probabilities than trials without biomarkers.</p></abstract><kwd-group><kwd>Clinical phase transition probabilities</kwd><kwd>Clinical trial statistics</kwd><kwd>Probabilities of success</kwd></kwd-group><funding-group><award-group award-type="grant"><funding-source><named-content content-type="funder-name">MIT Laboratory for Financial Engineering</named-content></funding-source></award-group></funding-group><counts><page-count count="14"/></counts><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta></custom-meta-group></article-meta></front><body><sec sec-type="intro" id="SEC1"><title>1. Introduction</title><p>The probability of success (POS) of a clinical trial is critical for clinical researchers and biopharma investors to evaluate when making scientific and economic decisions. Prudent resource allocation relies on the accurate and timely assessment of risk. Without up-to-date estimates of the POS, however, investors may misjudge the risk and value of drug development, leading to lost opportunities for both investors and patients.</p><p>One of the biggest challenges in estimating the success rate of clinical trials is access to accurate information on trial characteristics and outcomes. Gathering such data is expensive, time-consuming, and susceptible to error. Previous studies of success rates have been constrained by the data in several respects. <xref rid="B1" ref-type="bibr">Abrantes-Metz <italic toggle="yes">and others</italic> (2005)</xref> surveyed 2328 drugs using 3136 phase transitions (e.g., from Phase 1 to Phase 2 in the approval process), while <xref rid="B3" ref-type="bibr">DiMasi <italic toggle="yes">and others</italic> (2010)</xref> studied 1316 drugs from just 50 companies. In the landmark study of this area, <xref rid="B4" ref-type="bibr">Hay <italic toggle="yes">and others</italic> (2014)</xref> analyzed 7372 development paths of 4451 drugs using 5820 phase transitions. In two recent papers, <xref rid="B8" ref-type="bibr">Smietana <italic toggle="yes">and others</italic> (2016)</xref> computed statistics using 17 358 phase transitions for 9200 compounds, while <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref> used 9985 phase transitions for 7455 clinical drug development programs. In contrast, ClinicalTrials.gov, the clinical trial repository maintained by the National Institutes of Health (NIH), contains over 217 000 clinical trial entries submitted by various organizations as of July 1, 2016 (see <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://www.clinicaltrials.gov">www.clinicaltrials.gov</ext-link>). It is estimated that trained analysts would require tens of thousands of hours of labor to incorporate its full information manually to produce POS estimates.</p><p>In this article, we construct estimates of the POS and other related risk characteristics of clinical trials using 406 038 entries of industry- and non-industry-sponsored trials, corresponding to 185 994 unique trials over 21 143 compounds from Informa Pharma Intelligence’s Trialtrove and Pharmaprojects databases from January 1, 2000 to October 31, 2015. This is the largest investigation thus far into clinical trial success rates and related parameters. To process this large amount of data, we develop an automated algorithm that traces the path of drug development, infers the phase transitions, and computes the POS statistics in hours. In this article, we introduce the “path-by-path” approach that traces the proportion of development paths that make it from one phase to the next. In contrast, extant literature uses what we call the “phase-by-phase” approach, which estimates the POS from a random sample of observed phase transitions. Apart from the gains in efficiency, our algorithmic approach allows us to perform previously infeasible computations, such as generating time-series estimates of POS and related parameters.</p><p>We estimate aggregate success rates, completion rates (CRs), phase-transition probabilities, and trial durations, as well as more disaggregated measures across various dimensions such as clinical phase, disease, type of organization, and whether biomarkers are used. Before presenting these and other results, we begin by discussing our methodology and describing some features of our data set.</p></sec><sec id="SEC2"><title>2. Data</title><p>We use Citeline data provided by Informa Pharma Intelligence, a superset of the most commonly used data sources that combines individual clinical trial information from Trialtrove and drug approval data from Pharmaprojects. In addition to incorporating multiple data streams, including nightly feeds from official sources such as ClinicalTrials.gov, Citeline contains data from primary sources such as institutional press releases, financial reports, study reports, and drug marketing label applications, and secondary sources such as analyst reports by consulting companies. Secondary sources are particularly important for reducing potential biases that may arise from the tendency of organizations to report only successful trials, especially those prior to the FDA Amendments Act of 2007, which requires all clinical trials to be registered and tracked via ClinicalTrials.gov. Our database contains information from both US and non-US sources.</p><p>The database encodes each unique quartet of trial identification number, drug, indication, and sponsor as a data point. As such, a single trial can be repeated as multiple data points. The trials range from January 1, 2000, to October 31, 2015, the latter being the date that we received the data set. After deleting 46 524 entries with missing dates and unidentified sponsors, and 1818 entries that ended before January 1, 2000, 406 038 data points remain. Of these, 34.7% (141 086) are industry sponsored and 65.3% (264 952) are non-industry sponsored. In our industry-sponsored analysis, we counted 41 040 development paths or 67 752 phase transitions after the imputation process. Figure S1 in Section A1 of the <xref ref-type="supplementary-material" rid="sup1">supplementary material</xref> available at <italic toggle="yes">Biostatistics</italic> online contains an illustrative sample of the data set and some basic summary information.</p><p>Some trials are missing end-dates due to the failure of their sponsors to report this information. Since these dates are required by our algorithm, we estimate them by assuming that trials lasted the median duration of all other trials with similar features. Only 14.6% (59 208) of the data points required the estimation of end-dates.</p></sec><sec id="SEC3"><title>3. Modeling the drug development process</title><p>To avoid confusion and facilitate the comparison of our results with those in the extant literature, we begin by defining several key terms. A drug development program is the investigation of a particular drug for a single indication (see top diagram of Figure S2 of the <xref ref-type="supplementary-material" rid="sup1">supplementary material</xref> available at <italic toggle="yes">Biostatistics</italic> online). A drug development program is said to be in Phase <inline-formula><tex-math id="M1">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i$\end{document}</tex-math></inline-formula> if it has at least one Phase <inline-formula><tex-math id="M2">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i$\end{document}</tex-math></inline-formula> clinical trial. If a Phase <inline-formula><tex-math id="M3">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i$\end{document}</tex-math></inline-formula> clinical trial concludes and its objectives are met, this trial is said to be completed. If it is terminated prematurely for any reason, except in the case that it has positive results, the trial is categorized as failed. Conditioned on one or more trial(s) being completed, the sponsor can choose to either pursue Phase <inline-formula><tex-math id="M4">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i+1$\end{document}</tex-math></inline-formula> trials, or simply terminate development. If the company chooses the former option, the drug development program is categorized as a success in Phase <inline-formula><tex-math id="M5">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i$\end{document}</tex-math></inline-formula>, otherwise, it will be categorized as terminated in Phase <inline-formula><tex-math id="M6">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i$\end{document}</tex-math></inline-formula>. See Figure S2 (bottom) of the <xref ref-type="supplementary-material" rid="sup1">supplementary material</xref> available at <italic toggle="yes">Biostatistics</italic> online for an illustration. The POS for a given Phase <inline-formula><tex-math id="M7">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i$\end{document}</tex-math></inline-formula>, denoted by POS<inline-formula><tex-math id="M8">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,i+1}$\end{document}</tex-math></inline-formula>, is defined as the probability that the drug development program advances to the next phase. The probability of getting a drug development program in Phase <inline-formula><tex-math id="M9">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i$\end{document}</tex-math></inline-formula> through to approval is denoted by POS<inline-formula><tex-math id="M10">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,{\rm APP}}$\end{document}</tex-math></inline-formula>. Hence the overall probability of success—moving a drug from Phase 1 to approval, which <xref rid="B4" ref-type="bibr">Hay <italic toggle="yes">and others</italic> (2014)</xref> calls the likelihood of approval (LOA)—is POS<inline-formula><tex-math id="M11">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,{\rm APP}}$\end{document}</tex-math></inline-formula>.</p><p>The proper interpretation of drug development programs from clinical trial data requires some understanding of the drug development process, especially in cases of missing data. This is particularly important for estimating a drug candidate’s POS<inline-formula><tex-math id="M12">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,{\rm APP}}$\end{document}</tex-math></inline-formula>, which is typically estimated by multiplying the empirical POS of Phase 1 (safety), 2 (efficacy for a given indication), and 3 (efficacy for larger populations and against alternatives) trials. If, for example, Phase 2 data are missing for certain approved drugs, the estimated POS<inline-formula><tex-math id="M13">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,{\rm APP}}$\end{document}</tex-math></inline-formula> would be biased downward. Here, we take a different approach to estimating POSs.</p><p>Consider an idealized process in which every drug development program passes through Phase 1, 2, and 3 trials, in this order. This is plausible, since each of these stages involves distinct predefined tests, all of which are required by regulators in any new drug application (NDA). If we observe data for Phases 1 and 3 but not Phase 2 for a given drug-indication pair, our idealized process implies that there was at least one Phase 2 trial that occurred, but is missing from our data set. Accordingly, we impute the successful completion of Phase 2 in these cases. There exist some cases where Phase 2 trials are skipped, as with the recent example of Aducanumab (BIIB037), Biogen’s Alzheimer’s candidate, as reported by <xref rid="B7" ref-type="bibr">Root (2014)</xref>. Since skipping Phase 2 trials is motivated by compelling Phase 1 data, imputing the successful completion of Phase 2 trials in these cases to trace drug development paths may not be a bad approximation. In addition, we make the standard assumption that Phase 1/2 and Phase 2/3 trials are to be considered as Phase 2 and Phase 3, respectively.</p><p>These assumptions allow us to more accurately reconstruct ‘drug development paths’ for individual drug-indication pairs, which in turn yield more accurate POS estimates. Let <inline-formula><tex-math id="M14">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$n^j$\end{document}</tex-math></inline-formula> be the number of drug development paths with observed Phase <inline-formula><tex-math id="M15">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$j$\end{document}</tex-math></inline-formula> trials, and <inline-formula><tex-math id="M16">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$n^j_s$\end{document}</tex-math></inline-formula> be the number of drug development paths where we observe phase transitions of state <inline-formula><tex-math id="M17">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$s$\end{document}</tex-math></inline-formula> of Phase <inline-formula><tex-math id="M18">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$j$\end{document}</tex-math></inline-formula> (defined below).</p><p>
+<disp-formula id="kxx069UM1"><tex-math id="M19">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}
+\begin{equation*}
+s = \begin{cases}
+ip, &amp; \mbox{if all the trials are in progress}\\
+t, &amp; \mbox{if the program failed to proceed to phase } i+1 \mbox{ (i.e., terminated)} \\
+m, &amp; \mbox{if the phase transition can be inferred to be missing} \\
+\end{cases}
+\end{equation*}
+\end{document}</tex-math></disp-formula>
+</p><p>Equation <xref ref-type="disp-formula" rid="kxx069M3-1">3.1</xref> is the conservation law for drug development paths in Phase <inline-formula><tex-math id="M20">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$j+1$\end{document}</tex-math></inline-formula>.</p><p>
+<disp-formula id="kxx069M3-1"><label>(3.1)</label><tex-math id="M21">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}\begin{equation*}\label{eqn1} n^{j+1}=n^j + n_{m}^{j} - n_{ip}^{j} - n_{t}^{j} \qquad \forall j=1,2,3 \end{equation*}\end{document}</tex-math></disp-formula>
+</p><p>The POS from any one state to the next, <inline-formula><tex-math id="M22">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}${\rm POS}_{j,j+1}$\end{document}</tex-math></inline-formula>, is thus the ratio of the number of drug development projects in Phase <inline-formula><tex-math id="M23">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$j+1$\end{document}</tex-math></inline-formula>, both observed and non-observed, to the number of drug development projects in Phase <inline-formula><tex-math id="M24">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$j$\end{document}</tex-math></inline-formula>, both observed and non-observed:
+<disp-formula id="kxx069M3-2"><label>(3.2)</label><tex-math id="M25">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}\begin{equation*}\label{eqn2} {\rm POS}_{j,j+1}\text{(Path-by-Path)}=\frac{n^{j+1}}{{n^j} + n_{m}^{j} - n_{ip}^j} \end{equation*}\end{document}</tex-math></disp-formula></p><p>Given our model, we can now compute <inline-formula><tex-math id="M26">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}${\rm POS_{1,APP}}$\end{document}</tex-math></inline-formula> by finding the proportion of development paths that made it from Phase 1 to Approval:
+<disp-formula id="kxx069M3-3"><label>(3.3)</label><tex-math id="M27">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}\begin{equation*}\label{eqn3} {\rm {POS}_{1,APP}}\text{(Path-by-Path)}=\frac{n_{{}}^{\rm Approval}}{n_{{}}^{1}+n_{m}^{1}-n_{ip}^{1}-n_{ip}^{2}-n_{ip}^{3}} \end{equation*}\end{document}</tex-math></disp-formula></p><p>We term this the ‘path-by-path’ approach. In contrast, extant papers define the phase transition probability as the ratio of observed phase transitions to the number of observed drug development programs in Phase <inline-formula><tex-math id="M28">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i$\end{document}</tex-math></inline-formula> and multiply the individual phase probabilities to estimate the overall POS. We term this the ‘phase-by-phase’ approach, which we shall differentiate from the path-by-path computation by a superscript <inline-formula><tex-math id="M29">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$p$\end{document}</tex-math></inline-formula> as follows:
+<disp-formula id="kxx069M3-4"><label>(3.4)</label><tex-math id="M30">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}\begin{align*}\label{eqn4} {\rm POS}_{j,j+1}^p &amp; =\frac{n^{j+1} - n_m^j} {n^j - n_{ip}^j}\\ \end{align*}\end{document}</tex-math></disp-formula><disp-formula id="kxx069M3-5"><label>(3.5)</label><tex-math id="M31">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}\begin{align*}\label{eqn5} {\rm POS}_{\rm 1,APP}^{p} &amp; =\prod\limits_{j\in \{1,2,3\}}{{\rm POS}_{j,j+1}^{p}} \end{align*}\end{document}</tex-math></disp-formula></p><p>Implicit in the path-by-path computation method is the assumption that we have relatively complete information about the trials involved in drug development programs. This is true of our data set, as we are analyzing relatively recent years where trial pre-registration is a prerequisite for publication in major medical journals and use of the studies as supporting evidence for drug applications.</p><p>However, this assumption breaks down when we look at short windows of duration, for example, in a rolling window analysis to estimate the change in the POS over time. In such cases, we default back to the ‘phase-by-phase’ estimation to get an insight into the trend. This is done by considering only those drug development programs with phases that ended between <inline-formula><tex-math id="M32">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$t_1$\end{document}</tex-math></inline-formula> and <inline-formula><tex-math id="M33">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$t_2$\end{document}</tex-math></inline-formula> in the computation of the POS.</p><p>
+<disp-formula id="kxx069M3-6"><label>(3.6)</label><tex-math id="M34">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}\begin{align*}\label{eqn6} {\rm POS}_{j,j+1}^{p} (t_1,t_2) &amp; = \frac{n^{j+1}(t_1, t_2)-n_m^j(t_1, t_2)}{n^j(t_1, t_2) - n_{ip}^{j}(t_1, t_2)}\\ \end{align*}\end{document}</tex-math></disp-formula>
+<disp-formula id="kxx069M3-7"><label>(3.7)</label><tex-math id="M35">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}\begin{align*}\label{eqn7} {\rm POS}_{\rm 1,APP}^{p}(t_1, t_2) &amp; = \prod\limits_{j\in \{1,2,3\}}{{\rm POS}_{j,j+1}^{p}}(t_1, t_2) \end{align*}\end{document}</tex-math></disp-formula>
+</p><p>We further note that if no phase transitions are missing, the path-by-path and phase-by-phase methods should produce the same results, but the former will be more representative of actual approval rates if phase transitions are missing. We elaborate on this in Section A2 of the <xref ref-type="supplementary-material" rid="sup1">supplementary material</xref> available at <italic toggle="yes">Biostatistics</italic> online.</p><p>Given our development-path framework, we can compute the POS using an algorithm that recursively considers all possible drug-indication pairs and determines the maximum observed phase. Reaching Phase <inline-formula><tex-math id="M36">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i$\end{document}</tex-math></inline-formula> would imply that all lower phases were completed. To determine if a drug development program has been terminated in the last observed phase or is still ongoing, we use a simple heuristic: if the time elapsed between the end date of the most recent Phase <inline-formula><tex-math id="M37">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i$\end{document}</tex-math></inline-formula> and the end of our sample exceeds a certain threshold <inline-formula><tex-math id="M38">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$t_i$\end{document}</tex-math></inline-formula>, we conclude that the trial has terminated. Based on practical considerations, we set <inline-formula><tex-math id="M39">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$t_i$\end{document}</tex-math></inline-formula> to be 360, 540, and 900 days for Phases 1, 2, and 3, respectively. For example, we assume that it takes approximately 6 months to prepare documents for an NDA filing after a Phase 3 trial has been completed. Since the FDA has a 6-month period to decide if it wishes to follow-up on a filing, and an additional 18 months to deliver a verdict, this places the overall time between Phase 3 and Approval to about 30 months, hence we set <inline-formula><tex-math id="M40">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$t_3 = 900$\end{document}</tex-math></inline-formula> days. A pseudo-code for the algorithm is given in Figure S5 in Section A3 of the <xref ref-type="supplementary-material" rid="sup1">supplementary material</xref> available at <italic toggle="yes">Biostatistics</italic> online.</p><p>In summary, our algorithm allows us to impute missing trial data, and by counting the number of phase transitions, we can estimate the phase and overall POS.</p></sec><sec id="SEC4"><title>4. Results</title><sec id="SEC4.1"><title>4.1. POS for all drugs and indications</title><p>
+<xref rid="T1" ref-type="table">Table 1</xref> contains our estimates of the aggregate POS for each clinical phase across all indications. Corresponding estimates from the prior literature are also included for comparison. We find that 13.8% of all drug development programs eventually lead to approval, which is higher than the 10.4% reported by <xref rid="B4" ref-type="bibr">Hay <italic toggle="yes">and others</italic> (2014)</xref> and the 9.6% reported by <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref>. The overall POS presented in this study, <xref rid="B4" ref-type="bibr">Hay <italic toggle="yes">and others</italic> (2014)</xref>, and <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref> are much higher than the 1% to 3% that is colloquially seen as it is conditioned on the drug development program entering Phase 1. Our phase-specific POS estimates are higher in all phases. The largest increase is seen in POS<inline-formula><tex-math id="M41">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{2,3}$\end{document}</tex-math></inline-formula>, where we obtained a value of 58.3% compared to 32.4% in <xref rid="B4" ref-type="bibr">Hay <italic toggle="yes">and others</italic> (2014)</xref> and 30.7% in <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref>. These differences may be due to our method of imputing missing clinical trials.</p><p>
+<table-wrap id="T1" orientation="portrait" position="float"><label>Table 1.</label><caption><p>
+<italic toggle="yes">Comparison of the results of our article with previous publications using data from January 1, 2000, to October 31, 2015. We computed this using the algorithm shown in Fig. S5 in the <xref ref-type="supplementary-material" rid="sup1">Supplementary Material</xref>, which traces drug development programs and calculates the proportion of programs that advance from one phase to another</italic> </p></caption><table frame="hsides" rules="groups"><thead align="left"><tr><th align="left" rowspan="1" colspan="1"> </th><th align="center" colspan="4" rowspan="1">This study—all indications (industry)</th><th align="center" colspan="2" rowspan="1">This study— lead indications (industry)</th><th align="center" colspan="2" rowspan="1">
+<xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref> —all indications</th><th align="center" colspan="2" rowspan="1">
+<xref rid="B4" ref-type="bibr">Hay <italic toggle="yes">and others</italic> (2014)</xref> —all indications</th><th align="center" colspan="2" rowspan="1">
+<xref rid="B4" ref-type="bibr">Hay <italic toggle="yes">and others</italic> (2014)</xref> —lead indications</th><th align="center" colspan="2" rowspan="1">
+<xref rid="B3" ref-type="bibr">DiMasi <italic toggle="yes">and others</italic> (2010)</xref> —lead indications</th></tr><tr><th align="left" rowspan="2" colspan="1">Method</th><th align="center" colspan="2" rowspan="1">Path-by-Path</th><th align="center" colspan="2" rowspan="1">Phase-by-Phase</th><th align="center" colspan="2" rowspan="1">Path-by-Path</th><th align="center" colspan="2" rowspan="1">Phase-by-Phase</th><th align="center" colspan="2" rowspan="1">Phase-by-Phase</th><th align="center" colspan="2" rowspan="1">Phase-by-Phase</th><th align="center" colspan="2" rowspan="1">Phase-by-Phase</th></tr><tr><th align="left" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M42">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,i+1}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M43">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,\text{APP}}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M44">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,i+1}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M45">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,\text{APP}}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M46">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,i+1}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M47">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,\text{APP}}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M48">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,i+1}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M49">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,\text{APP}}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M50">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,i+1}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M51">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,\text{APP}}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M52">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,i+1}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M53">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,\text{APP}}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M54">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,i+1}$\end{document}</tex-math></inline-formula></th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M55">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{i,\text{APP}}$\end{document}</tex-math></inline-formula></th></tr></thead><tbody><tr><td align="left" rowspan="1" colspan="1">Phase 1 to 2</td><td align="center" rowspan="1" colspan="1">66.4%</td><td align="center" rowspan="1" colspan="1">13.8%</td><td align="center" rowspan="1" colspan="1">38.8%</td><td align="center" rowspan="1" colspan="1">6.9%</td><td align="center" rowspan="1" colspan="1">75.8%</td><td align="center" rowspan="1" colspan="1">21.6%</td><td align="center" rowspan="1" colspan="1">63.2%</td><td align="center" rowspan="1" colspan="1">9.6%</td><td align="center" rowspan="1" colspan="1">64.5%</td><td align="center" rowspan="1" colspan="1">10.4%</td><td align="center" rowspan="1" colspan="1">66.5%</td><td align="center" rowspan="1" colspan="1">15.3%</td><td align="center" rowspan="1" colspan="1">71.0%</td><td align="center" rowspan="1" colspan="1">19.0%</td></tr><tr><td align="left" rowspan="1" colspan="1">Phase 2 to 3</td><td align="center" rowspan="1" colspan="1">58.3%</td><td align="center" rowspan="1" colspan="1">35.1%</td><td align="center" rowspan="1" colspan="1">38.2%</td><td align="center" rowspan="1" colspan="1">11.2%</td><td align="center" rowspan="1" colspan="1">55.9%</td><td align="center" rowspan="1" colspan="1">26.4%</td><td align="center" rowspan="1" colspan="1">30.7%</td><td align="center" rowspan="1" colspan="1">15.2%</td><td align="center" rowspan="1" colspan="1">32.4%</td><td align="center" rowspan="1" colspan="1">16.2%</td><td align="center" rowspan="1" colspan="1">39.5%</td><td align="center" rowspan="1" colspan="1">23.1%</td><td align="center" rowspan="1" colspan="1">45.0%</td><td align="center" rowspan="1" colspan="1">26.8%</td></tr><tr><td align="left" rowspan="1" colspan="1">Phase 3 to APP</td><td align="center" rowspan="1" colspan="1">59.0%</td><td align="center" rowspan="1" colspan="1">59.0%</td><td align="center" rowspan="1" colspan="1">59.0%</td><td align="center" rowspan="1" colspan="1">59.0%</td><td align="center" rowspan="1" colspan="1">70.0%</td><td align="center" rowspan="1" colspan="1">70.0%</td><td align="center" rowspan="1" colspan="1">49.6%</td><td align="center" rowspan="1" colspan="1">49.6%</td><td align="center" rowspan="1" colspan="1">50.0%</td><td align="center" rowspan="1" colspan="1">50.0%</td><td align="center" rowspan="1" colspan="1">58.4%</td><td align="center" rowspan="1" colspan="1">58.4%</td><td align="center" rowspan="1" colspan="1">60.0%</td><td align="center" rowspan="1" colspan="1">59.5%</td></tr><tr><td align="left" rowspan="1" colspan="1">Phase 1 to APP</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">13.8%</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">6.9%</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">21.6%</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">9.6%</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">10.4%</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">15.3%</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">19.0%</td></tr><tr><td align="left" rowspan="1" colspan="1">Number of drugs</td><td align="center" colspan="6" rowspan="1">15 102</td><td align="center" colspan="2" rowspan="1">Unknown</td><td align="center" colspan="2" rowspan="1">5820</td><td align="center" colspan="2" rowspan="1">4736</td><td align="center" colspan="2" rowspan="1">1316</td></tr><tr><td align="left" rowspan="1" colspan="1">Years of source data (time-span)</td><td align="center" colspan="6" rowspan="1">2000–2015 (16 years)</td><td align="center" colspan="2" rowspan="1">2006–2015 (10 years)</td><td align="center" colspan="4" rowspan="1">2003–2011 (9 years)</td><td align="center" colspan="2" rowspan="1">1993–2009 (17 years)</td></tr><tr><td align="left" rowspan="1" colspan="1">Number of companies</td><td align="center" colspan="6" rowspan="1">5764</td><td align="center" colspan="2" rowspan="1">1103</td><td align="center" colspan="4" rowspan="1">835</td><td align="center" colspan="2" rowspan="1">50</td></tr></tbody></table></table-wrap>
+</p><p>
+<xref rid="T2" ref-type="table">Table 2</xref> contains phase and overall POS estimates by therapeutic group. The overall POS (POS<inline-formula><tex-math id="M56">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,\rm APP}$\end{document}</tex-math></inline-formula>) ranges from a minimum of 3.4% for oncology to a maximum of 33.4% for vaccines (infectious disease). The overall POS for oncology drug development programs is about two-thirds the previously reported estimates of 5.1% in <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref> and 6.7% in <xref rid="B4" ref-type="bibr">Hay <italic toggle="yes">and others</italic> (2014)</xref>.</p><p>
+<table-wrap id="T2" orientation="portrait" position="float"><label>Table 2.</label><caption><p>
+<italic toggle="yes">The POS by therapeutic group, using data from January 1, 2000, to October 31, 2015. We computed this using the path-by-path method. SE denotes the standard error</italic> </p></caption><table frame="hsides" rules="groups"><thead align="left"><tr><th align="center" colspan="9" rowspan="1">
+<bold>All indications (industry)</bold>
+</th></tr><tr><th align="left" rowspan="1" colspan="1"> </th><th align="center" colspan="2" rowspan="1">
+<bold>Phase 1 to Phase 2</bold>
+</th><th align="center" colspan="3" rowspan="1">
+<bold>Phase 2 to Phase 3</bold>
+</th><th align="center" colspan="2" rowspan="1">
+<bold>Phase 3 to Approval</bold>
+</th><th align="center" rowspan="1" colspan="1">
+<bold>Overall</bold>
+</th></tr><tr><th align="left" rowspan="1" colspan="1"> </th><th align="center" rowspan="1" colspan="1"> </th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M57">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,2}$\end{document}</tex-math></inline-formula>, %</th><th align="center" rowspan="1" colspan="1"> </th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M58">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{2,3}$\end{document}</tex-math></inline-formula>, %</th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M59">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{2,\text{APP}}$\end{document}</tex-math></inline-formula>, %</th><th align="center" rowspan="1" colspan="1"> </th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M60">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{3,\text{APP}}$\end{document}</tex-math></inline-formula>, %</th><th align="center" rowspan="1" colspan="1">POS, %</th></tr><tr><th align="left" rowspan="1" colspan="1">
+<bold>Therapeutic group</bold>
+</th><th align="center" rowspan="1" colspan="1">Total paths</th><th align="center" rowspan="1" colspan="1">(SE, %)</th><th align="center" rowspan="1" colspan="1">Total paths</th><th align="center" rowspan="1" colspan="1">(SE, %)</th><th align="center" rowspan="1" colspan="1">(SE, %)</th><th align="center" rowspan="1" colspan="1">Total paths</th><th align="center" rowspan="1" colspan="1">(SE, %)</th><th align="center" rowspan="1" colspan="1">(SE, %)</th></tr></thead><tbody><tr><td align="left" rowspan="1" colspan="1">Oncology</td><td align="center" rowspan="1" colspan="1">17 368</td><td align="center" rowspan="1" colspan="1">57.6</td><td align="center" rowspan="1" colspan="1">6533</td><td align="center" rowspan="1" colspan="1">32.7</td><td align="center" rowspan="1" colspan="1">6.7</td><td align="center" rowspan="1" colspan="1">1236</td><td align="center" rowspan="1" colspan="1">35.5</td><td align="center" rowspan="1" colspan="1">3.4</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.4)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.6)</td><td align="center" rowspan="1" colspan="1">(0.3)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1">(0.2)</td></tr><tr><td align="left" rowspan="1" colspan="1">Metabolic/</td><td align="center" rowspan="1" colspan="1">3589</td><td align="center" rowspan="1" colspan="1">76.2</td><td align="center" rowspan="1" colspan="1">2357</td><td align="center" rowspan="1" colspan="1">59.7</td><td align="center" rowspan="1" colspan="1">24.1</td><td align="center" rowspan="1" colspan="1">1101</td><td align="center" rowspan="1" colspan="1">51.6</td><td align="center" rowspan="1" colspan="1">19.6</td></tr><tr><td align="left" rowspan="1" colspan="1">Endocrinology</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.7)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.0)</td><td align="center" rowspan="1" colspan="1">(0.9)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">(0.7)</td></tr><tr><td align="left" rowspan="1" colspan="1">Cardiovascular</td><td align="center" rowspan="1" colspan="1">2810</td><td align="center" rowspan="1" colspan="1">73.3</td><td align="center" rowspan="1" colspan="1">1858</td><td align="center" rowspan="1" colspan="1">65.7</td><td align="center" rowspan="1" colspan="1">32.3</td><td align="center" rowspan="1" colspan="1">964</td><td align="center" rowspan="1" colspan="1">62.2</td><td align="center" rowspan="1" colspan="1">25.5</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.8)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.1)</td><td align="center" rowspan="1" colspan="1">(1.1)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.6)</td><td align="center" rowspan="1" colspan="1">(0.9)</td></tr><tr><td align="left" rowspan="1" colspan="1">CNS</td><td align="center" rowspan="1" colspan="1">4924</td><td align="center" rowspan="1" colspan="1">73.2</td><td align="center" rowspan="1" colspan="1">3037</td><td align="center" rowspan="1" colspan="1">51.9</td><td align="center" rowspan="1" colspan="1">19.5</td><td align="center" rowspan="1" colspan="1">1156</td><td align="center" rowspan="1" colspan="1">51.1</td><td align="center" rowspan="1" colspan="1">15.0</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.6)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.9)</td><td align="center" rowspan="1" colspan="1">(0.7)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">(0.6)</td></tr><tr><td align="left" rowspan="1" colspan="1">Autoimmune/</td><td align="center" rowspan="1" colspan="1">5086</td><td align="center" rowspan="1" colspan="1">69.8</td><td align="center" rowspan="1" colspan="1">2910</td><td align="center" rowspan="1" colspan="1">45.7</td><td align="center" rowspan="1" colspan="1">21.2</td><td align="center" rowspan="1" colspan="1">969</td><td align="center" rowspan="1" colspan="1">63.7</td><td align="center" rowspan="1" colspan="1">15.1</td></tr><tr><td align="left" rowspan="1" colspan="1">Inflammation</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.6)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.9)</td><td align="center" rowspan="1" colspan="1">(0.8)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">(0.6)</td></tr><tr><td align="left" rowspan="1" colspan="1">Genitourinary</td><td align="center" rowspan="1" colspan="1">757</td><td align="center" rowspan="1" colspan="1">68.7</td><td align="center" rowspan="1" colspan="1">475</td><td align="center" rowspan="1" colspan="1">57.1</td><td align="center" rowspan="1" colspan="1">29.7</td><td align="center" rowspan="1" colspan="1">212</td><td align="center" rowspan="1" colspan="1">66.5</td><td align="center" rowspan="1" colspan="1">21.6</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.7)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.3)</td><td align="center" rowspan="1" colspan="1">(2.1)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(3.2)</td><td align="center" rowspan="1" colspan="1">(1.6)</td></tr><tr><td align="left" rowspan="1" colspan="1">Infectious disease</td><td align="center" rowspan="1" colspan="1">3963</td><td align="center" rowspan="1" colspan="1">70.1</td><td align="center" rowspan="1" colspan="1">2314</td><td align="center" rowspan="1" colspan="1">58.3</td><td align="center" rowspan="1" colspan="1">35.1</td><td align="center" rowspan="1" colspan="1">1078</td><td align="center" rowspan="1" colspan="1">75.3</td><td align="center" rowspan="1" colspan="1">25.2</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.7)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.0)</td><td align="center" rowspan="1" colspan="1">(1.0)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.3)</td><td align="center" rowspan="1" colspan="1">(0.8)</td></tr><tr><td align="left" rowspan="1" colspan="1">Ophthalmology</td><td align="center" rowspan="1" colspan="1">674</td><td align="center" rowspan="1" colspan="1">87.1</td><td align="center" rowspan="1" colspan="1">461</td><td align="center" rowspan="1" colspan="1">60.7</td><td align="center" rowspan="1" colspan="1">33.6</td><td align="center" rowspan="1" colspan="1">207</td><td align="center" rowspan="1" colspan="1">74.9</td><td align="center" rowspan="1" colspan="1">32.6</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.3)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.3)</td><td align="center" rowspan="1" colspan="1">(2.2)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(3.0)</td><td align="center" rowspan="1" colspan="1">(2.2)</td></tr><tr><td align="left" rowspan="1" colspan="1">Vaccines</td><td align="center" rowspan="1" colspan="1">1869</td><td align="center" rowspan="1" colspan="1">76.8</td><td align="center" rowspan="1" colspan="1">1235</td><td align="center" rowspan="1" colspan="1">58.2</td><td align="center" rowspan="1" colspan="1">42.1</td><td align="center" rowspan="1" colspan="1">609</td><td align="center" rowspan="1" colspan="1">85.4</td><td align="center" rowspan="1" colspan="1">33.4</td></tr><tr><td align="left" rowspan="1" colspan="1">(Infectious Disease)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.0)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1">(1.2)</td></tr><tr><td align="left" rowspan="1" colspan="1">Overall</td><td align="center" rowspan="1" colspan="1">41 040</td><td align="center" rowspan="1" colspan="1">66.4</td><td align="center" rowspan="1" colspan="1">21 180</td><td align="center" rowspan="1" colspan="1">58.3</td><td align="center" rowspan="1" colspan="1">35.1</td><td align="center" rowspan="1" colspan="1">7532</td><td align="center" rowspan="1" colspan="1">59.0</td><td align="center" rowspan="1" colspan="1">13.8</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.2)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.3)</td><td align="center" rowspan="1" colspan="1">(2.2)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.6)</td><td align="center" rowspan="1" colspan="1">(0.2)</td></tr><tr><td align="left" rowspan="1" colspan="1">All without</td><td align="center" rowspan="1" colspan="1">23 672</td><td align="center" rowspan="1" colspan="1">73.0</td><td align="center" rowspan="1" colspan="1">14 647</td><td align="center" rowspan="1" colspan="1">27.3</td><td align="center" rowspan="1" colspan="1">27.3</td><td align="center" rowspan="1" colspan="1">6296</td><td align="center" rowspan="1" colspan="1">63.6</td><td align="center" rowspan="1" colspan="1">20.9</td></tr><tr><td align="left" rowspan="1" colspan="1">oncology</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.3)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.4)</td><td align="center" rowspan="1" colspan="1">(0.4)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.6)</td><td align="center" rowspan="1" colspan="1">(0.3)</td></tr><tr><td align="center" colspan="9" rowspan="1">
+<bold>Lead indications (Industry)</bold>
+</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" colspan="2" rowspan="1">
+<bold>Phase 1 to Phase 2</bold>
+</td><td align="center" colspan="3" rowspan="1">
+<bold>Phase 2 to Phase 3</bold>
+</td><td align="center" colspan="2" rowspan="1">
+<bold>Phase 3 to Approval</bold>
+</td><td align="center" rowspan="1" colspan="1">
+<bold>Overall</bold>
+</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M61">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,2}$\end{document}</tex-math></inline-formula>, %</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M62">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{2,3}$\end{document}</tex-math></inline-formula>, %</td><td align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M63">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{2,\text{APP}}$\end{document}</tex-math></inline-formula>, %</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M64">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{3,\text{APP}}$\end{document}</tex-math></inline-formula>, %</td><td align="center" rowspan="1" colspan="1">POS, %</td></tr><tr><td align="left" rowspan="1" colspan="1">
+<bold>Therapeutic group</bold>
+</td><td align="center" rowspan="1" colspan="1">Total paths</td><td align="center" rowspan="1" colspan="1">(SE, %)</td><td align="center" rowspan="1" colspan="1">Total paths</td><td align="center" rowspan="1" colspan="1">(SE, %)</td><td align="center" rowspan="1" colspan="1">(SE, %)</td><td align="center" rowspan="1" colspan="1">Total paths</td><td align="center" rowspan="1" colspan="1">(SE, %)</td><td align="center" rowspan="1" colspan="1">(SE, %)</td></tr><tr><td align="left" rowspan="1" colspan="1">Oncology</td><td align="center" rowspan="1" colspan="1">3107</td><td align="center" rowspan="1" colspan="1">78.7</td><td align="center" rowspan="1" colspan="1">1601</td><td align="center" rowspan="1" colspan="1">53.9</td><td align="center" rowspan="1" colspan="1">13.1</td><td align="center" rowspan="1" colspan="1">431</td><td align="center" rowspan="1" colspan="1">48.5</td><td align="center" rowspan="1" colspan="1">11.4</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.7)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.2)</td><td align="center" rowspan="1" colspan="1">(0.8)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.4)</td><td align="center" rowspan="1" colspan="1">(0.7)</td></tr><tr><td align="left" rowspan="1" colspan="1">Metabolic/</td><td align="center" rowspan="1" colspan="1">2012</td><td align="center" rowspan="1" colspan="1">75.2</td><td align="center" rowspan="1" colspan="1">1273</td><td align="center" rowspan="1" colspan="1">57.0</td><td align="center" rowspan="1" colspan="1">26.4</td><td align="center" rowspan="1" colspan="1">535</td><td align="center" rowspan="1" colspan="1">62.8</td><td align="center" rowspan="1" colspan="1">21.3</td></tr><tr><td align="left" rowspan="1" colspan="1">Endocrinology</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.0)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1">(1.2)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.1)</td><td align="center" rowspan="1" colspan="1">(1.0)</td></tr><tr><td align="left" rowspan="1" colspan="1">Cardiovascular</td><td align="center" rowspan="1" colspan="1">1599</td><td align="center" rowspan="1" colspan="1">71.1</td><td align="center" rowspan="1" colspan="1">1002</td><td align="center" rowspan="1" colspan="1">64.9</td><td align="center" rowspan="1" colspan="1">34.1</td><td align="center" rowspan="1" colspan="1">473</td><td align="center" rowspan="1" colspan="1">72.3</td><td align="center" rowspan="1" colspan="1">26.6</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.1)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.1)</td><td align="center" rowspan="1" colspan="1">(1.2)</td></tr><tr><td align="left" rowspan="1" colspan="1">CNS</td><td align="center" rowspan="1" colspan="1">2777</td><td align="center" rowspan="1" colspan="1">75.0</td><td align="center" rowspan="1" colspan="1">1695</td><td align="center" rowspan="1" colspan="1">54.5</td><td align="center" rowspan="1" colspan="1">24.1</td><td align="center" rowspan="1" colspan="1">648</td><td align="center" rowspan="1" colspan="1">63.0</td><td align="center" rowspan="1" colspan="1">19.3</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.8)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.2)</td><td align="center" rowspan="1" colspan="1">(1.0)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.9)</td><td align="center" rowspan="1" colspan="1">(0.9)</td></tr><tr><td align="left" rowspan="1" colspan="1">Autoimmune/</td><td align="center" rowspan="1" colspan="1">2900</td><td align="center" rowspan="1" colspan="1">78.9</td><td align="center" rowspan="1" colspan="1">1862</td><td align="center" rowspan="1" colspan="1">48.7</td><td align="center" rowspan="1" colspan="1">24.3</td><td align="center" rowspan="1" colspan="1">659</td><td align="center" rowspan="1" colspan="1">68.6</td><td align="center" rowspan="1" colspan="1">20.3</td></tr><tr><td align="left" rowspan="1" colspan="1">Inflammation</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.8)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.2)</td><td align="center" rowspan="1" colspan="1">(1.0)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.8)</td><td align="center" rowspan="1" colspan="1">(0.9)</td></tr><tr><td align="left" rowspan="1" colspan="1">Genitourinary</td><td align="center" rowspan="1" colspan="1">568</td><td align="center" rowspan="1" colspan="1">73.4</td><td align="center" rowspan="1" colspan="1">382</td><td align="center" rowspan="1" colspan="1">59.2</td><td align="center" rowspan="1" colspan="1">31.9</td><td align="center" rowspan="1" colspan="1">176</td><td align="center" rowspan="1" colspan="1">69.3</td><td align="center" rowspan="1" colspan="1">25.3</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.9)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.5)</td><td align="center" rowspan="1" colspan="1">(2.4)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(3.5)</td><td align="center" rowspan="1" colspan="1">(2.0)</td></tr><tr><td align="left" rowspan="1" colspan="1">Infectious Disease</td><td align="center" rowspan="1" colspan="1">2186</td><td align="center" rowspan="1" colspan="1">74.6</td><td align="center" rowspan="1" colspan="1">1326</td><td align="center" rowspan="1" colspan="1">58.0</td><td align="center" rowspan="1" colspan="1">34.3</td><td align="center" rowspan="1" colspan="1">594</td><td align="center" rowspan="1" colspan="1">76.6</td><td align="center" rowspan="1" colspan="1">26.7</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.9)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1">(1.3)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.7)</td><td align="center" rowspan="1" colspan="1">(1.1)</td></tr><tr><td align="left" rowspan="1" colspan="1">Ophthalmology</td><td align="center" rowspan="1" colspan="1">437</td><td align="center" rowspan="1" colspan="1">89.0</td><td align="center" rowspan="1" colspan="1">302</td><td align="center" rowspan="1" colspan="1">57.6</td><td align="center" rowspan="1" colspan="1">30.5</td><td align="center" rowspan="1" colspan="1">124</td><td align="center" rowspan="1" colspan="1">74.2</td><td align="center" rowspan="1" colspan="1">30.7</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.8)</td><td align="center" rowspan="1" colspan="1">(2.6)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(3.9)</td><td align="center" rowspan="1" colspan="1">(2.7)</td></tr><tr><td align="left" rowspan="1" colspan="1">Vaccines</td><td align="center" rowspan="1" colspan="1">881</td><td align="center" rowspan="1" colspan="1">75.8</td><td align="center" rowspan="1" colspan="1">567</td><td align="center" rowspan="1" colspan="1">57.1</td><td align="center" rowspan="1" colspan="1">40.4</td><td align="center" rowspan="1" colspan="1">269</td><td align="center" rowspan="1" colspan="1">85.1</td><td align="center" rowspan="1" colspan="1">31.6</td></tr><tr><td align="left" rowspan="1" colspan="1">(Infectious Disease)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.1)</td><td align="center" rowspan="1" colspan="1">(2.1)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.2)</td><td align="center" rowspan="1" colspan="1">(1.7)</td></tr><tr><td align="left" rowspan="1" colspan="1">Overall</td><td align="center" rowspan="1" colspan="1">16 467</td><td align="center" rowspan="1" colspan="1">75.8</td><td align="center" rowspan="1" colspan="1">10 010</td><td align="center" rowspan="1" colspan="1">55.9</td><td align="center" rowspan="1" colspan="1">26.4</td><td align="center" rowspan="1" colspan="1">3909</td><td align="center" rowspan="1" colspan="1">67.7</td><td align="center" rowspan="1" colspan="1">21.6</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.3)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.5)</td><td align="center" rowspan="1" colspan="1">(0.4)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.7)</td><td align="center" rowspan="1" colspan="1">(0.4)</td></tr><tr><td align="left" rowspan="1" colspan="1">All without</td><td align="center" rowspan="1" colspan="1">13 360</td><td align="center" rowspan="1" colspan="1">75.8</td><td align="center" rowspan="1" colspan="1">8409</td><td align="center" rowspan="1" colspan="1">29.0</td><td align="center" rowspan="1" colspan="1">29.0</td><td align="center" rowspan="1" colspan="1">3478</td><td align="center" rowspan="1" colspan="1">70.0</td><td align="center" rowspan="1" colspan="1">23.4</td></tr><tr><td align="left" rowspan="1" colspan="1">oncology</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.4)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.5)</td><td align="center" rowspan="1" colspan="1">(0.5)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.8)</td><td align="center" rowspan="1" colspan="1">(0.4)</td></tr></tbody></table></table-wrap>
+</p><p>A significantly different pattern emerges when we consider the phase POS for lead indications. The overall POS (POS<inline-formula><tex-math id="M65">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,\rm APP}$\end{document}</tex-math></inline-formula>) increases when considering only lead indications, which is in line with the findings by <xref rid="B4" ref-type="bibr">Hay <italic toggle="yes">and others</italic> (2014)</xref>. However, while we find an increase in the POS for Phase 1 (POS<inline-formula><tex-math id="M66">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,2}$\end{document}</tex-math></inline-formula>) and Phase 3 (POS<inline-formula><tex-math id="M67">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{3,{\rm APP}}$\end{document}</tex-math></inline-formula>), we find a decrease in the POS for Phase 2 (POS<inline-formula><tex-math id="M68">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{2,3}$\end{document}</tex-math></inline-formula>) when looking only at lead indications. The POS for lead indications may be lower than the POS for all indications if a company initiates clinical trials for many indications, and most of them move on to the next phase. Conversely, the POS for lead indications may be higher if many of the initiated clinical trials for the same drug fail. The practice of initiating clinical trials for multiple indications using the same drug is prevalent in the industry, as documented in Table S2 in Section A5 of the <xref ref-type="supplementary-material" rid="sup1">supplementary material</xref> available at <italic toggle="yes">Biostatistics</italic> online. The relative performance of the various therapeutic groups remains the same when considering only lead indications, with oncology remaining the lowest performing group at 11.4% for POS<inline-formula><tex-math id="M69">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,\rm APP}$\end{document}</tex-math></inline-formula>. Finally, the overall POS for individual therapeutic groups when considering only lead indications shows mixed directions in comparison to the respective overall POS specific to the indication.</p></sec><sec id="SEC4.2"><title>4.2. POS of trials with biomarkers</title><p>As the use of biomarkers to select patients, enhance safety, and serve as surrogate clinical endpoints has become more common, it has been hypothesized that trials using biomarkers are more likely to succeed. We test this hypothesis by comparing the POS of drugs with and without biomarkers.</p><p>We perform two separate analyses. In the first, we investigate the use of biomarkers only for patient selection, as did <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref>. In the second, we expand the definition of a biomarker trial to include those trials with the objective of evaluating or identifying the use of any novel biomarkers as indicators of therapeutic efficacy or toxicity, in addition to those that use biomarkers for patient selection.</p><p>In our database, only 7.1% of all drug development paths that use biomarkers use them in all stages of development. As such, we adopt the phase-by-phase approach instead of using the path-by-path approach. This is done by modifying Algorithm 1 (see Figure S5 of <xref ref-type="supplementary-material" rid="sup1">supplementary material</xref> available at <italic toggle="yes">Biostatistics</italic> online) to increment counts only if there exists a biomarker trial in that phase. Furthermore, as 92.3% of the trials using biomarkers in our database are observed only on or after January 1, 2005, we do not include trials before this date to ensure a fair comparison of the POS between trials that do and do not use biomarkers.</p><p>
+<xref rid="T3" ref-type="table">Table 3</xref> shows only trials that use biomarkers to stratify patients. As can be seen, there is substantial variation in the use of biomarkers across therapeutic areas. Biomarkers are seldom used outside of oncology. Trials using biomarkers exhibit almost twice the overall POS (POS<inline-formula><tex-math id="M70">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,\rm APP}$\end{document}</tex-math></inline-formula>) compared to trials without biomarkers (10.3% vs. 5.5%). While the use of biomarkers in the stratification of patients improves the POS in all phases, it is most significant in Phases 1 and 2. (We caution against over-interpreting the results for therapeutic areas outside oncology due to their small sample size.) These findings are similar in spirit to the analysis by <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref>, which also found substantial improvement in the overall POS when biomarkers were used.</p><p>
+<table-wrap id="T3" orientation="portrait" position="float"><label>Table 3.</label><caption><p>
+<italic toggle="yes">POS of drug development programs with and without biomarkers, using data from January 1, 2005, to October 31, 2015, computed using the phase-by-phase method. These results consider only trials that use biomarkers in patient stratification. Since for the majority of trials using biomarkers (92.3%) their status is observed only on or after January 1, 2005, the choice of the time period is to ensure a fair comparison between trials using and not using biomarkers. SE denotes standard error</italic> </p></caption><table frame="hsides" rules="groups"><thead align="left"><tr><th align="center" colspan="13" rowspan="1">
+<bold>Biomarkers</bold>
+</th></tr><tr><th align="left" colspan="2" rowspan="1"> </th><th align="center" colspan="3" rowspan="1">
+<bold>Phase 1 to Phase 2</bold>
+</th><th align="center" colspan="3" rowspan="1">
+<bold>Phase 2 to Phase 3</bold>
+</th><th align="center" colspan="3" rowspan="1">
+<bold>Phase 3 to approval</bold>
+</th><th align="center" colspan="2" rowspan="1">
+<bold>Overall</bold>
+</th></tr><tr><th align="left" colspan="2" rowspan="1">
+<bold>Therapeutic group</bold>
+</th><th align="center" rowspan="1" colspan="1">Total phase transitions</th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M71">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,2}$\end{document}</tex-math></inline-formula>, %</th><th align="center" rowspan="1" colspan="1">(SE, %)</th><th align="center" rowspan="1" colspan="1">Total phase transitions</th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M72">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{2,3}$\end{document}</tex-math></inline-formula>, %</th><th align="center" rowspan="1" colspan="1">SE, %</th><th align="center" rowspan="1" colspan="1">Total phase transitions</th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M73">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{3,\text{APP}}$\end{document}</tex-math></inline-formula>, %</th><th align="center" rowspan="1" colspan="1">(SE, %)</th><th align="center" rowspan="1" colspan="1">POS, %</th><th align="center" rowspan="1" colspan="1">(SE, %)</th></tr></thead><tbody><tr><td align="left" rowspan="1" colspan="1">Oncology</td><td align="center" rowspan="1" colspan="1">No biomarker</td><td align="center" rowspan="1" colspan="1">9349</td><td align="center" rowspan="1" colspan="1">28.0</td><td align="center" rowspan="1" colspan="1">(0.5)</td><td align="center" rowspan="1" colspan="1">4773</td><td align="center" rowspan="1" colspan="1">17.4</td><td align="center" rowspan="1" colspan="1">(0.5)</td><td align="center" rowspan="1" colspan="1">1159</td><td align="center" rowspan="1" colspan="1">33.6</td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1">1.6</td><td align="center" rowspan="1" colspan="1">(0.2)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">With biomarker</td><td align="center" rowspan="1" colspan="1">1136</td><td align="center" rowspan="1" colspan="1">43.5</td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">742</td><td align="center" rowspan="1" colspan="1">38.8</td><td align="center" rowspan="1" colspan="1">(1.8)</td><td align="center" rowspan="1" colspan="1">77</td><td align="center" rowspan="1" colspan="1">63.6</td><td align="center" rowspan="1" colspan="1">(5.5)</td><td align="center" rowspan="1" colspan="1">10.7</td><td align="center" rowspan="1" colspan="1">(1.9)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">All</td><td align="center" rowspan="1" colspan="1">10 485</td><td align="center" rowspan="1" colspan="1">29.7</td><td align="center" rowspan="1" colspan="1">(0.4)</td><td align="center" rowspan="1" colspan="1">5515</td><td align="center" rowspan="1" colspan="1">20.3</td><td align="center" rowspan="1" colspan="1">(0.5)</td><td align="center" rowspan="1" colspan="1">1236</td><td align="center" rowspan="1" colspan="1">35.5</td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1">2.1</td><td align="center" rowspan="1" colspan="1">(0.2)</td></tr><tr><td align="left" rowspan="1" colspan="1">Metabolic/</td><td align="center" rowspan="1" colspan="1">No biomarker</td><td align="center" rowspan="1" colspan="1">1532</td><td align="center" rowspan="1" colspan="1">44.5</td><td align="center" rowspan="1" colspan="1">(1.3)</td><td align="center" rowspan="1" colspan="1">1438</td><td align="center" rowspan="1" colspan="1">33.9</td><td align="center" rowspan="1" colspan="1">(1.2)</td><td align="center" rowspan="1" colspan="1">1086</td><td align="center" rowspan="1" colspan="1">52.0</td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">7.9</td><td align="center" rowspan="1" colspan="1">(0.8)</td></tr><tr><td align="left" rowspan="1" colspan="1">endocrinology</td><td align="center" rowspan="1" colspan="1">With biomarker</td><td align="center" rowspan="1" colspan="1">7</td><td align="center" rowspan="1" colspan="1">57.1</td><td align="center" rowspan="1" colspan="1">(18.7)</td><td align="center" rowspan="1" colspan="1">2</td><td align="center" rowspan="1" colspan="1">50.0</td><td align="center" rowspan="1" colspan="1">(35.4)</td><td align="center" rowspan="1" colspan="1">15</td><td align="center" rowspan="1" colspan="1">20.0</td><td align="center" rowspan="1" colspan="1">(10.3)</td><td align="center" rowspan="1" colspan="1">5.7</td><td align="center" rowspan="1" colspan="1">(13.9)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">All</td><td align="center" rowspan="1" colspan="1">1539</td><td align="center" rowspan="1" colspan="1">44.6</td><td align="center" rowspan="1" colspan="1">(1.3)</td><td align="center" rowspan="1" colspan="1">1440</td><td align="center" rowspan="1" colspan="1">34.0</td><td align="center" rowspan="1" colspan="1">(1.2)</td><td align="center" rowspan="1" colspan="1">1101</td><td align="center" rowspan="1" colspan="1">51.6</td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">7.8</td><td align="center" rowspan="1" colspan="1">(0.8)</td></tr><tr><td align="left" rowspan="1" colspan="1">Cardiovascular</td><td align="center" rowspan="1" colspan="1">No biomarker</td><td align="center" rowspan="1" colspan="1">1241</td><td align="center" rowspan="1" colspan="1">39.6</td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1">1027</td><td align="center" rowspan="1" colspan="1">37.9</td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">962</td><td align="center" rowspan="1" colspan="1">62.2</td><td align="center" rowspan="1" colspan="1">(1.6)</td><td align="center" rowspan="1" colspan="1">9.3</td><td align="center" rowspan="1" colspan="1">(1.0)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">With biomarker</td><td align="center" rowspan="1" colspan="1">7</td><td align="center" rowspan="1" colspan="1">85.7</td><td align="center" rowspan="1" colspan="1">(13.2)</td><td align="center" rowspan="1" colspan="1">5</td><td align="center" rowspan="1" colspan="1">100.0</td><td align="center" rowspan="1" colspan="1">(0.0)</td><td align="center" rowspan="1" colspan="1">2</td><td align="center" rowspan="1" colspan="1">100.0</td><td align="center" rowspan="1" colspan="1">(0.0)</td><td align="center" rowspan="1" colspan="1">85.7</td><td align="center" rowspan="1" colspan="1">(13.2)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">All</td><td align="center" rowspan="1" colspan="1">1248</td><td align="center" rowspan="1" colspan="1">39.9</td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1">1032</td><td align="center" rowspan="1" colspan="1">38.2</td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">964</td><td align="center" rowspan="1" colspan="1">62.2</td><td align="center" rowspan="1" colspan="1">(1.6)</td><td align="center" rowspan="1" colspan="1">9.5</td><td align="center" rowspan="1" colspan="1">(1.0)</td></tr><tr><td align="left" rowspan="1" colspan="1">CNS</td><td align="center" rowspan="1" colspan="1">No biomarker</td><td align="center" rowspan="1" colspan="1">2181</td><td align="center" rowspan="1" colspan="1">40.4</td><td align="center" rowspan="1" colspan="1">(1.1)</td><td align="center" rowspan="1" colspan="1">2050</td><td align="center" rowspan="1" colspan="1">30.2</td><td align="center" rowspan="1" colspan="1">(1.0)</td><td align="center" rowspan="1" colspan="1">1141</td><td align="center" rowspan="1" colspan="1">51.1</td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">6.2</td><td align="center" rowspan="1" colspan="1">(0.6)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">With biomarker</td><td align="center" rowspan="1" colspan="1">42</td><td align="center" rowspan="1" colspan="1">54.8</td><td align="center" rowspan="1" colspan="1">(7.7)</td><td align="center" rowspan="1" colspan="1">42</td><td align="center" rowspan="1" colspan="1">28.6</td><td align="center" rowspan="1" colspan="1">(7.0)</td><td align="center" rowspan="1" colspan="1">15</td><td align="center" rowspan="1" colspan="1">53.3</td><td align="center" rowspan="1" colspan="1">(12.9)</td><td align="center" rowspan="1" colspan="1">8.3</td><td align="center" rowspan="1" colspan="1">(6.4)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">All</td><td align="center" rowspan="1" colspan="1">2223</td><td align="center" rowspan="1" colspan="1">40.7</td><td align="center" rowspan="1" colspan="1">(1.0)</td><td align="center" rowspan="1" colspan="1">2092</td><td align="center" rowspan="1" colspan="1">30.2</td><td align="center" rowspan="1" colspan="1">(1.0)</td><td align="center" rowspan="1" colspan="1">1156</td><td align="center" rowspan="1" colspan="1">51.1</td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">6.3</td><td align="center" rowspan="1" colspan="1">(0.6)</td></tr><tr><td align="left" rowspan="1" colspan="1">Autoimmune/</td><td align="center" rowspan="1" colspan="1">No biomarker</td><td align="center" rowspan="1" colspan="1">2506</td><td align="center" rowspan="1" colspan="1">38.9</td><td align="center" rowspan="1" colspan="1">(1.0)</td><td align="center" rowspan="1" colspan="1">2106</td><td align="center" rowspan="1" colspan="1">25.4</td><td align="center" rowspan="1" colspan="1">(0.9)</td><td align="center" rowspan="1" colspan="1">964</td><td align="center" rowspan="1" colspan="1">63.7</td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">6.3</td><td align="center" rowspan="1" colspan="1">(0.6)</td></tr><tr><td align="left" rowspan="1" colspan="1">inflammation</td><td align="center" rowspan="1" colspan="1">With biomarker</td><td align="center" rowspan="1" colspan="1">9</td><td align="center" rowspan="1" colspan="1">55.6</td><td align="center" rowspan="1" colspan="1">(16.6)</td><td align="center" rowspan="1" colspan="1">14</td><td align="center" rowspan="1" colspan="1">35.7</td><td align="center" rowspan="1" colspan="1">(12.8)</td><td align="center" rowspan="1" colspan="1">5</td><td align="center" rowspan="1" colspan="1">60.0</td><td align="center" rowspan="1" colspan="1">(21.9)</td><td align="center" rowspan="1" colspan="1">11.9</td><td align="center" rowspan="1" colspan="1">(16.8)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">All</td><td align="center" rowspan="1" colspan="1">2515</td><td align="center" rowspan="1" colspan="1">39.0</td><td align="center" rowspan="1" colspan="1">(1.0)</td><td align="center" rowspan="1" colspan="1">2120</td><td align="center" rowspan="1" colspan="1">25.5</td><td align="center" rowspan="1" colspan="1">(0.9)</td><td align="center" rowspan="1" colspan="1">969</td><td align="center" rowspan="1" colspan="1">63.7</td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1">6.3</td><td align="center" rowspan="1" colspan="1">(0.6)</td></tr><tr><td align="left" rowspan="1" colspan="1">Genitourinary</td><td align="center" rowspan="1" colspan="1">No biomarker</td><td align="center" rowspan="1" colspan="1">359</td><td align="center" rowspan="1" colspan="1">34.3</td><td align="center" rowspan="1" colspan="1">(2.5)</td><td align="center" rowspan="1" colspan="1">287</td><td align="center" rowspan="1" colspan="1">28.9</td><td align="center" rowspan="1" colspan="1">(2.7)</td><td align="center" rowspan="1" colspan="1">212</td><td align="center" rowspan="1" colspan="1">66.5</td><td align="center" rowspan="1" colspan="1">(3.2)</td><td align="center" rowspan="1" colspan="1">6.6</td><td align="center" rowspan="1" colspan="1">(1.5)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">With biomarker</td><td align="center" rowspan="1" colspan="1">5</td><td align="center" rowspan="1" colspan="1">80.0</td><td align="center" rowspan="1" colspan="1">(17.9)</td><td align="center" rowspan="1" colspan="1">0</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">0</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">N.A.</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">All</td><td align="center" rowspan="1" colspan="1">364</td><td align="center" rowspan="1" colspan="1">34.9</td><td align="center" rowspan="1" colspan="1">(2.5)</td><td align="center" rowspan="1" colspan="1">287</td><td align="center" rowspan="1" colspan="1">28.9</td><td align="center" rowspan="1" colspan="1">(2.7)</td><td align="center" rowspan="1" colspan="1">212</td><td align="center" rowspan="1" colspan="1">66.5</td><td align="center" rowspan="1" colspan="1">(3.2)</td><td align="center" rowspan="1" colspan="1">6.7</td><td align="center" rowspan="1" colspan="1">(1.5)</td></tr><tr><td align="left" rowspan="1" colspan="1">Infectious disease</td><td align="center" rowspan="1" colspan="1">No biomarker</td><td align="center" rowspan="1" colspan="1">1961</td><td align="center" rowspan="1" colspan="1">39.7</td><td align="center" rowspan="1" colspan="1">(1.1)</td><td align="center" rowspan="1" colspan="1">1453</td><td align="center" rowspan="1" colspan="1">34.7</td><td align="center" rowspan="1" colspan="1">(1.2)</td><td align="center" rowspan="1" colspan="1">1069</td><td align="center" rowspan="1" colspan="1">75.1</td><td align="center" rowspan="1" colspan="1">(1.3)</td><td align="center" rowspan="1" colspan="1">10.4</td><td align="center" rowspan="1" colspan="1">(0.9)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">With biomarker</td><td align="center" rowspan="1" colspan="1">6</td><td align="center" rowspan="1" colspan="1">66.7</td><td align="center" rowspan="1" colspan="1">(19.2)</td><td align="center" rowspan="1" colspan="1">27</td><td align="center" rowspan="1" colspan="1">44.4</td><td align="center" rowspan="1" colspan="1">(9.6)</td><td align="center" rowspan="1" colspan="1">9</td><td align="center" rowspan="1" colspan="1">100.0</td><td align="center" rowspan="1" colspan="1">(0.0)</td><td align="center" rowspan="1" colspan="1">29.6</td><td align="center" rowspan="1" colspan="1">(16.8)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">All</td><td align="center" rowspan="1" colspan="1">1967</td><td align="center" rowspan="1" colspan="1">39.8</td><td align="center" rowspan="1" colspan="1">(1.1)</td><td align="center" rowspan="1" colspan="1">1480</td><td align="center" rowspan="1" colspan="1">34.9</td><td align="center" rowspan="1" colspan="1">(1.2)</td><td align="center" rowspan="1" colspan="1">1078</td><td align="center" rowspan="1" colspan="1">75.3</td><td align="center" rowspan="1" colspan="1">(1.3)</td><td align="center" rowspan="1" colspan="1">10.5</td><td align="center" rowspan="1" colspan="1">(0.9)</td></tr><tr><td align="left" rowspan="1" colspan="1">Ophthalmology</td><td align="center" rowspan="1" colspan="1">No biomarker</td><td align="center" rowspan="1" colspan="1">180</td><td align="center" rowspan="1" colspan="1">52.2</td><td align="center" rowspan="1" colspan="1">(3.7)</td><td align="center" rowspan="1" colspan="1">274</td><td align="center" rowspan="1" colspan="1">34.7</td><td align="center" rowspan="1" colspan="1">(2.9)</td><td align="center" rowspan="1" colspan="1">207</td><td align="center" rowspan="1" colspan="1">74.9</td><td align="center" rowspan="1" colspan="1">(3.0)</td><td align="center" rowspan="1" colspan="1">13.6</td><td align="center" rowspan="1" colspan="1">(2.8)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">With biomarker</td><td align="center" rowspan="1" colspan="1">1</td><td align="center" rowspan="1" colspan="1">0.0</td><td align="center" rowspan="1" colspan="1">(0.0)</td><td align="center" rowspan="1" colspan="1">3</td><td align="center" rowspan="1" colspan="1">33.3</td><td align="center" rowspan="1" colspan="1">(27.2)</td><td align="center" rowspan="1" colspan="1">0</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">N.A.</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">All</td><td align="center" rowspan="1" colspan="1">181</td><td align="center" rowspan="1" colspan="1">51.9</td><td align="center" rowspan="1" colspan="1">(3.7)</td><td align="center" rowspan="1" colspan="1">277</td><td align="center" rowspan="1" colspan="1">34.7</td><td align="center" rowspan="1" colspan="1">(2.9)</td><td align="center" rowspan="1" colspan="1">207</td><td align="center" rowspan="1" colspan="1">74.9</td><td align="center" rowspan="1" colspan="1">(3.0)</td><td align="center" rowspan="1" colspan="1">13.5</td><td align="center" rowspan="1" colspan="1">(2.8)</td></tr><tr><td align="left" rowspan="1" colspan="1">Vaccines</td><td align="center" rowspan="1" colspan="1">No biomarker</td><td align="center" rowspan="1" colspan="1">733</td><td align="center" rowspan="1" colspan="1">40.8</td><td align="center" rowspan="1" colspan="1">(1.8)</td><td align="center" rowspan="1" colspan="1">761</td><td align="center" rowspan="1" colspan="1">32.9</td><td align="center" rowspan="1" colspan="1">(1.7)</td><td align="center" rowspan="1" colspan="1">609</td><td align="center" rowspan="1" colspan="1">85.4</td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1">11.4</td><td align="center" rowspan="1" colspan="1">(1.3)</td></tr><tr><td align="left" rowspan="1" colspan="1">(infectious disease)</td><td align="center" rowspan="1" colspan="1">With biomarker</td><td align="center" rowspan="1" colspan="1">0</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">5</td><td align="center" rowspan="1" colspan="1">0.0</td><td align="center" rowspan="1" colspan="1">(0.0)</td><td align="center" rowspan="1" colspan="1">0</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">N.A.</td><td align="center" rowspan="1" colspan="1">N.A.</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">All</td><td align="center" rowspan="1" colspan="1">733</td><td align="center" rowspan="1" colspan="1">40.8</td><td align="center" rowspan="1" colspan="1">(1.8)</td><td align="center" rowspan="1" colspan="1">766</td><td align="center" rowspan="1" colspan="1">32.6</td><td align="center" rowspan="1" colspan="1">(1.7)</td><td align="center" rowspan="1" colspan="1">609</td><td align="center" rowspan="1" colspan="1">85.4</td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1">11.4</td><td align="center" rowspan="1" colspan="1">(1.3)</td></tr><tr><td align="left" rowspan="1" colspan="1">Overall</td><td align="center" rowspan="1" colspan="1">No biomarker</td><td align="center" rowspan="1" colspan="1">20 042</td><td align="center" rowspan="1" colspan="1">34.7</td><td align="center" rowspan="1" colspan="1">(0.3)</td><td align="center" rowspan="1" colspan="1">14 169</td><td align="center" rowspan="1" colspan="1">26.8</td><td align="center" rowspan="1" colspan="1">(0.4)</td><td align="center" rowspan="1" colspan="1">7409</td><td align="center" rowspan="1" colspan="1">59.0</td><td align="center" rowspan="1" colspan="1">(0.6)</td><td align="center" rowspan="1" colspan="1">5.5</td><td align="center" rowspan="1" colspan="1">(0.2)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">With biomarker</td><td align="center" rowspan="1" colspan="1">1213</td><td align="center" rowspan="1" colspan="1">44.5</td><td align="center" rowspan="1" colspan="1">(1.4)</td><td align="center" rowspan="1" colspan="1">840</td><td align="center" rowspan="1" colspan="1">38.6</td><td align="center" rowspan="1" colspan="1">(1.7)</td><td align="center" rowspan="1" colspan="1">123</td><td align="center" rowspan="1" colspan="1">60.2</td><td align="center" rowspan="1" colspan="1">(4.4)</td><td align="center" rowspan="1" colspan="1">10.3</td><td align="center" rowspan="1" colspan="1">(1.6)</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">All</td><td align="center" rowspan="1" colspan="1">21 255</td><td align="center" rowspan="1" colspan="1">35.2</td><td align="center" rowspan="1" colspan="1">(0.3)</td><td align="center" rowspan="1" colspan="1">15 009</td><td align="center" rowspan="1" colspan="1">27.4</td><td align="center" rowspan="1" colspan="1">(0.4)</td><td align="center" rowspan="1" colspan="1">7532</td><td align="center" rowspan="1" colspan="1">59.0</td><td align="center" rowspan="1" colspan="1">(0.6)</td><td align="center" rowspan="1" colspan="1">5.7</td><td align="center" rowspan="1" colspan="1">(0.2)</td></tr></tbody></table></table-wrap>
+</p><p>However, when we expanded the definition of a biomarker trial to include trials with the objective of evaluating or identifying the use of any novel biomarker as an indicator of therapeutic efficacy or toxicity, in addition to the selection of patients, we obtained significantly different results (see Table S3 in Section A6 of the <xref ref-type="supplementary-material" rid="sup1">supplementary material</xref> available at <italic toggle="yes">Biostatistics</italic> online). Instead of finding a huge increase in the overall POS, we find no significant difference. It may be that trials that attempt to evaluate the effectiveness of biomarkers are more likely to fail, leading to a lower overall POS compared to trials that only use biomarkers in patient stratification. Comparison of the two tables shows that new biomarkers are being evaluated in all therapeutic areas.</p><p>We provide a more detailed analysis of the differences between our analysis and <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref> in Section A7 of the <xref ref-type="supplementary-material" rid="sup1">supplementary material</xref> available at <italic toggle="yes">Biostatistics</italic> online.</p></sec><sec id="SEC4.3"><title>4.3. POS of orphan drugs trials</title><p>
+<xref rid="T4" ref-type="table">Table 4</xref> contains POS estimates for drugs that treat rare diseases, also known as ‘orphan drugs’. The classifications for rare diseases are obtained from both EU and US rare disease resources: OrphaNet and NIH GARD. Rare diseases may belong to any therapeutic group, and the computation of the statistics for orphan drugs is identical to that used for the trials in <xref rid="T2" ref-type="table">Table 2</xref>.</p><p>
+<table-wrap id="T4" orientation="portrait" position="float"><label>Table 4.</label><caption><p>
+<italic toggle="yes">The POS of orphan drug development programs. We computed the results using the path-by-path method. While we used the entire data set from January 1, 2000, to October 31, 2015, it has to be noted that there are only 3548 data points relating to orphan drugs, with the majority (95.3%) of the trials’ statuses observed on or after January 1, 2005. SE denotes standard error</italic> </p></caption><table frame="hsides" rules="groups"><thead align="left"><tr><th align="center" colspan="9" rowspan="1">
+<bold>Orphan drugs (industry, all indications)</bold>
+</th></tr><tr><th align="left" rowspan="1" colspan="1"> </th><th align="center" colspan="2" rowspan="1">
+<bold>Phase 1 to Phase 2</bold>
+</th><th align="center" colspan="3" rowspan="1">
+<bold>Phase 2 to Phase 3</bold>
+</th><th align="center" colspan="2" rowspan="1">
+<bold>Phase 3 to Approval</bold>
+</th><th align="center" rowspan="1" colspan="1">
+<bold>Overall</bold>
+</th></tr><tr><th align="left" rowspan="2" colspan="1">
+<bold>Therapeutic group</bold>
+</th><th align="center" rowspan="1" colspan="1">Total paths</th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M74">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,2}$\end{document}</tex-math></inline-formula>, % (SE, %)</th><th align="center" rowspan="1" colspan="1">Total paths</th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M75">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{2,3}$\end{document}</tex-math></inline-formula>, % (SE, %)</th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M76">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{2,\text{APP}}$\end{document}</tex-math></inline-formula>, % (SE, %)</th><th align="center" rowspan="1" colspan="1">Total paths</th><th align="center" rowspan="1" colspan="1">POS<inline-formula><tex-math id="M77">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{3,\text{APP}}$\end{document}</tex-math></inline-formula>, % (SE, %)</th><th align="center" rowspan="1" colspan="1">POS, % (SE, %)</th></tr></thead><tbody><tr><td align="left" rowspan="1" colspan="1">Oncology</td><td align="center" rowspan="1" colspan="1">1245</td><td align="center" rowspan="1" colspan="1">72.0</td><td align="center" rowspan="1" colspan="1">535</td><td align="center" rowspan="1" colspan="1">39.4</td><td align="center" rowspan="1" colspan="1">2.8</td><td align="center" rowspan="1" colspan="1">104</td><td align="center" rowspan="1" colspan="1">14.4</td><td align="center" rowspan="1" colspan="1">1.2</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.3)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.1)</td><td align="center" rowspan="1" colspan="1">(0.5)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(3.4)</td><td align="center" rowspan="1" colspan="1">(0.3)</td></tr><tr><td align="left" rowspan="1" colspan="1">Metabolic/endocrinology</td><td align="center" rowspan="1" colspan="1">89</td><td align="center" rowspan="1" colspan="1">84.3</td><td align="center" rowspan="1" colspan="1">45</td><td align="center" rowspan="1" colspan="1">66.7</td><td align="center" rowspan="1" colspan="1">31.1</td><td align="center" rowspan="1" colspan="1">18</td><td align="center" rowspan="1" colspan="1">77.8</td><td align="center" rowspan="1" colspan="1">15.7</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(3.9)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(7.0)</td><td align="center" rowspan="1" colspan="1">(4.9)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(9.8)</td><td align="center" rowspan="1" colspan="1">(3.9)</td></tr><tr><td align="left" rowspan="1" colspan="1">Cardiovascular</td><td align="center" rowspan="1" colspan="1">115</td><td align="center" rowspan="1" colspan="1">69.6</td><td align="center" rowspan="1" colspan="1">58</td><td align="center" rowspan="1" colspan="1">77.6</td><td align="center" rowspan="1" colspan="1">43.1</td><td align="center" rowspan="1" colspan="1">30</td><td align="center" rowspan="1" colspan="1">83.3</td><td align="center" rowspan="1" colspan="1">21.7</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(4.3)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(5.5)</td><td align="center" rowspan="1" colspan="1">(4.6)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(6.8)</td><td align="center" rowspan="1" colspan="1">(3.8)</td></tr><tr><td align="left" rowspan="1" colspan="1">CNS</td><td align="center" rowspan="1" colspan="1">160</td><td align="center" rowspan="1" colspan="1">85.0</td><td align="center" rowspan="1" colspan="1">96</td><td align="center" rowspan="1" colspan="1">56.3</td><td align="center" rowspan="1" colspan="1">8.3</td><td align="center" rowspan="1" colspan="1">25</td><td align="center" rowspan="1" colspan="1">32.0</td><td align="center" rowspan="1" colspan="1">5.0</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.8)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(5.1)</td><td align="center" rowspan="1" colspan="1">(2.2)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(9.3)</td><td align="center" rowspan="1" colspan="1">(1.7)</td></tr><tr><td align="left" rowspan="1" colspan="1">Autoimmune/inflammation</td><td align="center" rowspan="1" colspan="1">228</td><td align="center" rowspan="1" colspan="1">76.3</td><td align="center" rowspan="1" colspan="1">114</td><td align="center" rowspan="1" colspan="1">57.0</td><td align="center" rowspan="1" colspan="1">8.8</td><td align="center" rowspan="1" colspan="1">32</td><td align="center" rowspan="1" colspan="1">31.3</td><td align="center" rowspan="1" colspan="1">4.4</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.8)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(4.6)</td><td align="center" rowspan="1" colspan="1">(1.9)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(8.2)</td><td align="center" rowspan="1" colspan="1">(1.4)</td></tr><tr><td align="left" rowspan="1" colspan="1">Genitourinary</td><td align="center" rowspan="1" colspan="1">14</td><td align="center" rowspan="1" colspan="1">100.0</td><td align="center" rowspan="1" colspan="1">13</td><td align="center" rowspan="1" colspan="1">46.2</td><td align="center" rowspan="1" colspan="1">38.5</td><td align="center" rowspan="1" colspan="1">6</td><td align="center" rowspan="1" colspan="1">83.3</td><td align="center" rowspan="1" colspan="1">35.7</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.00)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(13.8)</td><td align="center" rowspan="1" colspan="1">(13.0)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(15.2)</td><td align="center" rowspan="1" colspan="1">(12.8)</td></tr><tr><td align="left" rowspan="1" colspan="1">Infectious disease</td><td align="center" rowspan="1" colspan="1">157</td><td align="center" rowspan="1" colspan="1">89.2</td><td align="center" rowspan="1" colspan="1">104</td><td align="center" rowspan="1" colspan="1">53.8</td><td align="center" rowspan="1" colspan="1">28.8</td><td align="center" rowspan="1" colspan="1">39</td><td align="center" rowspan="1" colspan="1">76.9</td><td align="center" rowspan="1" colspan="1">19.1</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.5)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(4.9)</td><td align="center" rowspan="1" colspan="1">(3.6)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(6.7)</td><td align="center" rowspan="1" colspan="1">(3.1)</td></tr><tr><td align="left" rowspan="1" colspan="1">Ophthalmology</td><td align="center" rowspan="1" colspan="1">19</td><td align="center" rowspan="1" colspan="1">73.7</td><td align="center" rowspan="1" colspan="1">7</td><td align="center" rowspan="1" colspan="1">71.4</td><td align="center" rowspan="1" colspan="1">0.0</td><td align="center" rowspan="1" colspan="1">0</td><td align="center" rowspan="1" colspan="1">N.A</td><td align="center" rowspan="1" colspan="1">N.A</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(10.1)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(17.1)</td><td align="center" rowspan="1" colspan="1">(0.00)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">N.A</td><td align="center" rowspan="1" colspan="1">N.A</td></tr><tr><td align="left" rowspan="1" colspan="1">Vaccines (infectious disease)</td><td align="center" rowspan="1" colspan="1">57</td><td align="center" rowspan="1" colspan="1">89.5</td><td align="center" rowspan="1" colspan="1">43</td><td align="center" rowspan="1" colspan="1">53.5</td><td align="center" rowspan="1" colspan="1">51.2</td><td align="center" rowspan="1" colspan="1">22</td><td align="center" rowspan="1" colspan="1">100.0</td><td align="center" rowspan="1" colspan="1">38.6</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(4.06)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(7.6)</td><td align="center" rowspan="1" colspan="1">(6.6)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.0)</td><td align="center" rowspan="1" colspan="1">(6.4)</td></tr><tr><td align="left" rowspan="1" colspan="1">Overall</td><td align="center" rowspan="1" colspan="1">2084</td><td align="center" rowspan="1" colspan="1">75.9</td><td align="center" rowspan="1" colspan="1">1015</td><td align="center" rowspan="1" colspan="1">48.8</td><td align="center" rowspan="1" colspan="1">12.7</td><td align="center" rowspan="1" colspan="1">276</td><td align="center" rowspan="1" colspan="1">46.7</td><td align="center" rowspan="1" colspan="1">6.2</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(0.9)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.6)</td><td align="center" rowspan="1" colspan="1">(0.7)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(3.0)</td><td align="center" rowspan="1" colspan="1">(0.5)</td></tr><tr><td align="left" rowspan="1" colspan="1">All except oncology</td><td align="center" rowspan="1" colspan="1">839</td><td align="center" rowspan="1" colspan="1">81.5</td><td align="center" rowspan="1" colspan="1">480</td><td align="center" rowspan="1" colspan="1">59.2</td><td align="center" rowspan="1" colspan="1">23.8</td><td align="center" rowspan="1" colspan="1">172</td><td align="center" rowspan="1" colspan="1">66.3</td><td align="center" rowspan="1" colspan="1">13.6</td></tr><tr><td align="left" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(1.3)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(2.2)</td><td align="center" rowspan="1" colspan="1">(1.5)</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">(3.6)</td><td align="center" rowspan="1" colspan="1">(1.2)</td></tr></tbody></table></table-wrap>
+</p><p>Broadly speaking, orphan drug development has significantly lower success rates, with only 6.2% of drug development projects reaching the market. Comparing these results against those for all drug development, we see that, while the Phase 1 POS increases from 66.4% to 75.9%, the Phase 2 and Phase 3 success rates fall from 58.3% to 48.8% and from 59.0% to 46.7%, respectively, leading to a decline in the overall POS.</p><p>Our data reveal that most orphan drug trials are in oncology. Our overall POS of 6.2% is much lower than the 25.3% reported in <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref>. This discrepancy can be attributed to their identification of only non-oncology indications as ‘rare diseases’ and their use of the phase-by-phase method of computing the POS. Our estimated orphan drug POS increases to 13.6% after excluding all oncology indications from the calculations, which is more in line with the findings of <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref>.</p></sec><sec id="SEC4.4"><title>4.4. POS over time</title><p>Many observers in both industry and academia believe that the success rate of clinical drug development projects has fallen over the past decade. We attempt to evaluate this belief quantitatively by computing the sample phase success rates for the years between 2005 and 2015 using 3-year rolling windows to capture time variation while smoothing estimation errors. We define the 3-year window to be January 1 in year <inline-formula><tex-math id="M78">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$t-2$\end{document}</tex-math></inline-formula> to December 31 in year <inline-formula><tex-math id="M79">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$t$\end{document}</tex-math></inline-formula>, with the exception of the last window, which terminates on October 31, 2015, the day we received the snapshot of the data. Caution must be exercised in interpreting the results for 2015, which very likely overestimate the true success rates due to boundary effects. As insufficient time has passed to allow our algorithm to conclude that a trial has failed, we obtain a smaller denominator in our computation of probabilities, translating to an upward bias in the success rates for that year.</p><p>We find that the overall success rate for all drug development programs did decrease between 2005 (11.2%) and 2013 (5.2%), as anecdotal reports suggest. However, this decline reversed after 2013 (see <xref ref-type="fig" rid="F1">Figure 1</xref>). The overall success rate is mainly driven by changes in POS<inline-formula><tex-math id="M80">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{1,2}$\end{document}</tex-math></inline-formula> and POS<inline-formula><tex-math id="M81">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$_{2,3}$\end{document}</tex-math></inline-formula>. The timing of the upward trend coincides with the time period during which the FDA has been approving more novel drugs, compared to the historical mean (see <xref rid="B10" ref-type="bibr">U.S. Food and Drug Administration, Center for Drug Evaluation and Research, 2016</xref>). Our results are not directly comparable with <xref rid="B8" ref-type="bibr">Smietana <italic toggle="yes">and others</italic> (2016)</xref> because it used a different aggregation method and considered only lead indications.</p><fig id="F1" orientation="portrait" position="float"><label>Fig. 1.</label><caption><p>The POS over the period of January 1, 2005, to October 31, 2015, computed using a 3-year rolling window from January 1 in year <inline-formula><tex-math id="M82">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$t-2$\end{document}</tex-math></inline-formula> to December 31 in year <inline-formula><tex-math id="M83">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$t$\end{document}</tex-math></inline-formula>, with the exception of the last window, which terminates on October 31, 2015. This POS is computed using the phase-by-phase method, our adaptation of <xref rid="B4" ref-type="bibr">Hay <italic toggle="yes">and others</italic> (2014)</xref>’ methodology, which reports the proportion of phase transitions that advances to the next phase. The algorithm from Figure S5 in the Supplementary Material is not used, as it would overestimate the phase success if applied to a short window. The result for 2015 has to be treated with caution, as boundary effects increase the success rates artificially. </p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="kxx069f1.jpg"/></fig><p>The overall POSs across the different therapeutic groups move in tandem over time. There are some minor deviations, such as the POS of drugs and vaccines for infectious diseases increasing between 2005 and 2007. Nonetheless, these results suggest that there is a systemic factor driving the trends over time. Numerical results of our analysis are provided in Section A8 of the <xref ref-type="supplementary-material" rid="sup1">supplementary material</xref> available at <italic toggle="yes">Biostatistics</italic> online.</p></sec><sec id="SEC4.5"><title>4.5. Other results</title><p>We quantify other aspects of clinical drug development including CRs, duration, and POS for non-industry-sponsored trials, which we summarize here (see Sections A9 through A14 in the <xref ref-type="supplementary-material" rid="sup1">supplementary material</xref> available at <italic toggle="yes">Biostatistics</italic> online for details).</p><p>We find that the average number of Phase 1, Phase 2, Phase 3, and Phase 4 trials per drug development path are 1.7, 2.0, 2.8, and 3.2, respectively. The high number of Phase 4 trials per development path is surprising, as it indicates that many approved drugs have to conduct massive post-marketing studies to identify and evaluate long-term side effects. This may potentially increase drug development costs and lower the profitability of the drugs in the long run.</p><p>The CR at Phase <inline-formula><tex-math id="M84">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i$\end{document}</tex-math></inline-formula> refers to the proportion of Phase <inline-formula><tex-math id="M85">\documentclass[12pt]{minimal}
+\usepackage{amsmath}
+\usepackage{wasysym} 
+\usepackage{amsfonts} 
+\usepackage{amssymb} 
+\usepackage{amsbsy}
+\usepackage{upgreek}
+\usepackage{mathrsfs}
+\setlength{\oddsidemargin}{-69pt}
+\begin{document}
+}{}$i$\end{document}</tex-math></inline-formula> trials that are tagged as completed. Our data show that the CRs for all clinical trials are 91.4%, 81.1%, 84.9%, and 87.2% for Phases 1 through 4, respectively. While Phase 3 trials are often riskier and costlier, they have a higher CR than Phase 2 trials. This may be because Phase 3 trials are given higher priority within organizations. Oncology trials have lower CRs across all phases, with only 73.9% of the trials reaching completion. This points to a possible bottleneck in the development of oncology drugs.</p><p>Trial length is a key determinant of the financial risk and reward of drug development projects. We provide updated estimates for the duration of clinical trials using our data set. We find that the median clinical trial durations are 1.6, 2.9, and 3.8 years, for trials in Phases 1, 2, and 3, respectively. Our findings for Phase 3 are higher than <xref rid="B6" ref-type="bibr">Martin <italic toggle="yes">and others</italic> (2017)</xref>, but lower for Phase 1. The clinical cycle times for Phase 2 trials are similar. By summing up the individual durations across Phases 1 through 3 and across therapeutic area, we find that the median time spent in the clinic ranged from 5.9 to 7.2 years for non-oncology trials, but the median duration for oncology trials was 13.1 years. This suggests higher risks in oncology projects and may explain their lower approval rate.</p><p>Similar to <xref rid="B1" ref-type="bibr">Abrantes-Metz <italic toggle="yes">and others</italic> (2005)</xref>, we examine whether there is a difference between trials that fail to transition to the next phase of drug development (‘terminated’) and those that transition successfully (‘advanced’). Terminated Phase 2 trials tend to conclude 8.1 months earlier than advanced Phase 2 trials. However, terminated Phase 3 trials concluded about 3.2 months after advanced Phase 3 trials. The difference between terminated and advanced Phase 1 trials is insignificant. By constructing a time series using 5-year rolling windows, we see that these differences (or lack thereof) have remained constant over time.</p><p>The CRs for non-industry sponsored trials vs. industry-sponsored trials are higher for Phases 2 and 4, virtually identical for Phase 3, and lower for Phase 1. This mixed result suggests that synergies between industry and non-industry organizations can be exploited through collaboration. To evaluate this intuition, we compute the POS of drug development projects conditioned on the number of non-industry partners and find an 11.3 percentage point increase in the POS when non-industry partners are involved. This result extends the findings by <xref rid="B2" ref-type="bibr">Danzon <italic toggle="yes">and others</italic> (2005)</xref>, underscoring the benefits of greater collaboration between the pharmaceutical industry and organizations outside the industry.</p></sec></sec><sec id="SEC5"><title>5. Robustness test</title><p>In this article, we attempt to use trial data to trace every drug/indication/sponsor triplet from first trial to last. While our method is arguably more accurate than earlier ones, it faces other issues such as the need to process machine-readable trial information using heuristics, and deal with corrupted and missing data by interpolation and estimation, which may introduce errors of their own. We perform two experiments to test the robustness and stability of our algorithm across different time windows and data sets.</p><p>In our first experiment, we attempt to replicate <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref> by using only data between 2006 and 2015. We find that the POS from the truncated sample differs from the full sample by less than 2.1 percentage points for all therapeutic groups, while the overall POS is 0.6 percentage points lower than the overall POS of the full sample. Compared to <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref>, we find that our phase POS is higher in Phases 1 and 2, but lower in Phase 3, due to our use of the path-by-path method for calculating the POS. Our 13.8% overall POS is higher than their 9.6%.</p><p>In our second experiment, we run our algorithm using only data tagged as originating from ClinicalTrials.gov. The computed success rates are comparable to those from our original data set, with deviations of less than 2.1 percentage points despite having approximately 30% fewer data points. This indicates that our algorithm produces similar results even when a different data set is used. Details of our robustness results are provided in Section A15 of the <xref ref-type="supplementary-material" rid="sup1">supplementary material</xref> available at <italic toggle="yes">Biostatistics</italic> online.</p></sec><sec id="SEC6"><title>6. Discussion</title><p>Compared with <xref rid="B4" ref-type="bibr">Hay <italic toggle="yes">and others</italic> (2014)</xref> and <xref rid="B9" ref-type="bibr">Thomas <italic toggle="yes">and others</italic> (2016)</xref>, we obtained higher POS estimates for all phases. Our numbers will result in a lower estimated drug development cost, especially in Phase 3, where the cost of conducting a trial dominates those of other phases.</p><p>Looking at the trend of POS over time, we see that the there is a decrease between 2005 and 2013, and an increase thereafter. There are many possible reasons for the uptick in the later years. As some observers have suggested, companies may have been more careful with licensing compounds and gotten better at identifying potential failures (see <xref rid="B8" ref-type="bibr">Smietana <italic toggle="yes">and others</italic>, 2016</xref>), thus leading to higher productivity. We propose two other possible reasons for the trend. Firstly, the increased use of biomarkers in recent years could have contributed to the trend by allowing companies to target drugs at patients who are more likely to produce a positive response. Secondly, it is also possible that we are simply observing a new wave of medical breakthroughs, such as in the area of immunotherapy; for example, in the short span of just 11 months between July 2014 and June 2015, Nivolumab was approved on five different occasions for various indications in multiple markets.</p><p>We found that trials using biomarkers for patient stratification have higher success rates, especially in the area of oncology. Given the active development of biomarkers for the area of oncology, we expect that the dismal approval rates of oncology will improve. However, our expectations are tempered by the fact that the median time to completion for oncology trials is twice as long as for non-oncology trials, signifying increased cost and risk.</p><p>We believe these revised estimates of the success rates of clinical trials will provide greater risk transparency to drug developers, investors, policymakers, and patients. We hope that with this information, all stakeholders in the health care ecosystem will be able to make more informed decisions regarding the design and implementation of clinical trials.</p></sec><sec sec-type="supplementary-material"><title>Supplementary Material</title><supplementary-material content-type="local-data" id="sup1" position="float" orientation="portrait"><label>Supplementary Data</label><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="kxx069_supp.pdf" position="float" orientation="portrait"><caption><p>Click here for additional data file.</p></caption></media></supplementary-material></sec></body><back><ack id="ACK1"><title>Acknowledgments</title><p>We thank Informa for providing us access to their data and expertise and are particularly grateful to Christine Blazynski, Mark Gordon, and Michael Hay for many helpful comments and discussion throughout this project. We also thank them and Justin Burns, Linda Blackerby, Lara Boro, and James Wade for specific comments on this manuscript. Research support from the MIT Laboratory for Financial Engineering is gratefully acknowledged. The views and opinions expressed in this article are those of the authors only, and do not necessarily represent the views and opinions of any institution or agency, any of their affiliates or employees, or any of the individuals acknowledged above.</p><p>
+<italic toggle="yes">Conflict of Interest</italic>: No conflicts of interest are declared for Chi Heem Wong and Kien Wei Siah. Andrew W. Lo has personal investments in several biotechnology companies and venture capital funds; is an advisor to BridgeBio Capital, and a director for the MIT Whitehead Institute for Biomedical Research and Roivant Sciences, Ltd.; has received personal fees from AlphaSimplex Group, outside the submitted work; and is a member of the Board of Overseers at Beth Israel Deaconess Medical Center. Also, no funding bodies had any role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.</p></ack><sec><title>Funding</title><p>No direct funding was received for this study; general research support was provided by the MIT Laboratory for Financial Engineering and its sponsors. The authors were personally salaried by their institutions during the period of writing (though no specific salary was set aside or given for the writing of this paper).</p></sec><ref-list id="REF1"><title>References</title><ref id="B1"><mixed-citation publication-type="journal">
+<person-group person-group-type="author"><name name-style="western"><surname>Abrantes-Metz</surname><given-names>R. M.</given-names></name>, <name name-style="western"><surname>Adams</surname><given-names>C.</given-names></name> and <name name-style="western"><surname>Metz</surname><given-names>A. D.</given-names></name></person-group> (<year>2005</year>). <article-title>Pharmaceutical development phases: a duration analysis.</article-title><source>Journal of Pharmaceutical Finance, Economics and Policy</source><volume>14</volume>, <fpage>19</fpage>–<lpage>42</lpage>.</mixed-citation></ref><ref id="B2"><mixed-citation publication-type="journal">
+<person-group person-group-type="author"><name name-style="western"><surname>Danzon</surname><given-names>P. M.</given-names></name>, <name name-style="western"><surname>Nicholson</surname><given-names>S.</given-names></name> and <name name-style="western"><surname>Pereira</surname><given-names>N. S.</given-names></name></person-group> (<year>2005</year>). <article-title>Productivity in pharmaceutical–biotechnology R&amp;D: the role of experience and alliances.</article-title><source>Journal of Health Economics</source><volume>24</volume>, <fpage>317</fpage>–<lpage>339</lpage>.<pub-id pub-id-type="pmid">15721048</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jhealeco.2004.09.006</pub-id></mixed-citation></ref><ref id="B3"><mixed-citation publication-type="journal">
+<person-group person-group-type="author"><name name-style="western"><surname>DiMasi</surname><given-names>J. A.</given-names></name>, <name name-style="western"><surname>Feldman</surname><given-names>L.</given-names></name>, <name name-style="western"><surname>Seckler</surname><given-names>A.</given-names></name> and <name name-style="western"><surname>Wilson</surname><given-names>A.</given-names></name></person-group> (<year>2010</year>). <article-title>Trends in risks associated with new drug development: success rates for investigational drugs.</article-title><source>Clinical Pharmacology and Therapeutics</source><volume>87</volume>, <fpage>272</fpage>–<lpage>277</lpage>.<pub-id pub-id-type="pmid">20130567</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/clpt.2009.295</pub-id></mixed-citation></ref><ref id="B4"><mixed-citation publication-type="journal">
+<person-group person-group-type="author"><name name-style="western"><surname>Hay</surname><given-names>M.</given-names></name>, <name name-style="western"><surname>Thomas</surname><given-names>D. W.</given-names></name>, <name name-style="western"><surname>Craighead</surname><given-names>J. L.</given-names></name>, <name name-style="western"><surname>Economides</surname><given-names>C.</given-names></name> and <name name-style="western"><surname>Rosenthal</surname><given-names>J.</given-names></name></person-group> (<year>2014</year>). <article-title>Clinical development success rates for investigational drugs.</article-title><source>Nature Biotechnology</source><volume>32</volume>, <fpage>40</fpage>–<lpage>51</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/nbt.2786</pub-id><pub-id pub-id-type="pmid">24406927</pub-id></mixed-citation></ref><ref id="B5"><mixed-citation publication-type="journal">
+<person-group person-group-type="author"><name name-style="western"><surname>Malec</surname><given-names>P.</given-names></name> and <name name-style="western"><surname>Schienle</surname><given-names>M.</given-names></name></person-group> (<year>2014</year>). <article-title>Nonparametric kernel density estimation near the boundary.</article-title><source>Computational Statistics &amp; Data Analysis</source><volume>72</volume>, <fpage>57</fpage>–<lpage>76</lpage>.</mixed-citation></ref><ref id="B6"><mixed-citation publication-type="journal">
+<person-group person-group-type="author"><name name-style="western"><surname>Martin</surname><given-names>L.</given-names></name>, <name name-style="western"><surname>Hutchens</surname><given-names>M.</given-names></name> and <name name-style="western"><surname>Hawkins</surname><given-names>C.</given-names></name></person-group> (<year>2017</year>). <article-title>Trial watch: clinical trial cycle times continue to increase despite industry efforts.</article-title><source>Nature Reviews Drug Discovery</source><volume>16</volume>, <fpage>157</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/nrd.2017.21</pub-id><pub-id pub-id-type="pmid">28184041</pub-id></mixed-citation></ref><ref id="B7"><mixed-citation publication-type="other">
+<person-group person-group-type="author"><name name-style="western"><surname>Root</surname><given-names>C.</given-names></name></person-group> (<year>2014</year>). <article-title>Biogen Idec Moves Aggressively, Advances Alzheimer Drug into Phase 3.</article-title><ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://www.clinicalleader.com/doc/biogen-idec-movesaggressively-advances-alzheimer-drug-into-phase-0001">https://www.clinicalleader.com/doc/biogen-idec-movesaggressively-advances-alzheimer-drug-into-phase-0001</ext-link>.</mixed-citation></ref><ref id="B8"><mixed-citation publication-type="journal">
+<person-group person-group-type="author"><name name-style="western"><surname>Smietana</surname><given-names>K.</given-names></name>, <name name-style="western"><surname>Siatkowski</surname><given-names>M.</given-names></name> and <name name-style="western"><surname>Møller</surname><given-names>M.</given-names></name></person-group> (<year>2016</year>). <article-title>Trends in clinical success rates.</article-title><source>Nature Reviews Drug Discovery</source><volume>15</volume>, <fpage>379</fpage>–<lpage>380</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/nrd.2016.85</pub-id><pub-id pub-id-type="pmid">27199245</pub-id></mixed-citation></ref><ref id="B9"><mixed-citation publication-type="book">
+<person-group person-group-type="author"><name name-style="western"><surname>Thomas</surname><given-names>D. W</given-names></name>, <name name-style="western"><surname>Burns</surname><given-names>J.</given-names></name>, <name name-style="western"><surname>Audette</surname><given-names>J.</given-names></name>, <name name-style="western"><surname>Carrol</surname><given-names>A.</given-names></name>, <name name-style="western"><surname>Dow-Hygelund</surname><given-names>C.</given-names></name> and <name name-style="western"><surname>Hay</surname><given-names>M.</given-names></name></person-group> (<year>2016</year>). <source>Clinical Development Success Rates 2006–2015.</source><publisher-loc>San Diego</publisher-loc>: <publisher-name>Biomedtracker</publisher-name>.</mixed-citation></ref><ref id="B10"><mixed-citation publication-type="other">U.S. Food and Drug Administration, Center for Drug Evaluation and Research. (<year>2016</year>). <source>Novel Drugs Summary 2015</source>. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="http://www.fda.gov/Drugs/DevelopmentApprovalProcess/DrugInnovation/ucm474696.htm">http://www.fda.gov/Drugs/DevelopmentApprovalProcess/DrugInnovation/ucm474696.htm</ext-link>.</mixed-citation></ref></ref-list></back></article>

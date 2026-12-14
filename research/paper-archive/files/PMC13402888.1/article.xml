@@ -1,0 +1,612 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article id="tbj2657384" xml:lang="en" article-type="research-article" dtd-version="1.4"><processing-meta base-tagset="archiving" mathml-version="3.0" table-model="xhtml" tagset-family="jats"><restricted-by>pmc</restricted-by></processing-meta><front><journal-meta><journal-id journal-id-type="nlm-ta">Breast J</journal-id><journal-id journal-id-type="iso-abbrev">Breast J</journal-id><journal-id journal-id-type="pmc-domain-id">4177</journal-id><journal-id journal-id-type="pmc-domain">thebreastj</journal-id><journal-id journal-id-type="nlm-id">9505539</journal-id><journal-id journal-id-type="publisher-id">TBJ</journal-id><journal-title-group><journal-title>The Breast Journal</journal-title></journal-title-group><issn pub-type="ppub">1075-122X</issn><issn pub-type="epub">1524-4741</issn><publisher><publisher-name>Wiley</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC13402888</article-id><article-id pub-id-type="pmcid-ver">PMC13402888.1</article-id><article-id pub-id-type="pmcaid">13402888</article-id><article-id pub-id-type="pmcaiid">13402888</article-id><article-id pub-id-type="pmid">42504120</article-id><article-id pub-id-type="doi">10.1155/tbj/2657384</article-id><article-id pub-id-type="publisher-id">TBJ2657384</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="overline"><subject>Research Article</subject></subj-group><subj-group subj-group-type="heading"><subject>Article</subject></subj-group></article-categories><title-group><article-title>Implementation and Audit of Mainstream Genetic Testing Within a High‐Volume UK Breast Unit for Pathogenic Variations Associated With Breast Cancer Using the R208 and R444.1 National Test Directory Criterion</article-title></title-group><contrib-group><contrib id="cr-0001" contrib-type="author"><name name-style="western"><surname>Conroy</surname><given-names initials="S">Soraya</given-names></name><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cr-0002" contrib-type="author"><name name-style="western"><surname>Keane</surname><given-names initials="E">Emma</given-names></name><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cr-0003" contrib-type="author"><name name-style="western"><surname>Rehman</surname><given-names initials="B">Bushra</given-names></name><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cr-0004" contrib-type="author"><name name-style="western"><surname>Wyborn</surname><given-names initials="E">Eleanor</given-names></name><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cr-0005" contrib-type="author"><name name-style="western"><surname>Brown</surname><given-names initials="C">Catherine</given-names></name><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cr-0006" contrib-type="author"><name name-style="western"><surname>Chen</surname><given-names initials="L">Lamb</given-names></name><xref rid="aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref></contrib><contrib id="cr-0007" contrib-type="author"><name name-style="western"><surname>Chatten</surname><given-names initials="J">Josh</given-names></name><xref rid="aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref></contrib><contrib id="cr-0008" contrib-type="author"><name name-style="western"><surname>Durston-Rand</surname><given-names initials="E">Elijah</given-names></name><xref rid="aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref></contrib><contrib id="cr-0009" contrib-type="author"><name name-style="western"><surname>Sheehan</surname><given-names initials="B">Blaise</given-names></name><xref rid="aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref></contrib><contrib id="cr-0010" contrib-type="author"><name name-style="western"><surname>Ferguson</surname><given-names initials="E">Elizabeth</given-names></name><xref rid="aff-0003" ref-type="aff">
+<sup>3</sup>
+</xref></contrib><contrib id="cr-0011" contrib-type="author"><name name-style="western"><surname>Miles</surname><given-names initials="T">Tracie</given-names></name><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cr-0012" contrib-type="author"><name name-style="western"><surname>Beck</surname><given-names initials="E">Emma</given-names></name><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cr-0013" contrib-type="author"><name name-style="western"><surname>Hunter-Smith</surname><given-names initials="A">Alison</given-names></name><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cr-0014" contrib-type="author"><name name-style="western"><surname>Laban</surname><given-names initials="C">Christiana</given-names></name><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cr-0015" contrib-type="author"><name name-style="western"><surname>Smith</surname><given-names initials="K">Katherine</given-names></name><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cr-0016" contrib-type="author"><name name-style="western"><surname>Dalgliesh</surname><given-names initials="D">Diana</given-names></name><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cr-0017" contrib-type="author"><name name-style="western"><surname>Bowen</surname><given-names initials="R">Rebecca</given-names></name><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref></contrib><contrib id="cr-0018" contrib-type="author" corresp="yes"><name name-style="western"><surname>Laurence</surname><given-names initials="N">Nicola</given-names></name><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0001-6500-2283</contrib-id><xref rid="aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref><address><email>nlaurence@nhs.net</email></address></contrib></contrib-group><contrib-group><contrib id="cr-0019" contrib-type="editor"><name name-style="western"><surname>Wani</surname><given-names initials="I">Imtiaz</given-names></name><address><email>imtazwani@gmail.com</email></address></contrib></contrib-group><aff id="aff-0001">
+<label>
+<sup>1</sup>
+</label>
+<named-content content-type="organisation-division">Breast Unit</named-content>, <institution>Royal United Hospital</institution>, <city>Bath</city>, <country>UK</country>
+</aff><aff id="aff-0002">
+<label>
+<sup>2</sup>
+</label>
+<named-content content-type="organisation-division">Computer Science Department</named-content>, <institution>University of Bristol</institution>, <city>Bristol</city>, <country>UK</country>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="http://bristol.ac.uk" ext-link-type="uri">bristol.ac.uk</ext-link>
+</aff><aff id="aff-0003">
+<label>
+<sup>3</sup>
+</label>
+<named-content content-type="organisation-division">Medical School</named-content>, <institution>University of Bristol</institution>, <city>Bristol</city>, <country>UK</country>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="http://bristol.ac.uk" ext-link-type="uri">bristol.ac.uk</ext-link>
+</aff><pub-date pub-type="epub"><day>27</day><month>7</month><year>2026</year></pub-date><pub-date pub-type="collection"><year>2026</year></pub-date><volume>2026</volume><issue-id pub-id-type="pmc-issue-id">504518</issue-id><elocation-id>2657384</elocation-id><history><date date-type="rev-recd"><day>02</day><month>6</month><year>2026</year></date><date date-type="received"><day>22</day><month>1</month><year>2026</year></date><date date-type="accepted"><day>10</day><month>6</month><year>2026</year></date></history><pub-history><event event-type="pmc-release"><date><day>27</day><month>07</month><year>2026</year></date></event><event event-type="pmc-live"><date><day>28</day><month>07</month><year>2026</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2026-08-21 23:25:18.397"><day>21</day><month>08</month><year>2026</year></date></event></pub-history><permissions><copyright-statement content-type="article-copyright">Copyright © 2026 Soraya Conroy et al. The Breast Journal published by John Wiley &amp; Sons Ltd.</copyright-statement><copyright-year>2026</copyright-year><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>This is an open access article under the terms of the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</ext-link> License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="TBJ-2026-2657384.pdf"/><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pdf" xlink:href="file:TBJ-2026-2657384.pdf"/><abstract><sec id="sec-0001"><title>Introduction</title><p>It is estimated that 5%–10% of patients who develop breast cancer have a causative inherited pathogenic or likely pathogenic variant (P/LP variant). In 2020, the UK National Test Directory published criteria for mainstream genetic testing for breast cancer patients (R208) and, subsequently, eligibility criteria to determine which patients are eligible for gene testing and PARP inhibitor treatment (R444.1).</p></sec><sec id="sec-0002"><title>Methods</title><p>Using the clearly defined criteria from NHS genomics, eligibility for testing under R208/R444.1 was determined for all patients diagnosed with breast cancer between March 2021 and March 2025. Eligible patients were offered genetic testing. Incidence of P/LP variants and impact on treatment were examined.</p></sec><sec id="sec-0003"><title>Results</title><p>A total of 1812 patients had new DCIS/invasive breast cancer diagnoses, 255 were eligible for testing and 196 consented. Of these, 28 patients (14.3%) had a P/LP variant. Eight of these patients were eligible only using family history criteria. Twenty‐one patients were eligible for breast conservation surgery. Preoperative genetic results were available for 13: eight patients opted for bilateral mastectomy rather than breast conservation. Where results were available postoperatively, three of eight patients who had breast conservation are planning bilateral risk reducing surgery. Three women newly diagnosed with a BRCA variant received a PARP inhibitor. Eligibility assessment for testing was time‐consuming for trained clinicians.</p></sec><sec id="sec-0004"><title>Conclusion</title><p>14.3% of patients eligible and tested for a breast cancer–related hereditary P/LP variant were positive, which aligns with the expected number predicted by Genomics England. Family history scoring is an important element. Positive results were associated with changes in surgical decision‐making for 14 women and enabled 3 patients to receive a PARP inhibitor.</p></sec></abstract><counts><fig-count count="6"/><table-count count="2"/><ref-count count="42"/><page-count count="14"/><word-count count="6532"/></counts><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta><custom-meta><meta-name>source-schema-version-number</meta-name><meta-value>2.0</meta-value></custom-meta><custom-meta><meta-name>cover-date</meta-name><meta-value>2026</meta-value></custom-meta><custom-meta><meta-name>details-of-publishers-convertor</meta-name><meta-value>Converter:WILEY_ML3GV2_TO_JATSPMC version:6.8.4 mode:remove_FC converted:27.07.2026</meta-value></custom-meta></custom-meta-group></article-meta><notes><p content-type="self-citation">
+<mixed-citation publication-type="journal" id="tbj2657384-cit-2001">
+<string-name name-style="western">
+<surname>Conroy</surname>, <given-names>Soraya</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Keane</surname>, <given-names>Emma</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Rehman</surname>, <given-names>Bushra</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Wyborn</surname>, <given-names>Eleanor</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Brown</surname>, <given-names>Catherine</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Chen</surname>, <given-names>Lamb</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Chatten</surname>, <given-names>Josh</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Durston‐Rand</surname>, <given-names>Elijah</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Sheehan</surname>, <given-names>Blaise</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Ferguson</surname>, <given-names>Elizabeth</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Miles</surname>, <given-names>Tracie</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Beck</surname>, <given-names>Emma</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Hunter‐Smith</surname>, <given-names>Alison</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Laban</surname>, <given-names>Christiana</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Smith</surname>, <given-names>Katherine</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Dalgliesh</surname>, <given-names>Diana</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Bowen</surname>, <given-names>Rebecca</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Laurence</surname>, <given-names>Nicola</given-names>
+</string-name>, 
+<article-title>Implementation and Audit of Mainstream Genetic Testing Within a High‐Volume UK Breast Unit for Pathogenic Variations Associated With Breast Cancer Using the R208 and R444.1 National Test Directory Criterion</article-title>, 
+<source>The Breast Journal</source>, <volume>2026</volume>, <elocation-id>2657384</elocation-id>, 14 pages, <year>2026</year>. 
+<pub-id pub-id-type="doi">10.1155/tbj/2657384</pub-id>
+<pub-id pub-id-type="pmcid">PMC13402888</pub-id><pub-id pub-id-type="pmid">42504120</pub-id></mixed-citation>
+</p><fn-group><fn id="note-0001"><p>
+<bold>Academic Editor:</bold> Imtiaz Wani</p></fn></fn-group></notes></front><body><sec id="sec-0005"><title>1. Introduction</title><p>With approximately 2.3 million new breast cancer diagnoses each year, it has one of the highest hereditary causes of all cancers. 5%–10% of those diagnosed are thought to harbor a pathogenic or likely pathogenic variant (P/LP variant), increasing their susceptibility to the disease [<xref rid="bib-0001" ref-type="bibr">1</xref>, <xref rid="bib-0002" ref-type="bibr">2</xref>]. Mainstream genetic testing for breast cancer was introduced in the UK in 2018 under clinical indications described in the National Genomic Test Directory (R208) to streamline access [<xref rid="bib-0003" ref-type="bibr">3</xref>, <xref rid="bib-0004" ref-type="bibr">4</xref>]. This set out standardized criteria and a clinical pathway for genetic testing across the country, enabling nongenetic specialists including oncologists, breast clinicians, breast surgeons, and clinical nurse specialists to counsel and offer genetic tests to eligible patients [<xref rid="bib-0005" ref-type="bibr">5</xref>, <xref rid="bib-0006" ref-type="bibr">6</xref>]. In line with NICE guidance (CG164), these criteria were designed to identify those patients with a ≥ 10% probability of carrying a P/LP variant [<xref rid="bib-0007" ref-type="bibr">7</xref>].</p><p>In July 2023, following implementation of R208, the R444.1 panel was also offered to patients who may benefit from treatment with a PARP (poly‐ADP ribose polymerase) inhibitor if found to have a BRCA pathogenic variant. This set of complex criteria is based on postoperative pathological factors [<xref rid="bib-0006" ref-type="bibr">6</xref>]. Initially, offering the full panel of genes, this was changed to BRCA1, BRCA2, and PALB2 only [<xref rid="bib-0008" ref-type="bibr">8</xref>]. The R208 eligibility criteria were also expanded, increasing the age cutoff for some subgroups [<xref rid="bib-0006" ref-type="bibr">6</xref>].</p><p>Implementation of mainstream testing requires several processes. These include a process to assess eligibility of each patient diagnosed with invasive breast cancer or high‐grade DCIS as well as a program of training for clinicians to counsel on the risks and benefits of genetic testing, obtain informed consent and deliver the results [<xref rid="bib-0009" ref-type="bibr">9</xref>, <xref rid="bib-0010" ref-type="bibr">10</xref>].</p><p>Some of the R208 eligibility criteria are categorical data such as age at diagnosis, triple‐negative receptor status, and bilateral disease, which are readily and easily identified. However, eligibility based on family history requires more complex and detailed information for calculations to be made based on both the affected family member/s and specific tumor factors (Fig <xref rid="fig-0001" ref-type="fig">1</xref>) [<xref rid="bib-0011" ref-type="bibr">11</xref>–<xref rid="bib-0014" ref-type="bibr">14</xref>]. The eligibility criteria for R444.1 are complex and challenging to assess within the multidisciplinary team (MDT) meeting. This included calculation of the CPS (Clinical Pathologic Stage) + EG (Estrogen receptor status and Grade) score (Figure <xref rid="fig-0004" ref-type="fig">A1</xref>). It is important to ensure all patients who are eligible receive the opportunity for testing and access to PARPi where appropriate (Figure <xref rid="fig-0001" ref-type="fig">1</xref>). There is an argument to offer genetic testing to all patients who have a breast cancer diagnosis [<xref rid="bib-0015" ref-type="bibr">15</xref>]. However, testing all would mean a significant amount of time spent counseling, taking blood, testing, and delivering results when just a small proportion of patients outside of the R208 criteria will harbor a P/LP variant. Clinical time might be better spent empowering patients found to have a P/LP variant to make well‐informed choices as regard to their treatment.</p><fig position="float" fig-type="FIGURE" id="fig-0001" orientation="portrait"><label>FIGURE 1</label><caption><p>R208 and R444.1 testing criteria—National Genomic Test Directory, testing criteria for rare and inherited disease (version 8.1 July 2025). <italic toggle="yes">Source</italic>: NHS England National Genomic Test Directory. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.england.nhs.uk/wp-content/uploads/2018/08/rare-and-inherited-disease-eligibility-criteria-V8.1.pdf" ext-link-type="uri">https://www.england.nhs.uk/wp-content/uploads/2018/08/rare-and-inherited-disease-eligibility-criteria-V8.1.pdf</ext-link> [<xref rid="bib-0006" ref-type="bibr">6</xref>].</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-1" orientation="portrait" xlink:href="TBJ-2026-2657384-g006.jpg"/></fig><p>We implemented and prospectively audited the pathway to establish which of our patients were eligible for genetic testing under R208 criteria. We determined what proportion of those tested were found to have a P/LP variant and if this aligned to &gt; 10%, predicted by NHS genomics. Furthermore, which of the R208 eligibility criteria were met and the impact this had on patient decision making for surgical treatment. Finally, we looked to see how many patients had tested under R444.1 and which received a PARPi.</p></sec><sec id="sec-0006"><title>2. Method</title><p>Following published guidance and clinician attendance at an NHS genomics online education program, the standardized protocol was implemented. While not independently checked, the protocol followed guidance from South West genomics [<xref rid="bib-0005" ref-type="bibr">5</xref>]. All newly referred patients to the breast unit at the Royal United Hospital (RUH), Bath, were sent a questionnaire to complete prior to their initial appointment. Questions were asked about their presentation, as well as those relevant to the Manchester scoring system to assess eligibility for testing. This information was available in the electronic records.</p><p>Each week, responsible clinicians reviewed all patients with a new breast cancer diagnosis from the MDT meeting list. Clinical parameters and family history data were assessed for eligibility for testing under R208 as detailed in Figure <xref rid="fig-0001" ref-type="fig">1</xref>. Family history eligibility was assessed with the Manchester score or the CanRisk score.</p><p>The Manchester score is a tool used to assess a patient’s family history of cancer and correlates with the likelihood of an underlying P/LP variant in BRCA1 or BRCA2 being present [<xref rid="bib-0012" ref-type="bibr">12</xref>, <xref rid="bib-0013" ref-type="bibr">13</xref>]. Manchester scores were calculated for those patients who did not fulfill other eligibility criteria. Where patients had a family history of breast, ovarian, pancreatic, or prostate cancer but did not reach a Manchester score of 15, CanRisk assessments were undertaken. CanRisk is a web‐based tool to predict each individual’s risk of developing breast, ovarian, and prostate cancers, as well as the probability of having a P/LP variant in high‐ and moderate‐risk genes [<xref rid="bib-0011" ref-type="bibr">11</xref>, <xref rid="bib-0014" ref-type="bibr">14</xref>, <xref rid="bib-0016" ref-type="bibr">16</xref>, <xref rid="bib-0017" ref-type="bibr">17</xref>].</p><p>Postoperative patient data were reviewed for assessment of eligibility for R444.1/PARPi based on diagnostic and postoperative histology (Figure <xref rid="fig-0001" ref-type="fig">1</xref>).</p><p>All breast cancer patients were discussed at the MDT meeting, and those eligible for R208 testing were recorded. The patient was counseled, either by the trained consultant or by the cancer nurse specialists.</p><p>Patients who consented to testing had blood sent to the Genomic Hub laboratory in Bristol. Table <xref rid="tbl-0001" ref-type="table">1</xref> illustrates the genes tested for under the R208 and R444.1 criteria. Results were returned to the patients within 2–12 weeks.</p><table-wrap position="float" id="tbl-0001" content-type="TABLE" orientation="portrait"><label>TABLE 1</label><caption><p>Genes tested under R208 and R444.1.</p></caption><table frame="hsides" rules="groups"><col span="1"/><col span="1"/><col span="1"/><thead><tr><th align="left" rowspan="1" colspan="1"> </th><th align="center" rowspan="1" colspan="1">R208</th><th align="center" rowspan="1" colspan="1">R444.1</th></tr></thead><tbody><tr><td rowspan="7" align="left" colspan="1">Genes Tested</td><td align="center" rowspan="1" colspan="1">BRCA1</td><td align="center" rowspan="1" colspan="1">BRCA1</td></tr><tr><td align="center" rowspan="1" colspan="1">BRCA2</td><td align="center" rowspan="1" colspan="1">BRCA2</td></tr><tr><td align="center" rowspan="1" colspan="1">PALB2</td><td align="center" rowspan="1" colspan="1">PALB2</td></tr><tr><td align="center" rowspan="1" colspan="1">CHEK2</td><td align="center" rowspan="1" colspan="1"> </td></tr><tr><td align="center" rowspan="1" colspan="1">ATM</td><td align="center" rowspan="1" colspan="1"> </td></tr><tr><td align="center" rowspan="1" colspan="1">RAD51C</td><td align="center" rowspan="1" colspan="1"> </td></tr><tr><td align="center" rowspan="1" colspan="1">RAD51D</td><td align="center" rowspan="1" colspan="1"> </td></tr></tbody></table></table-wrap><p>All patients who were found to have a P/LP variant were referred to the Clinical Genetics Rapid Access Cancer Clinic. Here, patients received further counseling on cancer risks, enhanced screening, risk‐reduction surgery, and implications for family members.</p><p>Those patients with a high‐risk family history or those &lt; 30 years who were not found to have a P/LP variant were referred to the clinical genetics team for further counseling about their risk, relative to the general population and consideration of further testing. Those with a reported variation of unknown significance (VUS) would have been referred on to genetics.</p><p>An audit of this prospectively implemented pathway was registered with the hospital audit department (audit code: BREAST/CA/2025‐26/02). Ethical approval was not required as this was an audit/service evaluation. The audit was carried out to ensure that the assumption from NHS genomics, that approximately 10% of patients tested would have a P/LP variant, was true in our unit. Data were included for consecutive patients diagnosed with breast cancer between March 2021 and 2025.</p><p>Data to identify all patients eligible for testing were determined from the patient record. Eligibility assessment followed a standardized protocol as recommended by NHS genomics [<xref rid="bib-0006" ref-type="bibr">6</xref>]. For those eligible patients, records were analyzed to determine reasons for eligibility and if the patient was tested. If not tested, documentation was scrutinized to determine why. If there was no reason recorded as to why the patient was not tested, the assumption was made that genetic testing was not discussed as a clinical error. There would be the possibility that the patient declined, but unless documented, these patients were recorded as not discussed. For those tested, results were recorded. Patients with each P/LP variant were recorded. The medical and surgical choices (including breast conservation versus mastectomy and eligibility for PARPi) were recorded.</p><p>During this time frame, eight patients, already known to have a P/LP variant but declined risk reduction surgery, were diagnosed with breast cancer. They were excluded from the numbers of patients diagnosed through mainstream testing.</p></sec><sec id="sec-0007"><title>3. Results</title><p>Between March 2021 and March 2025, 1812 patients received a new breast cancer diagnosis. Two hundred and fifty‐five were eligible for genetic testing based on the R208 or R444.1 criteria (Figure <xref rid="fig-0002" ref-type="fig">2</xref>). Thirteen patients were excluded as their care moved to the private sector, died prior to discussion, or already had a known P/LP variant. Twenty‐four patients declined testing. As part of the informed consent process, patients were informed that if testing is initially declined, the patient could reconsider this option. Reasons for declining testing were not always recorded. If recorded, the most common reason was that they would consider it in the future. A further 22 patients were eligible but not tested; it is presumed that testing was not discussed but this information was limited. One hundred and ninety‐six patients underwent genetic testing. Of the 191 patients who were tested under R208, 27 were found to have a P/LP variant. Three of those were eligible for a PARPi. Of the five patients tested under R444.1, one was found to have a P/LP variant. Supporting Table <xref rid="sec-0021" ref-type="sec">1</xref> shows the specific variations identified.</p><fig position="float" fig-type="FIGURE" id="fig-0002" orientation="portrait"><label>FIGURE 2</label><caption><p>Number of patients eligible, tested and found to have a P/LP variant and impact on treatment (PARP = poly‐ADP ribose polymerase).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-3" orientation="portrait" xlink:href="TBJ-2026-2657384-g005.jpg"/></fig><p>14.3% of those tested had a P/LP variant, resulting in an overall rate of all patients diagnosed with breast cancer during the study period of 1.5%.</p><p>No patients had a reported VUS. With mainstream testing, patients with a variant of uncertain clinical significance (VUS) are not reported back as such unless this approaches the likely pathogenic classification boundary.</p><p>Figure <xref rid="fig-0003" ref-type="fig">3</xref> highlights the percentage of patients eligible for testing under each R208, and the percent was found to have a P/LP variant. Those who fulfilled more than one criterion for testing were recorded more than once, although complex family history scores may not have been determined if patients had met a simpler R208 criterion.</p><fig position="float" fig-type="FIGURE" id="fig-0003" orientation="portrait"><label>FIGURE 3</label><caption><p>Percentage of patients eligible for testing under each R208 criterion and the percent of those found to have a P/LP variant (BC =breast cancer, age = years).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-5" orientation="portrait" xlink:href="TBJ-2026-2657384-g004.jpg"/></fig><p>The most common genetic variants noted were BRCA1 and CHEK2. Eight patients identified as having a P/LP variant were eligible and offered testing based on their family history score alone.</p><sec id="sec-0008"><title>3.1. Patients Eligible for Breast Conservation Breast Cancer Surgery (Table <xref rid="tbl-0002" ref-type="table">2</xref>)</title><p>Of the 27 patients found to have a P/LP variant through R208, 21 patients were eligible for breast conservation surgery. Eligibility for R444.1 is determined postoperatively.</p><table-wrap position="float" id="tbl-0002" content-type="TABLE" orientation="portrait"><label>TABLE 2</label><caption><p>Patient characteristics, mutation status, surgical decision‐making, and PARP inhibitor eligibility in the initial treatment pathway.</p></caption><table frame="hsides" rules="groups"><col span="1"/><col span="1"/><col span="1"/><col span="1"/><col span="1"/><col span="1"/><col span="1"/><col span="1"/><col span="1"/><thead><tr><th align="left" rowspan="1" colspan="1">Pathogenic/likely pathogenic variation</th><th align="center" rowspan="1" colspan="1">Age at diagnosis (years)</th><th align="center" rowspan="1" colspan="1">Eligibility checklist met: (R208/R444.1) (age in years)</th><th align="center" rowspan="1" colspan="1">Result known at time of surgical phase of treatment</th><th align="center" rowspan="1" colspan="1">Breast conservation surgery</th><th align="center" rowspan="1" colspan="1">
+<p>Postoperative stage</p>
+<p>ER &amp; Her2</p>
+</th><th align="center" rowspan="1" colspan="1">Mastectomy therapeutic side</th><th align="center" rowspan="1" colspan="1">Mastectomy contralateral side</th><th align="center" rowspan="1" colspan="1">PARP inhibitor prescribed</th></tr></thead><tbody><tr><td align="left" rowspan="1" colspan="1">BRCA1</td><td align="center" rowspan="1" colspan="1">37</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>BC (age &lt; 40)</p></list-item><list-item><p>Bilateral BC (age &lt; 60)</p></list-item><list-item><p>Triple negative BC (age &lt; 60)</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">No, was eligible</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT0N0M0</p></list-item><list-item><p>ER 0/8 Her2 –ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Yes, therapeutic (bilateral cancer)</td><td align="center" rowspan="1" colspan="1">No</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA1</td><td align="center" rowspan="1" colspan="1">44</td><td align="center" rowspan="1" colspan="1">Ashkenazi Jewish ancestry</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">No, was eligible</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT2N1a</p></list-item><list-item><p>ER 8/8 Her2 −ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Yes, RRM at time of cancer surgery</td><td align="center" rowspan="1" colspan="1">No</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA1</td><td align="center" rowspan="1" colspan="1">28</td><td align="center" rowspan="1" colspan="1">BC (age &lt; 40)</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">No, was eligible</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT0N1a</p></list-item><list-item><p>ER 3/8 Her2 –ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Yes, RRM at time of cancer surgery</td><td align="center" rowspan="1" colspan="1">Eligible, prescribed</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA2</td><td align="center" rowspan="1" colspan="1">66</td><td align="center" rowspan="1" colspan="1">Family history score</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">No, was eligible</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT0N0</p></list-item><list-item><p>ER 0/8 Her2 −ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Yes, RRM at time of cancer surgery</td><td align="center" rowspan="1" colspan="1">No</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">PALB2</td><td align="center" rowspan="1" colspan="1">50</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>Triple negative BC (age &lt; 60)</p></list-item><list-item><p>Family history score</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">No, was eligible</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT0N0</p></list-item><list-item><p>ER 2/8 Her2 −ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Planned at a later date</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">CHEK2</td><td align="center" rowspan="1" colspan="1">39</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>BC (age &lt; 40)</p></list-item><list-item><p>Triple negative BC (age &lt; 60)</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">No, was eligible</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>pT2N1(mic)</p></list-item><list-item><p>ER 0/8 Her2 −ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Yes, RRM at time of cancer surgery</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">CHEK2</td><td align="center" rowspan="1" colspan="1">48</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>Bilateral BC (age &lt; 60)</p></list-item><list-item><p>Family history score</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">No, was eligible on one side only</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT3N1a ypT0N0</p></list-item><list-item><p>ER 8/8 Her2 +ve bilaterally</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Yes, therapeutic (bilateral cancer)</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">ATM</td><td align="center" rowspan="1" colspan="1">34</td><td align="center" rowspan="1" colspan="1">BC (age &lt; 40)</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">No, was eligible</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT1N0M0</p></list-item><list-item><p>ER 8/8 Her2 –ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Yes, RRM at time of cancer surgery</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA1</td><td align="center" rowspan="1" colspan="1">45</td><td align="center" rowspan="1" colspan="1">Triple negative BC (age &lt; 60)</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT0N1a</p></list-item><list-item><p>ER 0/8 Her2 –ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Planned for bilateral DIEP when BMI lower</td><td align="center" rowspan="1" colspan="1">Planned at a later date</td><td align="center" rowspan="1" colspan="1">Eligible, prescribed</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">PALB2</td><td align="center" rowspan="1" colspan="1">37</td><td align="center" rowspan="1" colspan="1">BC (age &lt; 40)</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypTisN0</p></list-item><list-item><p>ER 3/8 Her2 −ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">CHEK2</td><td align="center" rowspan="1" colspan="1">56</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>Triple negative BC (age &lt; 60)</p></list-item><list-item><p>Bilateral BC (age &lt; 60)</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>pT1N0</p></list-item><list-item><p>ER 0/8 Her2 –ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">Previous therapeutic mastectomy</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">CHEK2</td><td align="center" rowspan="1" colspan="1">36</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>BC (age &lt; 40) Family history score</p></list-item><list-item><p>BC (age &lt; 45) + first degree relative with BC (age &lt; 45)</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT1c N1a</p></list-item><list-item><p>ER 6/8 Her2 +ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Planned for bilateral DIEP when BMI lower</td><td align="center" rowspan="1" colspan="1">Planned at a later date</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">CHEK2</td><td align="center" rowspan="1" colspan="1">45</td><td align="center" rowspan="1" colspan="1">Family history score</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT0N0</p></list-item><list-item><p>ER 5/8 Her2 +ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">PALB2</td><td align="center" rowspan="1" colspan="1">79</td><td align="center" rowspan="1" colspan="1">Bilateral BC (age &lt; 60) Family history score</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">No, not eligible</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>pT1N0M0</p></list-item><list-item><p>ER 2/8 Her2 −ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">No but elderly (late 70s)</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA1</td><td align="center" rowspan="1" colspan="1">68</td><td align="center" rowspan="1" colspan="1">Family history score</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>pT2N1a</p></list-item><list-item><p>ER 8/8 Her2 −ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Planned RRM but became metastatic</td><td align="center" rowspan="1" colspan="1">Planned RRM but became metastatic</td><td align="center" rowspan="1" colspan="1">No</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA1</td><td align="center" rowspan="1" colspan="1">37</td><td align="center" rowspan="1" colspan="1">BC (age &lt; 40)</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>pT2N0</p></list-item><list-item><p>ER 8 Her2 1+</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Planned at a later date</td><td align="center" rowspan="1" colspan="1">Planned at a later date</td><td align="center" rowspan="1" colspan="1">No</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA2</td><td align="center" rowspan="1" colspan="1">66</td><td align="center" rowspan="1" colspan="1">Family history score</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>pT1N0</p></list-item><list-item><p>ER 8 Her2 0</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Planned at a later date</td><td align="center" rowspan="1" colspan="1">Planned at a later date</td><td align="center" rowspan="1" colspan="1">No</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA2</td><td align="center" rowspan="1" colspan="1">48</td><td align="center" rowspan="1" colspan="1">Triple negative BC (age &lt; 60)</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT0N0</p></list-item><list-item><p>ER 0 Her2 0</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Planned at a later date</td><td align="center" rowspan="1" colspan="1">Planned at a later date</td><td align="center" rowspan="1" colspan="1">No</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA2</td><td align="center" rowspan="1" colspan="1">59</td><td align="center" rowspan="1" colspan="1">Family history score</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>pT1N0</p></list-item><list-item><p>ER 8/8 Her2 −ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">No</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">PALB2</td><td align="center" rowspan="1" colspan="1">70</td><td align="center" rowspan="1" colspan="1">R444.1</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>pT1N1</p></list-item><list-item><p>ER 0/8 Her2 1+</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">CHEK2</td><td align="center" rowspan="1" colspan="1">54</td><td align="center" rowspan="1" colspan="1">Family history score</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>pT1N0</p></list-item><list-item><p>ER 5/8 Her2 −ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">RAD51D</td><td align="center" rowspan="1" colspan="1">49</td><td align="center" rowspan="1" colspan="1">Triple negative BC (age &lt; 60)</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>pT2N0M0</p></list-item><list-item><p>ER 0/8 Her2 −ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA1</td><td align="center" rowspan="1" colspan="1">38</td><td align="center" rowspan="1" colspan="1">BC (age &lt; 40) Family history score</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">No, not eligible</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT2N2a</p></list-item><list-item><p>ER 7/8 Her2 1+</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Planned at a later date</td><td align="center" rowspan="1" colspan="1">Eligible, prescribed</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA2</td><td align="center" rowspan="1" colspan="1">47</td><td align="center" rowspan="1" colspan="1">Bilateral BC (age &lt; 60)</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">No, not eligible</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>pT3 N3a</p></list-item><list-item><p>ER 8/8 Her2 −ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Previous therapeutic mastectomy</td><td align="center" rowspan="1" colspan="1">Eligible: 2021 not offered</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA2</td><td align="center" rowspan="1" colspan="1">69</td><td align="center" rowspan="1" colspan="1">Family history score</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">No, not eligible</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>ypT2Nx (inoperable)</p></list-item><list-item><p>ER3 Her2 −ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">Previous therapeutic mastectomy</td><td align="center" rowspan="1" colspan="1">No</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">CHEK2</td><td align="center" rowspan="1" colspan="1">32</td><td align="center" rowspan="1" colspan="1">BC (age &lt; 40)</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">No, not eligible</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>pT2N1a</p></list-item><list-item><p>ER 8/8 Her2 +ve</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">Yes</td><td align="center" rowspan="1" colspan="1">No</td><td align="center" rowspan="1" colspan="1">N/A</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">BRCA1</td><td align="center" rowspan="1" colspan="1">43</td><td align="center" rowspan="1" colspan="1">
+<list list-type="simple"><list-item><p>BC (age &lt; 40) Bilateral BC (age &lt; 60)</p></list-item><list-item><p>Triple negative BC (age &lt; 60)</p></list-item></list>
+</td><td align="center" rowspan="1" colspan="1">N/A: metastatic</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">M1</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">No</td></tr><tr style="border-bottom:solid 1px #000000"><td colspan="9" rowspan="1">  </td></tr><tr><td align="left" rowspan="1" colspan="1">CHEK2</td><td align="center" rowspan="1" colspan="1">51</td><td align="center" rowspan="1" colspan="1">Family history score</td><td align="center" rowspan="1" colspan="1">N/A metastatic</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">M1</td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1"> </td><td align="center" rowspan="1" colspan="1">N/A</td></tr></tbody></table><table-wrap-foot><fn id="note-0002"><p>
+<italic toggle="yes">Note:</italic> DIEP, deep inferior epigastric artery perforator; Her2, human epidermal growth factor receptor 2.</p></fn><fn id="note-0003"><p>Abbreviations: ANC, axillary node clearance; BC, breast cancer; BMI, body mass index; ER, estrogen receptor; PARP, poly‐ADP ribose polymerase; RRM, risk reducing mastectomy.</p></fn></table-wrap-foot></table-wrap><p>Of those eligible for breast conservation, 13 patients had received genetic test results prior to surgery. Eight of these patients opted for therapeutic mastectomy, five of whom also opted for contralateral risk reducing mastectomy (RRM) with their cancer surgery, and one of whom plans an RRM once their cancer treatment is complete. Five patients opted to continue with breast conservation, two of whom plan to have risk reducing bilateral deep inferior epigastric artery perforator (DIEP) flap reconstruction when their BMI has reduced.</p><p>Of those eight patients who did not have genetic test results at the time of surgery, three are planning bilateral risk reducing mastectomies.</p></sec><sec id="sec-0009"><title>3.2. Patients Not Eligible for Breast Conservation Breast Cancer Surgery</title><p>Five patients with a P/LP variant required a therapeutic mastectomy as they were not eligible for breast conservation. Two patients had a historic therapeutic mastectomy on the contralateral side. One patient had results returned before surgery and declined an RRM. Of the two remaining patients, one has planned an RRM and one is still receiving systematic anticancer therapy and risk reducing surgery has not yet been discussed.</p><p>One patient was eligible under R444.1 only. They underwent breast conservation and have currently declined bilateral risk reduction surgery. Two patients were found to have distant metastasis and thus did not have surgery. Overall, 15 of the 28 patients with a P/LP variant have or will likely change their surgical plan based on this positive result (Figure <xref rid="fig-0002" ref-type="fig">2</xref>).</p><p>Three patients with a BRCA pathogenic variant were eligible for treatment with a PARPi. One patient would have been eligible but was diagnosed prior to R444.1 criteria being approved.</p></sec></sec><sec id="sec-0010"><title>4. Discussion</title><p>“Next‐generation sequencing,” a technology for DNA and RNA sequencing and detection of P/LP variants, has transformed genetic testing, enabling faster, higher‐capacity laboratory workflows [<xref rid="bib-0018" ref-type="bibr">18</xref>]. Rather than testing every patient, criteria were developed to identify most P/LP variants or those likely to benefit from PARPi [<xref rid="bib-0006" ref-type="bibr">6</xref>, <xref rid="bib-0019" ref-type="bibr">19</xref>]. By identifying variants during the treatment pathway, patients are enabled to make more informed decisions about their surgical and oncological options.</p><sec id="sec-0011"><title>4.1. Who Should We Test?</title><p>Patients were informed of their eligibility for genetic testing within days of their cancer diagnosis. The timing of the conversation, where the genetic susceptibility is raised, can be challenging. Following a literature review of the psychological impact of genetic testing in breast cancer patients, Schlich‐Bakker et al. suggested that when discussing genetic testing, clinicians need to be aware of possible high psychological distress and additional counseling needs [<xref rid="bib-0020" ref-type="bibr">20</xref>]. Identification of a high‐risk P/LP variant can influence surgical options, as well as offer the opportunity for PARPi [<xref rid="bib-0019" ref-type="bibr">19</xref>, <xref rid="bib-0021" ref-type="bibr">21</xref>]. However, for some patients, it is simply too early for them to consider this, and it is reasonable to allow for breast conservation with a plan to revisit conversations later. Neoadjuvant chemotherapy may allow for more time and opportunity to discuss testing. We found that there needed to be an individualized approach to consent, and that patients varied in their readiness for testing.</p><p>14.3% of our breast cancer patients, eligible for genetic testing, were found to carry a P/LP variant. Although time consuming to accurately determine the criteria for testing under family history scoring, we showed the importance of a robust system to assess eligibility to ensure the pick‐up rate of P/LP variants reaches the 10% minimum target as set out by NICE and Genomics England [<xref rid="bib-0007" ref-type="bibr">7</xref>].</p><p>The aggregate prevalence of P/LP variants has been estimated at 5%–10% among women with breast cancer [<xref rid="bib-0001" ref-type="bibr">1</xref>, <xref rid="bib-0002" ref-type="bibr">2</xref>, <xref rid="bib-0022" ref-type="bibr">22</xref>]. Total incidence of P/LP variants within our breast cancer patient population analyzed during our study period was 1.5%. If we include those patients previously known to have a P/LP variant who developed breast cancer within the time frame and also assume that there was a 14.3% chance of picking up a P/LP variant in those patients who were eligible but not tested, this is increased to 2%. This is significantly fewer than the 5%–10% expected. However, Hu et al. have discussed that these prevalences and associated risks of breast cancer are based on high‐risk women and studies of only limited size have evaluated P/LP variants in multigene panels in women with breast cancer unselected for family history or age at diagnosis [<xref rid="bib-0023" ref-type="bibr">23</xref>]. Thus, current estimates of prevalence of P/LP variants may be overcalled. Furthermore, there are increasingly more patients who are known to have a P/LP variant and choose risk reduction surgery before a breast cancer develops. These patients would not appear in the mainstream screening population, as their risk reducing surgery removes the risk of developing breast cancer.</p><p>Criteria for testing are a controversial subject. It has been suggested to offer genetic testing to all patients with breast cancer [<xref rid="bib-0015" ref-type="bibr">15</xref>]. Tung et al. argue that this would place an enormous strain on the limited number of genetic counselors and that cost‐effectiveness data are inconsistent. They discuss that studies have shown an increase in inappropriate mastectomies, omission of radiation, and even unnecessary oophorectomies for patients with moderate‐risk variants. There is also a lack of a clinical workforce adequately trained in cancer genetics, which increases the potential for misinterpretation of variants and inappropriate management recommendations [<xref rid="bib-0024" ref-type="bibr">24</xref>].</p><p>The team leading the BRCA‐DIRECT trial are hoping to reduce workforce and costs associated with testing, which would enable testing for all. Torr et al. have developed a digital pathway for diagnostic germline genetic testing and offered testing to all new breast cancer patients using a buccal swab. They demonstrated noninferiority (and superiority) in uptake of testing when utilizing a fully digital pathway vs partially digital pathway. 3% (30/999) of participants were found to have a P/LP variant. What is not clear is how many additional patients were identified that would have been tested through the R208/R444.1 criteria [<xref rid="bib-0025" ref-type="bibr">25</xref>].</p><p>American Society of Surgical Oncology (ASCO) Guidelines recommend testing patients diagnosed with breast cancer ≤ 65 years. If &gt; 65 years, testing is also available if triple‐negative, a personal, or family history to suggest the possibility of a P/LP variant, patients with breast cancer assigned male at birth, those of Ashkenazi Jewish ancestry or are members of a population with an increased prevalence of founder variants. These criteria although still more complex than testing all would test many more patients than those under the R208/R444.1 criteria [<xref rid="bib-0026" ref-type="bibr">26</xref>].</p><p>We would argue that one area of resistance to adoption of all R208/R444.1 pathways is the complexity of the eligibility criteria, especially when considering the family history eligibility. To address this, we accelerated our process initially with the use of an electronic patient questionnaire whereby patients entered information online before their clinic appointment. There were direct questions relating to all criteria associated with the Manchester scoring system. Despite this, within our cohort, 22 patients who were eligible were not tested, and as this was a retrospective audit, there was limited information as to why. There may be several reasons including possible communication errors between those determining eligibility and the surgeon seeing the patient. It may not have been clear to the team at the time that these patients were eligible. These issues would be more apparent during the infancy of a pathway implementation when change to a pathway can be a challenge to clinical teams. This should be noted as a potential cause of selection bias. To address this, in collaboration with the computer science department at the University of Bristol, we are developing an algorithmic digital program that will assess eligibility for all patients if appropriate parameters are entered. This runs alongside other codes as part of a general MDT decision making tool looking at eligibility for several MDT outcomes in addition to the R208/R444.1 criteria.</p><p>Figure <xref rid="fig-0005" ref-type="fig">A2</xref> demonstrates a patient’s eligibility for R208 using the Manchester score. From data entered, the Manchester score is 15 = 4 (patient age 55) + 6 (sister: cancer breast at 45) −1 (ER positive HER2 negative) + 4 (adopted) + 2 (paternal side prostate cancer at 40). Having reached the threshold of 15, the code allows the clinician information to be generated—in this demonstration case, the patient is eligible for testing under R208.</p><p>Figure <xref rid="fig-0006" ref-type="fig">A3</xref> similarly shows a patient who has an ER positive, HER 2 negative breast cancer who has had neoadjuvant chemotherapy and is eligible for R444.1 as they have a calculated CPS + EG score of 3. This program runs alongside the MDT and thus reveals other treatments and investigations for which this demonstration patient would be eligible.</p><p>Having discussed who to test, we realize that a small proportion of patients declined testing at initial consultation. In our cohort, this amounted to 24 patients. It is expected that a few would decline testing as they would prefer not to know a result that would not change their prognosis; the reasons that our patients declined testing were not examined within this study. When interrogating the notes, the main reason given was that they would like to revisit this decision in the future. As an implementation outcome, we will recommend more formal documentation regarding declining of testing. Smith‐Uffen et al. suggest that patients may decline testing due to language barriers, cultural and religious background, poor understanding, education, and literacy [<xref rid="bib-0027" ref-type="bibr">27</xref>]. In terms of ethnic background, the population that the RUH serves is predominantly white (88.7%). When looking at the index of multiple deprivation quintile, only 3.4% of our patients are within the most deprived group [<xref rid="bib-0028" ref-type="bibr">28</xref>]. While a lower socioeconomic status may be a factor associated with nonconsent for testing, there are likely to be other reasons that would be important to understand in ongoing research.</p></sec><sec id="sec-0012"><title>4.2. Surgical Choices</title><p>Where positive genetic test results were available and discussed with patients during the initial therapeutic surgical planning, the majority of patients opted for therapeutic mastectomy and, where eligible, contralateral risk reducing surgery (either immediate or delayed). Eligibility for risk reduction surgery for patients deemed to be at high risk was determined by the geneticist at the rapid access clinic. For those patients who were eligible for testing and were considering a bilateral DIEP flap reconstruction, the time frame to have results returned was very tight. This was especially so if there was no indication for neoadjuvant treatment. When an earlier result was imperative, the team at the regional Genomics Hub were very accommodating. It was also important to have the challenging conversation that having a mastectomy or indeed an RRM would not alter the prognosis of their presenting breast cancer [<xref rid="bib-0029" ref-type="bibr">29</xref>].</p><p>A proportion of patients who had tested positive for a P/LP variant and deemed to be high risk by the genetics team chose breast conservation surgery. They commonly felt that they were not ready for a mastectomy and required more time to process the genetic diagnosis and its implications. There is much discussion about the relevance of risk reducing surgery in patients who have a cancer diagnosis. Copson et al. following the POSH study suggested that decisions about the timing of additional surgery aimed at reducing future second primary‐cancer risks should consider patient prognosis associated with the first malignancy as well as patient preferences. Within this study, of the 338 patients with a BRCA pathogenic variant, 54 were reported to have developed a contralateral breast cancer within the follow‐up period, which may have been prevented had they undergone risk reduction surgery [<xref rid="bib-0029" ref-type="bibr">29</xref>]. More recently, Blondeaux et al. have shown that patients with BRCA pathogenic variant, a history of early breast cancer (stages I–III) and those 40 years or under, have a significantly improved overall‐ and disease‐free survival if they undertake risk reducing contralateral mastectomy [<xref rid="bib-0030" ref-type="bibr">30</xref>].</p><p>Care should be taken when offering mastectomy rather than breast conservation to patients with a P/LP variant, which confers a lower risk than variants such as BRCA. Some patients with such variants, when fully assessed by clinical genetics, may only have a moderate risk of a further breast cancer, for example, some ATM variants. Some women with an ATM have a lifetime risk of breast cancer of approximately 25%, the majority of which are ER‐positive, and it is not yet clear how the identification of an ATM variant in a patient newly diagnosed with breast cancer would impact their treatment and follow‐up [<xref rid="bib-0031" ref-type="bibr">31</xref>]. Similarly, patients with a VUS should be advised against risk reduction surgery [<xref rid="bib-0032" ref-type="bibr">32</xref>, <xref rid="bib-0033" ref-type="bibr">33</xref>]. This is especially so as there is emerging evidence that there is a benefit in the overall survival in favor of breast conservation surgery over mastectomy for all breast cancer patients [<xref rid="bib-0034" ref-type="bibr">34</xref>].</p></sec><sec id="sec-0013"><title>4.3. Further Implications of a Positive Test</title><p>We have seen that genetic testing, while providing patients with an opportunity to see whether an underlying P/LP variant has contributed to the development of their cancer, can result in anxiety and guilt with respect to the wider family. We cannot underestimate the complexity of the emotions around both a cancer diagnosis and the implications of genetic testing on patients and their families. Individual family dynamics can play a role in how patients feel about testing. Hughes et al. have found that many women found to have a PV go on to inform family members relatively quickly, with sisters often passing on information within a week of the test result [<xref rid="bib-0035" ref-type="bibr">35</xref>]. However, it has been noted that communicating results to family members may be a stressor for P/LP variant carriers [<xref rid="bib-0036" ref-type="bibr">36</xref>, <xref rid="bib-0037" ref-type="bibr">37</xref>]. With increased access to testing, we must consider the implications for the family members of patients who test positive for a P/LP variant. Furthermore, the more tests we do, the higher the pick‐up for VUS, adding uncertainty for patients and potentially increasing anxiety for patients and their families [<xref rid="bib-0020" ref-type="bibr">20</xref>].</p><p>In our experience, many patients described their own parents having symptoms of guilt in passing on a defective gene. Additionally, several relatives accessed private testing while waiting for the NHS genetic service. This led to problems with relatives who test positive in the private sector subsequently asking for surgery, before meeting the Clinical Genetics Service. There have been some uncertainties surrounding the validity of some private testing [<xref rid="bib-0038" ref-type="bibr">38</xref>, <xref rid="bib-0039" ref-type="bibr">39</xref>]. We have also noted, where several siblings have been found to be positive, there are differing approaches to telling their children. Awareness of these issues has facilitated the counseling process delivered by our cancer support nurse and has helped to prepare patients who are being tested for the challenges that may arise within the family.</p><p>For those patients who have a strong family history but do not test positive for a P/LP variant included in the R208/R444.1 panels, a referral for further counseling and testing for further P/LP variants (e.g., Tp53) from the genetics department is arranged. Tp53‐associated cancers usually present at a very young age with a very clear history of this gene within the family [<xref rid="bib-0040" ref-type="bibr">40</xref>]. Even if no P/LP variant is identified after further testing, there are other factors that determine risk in families such as single nucleotide polymorphisms and these patients may benefit from a genetic assessment and subsequent management with either surgery or more frequent and prolonged screening [<xref rid="bib-0041" ref-type="bibr">41</xref>].</p><p>Another important area of discussion is the subject of insurance. The Code of Genetic testing and insurance is an agreement between the Government and the Association of British Insurers (ABI). It explains what an insurance company is entitled to know about the genetic testing a patient may have had when they are accessing insurance. Currently, a patient would not have to tell insurers about the results of a predictive genetic test unless they are buying the largest amounts of insurance compared to the general market (e.g., life insurance above £500,000). This could change [<xref rid="bib-0042" ref-type="bibr">42</xref>].</p></sec><sec id="sec-0014"><title>4.4. Limitations</title><p>Although we demonstrated that the criteria for mainstream genetic testing result in a P/LP variant in &gt; 10% of those tested, there are limitations in this study.</p><p>This is a single‐center design in which only a small number of patients were found to harbor a P/LP variant. The local population served makes the data limited in its generalizability to the whole UK population. As we were not testing all patients within the scope of an audit, we are not able to know the total number of patients with a P/LP variant.</p><p>Furthermore, there is possible selection bias from patients who both declined testing and from those “not‐discussed” patients. As a department, we did not implement formal notation as to why patients declined testing and as such are unable to undertake a formal analysis of those who declined. Given the difficult circumstances of a cancer diagnosis, some patient refusal is expected; a prospective study to explore reasons patients decline genetic testing would be valuable. Several eligible patients were not tested due to presumed communication errors, clinician omission, or undocumented declines.</p><p>While we looked at those patients who were deemed eligible, we did not look for those who may have been eligible but missed. There is a dependence on the patients knowing and communicating their family history. Moreover, those eligible under the more straightforward criteria such as under 40 years old may also have been missed, although less likely. Similarly, eligible patients for the R444.1 may not have been picked up at the MDT.</p><p>In the surgical clinic, family history is obtained directly from the patient and assumed to be accurate, rather than reviewing all the relevant patient records: as is the standard practice in a genetics clinic. This reliance on patient‐reported family history and possible miscommunication between relatives regarding ages and cancer types may result in some patients being tested outside true eligibility.</p><p>The surgical decisions were made following a referral to the clinical geneticist and discussions with a variety of surgeons. There would be clinician biases and possibly fixed patient preferences, thus resulting in differences when counseling patients in their decision to have breast conservation or mastectomy.</p></sec></sec><sec id="sec-0015"><title>5. Conclusion</title><p>Access to mainstream genetic counseling and testing for P/LP variants associated with breast cancer has been a successful addition to the service that can be provided within the traditional breast clinic. While time consuming to determine eligibility, we have developed robust methods to speed up this process including the implementation of a preappointment questionnaire and development of an algorithmic program. We continue to improve our counseling skills with both practice and by listening to patient feedback. The criteria set out to pick up ≥ 10% of patients with a P/LP variant are accurate in our population. This has allowed patients to make informed choices in their cancer pathways and changed treatment decisions or pathways for 14 women found to harbor a P/LP variant. We recognize that the wider emotional implications of genetic testing for some patients and their families should not be underestimated.</p></sec><sec id="sec-0016"><title>Author Contributions</title><p>
+<bold>Soraya Conroy:</bold> formal analysis (lead), visualization (equal), investigation (equal), and writing–original draft preparation (lead); <bold>Emma Keane:</bold> data curation (equal) and writing–review and editing (equal); <bold>Bushra Rehman:</bold> data curation (equal), conceptualization (equal), and writing–original draft preparation (equal); <bold>Eleanor Wyborn:</bold> data curation (equal); <bold>Catherine Brown:</bold> data curation (equal); <bold>Lamb Chen:</bold> software (equal); <bold>Josh Chatten:</bold> software (equal); <bold>Elijah Durston-Rand:</bold> software (equal); <bold>Blaise Sheehan:</bold> software (equal); <bold>Elizabeth Ferguson:</bold> data curation (equal); <bold>Tracie Miles:</bold> writing–review and editing (equal); <bold>Emma Beck:</bold> visualization (equal); <bold>Alison Hunter-Smit</bold>h: formal analysis (equal), visualization (equal), and writing–review and editing (equal); <bold>Christiana Laban:</bold> writing–review and editing (equal); <bold>Katherine Smith:</bold> formal analysis (equal) and writing–review and editing (equal); <bold>Diana Dalgliesh:</bold> formal analysis (equal) and writing–review and editing (equal); <bold>Rebecca Bowen:</bold> formal analysis (equal) and writing–review and editing (equal); <bold>Nicola Laurence:</bold> conceptualization (lead), formal analysis (lead), project administration (lead), investigation (lead), supervision (lead), writing–original draft preparation (equal), and writing–review and editing (equal).</p></sec><sec id="sec-0017"><title>Funding</title><p>No funding was received for this manuscript.</p></sec><sec sec-type="COI-statement" id="sec-0018"><title>Conflicts of Interest</title><p>The authors declare no conflicts of interest.</p></sec><sec id="sec-0021"><title>Supporting Information</title><p>Additional supporting information can be found online in the Supporting Information section.</p></sec><sec sec-type="supplementary-material"><title>Supporting information</title><supplementary-material id="link-0001" position="float" content-type="local-data" orientation="portrait"><caption><p>
+<bold>Supporting Information 1</bold> Supporting Table 1: This table details the specific pathogenic or likely pathogenic variations identified in each individual patient.</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="TBJ-2026-2657384-s001.docx" position="float" orientation="portrait"/></supplementary-material></sec></body><back><sec sec-type="data-availability" id="sec-0020"><title>Data Availability Statement</title><p>The data that support the findings of this study are available on request from the corresponding author (NJL). The data are not publicly available due to restrictions, e.g., their containing information that could compromise the privacy of research participants.</p></sec><ref-list><ref id="bib-0001"><label>1</label><mixed-citation publication-type="miscellaneous" id="cit-0001">
+<string-name name-style="western">
+<surname>American Cancer Society</surname>
+</string-name>, <article-title>Breast Cancer Risk Factors you Cannot Change</article-title>, <year>2021</year>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.cancer.org/cancer/types/breast-cancer/risk-and-prevention/breast-cancer-risk-factors-you-cannot-change.html#:%7E:text=55%20and%20older.-" ext-link-type="uri">https://www.cancer.org/cancer/types/breast-cancer/risk-and-prevention/breast-cancer-risk-factors-you-cannot-change.html#:%7E:text=55%20and%20older.-,Inheriting%20certain%20gene%20changes,the%20BRCA1%20or%20BRCA2%20gene</ext-link>.</mixed-citation></ref><ref id="bib-0002"><label>2</label><mixed-citation publication-type="journal" id="cit-0002">
+<string-name name-style="western">
+<surname>Tung</surname>
+<given-names>N.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Lin</surname>
+<given-names>N. U.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Kidd</surname>
+<given-names>J.</given-names>
+</string-name> et al., <article-title>Frequency of Germline Mutations in 25 Cancer Susceptibility Genes in a Sequential Series of Patients With Breast Cancer</article-title>, <source>Journal of Clinical Oncology</source>. (<year>2016</year>) <volume>34</volume>, no. 13, <fpage>1460</fpage>–<lpage>1468</lpage>, <pub-id pub-id-type="doi">10.1200/JCO.2015.65.0747</pub-id>.<pub-id pub-id-type="pmid">26976419</pub-id>
+<pub-id pub-id-type="pmcid">PMC4872307</pub-id></mixed-citation></ref><ref id="bib-0003"><label>3</label><mixed-citation publication-type="book" id="cit-0003">
+<string-name name-style="western">
+<surname>Miles</surname>
+<given-names>T.</given-names>
+</string-name>, <source>Mainstreaming Cancer Susceptibility Gene Testing</source>, <year>2023</year>, <publisher-name>NHS England</publisher-name>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/mainstreaming-cancer-susceptibility-gene-testing/#:%7E:text=Mainstreaming%20of%20constitutional%20(germline)%20testing" ext-link-type="uri">https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/mainstreaming-cancer-susceptibility-gene-testing/#:%7E:text=Mainstreaming%20of%20constitutional%20(germline)%20testing,specialists%20and%20other%20clinical%20teams</ext-link>.</mixed-citation></ref><ref id="bib-0004"><label>4</label><mixed-citation publication-type="book" id="cit-0004">
+<string-name name-style="western">
+<surname>Frost</surname>
+<given-names>A.</given-names>
+</string-name> and 
+<string-name name-style="western">
+<surname>Kennedy</surname>
+<given-names>J.</given-names>
+</string-name>, <source>Genomic Laboratory Hubs</source>, <year>2025</year>, <publisher-name>NHS England</publisher-name>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/genomic-laboratory-hubs/" ext-link-type="uri">https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/genomic-laboratory-hubs/</ext-link>.</mixed-citation></ref><ref id="bib-0005"><label>5</label><mixed-citation publication-type="journal" id="cit-0005">
+<string-name name-style="western">
+<surname>Nhs South West Genomic Medicine Service</surname>
+</string-name>, <article-title>R208 Inherited Breast and Ovarian Cancer</article-title>, <source>Testing pathway overview</source>. (<year>2026</year>) <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.southwestgenomics.nhs.uk/app/uploads/2025/07/Breast-R208-Overview-FINAL-v1.4-2-1.pdf" ext-link-type="uri">https://www.southwestgenomics.nhs.uk/app/uploads/2025/07/Breast-R208-Overview-FINAL-v1.4-2-1.pdf</ext-link>.</mixed-citation></ref><ref id="bib-0006"><label>6</label><mixed-citation publication-type="book" id="cit-0006">
+<string-name name-style="western">
+<surname>Nhs England</surname>
+</string-name>, <source>National Genomic Test Directory Testing Criteria for Rare and Inherited Disease</source>, <year>2025</year>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.england.nhs.uk/wp-content/uploads/2018/08/rare-and-inherited-disease-eligibility-criteria-v9.1.pdf" ext-link-type="uri">https://www.england.nhs.uk/wp-content/uploads/2018/08/rare-and-inherited-disease-eligibility-criteria-v9.1.pdf</ext-link>.</mixed-citation></ref><ref id="bib-0007"><label>7</label><mixed-citation publication-type="book" id="cit-0007">
+<source>Familial Breast Cancer: Classification, Care and Managing Breast Cancer and Related Risks in People With a Family History of Breast Cancer</source>, <year>2013</year>, <publisher-name>National Institute for Health and Care Excellence</publisher-name>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.nice.org.uk/guidance/cg164/chapter/Recommendations#genetic-testing" ext-link-type="uri">https://www.nice.org.uk/guidance/cg164/chapter/Recommendations#genetic-testing</ext-link>.<pub-id pub-id-type="pmid">31940157</pub-id></mixed-citation></ref><ref id="bib-0008"><label>8</label><mixed-citation publication-type="miscellaneous" id="cit-0008">
+<string-name name-style="western">
+<surname>Uk Cancer Genetics Group</surname>
+</string-name>, <article-title>UKCGG/CStAG Statement on Extension of Testing Undertaken Under R444.1 to Include PALB2</article-title>, <year>2025</year>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ukcgg.org/media/12749/ukcgg-cstag-statement-on-extension-of-testing-undertaken-under-r4441-to-include-palb2-final.pdf" ext-link-type="uri">https://www.ukcgg.org/media/12749/ukcgg-cstag-statement-on-extension-of-testing-undertaken-under-r4441-to-include-palb2-final.pdf</ext-link>.</mixed-citation></ref><ref id="bib-0009"><label>9</label><mixed-citation publication-type="journal" id="cit-0009">
+<string-name name-style="western">
+<surname>Dubsky</surname>
+<given-names>P.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Jackisch</surname>
+<given-names>C.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Im</surname>
+<given-names>S. A.</given-names>
+</string-name> et al., <article-title>BRCA Genetic Testing and Counseling in Breast Cancer: How do we Meet our Patients’ Needs?</article-title>, <source>NPJ Breast Cancer</source>. (<year>2024</year>) <volume>10</volume>, no. 1, <pub-id pub-id-type="doi">10.1038/s41523-024-00686-8</pub-id>.<pub-id pub-id-type="pmcid">PMC11377442</pub-id><pub-id pub-id-type="pmid">39237557</pub-id></mixed-citation></ref><ref id="bib-0010"><label>10</label><mixed-citation publication-type="journal" id="cit-0010">
+<string-name name-style="western">
+<surname>Monaghan</surname>
+<given-names>A.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Copson</surname>
+<given-names>E.</given-names>
+</string-name>, and 
+<string-name name-style="western">
+<surname>Cutress</surname>
+<given-names>R.</given-names>
+</string-name>, <article-title>Hereditary Genetic Testing and Mainstreaming: A Guide for Surgeons</article-title>, <source>Annals of the Royal College of Surgeons of England</source>. (<year>2024</year>) <volume>106</volume>, no. 4, <fpage>300</fpage>–<lpage>304</lpage>, <pub-id pub-id-type="doi">10.1308/rcsann.2024.0029</pub-id>.<pub-id pub-id-type="pmid">38555867</pub-id>
+<pub-id pub-id-type="pmcid">PMC10981983</pub-id></mixed-citation></ref><ref id="bib-0011"><label>11</label><mixed-citation publication-type="journal" id="cit-0011">
+<string-name name-style="western">
+<surname>Carver</surname>
+<given-names>T.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Hartley</surname>
+<given-names>S.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Lee</surname>
+<given-names>A.</given-names>
+</string-name> et al., <article-title>Canrisk Tool—A Web Interface for the Prediction of Breast and Ovarian Cancer Risk and the Likelihood of Carrying Genetic Pathogenic Variants</article-title>, <source>Cancer Epidemiology, Biomarkers &amp; Prevention</source>. (<year>2021</year>) <volume>30</volume>, no. 3, <fpage>469</fpage>–<lpage>473</lpage>, <pub-id pub-id-type="doi">10.1158/1055-9965.EPI-20-1319</pub-id>.<pub-id pub-id-type="pmcid">PMC7611188</pub-id><pub-id pub-id-type="pmid">33335023</pub-id></mixed-citation></ref><ref id="bib-0012"><label>12</label><mixed-citation publication-type="book" id="cit-0012">
+<string-name name-style="western">
+<surname>McVeigh</surname>
+<given-names>T.</given-names>
+</string-name>, <source>Manchester (Evans) Score</source>, <year>2025</year>, <publisher-name>NHS England</publisher-name>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/manchester-evans-score/#:%7E:text=The%20Manchester%20(Evans)%20score%20allows" ext-link-type="uri">https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/manchester-evans-score/#:%7E:text=The%20Manchester%20(Evans)%20score%20allows,points%20to%20make%20the%20calculation</ext-link>.</mixed-citation></ref><ref id="bib-0013"><label>13</label><mixed-citation publication-type="journal" id="cit-0013">
+<string-name name-style="western">
+<surname>Evans</surname>
+<given-names>D. G.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Morgan</surname>
+<given-names>R. D.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Forde</surname>
+<given-names>C.</given-names>
+</string-name> et al., <article-title>Validation of the Pathology-Adjusted Manchester Scoring System in Over 10 000 Assessments of Cases With Breast and/or Ovarian Cancer</article-title>, <source>Journal of Medical Genetics</source>. (<year>2026</year>) <volume>63</volume>, no. 2, <fpage>123</fpage>–<lpage>131</lpage>, <pub-id pub-id-type="doi">10.1136/jmg-2025-110869</pub-id>.<pub-id pub-id-type="pmid">41260924</pub-id>
+</mixed-citation></ref><ref id="bib-0014"><label>14</label><mixed-citation publication-type="journal" id="cit-0014">
+<string-name name-style="western">
+<surname>Lee</surname>
+<given-names>A.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Mavaddat</surname>
+<given-names>N.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Wilcox</surname>
+<given-names>A. N.</given-names>
+</string-name> et al., <article-title>BOADICEA: A Comprehensive Breast Cancer Risk Prediction Model Incorporating Genetic and Nongenetic Risk Factors</article-title>, <source>Genetics in Medicine</source>. (<year>2019</year>) <volume>21</volume>, no. 8, <fpage>1708</fpage>–<lpage>1718</lpage>, <pub-id pub-id-type="doi">10.1038/s41436-018-0406-9</pub-id>.<pub-id pub-id-type="pmid">30643217</pub-id>
+<pub-id pub-id-type="pmcid">PMC6687499</pub-id></mixed-citation></ref><ref id="bib-0015"><label>15</label><mixed-citation publication-type="journal" id="cit-0015">
+<string-name name-style="western">
+<surname>Beitsch</surname>
+<given-names>P. D.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Whitworth</surname>
+<given-names>P. W.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Hughes</surname>
+<given-names>K.</given-names>
+</string-name> et al., <article-title>Underdiagnosis of Hereditary Breast Cancer: Are Genetic Testing Guidelines a Tool or an Obstacle?</article-title>, <source>Journal of Clinical Oncology</source>. (<year>2019</year>) <volume>37</volume>, no. 6, <fpage>453</fpage>–<lpage>460</lpage>, <pub-id pub-id-type="doi">10.1200/JCO.18.01631</pub-id>.<pub-id pub-id-type="pmid">30526229</pub-id>
+<pub-id pub-id-type="pmcid">PMC6380523</pub-id></mixed-citation></ref><ref id="bib-0016"><label>16</label><mixed-citation publication-type="journal" id="cit-0016">
+<string-name name-style="western">
+<surname>Archer</surname>
+<given-names>S.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Babb de Villiers</surname>
+<given-names>C.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Scheibl</surname>
+<given-names>F.</given-names>
+</string-name> et al., <article-title>Evaluating Clinician Acceptability of the Prototype Canrisk Tool for Predicting Risk of Breast and Ovarian Cancer: A Multi-Methods Study</article-title>, <source>PLoS One</source>. (<year>2020</year>) <volume>15</volume>, no. 3, <pub-id pub-id-type="doi">10.1371/journal.pone.0229999</pub-id>.<pub-id pub-id-type="pmcid">PMC7059924</pub-id><pub-id pub-id-type="pmid">32142536</pub-id></mixed-citation></ref><ref id="bib-0017"><label>17</label><mixed-citation publication-type="journal" id="cit-0017">
+<string-name name-style="western">
+<surname>Nyberg</surname>
+<given-names>T.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Brook</surname>
+<given-names>M. N.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Ficorella</surname>
+<given-names>L.</given-names>
+</string-name> et al., <article-title>CanRisk-Prostate: A Comprehensive, Externally Validated Risk Model for the Prediction of Future Prostate Cancer</article-title>, <source>Journal of Clinical Oncology</source>. (<year>2023</year>) <volume>41</volume>, no. 5, <fpage>1092</fpage>–<lpage>1104</lpage>, <pub-id pub-id-type="doi">10.1200/JCO.22.01453</pub-id>.<pub-id pub-id-type="pmid">36493335</pub-id>
+<pub-id pub-id-type="pmcid">PMC9928632</pub-id></mixed-citation></ref><ref id="bib-0018"><label>18</label><mixed-citation publication-type="journal" id="cit-0018">
+<string-name name-style="western">
+<surname>Qin</surname>
+<given-names>D.</given-names>
+</string-name>, <article-title>Next-Generation Sequencing and Its Clinical Application</article-title>, <source>Cancer Biology &amp; Medicine</source>. (<year>2019</year>) <volume>16</volume>, no. 1, <fpage>4</fpage>–<lpage>10</lpage>, <pub-id pub-id-type="doi">10.20892/j.issn.2095-3941.2018.0055</pub-id>.<pub-id pub-id-type="pmid">31119042</pub-id>
+<pub-id pub-id-type="pmcid">PMC6528456</pub-id></mixed-citation></ref><ref id="bib-0019"><label>19</label><mixed-citation publication-type="journal" id="cit-0019">
+<string-name name-style="western">
+<surname>Geyer</surname>
+<given-names>C. E.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Garber</surname>
+<given-names>J. E.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Gelber</surname>
+<given-names>R. D.</given-names>
+</string-name> et al., <article-title>Overall Survival in the Olympia Phase III Trial of Adjuvant Olaparib in Patients With Germline Pathogenic Variants in BRCA1/2 and High-Risk, Early Breast Cancer</article-title>, <source>Annals of Oncology</source>. (<year>2022</year>) <volume>33</volume>, no. 12, <fpage>1250</fpage>–<lpage>1268</lpage>, <pub-id pub-id-type="doi">10.1016/j.annonc.2022.09.159</pub-id>.<pub-id pub-id-type="pmid">36228963</pub-id>
+<pub-id pub-id-type="pmcid">PMC10207856</pub-id></mixed-citation></ref><ref id="bib-0020"><label>20</label><mixed-citation publication-type="journal" id="cit-0020">
+<string-name name-style="western">
+<surname>Schlich-Bakker</surname>
+<given-names>K. J.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>ten Kroode</surname>
+<given-names>H. F. J.</given-names>
+</string-name>, and 
+<string-name name-style="western">
+<surname>Ausems</surname>
+<given-names>M. G. E. M.</given-names>
+</string-name>, <article-title>A Literature Review of the Psychological Impact of Genetic Testing on Breast Cancer Patients</article-title>, <source>Patient Education and Counseling</source>. (<year>2006</year>) <volume>62</volume>, no. 1, <fpage>13</fpage>–<lpage>20</lpage>, <pub-id pub-id-type="doi">10.1016/j.pec.2005.08.012</pub-id>.<pub-id pub-id-type="pmid">16242293</pub-id>
+</mixed-citation></ref><ref id="bib-0021"><label>21</label><mixed-citation publication-type="journal" id="cit-0021">
+<string-name name-style="western">
+<surname>Ain</surname>
+<given-names>Q.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Richardson</surname>
+<given-names>C.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Mutebi</surname>
+<given-names>M.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>George</surname>
+<given-names>A.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Kemp</surname>
+<given-names>Z.</given-names>
+</string-name>, and 
+<string-name name-style="western">
+<surname>Rusby</surname>
+<given-names>J. E.</given-names>
+</string-name>, <article-title>Does Mainstream BRCA Testing Affect Surgical Decision-Making in Newly-Diagnosed Breast Cancer Patients?</article-title>, <source>Breast</source>. (<year>2023</year>) <volume>67</volume>, <fpage>30</fpage>–<lpage>35</lpage>, <pub-id pub-id-type="doi">10.1016/j.breast.2022.12.001</pub-id>.<pub-id pub-id-type="pmid">36577271</pub-id>
+<pub-id pub-id-type="pmcid">PMC9982265</pub-id></mixed-citation></ref><ref id="bib-0022"><label>22</label><mixed-citation publication-type="journal" id="cit-0022">
+<string-name name-style="western">
+<surname>Peto</surname>
+<given-names>J.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Collins</surname>
+<given-names>N.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Barfoot</surname>
+<given-names>R.</given-names>
+</string-name> et al., <article-title>Prevalence of BRCA1 and BRCA2 Gene Mutations in Patients With Early-Onset Breast Cancer</article-title>, <source>JNCI Journal of the National Cancer Institute</source>. (<year>1999</year>) <volume>91</volume>, no. 11, <fpage>943</fpage>–<lpage>949</lpage>, <pub-id pub-id-type="doi">10.1093/jnci/91.11.943</pub-id>.<pub-id pub-id-type="pmid">10359546</pub-id>
+</mixed-citation></ref><ref id="bib-0023"><label>23</label><mixed-citation publication-type="journal" id="cit-0023">
+<string-name name-style="western">
+<surname>Hu</surname>
+<given-names>C.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Hart</surname>
+<given-names>S. N.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Gnanaolivu</surname>
+<given-names>R.</given-names>
+</string-name> et al., <article-title>A Population-Based Study of Genes Previously Implicated in Breast Cancer</article-title>, <source>New England Journal of Medicine</source>. (<year>2021</year>) <volume>384</volume>, no. 5, <fpage>440</fpage>–<lpage>451</lpage>, <pub-id pub-id-type="doi">10.1056/NEJMoa2005936</pub-id>.<pub-id pub-id-type="pmid">33471974</pub-id>
+<pub-id pub-id-type="pmcid">PMC8127622</pub-id></mixed-citation></ref><ref id="bib-0024"><label>24</label><mixed-citation publication-type="journal" id="cit-0024">
+<string-name name-style="western">
+<surname>Tung</surname>
+<given-names>N.</given-names>
+</string-name> and 
+<string-name name-style="western">
+<surname>Desai</surname>
+<given-names>N.</given-names>
+</string-name>, <article-title>Germline Genetic Testing for Women With Breast Cancer: Shifting the Paradigm From Whom to Test to Whom not to Test</article-title>, <source>Journal of Clinical Oncology</source>. (<year>2021</year>) <volume>39</volume>, no. 31, <fpage>3415</fpage>–<lpage>3418</lpage>, <pub-id pub-id-type="doi">10.1200/JCO.21.01761</pub-id>.<pub-id pub-id-type="pmid">34491781</pub-id>
+</mixed-citation></ref><ref id="bib-0025"><label>25</label><mixed-citation publication-type="journal" id="cit-0025">
+<string-name name-style="western">
+<surname>Torr</surname>
+<given-names>B.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Jones</surname>
+<given-names>C.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Kavanaugh</surname>
+<given-names>G.</given-names>
+</string-name> et al., <article-title>BRCA-Direct Digital Pathway for Diagnostic Germline Genetic Testing Within a UK Breast Oncology Setting: A Randomised, Non-Inferiority Trial</article-title>, <source>British Journal of Cancer</source>. (<year>2024</year>) <volume>131</volume>, no. 9, <fpage>1506</fpage>–<lpage>1515</lpage>, <pub-id pub-id-type="doi">10.1038/s41416-024-02832-2</pub-id>.<pub-id pub-id-type="pmid">39349619</pub-id>
+<pub-id pub-id-type="pmcid">PMC11519354</pub-id></mixed-citation></ref><ref id="bib-0026"><label>26</label><mixed-citation publication-type="journal" id="cit-0026">
+<string-name name-style="western">
+<surname>Bedrosian</surname>
+<given-names>I.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Somerfield</surname>
+<given-names>M. R.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Achatz</surname>
+<given-names>M. I.</given-names>
+</string-name> et al., <article-title>Germline Testing in Patients With Breast Cancer: Asco–Society of Surgical Oncology Guideline</article-title>, <source>Journal of Clinical Oncology</source>. (<year>2024</year>) <volume>42</volume>, no. 5, <fpage>584</fpage>–<lpage>604</lpage>, <pub-id pub-id-type="doi">10.1200/JCO.23.02225</pub-id>.<pub-id pub-id-type="pmid">38175972</pub-id>
+</mixed-citation></ref><ref id="bib-0027"><label>27</label><mixed-citation publication-type="journal" id="cit-0027">
+<string-name name-style="western">
+<surname>Smith-Uffen</surname>
+<given-names>M.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Bartley</surname>
+<given-names>N.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Davies</surname>
+<given-names>G.</given-names>
+</string-name>, and 
+<string-name name-style="western">
+<surname>Best</surname>
+<given-names>M.</given-names>
+</string-name>, <article-title>Motivations and Barriers to Pursue Cancer Genomic Testing: A Systematic Review</article-title>, <source>Patient Education and Counseling</source>. (<year>2021</year>) <volume>104</volume>, no. 6, <fpage>1325</fpage>–<lpage>1334</lpage>, <pub-id pub-id-type="doi">10.1016/j.pec.2020.12.024</pub-id>.<pub-id pub-id-type="pmid">33390305</pub-id>
+</mixed-citation></ref><ref id="bib-0028"><label>28</label><mixed-citation publication-type="book" id="cit-0028">
+<string-name name-style="western">
+<surname>National Cancer Audit Collaborating Centre</surname>
+</string-name>, <source>National Audit of Primary Breast Cancer (NAoPri)</source>, <year>2025</year>, <publisher-name>Preprint Posted Online</publisher-name>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.natcan.org.uk/audits/primary-breast/" ext-link-type="uri">https://www.natcan.org.uk/audits/primary-breast/</ext-link>.</mixed-citation></ref><ref id="bib-0029"><label>29</label><mixed-citation publication-type="journal" id="cit-0029">
+<string-name name-style="western">
+<surname>Copson</surname>
+<given-names>E. R.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Maishman</surname>
+<given-names>T. C.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Tapper</surname>
+<given-names>W. J.</given-names>
+</string-name> et al., <article-title>Germline BRCA Mutation and Outcome in Young-Onset Breast Cancer (POSH): A Prospective Cohort Study</article-title>, <source>Lancet Oncol</source>. (<year>2018</year>) <volume>19</volume>, no. 2, <fpage>169</fpage>–<lpage>180</lpage>, <pub-id pub-id-type="doi">10.1016/S1470-2045(17)30891-4</pub-id>.<pub-id pub-id-type="pmid">29337092</pub-id>
+<pub-id pub-id-type="pmcid">PMC5805863</pub-id></mixed-citation></ref><ref id="bib-0030"><label>30</label><mixed-citation publication-type="journal" id="cit-0030">
+<string-name name-style="western">
+<surname>Blondeaux</surname>
+<given-names>E.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Sonnenblick</surname>
+<given-names>A.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Agostinetto</surname>
+<given-names>E.</given-names>
+</string-name> et al., <article-title>Association Between Risk-Reducing Surgeries and Survival in Young BRCA Carriers With Breast Cancer: An International Cohort Study</article-title>, <source>Lancet Oncol</source>. (<year>2025</year>) <volume>26</volume>, no. 6, <fpage>759</fpage>–<lpage>770</lpage>, <pub-id pub-id-type="doi">10.1016/S1470-2045(25)00152-4</pub-id>.<pub-id pub-id-type="pmid">40347973</pub-id>
+</mixed-citation></ref><ref id="bib-0031"><label>31</label><mixed-citation publication-type="journal" id="cit-0031">
+<string-name name-style="western">
+<surname>Seca</surname>
+<given-names>M.</given-names>
+</string-name> and 
+<string-name name-style="western">
+<surname>Narod</surname>
+<given-names>S. A.</given-names>
+</string-name>, <article-title>Breast Cancer and ATM Mutations: Treatment Implications</article-title>, <source>Hereditary Cancer in Clinical Practice</source>. (<year>2024</year>) <volume>22</volume>, no. 1, <pub-id pub-id-type="doi">10.1186/s13053-024-00300-9</pub-id>.<pub-id pub-id-type="pmcid">PMC11566136</pub-id><pub-id pub-id-type="pmid">39543654</pub-id></mixed-citation></ref><ref id="bib-0032"><label>32</label><mixed-citation publication-type="journal" id="cit-0032">
+<string-name name-style="western">
+<surname>Richards</surname>
+<given-names>S.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Aziz</surname>
+<given-names>N.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Bale</surname>
+<given-names>S.</given-names>
+</string-name> et al., <article-title>Standards and Guidelines for the Interpretation of Sequence Variants: A Joint Consensus Recommendation of the American College of Medical Genetics and Genomics and the Association for Molecular Pathology</article-title>, <source>Genetics in Medicine</source>. (<year>2015</year>) <volume>17</volume>, no. 5, <fpage>405</fpage>–<lpage>424</lpage>, <pub-id pub-id-type="doi">10.1038/gim.2015.30</pub-id>.<pub-id pub-id-type="pmid">25741868</pub-id>
+<pub-id pub-id-type="pmcid">PMC4544753</pub-id></mixed-citation></ref><ref id="bib-0033"><label>33</label><mixed-citation publication-type="book" id="cit-0033">
+<string-name name-style="western">
+<surname>Frost</surname>
+<given-names>A.</given-names>
+</string-name>, <source>Variant of Uncertain Significance (VUS)</source>, <year>2024</year>, <publisher-name>NHS England. National Genomics Education Program</publisher-name>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/variant-of-uncertain-significance-vus/" ext-link-type="uri">https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/variant-of-uncertain-significance-vus/</ext-link>.</mixed-citation></ref><ref id="bib-0034"><label>34</label><mixed-citation publication-type="journal" id="cit-0034">
+<string-name name-style="western">
+<surname>Murphy</surname>
+<given-names>J.</given-names>
+</string-name> and 
+<string-name name-style="western">
+<surname>Gandhi</surname>
+<given-names>A.</given-names>
+</string-name>, <article-title>Does Mastectomy Reduce Overall Survival in Early Stage Breast Cancer?</article-title>, <source>Clinical Oncology</source>. (<year>2021</year>) <volume>33</volume>, no. 7, <fpage>440</fpage>–<lpage>447</lpage>, <pub-id pub-id-type="doi">10.1016/j.clon.2021.03.005</pub-id>.<pub-id pub-id-type="pmid">33838987</pub-id>
+</mixed-citation></ref><ref id="bib-0035"><label>35</label><mixed-citation publication-type="journal" id="cit-0035">
+<string-name name-style="western">
+<surname>Hughes</surname>
+<given-names>C.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Lerman</surname>
+<given-names>C.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Schwartz</surname>
+<given-names>M.</given-names>
+</string-name> et al., <article-title>All in the Family: Evaluation of the Process and Content of Sisters’ Communication About BRCA1 and BRCA2 Genetic Test Results</article-title>, <source>American Journal of Medical Genetics</source>. (<year>2002</year>) <volume>107</volume>, no. 2, <fpage>143</fpage>–<lpage>150</lpage>, <pub-id pub-id-type="doi">10.1002/ajmg.10110</pub-id>.<pub-id pub-id-type="pmid">11807889</pub-id>
+</mixed-citation></ref><ref id="bib-0036"><label>36</label><mixed-citation publication-type="journal" id="cit-0036">
+<string-name name-style="western">
+<surname>Bonadona</surname>
+<given-names>V.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Saltel</surname>
+<given-names>P.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Desseigne</surname>
+<given-names>F.</given-names>
+</string-name> et al., <article-title>Cancer Patients who Experienced Diagnostic Genetic Testing for Cancer Susceptibility: Reactions and Behavior After the Disclosure of a Positive Test Result</article-title>, <source>Cancer Epidemiology, Biomarkers &amp; Prevention</source>. (<year>2002</year>) <volume>11</volume>, no. 1, <fpage>97</fpage>–<lpage>104</lpage>.<pub-id pub-id-type="pmid">11815406</pub-id></mixed-citation></ref><ref id="bib-0037"><label>37</label><mixed-citation publication-type="journal" id="cit-0037">
+<string-name name-style="western">
+<surname>Costalas</surname>
+<given-names>J. W.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Itzen</surname>
+<given-names>M.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Malick</surname>
+<given-names>J.</given-names>
+</string-name> et al., <article-title>Communication of BRCA1 and BRCA2 Results to at‐Risk Relatives: A Cancer Risk Assessment Program’s Experience</article-title>, <source>Seminars in Medical Genetics, Part C of the American Journal of Medical Genetics</source>. (<year>2003</year>) <volume>119</volume>, no. 1, <fpage>11</fpage>–<lpage>18</lpage>, <pub-id pub-id-type="doi">10.1002/ajmg.c.10003</pub-id>.<pub-id pub-id-type="pmid">12704633</pub-id></mixed-citation></ref><ref id="bib-0038"><label>38</label><mixed-citation publication-type="book" id="cit-0038">
+<string-name name-style="western">
+<surname>Cano</surname>
+<given-names>D.</given-names>
+</string-name>, <source>Cancer Blogs</source>, <year>2022</year>, <publisher-name>The Institute of Cancer Research</publisher-name>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.icr.ac.uk/research-and-discoveries/cancer-blogs/detail/science-talk/how-reliable-are-direct-to-consumer-genetic-tests-when-interpreting-cancer-risk#:%7E:text=BRCA1%20and%20BRCA2%20variants%26text=Different%20%19variants%19%20mean%20different%20genetic" ext-link-type="uri">https://www.icr.ac.uk/research-and-discoveries/cancer-blogs/detail/science-talk/how-reliable-are-direct-to-consumer-genetic-tests-when-interpreting-cancer-risk#:%7E:text=BRCA1%20and%20BRCA2%20variants%26text=Different%20%19variants%19%20mean%20different%20genetic,increase%20or%20decrease%20cancer%20risk</ext-link>.</mixed-citation></ref><ref id="bib-0039"><label>39</label><mixed-citation publication-type="miscellaneous" id="cit-0039">
+<string-name name-style="western">
+<surname>Rafi</surname>
+<given-names>I.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Hayward</surname>
+<given-names>J.</given-names>
+</string-name>, and 
+<string-name name-style="western">
+<surname>Lucassen</surname>
+<given-names>A.</given-names>
+</string-name>, <article-title>Genomics. Royal College of General Practitioners</article-title>, <year>2019</year>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.rcgp.org.uk/representing-you/policy-areas/genomic-position-statement" ext-link-type="uri">https://www.rcgp.org.uk/representing-you/policy-areas/genomic-position-statement</ext-link>.</mixed-citation></ref><ref id="bib-0040"><label>40</label><mixed-citation publication-type="journal" id="cit-0040">
+<string-name name-style="western">
+<surname>Sorrell</surname>
+<given-names>A. D.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Espenschied</surname>
+<given-names>C. R.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Culver</surname>
+<given-names>J. O.</given-names>
+</string-name>, and 
+<string-name name-style="western">
+<surname>Weitzel</surname>
+<given-names>J. N.</given-names>
+</string-name>, <article-title>Tumor Protein p53 (TP53) Testing and Li-Fraumeni Syndrome</article-title>, <source>Molecular Diagnosis and Therapy</source>. (<year>2013</year>) <volume>17</volume>, no. 1, <fpage>31</fpage>–<lpage>47</lpage>, <pub-id pub-id-type="doi">10.1007/s40291-013-0020-0</pub-id>.<pub-id pub-id-type="pmid">23355100</pub-id>
+<pub-id pub-id-type="pmcid">PMC3627545</pub-id></mixed-citation></ref><ref id="bib-0041"><label>41</label><mixed-citation publication-type="journal" id="cit-0041">
+<string-name name-style="western">
+<surname>Sehl</surname>
+<given-names>M. E.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Langer</surname>
+<given-names>L. R.</given-names>
+</string-name>, 
+<string-name name-style="western">
+<surname>Papp</surname>
+<given-names>J. C.</given-names>
+</string-name> et al., <article-title>Associations Between Single Nucleotide Polymorphisms in Double-Stranded DNA Repair Pathway Genes and Familial Breast Cancer</article-title>, <source>Clinical Cancer Research</source>. (<year>2009</year>) <volume>15</volume>, no. 6, <fpage>2192</fpage>–<lpage>2203</lpage>, <pub-id pub-id-type="doi">10.1158/1078-0432.CCR-08-1417</pub-id>.<pub-id pub-id-type="pmid">19276285</pub-id>
+<pub-id pub-id-type="pmcid">PMC2778342</pub-id></mixed-citation></ref><ref id="bib-0042"><label>42</label><mixed-citation publication-type="journal" id="cit-0042">
+<article-title>Code on Genetic Testing and Insurance</article-title>, <source>The Association of British Insurers</source>. (<year>2025</year>) <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.abi.org.uk/data-and-resources/tools-and-resources/genetics/code-on-genetic-testing-and-insurance/" ext-link-type="uri">https://www.abi.org.uk/data-and-resources/tools-and-resources/genetics/code-on-genetic-testing-and-insurance/</ext-link>.<pub-id pub-id-type="pmid">10186446</pub-id></mixed-citation></ref></ref-list><app-group><app id="app-0001" content-type="Appendix"><label>Appendix A</label><fig position="anchor" fig-type="FIGURE" id="fig-0004" orientation="portrait"><label>FIGURE A1</label><caption><p>Score for clinical pathologic stage plus estrogen receptor status and grade: additive.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-7" orientation="portrait" xlink:href="TBJ-2026-2657384-g003.jpg"/></fig><fig position="anchor" fig-type="FIGURE" id="fig-0005" orientation="portrait"><label>FIGURE A2</label><caption><p>Test patient used as an example of use of algorithmic program developed by the team at RUH, bath. (a) Demonstration of Manchester score based on input of data. (b) Demonstration of preoperative patient information. (c) Results generated by program based on the data submitted—showing eligibility for genetic testing under R208.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-9" orientation="portrait" xlink:href="TBJ-2026-2657384-g002.jpg"/></fig><fig position="anchor" fig-type="FIGURE" id="fig-0006" orientation="portrait"><label>FIGURE A3</label><caption><p>Test patient used as an example of use of algorithmic program developed by the team at RUH, bath. (a) Demonstration of preoperative patient information. (b) Demonstration of postoperative patient information. (c) Results generated by program based on the data submitted—showing eligibility for a number of therapies including eligibility for genetic testing under R444.1.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-11" orientation="portrait" xlink:href="TBJ-2026-2657384-g001.jpg"/></fig></app></app-group></back></article>

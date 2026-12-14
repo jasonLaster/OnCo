@@ -1,0 +1,1039 @@
+{
+  "pmid": "27149842",
+  "version": "PMC4850357.1",
+  "xmlSha256": "6b156e39c272cce03a4451b25afd337613052be26c40d17fd5ad535895b6fdb5",
+  "pdfSha256": "0dee0b7a9579432798fc63f6aa5ab926d6805cfa06f5d4c01c95233594c42fc8",
+  "workbookFile": "supp/mmc2.xlsx",
+  "workbookSha256": "f814768dd2eb64258b2e32c3a99828f5900d0e7ccf97c904a78d2d60f9ca2b81",
+  "checkedOn": "2026-12-13",
+  "status": "Aggregate sheets Table S8, Table S9 and Table S10 verified directly from archived supp/mmc2.xlsx with bounded OOXML checks (no external links, zero formulas, sheet XML <= 1 MiB, excluding 140 MiB case-level Table S3). Outside the XML span verifier and published graph until spreadsheet verification is wired into the corpus pipeline.",
+  "population": "Nurses' Health Study (NHS) and Health Professionals Follow-up Study (HPFS) colorectal cancer cohort; baseline N=619 (Table S8), survival population N=597 (Table S9), assay population N=595 overall and N=418 MSS POLE wild type (Table S10).",
+  "notes": "All six Cox hazard ratios in Table S9 share the same 597-patient survival population (448 medium-low vs 149 high neoantigen load) and must not be counted as independent replications. Only the multivariable colorectal cancer-specific survival HR (0.57) is currently in pool 296 as p296-crc-hr; the other five HRs (including multivariable OS HR 0.77, 95% CI 0.55-1.07, p=0.12) and the exact death counts are preserved here for backfill. Table S8 reports baseline distributions only and cannot answer stage-specific survival queries. Table S10 associations carry wide confidence intervals in the N=418 MSS POLE wild-type subgroup.",
+  "tableS8": {
+    "sheet": "Table S8",
+    "title": "Baseline Characteristics of NHS and HPFS Patients with Colorectal Cancer",
+    "population": "All patients with neoantigen load assessed (N=619: 465 medium-low, 154 high)",
+    "notes": "Baseline distribution across neoantigen load groups, not a survival analysis.",
+    "diseaseStage": {
+      "chiSquareP": 9.4e-07,
+      "cells": [
+        "B5",
+        "C5",
+        "D5",
+        "E10"
+      ],
+      "rows": [
+        {
+          "stage": "I",
+          "all": "152 (25%)",
+          "mediumLow": "115/465 (25%)",
+          "high": "37/154 (24%)",
+          "cells": [
+            "B11",
+            "C11",
+            "D11"
+          ]
+        },
+        {
+          "stage": "II",
+          "all": "187 (30%)",
+          "mediumLow": "114/465 (25%)",
+          "high": "73/154 (47%)",
+          "cells": [
+            "B12",
+            "C12",
+            "D12"
+          ]
+        },
+        {
+          "stage": "III",
+          "all": "159 (26%)",
+          "mediumLow": "136/465 (29%)",
+          "high": "23/154 (15%)",
+          "cells": [
+            "B13",
+            "C13",
+            "D13"
+          ]
+        },
+        {
+          "stage": "IV",
+          "all": "65 (11%)",
+          "mediumLow": "52/465 (11%)",
+          "high": "13/154 (8%)",
+          "cells": [
+            "B14",
+            "C14",
+            "D14"
+          ]
+        },
+        {
+          "stage": "Unknown",
+          "all": "56 (9%)",
+          "mediumLow": "48/465 (10%)",
+          "high": "8/154 (5%)",
+          "cells": [
+            "B15",
+            "C15",
+            "D15"
+          ]
+        }
+      ]
+    }
+  },
+  "tableS9": {
+    "sheet": "Table S9",
+    "title": "Hazard Ratios for Death with Adjustment for Disease Stage and Other Variables",
+    "modelNote": "The multivariate Cox regression model is stratified according to disease stage and adjusted for age, sex, tumor location and tumor differentiation. CI, confidence interval.",
+    "reference": "Medium-low neoantigen load (HR 1.00 referent)",
+    "contrast": "High neoantigen load (n=149) vs medium-low neoantigen load (n=448)",
+    "population": "Survival analysis population (N=597)",
+    "endpoints": [
+      {
+        "endpoint": "Colorectal Cancer-specific Survival",
+        "deaths": {
+          "mediumLow": {
+            "events": 130,
+            "n": 448
+          },
+          "high": {
+            "events": 25,
+            "n": 149
+          }
+        },
+        "models": [
+          {
+            "model": "univariate",
+            "hr": 0.54,
+            "ci": [
+              0.35,
+              0.83
+            ],
+            "p": 0.005,
+            "cells": [
+              "D9",
+              "E9"
+            ],
+            "corpusStatus": "missing"
+          },
+          {
+            "model": "stage-adjusted",
+            "hr": 0.63,
+            "ci": [
+              0.41,
+              0.99
+            ],
+            "p": 0.046,
+            "cells": [
+              "G9",
+              "H9"
+            ],
+            "corpusStatus": "missing"
+          },
+          {
+            "model": "multivariable-stage-stratified",
+            "hr": 0.57,
+            "ci": [
+              0.35,
+              0.93
+            ],
+            "p": 0.025,
+            "cells": [
+              "J9",
+              "K9"
+            ],
+            "corpusStatus": "captured",
+            "existingId": "p296-crc-hr"
+          }
+        ]
+      },
+      {
+        "endpoint": "Overall Survival",
+        "deaths": {
+          "mediumLow": {
+            "events": 210,
+            "n": 448
+          },
+          "high": {
+            "events": 58,
+            "n": 149
+          }
+        },
+        "models": [
+          {
+            "model": "univariate",
+            "hr": 0.75,
+            "ci": [
+              0.56,
+              1.01
+            ],
+            "p": 0.058,
+            "cells": [
+              "D16",
+              "E16"
+            ],
+            "corpusStatus": "missing"
+          },
+          {
+            "model": "stage-adjusted",
+            "hr": 0.82,
+            "ci": [
+              0.6,
+              1.11
+            ],
+            "p": 0.19,
+            "cells": [
+              "G16",
+              "H16"
+            ],
+            "corpusStatus": "missing"
+          },
+          {
+            "model": "multivariable-stage-stratified",
+            "hr": 0.77,
+            "ci": [
+              0.55,
+              1.07
+            ],
+            "p": 0.12,
+            "cells": [
+              "J16",
+              "K16"
+            ],
+            "corpusStatus": "missing"
+          }
+        ]
+      }
+    ]
+  },
+  "tableS10": {
+    "sheet": "Table S10",
+    "title": "Enrichment of HLA and APM Mutations in Samples with Higher Tumor-Infiltrating Lymphocyte Scores",
+    "reference": "TIL score 0 (OR 1.00 referent)",
+    "blocks": [
+      {
+        "mutationGroup": "HLA mutation",
+        "population": "All Patients (N=595)",
+        "rows": [
+          {
+            "tilScore": "0",
+            "events": 13,
+            "n": 417,
+            "percent": 3,
+            "cells": [
+              "B7",
+              "C7",
+              "E7"
+            ]
+          },
+          {
+            "tilScore": "1",
+            "events": 25,
+            "n": 111,
+            "percent": 23,
+            "unadjustedOr": {
+              "or": 9.03,
+              "ci": [
+                4.44,
+                18.37
+              ],
+              "p": 1.2e-09
+            },
+            "mutationRateAdjustedOr": {
+              "or": 5.49,
+              "ci": [
+                2.57,
+                11.71
+              ],
+              "p": 1.1e-05
+            },
+            "cells": [
+              "B8",
+              "C8",
+              "D8",
+              "E8",
+              "F8"
+            ]
+          },
+          {
+            "tilScore": "2+",
+            "events": 27,
+            "n": 67,
+            "percent": 40,
+            "unadjustedOr": {
+              "or": 20.98,
+              "ci": [
+                10.04,
+                43.84
+              ],
+              "p": 6.7e-16
+            },
+            "mutationRateAdjustedOr": {
+              "or": 9.58,
+              "ci": [
+                4.29,
+                21.4
+              ],
+              "p": 3.5e-08
+            },
+            "cells": [
+              "B9",
+              "C9",
+              "D9",
+              "E9",
+              "F9"
+            ]
+          }
+        ]
+      },
+      {
+        "mutationGroup": "HLA mutation",
+        "population": "MSS POLE wild type (N=418)",
+        "rows": [
+          {
+            "tilScore": "0",
+            "events": 4,
+            "n": 340,
+            "percent": 1,
+            "cells": [
+              "B13",
+              "C13",
+              "E13"
+            ]
+          },
+          {
+            "tilScore": "1",
+            "events": 5,
+            "n": 56,
+            "percent": 9,
+            "unadjustedOr": {
+              "or": 8.24,
+              "ci": [
+                2.14,
+                31.68
+              ],
+              "p": 0.0022
+            },
+            "mutationRateAdjustedOr": {
+              "or": 7.46,
+              "ci": [
+                1.9,
+                29.26
+              ],
+              "p": 0.004
+            },
+            "cells": [
+              "B14",
+              "C14",
+              "D14",
+              "E14",
+              "F14"
+            ]
+          },
+          {
+            "tilScore": "2+",
+            "events": 5,
+            "n": 22,
+            "percent": 23,
+            "unadjustedOr": {
+              "or": 24.71,
+              "ci": [
+                6.08,
+                100.4
+              ],
+              "p": 7.4e-06
+            },
+            "mutationRateAdjustedOr": {
+              "or": 15.66,
+              "ci": [
+                3.28,
+                74.75
+              ],
+              "p": 0.00056
+            },
+            "cells": [
+              "B15",
+              "C15",
+              "D15",
+              "E15",
+              "F15"
+            ]
+          }
+        ]
+      },
+      {
+        "mutationGroup": "APM mutations",
+        "population": "All Patients (N=595)",
+        "rows": [
+          {
+            "tilScore": "0",
+            "events": 110,
+            "n": 417,
+            "percent": 26,
+            "cells": [
+              "B19",
+              "C19",
+              "E19"
+            ]
+          },
+          {
+            "tilScore": "1",
+            "events": 58,
+            "n": 111,
+            "percent": 52,
+            "unadjustedOr": {
+              "or": 3.05,
+              "ci": [
+                1.98,
+                4.7
+              ],
+              "p": 3.935119e-07
+            },
+            "mutationRateAdjustedOr": {
+              "or": 1.95,
+              "ci": [
+                1.17,
+                3.24
+              ],
+              "p": 0.01051132
+            },
+            "cells": [
+              "B20",
+              "C20",
+              "D20",
+              "E20",
+              "F20"
+            ]
+          },
+          {
+            "tilScore": "2+",
+            "events": 57,
+            "n": 67,
+            "percent": 85,
+            "unadjustedOr": {
+              "or": 15.91,
+              "ci": [
+                7.85,
+                32.24
+              ],
+              "p": 1.620926e-14
+            },
+            "mutationRateAdjustedOr": {
+              "or": 7.97,
+              "ci": [
+                3.68,
+                17.28
+              ],
+              "p": 1.464128e-07
+            },
+            "cells": [
+              "B21",
+              "C21",
+              "D21",
+              "E21",
+              "F21"
+            ]
+          }
+        ]
+      },
+      {
+        "mutationGroup": "APM mutations",
+        "population": "MSS POLE wild type (N=418)",
+        "rows": [
+          {
+            "tilScore": "0",
+            "events": 74,
+            "n": 340,
+            "percent": 22,
+            "cells": [
+              "B25",
+              "C25",
+              "E25"
+            ]
+          },
+          {
+            "tilScore": "1",
+            "events": 17,
+            "n": 56,
+            "percent": 30,
+            "unadjustedOr": {
+              "or": 1.57,
+              "ci": [
+                0.84,
+                2.93
+              ],
+              "p": 0.159147
+            },
+            "mutationRateAdjustedOr": {
+              "or": 1.33,
+              "ci": [
+                0.69,
+                2.56
+              ],
+              "p": 0.05617144
+            },
+            "cells": [
+              "B26",
+              "C26",
+              "D26",
+              "E26",
+              "F26"
+            ]
+          },
+          {
+            "tilScore": "2+",
+            "events": 13,
+            "n": 22,
+            "percent": 59,
+            "unadjustedOr": {
+              "or": 5.19,
+              "ci": [
+                2.14,
+                12.62
+              ],
+              "p": 0.0002777257
+            },
+            "mutationRateAdjustedOr": {
+              "or": 3.01,
+              "ci": [
+                1.13,
+                8.0
+              ],
+              "p": 0.0005235252
+            },
+            "cells": [
+              "B27",
+              "C27",
+              "D27",
+              "E27",
+              "F27"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "workbookCellCount": 104,
+  "workbookCells": [
+    {
+      "sheet": "Table S8",
+      "cell": "B5",
+      "sha256": "06ab3bd242e4dd5538077327642526094f85908a56f628a8a322d139e1f4a454"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "C5",
+      "sha256": "ecf5231eb9e0d288636b1edf2df602fb39929d43c900cfc873bb8a3a39c20cb1"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "D5",
+      "sha256": "55c6c6cdc5afe5b55ca95b04c0f7324962ae099bd11b07c83b7d4b45dd7d2abc"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "B11",
+      "sha256": "0c85914eeb88bcc3c61f2af651ff1cf816c55c235fe194cb367a195f0a60af22"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "C11",
+      "sha256": "10c859c0fc0102a521af8ce764df6cee66d8c91aadac86d0683d77237292cad0"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "D11",
+      "sha256": "e53900a062a3b1c9360ae9f27a34e2f84c0cd20d884b92f106b7e010fc7850c8"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "B12",
+      "sha256": "cd05ae123599ab8e11487b76cb912784d13cd8e4b494182e0abb21c4f471763a"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "C12",
+      "sha256": "8c73bbee5d88dd6c24020ceb92f09015f06d9ab344101e2e78e999b4a2f240f2"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "D12",
+      "sha256": "d3a5db79bb484998d858be22209eec12b0002d0c967f927467af9241d3de782f"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "B13",
+      "sha256": "1f0b75444caef19b3bb0ee9e7cad0e256588562b4fc70b8b5a81f80eff0cddd6"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "C13",
+      "sha256": "f6c510fd675c46b6ea03576ff310c295a02947960b131cd834a3212d109a8e67"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "D13",
+      "sha256": "335089e5d71f43ad3770e8684f4ea9ef89ea9f8fb254b9b17d4ff02c340b6610"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "B14",
+      "sha256": "6e267d68d62e2edaa05b4c2313084c2f4b52c8332e754dc48f62cc1f6f069197"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "C14",
+      "sha256": "2b3431b563c0ce8266c8cf3f4f44ef5d0997ac9f73dc971d2bbe7ae0b3e8fa7a"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "D14",
+      "sha256": "3a4323a8ac14ed35b4aae8be8000e3002b6bd4dc79c686d83ac991957b580b58"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "B15",
+      "sha256": "c74325513a081576f488fc78a4156622ab38c4172ee34d38047c085897039707"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "C15",
+      "sha256": "f3e03266cf8aab16ed4b42cff44844d1787fe2c82045dc07ef79cbdff9a2888b"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "D15",
+      "sha256": "0007cd58f01da5fa41b0c60768216da7fb20203cc1d408c89e4ed7b4e0976b77"
+    },
+    {
+      "sheet": "Table S8",
+      "cell": "E10",
+      "sha256": "0011f559f012249cfdfd589e6b0cb72dac417de77044af8c6dc9f876710e3c26"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "A3",
+      "sha256": "c9d79823339d1eb7ad16978241c2d44cb24544acdddcdb08a150a7fc609d25dd"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "D5",
+      "sha256": "279f0c435fcf0f2dfacf9d3e94b1e21997ea04cdbbcb751d0b92604fa6172fcc"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "B8",
+      "sha256": "a4ecdd704d258aa841bb3f9a1e3b0cafc59bd88810e542f8e7a0519809d78fe7"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "C8",
+      "sha256": "38d66d9692ac590000a91b03a88da1c88d51fab2b78f63171f553ecc551a0c6f"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "D8",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "G8",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "J8",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "B9",
+      "sha256": "05ada863a4cf9660fd8c68e2295f1d35b2264815f5b605003d6625bd9e0492cf"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "C9",
+      "sha256": "b7a56873cd771f2c446d369b649430b65a756ba278ff97ec81bb6f55b2e73569"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "D9",
+      "sha256": "5c0e72e5c3bf92d1140ecf8507681288f070821b847d48fde219fc59e4b21e47"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "E9",
+      "sha256": "1ce2316aef52f8636d3e8d416242fff5e088a60fe5593dd639ff463c8cd09f5f"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "G9",
+      "sha256": "f6a08815d811890ca1b4f79cf7ec83d371c3707b7a8711ef2946c6faf65797fc"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "H9",
+      "sha256": "e0d7905b9c1e1cb1249a8cd65703dfdd34978ba3f901e9cbb799373d5611f15a"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "J9",
+      "sha256": "378b9074f5cf6c1a17e2b4e0feaf03d31c8a2f4e5c84a8b69b9129511c178485"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "K9",
+      "sha256": "8b17fdff36608f0afaf24c35fb59200f69b9bb74d38c68f39da16d2b76a3236e"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "D12",
+      "sha256": "f543dec59bec9f94cb5f2184aba7b6c58799d9c4a50e1d6719e184e171a45420"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "B15",
+      "sha256": "a4ecdd704d258aa841bb3f9a1e3b0cafc59bd88810e542f8e7a0519809d78fe7"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "C15",
+      "sha256": "d29d53701d3c859e29e1b90028eec1ca8e2f29439198b6e036c60951fb458aa1"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "D15",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "G15",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "J15",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "B16",
+      "sha256": "05ada863a4cf9660fd8c68e2295f1d35b2264815f5b605003d6625bd9e0492cf"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "C16",
+      "sha256": "6208ef0f7750c111548cf90b6ea1d0d0a66f6bff40dbef07cb45ec436263c7d6"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "D16",
+      "sha256": "9c70e2c318e70d7d5df983860167adb387406017dfa39ab5aab9b57dc6575ade"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "E16",
+      "sha256": "e8f20c63425ebbfe6fa5c1f5e52cf2f230acd9d9a35c6d2dcb29d2bda3a63bfc"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "G16",
+      "sha256": "1d8a42b23d64bda53c904f425698ce2b7a835761487cd8cb316ada8a7a8359c0"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "H16",
+      "sha256": "38628535bbf6650110eedc5d2d3b0f44f87cf686244bba0eb4f6c42405076555"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "J16",
+      "sha256": "608c045c1bd03a4c1b113ebadc5c5b5f0ab278efe95e6b99d45388f83d6934cb"
+    },
+    {
+      "sheet": "Table S9",
+      "cell": "K16",
+      "sha256": "4469f737b2dd804071928d213943ec492df9f8de7007c67001699a846cdccebb"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B5",
+      "sha256": "3d12408b55ec0557fc16de4e99d7effb74dc3d1635a2a4699ec16153476d921f"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B7",
+      "sha256": "6785fb12fa2b2ec87cd471848907def1513b0cb8ed38611c05e018fce55509c0"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "C7",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "E7",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B8",
+      "sha256": "4a8053f4f76185d9e8ccdd578795c367471e9a5ca6d412ede65f741a5eda218f"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "C8",
+      "sha256": "42da2ed51c793bbb2ed83934d08789f2d898174f79fc6924a6a695a37d624196"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "D8",
+      "sha256": "95f8b2ed32e5b13892ff153342143b4997b745a8c7c0c465b54850401cace151"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "E8",
+      "sha256": "b684406ca493fb89537ec7f01fc34cdd2f40468a741fb0ce70bd8d3b3aa5280a"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "F8",
+      "sha256": "79e4f31b0548970ddbe0055987092b2b79f31a43fd78fb1aee1507f316a02b55"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B9",
+      "sha256": "04dd7dbc72dcc66d733e420f0c525b0b8ea33a66898f308886b44a88d2b83ade"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "C9",
+      "sha256": "acde63da646f246bea27c49d0692088c16cef59e629d3cd764c1aa4b83d4d8c1"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "D9",
+      "sha256": "6b7463f4413549f46638b3e79bb070ea145e20d20c4385fe0c112f7d9c842249"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "E9",
+      "sha256": "61ea379c4dcb565da4d83ef6d4656fad84895ab79b3e0ba69acc618afef08747"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "F9",
+      "sha256": "50d5258a4ad72ff58390b72ddffbc5d0cff8011afe1a700a1d8ded1b53109335"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B11",
+      "sha256": "0c1d6fef410583b18e6eb66d5bf609752bcea069fb743e42b123cc733829742c"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B13",
+      "sha256": "5364862d40f851cd7e014d2ddd6f10e2bdacad3c6aad72fd342ef808750c3379"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "C13",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "E13",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B14",
+      "sha256": "870b1b965d29f56638857a35b52816f00dbc58dc568d5913d9538c82b376ce3a"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "C14",
+      "sha256": "8c5cf1614748a7f4d8b58340811b76d72529bd010ea96bfd20a5d3ec24dc0424"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "D14",
+      "sha256": "81fd528cdd8950ab9dcdf755a59ec5893abd7bd21c4f808224a3a49f974502da"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "E14",
+      "sha256": "1a280d5feffbc6ecd4d31f7308d7856145a9a299c10d15dcd4e63b3944655d45"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "F14",
+      "sha256": "740d1f57493736d7f32e007b9a5675948b31591f257e5f2a402947ff7d5cd51e"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B15",
+      "sha256": "f60f13a3bb949c7acc4e46dc9c0296165f9a065b618eaaddd9d46166b23f8851"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "C15",
+      "sha256": "b1130a59d4e2944613e719e9c0b8988fc0a5946e8a74d313902a10fa84755ec5"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "D15",
+      "sha256": "da3848218b13de295542e35e3bf284cabe259387a897c6cd90d4de702d3c8ae9"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "E15",
+      "sha256": "279468d36b9ff3a18bc9df9b6958fcf47ddf59d9bc0608df7998e5a8594ba4b9"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "F15",
+      "sha256": "3146885d6bef01683db1f8614bc992acf450d1aa8cd558a8237f16b6ecd30979"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B17",
+      "sha256": "3d12408b55ec0557fc16de4e99d7effb74dc3d1635a2a4699ec16153476d921f"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B19",
+      "sha256": "627f1f4a69843bb1cf5ea5438d1a7608f758e394bb42d2415a2f957f1fdef2f8"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "C19",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "E19",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B20",
+      "sha256": "60b53d3741c62dcfab56f2c68cc11f563932740f2190bda4aa0db68abbfc3b09"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "C20",
+      "sha256": "eccf690adf3e14c56d0b4d19bdcfd65f1257f15b1b124fa28306a3d496ad10f0"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "D20",
+      "sha256": "f7094a44ebef74be52d39487e1f9c12b5141a09ac2cb0355b3edff1d1c1ccbeb"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "E20",
+      "sha256": "40dbba8daa723572bebb66f886bf287c5b7eff874cc32b99201786f8119854a1"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "F20",
+      "sha256": "2f6dd842f0a61aff8fd0613b7634d8f47349614fe19d40c4bf2cafb1ee0dbba9"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B21",
+      "sha256": "300ee9490de4372d572ebe7952ce460b63f9a8ea3fd2917900e6d24fb31f9daf"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "C21",
+      "sha256": "70f23d1b72b4d545cbc78a7e578e2c79dd7f2ab10af2e40dcf70304ba3f5e423"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "D21",
+      "sha256": "ccb1278dee9a6ce2acd8349ef4825e0a41b5d177e17b34ab0ffb5f3a611716a8"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "E21",
+      "sha256": "7fe42c1f2085c0d238c4a4c31a41355989a07afdde7f370408fa7b9936e7ab03"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "F21",
+      "sha256": "11756ba37b951df916bf7e22e307cb7b99d61939ebdc1268d43c4e97a620065f"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B23",
+      "sha256": "0c1d6fef410583b18e6eb66d5bf609752bcea069fb743e42b123cc733829742c"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B25",
+      "sha256": "9444357f915db96f912b0106e6bdc2fca83dd1a18e3428c7df09ff8c9b15aaf5"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "C25",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "E25",
+      "sha256": "0d391ee7c829a341e1a7deb60ba0d35de70e3ae6e26119bdaa045036baf1a532"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B26",
+      "sha256": "8e9bb5fb7b3961e01bb4d00c7642fa4a9fd61415795adbc0f8d9642cbbd13c85"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "C26",
+      "sha256": "bcc523a3e8596b887a76b4fc14f6357dbd014b17ef9d99fb51111498ff7a498b"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "D26",
+      "sha256": "f79098e8a70253a4b7ebba26f237d83b4de8265ad54b04eb55e1a274044174c9"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "E26",
+      "sha256": "4fc9006d5ea1afcebf2feb36b7fd5fa3e3305278a1821ec63d9278758601c08c"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "F26",
+      "sha256": "979a367918f1101d3035fdcbafd193c117d41e44e7af672781d2cc4bdc20e8fe"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "B27",
+      "sha256": "c927b4a048a1d630920d96bbbd188a79fb7add904e98f7ee978a59591f14b155"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "C27",
+      "sha256": "d919395b105bd3d8129dcde5309b8dcb7cab1896c0a1401096645dd6871f9305"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "D27",
+      "sha256": "2743c054de2fd3543911212442296d754d122afe5f51708153ca50c4312c349a"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "E27",
+      "sha256": "8d6e62b8de14b25e4331eb6858b7bbf660ae2f79dcb2f2429116e3d057d3d431"
+    },
+    {
+      "sheet": "Table S10",
+      "cell": "F27",
+      "sha256": "e3b5173e0d31888e303b2a02cfec97670737c1356f44cd59f4671a2563157c01"
+    }
+  ]
+}

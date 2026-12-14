@@ -29,3 +29,5 @@ The coordinator runs `python3 scripts/reasoning/paper_archive.py save` after int
 ## Reviewed regions
 
 Files in `review/` retain checks outside the published graph. The verifier compares each review's source hashes with the selected archive version. Where a caption has a `captionSpan`, concatenate the XML caption's descendant text in document order, split on whitespace and join with one space. Offsets count Unicode code points from zero, end exclusive. Hash the selected UTF-8 bytes with SHA-256. This lets reviewers check the exact passage without adding manuscript captions to Git. A valid digest verifies the passage, while the interpretation and any values transcribed from images still require review.
+
+Where a review cites aggregate spreadsheet cells (`workbookFile`, `workbookSha256`, `workbookCellCount`, `workbookCells`), `paper_archive.py verify --complete` opens the archived `.xlsx` with bounded limits (`sharedStrings.xml <= 4 MiB`, each verified sheet XML `<= 1 MiB`), rejects workbooks with external links or formulas in verified sheets, and checks each trimmed cell value's UTF-8 SHA-256 against the archived workbook. Case-level sheets stay excluded.

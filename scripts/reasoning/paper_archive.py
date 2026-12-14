@@ -2,10 +2,12 @@
 import argparse
 import hashlib
 import http.client
+import io
 import json
 import re
 import threading
 import xml.etree.ElementTree as ET
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
@@ -220,6 +222,59 @@ def verify_captions(review, xml):
         raise ValueError("incomplete caption review")
 
 
+def verify_workbook(review, data):
+    # Bounded, aggregate-only OOXML reader: reject external links, formulas and oversized parts.
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+          "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        if any("external" in n.lower() for n in z.namelist()):
+            raise ValueError("workbook contains external links")
+        wb = ET.fromstring(z.read("xl/workbook.xml"))
+        rels = {el.attrib["Id"]: el.attrib["Target"]
+                for el in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))}
+        targets = {}
+        for sh in wb.findall("m:sheets/m:sheet", ns):
+            rid = sh.attrib["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"]
+            targets[sh.attrib["name"]] = "xl/" + rels[rid].lstrip("/")
+        ss = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            if z.getinfo("xl/sharedStrings.xml").file_size > 4 * 1024 * 1024:
+                raise ValueError("sharedStrings exceeds 4 MiB bound")
+            for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", ns):
+                ss.append("".join(si.itertext()))
+        sheets = {}
+        checked = 0
+        for item in review.get("workbookCells", []):
+            name, ref, digest = item["sheet"], item["cell"], item["sha256"]
+            if name not in sheets:
+                target = targets.get(name)
+                if not target or z.getinfo(target).file_size > 1024 * 1024:
+                    raise ValueError(f"missing or oversized workbook sheet {name}")
+                root = ET.fromstring(z.read(target))
+                if root.findall(".//m:f", ns):
+                    raise ValueError(f"formula cell rejected in {name}")
+                cells = {}
+                for c in root.findall(".//m:sheetData/m:row/m:c", ns):
+                    t = c.attrib.get("t", "")
+                    v = c.find("m:v", ns)
+                    if t == "s" and v is not None:
+                        val = ss[int(v.text)]
+                    elif t == "inlineStr":
+                        val = "".join(c.itertext())
+                    elif v is not None:
+                        val = v.text
+                    else:
+                        continue
+                    cells[c.attrib["r"]] = val.strip()
+                sheets[name] = cells
+            actual = sheets[name].get(ref)
+            if actual is None or sha(actual.encode()) != digest:
+                raise ValueError(f"workbook cell {name}!{ref} does not match the archived source")
+            checked += 1
+        if checked != review["workbookCellCount"]:
+            raise ValueError("incomplete workbook review")
+
+
 def verify(entries, restore=False, complete=False, recover=False):
     checked = skipped = 0
     reviews = {}
@@ -234,6 +289,10 @@ def verify(entries, restore=False, complete=False, recover=False):
         for field, artifact in [("xmlSha256", "article.xml"), ("pdfSha256", "article.pdf")]:
             if field in review and review[field] != entries[key]["files"][artifact]["sha256"]:
                 raise ValueError(f"wrong source hash for {path}")
+        if "workbookFile" in review:
+            wb_file = review["workbookFile"]
+            if review.get("workbookSha256") != entries[key]["files"].get(wb_file, {}).get("sha256"):
+                raise ValueError(f"wrong workbook hash for {path}")
         reviews[key] = review
     for key, entry in entries.items():
         pmcid = entry["pmcid"]
@@ -263,6 +322,8 @@ def verify(entries, restore=False, complete=False, recover=False):
                 raise ValueError(f"corrupt {key}/{name}")
             if name == "article.xml" and "captionSpanCount" in reviews.get(key, {}):
                 verify_captions(reviews[key], data)
+            if name == reviews.get(key, {}).get("workbookFile") and "workbookCellCount" in reviews.get(key, {}):
+                verify_workbook(reviews[key], data)
             checked += 1
             if restore:
                 if name == "article.xml":

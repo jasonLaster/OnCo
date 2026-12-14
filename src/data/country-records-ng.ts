@@ -136,9 +136,16 @@ const papers: PaperInput[] = [
       "Mean cost of care was 5,192.77 US dollars against a mean annual capacity to pay of 2,866.93 US dollars.",
       "Between 56 (78.9%) and 71 (100%) of the 71 patients experienced catastrophic health expenditure, depending on the costs included and the threshold.",
       "66.2% presented at stage III or later, 95.8% received chemotherapy and 23.9% received adjuvant radiotherapy; 66% had no health insurance.",
+      "To pay for treatment, 54.9% of households borrowed money and 19.7% sold land or possessions; 11.3% of patients declined a recommended treatment.",
     ],
     whatItMeans: "For most patients in this study, paying for breast cancer treatment cost more than their household could afford, which is why insurance cover for cancer is a central question in Nigeria.",
-    caveats: ["One hospital and 71 patients; costs elsewhere in Nigeria may differ.", "Costs are self-reported by patients."],
+    caveats: [
+      "One hospital and 71 patients; costs elsewhere in Nigeria may differ. The authors say these patients were wealthier than average for the region.",
+      "Costs, income and debts are self-reported. The study does not say how many patients completed the six-month follow-up.",
+      "The paper gives two different regional averages for capacity to pay: 652.51 US dollars in the text and 1,230.90 in Table 3.",
+      "The text reads one cell of Table 7 as a share of the poorest households; the table's rows suggest it is a share of those with the largest loss.",
+      "The link reported between trastuzumab and catastrophic spending comes with a test result only: no size of effect and no patient counts.",
+    ],
     links: [doi("10.1016/j.jcpo.2024.100518", "J Cancer Policy 2024"), pubmed("39522636")] }),
 ];
 

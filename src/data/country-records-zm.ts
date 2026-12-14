@@ -175,7 +175,13 @@ const papers: PaperInput[] = [
       "Marital status, education and number of live births were also associated with screening.",
     ],
     whatItMeans: "A national, survey-based measure of screening coverage, close to the 16.4% the Ministry quotes from its 2017 STEPS survey and far from the 70% target.",
-    caveats: ["Self-reported; the age range 15 to 49 includes young women not yet eligible for screening."],
+    caveats: [
+      "Self-reported; the age range 15 to 49 includes young women not yet eligible for screening.",
+      "The question was whether a woman had ever been screened, asked at one interview. Traits such as marital status were recorded then, possibly long after the screening.",
+      "The paper does not say clearly whether the 22.2% is weighted to the national population; it equals the 1,954 screened divided by the 8,801 surveyed.",
+      "The text and the tables differ slightly on several adjusted odds ratios and their intervals.",
+      "The abstract says the study describes treatment after screening, and the methods mention a model of abnormal results, but neither is reported.",
+    ],
     institutions: ["zambia-ministry-of-health"], cancers: ["cervical"],
     links: [doi("10.1177/10732748241307361", "Cancer Control 2024"), pubmed("39710618")] }),
 

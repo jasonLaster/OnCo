@@ -185,15 +185,15 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-hesseling-burkitt-lymphoma-934-cameroon-plosone-2024", name: "Burkitt lymphoma in 934 children in Cameroon: age, sex, delay and one-year survival",
     journal: "PLOS ONE", year: 2024, doi: "10.1371/journal.pone.0299777", pmid: "38466670", authors: "Hesseling PB, Afungchwi GM, Njodzeka BW, et al.", paperType: "observational", participants: 934,
-    tldr: "Of 934 children with Burkitt lymphoma treated with cyclophosphamide and intrathecal methotrexate in Cameroon, 53% were alive at one year; most had stage III disease and the median delay to diagnosis was 31 days.",
+    tldr: "A Cameroon registry study of 934 children with Burkitt lymphoma included 908 in its one-year figures. It recorded 485 as alive (53.4%). Most children with a known stage had stage III disease.",
     summary: "Published as \"Burkitt lymphoma: The effect of age, sex and delay to diagnosis on treatment completion and outcome of treatment in 934 Patients in Cameroon\". Records of 934 children diagnosed with Burkitt lymphoma from 2004 to 2015 were taken from the Paediatric Oncology Networked Database registry.",
     findings: [
       "The median delay from first symptoms to diagnosis was 31 days; 71.5% of children had St Jude stage III disease and 16.2% stage IV.",
-      "Overall one-year survival was 53.45%: 77.1% for stage I, 67.9% for stage II, 55.1% for stage III and 32.4% for stage IV.",
-      "Survival did not differ significantly by sex or age group.",
+      "The shares recorded as alive at one year in Table 2 were 77.2% for stage I, 67.9% for stage II, 55.1% for stage III and 32.4% for stage IV.",
+      "The event-free survival curves showed no statistically significant difference by sex or age group.",
     ],
-    whatItMeans: "Burkitt lymphoma can be cured with simple chemotherapy, but in Cameroon it is usually found late; survival fell with each stage at diagnosis, while age and sex made no significant difference.",
-    caveats: ["One-year survival only.", "Hospital registry data from 2004 to 2015.", "The survival curves count death, abandonment of treatment and loss to follow-up as events.", "Stage, one-year status and delay to diagnosis were each missing for some children."],
+    whatItMeans: "In this registry, children with more advanced disease at diagnosis were less likely to be recorded as alive at one year.",
+    caveats: ["The counts for children alive, dead or lost to follow-up leave 41 of the 908 children unaccounted for.", "Hospital registry data from 2004 to 2015.", "The survival curves count death, abandonment of treatment and loss to follow-up as events.", "Stage, one-year status and delay to diagnosis were each missing for some children."],
     institutions: ["mbingo-baptist-hospital"], cancers: ["burkitt-lymphoma", "childhood-cancers"],
     links: [doi("10.1371/journal.pone.0299777", "PLOS ONE 2024"), pubmed("38466670")] }),
 

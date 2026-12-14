@@ -34,6 +34,9 @@ Use `--supplement --inventory` for the page index. Keep arm counts,
 measurement timing and missingness with the analysis that reports them. Read sibling levels, null tests, notes
 and sensitivity analyses before making claims. Record inaccessible regions and conflicts in the handoff.
 Separate coefficients, effect sizes and interaction tests when the source prints them separately.
+Verify each test against its own row and column. A matching number in a nearby denominator quote
+does not verify the test. Keep a rounded `p = 0.000` in the quotation without assigning an exact zero
+or inventing a threshold. Flag caption-only tests separately when the batch verifier cannot check them.
 For an omnibus test, name only the groups the paper says it tested. A test across all time periods
 does not compare the first period with the rest. If the groups cannot be represented faithfully,
 describe the test in the paper notes and flag it for backfill. Never borrow labels from a nearby test.

@@ -11,6 +11,12 @@ const pick = <K extends PaperResult["kind"]>(pmid: string, kind: K) =>
   paperResults[pmid].find((r): r is Extract<PaperResult, { kind: K }> => r.kind === kind)!;
 
 describe("publication results", () => {
+  it("counts Saudi registry entries as studies throughout the paper record", () => {
+    const results = graph().kind("paper").find(p => p.pmid === "42152297")?.reportedResults ?? [];
+    expect(results.length).toBeGreaterThan(0);
+    for (const row of results) expect("analysisUnit" in row && row.analysisUnit).toBe("studies");
+  });
+
   it("preserves each reviewed result in the graph", () => {
     const papers = graph().kind("paper");
     for (const [pmid, results] of Object.entries(paperResults)) {

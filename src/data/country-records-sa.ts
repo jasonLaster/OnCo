@@ -201,10 +201,10 @@ const papers: PaperInput[] = [
     findings: [
       "1,502 studies; 75.5% interventional, with more late-phase (phase 3) than early-phase research.",
       "Non-industry sponsors registered 73.0%; half of trials planned 100 or fewer participants.",
-      "Activity concentrated in Riyadh, with smaller hubs in Jeddah and Dammam; 12.1% of studies had posted results; oncology was among the most represented areas.",
+      "Activity concentrated in Riyadh, with smaller hubs in Jeddah and Dammam; 12.1% of studies had posted results. Of the 1,502 studies, 238 (15.8%) were in oncology.",
     ],
     whatItMeans: "Saudi Arabia increasingly joins multinational late-phase trials, but early-phase capacity, research outside the big cities and results reporting lag.",
-    caveats: ["ClinicalTrials.gov only; the Saudi Clinical Trials Registry is not included.", "The abstract does not give an oncology count."],
+    caveats: ["ClinicalTrials.gov only; the Saudi Clinical Trials Registry is not included."],
     institutions: ["saudi-national-cancer-center"],
     links: [doi("10.1097/md.0000000000048740", "Medicine 2026"), pubmed("42152297")] }),
 

@@ -135,3 +135,4 @@ import { pool304 } from "./ingestion-backfill-pool304-brca-guyana-2026-12"; inge
 import { pool305 } from "./ingestion-backfill-pool305-bevacizumab-nf2-necrosis-2026-12"; ingestionPools.push(pool305);
 import { pool306 } from "./ingestion-backfill-pool306-hpv-2026-12"; ingestionPools.push(pool306);
 import { pool308 } from "./ingestion-backfill-pool308-addis-promise-2026-12"; ingestionPools.push(pool308);
+import { pool311 } from "./ingestion-backfill-pool311-baltic-hpv-2026-12"; ingestionPools.push(pool311);

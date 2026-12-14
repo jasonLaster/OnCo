@@ -160,11 +160,11 @@ const papers: PaperInput[] = [
     findings: [
       "Only 35 to 42% of cancer patients received radiotherapy, below the 50% recommendation; in Lithuania the share was around 40%.",
       "Linear accelerators ranged from 3.8 to 5.1 per million inhabitants, about half the level of EU countries with higher GDP per head; Lithuania had 3.8, the only Baltic State below the ESTRO-QUARTS guideline of one per 250,000 people.",
-      "Lithuania had the highest rate of external beam treatment, 252 patients per 100,000 inhabitants in 2023, and nearly double the treatments per machine of its neighbours.",
+      "Lithuania treated the most patients for its size in 2023, 252 per 100,000 inhabitants. The authors say its machines delivered nearly double the external beam treatments of its neighbours' machines.",
       "Use of IMRT, VMAT and stereotactic radiotherapy rose quickly, while staffing stayed static; the mortality-to-incidence ratio was lower where radiotherapy capacity was higher.",
     ],
     whatItMeans: "Lithuanian radiotherapy machines are modern and heavily used, but there are too few of them for the number of patients who could benefit.",
-    caveats: ["Centre questionnaires, cross-validated but self-reported; the Lithuania figures here are from the full text, not only the abstract.", "The comparison countries were chosen by the authors."],
+    caveats: ["Centre questionnaires, cross-validated but self-reported; the Lithuania figures here are from the full text, not only the abstract.", "The comparison countries were chosen by the authors.", "The text calls 252 per 100,000 an external beam rate, but the appendix counts show that it includes every kind of radiotherapy.", "The appendix counts give Lithuania about 1.5 to 1.6 times as many patients per linear accelerator as the other two countries, which is less than nearly double.", "The appendix has no count of new cancer cases for Lithuania in 2020 or 2021, or for any country in 2022 or 2023. The case projections extend incidence trends up to 2017."],
     institutions: ["klaipeda-university-hospital", "lithuanian-cancer-registry", "nci-vilnius", "iarc"],
     links: [doi("10.2340/ao.v65.45442", "Acta Oncol 2026"), pubmed("42043273"), { label: "Full text (Europe PMC)", url: "https://europepmc.org/articles/PMC13127107" }] }),
 ];

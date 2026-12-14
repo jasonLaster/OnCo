@@ -118,7 +118,7 @@ const papers: PaperInput[] = [
       "All women positive for HPV16 or HPV18 were contacted and referred; those who completed follow-up were assessed within 2 months.",
     ],
     whatItMeans: "HPV self-testing can start and keep running in a region under active war, a simpler route than clinic-based smear tests where services and people have been displaced.",
-    caveats: ["A pilot in one region with no comparison group.", "Follow-up is reported for those who completed it, not for every referred woman."],
+    caveats: ["A pilot in one region with no comparison group.", "By 5 December 2025 only 11 of the 22 women referred had completed colposcopy. Of the other 11, six were still within the two month window and five were past it.", "The abstract prints a kit return rate of 96.46% as 572 of 596, although it also says 589 kits were given out.", "The laboratory tests used were not formally validated for primary cervical screening."],
     cancers: ["cervical"], related: ["paper-huivaniuk-medevac-ukraine-cancer-2024"],
     links: [doi("10.1136/bmjgh-2026-023478", "BMJ Glob Health 2026"), pubmed("42049387"), { label: "ClinicalTrials.gov NCT07275333", url: "https://clinicaltrials.gov/study/NCT07275333" }] }),
 ];

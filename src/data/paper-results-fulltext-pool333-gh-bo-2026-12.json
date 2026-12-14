@@ -10999,6 +10999,1016 @@
     "location": "Methods, Data and data sources",
     "text": "Thus, the study included information from 336 of Bolivia’s 342 municipalities and all 9 departments."
    }
+  },
+  {
+   "id": "p333-bo-bolivia-crude",
+   "cohort": "p333-bo-bolivia",
+   "endpoint": "Crude recorded Pap and VIA screening rate",
+   "population": "Bolivia (overall), women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Bolivia (overall)",
+     "summary": {
+      "statistic": "observed",
+      "value": 14235
+     },
+     "n": 3350645
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Bolivia (overall)",
+    "text": "Bolivia (overall) | 476 973 | 3 350 645 | 14 235 | 14 054 (14 014, 14 094)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Crude recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-bolivia-adjusted",
+   "cohort": "p333-bo-bolivia",
+   "endpoint": "Adjusted recorded Pap and VIA screening rate",
+   "population": "Bolivia (overall), women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Bolivia (overall)",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 14054,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 14014,
+       "upper": 14094
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Bolivia (overall)",
+    "text": "Bolivia (overall) | 476 973 | 3 350 645 | 14 235 | 14 054 (14 014, 14 094)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Adjusted recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69. The table reports a 95% confidence interval.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-chuquisaca-crude",
+   "cohort": "p333-bo-chuquisaca",
+   "endpoint": "Crude recorded Pap and VIA screening rate",
+   "population": "Chuquisaca, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Chuquisaca",
+     "summary": {
+      "statistic": "observed",
+      "value": 27109
+     },
+     "n": 179689
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Chuquisaca",
+    "text": "Chuquisaca | 48 711 | 179 689 | 27 109 | 27 106 (26 864, 27 350)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Crude recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-chuquisaca-adjusted",
+   "cohort": "p333-bo-chuquisaca",
+   "endpoint": "Adjusted recorded Pap and VIA screening rate",
+   "population": "Chuquisaca, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Chuquisaca",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 27106,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 26864,
+       "upper": 27350
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Chuquisaca",
+    "text": "Chuquisaca | 48 711 | 179 689 | 27 109 | 27 106 (26 864, 27 350)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Adjusted recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69. The table reports a 95% confidence interval.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-pando-crude",
+   "cohort": "p333-bo-pando",
+   "endpoint": "Crude recorded Pap and VIA screening rate",
+   "population": "Pando, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Pando",
+     "summary": {
+      "statistic": "observed",
+      "value": 25068
+     },
+     "n": 39146
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Pando",
+    "text": "Pando | 9 813 | 39 146 | 25 068 | 23 639 (23 159, 24 128)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Crude recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-pando-adjusted",
+   "cohort": "p333-bo-pando",
+   "endpoint": "Adjusted recorded Pap and VIA screening rate",
+   "population": "Pando, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Pando",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 23639,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 23159,
+       "upper": 24128
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Pando",
+    "text": "Pando | 9 813 | 39 146 | 25 068 | 23 639 (23 159, 24 128)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Adjusted recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69. The table reports a 95% confidence interval.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-tarija-crude",
+   "cohort": "p333-bo-tarija",
+   "endpoint": "Crude recorded Pap and VIA screening rate",
+   "population": "Tarija, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Tarija",
+     "summary": {
+      "statistic": "observed",
+      "value": 21842
+     },
+     "n": 169980
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Tarija",
+    "text": "Tarija | 37 127 | 169 980 | 21 842 | 21 594 (21 374, 21 815)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Crude recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-tarija-adjusted",
+   "cohort": "p333-bo-tarija",
+   "endpoint": "Adjusted recorded Pap and VIA screening rate",
+   "population": "Tarija, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Tarija",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 21594,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 21374,
+       "upper": 21815
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Tarija",
+    "text": "Tarija | 37 127 | 169 980 | 21 842 | 21 594 (21 374, 21 815)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Adjusted recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69. The table reports a 95% confidence interval.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-potosi-crude",
+   "cohort": "p333-bo-potosi",
+   "endpoint": "Crude recorded Pap and VIA screening rate",
+   "population": "Potosí, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Potosí",
+     "summary": {
+      "statistic": "observed",
+      "value": 15020
+     },
+     "n": 239747
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Potosí",
+    "text": "Potosí | 36 010 | 239 747 | 15 020 | 14 895 (14 740, 15 050)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Crude recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-potosi-adjusted",
+   "cohort": "p333-bo-potosi",
+   "endpoint": "Adjusted recorded Pap and VIA screening rate",
+   "population": "Potosí, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Potosí",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 14895,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 14740,
+       "upper": 15050
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Potosí",
+    "text": "Potosí | 36 010 | 239 747 | 15 020 | 14 895 (14 740, 15 050)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Adjusted recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69. The table reports a 95% confidence interval.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-oruro-crude",
+   "cohort": "p333-bo-oruro",
+   "endpoint": "Crude recorded Pap and VIA screening rate",
+   "population": "Oruro, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Oruro",
+     "summary": {
+      "statistic": "observed",
+      "value": 14053
+     },
+     "n": 155955
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Oruro",
+    "text": "Oruro | 21 916 | 155 955 | 14 053 | 13 969 (13 785, 14 155)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Crude recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-oruro-adjusted",
+   "cohort": "p333-bo-oruro",
+   "endpoint": "Adjusted recorded Pap and VIA screening rate",
+   "population": "Oruro, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Oruro",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 13969,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 13785,
+       "upper": 14155
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Oruro",
+    "text": "Oruro | 21 916 | 155 955 | 14 053 | 13 969 (13 785, 14 155)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Adjusted recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69. The table reports a 95% confidence interval.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-cochabamba-crude",
+   "cohort": "p333-bo-cochabamba",
+   "endpoint": "Crude recorded Pap and VIA screening rate",
+   "population": "Cochabamba, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Cochabamba",
+     "summary": {
+      "statistic": "observed",
+      "value": 13203
+     },
+     "n": 598907
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Cochabamba",
+    "text": "Cochabamba | 79 076 | 598 907 | 13 203 | 13 053 (12 962, 13 145)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Crude recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-cochabamba-adjusted",
+   "cohort": "p333-bo-cochabamba",
+   "endpoint": "Adjusted recorded Pap and VIA screening rate",
+   "population": "Cochabamba, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Cochabamba",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 13053,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 12962,
+       "upper": 13145
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Cochabamba",
+    "text": "Cochabamba | 79 076 | 598 907 | 13 203 | 13 053 (12 962, 13 145)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Adjusted recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69. The table reports a 95% confidence interval.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-santa-cruz-crude",
+   "cohort": "p333-bo-santa-cruz",
+   "endpoint": "Crude recorded Pap and VIA screening rate",
+   "population": "Santa Cruz, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Santa Cruz",
+     "summary": {
+      "statistic": "observed",
+      "value": 13021
+     },
+     "n": 951761
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Santa Cruz",
+    "text": "Santa Cruz | 123 927 | 951 761 | 13 021 | 12 852 (12 780, 12 925)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Crude recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-santa-cruz-adjusted",
+   "cohort": "p333-bo-santa-cruz",
+   "endpoint": "Adjusted recorded Pap and VIA screening rate",
+   "population": "Santa Cruz, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Santa Cruz",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 12852,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 12780,
+       "upper": 12925
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Santa Cruz",
+    "text": "Santa Cruz | 123 927 | 951 761 | 13 021 | 12 852 (12 780, 12 925)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Adjusted recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69. The table reports a 95% confidence interval.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-beni-crude",
+   "cohort": "p333-bo-beni",
+   "endpoint": "Crude recorded Pap and VIA screening rate",
+   "population": "Beni, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Beni",
+     "summary": {
+      "statistic": "observed",
+      "value": 12905
+     },
+     "n": 121301
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Beni",
+    "text": "Beni | 15 654 | 121 301 | 12 905 | 12 345 (12 149, 12 543)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Crude recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-beni-adjusted",
+   "cohort": "p333-bo-beni",
+   "endpoint": "Adjusted recorded Pap and VIA screening rate",
+   "population": "Beni, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "Beni",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 12345,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 12149,
+       "upper": 12543
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Beni",
+    "text": "Beni | 15 654 | 121 301 | 12 905 | 12 345 (12 149, 12 543)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Adjusted recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69. The table reports a 95% confidence interval.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-la-paz-crude",
+   "cohort": "p333-bo-la-paz",
+   "endpoint": "Crude recorded Pap and VIA screening rate",
+   "population": "La Paz, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "La Paz",
+     "summary": {
+      "statistic": "observed",
+      "value": 11714
+     },
+     "n": 894159
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, La Paz",
+    "text": "La Paz | 104 739 | 894 159 | 11 714 | 11 673 (11 602, 11 744)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Crude recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-la-paz-adjusted",
+   "cohort": "p333-bo-la-paz",
+   "endpoint": "Adjusted recorded Pap and VIA screening rate",
+   "population": "La Paz, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "continuous-summary",
+   "groups": [
+    {
+     "group": "La Paz",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 11673,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 11602,
+       "upper": 11744
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, La Paz",
+    "text": "La Paz | 104 739 | 894 159 | 11 714 | 11 673 (11 602, 11 744)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded.",
+   "measure": "Adjusted recorded Pap and VIA screening rate",
+   "measureUnit": "per 100,000 women",
+   "endpointDefinition": "Recorded tests relative to the population of women aged 20 to 69. The table reports a 95% confidence interval.",
+   "timepoint": "Calendar year 2022"
+  },
+  {
+   "id": "p333-bo-bolivia-count",
+   "cohort": "p333-bo-bolivia",
+   "endpoint": "Recorded Pap and VIA screenings in 2022, including possible repeat tests",
+   "population": "Bolivia (overall), women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Bolivia (overall)",
+     "events": 476973
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Bolivia (overall)",
+    "text": "Bolivia (overall) | 476 973 | 3 350 645 | 14 235 | 14 054 (14 014, 14 094)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded."
+  },
+  {
+   "id": "p333-bo-chuquisaca-count",
+   "cohort": "p333-bo-chuquisaca",
+   "endpoint": "Recorded Pap and VIA screenings in 2022, including possible repeat tests",
+   "population": "Chuquisaca, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Chuquisaca",
+     "events": 48711
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Chuquisaca",
+    "text": "Chuquisaca | 48 711 | 179 689 | 27 109 | 27 106 (26 864, 27 350)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded."
+  },
+  {
+   "id": "p333-bo-pando-count",
+   "cohort": "p333-bo-pando",
+   "endpoint": "Recorded Pap and VIA screenings in 2022, including possible repeat tests",
+   "population": "Pando, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Pando",
+     "events": 9813
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Pando",
+    "text": "Pando | 9 813 | 39 146 | 25 068 | 23 639 (23 159, 24 128)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded."
+  },
+  {
+   "id": "p333-bo-tarija-count",
+   "cohort": "p333-bo-tarija",
+   "endpoint": "Recorded Pap and VIA screenings in 2022, including possible repeat tests",
+   "population": "Tarija, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Tarija",
+     "events": 37127
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Tarija",
+    "text": "Tarija | 37 127 | 169 980 | 21 842 | 21 594 (21 374, 21 815)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded."
+  },
+  {
+   "id": "p333-bo-potosi-count",
+   "cohort": "p333-bo-potosi",
+   "endpoint": "Recorded Pap and VIA screenings in 2022, including possible repeat tests",
+   "population": "Potosí, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Potosí",
+     "events": 36010
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Potosí",
+    "text": "Potosí | 36 010 | 239 747 | 15 020 | 14 895 (14 740, 15 050)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded."
+  },
+  {
+   "id": "p333-bo-oruro-count",
+   "cohort": "p333-bo-oruro",
+   "endpoint": "Recorded Pap and VIA screenings in 2022, including possible repeat tests",
+   "population": "Oruro, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Oruro",
+     "events": 21916
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Oruro",
+    "text": "Oruro | 21 916 | 155 955 | 14 053 | 13 969 (13 785, 14 155)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded."
+  },
+  {
+   "id": "p333-bo-cochabamba-count",
+   "cohort": "p333-bo-cochabamba",
+   "endpoint": "Recorded Pap and VIA screenings in 2022, including possible repeat tests",
+   "population": "Cochabamba, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Cochabamba",
+     "events": 79076
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Cochabamba",
+    "text": "Cochabamba | 79 076 | 598 907 | 13 203 | 13 053 (12 962, 13 145)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded."
+  },
+  {
+   "id": "p333-bo-santa-cruz-count",
+   "cohort": "p333-bo-santa-cruz",
+   "endpoint": "Recorded Pap and VIA screenings in 2022, including possible repeat tests",
+   "population": "Santa Cruz, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Santa Cruz",
+     "events": 123927
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Santa Cruz",
+    "text": "Santa Cruz | 123 927 | 951 761 | 13 021 | 12 852 (12 780, 12 925)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded."
+  },
+  {
+   "id": "p333-bo-beni-count",
+   "cohort": "p333-bo-beni",
+   "endpoint": "Recorded Pap and VIA screenings in 2022, including possible repeat tests",
+   "population": "Beni, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Beni",
+     "events": 15654
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, Beni",
+    "text": "Beni | 15 654 | 121 301 | 12 905 | 12 345 (12 149, 12 543)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded."
+  },
+  {
+   "id": "p333-bo-la-paz-count",
+   "cohort": "p333-bo-la-paz",
+   "endpoint": "Recorded Pap and VIA screenings in 2022, including possible repeat tests",
+   "population": "La Paz, women aged 20 to 69 in 2022",
+   "groupBasis": "single-group",
+   "endpointType": "surrogate",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "La Paz",
+     "events": 104739
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12109138/",
+    "location": "Table 1, La Paz",
+    "text": "La Paz | 104 739 | 894 159 | 11 714 | 11 673 (11 602, 11 744)"
+   },
+   "sourceConflict": {
+    "text": "Most of the data correspond to the number of PAP or VIA tests taken, rather than differentiating between women who are being screened for the first time that year and those who are screened more than once a year.",
+    "location": "Discussion, Methodological considerations",
+    "note": "The percentage is presented as women screened; the limitations say it is mostly a count of tests."
+   },
+   "missingData": "The numerator is mostly tests rather than distinct women, private-sector tests may go unreported, and six municipalities without population or 2022 data were excluded."
   }
  ]
 }

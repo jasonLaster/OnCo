@@ -47,6 +47,11 @@ use `timeOrigin: "birth"` with `timeScale: "attained-age"`. A reported upper age
 
 Before the first Modal batch, run both checks locally on the new JSON. Resolve failures before submitting.
 - `npx tsx scripts/reasoning/check-results.ts <file>` checks the schema and quoted numbers.
+  For integers printed with spaced thousands inside a single table cell, confirm the grouping
+  against the column heading and neighbouring cells. The checker accepts a thin space (U+2009)
+  between thousands groups, as in Bolivia Table 1 (PMID 40433197). Preserve the digits and cell
+  boundaries, check the rate against the printed counts where possible, and verify the span
+  against the original XML. Never join adjacent cells or ambiguous numbers.
 - `npx tsx scripts/reasoning/fulltext-digest.ts --check-batch <file>` checks the final locations and table cells
   against cached XML. Check appendix spans separately. The independent strict gate below still applies.
 

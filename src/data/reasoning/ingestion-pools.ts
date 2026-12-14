@@ -105,3 +105,4 @@ import { pool274 } from "./ingestion-backfill-pool274-observational-2026-12"; in
 import { pool275 } from "./ingestion-backfill-pool275-costs-incidence-2026-12"; ingestionPools.push(pool275);
 import { pool276 } from "./ingestion-backfill-pool276-quito-burosumab-2026-12"; ingestionPools.push(pool276);
 import { pool277 } from "./ingestion-backfill-pool277-population-2026-12"; ingestionPools.push(pool277);
+import { pool279 } from "./ingestion-backfill-pool279-population-2026-12"; ingestionPools.push(pool279);

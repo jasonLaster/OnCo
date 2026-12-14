@@ -180,7 +180,7 @@ const papers: PaperInput[] = [
       "Only 57 (31.5%) had stable employment at the time of the survey, and a third of those employed or self-employed had work problems because of cancer.",
     ],
     whatItMeans: "Cancer care in Georgia brings heavy out-of-pocket costs for most patients, and diagnosis is where many borrow; the authors call for better access to financial assistance.",
-    caveats: ["181 patients at tertiary hospitals; may not represent all patients.", "Self-reported burden."],
+    caveats: ["181 patients at tertiary hospitals; may not represent all patients.", "Self-reported burden.", "Work problems are reported among 149 patients described as employed or self-employed, but only 57 are listed as employed; the paper does not explain the difference.", "The paper reports no significant link between marital or employment status and family burden, without giving the figures."],
     cancers: ["breast-cancer", "lung-cancer", "colorectal"],
     links: [doi("10.1177/10732748251359407", "Cancer Control 2025"), pubmed("40621728")] }),
 

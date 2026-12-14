@@ -57,6 +57,8 @@ describe("audit helpers", () => {
     expect(nearDuplicateCandidates("trastuzumab deruxtecan", "trastuzumab deruxtecen")).toBe(true);
     expect(nearDuplicateCandidates("b cell", "t cell")).toBe(false);
     expect(nearDuplicateCandidates("precursor b cell acute lymphoblastic leukemia", "precursor t cell acute lymphoblastic leukemia")).toBe(false); // one-letter word differs
+    expect(nearDuplicateCandidates("congenital factor vii deficiency", "congenital factor xi deficiency")).toBe(false); // numeral differs
+    expect(nearDuplicateCandidates("x linked lymphoproliferative disease due to sap deficiency", "x linked lymphoproliferative disease due to xiap deficiency")).toBe(false); // gene differs
   });
 });
 

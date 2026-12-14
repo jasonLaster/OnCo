@@ -31,7 +31,8 @@ const RULES: Array<[RegExp, string]> = [
   // Blood counts and infection.
   [/febrile neutropenia|fever|pyrexia|chills|influenza-like/i, "Fever or febrile neutropenia"],
   [/neutro|leukopenia|leukocytes decreased|white cell/i, "Low white cells (neutropenia)"],
-  [/anaem|anemia|haemoglobin|hemoglobin/i, "Low red cells (anaemia)"],
+  // Anchored: methaemoglobinaemia (rasburicase, dapsone) is not anaemia.
+  [/anaem|anemia|\bhaemoglobin|\bhemoglobin/i, "Low red cells (anaemia)"],
   [/thrombocyt|platelet/i, "Low platelets (thrombocytopenia)"],
   [/lymphopenia|lymphocytes decreased/i, "Low lymphocytes (lymphopenia)"],
   [/cytopenia|myelosuppression/i, "Low blood counts (general)"],

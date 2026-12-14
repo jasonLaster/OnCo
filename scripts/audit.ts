@@ -97,16 +97,18 @@ export function levenshteinWithin(a: string, b: string, max: number): boolean {
  * Two normalised names are worth a Levenshtein comparison only when they could plausibly be the same
  * thing spelled twice: both at least eight characters, the same first three characters (INN stems
  * such as afatinib/axitinib share an ending, not a beginning) and the same digits (CheckMate 141 and
- * CheckMate 214 are different trials, not typos). A one-letter word is read the same way as a digit: "precursor
- * B-cell" and "precursor T-cell acute lymphoblastic leukemia" are two leukaemias, as hepatitis B and C are two
- * viruses, and a misspelling does not swap a whole word (the rare-disease pages, 12 December 2026).
+ * CheckMate 214 are different trials, not typos). A short word (four letters at most) is read the same way as a
+ * digit: it is a letter, a numeral or a gene, and a misspelling does not swap one whole. "Precursor B-cell" and
+ * "precursor T-cell acute lymphoblastic leukemia" are two leukaemias, congenital factor VII and XI deficiency two
+ * bleeding disorders, and X-linked lymphoproliferative disease due to SAP and to XIAP deficiency two diseases (the
+ * rare-disease pages, 12 and 13 December 2026).
  */
 export function nearDuplicateCandidates(a: string, b: string): boolean {
   if (a.length < 8 || b.length < 8) return false;
   if (a.slice(0, 3) !== b.slice(0, 3)) return false;
   const digits = (s: string) => s.replace(/[^0-9]/g, "");
-  const letters = (s: string) => s.split(" ").filter((w) => /^[a-z]$/.test(w)).join(" ");
-  return digits(a) === digits(b) && letters(a) === letters(b);
+  const short = (s: string) => s.split(" ").filter((w) => /^[a-z]{1,4}$/.test(w)).join(" ");
+  return digits(a) === digits(b) && short(a) === short(b);
 }
 
 /** Every id an entity points at, mirroring graph.ts `outgoing` (which is not exported). */

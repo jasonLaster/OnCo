@@ -247,5 +247,3824 @@
     "text": "Hospital data show 563 referral requests for 217 children under 13, half under 7 years old, in 2021. Many had multiple referrals (1–16 per child), with a median interval of 4 days between requests, ranging from simultaneous to over 9 months apart. Among these children, 11 (5.1%) died in 2021; 6 had referral delays exceeding 30 days."
    }
   }
+ ],
+ "41575069": [
+  {
+   "id": "p307-by-t3-6-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Hodgkin lymphoma, Lagged dose",
+    "text": "5-19 | 371 | 1.03 | 0.91,1.16 | 925 | 0.99 | 0.92,1.08 | 369 | 0.87 | 0.77,0.99",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.03,
+   "nEvents": 371,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.91,
+    "upper": 1.16
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "group": "5-19 mGy",
+   "referenceGroup": "<5 mGy"
+  },
+  {
+   "id": "p307-by-t3-6-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Non-Hodgkin lymphoma, Lagged dose",
+    "text": "5-19 | 371 | 1.03 | 0.91,1.16 | 925 | 0.99 | 0.92,1.08 | 369 | 0.87 | 0.77,0.99",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.99,
+   "nEvents": 925,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.92,
+    "upper": 1.08
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "group": "5-19 mGy",
+   "referenceGroup": "<5 mGy"
+  },
+  {
+   "id": "p307-by-t3-6-2",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Multiple myeloma, Lagged dose",
+    "text": "5-19 | 371 | 1.03 | 0.91,1.16 | 925 | 0.99 | 0.92,1.08 | 369 | 0.87 | 0.77,0.99",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.87,
+   "nEvents": 369,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.77,
+    "upper": 0.99
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "group": "5-19 mGy",
+   "referenceGroup": "<5 mGy"
+  },
+  {
+   "id": "p307-by-t3-7-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Hodgkin lymphoma, Lagged dose",
+    "text": "20+ | 94 | 0.83 | 0.67,1.03 | 241 | 0.85 | 0.74,0.97 | 119 | 0.93 | 0.77,1.12",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.83,
+   "nEvents": 94,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.67,
+    "upper": 1.03
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "group": "20+ mGy",
+   "referenceGroup": "<5 mGy"
+  },
+  {
+   "id": "p307-by-t3-7-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Non-Hodgkin lymphoma, Lagged dose",
+    "text": "20+ | 94 | 0.83 | 0.67,1.03 | 241 | 0.85 | 0.74,0.97 | 119 | 0.93 | 0.77,1.12",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.85,
+   "nEvents": 241,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.74,
+    "upper": 0.97
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "group": "20+ mGy",
+   "referenceGroup": "<5 mGy"
+  },
+  {
+   "id": "p307-by-t3-7-2",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Multiple myeloma, Lagged dose",
+    "text": "20+ | 94 | 0.83 | 0.67,1.03 | 241 | 0.85 | 0.74,0.97 | 119 | 0.93 | 0.77,1.12",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.93,
+   "nEvents": 119,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.77,
+    "upper": 1.12
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "group": "20+ mGy",
+   "referenceGroup": "<5 mGy"
+  },
+  {
+   "id": "p307-by-t3-8-0",
+   "kind": "comparison-test",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Hodgkin lymphoma, Lagged dose",
+    "text": "P for trend b |  |  | .32 |  |  | .06 |  |  | .09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "groups": [
+    "<5 mGy",
+    "5 to 19 mGy",
+    "20 mGy or more"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.32,
+    "test": "Trend across two-year lagged cumulative marrow dose categories"
+   }
+  },
+  {
+   "id": "p307-by-t3-8-1",
+   "kind": "comparison-test",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Non-Hodgkin lymphoma, Lagged dose",
+    "text": "P for trend b |  |  | .32 |  |  | .06 |  |  | .09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "groups": [
+    "<5 mGy",
+    "5 to 19 mGy",
+    "20 mGy or more"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.06,
+    "test": "Trend across two-year lagged cumulative marrow dose categories"
+   }
+  },
+  {
+   "id": "p307-by-t3-8-2",
+   "kind": "comparison-test",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Multiple myeloma, Lagged dose",
+    "text": "P for trend b |  |  | .32 |  |  | .06 |  |  | .09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "groups": [
+    "<5 mGy",
+    "5 to 19 mGy",
+    "20 mGy or more"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.09,
+    "test": "Trend across two-year lagged cumulative marrow dose categories"
+   }
+  },
+  {
+   "id": "p307-by-t3-9-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Hodgkin lymphoma, Lagged dose",
+    "text": "Dose as cont. variable c | 2022 | 0.63 | 0.32,1.22 | 4265 | 0.60 | 0.40,0.90 | 1824 | 0.83 | 0.46,1.49",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.63,
+   "nEvents": 2022,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.32,
+    "upper": 1.22
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years"
+  },
+  {
+   "id": "p307-by-t3-9-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Non-Hodgkin lymphoma, Lagged dose",
+    "text": "Dose as cont. variable c | 2022 | 0.63 | 0.32,1.22 | 4265 | 0.60 | 0.40,0.90 | 1824 | 0.83 | 0.46,1.49",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.6,
+   "nEvents": 4265,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.4,
+    "upper": 0.9
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years"
+  },
+  {
+   "id": "p307-by-t3-9-2",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Multiple myeloma, Lagged dose",
+    "text": "Dose as cont. variable c | 2022 | 0.63 | 0.32,1.22 | 4265 | 0.60 | 0.40,0.90 | 1824 | 0.83 | 0.46,1.49",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.83,
+   "nEvents": 1824,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 1.49
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years"
+  },
+  {
+   "id": "p307-by-t3-10-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-outside-cities",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018 excluding Gomel and Mogilev cities",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Hodgkin lymphoma, Lagged dose",
+    "text": "Dose as cont. variable c , d | 1332 | 0.69 | 0.35,1.34 | 2795 | 0.69 | 0.45,1.04 | 1106 | 1.28 | 0.70,2.31",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.69,
+   "nEvents": 1332,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 1.34
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "endpointDefinition": "Sensitivity analysis excluding the populations of Gomel and Mogilev cities"
+  },
+  {
+   "id": "p307-by-t3-10-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-outside-cities",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018 excluding Gomel and Mogilev cities",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Non-Hodgkin lymphoma, Lagged dose",
+    "text": "Dose as cont. variable c , d | 1332 | 0.69 | 0.35,1.34 | 2795 | 0.69 | 0.45,1.04 | 1106 | 1.28 | 0.70,2.31",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.69,
+   "nEvents": 2795,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 1.04
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "endpointDefinition": "Sensitivity analysis excluding the populations of Gomel and Mogilev cities"
+  },
+  {
+   "id": "p307-by-t3-10-2",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-outside-cities",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018 excluding Gomel and Mogilev cities",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Multiple myeloma, Lagged dose",
+    "text": "Dose as cont. variable c , d | 1332 | 0.69 | 0.35,1.34 | 2795 | 0.69 | 0.45,1.04 | 1106 | 1.28 | 0.70,2.31",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.28,
+   "nEvents": 1106,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 2.31
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "endpointDefinition": "Sensitivity analysis excluding the populations of Gomel and Mogilev cities"
+  },
+  {
+   "id": "p307-by-t3-15-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Lymphoid leukaemia, Lagged dose",
+    "text": "5-19 | 897 | 0.93 | 0.85,1.00 | 603 | 1.01 | 0.92,1.12 | 1699 | 0.94 | 0.88,1.00",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.93,
+   "nEvents": 897,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.85,
+    "upper": 1.0
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "group": "5-19 mGy",
+   "referenceGroup": "<5 mGy"
+  },
+  {
+   "id": "p307-by-t3-15-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Myeloid leukaemia, Lagged dose",
+    "text": "5-19 | 897 | 0.93 | 0.85,1.00 | 603 | 1.01 | 0.92,1.12 | 1699 | 0.94 | 0.88,1.00",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.01,
+   "nEvents": 603,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.92,
+    "upper": 1.12
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "group": "5-19 mGy",
+   "referenceGroup": "<5 mGy"
+  },
+  {
+   "id": "p307-by-t3-15-2",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Total leukaemia, Lagged dose",
+    "text": "5-19 | 897 | 0.93 | 0.85,1.00 | 603 | 1.01 | 0.92,1.12 | 1699 | 0.94 | 0.88,1.00",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.94,
+   "nEvents": 1699,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.88,
+    "upper": 1.0
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "group": "5-19 mGy",
+   "referenceGroup": "<5 mGy"
+  },
+  {
+   "id": "p307-by-t3-16-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Lymphoid leukaemia, Lagged dose",
+    "text": "20+ | 291 | 0.97 | 0.95,1.09 | 190 | 1.03 | 0.89,1.21 | 559 | 0.99 | 0.91,1.09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.97,
+   "nEvents": 291,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.95,
+    "upper": 1.09
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "group": "20+ mGy",
+   "referenceGroup": "<5 mGy"
+  },
+  {
+   "id": "p307-by-t3-16-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Myeloid leukaemia, Lagged dose",
+    "text": "20+ | 291 | 0.97 | 0.95,1.09 | 190 | 1.03 | 0.89,1.21 | 559 | 0.99 | 0.91,1.09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.03,
+   "nEvents": 190,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.89,
+    "upper": 1.21
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "group": "20+ mGy",
+   "referenceGroup": "<5 mGy"
+  },
+  {
+   "id": "p307-by-t3-16-2",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Total leukaemia, Lagged dose",
+    "text": "20+ | 291 | 0.97 | 0.95,1.09 | 190 | 1.03 | 0.89,1.21 | 559 | 0.99 | 0.91,1.09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.99,
+   "nEvents": 559,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.91,
+    "upper": 1.09
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "group": "20+ mGy",
+   "referenceGroup": "<5 mGy"
+  },
+  {
+   "id": "p307-by-t3-17-0",
+   "kind": "comparison-test",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Lymphoid leukaemia, Lagged dose",
+    "text": "P for trend b |  |  | .17 |  |  | .64 |  |  | .25",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "groups": [
+    "<5 mGy",
+    "5 to 19 mGy",
+    "20 mGy or more"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.17,
+    "test": "Trend across two-year lagged cumulative marrow dose categories"
+   }
+  },
+  {
+   "id": "p307-by-t3-17-1",
+   "kind": "comparison-test",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Myeloid leukaemia, Lagged dose",
+    "text": "P for trend b |  |  | .17 |  |  | .64 |  |  | .25",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "groups": [
+    "<5 mGy",
+    "5 to 19 mGy",
+    "20 mGy or more"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.64,
+    "test": "Trend across two-year lagged cumulative marrow dose categories"
+   }
+  },
+  {
+   "id": "p307-by-t3-17-2",
+   "kind": "comparison-test",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Total leukaemia, Lagged dose",
+    "text": "P for trend b |  |  | .17 |  |  | .64 |  |  | .25",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "groups": [
+    "<5 mGy",
+    "5 to 19 mGy",
+    "20 mGy or more"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.25,
+    "test": "Trend across two-year lagged cumulative marrow dose categories"
+   }
+  },
+  {
+   "id": "p307-by-t3-18-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Lymphoid leukaemia, Lagged dose",
+    "text": "Dose as cont. variable c | 4333 | 0.90 | 0.61,1.33 | 2694 | 1.29 | 0.81,2.05 | 8173 | 0.98 | 0.74,1.30",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.9,
+   "nEvents": 4333,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.61,
+    "upper": 1.33
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years"
+  },
+  {
+   "id": "p307-by-t3-18-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Myeloid leukaemia, Lagged dose",
+    "text": "Dose as cont. variable c | 4333 | 0.90 | 0.61,1.33 | 2694 | 1.29 | 0.81,2.05 | 8173 | 0.98 | 0.74,1.30",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.29,
+   "nEvents": 2694,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.81,
+    "upper": 2.05
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years"
+  },
+  {
+   "id": "p307-by-t3-18-2",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Total leukaemia, Lagged dose",
+    "text": "Dose as cont. variable c | 4333 | 0.90 | 0.61,1.33 | 2694 | 1.29 | 0.81,2.05 | 8173 | 0.98 | 0.74,1.30",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.98,
+   "nEvents": 8173,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.74,
+    "upper": 1.3
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years"
+  },
+  {
+   "id": "p307-by-t3-19-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-outside-cities",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018 excluding Gomel and Mogilev cities",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Lymphoid leukaemia, Lagged dose",
+    "text": "Dose as cont. variable c , d | 2899 | 1.19 | 0.81,1.76 | 1798 | 1.56 | 0.97,2.51 | 5405 | 1.27 | 0.96,1.69",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.19,
+   "nEvents": 2899,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.81,
+    "upper": 1.76
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "endpointDefinition": "Sensitivity analysis excluding the populations of Gomel and Mogilev cities"
+  },
+  {
+   "id": "p307-by-t3-19-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-outside-cities",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018 excluding Gomel and Mogilev cities",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Myeloid leukaemia, Lagged dose",
+    "text": "Dose as cont. variable c , d | 2899 | 1.19 | 0.81,1.76 | 1798 | 1.56 | 0.97,2.51 | 5405 | 1.27 | 0.96,1.69",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.56,
+   "nEvents": 1798,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.97,
+    "upper": 2.51
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "endpointDefinition": "Sensitivity analysis excluding the populations of Gomel and Mogilev cities"
+  },
+  {
+   "id": "p307-by-t3-19-2",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-outside-cities",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018 excluding Gomel and Mogilev cities",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, Total leukaemia, Lagged dose",
+    "text": "Dose as cont. variable c , d | 2899 | 1.19 | 0.81,1.76 | 1798 | 1.56 | 0.97,2.51 | 5405 | 1.27 | 0.96,1.69",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.27,
+   "nEvents": 5405,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.96,
+    "upper": 1.69
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "endpointDefinition": "Sensitivity analysis excluding the populations of Gomel and Mogilev cities"
+  },
+  {
+   "id": "p307-by-t4-5-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Sex",
+    "text": "Males | 992 | 1.17 (0.49,2.78) | 2157 | 0.65 (0.37,1.13)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.17,
+   "nEvents": 992,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 2.78
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Sex: Males",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-5-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Sex",
+    "text": "Males | 992 | 1.17 (0.49,2.78) | 2157 | 0.65 (0.37,1.13)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.65,
+   "nEvents": 2157,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 1.13
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Sex: Males",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-6-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Sex",
+    "text": "Females | 1030 | 0.31 (0.11,0.83) | 2108 | 0.55 (0.31,0.98)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.31,
+   "nEvents": 1030,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.11,
+    "upper": 0.83
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Sex: Females",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-6-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Sex",
+    "text": "Females | 1030 | 0.31 (0.11,0.83) | 2108 | 0.55 (0.31,0.98)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.55,
+   "nEvents": 2108,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.31,
+    "upper": 0.98
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Sex: Females",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-7-0",
+   "kind": "interaction-test",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Sex",
+    "text": "p value b |  | .04 |  | .68",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Sex",
+   "strata": [
+    "Males",
+    "Females"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-7-1",
+   "kind": "interaction-test",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Sex",
+    "text": "p value b |  | .04 |  | .68",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Sex",
+   "strata": [
+    "Males",
+    "Females"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.68,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-9-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Attained age in years",
+    "text": "<20 | 202 | 1.11 (0.05,25.20) | 108 | 0.001 (<10-4, 0.62)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.11,
+   "nEvents": 202,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.05,
+    "upper": 25.2
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-10-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Attained age in years",
+    "text": "20 to <40 | 937 | 0.29 (0.10,0.89) | 460 | 0.14 (0.03,0.76)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.29,
+   "nEvents": 937,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.1,
+    "upper": 0.89
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 20 to <40",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-10-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Attained age in years",
+    "text": "20 to <40 | 937 | 0.29 (0.10,0.89) | 460 | 0.14 (0.03,0.76)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.14,
+   "nEvents": 460,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.03,
+    "upper": 0.76
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 20 to <40",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-11-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Attained age in years",
+    "text": "40 to <60 | 483 | 1.54 (0.52,4.60) | 1457 | 0.97 (0.50,1.87)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.54,
+   "nEvents": 483,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 4.6
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 40 to <60",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-11-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Attained age in years",
+    "text": "40 to <60 | 483 | 1.54 (0.52,4.60) | 1457 | 0.97 (0.50,1.87)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.97,
+   "nEvents": 1457,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 1.87
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 40 to <60",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-12-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Attained age in years",
+    "text": "60 to <80 | 400 | 0.59 (0.17,1.99) | 2240 | 0.65 (0.33,0.95)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.59,
+   "nEvents": 400,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.17,
+    "upper": 1.99
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 60 to <80",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-12-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Attained age in years",
+    "text": "60 to <80 | 400 | 0.59 (0.17,1.99) | 2240 | 0.65 (0.33,0.95)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.65,
+   "nEvents": 2240,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.33,
+    "upper": 0.95
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 60 to <80",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-13-0",
+   "kind": "interaction-test",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Attained age in years",
+    "text": "p value b |  | .21 |  | .02",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Attained age in years",
+   "strata": [
+    "<20",
+    "20 to <40",
+    "40 to <60",
+    "60 to <80"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.21,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-13-1",
+   "kind": "interaction-test",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Attained age in years",
+    "text": "p value b |  | .21 |  | .02",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Attained age in years",
+   "strata": [
+    "<20",
+    "20 to <40",
+    "40 to <60",
+    "60 to <80"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-15-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Age at accident in years",
+    "text": "<10 | 423 | 0.82 (0.15,4.57) | 219 | 0.11 (0.01,1.66)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.82,
+   "nEvents": 423,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.15,
+    "upper": 4.57
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: <10",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-15-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Age at accident in years",
+    "text": "<10 | 423 | 0.82 (0.15,4.57) | 219 | 0.11 (0.01,1.66)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.11,
+   "nEvents": 219,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.01,
+    "upper": 1.66
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: <10",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-16-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Age at accident in years",
+    "text": "10 to <20 | 484 | 0.47 (0.13,1.79) | 317 | 0.69 (0.16,2.93)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.47,
+   "nEvents": 484,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.13,
+    "upper": 1.79
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: 10 to <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-16-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Age at accident in years",
+    "text": "10 to <20 | 484 | 0.47 (0.13,1.79) | 317 | 0.69 (0.16,2.93)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.69,
+   "nEvents": 317,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.16,
+    "upper": 2.93
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: 10 to <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-17-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Age at accident in years",
+    "text": "≥20 | 1115 | 0.77 (0.34,1.74) | 3729 | 0.63 (0.41,0.97)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.77,
+   "nEvents": 1115,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.34,
+    "upper": 1.74
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: ≥20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-17-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Age at accident in years",
+    "text": "≥20 | 1115 | 0.77 (0.34,1.74) | 3729 | 0.63 (0.41,0.97)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.63,
+   "nEvents": 3729,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.97
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: ≥20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-18-0",
+   "kind": "interaction-test",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Age at accident in years",
+    "text": "p value b |  | .80 |  | .42",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Age at accident in years",
+   "strata": [
+    "<10",
+    "10 to <20",
+    "≥20"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.8,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-18-1",
+   "kind": "interaction-test",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Age at accident in years",
+    "text": "p value b |  | .80 |  | .42",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Age at accident in years",
+   "strata": [
+    "<10",
+    "10 to <20",
+    "≥20"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.42,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-20-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Years since accident",
+    "text": "<10 | 735 | 0.37 (0.09,1.51) | 1017 | 0.17 (0.05,0.53)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.37,
+   "nEvents": 735,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.09,
+    "upper": 1.51
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: <10",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-20-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Years since accident",
+    "text": "<10 | 735 | 0.37 (0.09,1.51) | 1017 | 0.17 (0.05,0.53)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.17,
+   "nEvents": 1017,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.05,
+    "upper": 0.53
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: <10",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-21-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Years since accident",
+    "text": "10 to <20 | 683 | 0.72 (0.25,2.04) | 1222 | 1.27 (0.64,2.51)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.72,
+   "nEvents": 683,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.25,
+    "upper": 2.04
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: 10 to <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-21-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Years since accident",
+    "text": "10 to <20 | 683 | 0.72 (0.25,2.04) | 1222 | 1.27 (0.64,2.51)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.27,
+   "nEvents": 1222,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 2.51
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: 10 to <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-22-0",
+   "kind": "relative-effect",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Years since accident",
+    "text": "≥20 | 604 | 0.62 (0.22,1.73) | 2026 | 0.59 (0.34,1.01)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.62,
+   "nEvents": 604,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.22,
+    "upper": 1.73
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: ≥20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-22-1",
+   "kind": "relative-effect",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Years since accident",
+    "text": "≥20 | 604 | 0.62 (0.22,1.73) | 2026 | 0.59 (0.34,1.01)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.59,
+   "nEvents": 2026,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.34,
+    "upper": 1.01
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: ≥20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-23-0",
+   "kind": "interaction-test",
+   "endpoint": "Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Hodgkin lymphoma, Years since accident",
+    "text": "p value b |  | .76 |  | .01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Years since accident",
+   "strata": [
+    "<10",
+    "10 to <20",
+    "≥20"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.76,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-23-1",
+   "kind": "interaction-test",
+   "endpoint": "Non-Hodgkin lymphoma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Non-Hodgkin lymphoma, Years since accident",
+    "text": "p value b |  | .76 |  | .01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Years since accident",
+   "strata": [
+    "<10",
+    "10 to <20",
+    "≥20"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-26-0",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Sex",
+    "text": "Males | 787 | 0.82 (0.34,1.95) | 1336 | 2.09 (1.13,3.84)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.82,
+   "nEvents": 787,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.34,
+    "upper": 1.95
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Sex: Males",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-26-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Sex",
+    "text": "Males | 787 | 0.82 (0.34,1.95) | 1336 | 2.09 (1.13,3.84)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 2.09,
+   "nEvents": 1336,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.13,
+    "upper": 3.84
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Sex: Males",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-27-0",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Sex",
+    "text": "Females | 1037 | 0.84 (0.39,1.81) | 1358 | 0.75 (0.38,1.49)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.84,
+   "nEvents": 1037,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.39,
+    "upper": 1.81
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Sex: Females",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-27-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Sex",
+    "text": "Females | 1037 | 0.84 (0.39,1.81) | 1358 | 0.75 (0.38,1.49)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.75,
+   "nEvents": 1358,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 1.49
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Sex: Females",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-28-0",
+   "kind": "interaction-test",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Sex",
+    "text": "p value b |  | .96 |  | .02",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Sex",
+   "strata": [
+    "Males",
+    "Females"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.96,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-28-1",
+   "kind": "interaction-test",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Sex",
+    "text": "p value b |  | .96 |  | .02",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Sex",
+   "strata": [
+    "Males",
+    "Females"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-31-0",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Attained age in years",
+    "text": "20 to <40 | 37 | 18.07 (0.63,518.67) | 323 | 1.94 (0.44,8.59)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 18.07,
+   "nEvents": 37,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 518.67
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 20 to <40",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-31-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Attained age in years",
+    "text": "20 to <40 | 37 | 18.07 (0.63,518.67) | 323 | 1.94 (0.44,8.59)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.94,
+   "nEvents": 323,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 8.59
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 20 to <40",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-32-0",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Attained age in years",
+    "text": "40 to <60 | 614 | 0.69 (0.24,2.00) | 809 | 1.46 (0.64,3.37)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.69,
+   "nEvents": 614,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.24,
+    "upper": 2.0
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 40 to <60",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-32-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Attained age in years",
+    "text": "40 to <60 | 614 | 0.69 (0.24,2.00) | 809 | 1.46 (0.64,3.37)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.46,
+   "nEvents": 809,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 3.37
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 40 to <60",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-33-0",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Attained age in years",
+    "text": "60 to <80 | 1173 | 0.82 (0.41,1.65) | 1499 | 1.06 (0.59,1.91)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.82,
+   "nEvents": 1173,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 1.65
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 60 to <80",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-33-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Attained age in years",
+    "text": "60 to <80 | 1173 | 0.82 (0.41,1.65) | 1499 | 1.06 (0.59,1.91)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.06,
+   "nEvents": 1499,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 1.91
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 60 to <80",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-34-0",
+   "kind": "interaction-test",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Attained age in years",
+    "text": "p value b |  | .26 |  | .14",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Attained age in years",
+   "strata": [
+    "<20",
+    "20 to <40",
+    "40 to <60",
+    "60 to <80"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.26,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-34-1",
+   "kind": "interaction-test",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Attained age in years",
+    "text": "p value b |  | .26 |  | .14",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Attained age in years",
+   "strata": [
+    "<20",
+    "20 to <40",
+    "40 to <60",
+    "60 to <80"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.14,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-36-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Age at accident in years",
+    "text": "<10 | 8 | N.E. | 131 | 3.23 (0.28,37.38)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 3.23,
+   "nEvents": 131,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.28,
+    "upper": 37.38
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: <10",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-37-0",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Age at accident in years",
+    "text": "10 to <20 | 61 | 3.82 (0.30,48.86) | 189 | 2.02 (0.40,10.25)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 3.82,
+   "nEvents": 61,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 48.86
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: 10 to <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-37-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Age at accident in years",
+    "text": "10 to <20 | 61 | 3.82 (0.30,48.86) | 189 | 2.02 (0.40,10.25)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 2.02,
+   "nEvents": 189,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.4,
+    "upper": 10.25
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: 10 to <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-38-0",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Age at accident in years",
+    "text": "≥20 | 1755 | 0.82 (0.45,1.50) | 2374 | 1.22 (0.74,2.00)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.82,
+   "nEvents": 1755,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 1.5
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: ≥20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-38-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Age at accident in years",
+    "text": "≥20 | 1755 | 0.82 (0.45,1.50) | 2374 | 1.22 (0.74,2.00)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.22,
+   "nEvents": 2374,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.74,
+    "upper": 2.0
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: ≥20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-39-0",
+   "kind": "interaction-test",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Age at accident in years",
+    "text": "p value b |  | 1 |  | .65",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Age at accident in years",
+   "strata": [
+    "<10",
+    "10 to <20",
+    "≥20"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 1.0,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-39-1",
+   "kind": "interaction-test",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Age at accident in years",
+    "text": "p value b |  | 1 |  | .65",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Age at accident in years",
+   "strata": [
+    "<10",
+    "10 to <20",
+    "≥20"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.65,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-41-0",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Years since accident",
+    "text": "<10 | 346 | 0.66 (0.12,3.61) | 667 | 2.17 (0.71,6.61)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.66,
+   "nEvents": 346,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.12,
+    "upper": 3.61
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: <10",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-41-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Years since accident",
+    "text": "<10 | 346 | 0.66 (0.12,3.61) | 667 | 2.17 (0.71,6.61)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 2.17,
+   "nEvents": 667,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.71,
+    "upper": 6.61
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: <10",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-42-0",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Years since accident",
+    "text": "10 to <20 | 484 | 0.29 (0.08,1.00) | 883 | 0.83 (0.36,1.88)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.29,
+   "nEvents": 484,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.08,
+    "upper": 1.0
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: 10 to <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-42-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Years since accident",
+    "text": "10 to <20 | 484 | 0.29 (0.08,1.00) | 883 | 0.83 (0.36,1.88)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.83,
+   "nEvents": 883,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.36,
+    "upper": 1.88
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: 10 to <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-43-0",
+   "kind": "relative-effect",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Years since accident",
+    "text": "≥20 | 994 | 1.39 (0.70,2.77) | 1144 | 1.37 (0.73,2.57)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.39,
+   "nEvents": 994,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 2.77
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: ≥20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-43-1",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Years since accident",
+    "text": "≥20 | 994 | 1.39 (0.70,2.77) | 1144 | 1.37 (0.73,2.57)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.37,
+   "nEvents": 1144,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.73,
+    "upper": 2.57
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: ≥20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-44-0",
+   "kind": "interaction-test",
+   "endpoint": "Multiple myeloma incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Multiple myeloma, Years since accident",
+    "text": "p value b |  | .08 |  | .37",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Years since accident",
+   "strata": [
+    "<10",
+    "10 to <20",
+    "≥20"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.08,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-44-1",
+   "kind": "interaction-test",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Myeloid leukaemia, Years since accident",
+    "text": "p value b |  | .08 |  | .37",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Years since accident",
+   "strata": [
+    "<10",
+    "10 to <20",
+    "≥20"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.37,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-47-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Sex",
+    "text": "Males | 2321 | 1.21 (0.73,2.01) | 4228 | 1.30 (0.90,1.89)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.21,
+   "nEvents": 2321,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.73,
+    "upper": 2.01
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Sex: Males",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-47-1",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Sex",
+    "text": "Males | 2321 | 1.21 (0.73,2.01) | 4228 | 1.30 (0.90,1.89)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.3,
+   "nEvents": 4228,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.9,
+    "upper": 1.89
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Sex: Males",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-48-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Sex",
+    "text": "Females | 2012 | 0.63 (0.35,1.12) | 3945 | 0.71 (0.47,1.07)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.63,
+   "nEvents": 2012,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 1.12
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Sex: Females",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-48-1",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Sex",
+    "text": "Females | 2012 | 0.63 (0.35,1.12) | 3945 | 0.71 (0.47,1.07)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.71,
+   "nEvents": 3945,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 1.07
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Sex: Females",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-49-0",
+   "kind": "interaction-test",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Sex",
+    "text": "p value b |  | .08 |  | .03",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Sex",
+   "strata": [
+    "Males",
+    "Females"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.08,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-49-1",
+   "kind": "interaction-test",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Sex",
+    "text": "p value b |  | .08 |  | .03",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Sex",
+   "strata": [
+    "Males",
+    "Females"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-51-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Attained age in years",
+    "text": "<20 | 130 | 0.45 (0.01,28.61) | 213 | 10.68 (0.86,132.75)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.45,
+   "nEvents": 130,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.01,
+    "upper": 28.61
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-51-1",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Attained age in years",
+    "text": "<20 | 130 | 0.45 (0.01,28.61) | 213 | 10.68 (0.86,132.75)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 10.68,
+   "nEvents": 213,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.86,
+    "upper": 132.75
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-52-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Attained age in years",
+    "text": "20 to <40 | 203 | 2.42 (0.38,15.50) | 610 | 2.58 (0.89,7.45)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 2.42,
+   "nEvents": 203,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 15.5
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 20 to <40",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-52-1",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Attained age in years",
+    "text": "20 to <40 | 203 | 2.42 (0.38,15.50) | 610 | 2.58 (0.89,7.45)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 2.58,
+   "nEvents": 610,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.89,
+    "upper": 7.45
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 20 to <40",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-53-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Attained age in years",
+    "text": "40 to <60 | 1244 | 0.57 (0.26,1.24) | 2428 | 0.88 (0.52,1.49)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.57,
+   "nEvents": 1244,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.26,
+    "upper": 1.24
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 40 to <60",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-53-1",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Attained age in years",
+    "text": "40 to <60 | 1244 | 0.57 (0.26,1.24) | 2428 | 0.88 (0.52,1.49)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.88,
+   "nEvents": 2428,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 1.49
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 40 to <60",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-54-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Attained age in years",
+    "text": "60 to <80 | 2756 | 1.02 (0.65,1.60) | 4922 | 0.91 (0.64,1.28)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.02,
+   "nEvents": 2756,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.65,
+    "upper": 1.6
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 60 to <80",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-54-1",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Attained age in years",
+    "text": "60 to <80 | 2756 | 1.02 (0.65,1.60) | 4922 | 0.91 (0.64,1.28)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.91,
+   "nEvents": 4922,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.64,
+    "upper": 1.28
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Attained age in years: 60 to <80",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-55-0",
+   "kind": "interaction-test",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Attained age in years",
+    "text": "p value b |  | .41 |  | .09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Attained age in years",
+   "strata": [
+    "<20",
+    "20 to <40",
+    "40 to <60",
+    "60 to <80"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.41,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-55-1",
+   "kind": "interaction-test",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Attained age in years",
+    "text": "p value b |  | .41 |  | .09",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Attained age in years",
+   "strata": [
+    "<20",
+    "20 to <40",
+    "40 to <60",
+    "60 to <80"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.09,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-57-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Age at accident in years",
+    "text": "<10 | 149 | 0.23 (0.01,4.84) | 314 | 1.50 (0.26,8.54)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.23,
+   "nEvents": 149,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.01,
+    "upper": 4.84
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: <10",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-57-1",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Age at accident in years",
+    "text": "<10 | 149 | 0.23 (0.01,4.84) | 314 | 1.50 (0.26,8.54)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.5,
+   "nEvents": 314,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.26,
+    "upper": 8.54
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: <10",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-58-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Age at accident in years",
+    "text": "10 to <20 | 156 | 0.25 (0.02,2.73) | 397 | 1.55 (0.47,5.12)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.25,
+   "nEvents": 156,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.02,
+    "upper": 2.73
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: 10 to <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-58-1",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Age at accident in years",
+    "text": "10 to <20 | 156 | 0.25 (0.02,2.73) | 397 | 1.55 (0.47,5.12)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.55,
+   "nEvents": 397,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 5.12
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: 10 to <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-59-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Age at accident in years",
+    "text": "≥20 | 4028 | 0.98 (0.66,1.47) | 7462 | 0.94 (0.69,1.27)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.98,
+   "nEvents": 4028,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.66,
+    "upper": 1.47
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: ≥20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-59-1",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Age at accident in years",
+    "text": "≥20 | 4028 | 0.98 (0.66,1.47) | 7462 | 0.94 (0.69,1.27)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.94,
+   "nEvents": 7462,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.69,
+    "upper": 1.27
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Age at accident in years: ≥20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-60-0",
+   "kind": "interaction-test",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Age at accident in years",
+    "text": "p value b |  | .32 |  | .65",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Age at accident in years",
+   "strata": [
+    "<10",
+    "10 to <20",
+    "≥20"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.32,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-60-1",
+   "kind": "interaction-test",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Age at accident in years",
+    "text": "p value b |  | .32 |  | .65",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Age at accident in years",
+   "strata": [
+    "<10",
+    "10 to <20",
+    "≥20"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.65,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-62-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Years since accident",
+    "text": "<10 | 1372 | 0.66 (0.27,1.58) | 2375 | 0.86 (4.45,1.67)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.66,
+   "nEvents": 1372,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.27,
+    "upper": 1.58
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: <10",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-63-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Years since accident",
+    "text": "10 to <20 | 1232 | 0.92 (0.47,1.82) | 2442 | 0.94 (0.58,1.54)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.92,
+   "nEvents": 1232,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 1.82
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: 10 to <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-63-1",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Years since accident",
+    "text": "10 to <20 | 1232 | 0.92 (0.47,1.82) | 2442 | 0.94 (0.58,1.54)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.94,
+   "nEvents": 2442,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.58,
+    "upper": 1.54
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: 10 to <20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-64-0",
+   "kind": "relative-effect",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Years since accident",
+    "text": "≥20 | 1729 | 1.07 (0.63,1.83) | 3356 | 1.08 (0.73,1.59)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.07,
+   "nEvents": 1729,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 1.83
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: ≥20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-64-1",
+   "kind": "relative-effect",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Years since accident",
+    "text": "≥20 | 1729 | 1.07 (0.63,1.83) | 3356 | 1.08 (0.73,1.59)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.08,
+   "nEvents": 3356,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.73,
+    "upper": 1.59
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Years since accident: ≥20",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t4-65-0",
+   "kind": "interaction-test",
+   "endpoint": "Lymphoid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Lymphoid leukaemia, Years since accident",
+    "text": "p value b |  | .64 |  | .82",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Years since accident",
+   "strata": [
+    "<10",
+    "10 to <20",
+    "≥20"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.64,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t4-65-1",
+   "kind": "interaction-test",
+   "endpoint": "Total leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 4, Total leukaemia, Years since accident",
+    "text": "p value b |  | .64 |  | .82",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Years since accident",
+   "strata": [
+    "<10",
+    "10 to <20",
+    "≥20"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.82,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  },
+  {
+   "id": "p307-by-t5-5",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 5, Myeloid leukaemia, Sex and age at accident in years",
+    "text": "1-9 | 74 | 1.43 (0.05,44.18)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.43,
+   "nEvents": 74,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.05,
+    "upper": 44.18
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Males, age at accident 1-9 years",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t5-6",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 5, Myeloid leukaemia, Sex and age at accident in years",
+    "text": "10-19 | 96 | 1.64 (0.20,13.47)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.64,
+   "nEvents": 96,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.2,
+    "upper": 13.47
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Males, age at accident 10-19 years",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t5-7",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 5, Myeloid leukaemia, Sex and age at accident in years",
+    "text": "20+ | 1166 | 1.99 (1.04,3.80)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 1.99,
+   "nEvents": 1166,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.04,
+    "upper": 3.8
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Males, age at accident 20+ years",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t5-10",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 5, Myeloid leukaemia, Sex and age at accident in years",
+    "text": "1-9 | 57 | 6.46 (0.34,122.35)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 6.46,
+   "nEvents": 57,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.34,
+    "upper": 122.35
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Females, age at accident 1-9 years",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t5-11",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 5, Myeloid leukaemia, Sex and age at accident in years",
+    "text": "10-19 | 93 | 2.53 (0.31,20.85)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 2.53,
+   "nEvents": 93,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.31,
+    "upper": 20.85
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Females, age at accident 10-19 years",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t5-12",
+   "kind": "relative-effect",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 5, Myeloid leukaemia, Sex and age at accident in years",
+    "text": "20+ | 1208 | 0.69 (0.33,1.43)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "measure": "risk-ratio",
+   "estimate": 0.69,
+   "nEvents": 1208,
+   "adjustment": "adjusted",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.33,
+    "upper": 1.43
+   },
+   "model": {
+    "type": "other",
+    "name": "Negative binomial regression"
+   },
+   "perUnit": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "subgroup": {
+    "definition": "Females, age at accident 20+ years",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p307-by-t5-joint",
+   "kind": "interaction-test",
+   "endpoint": "Myeloid leukaemia incidence",
+   "cohort": "p307-by-registry",
+   "population": "Gomel and Mogilev regions of Belarus, born before the accident, attained age below 80, 1986 to 2018",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "location": "Table 5, Myeloid leukaemia, Sex and age at accident in years",
+    "text": "p value b |  | .22",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106919/"
+   },
+   "contrast": "100 mGy of district-average cumulative red bone marrow dose, lagged two years",
+   "modifier": "Sex and age at accident in years",
+   "strata": [
+    "Males, age at accident 1-9 years",
+    "Males, age at accident 10-19 years",
+    "Males, age at accident 20+ years",
+    "Females, age at accident 1-9 years",
+    "Females, age at accident 10-19 years",
+    "Females, age at accident 20+ years"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.22,
+    "test": "Likelihood ratio test of homogeneity"
+   }
+  }
  ]
 }

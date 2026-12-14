@@ -112,7 +112,9 @@ shows whether it helped. A worker writing a pool reads `scripts/reasoning/pool-k
   silently returns zero. Re-run every recorded query with the valid tag before you cite its count.
 - A pattern fragment needs word boundaries.
 - A record named as a question outranks the right answer in Ask; name it for its subject.
-- A number that is not in `source.text` fails `check-results`; do not widen the quote to make it pass, cut the field.
+- Omit a number if neither the source quote nor its relevant context supports it. Keep quotes focused on the result.
+- `check-results` does not count numbers in `source.tableHeader`. When an arm size is printed only in the column headings,
+  quote the headings as `context` too (pool 361).
 - Two endpoints in one result must be two results.
 - Cohort ids are unique across every slice.
 - Never resolve contributor changes by union; read each hunk.

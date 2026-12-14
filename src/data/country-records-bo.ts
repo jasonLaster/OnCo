@@ -139,7 +139,7 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-carozzi-hpv-self-sampling-bolivia-plosone-2024", name: "Feasibility of HPV self-sampling and on-site testing in rural and urban Bolivia",
     journal: "PLoS One", year: 2024, doi: "10.1371/journal.pone.0292605", pmid: "38451956", authors: "Carozzi FM, Royder Yanez R, Paganini I, et al.", paperType: "observational", participants: 2168,
-    tldr: "In 2,168 women in La Paz, Toro Toro and Acasio, 12.5% of self-collected samples were positive for high-risk HPV, a rate similar to Europe and the USA, and self-sampling with testing done locally was feasible.",
+    tldr: "In 2,168 women in La Paz, Toro Toro and Acasio, 12.5% of adequate self-collected samples were positive for high-risk HPV, a rate similar to Europe and the USA, and self-sampling with testing done locally was feasible.",
     summary: "Published as \"Cervical cancer prevention: Feasibility of self-sampling and HPV testing in rural and urban areas of Bolivia: An observational study\". A pilot by the Italian Agency for Development Cooperation enrolled women aged 20 to 65 in public health centres in one urban and two rural areas between December 2019 and June 2021, using self-sampling brushes and a portable PCR system that gives results in about an hour.",
     findings: [
       "2,043 of 2,168 samples (94.2%) were adequate; 255 (12.5%) were positive for high-risk HPV.",
@@ -147,7 +147,7 @@ const papers: PaperInput[] = [
       "HPV 16 was found in 2.7% of samples and HPV 18/45 in 1.8%.",
     ],
     whatItMeans: "The authors conclude that Bolivia's high rate of cervical cancer is not explained by more HPV infection than elsewhere, and that testing on site, with results in about an hour, avoids the very long waits for screening results in Bolivia.",
-    caveats: ["Three sites; a feasibility study, not a trial of outcomes."],
+    caveats: ["Three sites; a feasibility study, not a trial of outcomes.", "Women came forward or were invited through the health centres, so this is not a random sample of the population.", "The paper does not report how many women with a positive test went on to a Pap test or colposcopy."],
     cancers: ["cervical"],
     links: [doi("10.1371/journal.pone.0292605", "PLoS One 2024"), pubmed("38451956")] }),
 

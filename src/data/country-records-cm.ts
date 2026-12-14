@@ -193,7 +193,7 @@ const papers: PaperInput[] = [
       "Survival did not differ significantly by sex or age group.",
     ],
     whatItMeans: "Burkitt lymphoma can be cured with simple chemotherapy, but in Cameroon it is usually found late; survival fell with each stage at diagnosis, while age and sex made no significant difference.",
-    caveats: ["One-year survival only.", "Hospital registry data from 2004 to 2015."],
+    caveats: ["One-year survival only.", "Hospital registry data from 2004 to 2015.", "The survival curves count death, abandonment of treatment and loss to follow-up as events.", "Stage, one-year status and delay to diagnosis were each missing for some children."],
     institutions: ["mbingo-baptist-hospital"], cancers: ["burkitt-lymphoma", "childhood-cancers"],
     links: [doi("10.1371/journal.pone.0299777", "PLOS ONE 2024"), pubmed("38466670")] }),
 

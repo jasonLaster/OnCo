@@ -178,10 +178,10 @@ const papers: PaperInput[] = [
       "124,833 new cancers were registered in 2016; the sex-specific tables give 65,495 in men and 58,312 in women (a sum of 123,807).",
       "Age-standardised incidence was 192.96 per 100,000 in men and 162.33 in women, or 170.50 and 148.43 without non-melanoma skin cancer.",
       "In men the commonest were prostate (7,383 cases), stomach (7,104), colorectal (6,546), bladder (5,378) and lung (4,351); in women breast (15,333), colorectal (5,045), thyroid (4,477), stomach (3,442) and lung (1,887).",
-      "West Azarbaijan had the highest rate in men and Yazd in women; Sistan and Baluchistan had the lowest in both.",
+      "Without non-melanoma skin cancer, West Azarbaijan had the highest rate in men and Yazd in women; Sistan and Baluchistan had the lowest in both.",
     ],
     whatItMeans: "The most recent full national incidence report from the registry that OnCo could read in full. It shows prostate cancer overtaking stomach cancer in men since 2014 and a large number of non-melanoma skin cancers, which change totals depending on whether they are counted.",
-    caveats: ["The headline total (124,833) and the sum of the sex tables (123,807) differ by 1,026, which the paper does not explain.", "The authors note the registry holds no information on mortality, survival or recurrence."],
+    caveats: ["The headline total (124,833) and the sum of the sex tables (123,807) differ by 1,026, which the paper does not explain.", "The authors note the registry holds no information on mortality, survival or recurrence.", "The abstract calls two rates colon cancer that the paper's own table gives for colorectal cancer.", "The province tables do not reconcile with the national figures: their case counts add to far fewer cases than the national totals, and some printed populations and rates look wrong, Tehran and Isfahan among them.", "The sex and site table gives no figure for melanoma."],
     cancers: ["prostate", "gastric", "colorectal", "breast-cancer", "lung-cancer"], institutions: ["iran-mohme"], technologies: ["cancer-registries-surveillance"],
     links: [doi("10.1002/cnr2.1967", "Cancer Rep 2024"), pubmed("38148563")] }),
 

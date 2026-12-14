@@ -85,11 +85,15 @@ const papers: PaperInput[] = [
 
   p({ id: MITTAL, name: "Barriers and facilitators to effective cervical cancer screening in Belize: a qualitative analysis",
     journal: "Cancer Causes & Control", year: 2023, doi: "10.1007/s10552-023-01703-0", pmid: "37165111", authors: "Mittal A, Neibart SS, Kulkarni A, et al.", paperType: "observational", participants: 64,
-    tldr: "Forty-seven interviews in 2018 with 64 people involved in cervical screening in Belize found that screening is free in public clinics, but that delays in smear results, staff workload and limited rural access get in the way.",
-    summary: "Semi-structured interviews on cervical cancer screening were held with key stakeholders across the six districts of Belize in 2018, then transcribed, coded and analysed by theme, organised by the levels of the social-ecological model. Most interviews (78%) were from the public sector.",
-    findings: ["47 interviews, 30 with one person and 17 with two, 64 participants in all: health care providers (45%), administrators (17%), government officials (25%) and other stakeholders (13%).", "Barriers named included potential delays in Pap smear results and fear of a cancer diagnosis, competing responsibilities for clinicians, insufficient space and training, reduced access in rural areas, and limits on budgets for equipment and staff.", "Facilitators named included resource-sharing between the public and private sectors, dedicated rural outreach staff, free public screening and the establishment of population-based screening."],
-    whatItMeans: "Free screening is not enough on its own: results and follow-up have to arrive in time for an abnormal test to be acted on.",
-    caveats: ["Qualitative interviews with people working in or around the service; no patients were interviewed.", "Interviews date from 2018."],
+    tldr: "In Belize, people who worked in cervical screening described how long waits for results, busy clinics and difficult journeys could keep women from getting care, even when screening was free.",
+    summary: "In June 2018, researchers interviewed 64 people involved in cervical screening across all six districts of Belize. They held 30 interviews with one person and 17 with two. They grouped the issues people raised by where they arose, from individual concerns to national policy.",
+    findings: [
+      "Table 1 counts 39 of 47 interviews (83%) in the public sector. The results say 78% of participants worked in that sector. The abstract applies that percentage to interviews.",
+      "Interviewees described women losing trust when Pap test results were late. They also described fear of a cancer diagnosis, competing demands on staff, limited training and space, and difficulties reaching rural communities.",
+      "Interviewees said that free public screening, dedicated rural outreach staff and sharing resources between public and private services helped women get screened.",
+    ],
+    whatItMeans: "The interviews point to a practical question for screening services. How will women get their results and reach follow-up care if a test is abnormal?",
+    caveats: ["The researchers used ministry contacts and referrals to find people to interview. Nobody approached declined, but the sample may miss other views.", "No patients were interviewed. The study cannot tell us how often women faced each barrier.", "The stakeholder categories in the abstract differ from those in Table 1, where the ministry row has no count."],
     cancers: ["cervical"], institutions: ["moh-belize"], related: [WONG, NEIBART],
     links: [doi("10.1007/s10552-023-01703-0", "DOI"), pubmed("37165111")] }),
 ];

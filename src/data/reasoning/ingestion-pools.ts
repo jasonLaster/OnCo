@@ -99,3 +99,4 @@ import { pool268 } from "./ingestion-backfill-pool268-models-2026-12"; ingestion
 import { pool269 } from "./ingestion-backfill-pool269-pathology-registry-2026-12"; ingestionPools.push(pool269);
 import { pool270 } from "./ingestion-backfill-pool270-detection-care-2026-12"; ingestionPools.push(pool270);
 import { pool271 } from "./ingestion-backfill-pool271-access-2026-12"; ingestionPools.push(pool271);
+import { pool272 } from "./ingestion-backfill-pool272-registries-screening-2026-12"; ingestionPools.push(pool272);

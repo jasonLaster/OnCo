@@ -8,7 +8,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * executive summary for 2022/23 (PDF text, read through the Internet Archive because hib.gov.np did not answer), the
  * Department of Drug Administration's about page (Internet Archive copy, June 2025), and BP Koirala Memorial Cancer
  * Hospital's about page (Internet Archive copy, August 2025). DOIs were resolved through Europe PMC and the figures in
- * `findings` are taken from the indexed abstracts.
+ * `findings` are taken from the indexed abstracts and, for the 2019 registry analysis, the full text and tables.
  *
  * Inbound links: the Ministry links the registry, NHRC, the insurer, the regulator and BP Koirala Memorial Cancer
  * Hospital; the registry links its three papers through keyPapers, and the Ministry links the two system papers.
@@ -146,15 +146,16 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-dahal-nepal-pbcr-cancer-risk-jce-2024", name: "Cancer risk across urban, suburban and rural Nepal from the population-based registries, 2019",
     journal: "Journal of Cancer Epidemiology", year: 2024, doi: "10.1155/2024/4687221", pmid: "40151163", authors: "Dahal UK, Khadka K, Neupane K, et al.", paperType: "observational",
-    tldr: "Across Nepal's population-based registries in 2019, age-adjusted cancer incidence was 65.6 and mortality 29 per 100,000; one in 14 men and one in 13 women would develop cancer before 75, with lung cancer the highest risk in men and breast cancer in women.",
-    summary: "Published as \"Cancer Risk in Nepal: An Analysis from Population-Based Cancer Registry of Urban, Suburban, and Rural Regions\". Cases registered from 1 January to 31 December 2019 by the Nepal Health Research Council's registries were verified for duplication and residence by telephone and analysed following International Association of Cancer Registries guidelines, with approval from the council's Ethical Review Board.",
+    tldr: "In nine districts of Nepal, registries recorded 3,295 new cancers and 1,427 cancer deaths in 2019. Lung cancer was the most common cancer in men and breast cancer in women.",
+    summary: "The registries covered about a fifth of Nepal’s population. Staff checked medical records, visited communities and checked for duplicate records. The researchers adjusted rates for age so they could compare urban, suburban and rural areas.",
     findings: [
-      "Age-adjusted incidence was 65.6 per 100,000 and age-adjusted mortality 29 per 100,000.",
-      "One in 14 men and one in 13 women were at risk of developing cancer before age 75, and one in 28 men and one in 33 women of dying from it.",
-      "Lung cancer carried the highest risk in men (1 in 80), followed by stomach and mouth; in women breast cancer (1 in 76) was commonest, followed by lung and cervix.",
+      "Across the nine districts, the age-adjusted rates per 100,000 people were 65.6 new cancers and 29 cancer deaths.",
+      "Using the rates for each age group in 2019, the authors estimated that about 1 in 14 men and 1 in 13 women would develop cancer before age 75. The estimates for dying of cancer before that age were 1 in 28 men and 1 in 33 women.",
+      "The highest estimated risks of developing cancer before age 75 were for lung cancer in men (1 in 80) and breast cancer in women (1 in 76).",
+      "Microscopic examination confirmed 91.7% of cases in urban areas, 51.6% in suburban areas and 60.2% in rural areas. The original site of the cancer was unknown in 2.8% of cases overall.",
     ],
-    whatItMeans: "A registry-based picture spanning urban, suburban and rural Nepal; the authors ask for screening, awareness and HPV vaccination to be government priorities.",
-    caveats: ["Registries cover nine of 77 districts.", "Cancer deaths are likely under-counted because civil registration does not record cause of death."],
+    whatItMeans: "The registries recorded higher rates in urban areas. Differences in access to diagnosis could explain some of the gap.",
+    caveats: ["The study covered nine of 77 districts for one year. The registries may have missed deaths because civil registration lacked information on the cause of death.", "The conclusion reverses the estimates for men and women. The figures here follow Table 1, the results and the abstract.", "Some ratios of deaths to new cases disagree with the counts in the paper. These ratios cannot tell us how long people lived after diagnosis."],
     institutions: ["nepal-population-based-cancer-registry", "nhrc-nepal"], cancers: ["nsclc", "gastric", "breast-cancer", "cervical"],
     links: [doi("10.1155/2024/4687221", "J Cancer Epidemiol 2024"), pubmed("40151163")] }),
 

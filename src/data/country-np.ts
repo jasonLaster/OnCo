@@ -1,8 +1,8 @@
 import type { CountryDive } from "@/data/country-dive";
 
 /**
- * Nepal deep dive: the hand-written cards for /countries/np/ (wave 7). Every figure was read from the raw text of its
- * source on 11 November 2026, not from a summary of it: the Ministry of Health and Population's Nepal Cancer Control
+ * Nepal deep dive: the hand-written cards for /countries/np/ (wave 7). The original figures were read from each
+ * source on 11 November 2026, including the Ministry of Health and Population's Nepal Cancer Control
  * Strategy 2024 to 2030 (PDF text, in Nepali, set in a legacy Nepali font and read with its numerals decoded), the
  * IAEA, WHO and IARC imPACT Review summary report for Nepal (PDF text), the Nepal Health Research Council's registry
  * reports for Kathmandu Valley and Rukum in 2018 (PDF text), the Health Insurance Board's 2022/23 factsheet and
@@ -11,7 +11,7 @@ import type { CountryDive } from "@/data/country-dive";
  * Archive copies of June 2025 and October 2026, as dda.gov.np did not answer), BP Koirala Memorial Cancer Hospital's
  * about page (Internet Archive, August 2025), two WHO Nepal news pages, WHO's immunisation and Global Health
  * Observatory APIs, IARC's GLOBOCAN 2024 fact sheet for Nepal, and the papers' abstracts through Europe PMC (and the
- * full text of Gyawali et al. 2020). Where a figure could not be read it is named under `gaps`.
+ * full text of Gyawali et al. 2020). The 2019 registry row also uses the full text of Dahal et al. Where a figure could not be read it is named under `gaps`.
  */
 const NCCS = "https://www.iccp-portal.org/sites/default/files/plans/Nepal%20Cancer%20Control%20Strategy_Public%20Health%20Update.pdf";
 const NCCS_NEWS = "https://www.iccp-portal.org/news/nepal-cancer-control-strategy-2024-2030";
@@ -105,9 +105,9 @@ export const NP_DIVE: CountryDive = {
             { source: "Lalitpur district", year: "2018", cases: 484, men: 101.3, women: 109.2, deaths: 173 },
             { source: "Bhaktapur district", year: "2018", cases: 321, men: 112.5, women: 107.8, deaths: 104 },
             { source: "Rukum: East and West Rukum (about 221,000 people)", year: "2018", cases: 87, men: 59.1, women: 51.4, deaths: 38 },
-            { source: "All registries, nine districts (both sexes 65.6; mortality 29)", year: "2019", cases: null, men: null, women: null, deaths: null },
+            { source: "All registries, nine districts (both sexes 65.6; mortality 29)", year: "2019", cases: 3295, men: 63.5, women: 68.1, deaths: 1427 },
           ],
-          note: "The registries cover nine of 77 districts, about a fifth of the population; the Madhesh registry (Siraha, Saptari, Dhanusha, Mahottari) has no separate report read here. Deaths are under-counted because civil registration does not record cancer as a cause of death. The 2019 row gives the paper's combined rates only; its counts are not in the abstract.",
+          note: "The 2019 figures cover nine of 77 districts, about a fifth of the population. They include four suburban districts in addition to the areas shown for 2018, so the counts cannot show a change over time. The registries may have missed deaths because civil registration lacked information on the cause of death.",
           sources: [
             { label: "NHRC: Cancer Incidence and Mortality in Kathmandu Valley in 2018 (PDF)", url: KTM_REPORT },
             { label: "NHRC: Cancer Incidence and Mortality in Rukum Districts in 2018 (PDF)", url: RUKUM_REPORT },

@@ -137,9 +137,11 @@ const papers: PaperInput[] = [
       "In men the commonest cancers were lung (19.0%, 24.8 per 100,000), prostate (15.5%, 22.9), colorectal (8.8%, 12.0), bladder (6.9%) and non-Hodgkin lymphoma (6.0%).",
       "In women they were breast (39.9%, 43.4 per 100,000), cervix (11.4%, 13.0), colorectal (7.5%, 9.0), non-Hodgkin lymphoma and thyroid (3.4% each).",
       "2% of cancers occurred in children aged 0 to 14, about 43% of them haematological.",
+      "The estimated risk of developing any cancer before age 75 was 15.2% for men and 12.1% for women.",
+      "Pathological confirmation was 98% overall, and lower for pancreas (63% in men, 72% in women) and liver (83% and 87%).",
     ],
     whatItMeans: "Rabat and Casablanca are the two Moroccan cities whose population-based registry reports were read for OnCo, and this report shows cancers that are also among the commonest in Casablanca's 2013 to 2017 report: breast and cervical cancer in women, lung and prostate cancer in men.",
-    caveats: ["One city over three years; rates elsewhere in Morocco may differ.", "No later report from the Rabat registry was found online."],
+    caveats: ["One city over three years; rates elsewhere in Morocco may differ.", "Death certificates were not used, so some cases may be missing.", "The text and Table 2 differ slightly for lung cancer in men: 19.0% and a rate of 24.8 in the text, 19.1% and 24.9 in the table.", "No later report from the Rabat registry was found online."],
     institutions: ["institut-national-oncologie-rabat", "casablanca-cancer-registry"], cancers: ["breast-cancer", "cervical", "prostate", "colorectal"],
     links: [doi("10.3332/ecancer.2013.338", "ecancermedicalscience 2013"), pubmed("23940493")] }),
 

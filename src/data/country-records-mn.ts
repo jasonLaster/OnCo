@@ -101,11 +101,11 @@ const papers: PaperInput[] = [
     links: [doi(REGISTRY_2017, "International Journal of Cancer 2017"), pubmed("27716912")] }),
 
   p({ id: "paper-tsogtgerel-mongolia-cervical-cancer-trends-2014-2024-front-oncol-2026", name: "Cervical cancer incidence and mortality in Mongolia, 2014 to 2024, and the fall in diagnoses during the pandemic",
-    journal: "Frontiers in Oncology", year: 2026, doi: CERVIX_2026, pmid: "42707334", authors: "Tsogtgerel NE, Adiyadorj D, Ganbaatar GE, et al.", paperType: "observational", participants: 3990,
-    tldr: "Mongolia's health information system recorded 3,990 cervical cancers and 1,370 deaths from 2014 to 2024. Diagnoses fell from 479 in 2016 to 145 in 2022 and rose to 541 in 2024, which the authors read as missed detection during the pandemic.",
+    journal: "Frontiers in Oncology", year: 2026, doi: CERVIX_2026, pmid: "42707334", authors: "Tsogtgerel NE, Adiyadorj D, Ganbaatar GE, et al.", paperType: "observational",
+    tldr: "The study reports 3,990 cervical cancer cases in Mongolia from 2014 to 2024, but the annual counts add up to 3,899. Diagnoses fell from 479 in 2016 to 145 in 2022 and rose to 541 in 2024, which the authors read as missed detection during the pandemic.",
     summary: "Published as \"Trends in cervical cancer incidence and mortality in Mongolia, 2014-2024: a population-based analysis of pandemic-related disruptions\". The authors used a de-identified extract of cervical cancer cases and deaths from the national health information system (H-Info), provided by the Center for Health Development, with populations from the National Statistics Office, and age-standardised the rates to the WHO world standard. OnCo read the open full text through Europe PMC. A correction published in October 2026 changed the name of the handling editor only.",
     findings: [
-      "3,990 cases and 1,370 deaths were recorded between 2014 and 2024.",
+      "The authors report 1,370 deaths between 2014 and 2024. They do not explain the difference between the case total and Table 1.",
       "Age-standardised incidence was 30.5 per 100,000 women in 2014, 45.3 in 2016, 27.6 in 2019, 11.4 in 2022, 38.7 in 2023 and 39.5 in 2024.",
       "Yearly cases were 479 in 2016, 328 in 2019, 274 in 2020, 210 in 2021, 145 in 2022, 508 in 2023 and 541 in 2024.",
       "Mortality fell gradually over the period and varied much less than incidence.",

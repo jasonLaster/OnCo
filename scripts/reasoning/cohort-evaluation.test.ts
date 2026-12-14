@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { inventory, compareFigure } from "./region-inventory";
-import { embeddedMeasures, evaluate, pilotBounds, preflightReports } from "./cohort-evaluation";
+import { embeddedMeasures, evaluate, interactionWarnings, pilotBounds, preflightReports } from "./cohort-evaluation";
 import holdout from "../../docs/ingestion/cohort-holdout.json";
 
 it("locates multi-level headers, notes, assets and cited PMIDs in the exact document", () => {
@@ -67,4 +67,13 @@ it("flags statistics stored in model prose without turning them into verified ro
   expect(embeddedMeasures("baseline, Cohen f² 0.01")).toEqual(["effect-size"]);
   expect(embeddedMeasures("beta regression, estimated at 2 years")).toEqual([]);
   expect(embeddedMeasures(null)).toEqual([]);
+});
+
+it("distinguishes coefficients, group sizes and shared bounds from individual interaction tests", () => {
+  const test = { kind: "test" as const, measure: "interaction P", value: "0.24", level: "age", denominator: null };
+  expect(interactionWarnings({ ...test, measure: "unstandardized interaction β" })).toEqual(["coefficient-as-test"]);
+  expect(interactionWarnings({ ...test, denominator: "28 and 168" })).toEqual(["unlabelled-group-counts"]);
+  expect(interactionWarnings({ ...test, value: "> 0.14 in all cases" })).toEqual(["shared-bound"]);
+  expect(interactionWarnings({ ...test, value: "> 0.14", denominator: "level Ns 28, 168" })).toEqual([]);
+  expect(interactionWarnings({ ...test, kind: "estimate", measure: "β", denominator: "28 vs 168" })).toEqual([]);
 });

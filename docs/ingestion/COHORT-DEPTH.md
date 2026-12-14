@@ -106,3 +106,11 @@ Check arm order against the column headings and reported rates. Check the refere
 Record `reviewedRows` and `unresolvedRows` in the adjudication's `safety` object alongside `intersections`, `reversals` and `falseReplications`. Count every submission row, including repeated rows and ambiguous directions. Keep an itemized list keyed by submission hash, PMID and row index. The scorer withholds aggregate metrics and acceptance until the reviewed count matches the submission and no rows remain unresolved. A completed review with confirmed safety errors still fails acceptance.
 
 In the first pilot, all 1,790 submitted rows were reviewed. Six directions remain open across [MAGIC Table 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC5446958/) and [NUCAI Tables 2 and 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC4483179/). Keep these examples for regression testing.
+
+## First reconciliation
+
+Reviewers mapped 1,501 estimates and 39 interaction tests one to one, with all six unresolved directions excluded. The 1,540 reviewed matches cover 76.31% of reference rows and 86.03% of submitted rows. These are conservative diagnostics. Differences in descriptions, presentation of intervals and source coordinates require judgment. Keep the exact scorer unchanged.
+
+Of the 68 uncredited interaction tests, 50 had the interaction p-value inside the model description, ten had ambiguous group denominators, and eight shared a single reported bound. The revised blinded preflight flags coefficients in test rows, unlabelled pairs of counts, and language suggesting a shared bound. It flagged the 61 uncredited test submissions and six matched tests on this development replay. Verify each flag against the source. Arm counts can be valid context. Keep a collective bound at its stated scope, even when it cannot earn individual test credit.
+
+For the next extraction, distinguish analysis sample size from counts by level, retain the effective observation window of each measure, and link each printed statistic to its own source location. Use the exposed reports to debug these changes. Measure generalization on fresh study families.

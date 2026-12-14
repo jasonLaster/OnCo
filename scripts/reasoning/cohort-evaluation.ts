@@ -99,10 +99,28 @@ function embeddedRows(rows: Row[]) {
   });
 }
 
+// Inspect the candidate alone. A pair of group counts can be useful context
+// without establishing who entered the fitted interaction model.
+export function interactionWarnings(r: Pick<Row, "kind" | "measure" | "denominator" | "level" | "value">) {
+  const warnings: string[] = [];
+  if (r.kind !== "test") return warnings;
+  if (/(?:^|[^\p{L}])(?:β|beta|coefficient)(?!\p{L})/iu.test(r.measure))
+    warnings.push("coefficient-as-test");
+  if (/^\d[\d,]*\s+(?:and|vs\.?)\s+\d[\d,]*$/i.test(r.denominator ?? ""))
+    warnings.push("unlabelled-group-counts");
+  if (/\b(?:collective bound|in all cases|all p[- ]?values?)\b/i.test([r.level, r.value].join(" ")))
+    warnings.push("shared-bound");
+  return warnings;
+}
+
 /** Blinded workers can check their own candidate rows without a reference file. */
 export function preflightReports(input: unknown) {
   return reports.parse(input).flatMap(({ pmid, rows }) => {
-    const flags = embeddedRows(rows);
+    const flags = rows.flatMap((r, index) => {
+      const embedded = embeddedMeasures(r.model), warnings = interactionWarnings(r);
+      return embedded.length || warnings.length
+        ? [{ index, location: r.location, embedded, ...(warnings.length ? { warnings } : {}) }] : [];
+    });
     return flags.length ? [{ pmid, flags }] : [];
   });
 }

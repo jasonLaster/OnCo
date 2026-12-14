@@ -6,7 +6,7 @@ import { CX, asOf, doi, epmc, pubmed } from "./dipg-evidence-shared";
  * diffuse midline glioma (cell therapies, re-irradiation, targeted and repurposed drugs, delivery methods, vaccines,
  * protocols and the dordaviprone approval papers). Facet C of the deep dive.
  *
- * The Ronsley analysis also draws on the full text. The original metadata and figures came from the raw Europe PMC
+ * The Ronsley and Hipp analyses also draw on the full text. The original metadata and figures came from the raw Europe PMC
  * record for that paper, read as text on 30 November 2026. Nothing was added from memory. Where the indexed
  * abstract was visibly cut (Europe PMC drops text after a "less than" sign in several of these records), the
  * affected sentence was left out and the record's caveats say so.
@@ -189,21 +189,44 @@ export const dipgTrialPapersB: PaperInput[] = [
   p({ id: "paper-hipp-lenalidomide-radiotherapy-dipg-high-grade-glioma-j-neurooncol-2020",
     name: "A phase I trial of lenalidomide and radiotherapy in children with diffuse intrinsic pontine gliomas or high-grade gliomas",
     aka: ["Hipp 2020"],
-    tldr: "A phase 1 trial tested daily lenalidomide during six weeks of radiotherapy in 29 children and young adults with newly diagnosed diffuse intrinsic pontine glioma or high-grade glioma. No maximum tolerated dose was reached, and the dose chosen for later trials was 116 mg per square metre a day.",
-    summary: "A phase 1 dose-finding trial of lenalidomide, a drug that modifies the immune system, given daily during 6 weeks of radiotherapy to children and young adults with newly diagnosed diffuse intrinsic pontine glioma or high-grade glioma. The aim was to find the maximum tolerated dose or the dose to recommend for phase 2.\n\nTwenty-nine patients aged 4 to 19 were enrolled, and 24 were evaluable for dose finding, 13 with diffuse intrinsic pontine glioma and 11 with high-grade glioma. The maximum tolerated dose was not reached at doses up to 116 mg per square metre per day, which became the recommended phase 2 dose. The main toxicity was myelosuppression, a fall in blood counts. The abstract reports that exceptional responses were noted in diffuse intrinsic pontine glioma and in malignant glioma (gliomatosis cerebri), notably at higher dose levels and higher blood concentrations of the drug; it gives no response counts and no survival figures.",
+    tldr: "A trial enrolled 29 young people with newly diagnosed diffuse intrinsic pontine glioma or high-grade glioma. Researchers chose the highest dose of lenalidomide they tested with radiotherapy for further study. The trial could not tell whether the drug helped people live longer.",
+    summary: "The researchers tested daily lenalidomide during about six weeks of radiotherapy. Of 29 people aged 4 to 19 who enrolled, 28 received the drug and 24 could be assessed for dose finding. The researchers did not reach the maximum tolerated dose. They chose 116 mg per square metre of body surface per day for phase 2.\n\nLow blood counts were the main side effect. At the highest dose, 2 of 12 people assessed had to stop lenalidomide during radiotherapy. During maintenance treatment, 9 people needed a lower dose because of low neutrophil or platelet counts.",
     journal: "Journal of Neuro-Oncology", year: 2020, doi: "10.1007/s11060-020-03627-0", pmid: "33040274",
-    authors: "Hipp SJ, Goldman S, Kaushal A, et al.", paperType: "observational", participants: 29,
-    findings: [
-      "Twenty-nine patients aged 4 to 19 were enrolled; 24 were evaluable for dose finding (13 with diffuse intrinsic pontine glioma, 11 with high-grade glioma).",
-      "The maximum tolerated dose was not reached at doses of lenalidomide up to 116 mg per square metre per day, which is the recommended phase 2 dose during radiotherapy.",
-      "The primary toxicity was myelosuppression.",
-      "The abstract reports exceptional responses in diffuse intrinsic pontine glioma and gliomatosis cerebri, notably at higher dose levels and higher steady-state plasma concentrations, without giving counts.",
+    authors: "Hipp SJ, Goldman S, Kaushal A, et al.", paperType: "nonrandomized-trial", participants: 29, studyRole: "primary-report",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT01222754", relation: "primary-study", note: "The introduction names the trial.", url: "https://clinicaltrials.gov/study/NCT01222754" }],
+    studyDesign: { allocation: { method: "non-randomized", designType: "dose-escalation" } },
+    sampleFlow: [
+      { stage: "Enrolled", n: 29 },
+      { stage: "Received lenalidomide", n: 28, excluded: [{ reason: "Withdrew consent before treatment", n: 1 }] },
+      { stage: "Evaluable for dose finding", n: 24, excluded: [{ reason: "Missed doses", n: 3 }, { reason: "Could not reliably swallow capsules", n: 1 }] },
     ],
-    whatItMeans: "The trial set a dose of lenalidomide that children can take during radiotherapy, which the authors note is much higher than adults tolerate. It was not designed to show whether the drug helps; the authors read the responses at higher doses as suggesting a dose response.",
+    cohorts: [
+      { name: "Diffuse intrinsic pontine glioma at enrolment", role: "study-cohort", n: 15 },
+      { name: "High-grade glioma at enrolment", role: "study-cohort", n: 14 },
+      { name: "Diffuse intrinsic pontine glioma, dose finding", role: "study-cohort", n: 13 },
+      { name: "High-grade glioma, dose finding", role: "study-cohort", n: 11 },
+      { name: "Diffuse intrinsic pontine glioma, survival analysis after any therapy", role: "study-cohort", n: 14 },
+      { name: "High-grade glioma, survival analysis", role: "study-cohort", n: 11 },
+    ],
+    endpoints: [
+      { name: "Maximum tolerated dose or recommended phase 2 dose", role: "primary", endpointType: "safety", assessmentWindow: "First dose through two weeks after radiotherapy" },
+      { name: "Long-term tolerability", role: "secondary", endpointType: "safety", assessmentWindow: "Throughout maintenance treatment" },
+      { name: "Response on imaging", role: "secondary", population: "Patients with measurable disease", assessmentWindow: "Brain MRI within two weeks before registration, before maintenance, every second course through course 24 and every third course thereafter through treatment" },
+      { name: "Progression-free survival", clockStart: "Initial diagnosis", definition: "Time to progression" },
+      { name: "Overall survival", clockStart: "Initial diagnosis", definition: "Time to death" },
+    ],
+    safetyReporting: { status: "tabulated", note: "Table 4 counts people for each side effect but grades individual episodes at any time on study. A person could have several episodes." },
+    findings: [
+      "Among 14 people with diffuse intrinsic pontine glioma who received any therapy, the median time from diagnosis to progression was 6.5 months and median survival was 11.1 months.",
+      "Among 11 people in the high-grade glioma analysis, the median time from diagnosis to progression was 11 months and median survival was 26.7 months.",
+      "The text says 6 people needed one dose reduction and 3 needed two during maintenance. Table 5 lists two reduction cycles for four people. Two stopped protocol treatment because their blood counts stayed low after two reductions.",
+      "The researchers described two exceptional responses, one in each disease group. They found no statistically significant link between dose level and blood concentration, number of courses or dose-limiting side effects.",
+    ],
+    whatItMeans: "This small trial helped researchers choose a dose for further study. Without a comparison group it cannot show how much lenalidomide contributed to the responses or to survival.",
     caveats: [
-      "Phase 1, no control group; the abstract gives no number of responses and no survival figures.",
-      "Read from the indexed abstract only: patients under 22 with newly diagnosed disease received radiotherapy to 54 to 59.4 Gy with daily lenalidomide in a dose-escalation design.",
-      "The abstract gives no registry number; the link to the trial record is by protocol.",
+      "The paper reports 24 people evaluable for dose finding. The counts in Table 3 add up to more. At 88 mg per square metre daily, the table lists two dose-limiting events although the text says there were none initially.",
+      "The survival groups differ from the groups used for dose finding. The paper gives no overall response rate.",
+      "Of 22 blood samples taken at steady state, two had no detectable drug and the researchers excluded them. Only 20 samples remained for analysis.",
     ],
     links: [doi("10.1007/s11060-020-03627-0", "Journal of Neuro-Oncology 2020"), pubmed("33040274"), epmc("33040274")],
     cancers: [CX.dipg, CX.phgg], drugs: ["lenalidomide"], terms: ["radiotherapy"],

@@ -10,7 +10,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * 12 November 2020 on president.uz that founded the State Medical Insurance Fund, the national cancer centre's own site
  * (cancercenter.uz: about, branches, management, the Gustave Roussy page and the free-care page), UZINFOCOM's
  * November 2024 news item on the Cancer-registr software, and the IAEA's imPACT Review summaries of 2014 and 2022.
- * DOIs were resolved through Europe PMC and the figures in `findings` are taken from the indexed abstracts.
+ * DOIs were resolved through Europe PMC and the figures in `findings` come from the indexed abstracts or, for the oesophageal registry study, the full text.
  *
  * Inbound links: the Ministry links the centre, the insurer, the regulator, the registry and both specialist centres;
  * the centre links its two registry papers and the screening pilot through keyPapers, the registry links the cervical
@@ -177,15 +177,28 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-yusupbekov-oesophageal-cancer-uzbekistan-apjcp-2020", name: "Oesophageal cancer in Uzbekistan, 2000 to 2018, from the national epidemiological database",
     journal: "Asian Pacific Journal of Cancer Prevention", year: 2020, doi: "10.31557/APJCP.2020.21.8.2281", pmid: "32856856", authors: "Yusupbekov A, Kanda M, Usmanov B, et al.", paperType: "observational", participants: 17144,
-    tldr: "Uzbekistan's national database recorded 17,144 oesophageal cancers in 2000 to 2018. Incidence peaked at 3.9 per 100,000 in 2007, most patients were diagnosed at stage III, and five-year survival at that stage rose from about 15% to about 25%.",
-    summary: "Published as \"Surveillance of Esophageal Cancer in the Republic of Uzbekistan from 2000 to 2018\". Authors from the national oncology centre and Nagoya University reviewed incidence trends using data on 17,144 patients from Uzbekistan's national epidemiological database.",
-    findings: [
-      "Mean incidence over the period was 2.8 per 100,000; it peaked at 3.9 in 2007 and was below 2.5 from 2014.",
-      "80.0% were squamous cell carcinoma and 20.0% adenocarcinoma; 37.5% of patients were aged 61 to 70.",
-      "Most patients were diagnosed at stage III, where five-year survival rose from about 15% (2000 to 2009) to a plateau of about 25% (2012 to 2018).",
+    tldr: "Uzbekistan registered 17,144 oesophageal cancers from 2000 to 2018. The rate peaked in 2007 at 3.9 new cases per 100,000 people. Stage III was the most common stage at diagnosis.",
+    summary: "The authors used Uzbekistan's national cancer registry to study how often people developed oesophageal cancer and how many lived for five years. They also reviewed medical records from the national oncology centre in Tashkent, where 8,007 patients received care. The surgical series there included 1,127 patients.",
+    studyDesign: { allocation: { method: "non-randomized", designType: "cohort", sampling: "registry", country: "Uzbekistan", period: "2000 to 2018" } },
+    cohorts: [
+      { name: "National cancer registry", role: "study-cohort", n: 17144 },
+      { name: "Cases classified as squamous cell carcinoma or adenocarcinoma", role: "study-cohort", n: 16664 },
+      { name: "Ethnicity recorded for diagnoses in 2000, 2010 and 2018", role: "study-cohort", n: 2797 },
+      { name: "National oncology centre in Tashkent", role: "study-cohort", n: 8007 },
+      { name: "Surgical series at the national centre", role: "study-cohort", n: 1127 },
     ],
-    whatItMeans: "A rare long run of national registry data from Uzbekistan, showing late diagnosis of oesophageal cancer.",
-    caveats: ["The abstract does not say whether incidence is age-standardised or how complete the national database is."],
+    findings: [
+      "The mean incidence was 2.8 cases per 100,000 people. The full report gives 2.5 per 100,000 in 2014 and describes little change after that. The abstract says below 2.5 from 2014.",
+      "Three quarters of patients were aged 51 to 80 at diagnosis. The largest age group was 61 to 70 years, accounting for 37.5% of cases.",
+      "Of the 16,664 cases classified into two main types, 13,331 (80%) were squamous cell carcinoma and 3,333 (20%) were adenocarcinoma.",
+      "Five-year survival rose from about 15% in 2000 to 2009 to about 25% and then changed little after 2012.",
+    ],
+    whatItMeans: "The registry shows that many people had advanced disease by the time of diagnosis. It cannot tell us why the rate of new cases fell.",
+    caveats: [
+      "The abstract links survival to stage III, but the results and figure caption do not say that the survival figures cover only people with that stage. The authors give no starting date for measuring survival or counts of people followed for five years.",
+      "The report does not say whether the authors adjusted incidence for age or how complete the registry was.",
+      "Some percentages for tumour sites and treatments at the centre do not agree with the reported counts. The treatment groups have no clear common denominator.",
+    ],
     institutions: ["rsspmcor-uzbekistan", "uzbekistan-cancer-registry"], cancers: ["esophageal"],
     links: [doi("10.31557/APJCP.2020.21.8.2281", "Asian Pac J Cancer Prev 2020"), pubmed("32856856")] }),
 

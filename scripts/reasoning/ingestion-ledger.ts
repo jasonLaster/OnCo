@@ -163,6 +163,7 @@ export function brief(template: string, fill: Record<string, string>) {
 
 /** Cost of one Codex rollout, from its JSONL lines. Token totals are cumulative, so the last count is the total. */
 export function summarizeRollout(lines: string[]): Usage {
+  const models = new Set<string>();
   let input = 0, cached = 0, output = 0, peak = 0, toolCalls = 0, commands = 0, failed = 0;
   let first = "", last = "";
   for (const line of lines) {
@@ -171,6 +172,7 @@ export function summarizeRollout(lines: string[]): Usage {
     first ||= o.timestamp ?? "";
     last = o.timestamp ?? last;
     const p = o.payload;
+    if (o.type === "turn_context" && typeof p?.model === "string" && p.model) models.add(p.model);
     if (o.type === "event_msg" && p?.type === "token_count" && p.info?.total_token_usage) {
       const t = p.info.total_token_usage;
       input = t.input_tokens; cached = t.cached_input_tokens ?? 0; output = t.output_tokens;
@@ -184,7 +186,7 @@ export function summarizeRollout(lines: string[]): Usage {
   }
   const minutes = first && last ? Math.round((Date.parse(last) - Date.parse(first)) / 600) / 100 : 0;
   return { input, cached, output, peakContext: peak, toolCalls, commands, failedCommands: failed, minutes, sessions: 1,
-    providers: ["codex"] };
+    providers: ["codex"], ...(models.size ? { models: [...models].sort() } : {}) };
 }
 
 /** Cost of one Claude Code transcript. A request's usage is repeated on every content block it produced, so each
@@ -405,12 +407,15 @@ export function report(events: LedgerEvent[], wave?: string) {
   const rows = [...runs.values()].filter(r => !wave || waveOf.get(r.pool) === wave).map(r => {
     const results = r.resultsAdded + r.resultsChanged;
     const u = r.usage;
+    // Scope a mixed session to its own group. Never guess the model from the branch or provider.
+    const model = u?.models?.filter(m => m !== "<synthetic>").sort().join("+") || "unknown";
     const assigned = assignments.get(r.pool)?.pmids.length;
     const dropped = new Set(merges.filter(m => m.pool === r.pool).flatMap(m => m.dropped));
     const verified = r.verification && Object.entries(r.verification.byPmid).filter(([id]) => !dropped.has(id));
     const count = verified?.reduce((sum, [, n]) => sum + n, 0) ?? null;
     return { pool: r.pool, kind: r.kind ?? "pool", wave: waveOf.get(r.pool) ?? "-", provider: u?.providers?.join("+") ?? "-", papers: r.pmids.length, resultsAdded: r.resultsAdded,
-      verifiedResults: count, verifiedPapers: verified?.length ?? null,
+      model, verifiedResults: count, verifiedPapers: verified?.length ?? null,
+      outputPerVerifiedResult: u && count ? Math.round(u.output / count) : null,
       coveragePct: verified && assigned ? Math.round(1000 * verified.length / assigned) / 10 : null,
       uncachedPerVerifiedResult: u && count ? Math.round((u.input - u.cached) / count) : null,
       firstBatchPassed: r.firstBatchPassed ?? null, firstBatchFailures: r.firstBatchFailures ?? null,
@@ -427,6 +432,8 @@ export function report(events: LedgerEvent[], wave?: string) {
   const dup = duplicates(events);
   const mediansOf = (rs: typeof rows) => ({ pools: rs.length,
     uncachedPerVerifiedResult: median(rs.map(r => r.uncachedPerVerifiedResult)),
+    outputPerVerifiedResult: median(rs.map(r => r.outputPerVerifiedResult)),
+    uncachedInput: median(rs.map(r => r.uncachedInput)),
     coveragePct: median(rs.map(r => r.coveragePct)),
     inputTokensPerResult: median(rs.map(r => r.inputTokensPerResult)), peakContext: median(rs.map(r => r.peakContext)),
     failedCommandPct: median(rs.map(r => r.failedCommandPct)), modalRuns: median(rs.map(r => r.modalRuns)) });
@@ -434,6 +441,9 @@ export function report(events: LedgerEvent[], wave?: string) {
   const pools = rows.filter(r => r.kind === "pool");
   const byProvider = Object.fromEntries([...new Set(pools.map(r => r.provider))].sort()
     .map(p => [p, mediansOf(pools.filter(r => r.provider === p))]));
+  const group = (r: typeof pools[number]) => r.provider + "/" + r.model;
+  const byModel = Object.fromEntries([...new Set(pools.map(group))].sort()
+    .map(key => [key, mediansOf(pools.filter(r => group(r) === key))]));
   // Models differ in tokenisation and habits: compare a wave with the last one on the same provider.
   // A worker receives its brief at assignment. Finishing or re-recording an old
   // pool after a change must not credit that change. Legacy runs lack assignments.
@@ -447,7 +457,7 @@ export function report(events: LedgerEvent[], wave?: string) {
   });
   const batches = pools.filter(p => p.firstBatchPassed !== null);
   const firstBatch = { assessed: batches.length, passed: batches.filter(p => p.firstBatchPassed).length };
-  return { rows, firstBatch, medians: mediansOf(pools), byProvider, improvements,
+  return { rows, firstBatch, medians: mediansOf(pools), byProvider, byModel, improvements,
     duplicatePmids: Object.fromEntries(dup), droppedAtMerge: merges.reduce((n, m) => n + m.dropped.length, 0) };
 }
 
@@ -510,13 +520,14 @@ async function main() {
   if (cmd === "report") {
     const r = report(events, v.wave);
     if (v.json) { console.log(JSON.stringify(r, null, 1)); return; }
-    const cols = ["pool", "provider", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
+    const cols = ["pool", "provider", "model", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
       "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult", "verifiedResults", "coveragePct", "uncachedPerVerifiedResult", "firstBatchPassed", "firstBatchFailures"] as const;
     console.log(cols.join("\t"));
     for (const row of r.rows) console.log(cols.map(c => row[c] ?? "-").join("\t"));
     console.log(`\nmedians ${JSON.stringify(r.medians)}`);
     console.log(`first batch passed: ${r.firstBatch.passed}/${r.firstBatch.assessed} assessed pools`);
     for (const [p, m] of Object.entries(r.byProvider)) console.log(`  ${p}: ${JSON.stringify(m)}`);
+    for (const [key, m] of Object.entries(r.byModel)) console.log(`  ${key}: ${JSON.stringify(m)}`);
     const dups = Object.entries(r.duplicatePmids);
     console.log(`PMIDs in more than one pool: ${dups.length}${dups.length ? " : " + dups.map(([p, s]) => `${p} (${s.join(", ")})`).join("; ") : ""}`);
     console.log(`duplicate PMIDs dropped at merge: ${r.droppedAtMerge}`);

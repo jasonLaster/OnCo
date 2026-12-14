@@ -109,6 +109,22 @@ describe("Claude transcripts", () => {
 });
 
 describe("verified yield", () => {
+  it("separates model costs, mixed sessions and unknown models without guessing", () => {
+    const u = summarizeRollout(["b", "a", "a"].map(model =>
+      JSON.stringify({ type: "turn_context", payload: { model } })));
+    expect(u.models).toEqual(["a", "b"]);
+    const pools = [["claude-sonnet-5-5", "<synthetic>"], ["claude-opus-5-5"], u.models, undefined];
+    const r = report(pools.map((models, i) => ({
+      event: "run", at: "", pool: String(i), branch: "b", commit: "c", base: "a", pmids: ["10"],
+      resultsAdded: 2, resultsChanged: 0, filesChanged: 1, modalRuns: 1, modalSeconds: 5,
+      usage: { ...u, providers: [i < 2 ? "claude" : "codex"], models, input: 300, cached: 200, output: 60 },
+      verification: i ? undefined : { byPmid: { "10": 2 }, checked: 2 },
+    })));
+    expect(Object.keys(r.byModel)).toEqual(["claude/claude-opus-5-5", "claude/claude-sonnet-5-5", "codex/a+b", "codex/unknown"]);
+    expect(r.byModel["claude/claude-sonnet-5-5"]).toMatchObject({ pools: 1, uncachedPerVerifiedResult: 50, outputPerVerifiedResult: 30 });
+    expect(r.byModel["codex/unknown"].outputPerVerifiedResult).toBeNull();
+  });
+
   it("credits a checked source and quote once, excluding mismatches and ambiguous IDs", () => {
     const a = { event: "assign" as const, at: "", pool: "1", wave: "w1", pmids: ["123"],
       sources: { "123": { pmcid: "PMC1", sha256: "source", provider: "cache", tables: 0, supplements: 0 } } };

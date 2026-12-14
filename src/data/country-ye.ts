@@ -93,7 +93,7 @@ export const YE_DIVE: CountryDive = {
             { label: "WHO (via ReliefWeb): cancer patients in Yemen face slow death as treatment options diminish (4 February 2018; ReliefWeb refused a request on 17 November 2026, read in the Internet Archive copy of 15 June 2026)", url: WHO_2018_FEB },
             { label: "WHO EMRO: cancer patients face 'death sentence' in Yemen (4 February 2019)", url: WHO_2019 },
             { label: "WHO EMRO: cancer patients in Yemen face the compounded pain of disease and conflict (20 September 2020)", url: WHO_2020 },
-            { label: "Al-Shahethi et al., malnutrition among cancer inpatients in Sana'a (Cureus 2023)", url: NUTRITION_2023 },
+            { label: "Al-Shahethi et al., malnutrition among cancer patients in Sana'a (Cureus 2023)", url: NUTRITION_2023 },
           ],
         },
       ],
@@ -346,7 +346,7 @@ export const YE_DIVE: CountryDive = {
           links: [
             { label: "ClinicalTrials.gov: cancer studies with a site in Yemen (search)", url: CTGOV },
             { label: "Al-Aghbri et al., acute leukaemia diagnosis at the National Oncology Centre, Sana'a (Libyan J Med 2026)", url: LEUK_2026 },
-            { label: "Al-Shahethi et al., malnutrition among cancer inpatients in Sana'a (Cureus 2023)", url: NUTRITION_2023 },
+            { label: "Al-Shahethi et al., malnutrition among cancer patients in Sana'a (Cureus 2023)", url: NUTRITION_2023 },
             { label: "Europe PMC: search", url: "https://europepmc.org/search?query=TITLE%3A%22Yemen%22%20AND%20TITLE%3Acancer" },
           ],
         },

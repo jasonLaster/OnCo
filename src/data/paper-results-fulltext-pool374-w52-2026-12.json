@@ -1,0 +1,1849 @@
+{
+ "37750053": [
+  {
+   "id": "37750053-treatment-abandonment",
+   "cohort": "p374-pe-children",
+   "kind": "reported-percentage",
+   "endpoint": "Abandonment of childhood cancer treatment",
+   "endpointType": "clinical",
+   "population": "Children and adolescents with cancer in Peru, national rate before and after the WHO Global Initiative for Childhood Cancer began in 2019",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Before and since the initiative; the article does not give the years, counts or method of either rate",
+   "endpointDefinition": "Not defined in the article. The Discussion cites a 2017 to 2019 population-based leukaemia mortality analysis after this sentence, and elsewhere cites a Ministry of Health news item titled with the 8.5% figure, so these are not rates measured by this evaluation. No test is reported and the change cannot be attributed to the initiative.",
+   "groups": [
+    {
+     "group": "Before the initiative",
+     "percent": 18.6
+    },
+    {
+     "group": "Since the initiative",
+     "percent": 8.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10516323/",
+    "location": "Discussion",
+    "text": "was key to reducing the dropout rate from 18.6% to 8.5% (32)"
+   },
+   "sourceConflict": {
+    "text": "The reported treatment dropout rate prior to GICC implementation was 18%, a high rate for an upper-middle-income country like Peru.",
+    "location": "Discussion",
+    "note": "The same Discussion also prints 18% for the earlier rate, against 18.6% there and in the abstract."
+   }
+  }
+ ],
+ "37859884": [
+  {
+   "id": "37859884-underweight-by-age",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Under 20 years",
+     "numerator": 5,
+     "denominator": 12
+    },
+    {
+     "group": "20 to 30 years",
+     "numerator": 10,
+     "denominator": 44
+    },
+    {
+     "group": "31 to 40 years",
+     "numerator": 7,
+     "denominator": 53
+    },
+    {
+     "group": "Over 40 years",
+     "numerator": 26,
+     "denominator": 187
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, age group",
+    "text": "< 20 12 (4.1) 5 (10.4) 7.4 0.040* 20-30 44 (14.9) 10 (20.8) 31-40 53 (18.0) 7 (14.6) >40 187 (63.2) 26 (54.2)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "Statistical analysis revealed significant differences in the distributions of age group (p=0.042)",
+    "location": "Results, association with malnutrition",
+    "note": "The text prints P = 0.042 for age group; Table 3 prints 0.040."
+   }
+  },
+  {
+   "id": "37859884-underweight-by-sex",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Male",
+     "numerator": 11,
+     "denominator": 71
+    },
+    {
+     "group": "Female",
+     "numerator": 37,
+     "denominator": 225
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, sex",
+    "text": "Gender 8.1 0.044* Male 71 (24.0) 11 (22.9) Female 225 (76.0) 37 (77.1)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.044,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "BMI | 296 | 24.4±6.9 | | | 0.044",
+    "location": "Table 4",
+    "note": "The same P = 0.044 is printed in Table 4 for the four body mass index categories by sex. The text calls the underweight difference between sexes significant; the counts are close, so the test may not be of this two-level comparison."
+   }
+  },
+  {
+   "id": "37859884-underweight-by-occupation",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. Table 3 regroups the occupations listed in Table 1.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Unemployed",
+     "numerator": 12,
+     "denominator": 70
+    },
+    {
+     "group": "Paid work",
+     "numerator": 4,
+     "denominator": 40
+    },
+    {
+     "group": "Housewife",
+     "numerator": 32,
+     "denominator": 186
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, occupation",
+    "text": "Occupation 1.2 0.575 Unemployed 70 (23.6) 12 (25.0) Paid work 40 (13.5) 4 (8.3) Housewife 186 (62.8) 32 (66.7)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.575,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-underweight-by-marital-status",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Single",
+     "numerator": 7,
+     "denominator": 23
+    },
+    {
+     "group": "Married",
+     "numerator": 30,
+     "denominator": 219
+    },
+    {
+     "group": "Divorced",
+     "numerator": 1,
+     "denominator": 19
+    },
+    {
+     "group": "Widowed",
+     "numerator": 10,
+     "denominator": 35
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, marital status",
+    "text": "Marital status 9.4 0.019* Single 23 (7.8) 7 (14.7) Married 219 (74.0) 30 (62.5) Divorced 19 (6.4) 1 (2.1) Widowed 35 (11.8) 10 (20.8)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.019,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "Married | 220 | 74.3",
+    "location": "Table 1",
+    "note": "Table 1 counts 220 married and 34 widowed; Table 3 counts 219 and 35."
+   }
+  },
+  {
+   "id": "37859884-underweight-by-education",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Illiteracy",
+     "numerator": 30,
+     "denominator": 137
+    },
+    {
+     "group": "Read and write",
+     "numerator": 4,
+     "denominator": 30
+    },
+    {
+     "group": "Primary/intermediate",
+     "numerator": 7,
+     "denominator": 62
+    },
+    {
+     "group": "Secondary school",
+     "numerator": 4,
+     "denominator": 31
+    },
+    {
+     "group": "Diploma",
+     "numerator": 0,
+     "denominator": 6
+    },
+    {
+     "group": "University degree or above",
+     "numerator": 3,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, educational level",
+    "text": "Educational levels 5.5 0.337 Illiteracy 137 (46.3) 30 (62.5) Read and write 30 (10.1) 4 (8.3) Primary/intermediate 62 (20.9) 7 (14.6) Secondary school 31 (10.5) 4 (8.3) Diploma 6 (2.0) 0 (0.0) University degree or above 30 (10.1) 3 (6.3)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.337,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-underweight-by-region",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "North region",
+     "numerator": 48,
+     "denominator": 284
+    },
+    {
+     "group": "South region",
+     "numerator": 0,
+     "denominator": 12
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, region",
+    "text": "Governorate 2.4 0.224 North region 284 (95.9) 48 (100.0) South region 12 (4.1) 0 (0.0)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.224,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-underweight-by-residence",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Urban",
+     "numerator": 20,
+     "denominator": 125
+    },
+    {
+     "group": "Suburban",
+     "numerator": 15,
+     "denominator": 80
+    },
+    {
+     "group": "Rural",
+     "numerator": 13,
+     "denominator": 91
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, residence",
+    "text": "Residence 10.8 0.095 Urban 125 (42.2) 20 (41.7) Suburban 80 (27.0) 15 (31.3) Rural 91 (30.7) 13 (27.1)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.095,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-underweight-by-income",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Below 50,000 Yemeni rials",
+     "numerator": 24,
+     "denominator": 108
+    },
+    {
+     "group": "50,000 to 80,000 Yemeni rials",
+     "numerator": 14,
+     "denominator": 98
+    },
+    {
+     "group": "Above 80,000 Yemeni rials",
+     "numerator": 10,
+     "denominator": 90
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, monthly household income",
+    "text": "Monthly income (YR)c 6.8 0.34 < 50,000 108 (36.5) 24 (50.0) 50,000-80,000 98 (33.1) 14 (29.2) > 80000 90 (30.4) 10 (20.8)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.34,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-underweight-by-family-history",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Family history of cancer",
+     "numerator": 12,
+     "denominator": 82
+    },
+    {
+     "group": "No family history of cancer",
+     "numerator": 36,
+     "denominator": 214
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, family history of cancer",
+    "text": "Family history of cancer 0.2 0.648 Yes 82 (27.7) 12 (25.0) No 214 (72.3) 36 (75.0)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.648,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-underweight-by-relative",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. Only 75 of the 82 people with a family history appear; cousins and brothers listed in Table 1 are absent.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Grandfather/grandmother",
+     "numerator": 3,
+     "denominator": 8
+    },
+    {
+     "group": "Father/mother",
+     "numerator": 5,
+     "denominator": 29
+    },
+    {
+     "group": "Husband/wife",
+     "numerator": 1,
+     "denominator": 8
+    },
+    {
+     "group": "Son/daughter",
+     "numerator": 1,
+     "denominator": 4
+    },
+    {
+     "group": "Uncle",
+     "numerator": 2,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, relative with cancer",
+    "text": "If yes, who has cancer? 4.7 0.262 Grandfather/grandmother 8 (10.6) 3 (25.0) Father/mother 29 (38.7) 5 (41.7) Husband/wife 8 (10.7) 1 (8.3) Son/daughter 4 (5.3) 1 (8.3) Uncle 26 (34.7) 2 (16.7)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.262,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "Uncle | 27 | 32.5",
+    "location": "Table 1",
+    "note": "Table 1 counts 27 uncles; Table 3 counts 26."
+   }
+  },
+  {
+   "id": "37859884-underweight-by-smoking",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Current smoker",
+     "numerator": 1,
+     "denominator": 21
+    },
+    {
+     "group": "Ex-smoker",
+     "numerator": 10,
+     "denominator": 83
+    },
+    {
+     "group": "Never smoked",
+     "numerator": 37,
+     "denominator": 192
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, smoking status",
+    "text": "Smoking 13.2 0.041* Smoker 21 (7.1) 1 (2.1) Ex-smoker 83 (28.0) 10 (20.8) Never smoke 192 (64.9) 37 (77.1)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.041,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-underweight-by-qat",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Chews or chewed qat",
+     "numerator": 17,
+     "denominator": 124
+    },
+    {
+     "group": "No qat chewing",
+     "numerator": 31,
+     "denominator": 172
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, qat chewing",
+    "text": "Do you chew qat? 0.9 0.321 Yes 124 (41.9) 17 (35.4) No 172 (58.1) 31 (64.6)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.321,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "Yes | 123 | 41.6",
+    "location": "Table 1",
+    "note": "Table 1 counts 123 who chewed qat and 173 who did not; Table 3 counts 124 and 172."
+   }
+  },
+  {
+   "id": "37859884-underweight-by-chronic-disease",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Chronic disease",
+     "numerator": 10,
+     "denominator": 114
+    },
+    {
+     "group": "No chronic disease",
+     "numerator": 38,
+     "denominator": 182
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, chronic disease",
+    "text": "Complicated with chronic disease¥ 11.5 0.009* Yes 114 (38.5) 10 (20.8) No 182 (61.5) 38 (79.2)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.009,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "In this study, more than 83.3% of the patients with cancer had comorbidities",
+    "location": "Discussion",
+    "note": "The Discussion says more than 83.3% had comorbidities; Table 3 counts 114 of 296 (38.5%) with chronic disease."
+   }
+  },
+  {
+   "id": "37859884-underweight-by-hypertension",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. The printed share 94.8% for 46 of 48 does not match its count.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Hypertension",
+     "numerator": 2,
+     "denominator": 43
+    },
+    {
+     "group": "No hypertension",
+     "numerator": 46,
+     "denominator": 253
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, hypertension",
+    "text": "Hypertension 9.46 0.024* Yes 43 (14.5) 2 (4.2) No 253 (85.5) 46 (94.8)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.024,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-underweight-by-cardiovascular",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Cardiovascular disease",
+     "numerator": 1,
+     "denominator": 17
+    },
+    {
+     "group": "No cardiovascular disease",
+     "numerator": 47,
+     "denominator": 279
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, cardiovascular disease",
+    "text": "Cardiovascular disease 8.27 0.041* Yes 17 (5.7) 1 (2.1) No 279 (94.3) 47 (97.9)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.041,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-underweight-by-arthritis",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Arthritis",
+     "numerator": 4,
+     "denominator": 50
+    },
+    {
+     "group": "No arthritis",
+     "numerator": 44,
+     "denominator": 246
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, arthritis",
+    "text": "Arthritis 19.27 <0.001* Yes 50 (16.9) 4 (8.3) No 246 (83.1) 44 (91.7)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "37859884-underweight-by-stomach-cancer",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Stomach cancer",
+     "numerator": 6,
+     "denominator": 15
+    },
+    {
+     "group": "No stomach cancer",
+     "numerator": 42,
+     "denominator": 281
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, stomach cancer",
+    "text": "Stomach cancer 8.2 0.041* Yes 15 (5.1) 6 (12.5) No 281 (94.9) 42 (87.5)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.041,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-underweight-by-breast-cancer",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. The counts show less underweight with breast cancer than without, the opposite direction to the adjusted odds ratio in Table 5.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Breast cancer",
+     "numerator": 12,
+     "denominator": 122
+    },
+    {
+     "group": "No breast cancer",
+     "numerator": 36,
+     "denominator": 174
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 3, breast cancer",
+    "text": "Breast cancer 15.2 0.002* Yes 122 (41.2) 12 (25.0) No 174 (58.8) 36 (75.0)",
+    "tableHeader": "Age group (years) | Total sample (n=296) N (%) | Malnourished (n=48) N (%) | a X2 | bP-value"
+   },
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-adjusted-or-age",
+   "cohort": "p374-ye-patients",
+   "kind": "relative-effect",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. The number of patients in the fitted model is not stated.",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Multivariable binary logistic regression with backward elimination",
+    "selection": "stepwise",
+    "covariates": [
+     "Age",
+     "Marital status",
+     "Weight loss of 5% or more",
+     "Stomach cancer",
+     "Breast cancer"
+    ]
+   },
+   "estimate": 0.96,
+   "confidenceInterval": {
+    "lower": 0.94,
+    "upper": 0.99,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.014,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 5, age",
+    "text": "Age (year) | -0.040 | 0.96 | 0.94-0.99 | 0.014",
+    "tableHeader": "Variables | Ba | AORb | 95% CIc | P-value"
+   },
+   "perUnit": "one year of age",
+   "sourceConflict": {
+    "text": "younger patients having a 96% decreased chance of malnutrition (AOR: 0.96, 95% CI: 0.94-0.99)",
+    "location": "Results, multivariable regression",
+    "note": "The text reads an odds ratio of 0.96 as a 96% lower chance for younger patients. The table gives it per year of age, so the odds fall as age rises; the Discussion also says advanced age predisposes to deficiency."
+   }
+  },
+  {
+   "id": "37859884-adjusted-or-single",
+   "cohort": "p374-ye-patients",
+   "kind": "relative-effect",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. The number of patients in the fitted model is not stated.",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Multivariable binary logistic regression with backward elimination",
+    "selection": "stepwise",
+    "covariates": [
+     "Age",
+     "Marital status",
+     "Weight loss of 5% or more",
+     "Stomach cancer",
+     "Breast cancer"
+    ]
+   },
+   "estimate": 12.93,
+   "confidenceInterval": {
+    "lower": 1.17,
+    "upper": 142.77,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.037,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 5, single",
+    "text": "Single | 2.56 | 12.93 | 1.17-142.77 | 0.037",
+    "tableHeader": "Variables | Ba | AORb | 95% CIc | P-value"
+   },
+   "group": "Single",
+   "referenceGroup": "Divorced",
+   "context": {
+    "location": "Table 5, reference level",
+    "text": "Divorced | Ref."
+   }
+  },
+  {
+   "id": "37859884-adjusted-or-married",
+   "cohort": "p374-ye-patients",
+   "kind": "relative-effect",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. The number of patients in the fitted model is not stated.",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Multivariable binary logistic regression with backward elimination",
+    "selection": "stepwise",
+    "covariates": [
+     "Age",
+     "Marital status",
+     "Weight loss of 5% or more",
+     "Stomach cancer",
+     "Breast cancer"
+    ]
+   },
+   "estimate": 5.38,
+   "confidenceInterval": {
+    "lower": 0.61,
+    "upper": 47.16,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.129,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 5, married",
+    "text": "Married | 1.68 | 5.38 | 0.61-47.16 | 0.129",
+    "tableHeader": "Variables | Ba | AORb | 95% CIc | P-value"
+   },
+   "group": "Married",
+   "referenceGroup": "Divorced",
+   "context": {
+    "location": "Table 5, reference level",
+    "text": "Divorced | Ref."
+   }
+  },
+  {
+   "id": "37859884-adjusted-or-widowed",
+   "cohort": "p374-ye-patients",
+   "kind": "relative-effect",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. The number of patients in the fitted model is not stated.",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Multivariable binary logistic regression with backward elimination",
+    "selection": "stepwise",
+    "covariates": [
+     "Age",
+     "Marital status",
+     "Weight loss of 5% or more",
+     "Stomach cancer",
+     "Breast cancer"
+    ]
+   },
+   "estimate": 11.51,
+   "confidenceInterval": {
+    "lower": 1.05,
+    "upper": 126.03,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.045,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 5, widowed",
+    "text": "Widowed | 2.44 | 11.51 | 1.05-126.03 | 0.045",
+    "tableHeader": "Variables | Ba | AORb | 95% CIc | P-value"
+   },
+   "group": "Widowed",
+   "referenceGroup": "Divorced",
+   "context": {
+    "location": "Table 5, reference level",
+    "text": "Divorced | Ref."
+   }
+  },
+  {
+   "id": "37859884-adjusted-or-weight-loss",
+   "cohort": "p374-ye-patients",
+   "kind": "relative-effect",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. The number of patients in the fitted model is not stated.",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Multivariable binary logistic regression with backward elimination",
+    "selection": "stepwise",
+    "covariates": [
+     "Age",
+     "Marital status",
+     "Weight loss of 5% or more",
+     "Stomach cancer",
+     "Breast cancer"
+    ]
+   },
+   "estimate": 7.56,
+   "confidenceInterval": {
+    "lower": 3.0,
+    "upper": 18.69,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 5, weight loss",
+    "text": "Yes | 2.020 | 7.56 | 3.00-18.69 | <0.001",
+    "tableHeader": "Variables | Ba | AORb | 95% CIc | P-value"
+   },
+   "group": "Weight loss of 5% or more",
+   "referenceGroup": "No weight loss of 5% or more",
+   "context": {
+    "location": "Table 5, reference level",
+    "text": "No | Ref."
+   }
+  },
+  {
+   "id": "37859884-adjusted-or-stomach-cancer",
+   "cohort": "p374-ye-patients",
+   "kind": "relative-effect",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. The number of patients in the fitted model is not stated.",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Multivariable binary logistic regression with backward elimination",
+    "selection": "stepwise",
+    "covariates": [
+     "Age",
+     "Marital status",
+     "Weight loss of 5% or more",
+     "Stomach cancer",
+     "Breast cancer"
+    ]
+   },
+   "estimate": 6.77,
+   "confidenceInterval": {
+    "lower": 1.66,
+    "upper": 27.7,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.008,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 5, stomach cancer",
+    "text": "Yes | 1.91 | 6.77 | 1.66-27.70 | 0.008",
+    "tableHeader": "Variables | Ba | AORb | 95% CIc | P-value"
+   },
+   "group": "Stomach cancer",
+   "referenceGroup": "No stomach cancer",
+   "context": {
+    "location": "Table 5, reference level",
+    "text": "No | Ref."
+   },
+   "sourceConflict": {
+    "text": "patients with stomach and breast cancer were 6.77 times more likely to be malnourished than those with other types of cancer",
+    "location": "Results, multivariable regression",
+    "note": "The text attaches 6.77 to stomach and breast cancer together; Table 5 gives it for stomach cancer alone."
+   }
+  },
+  {
+   "id": "37859884-adjusted-or-breast-cancer",
+   "cohort": "p374-ye-patients",
+   "kind": "relative-effect",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. The number of patients in the fitted model is not stated. The direction conflicts with the crude counts, so no direction should be drawn from it.",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Multivariable binary logistic regression with backward elimination",
+    "selection": "stepwise",
+    "covariates": [
+     "Age",
+     "Marital status",
+     "Weight loss of 5% or more",
+     "Stomach cancer",
+     "Breast cancer"
+    ]
+   },
+   "estimate": 2.6,
+   "confidenceInterval": {
+    "lower": 1.12,
+    "upper": 6.03,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.021,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 5, breast cancer",
+    "text": "Yes | 0.96 | 2.60 | 1.12-6.03 | 0.021",
+    "tableHeader": "Variables | Ba | AORb | 95% CIc | P-value"
+   },
+   "group": "Breast cancer",
+   "referenceGroup": "No breast cancer",
+   "context": {
+    "location": "Table 5, reference level",
+    "text": "No | Ref."
+   },
+   "sourceConflict": {
+    "text": "Yes | 122 (41.2) | 12 (25.0)",
+    "location": "Table 3, breast cancer",
+    "note": "Crude counts give less underweight with breast cancer (12 of 122) than without (36 of 174), yet the adjusted odds ratio is above 1. The paper does not explain this or state its coding."
+   }
+  },
+  {
+   "id": "37859884-underweight-by-cancer-type",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. No test across cancer types is reported. Lung cancer has four patients.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Upper gastrointestinal cancer",
+     "numerator": 10,
+     "denominator": 34
+    },
+    {
+     "group": "Lower gastrointestinal cancer",
+     "numerator": 1,
+     "denominator": 15
+    },
+    {
+     "group": "Reproductive system cancer",
+     "numerator": 4,
+     "denominator": 39
+    },
+    {
+     "group": "Lung cancer",
+     "numerator": 3,
+     "denominator": 4
+    },
+    {
+     "group": "Breast cancer",
+     "numerator": 12,
+     "denominator": 122
+    },
+    {
+     "group": "Other cancers",
+     "numerator": 18,
+     "denominator": 82
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 2, by type of cancer",
+    "text": "BMI-low weight- n (%) | 48 | 10 (20.8) | 1 (2.1) | 4 (8.3) | 3 (6.3) | 12 (25.0) | 18 (37.5)",
+    "tableHeader": "Total sample | UGITa | LGITb | RSc | Lung | Breast | Otherd"
+   },
+   "context": {
+    "location": "Table 2, patients per type of cancer",
+    "text": "Type cancer- n (%) | 296 | 34 (11.5) | 15 (5.1) | 39 (13.2) | 4 (1.4) | 122 (41.2) | 82 (27.7)"
+   }
+  },
+  {
+   "id": "37859884-weight-loss-by-cancer-type",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Weight loss of 5% or more in six months",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "Weight loss against the habitual weight the patient reported for the past six months. No test across cancer types is reported.",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "Upper gastrointestinal cancer",
+     "numerator": 22,
+     "denominator": 34
+    },
+    {
+     "group": "Lower gastrointestinal cancer",
+     "numerator": 9,
+     "denominator": 15
+    },
+    {
+     "group": "Reproductive system cancer",
+     "numerator": 8,
+     "denominator": 39
+    },
+    {
+     "group": "Lung cancer",
+     "numerator": 3,
+     "denominator": 4
+    },
+    {
+     "group": "Breast cancer",
+     "numerator": 52,
+     "denominator": 122
+    },
+    {
+     "group": "Other cancers",
+     "numerator": 51,
+     "denominator": 82
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 2, by type of cancer",
+    "text": "%Weight loss last 6 months (≥ 5), n (%) | 145 | 22 (15.2) | 9 (6.2) | 8 (5.5) | 3 (2.1) | 52 (35.9) | 51 (35.2)",
+    "tableHeader": "Total sample | UGITa | LGITb | RSc | Lung | Breast | Otherd"
+   },
+   "context": {
+    "location": "Table 2, patients per type of cancer",
+    "text": "Type cancer- n (%) | 296 | 34 (11.5) | 15 (5.1) | 39 (13.2) | 4 (1.4) | 122 (41.2) | 82 (27.7)"
+   }
+  },
+  {
+   "id": "37859884-cancer-types",
+   "cohort": "p374-ye-patients",
+   "kind": "categorical-distribution",
+   "endpoint": "Type of cancer",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "categories": [
+    "Upper gastrointestinal cancer",
+    "Lower gastrointestinal cancer",
+    "Reproductive system cancer",
+    "Lung cancer",
+    "Breast cancer",
+    "Other cancers"
+   ],
+   "groups": [
+    {
+     "group": "All patients",
+     "denominator": 296,
+     "counts": [
+      {
+       "category": "Upper gastrointestinal cancer",
+       "n": 34
+      },
+      {
+       "category": "Lower gastrointestinal cancer",
+       "n": 15
+      },
+      {
+       "category": "Reproductive system cancer",
+       "n": 39
+      },
+      {
+       "category": "Lung cancer",
+       "n": 4
+      },
+      {
+       "category": "Breast cancer",
+       "n": 122
+      },
+      {
+       "category": "Other cancers",
+       "n": 82
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 2, patients per type of cancer",
+    "text": "Type cancer- n (%) | 296 | 34 (11.5) | 15 (5.1) | 39 (13.2) | 4 (1.4) | 122 (41.2) | 82 (27.7)",
+    "tableHeader": "Total sample | UGITa | LGITb | RSc | Lung | Breast | Otherd"
+   },
+   "groupBasis": "single-group",
+   "endpointDefinition": "Upper gastrointestinal includes oesophagus, stomach, pancreas, liver, gallbladder and bile ducts. Reproductive system is ovarian, cervical and testicular."
+  },
+  {
+   "id": "37859884-cancer-types-by-sex",
+   "cohort": "p374-ye-patients",
+   "kind": "categorical-distribution",
+   "endpoint": "Type of cancer by sex",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "categories": [
+    "Upper gastrointestinal cancer",
+    "Lower gastrointestinal cancer",
+    "Reproductive system cancer",
+    "Lung cancer",
+    "Breast cancer",
+    "Other cancers"
+   ],
+   "groups": [
+    {
+     "group": "Men",
+     "denominator": 71,
+     "counts": [
+      {
+       "category": "Upper gastrointestinal cancer",
+       "n": 16
+      },
+      {
+       "category": "Lower gastrointestinal cancer",
+       "n": 2
+      },
+      {
+       "category": "Reproductive system cancer",
+       "n": 9
+      },
+      {
+       "category": "Lung cancer",
+       "n": 0
+      },
+      {
+       "category": "Breast cancer",
+       "n": 0
+      },
+      {
+       "category": "Other cancers",
+       "n": 44
+      }
+     ]
+    },
+    {
+     "group": "Women",
+     "denominator": 225,
+     "counts": [
+      {
+       "category": "Upper gastrointestinal cancer",
+       "n": 18
+      },
+      {
+       "category": "Lower gastrointestinal cancer",
+       "n": 13
+      },
+      {
+       "category": "Reproductive system cancer",
+       "n": 30
+      },
+      {
+       "category": "Lung cancer",
+       "n": 4
+      },
+      {
+       "category": "Breast cancer",
+       "n": 122
+      },
+      {
+       "category": "Other cancers",
+       "n": 38
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 2, by sex",
+    "text": "Male 71 16 (22.5) 2 (2.8) 9 (12.7) 0 (0.0) 0 (0.0) 44 (62.0) Female 225 18 (8.0) 13 (5.8) 30 (13.3) 4 (1.8) 122 (54.2) 38 (16.9)",
+    "tableHeader": "Total sample | UGITa | LGITb | RSc | Lung | Breast | Otherd"
+   },
+   "groupBasis": "measured-characteristic"
+  },
+  {
+   "id": "37859884-weight-loss-bands-by-sex",
+   "cohort": "p374-ye-patients",
+   "kind": "categorical-distribution",
+   "endpoint": "Weight loss band",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "categories": [
+    "0 to 1.9%",
+    "2 to 4.9%",
+    "5 to 9.9%",
+    "10 to 19.9%",
+    "20% or more"
+   ],
+   "ordered": true,
+   "groups": [
+    {
+     "group": "Men",
+     "denominator": 71,
+     "counts": [
+      {
+       "category": "0 to 1.9%",
+       "n": 28
+      },
+      {
+       "category": "2 to 4.9%",
+       "n": 5
+      },
+      {
+       "category": "5 to 9.9%",
+       "n": 8
+      },
+      {
+       "category": "10 to 19.9%",
+       "n": 20
+      },
+      {
+       "category": "20% or more",
+       "n": 10
+      }
+     ]
+    },
+    {
+     "group": "Women",
+     "denominator": 225,
+     "counts": [
+      {
+       "category": "0 to 1.9%",
+       "n": 90
+      },
+      {
+       "category": "2 to 4.9%",
+       "n": 28
+      },
+      {
+       "category": "5 to 9.9%",
+       "n": 53
+      },
+      {
+       "category": "10 to 19.9%",
+       "n": 35
+      },
+      {
+       "category": "20% or more",
+       "n": 19
+      }
+     ]
+    }
+   ],
+   "groupBasis": "measured-characteristic",
+   "endpointDefinition": "Loss against the habitual weight reported for the past six months. The text prints female and male malnutrition of 37 (16.4%) and 11 under the weight loss cut-off; those counts are the underweight row.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 4, Weight loss band by sex",
+    "text": "Weight loss percentage 296 11.7±10.1 0.019 0-1.9% 118 (39.9) 28 (39.4) 90 (40.0) 2-4.9% 33 (11.1) 5 (7.0) 28 (12.4) 5-9.9% 61(20.6) 8 (11.3) 53 (23.6) 10-19.9% 55 (18.6) 20 (28.2) 35 (15.6) ≥20% 29 (9.8) 10 (14.1) 19 (8.4)",
+    "tableHeader": "Variable/Factor | N | Mean standard± deviation | Male | Female | P-value"
+   },
+   "context": {
+    "location": "Table 1, sex",
+    "text": "Male 71 24.0 Female 225 76.0"
+   },
+   "hypothesisTest": {
+    "pValue": 0.019,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-bmi-category-by-sex",
+   "cohort": "p374-ye-patients",
+   "kind": "categorical-distribution",
+   "endpoint": "Body mass index category",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "categories": [
+    "Underweight",
+    "Normal weight",
+    "Overweight",
+    "Obese"
+   ],
+   "ordered": true,
+   "groups": [
+    {
+     "group": "Men",
+     "denominator": 71,
+     "counts": [
+      {
+       "category": "Underweight",
+       "n": 11
+      },
+      {
+       "category": "Normal weight",
+       "n": 40
+      },
+      {
+       "category": "Overweight",
+       "n": 15
+      },
+      {
+       "category": "Obese",
+       "n": 5
+      }
+     ]
+    },
+    {
+     "group": "Women",
+     "denominator": 225,
+     "counts": [
+      {
+       "category": "Underweight",
+       "n": 37
+      },
+      {
+       "category": "Normal weight",
+       "n": 92
+      },
+      {
+       "category": "Overweight",
+       "n": 52
+      },
+      {
+       "category": "Obese",
+       "n": 44
+      }
+     ]
+    }
+   ],
+   "groupBasis": "measured-characteristic",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight. The test covers all four categories, not underweight alone.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 4, Body mass index category by sex",
+    "text": "BMI 296 24.4±6.9 0.044 Underweight 48 (16.2) 11 (15.5) 37 (16.4) Normal weight 132 (44.6) 40 (56.3) 92 (40.9) Overweight 67 (22.6) 15 (21.1) 52 (23.1) Obese 49 (16.6) 5 (7.0) 44 (19.6)",
+    "tableHeader": "Variable/Factor | N | Mean standard± deviation | Male | Female | P-value"
+   },
+   "context": {
+    "location": "Table 1, sex",
+    "text": "Male 71 24.0 Female 225 76.0"
+   },
+   "hypothesisTest": {
+    "pValue": 0.044,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "37859884-muac-by-sex",
+   "cohort": "p374-ye-patients",
+   "kind": "categorical-distribution",
+   "endpoint": "Mid-upper arm circumference status",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "categories": [
+    "Normal (21 cm or more)",
+    "Undernourished"
+   ],
+   "ordered": true,
+   "groups": [
+    {
+     "group": "Men",
+     "denominator": 71,
+     "counts": [
+      {
+       "category": "Normal (21 cm or more)",
+       "n": 61
+      },
+      {
+       "category": "Undernourished",
+       "n": 10
+      }
+     ]
+    },
+    {
+     "group": "Women",
+     "denominator": 225,
+     "counts": [
+      {
+       "category": "Normal (21 cm or more)",
+       "n": 190
+      },
+      {
+       "category": "Undernourished",
+       "n": 35
+      }
+     ]
+    }
+   ],
+   "groupBasis": "measured-characteristic",
+   "endpointDefinition": "Table 4 prints the P value as 0.76.3, which cannot be read; the text says there was no significant difference.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 4, Mid-upper arm circumference status by sex",
+    "text": "MUAC (cm) 296 26.1±4.4 0.76.3 Normal (≥21 cm) 251 (84.8) 61 (85.9) 190 (84.4) Undernourished 45 (15.2) 10 (14.1) 35 (15.6)",
+    "tableHeader": "Variable/Factor | N | Mean standard± deviation | Male | Female | P-value"
+   },
+   "context": {
+    "location": "Table 1, sex",
+    "text": "Male 71 24.0 Female 225 76.0"
+   }
+  },
+  {
+   "id": "37859884-underweight",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Underweight (body mass index below 18.5)",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "The paper calls this malnutrition. Its Methods compute body mass index from the habitual weight reported for the past six months, not the measured current weight.",
+   "groupBasis": "single-group",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 48,
+     "denominator": 296
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Results, anthropometric variables",
+    "text": "The BMI of the participants revealed that 132 (44.6%) had a normal BMI, while 48 (16.2%) were underweight."
+   },
+   "context": {
+    "location": "Results, first sentence",
+    "text": "During the study period, a total of 296 cancer patients were admitted, with the majority of the sample being female 225 (76.0%)."
+   }
+  },
+  {
+   "id": "37859884-weight-loss-5pc",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Weight loss of 5% or more in six months",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "Against the habitual weight reported for the past six months.",
+   "groupBasis": "single-group",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 145,
+     "denominator": 296
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Results, anthropometric variables",
+    "text": "Table 4 displays that 145 (49.0%) of hospitalized patients experienced weight loss with a percentage of ≥5%."
+   },
+   "context": {
+    "location": "Results, first sentence",
+    "text": "During the study period, a total of 296 cancer patients were admitted, with the majority of the sample being female 225 (76.0%)."
+   }
+  },
+  {
+   "id": "37859884-muac-undernourished",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Undernourished by mid-upper arm circumference",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "Below the normal range of 21 cm or more.",
+   "groupBasis": "single-group",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 45,
+     "denominator": 296
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 4, mid-upper arm circumference",
+    "text": "Undernourished | 45 (15.2) | | 10 (14.1) | 35 (15.6)",
+    "tableHeader": "Variable/Factor | N | Mean standard± deviation | Male | Female | P-value"
+   },
+   "context": {
+    "location": "Results, first sentence",
+    "text": "During the study period, a total of 296 cancer patients were admitted, with the majority of the sample being female 225 (76.0%)."
+   }
+  },
+  {
+   "id": "37859884-nausea",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Nausea",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "Reported at interview; severity and time window are not stated.",
+   "groupBasis": "single-group",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 154,
+     "denominator": 296
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 1, nausea",
+    "text": "Yes | 154 | 52.0"
+   },
+   "context": {
+    "location": "Results, first sentence",
+    "text": "During the study period, a total of 296 cancer patients were admitted, with the majority of the sample being female 225 (76.0%)."
+   }
+  },
+  {
+   "id": "37859884-appetite-loss",
+   "cohort": "p374-ye-patients",
+   "kind": "observed-proportion",
+   "endpoint": "Loss of appetite",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "endpointDefinition": "Reported at interview; severity and time window are not stated.",
+   "groupBasis": "single-group",
+   "assessment": "Cross-sectional assessment in early 2022",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 129,
+     "denominator": 296
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Table 1, loss of appetite",
+    "text": "Yes | 129 | 43.6"
+   },
+   "context": {
+    "location": "Results, first sentence",
+    "text": "During the study period, a total of 296 cancer patients were admitted, with the majority of the sample being female 225 (76.0%)."
+   }
+  },
+  {
+   "id": "37859884-age",
+   "cohort": "p374-ye-patients",
+   "kind": "continuous-summary",
+   "endpoint": "Age at assessment",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "measure": "Mean age",
+   "measureUnit": "years",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "All patients",
+     "n": 296,
+     "summary": {
+      "statistic": "mean",
+      "value": 45.8,
+      "spread": {
+       "type": "sd",
+       "value": 14.5
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Results, sociodemographic characteristics",
+    "text": "The mean age of the patients was 45.8±14.5 years, with 151 (51%) falling within the age range of 41-60 years."
+   },
+   "context": {
+    "location": "Results, first sentence",
+    "text": "During the study period, a total of 296 cancer patients were admitted, with the majority of the sample being female 225 (76.0%)."
+   }
+  },
+  {
+   "id": "37859884-weight-loss-mean",
+   "cohort": "p374-ye-patients",
+   "kind": "continuous-summary",
+   "endpoint": "Weight loss percentage",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "measure": "Mean weight loss",
+   "measureUnit": "percent",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "All patients",
+     "n": 296,
+     "summary": {
+      "statistic": "mean",
+      "value": 11.7,
+      "spread": {
+       "type": "sd",
+       "value": 10.1
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Results, anthropometric variables",
+    "text": "The average weight loss percentage score in cancer patients was 11.7±10.1."
+   },
+   "context": {
+    "location": "Results, first sentence",
+    "text": "During the study period, a total of 296 cancer patients were admitted, with the majority of the sample being female 225 (76.0%)."
+   }
+  },
+  {
+   "id": "37859884-bmi-mean",
+   "cohort": "p374-ye-patients",
+   "kind": "continuous-summary",
+   "endpoint": "Body mass index",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "measure": "Mean body mass index",
+   "measureUnit": "kg/m2",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "All patients",
+     "n": 296,
+     "summary": {
+      "statistic": "mean",
+      "value": 24.4,
+      "spread": {
+       "type": "sd",
+       "value": 6.9
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Results, anthropometric variables",
+    "text": "The average BMI percentage score in cancer patients was 24.4±6.9."
+   },
+   "context": {
+    "location": "Results, first sentence",
+    "text": "During the study period, a total of 296 cancer patients were admitted, with the majority of the sample being female 225 (76.0%)."
+   },
+   "endpointDefinition": "The text calls this a percentage score; it is a body mass index."
+  },
+  {
+   "id": "37859884-muac-mean",
+   "cohort": "p374-ye-patients",
+   "kind": "continuous-summary",
+   "endpoint": "Mid-upper arm circumference",
+   "endpointType": "clinical",
+   "population": "296 adults with cancer assessed at the National Oncology Center, Sana'a, Yemen, in early 2022",
+   "measure": "Mean mid-upper arm circumference",
+   "measureUnit": "cm",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "All patients",
+     "n": 296,
+     "summary": {
+      "statistic": "mean",
+      "value": 26.1,
+      "spread": {
+       "type": "sd",
+       "value": 4.4
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584276/",
+    "location": "Results, anthropometric variables",
+    "text": "The average MUAC percentage score in cancer patients was 26.1±4.4, with no significant difference in the incidence of malnutrition between males 10 (14.1%) and females 35 (15.6%)."
+   },
+   "context": {
+    "location": "Results, first sentence",
+    "text": "During the study period, a total of 296 cancer patients were admitted, with the majority of the sample being female 225 (76.0%)."
+   },
+   "endpointDefinition": "The text calls this a percentage score; it is a circumference."
+  }
+ ]
+}

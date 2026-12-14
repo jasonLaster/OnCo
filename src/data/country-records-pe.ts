@@ -161,7 +161,10 @@ const papers: PaperInput[] = [
       "Achievements included the approval of the Childhood Cancer Law, better management of febrile neutropenia, and fewer events of clinical deterioration and deaths among children in hospital.",
     ],
     whatItMeans: "A child who abandons treatment is very unlikely to be cured, so halving the abandonment rate is a direct gain for children with cancer in Peru; the paper also documents the policy steps behind it.",
-    caveats: ["The authors come from INEN, the Ministry, the Pan American Health Organization, St. Jude Children's Research Hospital and other bodies taking part, so this is an account by participants; the before and after periods are not set out in the abstract."],
+    caveats: [
+      "The authors come from INEN, the Ministry, the Pan American Health Organization, St. Jude Children's Research Hospital and other bodies taking part, so this is an account by participants.",
+      "The abandonment figures are not measured by this study: the article attributes them to outside sources, gives no years, counts or definition, and prints the earlier rate as both 18.6% and 18%.",
+    ],
     institutions: ["ministry-of-health-peru", "inen-peru", "who"], cancers: ["all-leukemia"],
     links: [doi("10.26633/RPSP.2023.132", "Revista Panamericana de Salud Pública 2023"), pubmed("37750053")] }),
 ];

@@ -151,8 +151,8 @@ const papers = [
     authors: "Copson ER, Maishman TC, Tapper WJ, et al.", journal: "Lancet Oncol", year: 2018,
     doi: "10.1016/S1470-2045(17)30891-4", pmid: "29337092", paperType: "observational",
     tldr: "Young women with and without inherited BRCA variants had similar overall survival in this cohort.",
-    summary: "The prospective POSH study compared carriers with noncarriers after an invasive breast cancer diagnosis. It also followed a group with triple-negative disease.",
-    whatItMeans: "The study compared inherited risk groups. It cannot show which breast operation improves survival.",
+    summary: "POSH included 2,733 women diagnosed with invasive breast cancer by age 40 in the UK. Among the 558 with triple-negative disease, estimated survival at two years was 95% in carriers and 91% in noncarriers. The study found no clear difference at five or ten years.",
+    whatItMeans: "The researchers planned the triple-negative analysis. They later checked whether early bilateral mastectomy or another primary cancer could explain the findings. Comparing inherited risk groups cannot show which breast operation improves survival.",
   }),
   paper({
     id: "paper-brca-conservation-2022", name: "Breast-conserving therapy for breast cancer with BRCA mutations: a meta-analysis",

@@ -2,7 +2,7 @@ import type { EntityInput, PaperInput } from "@/lib/schema";
 
 /**
  * Cabo Verde: the papers behind /countries/cv/ (wave 14) that the corpus did not hold. Each DOI was resolved through
- * Europe PMC on 16 November 2026 and the figures are taken from the indexed abstracts. The ministry, the two central
+ * Europe PMC on 16 November 2026 and the Santiago registry figures were checked against the full paper. The ministry, the two central
  * hospitals and the national registry already exist in src/data/institutions/countries-2026-11-west-central-africa.ts,
  * and the Lisbon cancer institute (ipo-lisboa) in src/data/institutions/europe.ts; they are linked, not rewritten.
  *
@@ -18,10 +18,10 @@ const papers: PaperInput[] = [
   p({ id: "paper-silva-santiago-hospital-cancer-registry-ecancer-2019", name: "Cancer on Santiago island, Cape Verde: data from the Hospital Agostinho Neto cancer registry, 2017 to 2018",
     journal: "ecancermedicalscience", year: 2019, doi: "10.3332/ecancer.2019.995", pmid: "32010219", authors: "Silva ET, Spencer HB, Costa V, et al.", paperType: "observational",
     tldr: "The hospital cancer registry at Hospital Agostinho Neto in Praia described the cancers seen on Santiago island in 2017 and 2018. Prostate, breast, stomach, cervical and oesophageal cancer were the five commonest.",
-    summary: "A report of the cancer cases that occurred in 2017 and 2018 on Santiago island according to the cancer registry of Hospital Agostinho Neto, written when Cabo Verde had no national cancer data.",
+    summary: "The hospital registry reported 396 new cancers in Santiago Island residents in 2017 and 2018. The five leading sites together accounted for 56.1% of cases.",
     findings: ["The five most common cancers were prostate, breast, stomach, cervix and oesophagus, in that order of frequency.", "The authors state that there were no national data at the time."],
     whatItMeans: "The authors call for the conditions to set up a population-based cancer registry for Cabo Verde as quickly as possible; the Ministry of Health reported a national registry in 2023.",
-    caveats: ["A hospital registry for one island, over two years.", "The abstract gives the order of the cancers and no counts."],
+    caveats: ["The total in the text matches the tables when non-melanoma skin cancer is excluded. The tables also give counts that include it.", "The registry did not check death certificates or have records of cases treated abroad. The shares describe registered cancers and cannot measure the risk of cancer across the island."],
     cancers: ["prostate", "breast-cancer", "gastric", "cervical", "esophageal"], institutions: ["hospital-agostinho-neto", "cabo-verde-cancer-registry"], related: ["paper-borges-breast-cancer-cape-verde-partnership-jcogo-2026", "cancer-registries-surveillance"],
     links: [doi("10.3332/ecancer.2019.995", "DOI"), pubmed("32010219")] }),
 

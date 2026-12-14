@@ -494,11 +494,39 @@
     "levelPercent": 95
    },
    "source": {
-    "section": "abstract",
-    "text": "There was no significant difference in overall survival between BRCA-positive and BRCA-negative patients in multivariable analyses at any timepoint (at 2 years: 97·0% [95% CI 94·5-98·4] vs 96·6% [95·8-97·3]; at 5 years: 83·8% [79·3-87·5] vs 85·0% [83·5-86·4]; at 10 years: 73·4% [67·4-78·5] vs 70·1% [67·7-72·3]; hazard ratio [HR] 0·96 [95% CI 0·76-1·22]; p=0·76)."
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5805863/",
+    "location": "Results, overall survival",
+    "text": "There was no difference in overall survival between groups either before or after adjusting for known prognostic factors, including adjustments for ethnicity and body-mass index (BMI; univariable analysis negative vs positive HR 0·99 [95% CI 0·78–1·24], p=0·90; multivariable analysis HR 0·96 [0·76–1·22], p=0·76)."
    },
    "context": {
-    "text": "We did a prospective cohort study of female patients recruited from 127 hospitals in the UK aged 40 years or younger at first diagnosis (by histological confirmation) of invasive breast cancer."
+    "location": "Methods, Study design and participants; Results, deaths",
+    "text": "Patients were eligible if they were diagnosed with invasive breast cancer aged 40 years or younger.\nOf 678 deaths, 651 (96%) were due to breast cancer."
+   },
+   "analysis": "primary",
+   "analysisUnit": "patients",
+   "endpointDefinition": "From first histological diagnosis to death from any cause, censoring at last follow-up. The appendix designates BRCA-negative as the reference group.",
+   "hypothesisTest": {
+    "pValue": 0.76,
+    "relation": "equal"
+   },
+   "maturity": {
+    "eventsObserved": 678
+   },
+   "missingData": "The multivariable model used multiple imputation. Follow-up was at six and twelve months and annually thereafter.",
+   "model": {
+    "type": "other",
+    "name": "Multivariable survival analysis",
+    "covariates": [
+     "Age",
+     "Body mass index",
+     "Grade",
+     "Tumour size",
+     "HER2 status",
+     "Oestrogen receptor status",
+     "Ethnicity",
+     "Taxane chemotherapy"
+    ]
    }
   }
  ],

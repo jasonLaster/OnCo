@@ -1,0 +1,4145 @@
+{
+ "38477917": [
+  {
+   "id": "38477917-male",
+   "cohort": "p350-sy",
+   "endpoint": "Male sex at diagnosis",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpointType": "clinical",
+   "assessment": "At diagnosis",
+   "groups": [
+    {
+     "group": "Cohort",
+     "numerator": 4399,
+     "denominator": 5160
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Our inclusion criteria were met by 5160 patients with lung cancer; 4399 (85.3%) were males, with a mean (SD) age of 59.9 (10.5) years for men and 57.8 (12.1) for women (P < .001)."
+   }
+  },
+  {
+   "id": "38477917-age-sex",
+   "cohort": "p350-sy",
+   "endpoint": "Age at diagnosis by sex",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "continuous-summary",
+   "measure": "Age at diagnosis",
+   "measureUnit": "years",
+   "timepoint": "Diagnosis",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "groups": [
+    {
+     "group": "Men",
+     "summary": {
+      "statistic": "mean",
+      "value": 59.9,
+      "spread": {
+       "type": "sd",
+       "value": 10.5
+      }
+     }
+    },
+    {
+     "group": "Women",
+     "summary": {
+      "statistic": "mean",
+      "value": 57.8,
+      "spread": {
+       "type": "sd",
+       "value": 12.1
+      }
+     }
+    }
+   ],
+   "sourceConflict": {
+    "text": "The study included 5160 patients from all Syrian governorates (mean [SD] age, 59.6 [10.8] years; 4399 men [85.3%]).",
+    "location": "Abstract",
+    "note": "The abstract gives one mean age for the whole cohort. The Results give it by sex."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Our inclusion criteria were met by 5160 patients with lung cancer; 4399 (85.3%) were males, with a mean (SD) age of 59.9 (10.5) years for men and 57.8 (12.1) for women (P < .001)."
+   }
+  },
+  {
+   "id": "38477917-smoking",
+   "cohort": "p350-sy",
+   "endpoint": "Smoking by sex",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "reported-percentage",
+   "endpointType": "clinical",
+   "assessment": "At diagnosis",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "groups": [
+    {
+     "group": "Men",
+     "numerator": 3462,
+     "percent": 92.8
+    },
+    {
+     "group": "Women",
+     "numerator": 287,
+     "percent": 47.0
+    }
+   ],
+   "missingData": "The denominators behind the smoking percentages are not printed, and they are smaller than the number of men and women in the cohort.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "By gender, 3462 men (92.8%) and 287 women (47.0%), respectively, were smokers (P < .001);"
+   }
+  },
+  {
+   "id": "38477917-adenocarcinoma",
+   "cohort": "p350-sy",
+   "endpoint": "Adenocarcinoma histology",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "endpointType": "clinical",
+   "assessment": "At diagnosis",
+   "groups": [
+    {
+     "group": "Cohort",
+     "numerator": 1782,
+     "percent": 34.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "The 2 most common histological diagnoses were adenocarcinoma (1782 cases [34.5%]) and squamous cell carcinoma (1649 cases [32.0%])."
+   }
+  },
+  {
+   "id": "38477917-squamous",
+   "cohort": "p350-sy",
+   "endpoint": "Squamous cell carcinoma histology",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "endpointType": "clinical",
+   "assessment": "At diagnosis",
+   "groups": [
+    {
+     "group": "Cohort",
+     "numerator": 1649,
+     "percent": 32.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "The 2 most common histological diagnoses were adenocarcinoma (1782 cases [34.5%]) and squamous cell carcinoma (1649 cases [32.0%])."
+   }
+  },
+  {
+   "id": "38477917-stage-iv-yearly",
+   "cohort": "p350-sy",
+   "endpoint": "Stage IV at diagnosis, range across study years",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "endpointType": "clinical",
+   "assessment": "At diagnosis, each year 2011 to 2018",
+   "groups": [
+    {
+     "group": "Yearly range",
+     "percentRange": {
+      "lower": 60,
+      "upper": 80
+     }
+    }
+   ],
+   "sourceConflict": {
+    "text": "Regardless of their tempo-geographical regions, 60% to 80% of the yearly diagnoses presented with metastases.",
+    "location": "Abstract",
+    "note": "The abstract calls this range metastases. The Results call it stage IV, and report metastases in 63.6% overall. The Key Points say 80%."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Our study showed that 60% to 80% of the Syrian lung cancer cases in each year of the study period received their diagnosis with stage IV, without stage migration across the study years. In the meantime, less than 10% of our patients were diagnosed with stage I or II in all the studied years, without significant differences between the regions in terms of staging."
+   }
+  },
+  {
+   "id": "38477917-metastatic",
+   "cohort": "p350-sy",
+   "endpoint": "Metastases at diagnosis",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "endpointType": "clinical",
+   "assessment": "At diagnosis",
+   "groups": [
+    {
+     "group": "Cohort",
+     "numerator": 2558,
+     "percent": 63.6
+    }
+   ],
+   "missingData": "The denominator is not printed and is smaller than the whole cohort.",
+   "sourceConflict": {
+    "text": "This cohort study of 5160 Syrian patients found a 0.1% 5-year survival rate for patients with lung cancer diagnosed during the war, with 80% of patients presenting with metastases.",
+    "location": "Key Points",
+    "note": "The Key Points give 80% with metastases. The Results give 63.6%."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Metastases were discovered in 2558 patients (63.6%) at diagnosis, and the most common metastases were to bones (398 [39%]) and liver (220 [21%])"
+   }
+  },
+  {
+   "id": "38477917-metastasis-bone",
+   "cohort": "p350-sy",
+   "endpoint": "Bone metastasis at diagnosis",
+   "population": "Patients in the Syrian lung cancer cohort with metastases; the denominator for the site percentage is not printed",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "endpointType": "clinical",
+   "assessment": "At diagnosis",
+   "groups": [
+    {
+     "group": "Patients with metastases",
+     "numerator": 398,
+     "percent": 39
+    }
+   ],
+   "missingData": "The printed count and percentage do not fit the total with metastases, so the site was recorded for only part of that group or the denominator differs.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Metastases were discovered in 2558 patients (63.6%) at diagnosis, and the most common metastases were to bones (398 [39%]) and liver (220 [21%])"
+   }
+  },
+  {
+   "id": "38477917-metastasis-liver",
+   "cohort": "p350-sy",
+   "endpoint": "Liver metastasis at diagnosis",
+   "population": "Patients in the Syrian lung cancer cohort with metastases; the denominator for the site percentage is not printed",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "endpointType": "clinical",
+   "assessment": "At diagnosis",
+   "groups": [
+    {
+     "group": "Patients with metastases",
+     "numerator": 220,
+     "percent": 21
+    }
+   ],
+   "missingData": "The printed count and percentage do not fit the total with metastases, so the site was recorded for only part of that group or the denominator differs.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Metastases were discovered in 2558 patients (63.6%) at diagnosis, and the most common metastases were to bones (398 [39%]) and liver (220 [21%])"
+   }
+  },
+  {
+   "id": "38477917-followup-available",
+   "cohort": "p350-sy",
+   "endpoint": "Follow-up report available",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpointType": "clinical",
+   "assessment": "Any follow-up",
+   "groups": [
+    {
+     "group": "Cohort",
+     "numerator": 4192,
+     "denominator": 5160
+    }
+   ],
+   "context": {
+    "location": "Results",
+    "text": "Our inclusion criteria were met by 5160 patients with lung cancer; 4399 (85.3%) were males, with a mean (SD) age of 59.9 (10.5) years for men and 57.8 (12.1) for women (P < .001)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Follow-up reports were available for 4192 patients, which represented 81.2% of our complete sample. A total of 508 cases were lost to follow-up during the first course of therapy, and this number steadily grew during the first year of follow-up to reach 954 patients."
+   }
+  },
+  {
+   "id": "38477917-lost-first-course",
+   "cohort": "p350-sy",
+   "endpoint": "Lost to follow-up, during the first course of therapy",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, with a follow-up report",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "endpointType": "clinical",
+   "measure": "Patients lost to follow-up",
+   "measureUnit": "patients",
+   "timepoint": "During the first course of therapy",
+   "groups": [
+    {
+     "group": "Cohort",
+     "summary": {
+      "statistic": "observed",
+      "value": 508
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Follow-up reports were available for 4192 patients, which represented 81.2% of our complete sample. A total of 508 cases were lost to follow-up during the first course of therapy, and this number steadily grew during the first year of follow-up to reach 954 patients."
+   }
+  },
+  {
+   "id": "38477917-lost-first-year",
+   "cohort": "p350-sy",
+   "endpoint": "Lost to follow-up, during the first year after diagnosis",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, with a follow-up report",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "endpointType": "clinical",
+   "measure": "Patients lost to follow-up",
+   "measureUnit": "patients",
+   "timepoint": "During the first year after diagnosis",
+   "groups": [
+    {
+     "group": "Cohort",
+     "summary": {
+      "statistic": "observed",
+      "value": 954
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Follow-up reports were available for 4192 patients, which represented 81.2% of our complete sample. A total of 508 cases were lost to follow-up during the first course of therapy, and this number steadily grew during the first year of follow-up to reach 954 patients."
+   }
+  },
+  {
+   "id": "38477917-alive-first-course",
+   "cohort": "p350-sy",
+   "endpoint": "Alive during therapy among patients attending",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "endpointType": "clinical",
+   "assessment": "During the first course of therapy",
+   "groups": [
+    {
+     "group": "Patients attending",
+     "numerator": 2348,
+     "percent": 63.7
+    }
+   ],
+   "timeOrigin": "diagnosis",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "The survival rate during therapy was 2348 patients (63.7%), which dropped to 423 patients (13.1%) at 1 year and 2 patients (0.1%) at 5 years, without significant differences among the 3 most common histological types (ie, adenocarcinoma, squamous cell carcinoma, and small cell lung cancer)."
+   }
+  },
+  {
+   "id": "38477917-alive-1y",
+   "cohort": "p350-sy",
+   "endpoint": "Alive at 1 year among patients with follow-up results",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpointType": "clinical",
+   "assessment": "At 1-year follow-up",
+   "groups": [
+    {
+     "group": "Patients with follow-up results",
+     "numerator": 423,
+     "denominator": 3238
+    }
+   ],
+   "timeOrigin": "diagnosis",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Abstract",
+    "text": "The 1-year and 5-year survival rates were 13.1% (423 of 3238 patients with follow-up results) and 0.1% (2 of 1853 patients), respectively."
+   }
+  },
+  {
+   "id": "38477917-alive-5y",
+   "cohort": "p350-sy",
+   "endpoint": "Alive at 5 years among patients with follow-up results",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpointType": "clinical",
+   "assessment": "At 5-year follow-up",
+   "groups": [
+    {
+     "group": "Patients with follow-up results",
+     "numerator": 2,
+     "denominator": 1853
+    }
+   ],
+   "timeOrigin": "diagnosis",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Abstract",
+    "text": "The 1-year and 5-year survival rates were 13.1% (423 of 3238 patients with follow-up results) and 0.1% (2 of 1853 patients), respectively."
+   }
+  },
+  {
+   "id": "38477917-survival-by-histology",
+   "cohort": "p350-sy",
+   "endpoint": "Survival compared across the three commonest histological types",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "stated-comparison",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Adenocarcinoma"
+    },
+    {
+     "group": "Squamous cell carcinoma"
+    },
+    {
+     "group": "Small cell lung cancer"
+    }
+   ],
+   "direction": "No significant differences in survival across the three types",
+   "numbersIn": "The text prints no estimates",
+   "statedSignificance": "not-significant",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "which dropped to 423 patients (13.1%) at 1 year and 2 patients (0.1%) at 5 years, without significant differences among the 3 most common histological types (ie, adenocarcinoma, squamous cell carcinoma, and small cell lung cancer)."
+   }
+  },
+  {
+   "id": "38477917-or-2012",
+   "cohort": "p350-sy",
+   "endpoint": "Odds of being alive at one year, diagnosis in 2012",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Diagnosed in 2012",
+   "referenceGroup": "Diagnosed in all other years",
+   "estimate": 0.17,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.11,
+    "upper": 0.26
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "diagnosis",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Patients diagnosed during 2012 had significantly poorer survival in comparison with cases diagnosed in all the other years (1-year survival: OR, 0.17; 95% CI, 0.11-0.26; P < .001)."
+   }
+  },
+  {
+   "id": "38477917-or-north-east",
+   "cohort": "p350-sy",
+   "endpoint": "Odds of being alive at one year, northern and eastern Syria",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Northern and eastern Syria",
+   "referenceGroup": "Rest of the country",
+   "estimate": 0.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.63,
+    "upper": 0.98
+   },
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "relation": "less-than"
+   },
+   "timeOrigin": "diagnosis",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "analysis": "exploratory",
+   "sourceConflict": {
+    "text": "An α value of 0.001 was used to determine the level of statistical significance.",
+    "location": "Statistical Analysis",
+    "note": "The Results call this difference significant, but its bound is above the significance level the Methods set."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Similarly, the survival rates differed significantly between geographic regions with the poorest outcomes for northern and eastern Syria (1-year survival vs rest of country: OR, 0.79; 95% CI, 0.63-0.98; P < .03)."
+   }
+  },
+  {
+   "id": "38477917-or-conflict-first-course",
+   "cohort": "p350-sy",
+   "endpoint": "Odds of being alive during the first course of therapy, conflict regions",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Conflict regions",
+   "referenceGroup": "Safe regions",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 0.6
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "diagnosis",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Compared with safe regions, the OR of survival when presenting from conflict regions was 0.52 (95% CI, 0.46-0.60; P < .001) during the first course of therapy and remained between 0.51 (95% CI, 0.44-0.59) and 0.61 (95% CI, 0.49-0.74) for the following follow-ups up to 2 years from diagnosis (Figure 4)."
+   }
+  },
+  {
+   "id": "38477917-or-conflict-later-low",
+   "cohort": "p350-sy",
+   "endpoint": "Lowest later follow-up odds of being alive up to two years, conflict regions",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Conflict regions",
+   "referenceGroup": "Safe regions",
+   "estimate": 0.51,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 0.59
+   },
+   "timeOrigin": "diagnosis",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Compared with safe regions, the OR of survival when presenting from conflict regions was 0.52 (95% CI, 0.46-0.60; P < .001) during the first course of therapy and remained between 0.51 (95% CI, 0.44-0.59) and 0.61 (95% CI, 0.49-0.74) for the following follow-ups up to 2 years from diagnosis (Figure 4)."
+   }
+  },
+  {
+   "id": "38477917-or-conflict-later-high",
+   "cohort": "p350-sy",
+   "endpoint": "Highest later follow-up odds of being alive up to two years, conflict regions",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Conflict regions",
+   "referenceGroup": "Safe regions",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 0.74
+   },
+   "timeOrigin": "diagnosis",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Compared with safe regions, the OR of survival when presenting from conflict regions was 0.52 (95% CI, 0.46-0.60; P < .001) during the first course of therapy and remained between 0.51 (95% CI, 0.44-0.59) and 0.61 (95% CI, 0.49-0.74) for the following follow-ups up to 2 years from diagnosis (Figure 4)."
+   }
+  },
+  {
+   "id": "38477917-or-metastatic",
+   "cohort": "p350-sy",
+   "endpoint": "Odds of being alive at one year, metastatic disease",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Metastatic",
+   "referenceGroup": "Not metastatic",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 0.72
+   },
+   "timeOrigin": "diagnosis",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Similarly, survival was compromised in patients with metastatic lung cancer (1-year survival: OR, 0.58; 95% CI, 0.46-0.72) or advanced age of 50 years and older (1-year survival: OR, 0.65; 95% CI, 0.51-0.84), with no perceptible impact from gender or smoking status (Figure 5)."
+   }
+  },
+  {
+   "id": "38477917-or-age-50",
+   "cohort": "p350-sy",
+   "endpoint": "Odds of being alive at one year, age fifty years or older",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Age 50 years and older",
+   "referenceGroup": "Younger than 50",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 0.84
+   },
+   "timeOrigin": "diagnosis",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Similarly, survival was compromised in patients with metastatic lung cancer (1-year survival: OR, 0.58; 95% CI, 0.46-0.72) or advanced age of 50 years and older (1-year survival: OR, 0.65; 95% CI, 0.51-0.84), with no perceptible impact from gender or smoking status (Figure 5)."
+   }
+  },
+  {
+   "id": "38477917-sex-smoking-survival",
+   "cohort": "p350-sy",
+   "endpoint": "Survival by sex and smoking status",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "stated-comparison",
+   "endpointType": "clinical",
+   "groups": [
+    {
+     "group": "Sex groups"
+    },
+    {
+     "group": "Smoking status groups"
+    }
+   ],
+   "direction": "No perceptible impact of sex or smoking status on survival",
+   "numbersIn": "Figure 5",
+   "statedSignificance": "not-significant",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "Similarly, survival was compromised in patients with metastatic lung cancer (1-year survival: OR, 0.58; 95% CI, 0.46-0.72) or advanced age of 50 years and older (1-year survival: OR, 0.65; 95% CI, 0.51-0.84), with no perceptible impact from gender or smoking status (Figure 5)."
+   }
+  },
+  {
+   "id": "38477917-nagelkerke",
+   "cohort": "p350-sy",
+   "endpoint": "Nagelkerke R squared of one-year survival models",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "endpointType": "clinical",
+   "measure": "Nagelkerke R squared",
+   "measureUnit": "percent",
+   "timepoint": "One year",
+   "groups": [
+    {
+     "group": "Stage and age",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 3.9
+     }
+    },
+    {
+     "group": "Stage, age and region by diagnosis year",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 12.2
+     }
+    }
+   ],
+   "analysis": "exploratory",
+   "sourceConflict": {
+    "text": "War-related health care inaccessibility explained a greater percentage of the variability in survival (Nagelkerke R2 = 7.5%; P < .001) than both patients’ age and the stage of the disease combined (Nagelkerke R2 = 3.9%; P < .001).",
+    "location": "Abstract",
+    "note": "The abstract gives 7.5% for war-related inaccessibility. The Results give 12.2% for the model that adds it to stage and age."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "Results",
+    "text": "The first block of independent variables included disease stage and age at diagnosis producing a significant model but with low performance (Nagelkerke R2 = 3.9%; P < .001) (eTable 1 in Supplement 1). Adding the interaction variable between the geographic region and the diagnosis year as a secondary block to the regression improved the performance of the model significantly (Nagelkerke R2 = 12.2%; P < .001), indicating that the war-related health care inaccessibility explained more of the variability in survival than both the staging and age combined (eTable 2 in Supplement 1)."
+   }
+  },
+  {
+   "id": "38477917-e1-stage-ii",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, stage II against stage I, eTable 1",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Stage II",
+   "referenceGroup": "Stage I",
+   "estimate": 0.405,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.161,
+    "upper": 1.019
+   },
+   "hypothesisTest": {
+    "pValue": 0.055,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 1, jamanetwopen-e242091-s001.pdf, page 2",
+    "text": "II -.904 .055 .405 .161 1.019"
+   }
+  },
+  {
+   "id": "38477917-e1-stage-iiia",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, stage IIIa against stage I, eTable 1",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Stage IIIa",
+   "referenceGroup": "Stage I",
+   "estimate": 0.411,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.18,
+    "upper": 0.939
+   },
+   "hypothesisTest": {
+    "pValue": 0.035,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 1, jamanetwopen-e242091-s001.pdf, page 2",
+    "text": "IIIa -.890 .035 .411 .180 .939"
+   }
+  },
+  {
+   "id": "38477917-e1-stage-iiib",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, stage IIIb against stage I, eTable 1",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Stage IIIb",
+   "referenceGroup": "Stage I",
+   "estimate": 0.23,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.099,
+    "upper": 0.535
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 1, jamanetwopen-e242091-s001.pdf, page 2",
+    "text": "IIIb -1.470 <.001 .230 .099 .535"
+   }
+  },
+  {
+   "id": "38477917-e1-stage-iv",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, stage IV against stage I, eTable 1",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Stage IV",
+   "referenceGroup": "Stage I",
+   "estimate": 0.182,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.082,
+    "upper": 0.404
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 1, jamanetwopen-e242091-s001.pdf, page 2",
+    "text": "IV -1.706 <.001 .182 .082 .404"
+   }
+  },
+  {
+   "id": "38477917-e1-age-50-59",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, age 50-59 against under 50, eTable 1",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Age 50-59",
+   "referenceGroup": "Age under 50",
+   "estimate": 0.718,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.517,
+    "upper": 0.997
+   },
+   "hypothesisTest": {
+    "pValue": 0.048,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 1, jamanetwopen-e242091-s001.pdf, page 2",
+    "text": "50-59 -.331 .048 .718 .517 .997"
+   }
+  },
+  {
+   "id": "38477917-e1-age-60-69",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, age 60-69 against under 50, eTable 1",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Age 60-69",
+   "referenceGroup": "Age under 50",
+   "estimate": 0.627,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.452,
+    "upper": 0.87
+   },
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 1, jamanetwopen-e242091-s001.pdf, page 2",
+    "text": "60-69 -.467 .005 .627 .452 .870"
+   }
+  },
+  {
+   "id": "38477917-e1-age-over-70",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, age >70 against under 50, eTable 1",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Age >70",
+   "referenceGroup": "Age under 50",
+   "estimate": 0.546,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.363,
+    "upper": 0.82
+   },
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 1, jamanetwopen-e242091-s001.pdf, page 2",
+    "text": ">70 -.605 .004 .546 .363 .820"
+   }
+  },
+  {
+   "id": "38477917-e2-stage-ii",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, stage II against stage I, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Stage II",
+   "referenceGroup": "Stage I",
+   "estimate": 0.352,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.13,
+    "upper": 0.954
+   },
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "II -1.044 .040 .352 .130 .954"
+   }
+  },
+  {
+   "id": "38477917-e2-stage-iiia",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, stage IIIa against stage I, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Stage IIIa",
+   "referenceGroup": "Stage I",
+   "estimate": 0.316,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.128,
+    "upper": 0.779
+   },
+   "hypothesisTest": {
+    "pValue": 0.012,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "IIIa -1.152 .012 .316 .128 .779"
+   }
+  },
+  {
+   "id": "38477917-e2-stage-iiib",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, stage IIIb against stage I, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Stage IIIb",
+   "referenceGroup": "Stage I",
+   "estimate": 0.168,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.067,
+    "upper": 0.424
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "IIIb -1.782 <.001 .168 .067 .424"
+   }
+  },
+  {
+   "id": "38477917-e2-stage-iv",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, stage IV against stage I, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Stage IV",
+   "referenceGroup": "Stage I",
+   "estimate": 0.132,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.055,
+    "upper": 0.317
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "IV -2.023 <.001 .132 .055 .317"
+   }
+  },
+  {
+   "id": "38477917-e2-age-50-59",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, age 50-59 against under 50, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Age 50-59",
+   "referenceGroup": "Age under 50",
+   "estimate": 0.673,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.479,
+    "upper": 0.946
+   },
+   "hypothesisTest": {
+    "pValue": 0.023,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "50-59 -.396 .023 .673 .479 .946"
+   }
+  },
+  {
+   "id": "38477917-e2-age-60-69",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, age 60-69 against under 50, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Age 60-69",
+   "referenceGroup": "Age under 50",
+   "estimate": 0.591,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.42,
+    "upper": 0.833
+   },
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "60-69 -.525 .003 .591 .420 .833"
+   }
+  },
+  {
+   "id": "38477917-e2-age-over-70",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, age >70 against under 50, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Age >70",
+   "referenceGroup": "Age under 50",
+   "estimate": 0.511,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.336,
+    "upper": 0.779
+   },
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": ">70 -.671 .002 .511 .336 .779"
+   }
+  },
+  {
+   "id": "38477917-e2-eastern-2012",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, eastern region in 2012, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Eastern region, 2012",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.207,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.075,
+    "upper": 0.576
+   },
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Eastern by 2012 -1.573 .003 .207 .075 .576"
+   }
+  },
+  {
+   "id": "38477917-e2-eastern-2013",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, eastern region in 2013, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Eastern region, 2013",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 2.416,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.413,
+    "upper": 4.133
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Eastern by 2013 .882 .001 2.416 1.413 4.133"
+   }
+  },
+  {
+   "id": "38477917-e2-eastern-2014",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, eastern region in 2014, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Eastern region, 2014",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.789,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.365,
+    "upper": 1.708
+   },
+   "hypothesisTest": {
+    "pValue": 0.548,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Eastern by 2014 -.237 .548 .789 .365 1.708"
+   }
+  },
+  {
+   "id": "38477917-e2-eastern-2015",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, eastern region in 2015, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Eastern region, 2015",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.548,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.244,
+    "upper": 1.231
+   },
+   "hypothesisTest": {
+    "pValue": 0.145,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Eastern by 2015 -.602 .145 .548 .244 1.231"
+   }
+  },
+  {
+   "id": "38477917-e2-eastern-2016",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, eastern region in 2016, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Eastern region, 2016",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.196,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.047,
+    "upper": 0.822
+   },
+   "hypothesisTest": {
+    "pValue": 0.026,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Eastern by 2016 -1.632 .026 .196 .047 .822"
+   }
+  },
+  {
+   "id": "38477917-e2-eastern-2017",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, eastern region in 2017, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Eastern region, 2017",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 1.062,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.485,
+    "upper": 2.323
+   },
+   "hypothesisTest": {
+    "pValue": 0.88,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Eastern by 2017 .060 .880 1.062 .485 2.323"
+   }
+  },
+  {
+   "id": "38477917-e2-northern-2013",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, northern region in 2013, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Northern region, 2013",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 1.48,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.75,
+    "upper": 2.921
+   },
+   "hypothesisTest": {
+    "pValue": 0.259,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Northern by 2013 .392 .259 1.480 .750 2.921"
+   }
+  },
+  {
+   "id": "38477917-e2-northern-2014",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, northern region in 2014, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Northern region, 2014",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.941,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.446,
+    "upper": 1.985
+   },
+   "hypothesisTest": {
+    "pValue": 0.873,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Northern by 2014 -.061 .873 .941 .446 1.985"
+   }
+  },
+  {
+   "id": "38477917-e2-northern-2015",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, northern region in 2015, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Northern region, 2015",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.257,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.078,
+    "upper": 0.846
+   },
+   "hypothesisTest": {
+    "pValue": 0.025,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Northern by 2015 -1.360 .025 .257 .078 .846"
+   }
+  },
+  {
+   "id": "38477917-e2-northern-2016",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, northern region in 2016, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Northern region, 2016",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.382,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.116,
+    "upper": 1.262
+   },
+   "hypothesisTest": {
+    "pValue": 0.115,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Northern by 2016 -.962 .115 .382 .116 1.262"
+   }
+  },
+  {
+   "id": "38477917-e2-northern-2017",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, northern region in 2017, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Northern region, 2017",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 2.935,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.468,
+    "upper": 5.868
+   },
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Northern by 2017 1.077 .002 2.935 1.468 5.868"
+   }
+  },
+  {
+   "id": "38477917-e2-northern-2018",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, northern region in 2018, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Northern region, 2018",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.536,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.065,
+    "upper": 4.418
+   },
+   "hypothesisTest": {
+    "pValue": 0.563,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Northern by 2018 -.623 .563 .536 .065 4.418"
+   }
+  },
+  {
+   "id": "38477917-e2-southern-2012",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, southern region in 2012, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Southern region, 2012",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.334,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.1,
+    "upper": 1.118
+   },
+   "hypothesisTest": {
+    "pValue": 0.075,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Southern by 2012 -1.097 .075 .334 .100 1.118"
+   }
+  },
+  {
+   "id": "38477917-e2-southern-2013",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, southern region in 2013, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Southern region, 2013",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.628,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.239,
+    "upper": 1.653
+   },
+   "hypothesisTest": {
+    "pValue": 0.346,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Southern by 2013 -.465 .346 .628 .239 1.653"
+   }
+  },
+  {
+   "id": "38477917-e2-southern-2014",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, southern region in 2014, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Southern region, 2014",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 1.428,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.719,
+    "upper": 2.835
+   },
+   "hypothesisTest": {
+    "pValue": 0.309,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Southern by 2014 .356 .309 1.428 .719 2.835"
+   }
+  },
+  {
+   "id": "38477917-e2-southern-2015",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, southern region in 2015, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Southern region, 2015",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.452,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.174,
+    "upper": 1.177
+   },
+   "hypothesisTest": {
+    "pValue": 0.104,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Southern by 2015 -.794 .104 .452 .174 1.177"
+   }
+  },
+  {
+   "id": "38477917-e2-southern-2016",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, southern region in 2016, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Southern region, 2016",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.926,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.349,
+    "upper": 2.461
+   },
+   "hypothesisTest": {
+    "pValue": 0.878,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Southern by 2016 -.077 .878 .926 .349 2.461"
+   }
+  },
+  {
+   "id": "38477917-e2-southern-2017",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, southern region in 2017, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Southern region, 2017",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 1.04,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.391,
+    "upper": 2.768
+   },
+   "hypothesisTest": {
+    "pValue": 0.937,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Southern by 2017 .039 .937 1.040 .391 2.768"
+   }
+  },
+  {
+   "id": "38477917-e2-southern-2018",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, southern region in 2018, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Southern region, 2018",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.843,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.103,
+    "upper": 6.863
+   },
+   "hypothesisTest": {
+    "pValue": 0.873,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Southern by 2018 -.171 .873 .843 .103 6.863"
+   }
+  },
+  {
+   "id": "38477917-e2-western-2012",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, western region in 2012, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Western region, 2012",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.124,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.038,
+    "upper": 0.399
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Western by 2012 -2.088 <.001 .124 .038 .399"
+   }
+  },
+  {
+   "id": "38477917-e2-western-2013",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, western region in 2013, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Western region, 2013",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.938,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.428,
+    "upper": 2.053
+   },
+   "hypothesisTest": {
+    "pValue": 0.872,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Western by 2013 -.064 .872 .938 .428 2.053"
+   }
+  },
+  {
+   "id": "38477917-e2-western-2014",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, western region in 2014, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Western region, 2014",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.592,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.249,
+    "upper": 1.407
+   },
+   "hypothesisTest": {
+    "pValue": 0.235,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Western by 2014 -.524 .235 .592 .249 1.407"
+   }
+  },
+  {
+   "id": "38477917-e2-western-2015",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, western region in 2015, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Western region, 2015",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.482,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.21,
+    "upper": 1.107
+   },
+   "hypothesisTest": {
+    "pValue": 0.085,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Western by 2015 -.730 .085 .482 .210 1.107"
+   }
+  },
+  {
+   "id": "38477917-e2-western-2016",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, western region in 2016, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Western region, 2016",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.314,
+    "upper": 1.476
+   },
+   "hypothesisTest": {
+    "pValue": 0.329,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Western by 2016 -.385 .329 .680 .314 1.476"
+   }
+  },
+  {
+   "id": "38477917-e2-western-2017",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, western region in 2017, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Western region, 2017",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 1.81,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.027,
+    "upper": 3.191
+   },
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Western by 2017 .594 .040 1.810 1.027 3.191"
+   }
+  },
+  {
+   "id": "38477917-e2-western-2018",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, western region in 2018, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression; the number analysed is not printed",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpointType": "clinical",
+   "group": "Western region, 2018",
+   "referenceGroup": "Central region, 2011",
+   "estimate": 1.138,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.32,
+    "upper": 4.042
+   },
+   "hypothesisTest": {
+    "pValue": 0.842,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
+   },
+   "timeOrigin": "diagnosis",
+   "analysis": "exploratory",
+   "missingData": "Survival was calculated only among patients who attended the hospital at each follow-up. It is not a time-to-event estimate, and many patients were lost.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Western by 2018 .129 .842 1.138 .320 4.042"
+   }
+  },
+  {
+   "id": "38477917-e2-eastern-2018",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, eastern region in 2018, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression",
+   "groupBasis": "measured-characteristic",
+   "kind": "comparison-test",
+   "endpointType": "clinical",
+   "groups": [
+    "Eastern region, 2018",
+    "Central region, 2011"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.998,
+    "relation": "equal"
+   },
+   "timeOrigin": "diagnosis",
+   "missingData": "The table prints an odds ratio of .000 with no interval, so the size of this term could not be estimated.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Eastern by 2018 -19.641 .998 .000 - -"
+   }
+  },
+  {
+   "id": "38477917-e2-northern-2012",
+   "cohort": "p350-sy",
+   "endpoint": "One-year survival odds, northern region in 2012, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018, one-year survival regression",
+   "groupBasis": "measured-characteristic",
+   "kind": "comparison-test",
+   "endpointType": "clinical",
+   "groups": [
+    "Northern region, 2012",
+    "Central region, 2011"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.997,
+    "relation": "equal"
+   },
+   "timeOrigin": "diagnosis",
+   "missingData": "The table prints an odds ratio of .000 with no interval, so the size of this term could not be estimated.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Northern by 2012 -19.388 .997 .000 - -"
+   }
+  },
+  {
+   "id": "38477917-e1-omnibus-disease",
+   "cohort": "p350-sy",
+   "endpoint": "Disease stage term in the one-year survival regression, eTable 1",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "comparison-test",
+   "endpointType": "clinical",
+   "groups": [
+    "Disease stage levels",
+    "Reference level"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 1, jamanetwopen-e242091-s001.pdf, page 2",
+    "text": "Stage <.001"
+   }
+  },
+  {
+   "id": "38477917-e1-omnibus-age",
+   "cohort": "p350-sy",
+   "endpoint": "Age group term in the one-year survival regression, eTable 1",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "comparison-test",
+   "endpointType": "clinical",
+   "groups": [
+    "Age group levels",
+    "Reference level"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.012,
+    "relation": "equal"
+   },
+   "timeOrigin": "diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 1, jamanetwopen-e242091-s001.pdf, page 2",
+    "text": "Age groups .012"
+   }
+  },
+  {
+   "id": "38477917-e2-omnibus-region",
+   "cohort": "p350-sy",
+   "endpoint": "Region by diagnosis year term in the one-year survival regression, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "comparison-test",
+   "endpointType": "clinical",
+   "groups": [
+    "Region by diagnosis year levels",
+    "Reference level"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Region*Diagnosis year <.001"
+   }
+  },
+  {
+   "id": "38477917-e2-omnibus-disease",
+   "cohort": "p350-sy",
+   "endpoint": "Disease stage term in the one-year survival regression, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "comparison-test",
+   "endpointType": "clinical",
+   "groups": [
+    "Disease stage levels",
+    "Reference level"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Stage <.001"
+   }
+  },
+  {
+   "id": "38477917-e2-omnibus-age",
+   "cohort": "p350-sy",
+   "endpoint": "Age group term in the one-year survival regression, eTable 2",
+   "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
+   "groupBasis": "measured-characteristic",
+   "kind": "comparison-test",
+   "endpointType": "clinical",
+   "groups": [
+    "Age group levels",
+    "Reference level"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.006,
+    "relation": "equal"
+   },
+   "timeOrigin": "diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
+    "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
+    "text": "Age groups .006"
+   }
+  }
+ ],
+ "38504017": [
+  {
+   "id": "38504017-zs-nsclc",
+   "cohort": "p350-conch-nsclc",
+   "endpoint": "Zero-shot non-small-cell lung cancer subtyping",
+   "population": "Test slides from The Cancer Genome Atlas, non-small-cell lung cancer",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Balanced accuracy",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 90.7
+     },
+     "n": 150
+    }
+   ],
+   "sourceConflict": {
+    "text": "The zero-shot test set was a sampled subset of the full TCGA RCC dataset consisting of 150 WSIs (75 for each class).",
+    "location": "Methods, downstream evaluation datasets, under the lung and breast datasets",
+    "note": "The breast and lung paragraphs name the kidney dataset for their test sets, which appears to be a copying error."
+   },
+   "context": {
+    "location": "Fig. 2 legend",
+    "text": "Zero-shot performance on downstream subtyping (TCGA BRCA, n = 150; TCGA RCC, n = 225; TCGA NSCLC, n = 150; DHMC LUAD, n = 143; CRC100k, n = 7, 180; WSSS4LUAD, n = 4, 693"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "For instance, for NSCLC subtyping and RCC subtyping, CONCH achieved a zero-shot accuracy of 90.7% and 90.2%, respectively, and it outperformed the next-best-performing model, PLIP, by 12.0% and 9.8% on each task with P < 0.01 according to a two-sided paired permutation test"
+   }
+  },
+  {
+   "id": "38504017-zs-nsclc-vs-plip",
+   "cohort": "p350-conch-nsclc",
+   "endpoint": "Zero-shot NSCLC subtyping, CONCH against PLIP",
+   "population": "Test slides from The Cancer Genome Atlas, non-small-cell lung cancer",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP"
+   ],
+   "direction": "CONCH higher than PLIP by 12.0 percentage points",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "For instance, for NSCLC subtyping and RCC subtyping, CONCH achieved a zero-shot accuracy of 90.7% and 90.2%, respectively, and it outperformed the next-best-performing model, PLIP, by 12.0% and 9.8% on each task with P < 0.01 according to a two-sided paired permutation test"
+   }
+  },
+  {
+   "id": "38504017-zs-rcc",
+   "cohort": "p350-conch-rcc",
+   "endpoint": "Zero-shot renal cell carcinoma subtyping",
+   "population": "Test slides from The Cancer Genome Atlas, renal cell carcinoma",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Balanced accuracy",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 90.2
+     },
+     "n": 225
+    }
+   ],
+   "context": {
+    "location": "Fig. 2 legend",
+    "text": "Zero-shot performance on downstream subtyping (TCGA BRCA, n = 150; TCGA RCC, n = 225; TCGA NSCLC, n = 150; DHMC LUAD, n = 143; CRC100k, n = 7, 180; WSSS4LUAD, n = 4, 693"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "For instance, for NSCLC subtyping and RCC subtyping, CONCH achieved a zero-shot accuracy of 90.7% and 90.2%, respectively, and it outperformed the next-best-performing model, PLIP, by 12.0% and 9.8% on each task with P < 0.01 according to a two-sided paired permutation test"
+   }
+  },
+  {
+   "id": "38504017-zs-rcc-vs-plip",
+   "cohort": "p350-conch-rcc",
+   "endpoint": "Zero-shot RCC subtyping, CONCH against PLIP",
+   "population": "Test slides from The Cancer Genome Atlas, renal cell carcinoma",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP"
+   ],
+   "direction": "CONCH higher than PLIP by 9.8 percentage points",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "For instance, for NSCLC subtyping and RCC subtyping, CONCH achieved a zero-shot accuracy of 90.7% and 90.2%, respectively, and it outperformed the next-best-performing model, PLIP, by 12.0% and 9.8% on each task with P < 0.01 according to a two-sided paired permutation test"
+   }
+  },
+  {
+   "id": "38504017-zs-brca",
+   "cohort": "p350-conch-brca",
+   "endpoint": "Zero-shot breast cancer subtyping",
+   "population": "Test slides from The Cancer Genome Atlas, invasive breast carcinoma",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "measure": "Balanced accuracy",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 91.3
+     },
+     "n": 150
+    },
+    {
+     "group": "PLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 50.7
+     },
+     "n": 150
+    },
+    {
+     "group": "BiomedCLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 55.3
+     },
+     "n": 150
+    }
+   ],
+   "sourceConflict": {
+    "text": "The zero-shot test set was a sampled subset of the full TCGA RCC dataset consisting of 150 WSIs (75 for each class).",
+    "location": "Methods, downstream evaluation datasets, under the lung and breast datasets",
+    "note": "The breast and lung paragraphs name the kidney dataset for their test sets, which appears to be a copying error."
+   },
+   "context": {
+    "location": "Fig. 2 legend",
+    "text": "Zero-shot performance on downstream subtyping (TCGA BRCA, n = 150; TCGA RCC, n = 225; TCGA NSCLC, n = 150; DHMC LUAD, n = 143; CRC100k, n = 7, 180; WSSS4LUAD, n = 4, 693"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "On the more difficult BRCA subtyping task, CONCH achieved a zero-shot accuracy of 91.3%, while other models performed at near-random chance, with accuracies ranging from 50.7% (PLIP) to 55.3% (BiomedCLIP), nearly 35% (P < 0.01) lower than CONCH."
+   }
+  },
+  {
+   "id": "38504017-zs-brca-test",
+   "cohort": "p350-conch-brca",
+   "endpoint": "Zero-shot breast cancer subtyping, CONCH against other models",
+   "population": "Test slides from The Cancer Genome Atlas, invasive breast carcinoma",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "Other visual-language models"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "On the more difficult BRCA subtyping task, CONCH achieved a zero-shot accuracy of 91.3%, while other models performed at near-random chance, with accuracies ranging from 50.7% (PLIP) to 55.3% (BiomedCLIP), nearly 35% (P < 0.01) lower than CONCH."
+   }
+  },
+  {
+   "id": "38504017-zs-luad",
+   "cohort": "p350-conch-luad",
+   "endpoint": "Zero-shot lung adenocarcinoma pattern classification",
+   "population": "Dartmouth Hitchcock lung adenocarcinoma slides",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Cohen's kappa",
+   "measureUnit": "score",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.2
+     },
+     "n": 143
+    }
+   ],
+   "context": {
+    "location": "Fig. 2 legend",
+    "text": "Zero-shot performance on downstream subtyping (TCGA BRCA, n = 150; TCGA RCC, n = 225; TCGA NSCLC, n = 150; DHMC LUAD, n = 143; CRC100k, n = 7, 180; WSSS4LUAD, n = 4, 693"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "Lastly, on the LUAD pattern classification task, CONCH achieved a κ score of 0.200, which was 0.12 higher than that for the next-best-performing model, PLIP, although no significance was noted (P = 0.055)."
+   }
+  },
+  {
+   "id": "38504017-zs-luad-vs-plip",
+   "cohort": "p350-conch-luad",
+   "endpoint": "Zero-shot lung adenocarcinoma pattern, CONCH against PLIP",
+   "population": "Dartmouth Hitchcock lung adenocarcinoma slides",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP"
+   ],
+   "direction": "CONCH higher by 0.12, not significant",
+   "hypothesisTest": {
+    "pValue": 0.055,
+    "relation": "equal",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "Lastly, on the LUAD pattern classification task, CONCH achieved a κ score of 0.200, which was 0.12 higher than that for the next-best-performing model, PLIP, although no significance was noted (P = 0.055)."
+   }
+  },
+  {
+   "id": "38504017-zs-sicap",
+   "cohort": "p350-conch-sicap",
+   "endpoint": "Zero-shot Gleason pattern classification",
+   "population": "SICAP prostate biopsy test tiles",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Quadratically weighted Cohen's kappa",
+   "measureUnit": "score",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.69
+     },
+     "n": 2122
+    }
+   ],
+   "context": {
+    "location": "Methods, downstream evaluation datasets",
+    "text": "The official training and testing split partitioned the dataset into 9,959 images from 124 WSIs for training and 2,122 images from 31 WSIs for testing."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "On ROI-level benchmarks, we observed similar findings, where CONCH achieved a zero-shot quadratic κ of 0.690 on SICAP (outperforming BiomedCLIP by 0.140, P < 0.01), a zero-shot accuracy of 79.1% on CRC100k (outperforming PLIP by 11.7%, P < 0.01) and a zero-shot accuracy of 71.9% on WSSS4LUAD (outperforming PLIP by 9.5%, P < 0.01)."
+   }
+  },
+  {
+   "id": "38504017-zs-sicap-test",
+   "cohort": "p350-conch-sicap",
+   "endpoint": "Zero-shot Gleason pattern classification, CONCH against BiomedCLIP",
+   "population": "SICAP prostate biopsy test tiles",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "BiomedCLIP"
+   ],
+   "direction": "CONCH higher than BiomedCLIP by 0.140",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "On ROI-level benchmarks, we observed similar findings, where CONCH achieved a zero-shot quadratic κ of 0.690 on SICAP (outperforming BiomedCLIP by 0.140, P < 0.01), a zero-shot accuracy of 79.1% on CRC100k (outperforming PLIP by 11.7%, P < 0.01) and a zero-shot accuracy of 71.9% on WSSS4LUAD (outperforming PLIP by 9.5%, P < 0.01)."
+   }
+  },
+  {
+   "id": "38504017-zs-crc",
+   "cohort": "p350-conch-crc",
+   "endpoint": "Zero-shot colorectal tissue classification",
+   "population": "CRC100k official test tiles",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Balanced accuracy",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 79.1
+     },
+     "n": 7180
+    }
+   ],
+   "context": {
+    "location": "Methods, downstream evaluation datasets",
+    "text": "For the supervised dataset, we used the officially provided splits of 100,000 images in the training set and 7,180 images in the test set."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "On ROI-level benchmarks, we observed similar findings, where CONCH achieved a zero-shot quadratic κ of 0.690 on SICAP (outperforming BiomedCLIP by 0.140, P < 0.01), a zero-shot accuracy of 79.1% on CRC100k (outperforming PLIP by 11.7%, P < 0.01) and a zero-shot accuracy of 71.9% on WSSS4LUAD (outperforming PLIP by 9.5%, P < 0.01)."
+   }
+  },
+  {
+   "id": "38504017-zs-crc-test",
+   "cohort": "p350-conch-crc",
+   "endpoint": "Zero-shot colorectal tissue classification, CONCH against PLIP",
+   "population": "CRC100k official test tiles",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP"
+   ],
+   "direction": "CONCH higher than PLIP by 11.7 percentage points",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "On ROI-level benchmarks, we observed similar findings, where CONCH achieved a zero-shot quadratic κ of 0.690 on SICAP (outperforming BiomedCLIP by 0.140, P < 0.01), a zero-shot accuracy of 79.1% on CRC100k (outperforming PLIP by 11.7%, P < 0.01) and a zero-shot accuracy of 71.9% on WSSS4LUAD (outperforming PLIP by 9.5%, P < 0.01)."
+   }
+  },
+  {
+   "id": "38504017-zs-wsss",
+   "cohort": "p350-conch-wsss",
+   "endpoint": "Zero-shot lung adenocarcinoma tissue classification",
+   "population": "WSSS4LUAD tiles with one label",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Balanced accuracy",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 71.9
+     },
+     "n": 4693
+    }
+   ],
+   "context": {
+    "location": "Methods, downstream evaluation datasets",
+    "text": "For our evaluation, we filtered for the samples with only one ground-truth label. We were left with 4,693 images from the official training split"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "On ROI-level benchmarks, we observed similar findings, where CONCH achieved a zero-shot quadratic κ of 0.690 on SICAP (outperforming BiomedCLIP by 0.140, P < 0.01), a zero-shot accuracy of 79.1% on CRC100k (outperforming PLIP by 11.7%, P < 0.01) and a zero-shot accuracy of 71.9% on WSSS4LUAD (outperforming PLIP by 9.5%, P < 0.01)."
+   }
+  },
+  {
+   "id": "38504017-zs-wsss-test",
+   "cohort": "p350-conch-wsss",
+   "endpoint": "Zero-shot lung adenocarcinoma tissue classification, CONCH against PLIP",
+   "population": "WSSS4LUAD tiles with one label",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP"
+   ],
+   "direction": "CONCH higher than PLIP by 9.5 percentage points",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot classification",
+    "text": "On ROI-level benchmarks, we observed similar findings, where CONCH achieved a zero-shot quadratic κ of 0.690 on SICAP (outperforming BiomedCLIP by 0.140, P < 0.01), a zero-shot accuracy of 79.1% on CRC100k (outperforming PLIP by 11.7%, P < 0.01) and a zero-shot accuracy of 71.9% on WSSS4LUAD (outperforming PLIP by 9.5%, P < 0.01)."
+   }
+  },
+  {
+   "id": "38504017-sup-brca",
+   "cohort": "p350-conch-brca",
+   "endpoint": "Weakly supervised breast cancer subtyping",
+   "population": "The Cancer Genome Atlas, invasive breast carcinoma test slides",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Balanced accuracy",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 86.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, few-shot classification",
+    "text": "On the slide-level tasks (Fig. 2d, left), CONCH achieved a balanced accuracy score of 86.7%, 94.2% and 93.3% on BRCA subtyping, RCC subtyping and NSCLC subtyping, respectively, outperforming the commonly used ResNet50 ImageNet baseline by 10.0%, 2.6% and 10.7%, respectively (P < 0.01, P = 0.223 and P = 0.033)."
+   }
+  },
+  {
+   "id": "38504017-sup-brca-vs-resnet",
+   "cohort": "p350-conch-brca",
+   "endpoint": "Weakly supervised breast cancer subtyping, CONCH against ResNet50",
+   "population": "The Cancer Genome Atlas, invasive breast carcinoma test slides",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "ResNet50 pretrained on ImageNet"
+   ],
+   "direction": "CONCH higher by 10.0 percentage points",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, few-shot classification",
+    "text": "On the slide-level tasks (Fig. 2d, left), CONCH achieved a balanced accuracy score of 86.7%, 94.2% and 93.3% on BRCA subtyping, RCC subtyping and NSCLC subtyping, respectively, outperforming the commonly used ResNet50 ImageNet baseline by 10.0%, 2.6% and 10.7%, respectively (P < 0.01, P = 0.223 and P = 0.033)."
+   }
+  },
+  {
+   "id": "38504017-sup-rcc",
+   "cohort": "p350-conch-rcc",
+   "endpoint": "Weakly supervised renal cell carcinoma subtyping",
+   "population": "The Cancer Genome Atlas, renal cell carcinoma test slides",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Balanced accuracy",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 94.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, few-shot classification",
+    "text": "On the slide-level tasks (Fig. 2d, left), CONCH achieved a balanced accuracy score of 86.7%, 94.2% and 93.3% on BRCA subtyping, RCC subtyping and NSCLC subtyping, respectively, outperforming the commonly used ResNet50 ImageNet baseline by 10.0%, 2.6% and 10.7%, respectively (P < 0.01, P = 0.223 and P = 0.033)."
+   }
+  },
+  {
+   "id": "38504017-sup-rcc-vs-resnet",
+   "cohort": "p350-conch-rcc",
+   "endpoint": "Weakly supervised renal cell carcinoma subtyping, CONCH against ResNet50",
+   "population": "The Cancer Genome Atlas, renal cell carcinoma test slides",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "ResNet50 pretrained on ImageNet"
+   ],
+   "direction": "CONCH higher by 2.6 percentage points",
+   "hypothesisTest": {
+    "pValue": 0.223,
+    "relation": "equal",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, few-shot classification",
+    "text": "On the slide-level tasks (Fig. 2d, left), CONCH achieved a balanced accuracy score of 86.7%, 94.2% and 93.3% on BRCA subtyping, RCC subtyping and NSCLC subtyping, respectively, outperforming the commonly used ResNet50 ImageNet baseline by 10.0%, 2.6% and 10.7%, respectively (P < 0.01, P = 0.223 and P = 0.033)."
+   }
+  },
+  {
+   "id": "38504017-sup-nsclc",
+   "cohort": "p350-conch-nsclc",
+   "endpoint": "Weakly supervised non-small-cell lung cancer subtyping",
+   "population": "The Cancer Genome Atlas, non-small-cell lung cancer test slides",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Balanced accuracy",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 93.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, few-shot classification",
+    "text": "On the slide-level tasks (Fig. 2d, left), CONCH achieved a balanced accuracy score of 86.7%, 94.2% and 93.3% on BRCA subtyping, RCC subtyping and NSCLC subtyping, respectively, outperforming the commonly used ResNet50 ImageNet baseline by 10.0%, 2.6% and 10.7%, respectively (P < 0.01, P = 0.223 and P = 0.033)."
+   }
+  },
+  {
+   "id": "38504017-sup-nsclc-vs-resnet",
+   "cohort": "p350-conch-nsclc",
+   "endpoint": "Weakly supervised non-small-cell lung cancer subtyping, CONCH against ResNet50",
+   "population": "The Cancer Genome Atlas, non-small-cell lung cancer test slides",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "ResNet50 pretrained on ImageNet"
+   ],
+   "direction": "CONCH higher by 10.7 percentage points",
+   "hypothesisTest": {
+    "pValue": 0.033,
+    "relation": "equal",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, few-shot classification",
+    "text": "On the slide-level tasks (Fig. 2d, left), CONCH achieved a balanced accuracy score of 86.7%, 94.2% and 93.3% on BRCA subtyping, RCC subtyping and NSCLC subtyping, respectively, outperforming the commonly used ResNet50 ImageNet baseline by 10.0%, 2.6% and 10.7%, respectively (P < 0.01, P = 0.223 and P = 0.033)."
+   }
+  },
+  {
+   "id": "38504017-sup-mean",
+   "cohort": "p350-conch-slides",
+   "endpoint": "Weakly supervised mean accuracy over three slide-level tasks",
+   "population": "The Cancer Genome Atlas breast, kidney and lung test slides",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "measure": "Mean accuracy",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 91.4
+     }
+    },
+    {
+     "group": "PLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 87.3
+     }
+    },
+    {
+     "group": "BiomedCLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 89.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, few-shot classification",
+    "text": "Overall, CONCH obtained an average accuracy of 91.4% across the three tasks, whereas PLIP and BiomedCLIP had an average accuracy of 87.3% and 89.4%, respectively, but no statistical significance was detected other than for BRCA subtyping in the comparison with PLIP (P = 0.04)."
+   }
+  },
+  {
+   "id": "38504017-sup-mean-test",
+   "cohort": "p350-conch-brca",
+   "endpoint": "Weakly supervised breast cancer subtyping, CONCH against PLIP",
+   "population": "The Cancer Genome Atlas, invasive breast carcinoma test slides",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP"
+   ],
+   "direction": "CONCH higher; no significance detected on the other slide-level comparisons",
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, few-shot classification",
+    "text": "Overall, CONCH obtained an average accuracy of 91.4% across the three tasks, whereas PLIP and BiomedCLIP had an average accuracy of 87.3% and 89.4%, respectively, but no statistical significance was detected other than for BRCA subtyping in the comparison with PLIP (P = 0.04)."
+   }
+  },
+  {
+   "id": "38504017-sup-crc",
+   "cohort": "p350-conch-crc",
+   "endpoint": "Linear-probe colorectal tissue classification",
+   "population": "CRC100k official test tiles",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "measure": "Balanced accuracy",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 93.8
+     },
+     "n": 7180
+    },
+    {
+     "group": "CTransPath",
+     "summary": {
+      "statistic": "observed",
+      "value": 93.8
+     },
+     "n": 7180
+    }
+   ],
+   "context": {
+    "location": "Methods, downstream evaluation datasets",
+    "text": "For the supervised dataset, we used the officially provided splits of 100,000 images in the training set and 7,180 images in the test set."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, few-shot classification",
+    "text": "In the ROI-level tasks (Fig. 2d, right), CONCH performed nearly identically to the state-of-the-art CTransPath encoder (93.8% versus 93.8% balanced accuracy on CRC100k and 0.833 versus 0.835 quadratically weighted κ on SICAP), while outperforming PLIP, BiomedCLIP and OpenAICLIP by 4.0–5.8% in balanced accuracy on CRC100k and by 0.071–0.128 in quadratically weighted κ on SICAP (P < 0.01 for all comparisons)."
+   }
+  },
+  {
+   "id": "38504017-sup-sicap",
+   "cohort": "p350-conch-sicap",
+   "endpoint": "Linear-probe Gleason pattern classification",
+   "population": "SICAP test tiles",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "measure": "Quadratically weighted Cohen's kappa",
+   "measureUnit": "score",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.833
+     },
+     "n": 2122
+    },
+    {
+     "group": "CTransPath",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.835
+     },
+     "n": 2122
+    }
+   ],
+   "context": {
+    "location": "Methods, downstream evaluation datasets",
+    "text": "The official training and testing split partitioned the dataset into 9,959 images from 124 WSIs for training and 2,122 images from 31 WSIs for testing."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, few-shot classification",
+    "text": "In the ROI-level tasks (Fig. 2d, right), CONCH performed nearly identically to the state-of-the-art CTransPath encoder (93.8% versus 93.8% balanced accuracy on CRC100k and 0.833 versus 0.835 quadratically weighted κ on SICAP), while outperforming PLIP, BiomedCLIP and OpenAICLIP by 4.0–5.8% in balanced accuracy on CRC100k and by 0.071–0.128 in quadratically weighted κ on SICAP (P < 0.01 for all comparisons)."
+   }
+  },
+  {
+   "id": "38504017-rare-zs",
+   "cohort": "p350-conch-ebrains",
+   "endpoint": "Zero-shot thirty-class brain tumour subtyping",
+   "population": "EBRAINS brain tumour test slides, thirty subtypes",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Balanced accuracy",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 37.1
+     },
+     "n": 573
+    }
+   ],
+   "context": {
+    "location": "Extended Data Fig. 7 legend",
+    "text": "Weakly-supervised ABMIL performance for CONCH and other pretrained encoder models on the EBRAINS 30-class brain tumor subtyping task (n = 573)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, rare disease classification",
+    "text": "In zero-shot classification, CONCH achieved a balanced accuracy score of 37.1% on the 30-class subtyping problem (Extended Data Fig. 7 and Supplementary Table 20), far surpassing the random chance baseline of 3.3%, as well as the second-best-performing visual-language pretrained zero-shot classifier, BiomedCLIP (+17.0%, P < 0.01)."
+   }
+  },
+  {
+   "id": "38504017-rare-zs-vs-biomedclip",
+   "cohort": "p350-conch-ebrains",
+   "endpoint": "Zero-shot brain tumour subtyping, CONCH against BiomedCLIP",
+   "population": "EBRAINS brain tumour test slides, thirty subtypes",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "BiomedCLIP"
+   ],
+   "direction": "CONCH higher by 17.0 percentage points; chance level 3.3%",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, rare disease classification",
+    "text": "In zero-shot classification, CONCH achieved a balanced accuracy score of 37.1% on the 30-class subtyping problem (Extended Data Fig. 7 and Supplementary Table 20), far surpassing the random chance baseline of 3.3%, as well as the second-best-performing visual-language pretrained zero-shot classifier, BiomedCLIP (+17.0%, P < 0.01)."
+   }
+  },
+  {
+   "id": "38504017-rare-sup",
+   "cohort": "p350-conch-ebrains",
+   "endpoint": "Weakly supervised thirty-class brain tumour subtyping",
+   "population": "EBRAINS brain tumour test slides, thirty subtypes",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Balanced accuracy",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 68.2
+     },
+     "n": 573
+    }
+   ],
+   "context": {
+    "location": "Extended Data Fig. 7 legend",
+    "text": "Weakly-supervised ABMIL performance for CONCH and other pretrained encoder models on the EBRAINS 30-class brain tumor subtyping task (n = 573)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, rare disease classification",
+    "text": "Specifically, CONCH combined with ABMIL achieved a balanced accuracy of 68.2% (Extended Data Fig. 7a and Supplementary Table 21), surpassing the vision-only self-supervised learning (SSL) pretrained CTransPath model (+6.8%, P < 0.01), as well as all other visual-language pretrained models tested by a substantial margin (+10.7%, P < 0.01 for PLIP, +14.4%, P < 0.01 for BiomedCLIP and +17.8%, P < 0.01 for OpenAICLIP)."
+   }
+  },
+  {
+   "id": "38504017-rare-sup-vs-others",
+   "cohort": "p350-conch-ebrains",
+   "endpoint": "Weakly supervised brain tumour subtyping, CONCH against other encoders",
+   "population": "EBRAINS brain tumour test slides, thirty subtypes",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "CTransPath, PLIP, BiomedCLIP and OpenAICLIP"
+   ],
+   "direction": "CONCH higher than CTransPath by 6.8, PLIP by 10.7, BiomedCLIP by 14.4 and OpenAICLIP by 17.8 percentage points",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, rare disease classification",
+    "text": "Specifically, CONCH combined with ABMIL achieved a balanced accuracy of 68.2% (Extended Data Fig. 7a and Supplementary Table 21), surpassing the vision-only self-supervised learning (SSL) pretrained CTransPath model (+6.8%, P < 0.01), as well as all other visual-language pretrained models tested by a substantial margin (+10.7%, P < 0.01 for PLIP, +14.4%, P < 0.01 for BiomedCLIP and +17.8%, P < 0.01 for OpenAICLIP)."
+   }
+  },
+  {
+   "id": "38504017-ret-mean",
+   "cohort": "p350-conch-retrieval",
+   "endpoint": "Text-to-image mean recall over three retrieval datasets",
+   "population": "Source A, source B and The Cancer Genome Atlas lung adenocarcinoma image and caption pairs",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Mean recall",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 44.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, cross-modal retrieval",
+    "text": "On average, over the three datasets, CONCH significantly outperformed baselines by a large margin, achieving mean recall for text-to-image retrieval of 44.0%, and it outperformed the next-best model, BiomedCLIP, by 17.3% with P < 0.01 according to a two-sided paired permutation test (Fig. 4a)."
+   }
+  },
+  {
+   "id": "38504017-ret-mean-vs-biomedclip",
+   "cohort": "p350-conch-retrieval",
+   "endpoint": "Text-to-image retrieval, CONCH against BiomedCLIP",
+   "population": "Three retrieval datasets",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "BiomedCLIP"
+   ],
+   "direction": "CONCH higher by 17.3 percentage points",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, cross-modal retrieval",
+    "text": "On average, over the three datasets, CONCH significantly outperformed baselines by a large margin, achieving mean recall for text-to-image retrieval of 44.0%, and it outperformed the next-best model, BiomedCLIP, by 17.3% with P < 0.01 according to a two-sided paired permutation test (Fig. 4a)."
+   }
+  },
+  {
+   "id": "38504017-ret-source-a",
+   "cohort": "p350-conch-retrieval-a",
+   "endpoint": "Text-to-image mean recall on source A",
+   "population": "Held-out source A image and caption pairs",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Mean recall",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 68.8
+     },
+     "n": 797
+    }
+   ],
+   "context": {
+    "location": "Fig. 4 legend",
+    "text": "Model performance in cross-modal retrieval was evaluated on three datasets of image–text pairs (source A, n = 797; source B, n = 1,755; TCGA LUAD, n = 165)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, cross-modal retrieval",
+    "text": "For source A and source B, CONCH achieved mean recall for text-to-image retrieval of 68.8% and 39.0%, respectively, outperforming the second-best model, BiomedCLIP, by 31.5% and 15.1% (P < 0.01 for both)."
+   }
+  },
+  {
+   "id": "38504017-ret-source-a-vs-biomedclip",
+   "cohort": "p350-conch-retrieval-a",
+   "endpoint": "Text-to-image retrieval on source A, CONCH against BiomedCLIP",
+   "population": "Held-out source A image and caption pairs",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "BiomedCLIP"
+   ],
+   "direction": "CONCH higher by 31.5 percentage points",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, cross-modal retrieval",
+    "text": "For source A and source B, CONCH achieved mean recall for text-to-image retrieval of 68.8% and 39.0%, respectively, outperforming the second-best model, BiomedCLIP, by 31.5% and 15.1% (P < 0.01 for both)."
+   }
+  },
+  {
+   "id": "38504017-ret-source-b",
+   "cohort": "p350-conch-retrieval-b",
+   "endpoint": "Text-to-image mean recall on source B",
+   "population": "Held-out source B image and caption pairs",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Mean recall",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 39.0
+     },
+     "n": 1755
+    }
+   ],
+   "context": {
+    "location": "Fig. 4 legend",
+    "text": "Model performance in cross-modal retrieval was evaluated on three datasets of image–text pairs (source A, n = 797; source B, n = 1,755; TCGA LUAD, n = 165)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, cross-modal retrieval",
+    "text": "For source A and source B, CONCH achieved mean recall for text-to-image retrieval of 68.8% and 39.0%, respectively, outperforming the second-best model, BiomedCLIP, by 31.5% and 15.1% (P < 0.01 for both)."
+   }
+  },
+  {
+   "id": "38504017-ret-source-b-vs-biomedclip",
+   "cohort": "p350-conch-retrieval-b",
+   "endpoint": "Text-to-image retrieval on source B, CONCH against BiomedCLIP",
+   "population": "Held-out source B image and caption pairs",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "BiomedCLIP"
+   ],
+   "direction": "CONCH higher by 15.1 percentage points",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, cross-modal retrieval",
+    "text": "For source A and source B, CONCH achieved mean recall for text-to-image retrieval of 68.8% and 39.0%, respectively, outperforming the second-best model, BiomedCLIP, by 31.5% and 15.1% (P < 0.01 for both)."
+   }
+  },
+  {
+   "id": "38504017-ret-luad",
+   "cohort": "p350-conch-retrieval-luad",
+   "endpoint": "Text-to-image mean recall on lung adenocarcinoma tiles",
+   "population": "Lung adenocarcinoma image and caption pairs from The Cancer Genome Atlas",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Mean recall",
+   "measureUnit": "percent",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 24.0
+     },
+     "n": 165
+    }
+   ],
+   "context": {
+    "location": "Fig. 4 legend",
+    "text": "Model performance in cross-modal retrieval was evaluated on three datasets of image–text pairs (source A, n = 797; source B, n = 1,755; TCGA LUAD, n = 165)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, cross-modal retrieval",
+    "text": "For TCGA LUAD, CONCH achieved text-to-image mean recall of 24.0%, outperforming the next-best model, BiomedCLIP, by 5.3% but with no statistical significance (P = 0.22). However, CONCH significantly outperformed PLIP and OpenAICLIP (P < 0.01)."
+   }
+  },
+  {
+   "id": "38504017-ret-luad-vs-biomedclip",
+   "cohort": "p350-conch-retrieval-luad",
+   "endpoint": "Text-to-image retrieval on lung adenocarcinoma tiles, CONCH against BiomedCLIP",
+   "population": "Lung adenocarcinoma image and caption pairs from The Cancer Genome Atlas",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "BiomedCLIP"
+   ],
+   "direction": "CONCH higher by 5.3 percentage points, not significant",
+   "hypothesisTest": {
+    "pValue": 0.22,
+    "relation": "equal",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, cross-modal retrieval",
+    "text": "For TCGA LUAD, CONCH achieved text-to-image mean recall of 24.0%, outperforming the next-best model, BiomedCLIP, by 5.3% but with no statistical significance (P = 0.22). However, CONCH significantly outperformed PLIP and OpenAICLIP (P < 0.01)."
+   }
+  },
+  {
+   "id": "38504017-ret-luad-vs-others",
+   "cohort": "p350-conch-retrieval-luad",
+   "endpoint": "Text-to-image retrieval on lung adenocarcinoma tiles, CONCH against PLIP and OpenAICLIP",
+   "population": "Lung adenocarcinoma image and caption pairs from The Cancer Genome Atlas",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP",
+    "OpenAICLIP"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, cross-modal retrieval",
+    "text": "For TCGA LUAD, CONCH achieved text-to-image mean recall of 24.0%, outperforming the next-best model, BiomedCLIP, by 5.3% but with no statistical significance (P = 0.22). However, CONCH significantly outperformed PLIP and OpenAICLIP (P < 0.01)."
+   }
+  },
+  {
+   "id": "38504017-seg-sicap-dice",
+   "cohort": "p350-conch-sicap-seg",
+   "endpoint": "Zero-shot segmentation dice score, sicap",
+   "population": "SICAP prostate test slides, tumour against normal tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "measure": "Dice score",
+   "measureUnit": "score",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.601
+     },
+     "n": 31
+    },
+    {
+     "group": "PLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.549
+     },
+     "n": 31
+    },
+    {
+     "group": "BiomedCLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.484
+     },
+     "n": 31
+    }
+   ],
+   "context": {
+    "location": "Fig. 5 legend",
+    "text": "Zero-shot segmentation performance of CONCH and baselines on SICAP (n = 31) (b) and DigestPath (n = 250) (c) datasets."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In SICAP, CONCH achieved an average Dice score of 0.601 (0.549, P = 0.08 for PLIP and 0.484, P < 0.01 for BiomedCLIP), an average recall score of 0.751 (0.644, P < 0.01 for PLIP and 0.557, P < 0.01 for BiomedCLIP) and an average precision core of 0.672 (0.605, P = 0.024 for PLIP and 0.536, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-sicap-dice-vs-plip",
+   "cohort": "p350-conch-sicap-seg",
+   "endpoint": "Zero-shot segmentation dice score on sicap, CONCH against PLIP",
+   "population": "SICAP prostate test slides, tumour against normal tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP"
+   ],
+   "direction": "CONCH higher, not significant",
+   "hypothesisTest": {
+    "pValue": 0.08,
+    "relation": "equal",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In SICAP, CONCH achieved an average Dice score of 0.601 (0.549, P = 0.08 for PLIP and 0.484, P < 0.01 for BiomedCLIP), an average recall score of 0.751 (0.644, P < 0.01 for PLIP and 0.557, P < 0.01 for BiomedCLIP) and an average precision core of 0.672 (0.605, P = 0.024 for PLIP and 0.536, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-sicap-dice-vs-biomedclip",
+   "cohort": "p350-conch-sicap-seg",
+   "endpoint": "Zero-shot segmentation dice score on sicap, CONCH against BiomedCLIP",
+   "population": "SICAP prostate test slides, tumour against normal tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "BiomedCLIP"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In SICAP, CONCH achieved an average Dice score of 0.601 (0.549, P = 0.08 for PLIP and 0.484, P < 0.01 for BiomedCLIP), an average recall score of 0.751 (0.644, P < 0.01 for PLIP and 0.557, P < 0.01 for BiomedCLIP) and an average precision core of 0.672 (0.605, P = 0.024 for PLIP and 0.536, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-sicap-recall",
+   "cohort": "p350-conch-sicap-seg",
+   "endpoint": "Zero-shot segmentation recall, sicap",
+   "population": "SICAP prostate test slides, tumour against normal tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "measure": "Recall",
+   "measureUnit": "score",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.751
+     },
+     "n": 31
+    },
+    {
+     "group": "PLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.644
+     },
+     "n": 31
+    },
+    {
+     "group": "BiomedCLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.557
+     },
+     "n": 31
+    }
+   ],
+   "context": {
+    "location": "Fig. 5 legend",
+    "text": "Zero-shot segmentation performance of CONCH and baselines on SICAP (n = 31) (b) and DigestPath (n = 250) (c) datasets."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In SICAP, CONCH achieved an average Dice score of 0.601 (0.549, P = 0.08 for PLIP and 0.484, P < 0.01 for BiomedCLIP), an average recall score of 0.751 (0.644, P < 0.01 for PLIP and 0.557, P < 0.01 for BiomedCLIP) and an average precision core of 0.672 (0.605, P = 0.024 for PLIP and 0.536, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-sicap-recall-vs-plip",
+   "cohort": "p350-conch-sicap-seg",
+   "endpoint": "Zero-shot segmentation recall on sicap, CONCH against PLIP",
+   "population": "SICAP prostate test slides, tumour against normal tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In SICAP, CONCH achieved an average Dice score of 0.601 (0.549, P = 0.08 for PLIP and 0.484, P < 0.01 for BiomedCLIP), an average recall score of 0.751 (0.644, P < 0.01 for PLIP and 0.557, P < 0.01 for BiomedCLIP) and an average precision core of 0.672 (0.605, P = 0.024 for PLIP and 0.536, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-sicap-recall-vs-biomedclip",
+   "cohort": "p350-conch-sicap-seg",
+   "endpoint": "Zero-shot segmentation recall on sicap, CONCH against BiomedCLIP",
+   "population": "SICAP prostate test slides, tumour against normal tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "BiomedCLIP"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In SICAP, CONCH achieved an average Dice score of 0.601 (0.549, P = 0.08 for PLIP and 0.484, P < 0.01 for BiomedCLIP), an average recall score of 0.751 (0.644, P < 0.01 for PLIP and 0.557, P < 0.01 for BiomedCLIP) and an average precision core of 0.672 (0.605, P = 0.024 for PLIP and 0.536, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-sicap-precision",
+   "cohort": "p350-conch-sicap-seg",
+   "endpoint": "Zero-shot segmentation precision, sicap",
+   "population": "SICAP prostate test slides, tumour against normal tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "measure": "Precision",
+   "measureUnit": "score",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.672
+     },
+     "n": 31
+    },
+    {
+     "group": "PLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.605
+     },
+     "n": 31
+    },
+    {
+     "group": "BiomedCLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.536
+     },
+     "n": 31
+    }
+   ],
+   "context": {
+    "location": "Fig. 5 legend",
+    "text": "Zero-shot segmentation performance of CONCH and baselines on SICAP (n = 31) (b) and DigestPath (n = 250) (c) datasets."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In SICAP, CONCH achieved an average Dice score of 0.601 (0.549, P = 0.08 for PLIP and 0.484, P < 0.01 for BiomedCLIP), an average recall score of 0.751 (0.644, P < 0.01 for PLIP and 0.557, P < 0.01 for BiomedCLIP) and an average precision core of 0.672 (0.605, P = 0.024 for PLIP and 0.536, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-sicap-precision-vs-plip",
+   "cohort": "p350-conch-sicap-seg",
+   "endpoint": "Zero-shot segmentation precision on sicap, CONCH against PLIP",
+   "population": "SICAP prostate test slides, tumour against normal tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.024,
+    "relation": "equal",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In SICAP, CONCH achieved an average Dice score of 0.601 (0.549, P = 0.08 for PLIP and 0.484, P < 0.01 for BiomedCLIP), an average recall score of 0.751 (0.644, P < 0.01 for PLIP and 0.557, P < 0.01 for BiomedCLIP) and an average precision core of 0.672 (0.605, P = 0.024 for PLIP and 0.536, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-sicap-precision-vs-biomedclip",
+   "cohort": "p350-conch-sicap-seg",
+   "endpoint": "Zero-shot segmentation precision on sicap, CONCH against BiomedCLIP",
+   "population": "SICAP prostate test slides, tumour against normal tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "BiomedCLIP"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In SICAP, CONCH achieved an average Dice score of 0.601 (0.549, P = 0.08 for PLIP and 0.484, P < 0.01 for BiomedCLIP), an average recall score of 0.751 (0.644, P < 0.01 for PLIP and 0.557, P < 0.01 for BiomedCLIP) and an average precision core of 0.672 (0.605, P = 0.024 for PLIP and 0.536, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-digestpath-dice",
+   "cohort": "p350-conch-digestpath",
+   "endpoint": "Zero-shot segmentation dice score, digestpath",
+   "population": "DigestPath colorectal tissue section images, malignant against benign tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "measure": "Dice score",
+   "measureUnit": "score",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.615
+     },
+     "n": 250
+    },
+    {
+     "group": "PLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.426
+     },
+     "n": 250
+    },
+    {
+     "group": "BiomedCLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.446
+     },
+     "n": 250
+    }
+   ],
+   "context": {
+    "location": "Fig. 5 legend",
+    "text": "Zero-shot segmentation performance of CONCH and baselines on SICAP (n = 31) (b) and DigestPath (n = 250) (c) datasets."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In DigestPath, CONCH achieved an average Dice score of 0.615 (0.426, P < 0.01 for PLIP and 0.446, P < 0.01 for BiomedCLIP), an average recall score of 0.709 (0.541, P < 0.01 for PLIP and 0.601, P < 0.01 for BiomedCLIP) and an average precision core of 0.663 (0.526, P = 0.024 for PLIP and 0.581, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-digestpath-dice-vs-plip",
+   "cohort": "p350-conch-digestpath",
+   "endpoint": "Zero-shot segmentation dice score on digestpath, CONCH against PLIP",
+   "population": "DigestPath colorectal tissue section images, malignant against benign tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In DigestPath, CONCH achieved an average Dice score of 0.615 (0.426, P < 0.01 for PLIP and 0.446, P < 0.01 for BiomedCLIP), an average recall score of 0.709 (0.541, P < 0.01 for PLIP and 0.601, P < 0.01 for BiomedCLIP) and an average precision core of 0.663 (0.526, P = 0.024 for PLIP and 0.581, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-digestpath-dice-vs-biomedclip",
+   "cohort": "p350-conch-digestpath",
+   "endpoint": "Zero-shot segmentation dice score on digestpath, CONCH against BiomedCLIP",
+   "population": "DigestPath colorectal tissue section images, malignant against benign tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "BiomedCLIP"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In DigestPath, CONCH achieved an average Dice score of 0.615 (0.426, P < 0.01 for PLIP and 0.446, P < 0.01 for BiomedCLIP), an average recall score of 0.709 (0.541, P < 0.01 for PLIP and 0.601, P < 0.01 for BiomedCLIP) and an average precision core of 0.663 (0.526, P = 0.024 for PLIP and 0.581, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-digestpath-recall",
+   "cohort": "p350-conch-digestpath",
+   "endpoint": "Zero-shot segmentation recall, digestpath",
+   "population": "DigestPath colorectal tissue section images, malignant against benign tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "measure": "Recall",
+   "measureUnit": "score",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.709
+     },
+     "n": 250
+    },
+    {
+     "group": "PLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.541
+     },
+     "n": 250
+    },
+    {
+     "group": "BiomedCLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.601
+     },
+     "n": 250
+    }
+   ],
+   "context": {
+    "location": "Fig. 5 legend",
+    "text": "Zero-shot segmentation performance of CONCH and baselines on SICAP (n = 31) (b) and DigestPath (n = 250) (c) datasets."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In DigestPath, CONCH achieved an average Dice score of 0.615 (0.426, P < 0.01 for PLIP and 0.446, P < 0.01 for BiomedCLIP), an average recall score of 0.709 (0.541, P < 0.01 for PLIP and 0.601, P < 0.01 for BiomedCLIP) and an average precision core of 0.663 (0.526, P = 0.024 for PLIP and 0.581, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-digestpath-recall-vs-plip",
+   "cohort": "p350-conch-digestpath",
+   "endpoint": "Zero-shot segmentation recall on digestpath, CONCH against PLIP",
+   "population": "DigestPath colorectal tissue section images, malignant against benign tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In DigestPath, CONCH achieved an average Dice score of 0.615 (0.426, P < 0.01 for PLIP and 0.446, P < 0.01 for BiomedCLIP), an average recall score of 0.709 (0.541, P < 0.01 for PLIP and 0.601, P < 0.01 for BiomedCLIP) and an average precision core of 0.663 (0.526, P = 0.024 for PLIP and 0.581, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-digestpath-recall-vs-biomedclip",
+   "cohort": "p350-conch-digestpath",
+   "endpoint": "Zero-shot segmentation recall on digestpath, CONCH against BiomedCLIP",
+   "population": "DigestPath colorectal tissue section images, malignant against benign tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "BiomedCLIP"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In DigestPath, CONCH achieved an average Dice score of 0.615 (0.426, P < 0.01 for PLIP and 0.446, P < 0.01 for BiomedCLIP), an average recall score of 0.709 (0.541, P < 0.01 for PLIP and 0.601, P < 0.01 for BiomedCLIP) and an average precision core of 0.663 (0.526, P = 0.024 for PLIP and 0.581, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-digestpath-precision",
+   "cohort": "p350-conch-digestpath",
+   "endpoint": "Zero-shot segmentation precision, digestpath",
+   "population": "DigestPath colorectal tissue section images, malignant against benign tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "measure": "Precision",
+   "measureUnit": "score",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "CONCH",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.663
+     },
+     "n": 250
+    },
+    {
+     "group": "PLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.526
+     },
+     "n": 250
+    },
+    {
+     "group": "BiomedCLIP",
+     "summary": {
+      "statistic": "observed",
+      "value": 0.581
+     },
+     "n": 250
+    }
+   ],
+   "context": {
+    "location": "Fig. 5 legend",
+    "text": "Zero-shot segmentation performance of CONCH and baselines on SICAP (n = 31) (b) and DigestPath (n = 250) (c) datasets."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In DigestPath, CONCH achieved an average Dice score of 0.615 (0.426, P < 0.01 for PLIP and 0.446, P < 0.01 for BiomedCLIP), an average recall score of 0.709 (0.541, P < 0.01 for PLIP and 0.601, P < 0.01 for BiomedCLIP) and an average precision core of 0.663 (0.526, P = 0.024 for PLIP and 0.581, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-digestpath-precision-vs-plip",
+   "cohort": "p350-conch-digestpath",
+   "endpoint": "Zero-shot segmentation precision on digestpath, CONCH against PLIP",
+   "population": "DigestPath colorectal tissue section images, malignant against benign tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "PLIP"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.024,
+    "relation": "equal",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In DigestPath, CONCH achieved an average Dice score of 0.615 (0.426, P < 0.01 for PLIP and 0.446, P < 0.01 for BiomedCLIP), an average recall score of 0.709 (0.541, P < 0.01 for PLIP and 0.601, P < 0.01 for BiomedCLIP) and an average precision core of 0.663 (0.526, P = 0.024 for PLIP and 0.581, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-seg-digestpath-precision-vs-biomedclip",
+   "cohort": "p350-conch-digestpath",
+   "endpoint": "Zero-shot segmentation precision on digestpath, CONCH against BiomedCLIP",
+   "population": "DigestPath colorectal tissue section images, malignant against benign tissue",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "CONCH",
+    "BiomedCLIP"
+   ],
+   "direction": "CONCH higher",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "two-sided paired permutation test"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Results, zero-shot segmentation",
+    "text": "In DigestPath, CONCH achieved an average Dice score of 0.615 (0.426, P < 0.01 for PLIP and 0.446, P < 0.01 for BiomedCLIP), an average recall score of 0.709 (0.541, P < 0.01 for PLIP and 0.601, P < 0.01 for BiomedCLIP) and an average precision core of 0.663 (0.526, P = 0.024 for PLIP and 0.581, P < 0.01 for BiomedCLIP)."
+   }
+  },
+  {
+   "id": "38504017-pretrain-pairs",
+   "cohort": "p350-conch-pretrain",
+   "endpoint": "Pretraining image and caption pairs by filtering stage",
+   "population": "Image and caption pairs from educational sources and PubMed Central open access figures",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "measure": "Image and caption pairs",
+   "measureUnit": "pairs",
+   "timepoint": "Held-out test set",
+   "groups": [
+    {
+     "group": "Full unfiltered",
+     "summary": {
+      "statistic": "observed",
+      "value": 1786362
+     }
+    },
+    {
+     "group": "Human only",
+     "summary": {
+      "statistic": "observed",
+      "value": 1170647
+     }
+    },
+    {
+     "group": "H&E only",
+     "summary": {
+      "statistic": "observed",
+      "value": 457372
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384335/",
+    "location": "Methods, dataset curation",
+    "text": "By applying the three steps above to PMC OA, we created PMC-Path, a pathology-specific image–caption dataset derived from PubMed figures. We then combined it with EDU to form our full, unfiltered pretraining dataset of 1,786,362 image–caption pairs. However, PMC-Path also contained a substantial number of pairs referring to animal histopathology, as well as non-hematoxylin and eosin (H&E) stains (immunohistochemistry (IHC), Masson’s trichrome, Congo red, etc.). Because our downstream evaluation concerned only human histopathology and H&E tasks, we wanted to assess how the animal and special staining data would affect performance. We first parsed the captions to exclude samples referencing nonhuman animals, forming a dataset of 1,170,647 human pairs. Additionally, we trained a classifier that identified H&E stains to further filter the human-only dataset and create a dataset of 457,372 pairs."
+   }
+  }
+ ]
+}

@@ -288,7 +288,7 @@ pool cost in tokens, tool calls, failed commands and Modal runs, what it added, 
 ```
 L=scripts/reasoning/ingestion-ledger.ts
 # 1. Pull back queue.json from the Modal --candidates run above. Omit --write for a dry run.
-npx tsx $L plan --wave <id> --pools <new-pool-ids> --per 2 --candidates queue.json --write   # prints one brief per pool
+npx tsx $L plan --wave <id> --pools <new-pool-ids> --per 2 --candidates queue.json --model <model> --effort <level> --write   # prints one brief per pool
 # 2. Brief each pool with exactly the text plan printed (docs/ingestion/POOL-BRIEF.md, filled in).
 # 3. When a pool finishes, record what it cost and added (Codex rollout or Claude Code transcript, Modal traces, git diff):
 npx tsx $L record --pool <pool> --branch <branch> --commit <sha> --write
@@ -345,6 +345,8 @@ interrupted evaluation cannot mask the extraction outcome. Run the evaluation ag
 Compare providers separately and inspect low coverage alongside cost.
 
 ### The improvement loop
+
+Use [worker calibration](ingestion/WORKER-CALIBRATION.md) to compare the requested and observed model and effort, separate work before and after verification, and evaluate alternatives against the same evidence.
 
 Every delegated task is recorded, not only pools: `record --kind eval|fix|research|merge|coordinator --pool <task id>`.
 Pools alone count towards the cost-per-result medians; the other kinds are listed so their cost is visible.

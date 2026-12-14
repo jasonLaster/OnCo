@@ -58,7 +58,8 @@ describe("improvement loop", () => {
     const r = report(events);
     expect(r.medians.pools).toBe(3);
     expect(r.rows.find(x => x.pool === "fix-1")?.kind).toBe("fix");
+    // The two per-result costs are 500 and 700. Their median is the midpoint.
     expect(r.improvements).toEqual([{ at: "2026-12-03", hypothesis: "digest first", change: "abc", metric: "inputTokensPerResult",
-      before: { runs: 2, value: 700 }, after: { runs: 1, value: 200 } }]);
+      before: { runs: 2, value: 600 }, after: { runs: 1, value: 200 } }]);
   });
 });

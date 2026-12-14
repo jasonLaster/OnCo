@@ -192,11 +192,27 @@
         }
       ],
       "source": {
-        "section": "abstract",
-        "text": "Additional positive nodes were found at ALND in 30% of patients, but only 5% had macrometastases. The 3-year rates of any axillary and any invasive recurrence were 2% (95% CI, 0.95 to 3.6) and 11% (95% CI, 8 to 14), respectively, with no statistical difference by type of axillary surgery."
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11856002/",
+        "location": "Results, Oncologic Outcomes",
+        "text": "The 3-year rate of any axillary recurrence (isolated or combined with local or distant recurrence) for the entire cohort was 2.0% (95% CI, 0.95 to 3.6; Fig 3A), whereas the 3-year rate of isolated axillary recurrence was 0.58% (95% CI, 0.12 to 2.0; Fig 3B)."
       },
       "context": {
-        "text": "In total, 583 patients were included, of whom 182 (31%) had completion ALND and 401 (69%) did not."
+        "location": "Results",
+        "text": "The median follow-up for the entire cohort was 3.2 years (IQR, 1.8-4.9) and was comparable between the ALND (3.4 years, IQR, 1.9-5.6) and non-ALND (3.1 years, IQR, 1.8-4.8) groups. In total, 583 patients were included, of whom 182 (31%) had completion ALND and 401 (69%) did not."
+      },
+      "analysis": "primary",
+      "nAnalysed": 583,
+      "endpointDefinition": "Axillary recurrence, isolated or combined with local and distant recurrence within 30 days; competing-risk cumulative incidence",
+      "followUp": {
+        "statistic": "median",
+        "value": 3.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 1.8,
+          "upper": 4.9
+        }
       }
     }
   ],

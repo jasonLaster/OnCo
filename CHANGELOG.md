@@ -6,12 +6,23 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
+### 14 December 2026
+- Rare disease pages: ring 3, 146 rare blood and immune diseases
+- chore: draft change proposals that need review (#577)
+
 ### 13 December 2026
-- Rare disease pages: ring 2, 247 rare tumours and growths; a drug's class is searchable
+- Ring 3 gates: a short word (numeral, gene) tells two names apart, so factor VII and XI deficiency are not one disease; the anaemia pattern no longer fires inside methaemoglobinaemia
+- Rare disease pages: ring 3, 17 more found by searching each disease by its cause
+- Rare batch: rewrite the page list before the first disease, so a held page cannot break the corpus
+- Rare pipeline: hold back a page that rests on Orphanet alone; seven ring 3 pages held
+- Rare disease pages: ring 3, the first 136 rare blood and immune diseases
+- Rare pipeline: search a disease by its cause when Orphanet names it by its effect, and fail loudly when a source cannot be reached
+- Rare pipeline: ring 3 queued, 475 rare blood and immune diseases from Orphanet, commoner first
 - chore: draft change proposals that need review (#576)
 - chore: EU regional rows read from the EMA register pages (#575)
 
 ### 12 December 2026
+- Rare disease pages: ring 2, 247 rare tumours and growths; a drug's class is searchable
 - Search: a drug's class is searchable, so a question about menin inhibitors finds the menin inhibitors
 - Ring 2 gates: a one-letter word tells two names apart (B-cell and T-cell ALL), the nail pattern no longer fires inside hobnail, and the Wikipedia gauge counts the rare-disease terms
 - Rare disease pages: ring 2, 247 rare tumours and growths from Orphanet, guidelines, reviews and FDA labels

@@ -115,3 +115,4 @@ import { pool284 } from "./ingestion-backfill-pool284-uz-glioma-2026-12"; ingest
 import { pool285 } from "./ingestion-backfill-pool285-precision-2026-12"; ingestionPools.push(pool285);
 import { pool286 } from "./ingestion-backfill-pool286-screening-biomarkers-2026-12"; ingestionPools.push(pool286);
 import { pool287 } from "./ingestion-backfill-pool287-lithuania-dmg-2026-12"; ingestionPools.push(pool287);
+import { pool289 } from "./ingestion-backfill-pool289-genitourinary-2026-12"; ingestionPools.push(pool289);

@@ -1,0 +1,4137 @@
+{
+  "29368341": [
+    {
+      "id": "p289-pc-positive",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Pathogenic or likely pathogenic germline variant",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "All men tested",
+          "percent": 14,
+          "numerator": 21,
+          "denominator": 150
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "150 consecutive patients from the new consults clinic of one medical oncologist (E.S.A.) underwent germline genetic testing in an unselected fashion. Pathogenic inherited mutations were identified in 21 patients (14%); a list of these mutations is provided in Table 1.",
+        "location": "Results, Patients"
+      }
+    },
+    {
+      "id": "p289-pc-histology",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Ductal or intraductal histology",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 47.6,
+          "numerator": 10,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 11.6,
+          "numerator": 15,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Retrospective review of biopsy or prostatectomy reports, without central pathology review",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "test": "Two-sided Fisher exact test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Presence of intraductal or ductal histology, % (N) | 47.6% (10) | 11.6% (15) | 0.003",
+        "location": "Table 3, Ductal or intraductal histology",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-lvi",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Lymphovascular invasion",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 52.3,
+          "numerator": 11,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 13.9,
+          "numerator": 18,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Retrospective review of biopsy or prostatectomy reports, without central pathology review",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Presence of lymphovascular invasion, % (N) | 52.3% (11) | 13.9% (18) | <0.001",
+        "location": "Table 3, Lymphovascular invasion",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-lvi-test",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "Lymphovascular invasion by germline status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Pathogenic or likely pathogenic germline variant",
+        "No pathogenic or likely pathogenic germline variant, including uncertain variants alone"
+      ],
+      "context": {
+        "text": "Presence of lymphovascular invasion, % (N) | 52.3% (11) | 13.9% (18) | <0.001",
+        "location": "Table 3, lymphovascular invasion"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0002,
+        "relation": "equal",
+        "test": "Two-sided Fisher exact test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "LVI was also significantly associated with a positive germline test. More than fifty percent of patients (52%, 1½1) who tested positive in their germline test had LVI identified in their biopsy or surgical specimens, whereas LVI was only found in 14% (18/129) of those who tested negative (P = 0.0002).",
+        "location": "Results, Clinical and pathologic characteristics"
+      }
+    },
+    {
+      "id": "p289-pc-pni",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Perineural invasion",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 52.3,
+          "numerator": 11,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 51.9,
+          "numerator": 67,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Retrospective review of biopsy or prostatectomy reports, without central pathology review",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "hypothesisTest": {
+        "pValue": 1,
+        "relation": "equal",
+        "test": "Two-sided Fisher exact test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Presence of perineural invasion, % (N) | 52.3% (11) | 51.9% (67) | 1.00",
+        "location": "Table 3, Perineural invasion",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-by-hist",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Positive germline test by ductal or intraductal histology",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Present",
+          "percent": 40,
+          "numerator": 10,
+          "denominator": 25
+        },
+        {
+          "group": "Absent",
+          "percent": 9,
+          "numerator": 11,
+          "denominator": 125
+        }
+      ],
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017 by previously reported pathology",
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Among those with ductal/intraductal histology, the prevalence of a germline DRD mutation was 40% (10/25); while in those without ductal/intraductal histology, only 9% (11/125) harbored germline DRD lesions.",
+        "location": "Results, Clinical and pathologic characteristics"
+      }
+    },
+    {
+      "id": "p289-pc-by-invasion",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Positive germline test by lymphovascular invasion",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Present",
+          "percent": 38
+        },
+        {
+          "group": "Absent",
+          "percent": 8,
+          "numerator": 10,
+          "denominator": 121
+        }
+      ],
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017 by previously reported pathology (the printed positive-group fraction is malformed)",
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "In patients with positive LVI, the prevalence of a germline DRD mutation was 38% (1½9); while in those without LVI, only 8% (10/121) harbored a germline DRD alteration.",
+        "location": "Results, Clinical and pathologic characteristics"
+      }
+    },
+    {
+      "id": "p289-pc-psa",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "continuous-summary",
+      "endpoint": "Prostate-specific antigen at initial diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "measure": "Prostate-specific antigen",
+      "measureUnit": "ng/mL",
+      "timepoint": "At initial diagnosis",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "summary": {
+            "statistic": "median",
+            "value": 5.5,
+            "spread": {
+              "type": "range",
+              "lower": 1.3,
+              "upper": 22.0
+            }
+          }
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "summary": {
+            "statistic": "median",
+            "value": 8.6,
+            "spread": {
+              "type": "range",
+              "lower": 0.9,
+              "upper": 1540.0
+            }
+          }
+        }
+      ],
+      "context": {
+        "text": "Median PSA at diagnosis in patients who had a deleterious mutation was 5.5 ng/mL (range 1.3–22.0) versus 8.6 ng/mL (range 0.9–1540) in patients who had a germline-negative test (P = 0.012).",
+        "location": "Results, Clinical and pathologic characteristics"
+      },
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal",
+        "test": "Two-sided unpaired t test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Median (range) | 5.5 (1.3–22.0) | 8.6 (0.9–1540) | 0.01",
+        "location": "Table 3, Prostate-specific antigen",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-eligible",
+      "cohort": "p289-pc-nccn",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic, men evaluable for the historical nccn testing criteria",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Met historical NCCN genetic testing criteria",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Retrospective application to men with available family history, no metastases at diagnosis and Gleason score at least 7 as described in Results",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 55.6,
+          "numerator": 10,
+          "denominator": 18
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 20.0,
+          "numerator": 18,
+          "denominator": 90
+        }
+      ],
+      "context": {
+        "text": "Evaluable patients (N) | 18 | 90 | 0.06",
+        "location": "Table 3, evaluable men by germline status"
+      },
+      "subgroup": {
+        "definition": "Men evaluable for the historical NCCN testing criteria",
+        "basis": "measured-characteristic",
+        "containedIn": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Positive criteria, % (N) | 55.6% (10) | 20.0% (18)",
+        "location": "Table 3, historical testing criteria",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-missed",
+      "cohort": "p289-pc-nccn",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic, men evaluable for the historical nccn testing criteria",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Did not meet historical NCCN genetic testing criteria",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Retrospective application to men with available family history, no metastases at diagnosis and Gleason score at least 7 as described in Results",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 44.4,
+          "numerator": 8,
+          "denominator": 18
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 80.0,
+          "numerator": 72,
+          "denominator": 90
+        }
+      ],
+      "context": {
+        "text": "Evaluable patients (N) | 18 | 90 | 0.06",
+        "location": "Table 3, evaluable men by germline status"
+      },
+      "subgroup": {
+        "definition": "Men evaluable for the historical NCCN testing criteria",
+        "basis": "measured-characteristic",
+        "containedIn": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Negative criteria, % (N) | 44.4% (8) | 80.0% (72)",
+        "location": "Table 3, historical testing criteria",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-nccn-test",
+      "cohort": "p289-pc-nccn",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic, men evaluable for the historical nccn testing criteria",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "Meeting historical NCCN testing criteria by germline status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Pathogenic or likely pathogenic germline variant",
+        "No pathogenic or likely pathogenic germline variant, including uncertain variants alone"
+      ],
+      "groupSizes": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "n": 18
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "n": 90
+        }
+      ],
+      "context": {
+        "text": "Evaluable patients (N) | 18 | 90 | 0.06",
+        "location": "Table 3, evaluable men by germline status"
+      },
+      "subgroup": {
+        "definition": "Men evaluable for the historical NCCN testing criteria",
+        "basis": "measured-characteristic",
+        "containedIn": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.058,
+        "relation": "equal",
+        "test": "Two-sided Fisher exact test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Despite a trend in favor of germline-positive patients fulfilling these criteria, this association was not statistically significant (P = 0.058).",
+        "location": "Results, Family history"
+      }
+    },
+    {
+      "id": "p289-pc-neither",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Neither a pathogenic variant nor a variant of uncertain significance",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "All men tested",
+          "percent": 66,
+          "numerator": 99,
+          "denominator": 150
+        }
+      ],
+      "context": {
+        "text": "150 consecutive patients from the new consults clinic of one medical oncologist (E.S.A.) underwent germline genetic testing in an unselected fashion. Pathogenic inherited mutations were identified in 21 patients (14%); a list of these mutations is provided in Table 1.",
+        "location": "Results, Patients"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "while 99 patients (66%) had no deleterious germline abnormalities or VUS alleles.",
+        "location": "Results, Patients"
+      }
+    },
+    {
+      "id": "p289-pc-brca2",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Pathogenic germline variant in BRCA2",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "All men tested",
+          "percent": 6.0,
+          "numerator": 9,
+          "denominator": 150
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "BRCA2 | 9/150 (6.0%)",
+        "location": "Table 2, this study, BRCA2",
+        "tableHeader": "Gene | This study (N = 150) | Pritchard et al9 NEJM (N = 692)"
+      }
+    },
+    {
+      "id": "p289-pc-carrier-brca2",
+      "cohort": "p289-pc-carriers",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic, men with a positive germline test",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Share of positive tests involving BRCA2",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "Men with a positive germline test",
+          "percent": 43,
+          "numerator": 9,
+          "denominator": 21
+        }
+      ],
+      "context": {
+        "text": "Of the 21 patients testing positive for a deleterious germline mutation, the genes involved were as follows:",
+        "location": "Results, Patients"
+      },
+      "subgroup": {
+        "definition": "Men with a positive germline test",
+        "basis": "measured-characteristic",
+        "containedIn": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "BRCA2 (9 patients [43%])",
+        "location": "Results, Patients"
+      }
+    },
+    {
+      "id": "p289-pc-atm",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Pathogenic germline variant in ATM",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "All men tested",
+          "percent": 2.0,
+          "numerator": 3,
+          "denominator": 150
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "ATM | 3/150 (2.0%)",
+        "location": "Table 2, this study, ATM",
+        "tableHeader": "Gene | This study (N = 150) | Pritchard et al9 NEJM (N = 692)"
+      }
+    },
+    {
+      "id": "p289-pc-carrier-atm",
+      "cohort": "p289-pc-carriers",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic, men with a positive germline test",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Share of positive tests involving ATM",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "Men with a positive germline test",
+          "percent": 14,
+          "numerator": 3,
+          "denominator": 21
+        }
+      ],
+      "context": {
+        "text": "Of the 21 patients testing positive for a deleterious germline mutation, the genes involved were as follows:",
+        "location": "Results, Patients"
+      },
+      "subgroup": {
+        "definition": "Men with a positive germline test",
+        "basis": "measured-characteristic",
+        "containedIn": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "ATM (3 patients [14%])",
+        "location": "Results, Patients"
+      }
+    },
+    {
+      "id": "p289-pc-chek2",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Pathogenic germline variant in CHEK2",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "All men tested",
+          "percent": 2.0,
+          "numerator": 3,
+          "denominator": 150
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "CHEK2 | 3/150 (2.0%)",
+        "location": "Table 2, this study, CHEK2",
+        "tableHeader": "Gene | This study (N = 150) | Pritchard et al9 NEJM (N = 692)"
+      }
+    },
+    {
+      "id": "p289-pc-carrier-chek2",
+      "cohort": "p289-pc-carriers",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic, men with a positive germline test",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Share of positive tests involving CHEK2",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "Men with a positive germline test",
+          "percent": 14,
+          "numerator": 3,
+          "denominator": 21
+        }
+      ],
+      "context": {
+        "text": "Of the 21 patients testing positive for a deleterious germline mutation, the genes involved were as follows:",
+        "location": "Results, Patients"
+      },
+      "subgroup": {
+        "definition": "Men with a positive germline test",
+        "basis": "measured-characteristic",
+        "containedIn": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "CHEK2 (3 patients [14%])",
+        "location": "Results, Patients"
+      }
+    },
+    {
+      "id": "p289-pc-brca1",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Pathogenic germline variant in BRCA1",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "All men tested",
+          "percent": 1.3,
+          "numerator": 2,
+          "denominator": 150
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "BRCA1 | 2/150 (1.3%)",
+        "location": "Table 2, this study, BRCA1",
+        "tableHeader": "Gene | This study (N = 150) | Pritchard et al9 NEJM (N = 692)"
+      }
+    },
+    {
+      "id": "p289-pc-carrier-brca1",
+      "cohort": "p289-pc-carriers",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic, men with a positive germline test",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Share of positive tests involving BRCA1",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "Men with a positive germline test",
+          "percent": 9,
+          "numerator": 2,
+          "denominator": 21
+        }
+      ],
+      "context": {
+        "text": "Of the 21 patients testing positive for a deleterious germline mutation, the genes involved were as follows:",
+        "location": "Results, Patients"
+      },
+      "subgroup": {
+        "definition": "Men with a positive germline test",
+        "basis": "measured-characteristic",
+        "containedIn": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "BRCA1 (2 patients [9%])",
+        "location": "Results, Patients"
+      }
+    },
+    {
+      "id": "p289-pc-palb2",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Pathogenic germline variant in PALB2",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "All men tested",
+          "percent": 0.7,
+          "numerator": 1,
+          "denominator": 150
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "PALB2 | 1/150 (0.7%)",
+        "location": "Table 2, this study, PALB2",
+        "tableHeader": "Gene | This study (N = 150) | Pritchard et al9 NEJM (N = 692)"
+      }
+    },
+    {
+      "id": "p289-pc-carrier-palb2",
+      "cohort": "p289-pc-carriers",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic, men with a positive germline test",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Share of positive tests involving PALB2",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "Men with a positive germline test",
+          "percent": 5,
+          "numerator": 1,
+          "denominator": 21
+        }
+      ],
+      "context": {
+        "text": "Of the 21 patients testing positive for a deleterious germline mutation, the genes involved were as follows:",
+        "location": "Results, Patients"
+      },
+      "subgroup": {
+        "definition": "Men with a positive germline test",
+        "basis": "measured-characteristic",
+        "containedIn": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "PALB2 (1 patient [5%])",
+        "location": "Results, Patients"
+      }
+    },
+    {
+      "id": "p289-pc-nbn",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Pathogenic germline variant in NBN",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "All men tested",
+          "percent": 0.7,
+          "numerator": 1,
+          "denominator": 150
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "NBN | 1/150 (0.7%)",
+        "location": "Table 2, this study, NBN",
+        "tableHeader": "Gene | This study (N = 150) | Pritchard et al9 NEJM (N = 692)"
+      }
+    },
+    {
+      "id": "p289-pc-carrier-nbn",
+      "cohort": "p289-pc-carriers",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic, men with a positive germline test",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Share of positive tests involving NBN",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "Men with a positive germline test",
+          "percent": 5,
+          "numerator": 1,
+          "denominator": 21
+        }
+      ],
+      "context": {
+        "text": "Of the 21 patients testing positive for a deleterious germline mutation, the genes involved were as follows:",
+        "location": "Results, Patients"
+      },
+      "subgroup": {
+        "definition": "Men with a positive germline test",
+        "basis": "measured-characteristic",
+        "containedIn": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "NBN (1 patient [5%])",
+        "location": "Results, Patients"
+      }
+    },
+    {
+      "id": "p289-pc-msh6",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Pathogenic germline variant in MSH6",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "All men tested",
+          "percent": 0.7,
+          "numerator": 1,
+          "denominator": 150
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "MSH6 | 1/150 (0.7%)",
+        "location": "Table 2, this study, MSH6",
+        "tableHeader": "Gene | This study (N = 150) | Pritchard et al9 NEJM (N = 692)"
+      }
+    },
+    {
+      "id": "p289-pc-carrier-msh6",
+      "cohort": "p289-pc-carriers",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic, men with a positive germline test",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Share of positive tests involving MSH6",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "Men with a positive germline test",
+          "percent": 5,
+          "numerator": 1,
+          "denominator": 21
+        }
+      ],
+      "context": {
+        "text": "Of the 21 patients testing positive for a deleterious germline mutation, the genes involved were as follows:",
+        "location": "Results, Patients"
+      },
+      "subgroup": {
+        "definition": "Men with a positive germline test",
+        "basis": "measured-characteristic",
+        "containedIn": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "MSH6 (1 patient [5%])",
+        "location": "Results, Patients"
+      }
+    },
+    {
+      "id": "p289-pc-cdh1",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Pathogenic germline variant in CDH1",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "All men tested",
+          "percent": 0.7,
+          "numerator": 1,
+          "denominator": 150
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "CDH1 | 1/150 (0.7%)",
+        "location": "Table 2, this study, CDH1",
+        "tableHeader": "Gene | This study (N = 150) | Pritchard et al9 NEJM (N = 692)"
+      }
+    },
+    {
+      "id": "p289-pc-carrier-cdh1",
+      "cohort": "p289-pc-carriers",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic, men with a positive germline test",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Share of positive tests involving CDH1",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "Men with a positive germline test",
+          "percent": 5,
+          "numerator": 1,
+          "denominator": 21
+        }
+      ],
+      "context": {
+        "text": "Of the 21 patients testing positive for a deleterious germline mutation, the genes involved were as follows:",
+        "location": "Results, Patients"
+      },
+      "subgroup": {
+        "definition": "Men with a positive germline test",
+        "basis": "measured-characteristic",
+        "containedIn": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "CDH1 (1 patient [5%])",
+        "location": "Results, Patients"
+      }
+    },
+    {
+      "id": "p289-pc-vus",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Variant of uncertain significance without a concurrent pathogenic variant",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Saliva panel at germline testing from July 2016 to July 2017",
+      "groups": [
+        {
+          "group": "All men tested",
+          "percent": 20.0,
+          "numerator": 30,
+          "denominator": 150
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "“VUS” | 30/150 (20.0%)",
+        "location": "Table 2, this study, VUS",
+        "tableHeader": "Gene | This study (N = 150) | Pritchard et al9 NEJM (N = 692)"
+      }
+    },
+    {
+      "id": "p289-pc-diagnosis-age",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "continuous-summary",
+      "endpoint": "Age at initial diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "measure": "Age",
+      "measureUnit": "years",
+      "timepoint": "At initial diagnosis",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "summary": {
+            "statistic": "median",
+            "value": 61.0,
+            "spread": {
+              "type": "range",
+              "lower": 49.0,
+              "upper": 75.0
+            }
+          }
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "summary": {
+            "statistic": "median",
+            "value": 63.0,
+            "spread": {
+              "type": "range",
+              "lower": 41.0,
+              "upper": 88.0
+            }
+          }
+        }
+      ],
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "hypothesisTest": {
+        "pValue": 0.56,
+        "relation": "equal",
+        "test": "Two-sided unpaired t test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "At initial diagnosis | 61 (49–75) | 63 (41–88) | 0.56",
+        "location": "Table 3, Age",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-test-age",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "continuous-summary",
+      "endpoint": "Age at germline testing",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "measure": "Age",
+      "measureUnit": "years",
+      "timepoint": "At germline testing",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "summary": {
+            "statistic": "median",
+            "value": 65.0,
+            "spread": {
+              "type": "range",
+              "lower": 58.0,
+              "upper": 79.0
+            }
+          }
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "summary": {
+            "statistic": "median",
+            "value": 68.0,
+            "spread": {
+              "type": "range",
+              "lower": 44.0,
+              "upper": 88.0
+            }
+          }
+        }
+      ],
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "hypothesisTest": {
+        "pValue": 0.22,
+        "relation": "equal",
+        "test": "Two-sided unpaired t test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "At time of germline testing | 65 (58–79) | 68 (44–88) | 0.22",
+        "location": "Table 3, Age",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-white",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Race recorded as white",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 80.9,
+          "numerator": 17,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 89.1,
+          "numerator": 115,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Baseline clinic records",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "hypothesisTest": {
+        "pValue": 0.48,
+        "relation": "equal",
+        "test": "Two-sided Fisher exact test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "White | 80.9% (17) | 89.1% (115) | 0.48",
+        "location": "Table 3, Race recorded as white",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-nonwhite",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Race recorded as non-white",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 19.1,
+          "numerator": 4,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 10.9,
+          "numerator": 14,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Baseline clinic records",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Non-white | 19.1% (4) | 10.9% (14)",
+        "location": "Table 3, Race recorded as non-white",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-family-pc",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Family history of prostate cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 38.1,
+          "numerator": 8,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 40.3,
+          "numerator": 52,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Family history in the medical record at testing, first or second degree relatives",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "hypothesisTest": {
+        "pValue": 1,
+        "relation": "equal",
+        "test": "Two-sided Fisher exact test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "With prostate cancer | 38.1% (8) | 40.3% (52) | 1.00",
+        "location": "Table 3, Family history of prostate cancer",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-family-other",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Family history of breast, ovarian, uterine, colon, gastric or pancreatic cancer",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 52.3,
+          "numerator": 11,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 51.9,
+          "numerator": 67,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Family history in the medical record at testing, first or second degree relatives",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "hypothesisTest": {
+        "pValue": 1,
+        "relation": "equal",
+        "test": "Two-sided Fisher exact test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "With breast, ovarian, uterine, colon, gastric, or pancreatic cancer | 52.3% (11) | 51.9% (67) | 1.00",
+        "location": "Table 3, Family history of breast, ovarian, uterine, colon, gastric or pancreatic cancer",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-surgery",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Prostatectomy tissue used for histology",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 71.4,
+          "numerator": 15,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 63.6,
+          "numerator": 82,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Retrospective review of biopsy or prostatectomy reports, without central pathology review",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal",
+        "test": "Two-sided Fisher exact test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Radical prostatectomy, % (N) | 71.4% (15) | 63.6% (82) | 0.62",
+        "location": "Table 3, Prostatectomy tissue used for histology",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-biopsy",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Prostate biopsy tissue used for histology",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 28.6,
+          "numerator": 6,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 36.4,
+          "numerator": 47,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Retrospective review of biopsy or prostatectomy reports, without central pathology review",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Prostate biopsies, % (N) | 28.6% (6) | 36.4% (47)",
+        "location": "Table 3, Prostate biopsy tissue used for histology",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-bcr",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Biochemical recurrence after local therapy",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 38.1,
+          "numerator": 8,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 48.1,
+          "numerator": 62,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Clinical state at germline testing",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Biochemical recurrence after local therapy, % (N) | 38.1% (8) | 48.1% (62) | 0.61",
+        "location": "Table 3, Biochemical recurrence after local therapy",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-mhspc",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Metastatic hormone-sensitive disease",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 19.0,
+          "numerator": 4,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 19.4,
+          "numerator": 25,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Clinical state at germline testing",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Metastatic hormone-sensitive PCa, % (N) | 19.0% (4) | 19.4% (25)",
+        "location": "Table 3, Metastatic hormone-sensitive disease",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-mcrpc",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Metastatic castration-resistant disease",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 42.9,
+          "numerator": 9,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 32.5,
+          "numerator": 42,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Clinical state at germline testing",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Metastatic castration-resistant PCa, % (N) | 42.9% (9) | 32.5% (42)",
+        "location": "Table 3, Metastatic castration-resistant disease",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-early",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "T1 or T2 disease",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 33.3,
+          "numerator": 7,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 34.8,
+          "numerator": 45,
+          "denominator": 129
+        }
+      ],
+      "assessment": "At diagnosis, pathological T stage after prostatectomy and clinical T stage otherwise",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "T1/T2 | 33.3% (7) | 34.8% (45) | 0.81",
+        "location": "Table 3, T1 or T2 disease",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-advanced",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "T3 or T4 disease",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 61.9,
+          "numerator": 13,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 52.7,
+          "numerator": 68,
+          "denominator": 129
+        }
+      ],
+      "assessment": "At diagnosis, pathological T stage after prostatectomy and clinical T stage otherwise",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "T3/T4 | 61.9% (13) | 52.7% (68)",
+        "location": "Table 3, T3 or T4 disease",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-missing-t",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "T stage not reported",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 4.7,
+          "numerator": 1,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 12.4,
+          "numerator": 16,
+          "denominator": 129
+        }
+      ],
+      "assessment": "At diagnosis, pathological T stage after prostatectomy and clinical T stage otherwise",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Not reported | 4.7% (1) | 12.4% (16)",
+        "location": "Table 3, T stage not reported",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-m1",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Metastatic disease at diagnosis",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 14.2,
+          "numerator": 3,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 23.2,
+          "numerator": 30,
+          "denominator": 129
+        }
+      ],
+      "assessment": "At initial diagnosis",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "hypothesisTest": {
+        "pValue": 0.4,
+        "relation": "equal",
+        "test": "Two-sided Fisher exact test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "M1 disease at diagnosis, % (N) | 14.2% (3) | 23.2% (30) | 0.40",
+        "location": "Table 3, Metastatic disease at diagnosis",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-low",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Gleason sum below 7 as printed",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 23.8,
+          "numerator": 5,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 40.3,
+          "numerator": 52,
+          "denominator": 129
+        }
+      ],
+      "assessment": "At diagnosis, using the table labels as printed. The narrative also uses a different high score threshold.",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "<7 | 23.8% (5) | 40.3% (52) | 0.15",
+        "location": "Table 3, Gleason sum below 7 as printed",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-high",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Gleason sum above 8 as printed",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 76.1,
+          "numerator": 16,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 58.1,
+          "numerator": 75,
+          "denominator": 129
+        }
+      ],
+      "assessment": "At diagnosis, using the table labels as printed. The narrative also uses a different high score threshold.",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": ">8 | 76.1% (16) | 58.1% (75)",
+        "location": "Table 3, Gleason sum above 8 as printed",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      },
+      "sourceConflict": {
+        "text": "There was no significant association between Gleason sum and germline mutational status, despite a numerically greater number of Gleason ≥8 cases in the germline-positive group (76% vs 58%, P = 0.15).",
+        "location": "Results, Clinical and pathologic characteristics",
+        "note": "Table 3 prints above 8, while the group comparison in the text uses 8 or higher. The boundary cannot be resolved from these counts."
+      }
+    },
+    {
+      "id": "p289-pc-missing-g",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "Gleason sum not reported",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "percent": 0.0,
+          "numerator": 0,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "percent": 1.6,
+          "numerator": 2,
+          "denominator": 129
+        }
+      ],
+      "assessment": "At diagnosis, using the table labels as printed. The narrative also uses a different high score threshold.",
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Not reported | 0% (0) | 1.6% (2)",
+        "location": "Table 3, Gleason sum not reported",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-clinical-test",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "Clinical state at germline testing across all three disease states",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Pathogenic or likely pathogenic germline variant",
+        "No pathogenic or likely pathogenic germline variant, including uncertain variants alone"
+      ],
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "hypothesisTest": {
+        "pValue": 0.61,
+        "relation": "equal",
+        "test": "Two-sided Fisher exact test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Biochemical recurrence after local therapy, % (N) | 38.1% (8) | 48.1% (62) | 0.61",
+        "location": "Table 3, Clinical state at germline testing across all three disease states, overall test",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-stage-test",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "At diagnosis, pathological T stage after prostatectomy and clinical T stage otherwise",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Pathogenic or likely pathogenic germline variant",
+        "No pathogenic or likely pathogenic germline variant, including uncertain variants alone"
+      ],
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "hypothesisTest": {
+        "pValue": 0.81,
+        "relation": "equal",
+        "test": "Two-sided Fisher exact test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "T1/T2 | 33.3% (7) | 34.8% (45) | 0.81",
+        "location": "Table 3, At diagnosis, pathological T stage after prostatectomy and clinical T stage otherwise, overall test",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-gleason-test",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "Gleason sum at diagnosis across reported categories",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Pathogenic or likely pathogenic germline variant",
+        "No pathogenic or likely pathogenic germline variant, including uncertain variants alone"
+      ],
+      "context": {
+        "text": "Total no. of patients | N = 21 | N = 129 | P value",
+        "location": "Table 3, mutation positive then negative"
+      },
+      "hypothesisTest": {
+        "pValue": 0.15,
+        "relation": "equal",
+        "test": "Two-sided Fisher exact test"
+      },
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "<7 | 23.8% (5) | 40.3% (52) | 0.15",
+        "location": "Table 3, Gleason sum at diagnosis across reported categories, overall test",
+        "tableHeader": " | Germline mutation positive | Germline mutation negative | "
+      }
+    },
+    {
+      "id": "p289-pc-ductal",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "observed-proportion",
+      "endpoint": "Ductal histology",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "numerator": 5,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "numerator": 3,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Retrospective review of biopsy or prostatectomy reports, without central pathology review",
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "To this end, ductal or intraductal histology was present in 48% of patients (10/21, five ductal, and five intraductal) who had a positive germline test, compared to only 12% of patients (15/129, three ductal and twelve intraductal) with a negative germline test (P = 0.003).",
+        "location": "Results, Clinical and pathologic characteristics"
+      }
+    },
+    {
+      "id": "p289-pc-intraductal",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "observed-proportion",
+      "endpoint": "Intraductal histology",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Pathogenic or likely pathogenic germline variant",
+          "numerator": 5,
+          "denominator": 21
+        },
+        {
+          "group": "No pathogenic or likely pathogenic germline variant, including uncertain variants alone",
+          "numerator": 12,
+          "denominator": 129
+        }
+      ],
+      "assessment": "Retrospective review of biopsy or prostatectomy reports, without central pathology review",
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "To this end, ductal or intraductal histology was present in 48% of patients (10/21, five ductal, and five intraductal) who had a positive germline test, compared to only 12% of patients (15/129, three ductal and twelve intraductal) with a negative germline test (P = 0.003).",
+        "location": "Results, Clinical and pathologic characteristics"
+      }
+    },
+    {
+      "id": "p289-pc-grade-sensitivity",
+      "cohort": "p289-pc",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Germline mutation status in the alternative Gleason comparison",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Gleason score 9 to 10"
+        },
+        {
+          "group": "Gleason score 7 or lower"
+        }
+      ],
+      "direction": "No relationship reported",
+      "numbersIn": "Data not shown",
+      "analysis": "exploratory",
+      "multiplicity": {
+        "adjusted": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Also, there was no relationship between the presence of germline DRD mutations and Gleason score 9–10 disease when compared against Gleason ≤7 disease (data not shown).",
+        "location": "Results, Clinical and pathologic characteristics"
+      }
+    },
+    {
+      "id": "p289-pc-documented-stage",
+      "cohort": "p289-pc-stage",
+      "population": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic with documented T stage",
+      "analysisUnit": "patients",
+      "kind": "reported-percentage",
+      "endpoint": "T3 or T4 disease among men with documented T stage",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Men with documented T stage",
+          "percent": 61,
+          "denominator": 133
+        }
+      ],
+      "assessment": "At diagnosis, pathological T stage after prostatectomy and clinical T stage otherwise",
+      "context": {
+        "text": "Pathological tumor stage in those with prostatectomy, otherwise clinical tumor stage.",
+        "location": "Table 3, footnote"
+      },
+      "subgroup": {
+        "definition": "Documented T stage",
+        "basis": "measured-characteristic",
+        "containedIn": "Men with recurrent or metastatic prostate cancer tested in one Johns Hopkins clinic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524639/",
+        "text": "Advanced tumor (T) stage (T3 or T4 disease) was diagnosed in the majority of men in whom the T stage was documented (133 men). Overall, 61% of patients presented with a T3 orT4 tumor.",
+        "location": "Results, Clinical and pathologic characteristics"
+      }
+    }
+  ],
+  "29443960": [
+    {
+      "id": "p289-uc-excluded",
+      "cohort": "p289-uc-phenotypes",
+      "population": "Pretreatment tumours with immune phenotyping in IMvigor210",
+      "analysisUnit": "tumours",
+      "kind": "reported-percentage",
+      "endpoint": "Immune excluded phenotype",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Phenotyped tumours",
+          "percent": 47
+        }
+      ],
+      "assessment": "Pretreatment tumour histology",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In our mUC cohort, a significant proportion of tumours (47%) exhibited the excluded phenotype, whereas desert and inflamed tumours comprised only 27% and 26% (Extended Data Fig. 2f; Fig. 2a,b).",
+        "location": "Main text, tumour immune phenotypes"
+      }
+    },
+    {
+      "id": "p289-uc-desert",
+      "cohort": "p289-uc-phenotypes",
+      "population": "Pretreatment tumours with immune phenotyping in IMvigor210",
+      "analysisUnit": "tumours",
+      "kind": "reported-percentage",
+      "endpoint": "Immune desert phenotype",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Phenotyped tumours",
+          "percent": 27
+        }
+      ],
+      "assessment": "Pretreatment tumour histology",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In our mUC cohort, a significant proportion of tumours (47%) exhibited the excluded phenotype, whereas desert and inflamed tumours comprised only 27% and 26% (Extended Data Fig. 2f; Fig. 2a,b).",
+        "location": "Main text, tumour immune phenotypes"
+      }
+    },
+    {
+      "id": "p289-uc-inflamed",
+      "cohort": "p289-uc-phenotypes",
+      "population": "Pretreatment tumours with immune phenotyping in IMvigor210",
+      "analysisUnit": "tumours",
+      "kind": "reported-percentage",
+      "endpoint": "Immune inflamed phenotype",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Phenotyped tumours",
+          "percent": 26
+        }
+      ],
+      "assessment": "Pretreatment tumour histology",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In our mUC cohort, a significant proportion of tumours (47%) exhibited the excluded phenotype, whereas desert and inflamed tumours comprised only 27% and 26% (Extended Data Fig. 2f; Fig. 2a,b).",
+        "location": "Main text, tumour immune phenotypes"
+      }
+    },
+    {
+      "id": "p289-uc-ic",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Pretreatment immune cell PD-L1 expression and response",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Response was associated with immune cell PD-L1 expression",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 1a",
+      "context": {
+        "text": "Assessment of the association of PD-L1 expression on tumour-infiltrating immune cells (IC) on baseline tumours with response (objective response rate) was a co-primary endpoint.",
+        "location": "Supplementary Discussion, NIHMS933364-supplement-1.pdf, PDF page 2"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "As found previously2,4, PD-L1 expression on IC (>5% of cells with SP142 antibody) was significantly associated with response (Fig. 1a).",
+        "location": "Main text, Figure 1a"
+      },
+      "analysis": "co-primary",
+      "testNamed": "Two-sided Fisher exact test"
+    },
+    {
+      "id": "p289-uc-tc",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Pretreatment tumour cell PD-L1 expression and response",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "No association reported for tumour cell expression",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Extended Data Figure 1b",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In contrast, PD-L1 expression on tumour cells (TC) was not associated with response (Extended Data Fig. 1b).",
+        "location": "Main text, Extended Data Figure 1b"
+      },
+      "testNamed": "Two-sided Fisher exact test"
+    },
+    {
+      "id": "p289-uc-teff",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "CD8 T-effector signature and response to atezolizumab",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Associated with response, particularly complete response",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 1b",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "A gene set associated with CD8+ T-effector (Teff) cells4,5 was highly correlated with IC (Extended Data Fig. 1c,d; Supplemental Discussion). It was also significantly associated with response, particularly with CR, and with overall survival (Fig. 1b,c).",
+        "location": "Main text, Figure 1b"
+      }
+    },
+    {
+      "id": "p289-uc-teff-os",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival by pretreatment cd8 t-effector signature",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Higher CD8 T-effector signature"
+        },
+        {
+          "group": "Lower CD8 T-effector signature"
+        }
+      ],
+      "direction": "An association with overall survival was reported across signature scores.",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 1c",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "A gene set associated with CD8+ T-effector (Teff) cells4,5 was highly correlated with IC (Extended Data Fig. 1c,d; Supplemental Discussion). It was also significantly associated with response, particularly with CR, and with overall survival (Fig. 1b,c).",
+        "location": "Main text, Figure 1c"
+      },
+      "context": {
+        "text": "Pre-treatment tumour samples from a large phase 2 trial (IMvigor210) investigating the clinical activity of PD-L1 blockade with atezolizumab in mUC were used for an integrated biomarker evaluation (Extended Data Fig. 1a; Supplemental Discussion).",
+        "location": "Main text, biomarker evaluation"
+      }
+    },
+    {
+      "id": "p289-uc-tmb",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Tumour mutation burden and response to atezolizumab",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Associated with response",
+      "numbersIn": "Figure 1d",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In mUC, TMB correlates with response to immune checkpoint inhibitors4,5. We confirmed these findings (Fig. 1d,e) and showed that computationally predicted tumour neoantigen burden behaved similarly (Extended Data Fig. 1e,f), suggesting that the relevance of TMB reflects an increased potential for immunogenicity8–11.",
+        "location": "Main text, Figure 1d"
+      }
+    },
+    {
+      "id": "p289-uc-neoantigen",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Predicted neoantigen burden and response to atezolizumab",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Similar association with response to that of tumour mutation burden",
+      "numbersIn": "Extended Data Figure 1e",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In mUC, TMB correlates with response to immune checkpoint inhibitors4,5. We confirmed these findings (Fig. 1d,e) and showed that computationally predicted tumour neoantigen burden behaved similarly (Extended Data Fig. 1e,f), suggesting that the relevance of TMB reflects an increased potential for immunogenicity8–11.",
+        "location": "Main text, Extended Data Figure 1e"
+      }
+    },
+    {
+      "id": "p289-uc-apobec",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "APOBEC3A and APOBEC3B expression and response to atezolizumab",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Both were correlated with response",
+      "numbersIn": "Extended Data Figure 1i,j and Supplementary Tables S2 and S3",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Expression levels for APOBEC3A and APOBEC3B, two cytidine deaminases up-regulated in urothelial and other cancers12,13, were also correlated with TMB and response (Extended Data Fig. 1i,j; Supplementary Tables S2 and S3).",
+        "location": "Main text, Extended Data Figure 1i,j"
+      }
+    },
+    {
+      "id": "p289-uc-ddr",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "DNA damage response gene set mutation and response to atezolizumab",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Higher response rate with DNA damage response gene mutations. Figure 1f excludes TP53.",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 1f",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Finally, tumours with one or more mutations in DDR or cell cycle regulator gene sets gene set had significantly higher TMB and response rates (Fig. 1f,g; Extended Data Fig. 1k,l; Supplementary Tables S4,S5).",
+        "location": "Main text, Figure 1f"
+      }
+    },
+    {
+      "id": "p289-uc-ddr-tmb",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Tumour mutation burden by dna damage response gene set mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Mutation present"
+        },
+        {
+          "group": "Mutation absent"
+        }
+      ],
+      "direction": "Higher mutation burden with mutations",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 1g",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Finally, tumours with one or more mutations in DDR or cell cycle regulator gene sets gene set had significantly higher TMB and response rates (Fig. 1f,g; Extended Data Fig. 1k,l; Supplementary Tables S4,S5).",
+        "location": "Main text, Figure 1g"
+      }
+    },
+    {
+      "id": "p289-uc-cycle",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Cell cycle regulator gene set mutation and response to atezolizumab",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Higher response rate with mutations in the main text. Extended Data Figure 1 reports no significant association after excluding TP53.",
+      "numbersIn": "Extended Data Figure 1l",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Finally, tumours with one or more mutations in DDR or cell cycle regulator gene sets gene set had significantly higher TMB and response rates (Fig. 1f,g; Extended Data Fig. 1k,l; Supplementary Tables S4,S5).",
+        "location": "Main text, Extended Data Figure 1k,l"
+      }
+    },
+    {
+      "id": "p289-uc-cycle-tmb",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Tumour mutation burden by cell cycle regulator gene set mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Mutation present"
+        },
+        {
+          "group": "Mutation absent"
+        }
+      ],
+      "direction": "Higher mutation burden with mutations in the main text. Extended Data Figure 1 reports no significant association after excluding TP53.",
+      "numbersIn": "Extended Data Figure 1k",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Finally, tumours with one or more mutations in DDR or cell cycle regulator gene sets gene set had significantly higher TMB and response rates (Fig. 1f,g; Extended Data Fig. 1k,l; Supplementary Tables S4,S5).",
+        "location": "Main text, Extended Data Figure 1k,k,l"
+      }
+    },
+    {
+      "id": "p289-uc-ifng",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Interferon gamma expression and response to atezolizumab",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Higher in responders",
+      "statedSignificance": "significant",
+      "numbersIn": "Extended Data Figure 2b",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "We observed significantly enhanced expression of IFN-γ in responders, whereas IFNGR1 expression was significantly higher in non-responders (Extended Data Fig. 2b,c).",
+        "location": "Main text, Extended Data Figure 2b"
+      }
+    },
+    {
+      "id": "p289-uc-ifngr",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Interferon gamma receptor IFNGR1 expression and response to atezolizumab",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Higher in non-responders",
+      "statedSignificance": "significant",
+      "numbersIn": "Extended Data Figure 2c",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "We observed significantly enhanced expression of IFN-γ in responders, whereas IFNGR1 expression was significantly higher in non-responders (Extended Data Fig. 2b,c).",
+        "location": "Main text, Extended Data Figure 2c"
+      }
+    },
+    {
+      "id": "p289-uc-tgfb",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "TGFB1 expression and response to atezolizumab",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Higher mean expression in non-responders",
+      "numbersIn": "Figure 1h",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In our data, the two top-scoring TGF-β pathway genes represent a TGF-β ligand, TGFB1, and a TGF-β receptor, TGFBR2. Both showed increased mean expression in non-responders and association with reduced overall survival (Fig. 1h,i; Extended Data Fig. 2d,e).",
+        "location": "Main text, Figure 1h"
+      }
+    },
+    {
+      "id": "p289-uc-tgfb-os",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival by pretreatment tgfb1 expression",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Higher TGFB1 expression"
+        },
+        {
+          "group": "Lower TGFB1 expression"
+        }
+      ],
+      "direction": "Higher expression associated with shorter survival",
+      "numbersIn": "Figure 1i",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In our data, the two top-scoring TGF-β pathway genes represent a TGF-β ligand, TGFB1, and a TGF-β receptor, TGFBR2. Both showed increased mean expression in non-responders and association with reduced overall survival (Fig. 1h,i; Extended Data Fig. 2d,e).",
+        "location": "Main text, Figure 1i"
+      },
+      "context": {
+        "text": "Pre-treatment tumour samples from a large phase 2 trial (IMvigor210) investigating the clinical activity of PD-L1 blockade with atezolizumab in mUC were used for an integrated biomarker evaluation (Extended Data Fig. 1a; Supplemental Discussion).",
+        "location": "Main text, biomarker evaluation"
+      }
+    },
+    {
+      "id": "p289-uc-tgfbr",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "TGFBR2 expression and response to atezolizumab",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Higher mean expression in non-responders",
+      "numbersIn": "Extended Data Figure 2d",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In our data, the two top-scoring TGF-β pathway genes represent a TGF-β ligand, TGFB1, and a TGF-β receptor, TGFBR2. Both showed increased mean expression in non-responders and association with reduced overall survival (Fig. 1h,i; Extended Data Fig. 2d,e).",
+        "location": "Main text, Extended Data Figure 2d"
+      }
+    },
+    {
+      "id": "p289-uc-tgfbr-os",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival by pretreatment tgfbr2 expression",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Higher TGFBR2 expression"
+        },
+        {
+          "group": "Lower TGFBR2 expression"
+        }
+      ],
+      "direction": "Higher expression associated with shorter survival",
+      "numbersIn": "Extended Data Figure 2e",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In our data, the two top-scoring TGF-β pathway genes represent a TGF-β ligand, TGFB1, and a TGF-β receptor, TGFBR2. Both showed increased mean expression in non-responders and association with reduced overall survival (Fig. 1h,i; Extended Data Fig. 2d,e).",
+        "location": "Main text, Extended Data Figure 2e"
+      },
+      "context": {
+        "text": "Pre-treatment tumour samples from a large phase 2 trial (IMvigor210) investigating the clinical activity of PD-L1 blockade with atezolizumab in mUC were used for an integrated biomarker evaluation (Extended Data Fig. 1a; Supplemental Discussion).",
+        "location": "Main text, biomarker evaluation"
+      }
+    },
+    {
+      "id": "p289-uc-teff-order",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Pretreatment CD8 T-effector signature by immune phenotype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Immune desert"
+        },
+        {
+          "group": "Immune excluded"
+        },
+        {
+          "group": "Immune inflamed"
+        }
+      ],
+      "direction": "Lowest in desert, intermediate in excluded and highest in inflamed tumours",
+      "numbersIn": "Figure 2c",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Average signal for the CD8+ Teff signature was lowest in desert, intermediate in excluded, and highest in inflamed tumours (Fig. 2c), and was significantly associated with response in inflamed tumours only, consistent with a model in which the absence of CD8+ T cells, or their spatial separation from tumour cells, makes the signature irrelevant.",
+        "location": "Main text, Figure 2c"
+      }
+    },
+    {
+      "id": "p289-uc-pan-order",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Pretreatment fibroblast TGF-beta response signature by immune phenotype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Immune desert"
+        },
+        {
+          "group": "Immune excluded"
+        },
+        {
+          "group": "Immune inflamed"
+        }
+      ],
+      "direction": "Higher in inflamed and excluded tumours than in immune deserts",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 2d",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Average expression for this signature was low in immune deserts but significantly higher in inflamed and excluded tumours.",
+        "location": "Main text, Figure 2d"
+      }
+    },
+    {
+      "id": "p289-uc-teff-excluded",
+      "cohort": "p289-uc-excluded",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune excluded tumours",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "CD8 T-effector signature and response in immune excluded tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "No significant association reported in this phenotype",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Figure 2c",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "subgroup": {
+        "definition": "Immune excluded tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "testNamed": "Two-sided t test with Bonferroni correction across immune phenotypes",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Average signal for the CD8+ Teff signature was lowest in desert, intermediate in excluded, and highest in inflamed tumours (Fig. 2c), and was significantly associated with response in inflamed tumours only, consistent with a model in which the absence of CD8+ T cells, or their spatial separation from tumour cells, makes the signature irrelevant.",
+        "location": "Main text, Figure 2c"
+      }
+    },
+    {
+      "id": "p289-uc-teff-inflamed",
+      "cohort": "p289-uc-inflamed",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune inflamed tumours",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "CD8 T-effector signature and response in immune inflamed tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Associated with response",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 2c",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "subgroup": {
+        "definition": "Immune inflamed tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "testNamed": "Two-sided t test with Bonferroni correction across immune phenotypes",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Average signal for the CD8+ Teff signature was lowest in desert, intermediate in excluded, and highest in inflamed tumours (Fig. 2c), and was significantly associated with response in inflamed tumours only, consistent with a model in which the absence of CD8+ T cells, or their spatial separation from tumour cells, makes the signature irrelevant.",
+        "location": "Main text, Figure 2c"
+      }
+    },
+    {
+      "id": "p289-uc-teff-desert",
+      "cohort": "p289-uc-desert",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune desert tumours",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "CD8 T-effector signature and response in immune desert tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "No significant association reported in this phenotype",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Figure 2c",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "subgroup": {
+        "definition": "Immune desert tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "testNamed": "Two-sided t test with Bonferroni correction across immune phenotypes",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Average signal for the CD8+ Teff signature was lowest in desert, intermediate in excluded, and highest in inflamed tumours (Fig. 2c), and was significantly associated with response in inflamed tumours only, consistent with a model in which the absence of CD8+ T cells, or their spatial separation from tumour cells, makes the signature irrelevant.",
+        "location": "Main text, Figure 2c"
+      }
+    },
+    {
+      "id": "p289-uc-pan-excluded",
+      "cohort": "p289-uc-excluded",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune excluded tumours",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Fibroblast TGF-beta response signature and response in immune excluded tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Associated with non-response",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 2d",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "subgroup": {
+        "definition": "Immune excluded tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "testNamed": "Two-sided t test with Bonferroni correction across immune phenotypes",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Consistent with a role for TGF-β pathway activation in TME fibroblasts, the Pan-F-TBRS was significantly associated with non-response in excluded tumours only (Fig. 2d).",
+        "location": "Main text, Figure 2d"
+      }
+    },
+    {
+      "id": "p289-uc-pan-inflamed",
+      "cohort": "p289-uc-inflamed",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune inflamed tumours",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Fibroblast TGF-beta response signature and response in immune inflamed tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "No significant association reported in this phenotype",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Figure 2d",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "subgroup": {
+        "definition": "Immune inflamed tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "testNamed": "Two-sided t test with Bonferroni correction across immune phenotypes",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Consistent with a role for TGF-β pathway activation in TME fibroblasts, the Pan-F-TBRS was significantly associated with non-response in excluded tumours only (Fig. 2d).",
+        "location": "Main text, Figure 2d"
+      }
+    },
+    {
+      "id": "p289-uc-pan-desert",
+      "cohort": "p289-uc-desert",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune desert tumours",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Fibroblast TGF-beta response signature and response in immune desert tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "No significant association reported in this phenotype",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Figure 2d",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "subgroup": {
+        "definition": "Immune desert tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "testNamed": "Two-sided t test with Bonferroni correction across immune phenotypes",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Consistent with a role for TGF-β pathway activation in TME fibroblasts, the Pan-F-TBRS was significantly associated with non-response in excluded tumours only (Fig. 2d).",
+        "location": "Main text, Figure 2d"
+      }
+    },
+    {
+      "id": "p289-uc-tmb-excluded",
+      "cohort": "p289-uc-excluded",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune excluded tumours",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Tumour mutation burden and response in immune excluded tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Associated with response",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 2e",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "subgroup": {
+        "definition": "Immune excluded tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "testNamed": "Two-sided t test with Bonferroni correction across immune phenotypes",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "TMB was significantly associated with response in both excluded and inflamed tumours (Fig. 2e).",
+        "location": "Main text, Figure 2e"
+      }
+    },
+    {
+      "id": "p289-uc-tmb-inflamed",
+      "cohort": "p289-uc-inflamed",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune inflamed tumours",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Tumour mutation burden and response in immune inflamed tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Associated with response",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 2e",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "subgroup": {
+        "definition": "Immune inflamed tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "testNamed": "Two-sided t test with Bonferroni correction across immune phenotypes",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "TMB was significantly associated with response in both excluded and inflamed tumours (Fig. 2e).",
+        "location": "Main text, Figure 2e"
+      }
+    },
+    {
+      "id": "p289-uc-gu",
+      "cohort": "p289-uc-lund",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Response by Lund molecular subtype",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Lund genomically unstable"
+        },
+        {
+          "group": "Other Lund subtypes"
+        }
+      ],
+      "direction": "Response enriched in the genomically unstable group",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 3",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Consistent with the importance of TMB, we observed that the GU subtype was significantly enriched for response (Fig. 3).",
+        "location": "Main text, Figure 3"
+      }
+    },
+    {
+      "id": "p289-uc-overlap-response",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Response to atezolizumab by overlapping molecular classifications",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Lund genomically unstable only"
+        },
+        {
+          "group": "TCGA luminal II only"
+        },
+        {
+          "group": "Both classifications"
+        }
+      ],
+      "direction": "The authors describe favourable response for Lund alone and less response for TCGA alone.",
+      "numbersIn": "Extended Data Figure 4c to e",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Instead, we identified the source of the difference by separately evaluating patients classified as TCGA luminal II only, Lund GU only, or both (Extended Data Fig. 4c). GU-only tumours had the lowest CD8+ Teff signature scores and lowest TMB but responded favourably; in contrast, luminal II-only tumours showed sharply elevated Pan-F-TBRS scores and responded poorly (Extended Data Fig. 4d,e).",
+        "location": "Main text, Extended Data Figure 4c to e"
+      }
+    },
+    {
+      "id": "p289-uc-overlap-teff",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "CD8 T-effector score by overlapping molecular classifications",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Lund genomically unstable only"
+        },
+        {
+          "group": "TCGA luminal II only"
+        },
+        {
+          "group": "Both classifications"
+        }
+      ],
+      "direction": "Lowest in the Lund-only group",
+      "numbersIn": "Extended Data Figure 4c to e",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Instead, we identified the source of the difference by separately evaluating patients classified as TCGA luminal II only, Lund GU only, or both (Extended Data Fig. 4c). GU-only tumours had the lowest CD8+ Teff signature scores and lowest TMB but responded favourably; in contrast, luminal II-only tumours showed sharply elevated Pan-F-TBRS scores and responded poorly (Extended Data Fig. 4d,e).",
+        "location": "Main text, Extended Data Figure 4c to e"
+      }
+    },
+    {
+      "id": "p289-uc-overlap-tmb",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Tumour mutation burden by overlapping molecular classifications",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Lund genomically unstable only"
+        },
+        {
+          "group": "TCGA luminal II only"
+        },
+        {
+          "group": "Both classifications"
+        }
+      ],
+      "direction": "Lowest in the Lund-only group",
+      "numbersIn": "Extended Data Figure 4c to e",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Instead, we identified the source of the difference by separately evaluating patients classified as TCGA luminal II only, Lund GU only, or both (Extended Data Fig. 4c). GU-only tumours had the lowest CD8+ Teff signature scores and lowest TMB but responded favourably; in contrast, luminal II-only tumours showed sharply elevated Pan-F-TBRS scores and responded poorly (Extended Data Fig. 4d,e).",
+        "location": "Main text, Extended Data Figure 4c to e"
+      }
+    },
+    {
+      "id": "p289-uc-overlap-pan",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Fibroblast TGF-beta response score by overlapping molecular classifications",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Lund genomically unstable only"
+        },
+        {
+          "group": "TCGA luminal II only"
+        },
+        {
+          "group": "Both classifications"
+        }
+      ],
+      "direction": "Elevated in the TCGA-only group",
+      "numbersIn": "Extended Data Figure 4c to e",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Instead, we identified the source of the difference by separately evaluating patients classified as TCGA luminal II only, Lund GU only, or both (Extended Data Fig. 4c). GU-only tumours had the lowest CD8+ Teff signature scores and lowest TMB but responded favourably; in contrast, luminal II-only tumours showed sharply elevated Pan-F-TBRS scores and responded poorly (Extended Data Fig. 4d,e).",
+        "location": "Main text, Extended Data Figure 4c to e"
+      }
+    },
+    {
+      "id": "p289-uc-excluded-signature-wald",
+      "cohort": "p289-uc-model-excluded",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune excluded tumours, evaluable response, gene expression data and positive mutation burden",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "Single predictor association with response for Fibroblast TGF-beta response signature in immune excluded tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Complete or partial response",
+        "Stable or progressive disease"
+      ],
+      "analysis": "exploratory",
+      "model": {
+        "type": "logistic",
+        "name": "Complete or partial response versus stable or progressive disease",
+        "covariates": [
+          "Fibroblast TGF-beta response signature"
+        ]
+      },
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0033,
+        "relation": "equal",
+        "test": "Wald test"
+      },
+      "subgroup": {
+        "definition": "Immune excluded tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "For excluded tumours both the Pan-F-TBRS signature and TMB were associated with response as singletons (GLM Wald p = 0.0033 and 0.0001, respectively); combining the two, including an interaction term between Pan-F-TBRS and TMB, provided statistically significant improvement over either term as a singleton (likelihood ratio p = 6.23 × 10-5 and 0.02125, respectively).",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1, phenotype-specific models"
+      }
+    },
+    {
+      "id": "p289-uc-excluded-tmb-wald",
+      "cohort": "p289-uc-model-excluded",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune excluded tumours, evaluable response, gene expression data and positive mutation burden",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "Single predictor association with response for Log-transformed tumour mutation burden in immune excluded tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Complete or partial response",
+        "Stable or progressive disease"
+      ],
+      "analysis": "exploratory",
+      "model": {
+        "type": "logistic",
+        "name": "Complete or partial response versus stable or progressive disease",
+        "covariates": [
+          "Log-transformed tumour mutation burden"
+        ]
+      },
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "equal",
+        "test": "Wald test"
+      },
+      "subgroup": {
+        "definition": "Immune excluded tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "For excluded tumours both the Pan-F-TBRS signature and TMB were associated with response as singletons (GLM Wald p = 0.0033 and 0.0001, respectively); combining the two, including an interaction term between Pan-F-TBRS and TMB, provided statistically significant improvement over either term as a singleton (likelihood ratio p = 6.23 × 10-5 and 0.02125, respectively).",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1, phenotype-specific models"
+      }
+    },
+    {
+      "id": "p289-uc-excluded-vs-signature",
+      "cohort": "p289-uc-model-excluded",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune excluded tumours, evaluable response, gene expression data and positive mutation burden",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "Response model fit after expanding the model based on Fibroblast TGF-beta response signature alone in immune excluded tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Fibroblast TGF-beta response signature and log-transformed tumour mutation burden with their interaction",
+        "Fibroblast TGF-beta response signature alone"
+      ],
+      "analysis": "exploratory",
+      "model": {
+        "type": "logistic",
+        "name": "Complete or partial response versus stable or progressive disease",
+        "covariates": [
+          "Fibroblast TGF-beta response signature",
+          "Log-transformed tumour mutation burden",
+          "Interaction between signature and mutation burden"
+        ]
+      },
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "hypothesisTest": {
+        "pValue": 6.23e-05,
+        "relation": "equal",
+        "test": "Likelihood ratio test comparing nested models"
+      },
+      "subgroup": {
+        "definition": "Immune excluded tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "For excluded tumours both the Pan-F-TBRS signature and TMB were associated with response as singletons (GLM Wald p = 0.0033 and 0.0001, respectively); combining the two, including an interaction term between Pan-F-TBRS and TMB, provided statistically significant improvement over either term as a singleton (likelihood ratio p = 6.23 × 10-5 and 0.02125, respectively).",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1, phenotype-specific models"
+      }
+    },
+    {
+      "id": "p289-uc-excluded-vs-tmb",
+      "cohort": "p289-uc-model-excluded",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune excluded tumours, evaluable response, gene expression data and positive mutation burden",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "Response model fit after expanding the model based on Log-transformed tumour mutation burden alone in immune excluded tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Fibroblast TGF-beta response signature and log-transformed tumour mutation burden with their interaction",
+        "Log-transformed tumour mutation burden alone"
+      ],
+      "analysis": "exploratory",
+      "model": {
+        "type": "logistic",
+        "name": "Complete or partial response versus stable or progressive disease",
+        "covariates": [
+          "Fibroblast TGF-beta response signature",
+          "Log-transformed tumour mutation burden",
+          "Interaction between signature and mutation burden"
+        ]
+      },
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "hypothesisTest": {
+        "pValue": 0.02125,
+        "relation": "equal",
+        "test": "Likelihood ratio test comparing nested models"
+      },
+      "subgroup": {
+        "definition": "Immune excluded tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "For excluded tumours both the Pan-F-TBRS signature and TMB were associated with response as singletons (GLM Wald p = 0.0033 and 0.0001, respectively); combining the two, including an interaction term between Pan-F-TBRS and TMB, provided statistically significant improvement over either term as a singleton (likelihood ratio p = 6.23 × 10-5 and 0.02125, respectively).",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1, phenotype-specific models"
+      }
+    },
+    {
+      "id": "p289-uc-inflamed-signature-wald",
+      "cohort": "p289-uc-model-inflamed",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune inflamed tumours, evaluable response, gene expression data and positive mutation burden",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "Single predictor association with response for CD8 T-effector signature in immune inflamed tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Complete or partial response",
+        "Stable or progressive disease"
+      ],
+      "analysis": "exploratory",
+      "model": {
+        "type": "logistic",
+        "name": "Complete or partial response versus stable or progressive disease",
+        "covariates": [
+          "CD8 T-effector signature"
+        ]
+      },
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0611,
+        "relation": "equal",
+        "test": "Wald test"
+      },
+      "subgroup": {
+        "definition": "Immune inflamed tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "For inflamed tumours, both the CD8+ T-effector signature and TMB were associated with response as singletons (p = 0.0611, borderline, and 0.0058, respectively); combining the two provided statistically significant improvement over either term as a singleton (likelihood ratio p = 0.00099 and 0.0557, respectively).",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1, phenotype-specific models"
+      }
+    },
+    {
+      "id": "p289-uc-inflamed-tmb-wald",
+      "cohort": "p289-uc-model-inflamed",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune inflamed tumours, evaluable response, gene expression data and positive mutation burden",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "Single predictor association with response for Log-transformed tumour mutation burden in immune inflamed tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Complete or partial response",
+        "Stable or progressive disease"
+      ],
+      "analysis": "exploratory",
+      "model": {
+        "type": "logistic",
+        "name": "Complete or partial response versus stable or progressive disease",
+        "covariates": [
+          "Log-transformed tumour mutation burden"
+        ]
+      },
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0058,
+        "relation": "equal",
+        "test": "Wald test"
+      },
+      "subgroup": {
+        "definition": "Immune inflamed tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "For inflamed tumours, both the CD8+ T-effector signature and TMB were associated with response as singletons (p = 0.0611, borderline, and 0.0058, respectively); combining the two provided statistically significant improvement over either term as a singleton (likelihood ratio p = 0.00099 and 0.0557, respectively).",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1, phenotype-specific models"
+      }
+    },
+    {
+      "id": "p289-uc-inflamed-vs-signature",
+      "cohort": "p289-uc-model-inflamed",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune inflamed tumours, evaluable response, gene expression data and positive mutation burden",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "Response model fit after expanding the model based on CD8 T-effector signature alone in immune inflamed tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "CD8 T-effector signature and log-transformed tumour mutation burden",
+        "CD8 T-effector signature alone"
+      ],
+      "analysis": "exploratory",
+      "model": {
+        "type": "logistic",
+        "name": "Complete or partial response versus stable or progressive disease",
+        "covariates": [
+          "CD8 T-effector signature",
+          "Log-transformed tumour mutation burden"
+        ]
+      },
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "hypothesisTest": {
+        "pValue": 0.00099,
+        "relation": "equal",
+        "test": "Likelihood ratio test comparing nested models"
+      },
+      "subgroup": {
+        "definition": "Immune inflamed tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "For inflamed tumours, both the CD8+ T-effector signature and TMB were associated with response as singletons (p = 0.0611, borderline, and 0.0058, respectively); combining the two provided statistically significant improvement over either term as a singleton (likelihood ratio p = 0.00099 and 0.0557, respectively).",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1, phenotype-specific models"
+      }
+    },
+    {
+      "id": "p289-uc-inflamed-vs-tmb",
+      "cohort": "p289-uc-model-inflamed",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune inflamed tumours, evaluable response, gene expression data and positive mutation burden",
+      "analysisUnit": "patients",
+      "kind": "comparison-test",
+      "endpoint": "Response model fit after expanding the model based on Log-transformed tumour mutation burden alone in immune inflamed tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "CD8 T-effector signature and log-transformed tumour mutation burden",
+        "Log-transformed tumour mutation burden alone"
+      ],
+      "analysis": "exploratory",
+      "model": {
+        "type": "logistic",
+        "name": "Complete or partial response versus stable or progressive disease",
+        "covariates": [
+          "CD8 T-effector signature",
+          "Log-transformed tumour mutation burden"
+        ]
+      },
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0557,
+        "relation": "equal",
+        "test": "Likelihood ratio test comparing nested models"
+      },
+      "subgroup": {
+        "definition": "Immune inflamed tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "sourceConflict": {
+        "text": "combining the two provided statistically significant improvement over either term as a singleton (likelihood ratio p = 0.00099 and 0.0557, respectively).",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1",
+        "note": "The authors describe improvement over both single predictors as significant. The printed test against mutation burden alone exceeds the conventional threshold."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "For inflamed tumours, both the CD8+ T-effector signature and TMB were associated with response as singletons (p = 0.0611, borderline, and 0.0058, respectively); combining the two provided statistically significant improvement over either term as a singleton (likelihood ratio p = 0.00099 and 0.0557, respectively).",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1, phenotype-specific models"
+      }
+    },
+    {
+      "id": "p289-uc-desert-model",
+      "cohort": "p289-uc-model-desert",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune desert tumours, evaluable response, gene expression data and positive mutation burden",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Explanatory power of pathways for response in immune deserts",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "Negligible explanatory power for response",
+      "numbersIn": "Figure 2f",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "subgroup": {
+        "definition": "Immune desert tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In immune desert tumours, the pathways showed negligible explanatory power (Fig. 2f).",
+        "location": "Main text, Figure 2f"
+      }
+    },
+    {
+      "id": "p289-uc-third-excluded",
+      "cohort": "p289-uc-model-excluded",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune excluded tumours, evaluable response, gene expression data and positive mutation burden",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Adding a third pathway to the response model for immune excluded tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Three pathways"
+        },
+        {
+          "group": "Two pathways"
+        }
+      ],
+      "direction": "No significant improvement in fit",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Figure 2f",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "subgroup": {
+        "definition": "Immune excluded tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Adding a third core pathway in either the excluded- or inflamed-specific analysis did not significantly improve fit.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1, Figure 2f"
+      }
+    },
+    {
+      "id": "p289-uc-third-inflamed",
+      "cohort": "p289-uc-model-inflamed",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune inflamed tumours, evaluable response, gene expression data and positive mutation burden",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Adding a third pathway to the response model for immune inflamed tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Three pathways"
+        },
+        {
+          "group": "Two pathways"
+        }
+      ],
+      "direction": "No significant improvement in fit",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Figure 2f",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "subgroup": {
+        "definition": "Immune inflamed tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Adding a third core pathway in either the excluded- or inflamed-specific analysis did not significantly improve fit.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1, Figure 2f"
+      }
+    },
+    {
+      "id": "p289-uc-full",
+      "cohort": "p289-uc-model",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210, with evaluable response, expression data, positive mutation burden and immune phenotype",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Response model fit across immune phenotypes",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Three pathways with interaction terms"
+        },
+        {
+          "group": "Two pathways"
+        },
+        {
+          "group": "Single pathway"
+        }
+      ],
+      "direction": "Better fit with all three pathways including interactions",
+      "statedSignificance": "significant",
+      "numbersIn": "Extended Data Figure 2g",
+      "analysis": "exploratory",
+      "context": {
+        "text": "For three-biology analyses, all patients with evaluable response, gene expression data, TMB data (with TMB > 0) as well as assessed cancer-immune phenotypes were considered for this analysis (n = 204).",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "nAnalysed": 204,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Standard forward selection for the full patient cohort (i.e., irrespective of cancer-immune phenotype) identified a three-pathway model—including statistical interactions between the Pan-F-TBRS score and both TMB and the excluded phenotype—as significantly better than all singleton or two-pathway models (Extended Data Fig. 2g).",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1, Extended Data Figure 2g"
+      }
+    },
+    {
+      "id": "p289-uc-emt",
+      "cohort": "p289-uc-emt-model",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Additional contribution of epithelial to mesenchymal transition signatures to the response model",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Fibroblast signature with a transition signature"
+        },
+        {
+          "group": "Fibroblast signature alone"
+        }
+      ],
+      "direction": "No additional information beyond the fibroblast signature",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Extended Data Figure 8c",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "However, none of the EMT signatures we tested was as strongly associated with response as the Pan-F-TBRS, nor did it add significant information to a model that already contained the Pan-F-TBRS (Extended Data Fig. 8c).",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1, Extended Data Figure 8c"
+      }
+    },
+    {
+      "id": "p289-uc-gu-tp53",
+      "cohort": "p289-uc-gu",
+      "population": "Pretreatment IMvigor210 tumours classified as genomically unstable by Lund criteria",
+      "analysisUnit": "tumours",
+      "kind": "reported-percentage",
+      "endpoint": "TP53 mutation prevalence in the Lund genomically unstable subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "assessment": "Pretreatment tumour profiling",
+      "groups": [
+        {
+          "group": "Lund genomically unstable tumours",
+          "percent": 78
+        }
+      ],
+      "subgroup": {
+        "definition": "Lund genomically unstable subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "IMvigor210 tumours with Lund classification"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "The Lund GU subtype also had the highest mutation rates for TP53 (78%) and RB1 (32%),",
+        "location": "Supplementary Discussion, NIHMS933364-supplement-1.pdf, PDF page 3"
+      }
+    },
+    {
+      "id": "p289-uc-gu-rb1",
+      "cohort": "p289-uc-gu",
+      "population": "Pretreatment IMvigor210 tumours classified as genomically unstable by Lund criteria",
+      "analysisUnit": "tumours",
+      "kind": "reported-percentage",
+      "endpoint": "RB1 mutation prevalence in the Lund genomically unstable subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "assessment": "Pretreatment tumour profiling",
+      "groups": [
+        {
+          "group": "Lund genomically unstable tumours",
+          "percent": 32
+        }
+      ],
+      "subgroup": {
+        "definition": "Lund genomically unstable subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "IMvigor210 tumours with Lund classification"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "The Lund GU subtype also had the highest mutation rates for TP53 (78%) and RB1 (32%),",
+        "location": "Supplementary Discussion, NIHMS933364-supplement-1.pdf, PDF page 3"
+      }
+    },
+    {
+      "id": "p289-uc-mouse-burden",
+      "cohort": "p289-emt6",
+      "population": "Mice bearing EMT6 mammary tumours",
+      "analysisUnit": "animals",
+      "kind": "stated-comparison",
+      "endpoint": "Tumour burden in the EMT6 mouse model",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Combined TGF-beta and PD-L1 blockade"
+        },
+        {
+          "group": "Isotype control"
+        },
+        {
+          "group": "TGF-beta blockade alone"
+        },
+        {
+          "group": "PD-L1 blockade alone"
+        }
+      ],
+      "direction": "Reduction with both antibodies and little or no effect with either alone",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 4a,b",
+      "analysis": "exploratory",
+      "context": {
+        "text": "Tumours were measured 2 times per week by calliper",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Although therapeutic blockade of PD-L1 or TGF-β alone had little or no effect, mice treated with both antibodies exhibited a significant reduction in tumour burden (Fig. 4a,b; Extended Data Fig. 5g,h).",
+        "location": "Main text, Figure 4a,b"
+      }
+    },
+    {
+      "id": "p289-uc-mouse-tcell",
+      "cohort": "p289-emt6",
+      "population": "Mice bearing EMT6 mammary tumours",
+      "analysisUnit": "animals",
+      "kind": "stated-comparison",
+      "endpoint": "Tumour infiltrating T cell abundance in the EMT6 mouse model",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Combined TGF-beta and PD-L1 blockade"
+        },
+        {
+          "group": "Isotype control"
+        }
+      ],
+      "direction": "Increase with dual blockade, particularly CD8 effector cells",
+      "statedSignificance": "significant",
+      "numbersIn": "Extended Data Figure 6a",
+      "analysis": "exploratory",
+      "context": {
+        "text": "Seven days after treatment initiation mice were euthanized and tumours collected for either IHC or flow cytometry analysis.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Dual antibody blockade also led to a significant increase in the abundance of tumour infiltrating T cells (Extended Data Fig. 6a), particularly CD8+ Teff cells (Fig. 4c,d; Extended Data Fig. 6b).",
+        "location": "Main text, Extended Data Figure 6a"
+      }
+    },
+    {
+      "id": "p289-uc-mouse-treg",
+      "cohort": "p289-emt6",
+      "population": "Mice bearing EMT6 mammary tumours",
+      "analysisUnit": "animals",
+      "kind": "stated-comparison",
+      "endpoint": "Regulatory T cells in tumours in the EMT6 mouse model",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Combined TGF-beta and PD-L1 blockade"
+        },
+        {
+          "group": "Isotype control"
+        },
+        {
+          "group": "TGF-beta blockade alone"
+        }
+      ],
+      "direction": "No reported effect of TGF-beta blockade alone or combined with PD-L1 blockade",
+      "numbersIn": "Extended Data Figure 6c to e",
+      "analysis": "exploratory",
+      "context": {
+        "text": "Seven days after treatment initiation mice were euthanized and tumours collected for either IHC or flow cytometry analysis.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Blockade of TGF-β, alone or in combination with anti-PD-L1, had no effect on CD4+ T regulatory (Treg) cells in the tumour (Extended Data Fig. 6c–e).",
+        "location": "Main text, Extended Data Figure 6c to e"
+      }
+    },
+    {
+      "id": "p289-uc-mouse-position",
+      "cohort": "p289-emt6",
+      "population": "Mice bearing EMT6 mammary tumours",
+      "analysisUnit": "animals",
+      "kind": "stated-comparison",
+      "endpoint": "Distribution of tumour infiltrating T cells in the EMT6 mouse model",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Combined TGF-beta and PD-L1 blockade"
+        },
+        {
+          "group": "Isotype control"
+        },
+        {
+          "group": "TGF-beta blockade alone"
+        },
+        {
+          "group": "PD-L1 blockade alone"
+        }
+      ],
+      "direction": "Movement towards the tumour centre with combined blockade only",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 4f to h",
+      "analysis": "exploratory",
+      "context": {
+        "text": "Seven days after treatment initiation mice were euthanized and tumours collected for either IHC or flow cytometry analysis.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "Quantitative histopathology demonstrated that T cell distribution significantly changed following combination therapy, with mean distance from stromal border increasing, and from tumour centre decreasing. However, T cell localization did not change with either single antibody treatment (Fig. 4f–h, Extended Data Fig. 6f).",
+        "location": "Main text, Figure 4f to h"
+      }
+    },
+    {
+      "id": "p289-uc-mouse-emt",
+      "cohort": "p289-emt6",
+      "population": "Mice bearing EMT6 mammary tumours",
+      "analysisUnit": "animals",
+      "kind": "stated-comparison",
+      "endpoint": "Epithelial to mesenchymal transition signatures in the EMT6 mouse model",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Combined TGF-beta and PD-L1 blockade"
+        },
+        {
+          "group": "Isotype control"
+        },
+        {
+          "group": "TGF-beta blockade alone"
+        }
+      ],
+      "direction": "One signature declined with TGF-beta blockade alone. The authors report no significant effect of dual blockade.",
+      "numbersIn": "Extended Data Figure 6i",
+      "analysis": "exploratory",
+      "context": {
+        "text": "Tumours were collected on day 7 after the initiation of the treatment.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "While single-agent inhibition of TGF-β reduced one of the three EMT signatures we considered, dual antibody treatment had no significant impact (Extended Data Fig. 6i).",
+        "location": "Main text, Extended Data Figure 6i"
+      }
+    },
+    {
+      "id": "p289-uc-mouse-fibro",
+      "cohort": "p289-emt6",
+      "population": "Mice bearing EMT6 mammary tumours",
+      "analysisUnit": "animals",
+      "kind": "stated-comparison",
+      "endpoint": "Fibroblast TGF-beta response signature in the EMT6 mouse model",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Combined TGF-beta and PD-L1 blockade"
+        },
+        {
+          "group": "Isotype control"
+        }
+      ],
+      "direction": "Lower signature score with combined treatment",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 4i",
+      "analysis": "exploratory",
+      "context": {
+        "text": "Tumours were collected on day 7 after the initiation of the treatment.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In contrast, the Pan-F-TBRS score and canonical fibroblast genes associated with matrix remodelling were significantly reduced in the combination treatment (Fig. 4i–l).",
+        "location": "Main text, Figure 4i"
+      }
+    },
+    {
+      "id": "p289-uc-mouse-matrix",
+      "cohort": "p289-emt6",
+      "population": "Mice bearing EMT6 mammary tumours",
+      "analysisUnit": "animals",
+      "kind": "stated-comparison",
+      "endpoint": "Matrix remodelling gene expression in the EMT6 mouse model",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Combined TGF-beta and PD-L1 blockade"
+        },
+        {
+          "group": "Isotype control"
+        }
+      ],
+      "direction": "Lower expression with combined treatment",
+      "statedSignificance": "significant",
+      "numbersIn": "Figure 4j to l",
+      "analysis": "exploratory",
+      "context": {
+        "text": "Tumours were collected on day 7 after the initiation of the treatment.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "In contrast, the Pan-F-TBRS score and canonical fibroblast genes associated with matrix remodelling were significantly reduced in the combination treatment (Fig. 4i–l).",
+        "location": "Main text, Figure 4j to l"
+      }
+    },
+    {
+      "id": "p289-uc-ic-cr",
+      "cohort": "p289-uc",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Complete response by immune cell PD-L1 staining",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "IC0"
+        },
+        {
+          "group": "IC1"
+        },
+        {
+          "group": "IC2+"
+        }
+      ],
+      "direction": "Highest complete response rate with high immune cell staining",
+      "numbersIn": "Figure 1a",
+      "analysis": "exploratory",
+      "context": {
+        "text": "IC0 (< 1%), IC1 (≥ 1% but < 5%) and IC2+ (≥ 5%).",
+        "location": "Supplementary Discussion, NIHMS933364-supplement-1.pdf, PDF page 2"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "PD-L1 expression on IC was significantly associated with response, and tumours with high PD-L1 expression (IC2+) displayed the highest CR rate",
+        "location": "Supplementary Discussion, NIHMS933364-supplement-1.pdf, PDF page 2"
+      }
+    },
+    {
+      "id": "p289-uc-lund-cr",
+      "cohort": "p289-uc-lund",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Complete response in basal and urothelial-like B versus genomically unstable tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Basal or squamous-like"
+        },
+        {
+          "group": "Urothelial-like B"
+        },
+        {
+          "group": "Genomically unstable"
+        }
+      ],
+      "direction": "Similar complete response rates",
+      "numbersIn": "Figure 3",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "The basal/SCC-like (SCCL) and urothelial-like B (UroB) subtypes were associated with high expression of CD8+ T-effector genes and their correlates, including high PD-L1 expression on IC (Fig. 3). Consistently, we found most tumours of these subtypes to be of the inflamed cancer-immune phenotype (Extended Data Fig. 3a). While these tumours showed similar complete response (CR) rates to GU tumours, the overall response rate was lower (Fig. 3).",
+        "location": "Supplementary Discussion, NIHMS933364-supplement-1.pdf, PDF page 3"
+      }
+    },
+    {
+      "id": "p289-uc-lund-overall",
+      "cohort": "p289-uc-lund",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Overall response in basal and urothelial-like B versus genomically unstable tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Basal or squamous-like"
+        },
+        {
+          "group": "Urothelial-like B"
+        },
+        {
+          "group": "Genomically unstable"
+        }
+      ],
+      "direction": "Lower overall response in the basal and urothelial-like B groups",
+      "numbersIn": "Figure 3",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "The basal/SCC-like (SCCL) and urothelial-like B (UroB) subtypes were associated with high expression of CD8+ T-effector genes and their correlates, including high PD-L1 expression on IC (Fig. 3). Consistently, we found most tumours of these subtypes to be of the inflamed cancer-immune phenotype (Extended Data Fig. 3a). While these tumours showed similar complete response (CR) rates to GU tumours, the overall response rate was lower (Fig. 3).",
+        "location": "Supplementary Discussion, NIHMS933364-supplement-1.pdf, PDF page 3"
+      }
+    },
+    {
+      "id": "p289-uc-lund-infiltrated",
+      "cohort": "p289-uc-lund",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Response in the infiltrated Lund subtype",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Infiltrated subtype"
+        },
+        {
+          "group": "Other Lund subtypes"
+        }
+      ],
+      "direction": "Lowest response rate in the infiltrated subtype",
+      "numbersIn": "Figure 3",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "the infiltrated subtype showing the poorest response rate (Fig. 3).",
+        "location": "Supplementary Discussion, NIHMS933364-supplement-1.pdf, PDF page 4"
+      }
+    },
+    {
+      "id": "p289-uc-lund-excluded",
+      "cohort": "p289-uc-excluded",
+      "population": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210 with immune excluded tumours",
+      "analysisUnit": "patients",
+      "kind": "stated-comparison",
+      "endpoint": "Lund subtypes by response within immune excluded tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Complete or partial response"
+        },
+        {
+          "group": "Stable or progressive disease"
+        }
+      ],
+      "direction": "More genomically unstable tumours among responders and a shift towards the infiltrated subtype among non-responders",
+      "numbersIn": "Extended Data Figure 3d",
+      "analysis": "exploratory",
+      "context": {
+        "text": "RECIST v1.1 was used to assess response to therapy. Cross-sectional imaging was performed every 6 weeks.",
+        "location": "Supplementary Methods, NIHMS933364-supplement-5.docx, page 1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6028240/",
+        "text": "in the excluded phenotype, responders were significantly enriched for TMB-high/TGF-β-low GU subtype, whereas non-responders skewed towards the infiltrated subtype—with higher F-TBRS expression (Extended Data Fig. 3d).",
+        "location": "Supplementary Discussion, NIHMS933364-supplement-1.pdf, PDF page 4"
+      },
+      "subgroup": {
+        "definition": "Immune excluded tumours",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with metastatic urothelial cancer receiving atezolizumab in IMvigor210"
+      }
+    }
+  ]
+}

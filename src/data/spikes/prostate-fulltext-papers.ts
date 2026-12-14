@@ -22,7 +22,7 @@ const supplements: SpikeSupplement[] = [...prostateFulltextPapers.map(p => ({ id
 const spike: Spike = {
   cancerId: "prostate",
   entities: [...prostateFulltextPapers, ...trials] as EntityInput[],
-  supplements,
+  supplements: [...supplements, { id: "imbassador250", keyPapers: ["paper-imbassador250-powles-nat-med-2022"] }],
   patch: {},
 };
 export default spike;

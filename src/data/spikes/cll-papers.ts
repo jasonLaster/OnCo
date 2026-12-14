@@ -227,6 +227,7 @@ const spike: Spike = {
   entities: [...trials, ...papers],
   patch: { keyPapers: papers.map(p => p.id) },
   supplements: [
+    { id: "nct05023980", keyPapers: ["paper-bruin-cll-313-jurczak-jco-2026"] },
     // The two primary reports the corpus holds without a PubMed id.
     { id: "paper-cll14-venetoclax-obinutuzumab-nejm-2019", pmid: "31166681" },
     { id: "paper-murano-venetoclax-rituximab-nejm-2018", pmid: "29562156" },

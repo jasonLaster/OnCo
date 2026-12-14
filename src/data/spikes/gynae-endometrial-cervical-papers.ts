@@ -61,7 +61,7 @@ const spike: Spike = {
   cancerId: "endometrial", entities: [ruby, k775, k826, subgroups],
   patch: { keyPapers: [ruby.id, k775.id] },
   supplements: [
-    { id: "cervical", keyPapers: [k826.id, subgroups.id] },
+    { id: "cervical", keyPapers: [k826.id, subgroups.id, "paper-sib-cervical-liu-2025"] },
     { id: "paper-ruby-nejm-2023", pmid: "36972026", trials: ["ruby"] },
     { id: "paper-nrg-gy018-nejm-2023", trials: ["nrg-gy018-keynote-868"] },
     { id: "ruby", keyPapers: ["paper-ruby-nejm-2023", ruby.id] },

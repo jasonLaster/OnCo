@@ -174,6 +174,7 @@ const spike: Spike = {
     }),
   ],
   supplements: [
+    { id: "platinum-resistant-ovarian-cancer", keyPapers: ["paper-scores-yuan-2026"] },
     { id: "rosella", keyPapers: ["paper-rosella-relacorilant-lancet-2025", "paper-rosella-final-os-lancet-2026"] },
     { id: "destiny-pantumor02", keyPapers: ["paper-destiny-pantumor02-gynecologic-jgo-2026"] },
     { id: "nct01874353", keyPapers: ["paper-solo2-olaparib-tablets-lancet-oncol-2017", "paper-solo2-final-os-lancet-oncol-2021"] },

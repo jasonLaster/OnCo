@@ -92,6 +92,7 @@ const spike: Spike = {
     }),
   ],
   supplements: [
+    { id: "nct03539744", keyPapers: ["paper-canova-popat-jco-2026"] },
     { id: "paper-perseus-dara-vrd-transplant-nejm-2024", pmid: "38084760" },
     { id: "paper-maia-daratumumab-rd-nejm-2019", pmid: "31141632", trials: ["maia"] },
     { id: "paper-cartitude-4-cilta-cel-nejm-2023", pmid: "37272512" },

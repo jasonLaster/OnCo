@@ -118,6 +118,7 @@ const trials: TrialInput[] = [
 const spike: Spike = {
   cancerId, patch: { trials: trials.map(trial => trial.id) }, entities: [...papers, ...trials],
   supplements: [
+    { id: "pleural-mesothelioma", keyPapers: ["paper-vim-fennell-eclinm-2022"] },
     { id: "checkmate-743", keyPapers: ["paper-checkmate-743-lancet-2021", "paper-checkmate-743-three-years", "paper-checkmate-743-five-years"] },
     { id: "keynote-483", keyPapers: ["paper-keynote-483-lancet-2023"] },
     { id: "maps", keyPapers: ["paper-maps-bevacizumab"] },

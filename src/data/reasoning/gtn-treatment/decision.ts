@@ -6,7 +6,7 @@ import * as s from "./situations";
 const reason = (id: string, summary: string) => ({ claim: gtn(id), summary });
 const weekly = reason("weekly", "In the GOG trial, more people had a complete response with pulsed dactinomycin than with weekly methotrexate injections.");
 const multi = reason("multiday", "A trial that pooled different multi-day methotrexate schedules closed early and could not settle the comparison.");
-const interval = reason("interval", "In UK records, a longer interval since pregnancy was associated with a poorer outlook. It cannot predict an individual outcome.");
+const interval = reason("interval", "In UK records, overall survival was lower for people whose pregnancy had ended at least four years earlier than for those with a more recent pregnancy. This finding cannot predict an individual outcome.");
 
 export const decisions: DecisionModelInput[] = [{
   id: "gtn-treatment-decision", title: "Gestational trophoblastic neoplasia by type, risk and response to treatment",

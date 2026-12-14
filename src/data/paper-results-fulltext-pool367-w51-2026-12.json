@@ -1,0 +1,373 @@
+{
+ "36793874": [
+  {
+   "id": "36793874-lang",
+   "endpoint": "Questionnaires by Anglophone or Francophone country",
+   "endpointType": "clinical",
+   "population": "Questionnaire respondents, officials of African national medicines regulatory authorities",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "categorical-distribution",
+   "categories": [
+    "Anglophone",
+    "Francophone"
+   ],
+   "groups": [
+    {
+     "group": "Returned questionnaires",
+     "denominator": 26,
+     "counts": [
+      {
+       "category": "Anglophone",
+       "n": 18,
+       "percent": 69
+      },
+      {
+       "category": "Francophone",
+       "n": 8,
+       "percent": 31
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922692/",
+    "location": "Results, 4.1 Overview of legislation",
+    "text": "Twenty-six completed questionnaires were received from 21 NRAs. 69% (n = 18) of these questionnaires were from NRAs in Anglophone countries"
+   },
+   "context": {
+    "location": "Results, 4.1 Overview of legislation",
+    "text": "the remaining 31% (n = 8) of the questionnaires were from NRAs in Francophone countries"
+   },
+   "cohort": "p367-au-respondents"
+  },
+  {
+   "id": "36793874-coverage",
+   "endpoint": "Regulators that took part",
+   "endpointType": "clinical",
+   "population": "The 45 national medicines regulatory authorities included in the survey",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "reported-percentage",
+   "assessment": "Questionnaires completed between October and November 2021",
+   "groups": [
+    {
+     "group": "Participating authorities",
+     "percent": 47
+    }
+   ],
+   "missingData": "Five countries were excluded for lack of contact details and Rwanda because the questionnaire was piloted there.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922692/",
+    "location": "Results, 4.1 Overview of legislation",
+    "text": "This study therefore had 47% of the NRAs participating in the research and a 29% response rate from the participating officials."
+   },
+   "context": {
+    "location": "Materials and methods",
+    "text": "The NRAs of the remaining 45 African jurisdictions were included in the study"
+   },
+   "cohort": "p367-au-regulators"
+  },
+  {
+   "id": "36793874-official-response",
+   "endpoint": "Response rate among contacted officials",
+   "endpointType": "clinical",
+   "population": "Two officials contacted at each included regulator",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "reported-percentage",
+   "assessment": "Questionnaires completed between October and November 2021",
+   "groups": [
+    {
+     "group": "Contacted officials",
+     "percent": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922692/",
+    "location": "Results, 4.1 Overview of legislation",
+    "text": "This study therefore had 47% of the NRAs participating in the research and a 29% response rate from the participating officials."
+   },
+   "cohort": "p367-au-respondents"
+  },
+  {
+   "id": "36793874-legislation",
+   "endpoint": "Legislation for medicines regulation in place",
+   "endpointType": "clinical",
+   "population": "National medicines regulatory authorities of African Union member states that answered the survey",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "reported-percentage",
+   "assessment": "Questionnaires completed between October and November 2021",
+   "groups": [
+    {
+     "group": "Participating authorities",
+     "numerator": 20,
+     "percent": 95
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922692/",
+    "location": "Results, 4.1 Overview of legislation",
+    "text": "95% of the NRAs that participated in this survey (n = 20) stated that there is legislation in place for medicines regulation."
+   },
+   "cohort": "p367-au-regulators"
+  },
+  {
+   "id": "36793874-domesticated",
+   "endpoint": "African Union model law reported as domesticated",
+   "endpointType": "clinical",
+   "population": "National medicines regulatory authorities of African Union member states that answered the survey",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "reported-percentage",
+   "assessment": "Questionnaires completed between October and November 2021",
+   "groups": [
+    {
+     "group": "Participating authorities",
+     "numerator": 7,
+     "percent": 33
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922692/",
+    "location": "Results, 4.1 Overview of legislation",
+    "text": "33% (n = 7) of NRAs reported that they have domesticated the AU Model Law"
+   },
+   "cohort": "p367-au-regulators"
+  },
+  {
+   "id": "36793874-intend",
+   "endpoint": "Intention to domesticate the model law",
+   "endpointType": "clinical",
+   "population": "Participating regulators that had not domesticated the model law",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "reported-percentage",
+   "assessment": "Questionnaires completed between October and November 2021",
+   "groups": [
+    {
+     "group": "Not yet domesticated",
+     "numerator": 13,
+     "percent": 93
+    }
+   ],
+   "missingData": "The sentence prints no denominator. The Table 2 title gives fifteen countries without domestication, but the table lists fourteen.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922692/",
+    "location": "Results, 4.1 Overview of legislation",
+    "text": "93% (n = 13) of the countries that have not domesticated the model law stated that despite having not domesticated the model law, they have an intention to do so."
+   },
+   "cohort": "p367-au-regulators"
+  },
+  {
+   "id": "36793874-type",
+   "endpoint": "Full or partial domestication, done or under way",
+   "endpointType": "clinical",
+   "population": "National medicines regulatory authorities of African Union member states that answered the survey",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "categorical-distribution",
+   "categories": [
+    "Full",
+    "Partial",
+    "Uncertain"
+   ],
+   "groups": [
+    {
+     "group": "Participating authorities",
+     "counts": [
+      {
+       "category": "Full",
+       "n": 10,
+       "percent": 48
+      },
+      {
+       "category": "Partial",
+       "n": 8,
+       "percent": 38
+      },
+      {
+       "category": "Uncertain",
+       "n": 3,
+       "percent": 14
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922692/",
+    "location": "Results, 4.2.2 Adaptability",
+    "text": "48% (n = 10) of the NRAs are reported to have domesticated or to be domesticating the AU Model Law in full. These are NRAs of Botswana, Burundi, Cote d’Ivoire, the Kingdom of Eswatini, Liberia, Sierra Leone, Tanzania (mainland), The Gambia, Tunisia, and Zimbabwe. A total of 38% (n = 8) of the NRAs are reported to have domesticated or to be domesticating the AU Model Law partially, and these are national regulators of Comoros Islands, Ghana, Kenya, Namibia, Niger, Seychelles, Tanzania (Zanzibar), and Togo. All of these countries’ regulatory authorities are adopting the component that allows for international cooperation and harmonisation of regulation of medical products. The components least adopted are for the establishment of an administrative appeals committee and for scheduling, classification, and control of medical products. The remaining 14% (n = 3) of NRAs are uncertain about which type of domestication they will conduct."
+   },
+   "missingData": "Figure 3, an image, labels the third group as unreported; the text calls it uncertain.",
+   "cohort": "p367-au-regulators"
+  },
+  {
+   "id": "36793874-harmonisation-part",
+   "endpoint": "Partial adopters taking up the international cooperation component",
+   "endpointType": "clinical",
+   "population": "Regulators that had domesticated or were domesticating the model law in part",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "observed-proportion",
+   "assessment": "Questionnaires completed between October and November 2021",
+   "groups": [
+    {
+     "group": "Partial adopters",
+     "numerator": 8,
+     "denominator": 8
+    }
+   ],
+   "missingData": "Counts for the other components appear only in Figure 4, an image, and were not transcribed.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922692/",
+    "location": "Results, 4.2.2 Adaptability",
+    "text": "All of these countries’ regulatory authorities are adopting the component that allows for international cooperation and harmonisation of regulation of medical products."
+   },
+   "context": {
+    "location": "Results, 4.2.2 Adaptability",
+    "text": "A total of 38% (n = 8) of the NRAs are reported to have domesticated or to be domesticating the AU Model Law partially"
+   },
+   "cohort": "p367-au-regulators"
+  },
+  {
+   "id": "36793874-harmonisation-benefit",
+   "endpoint": "Harmonisation and cooperation named as a benefit",
+   "endpointType": "clinical",
+   "population": "Questionnaire respondents, officials of African national medicines regulatory authorities",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "reported-percentage",
+   "assessment": "Questionnaires completed between October and November 2021",
+   "groups": [
+    {
+     "group": "Respondents",
+     "numerator": 9,
+     "percent": 35
+    }
+   ],
+   "missingData": "The sentence prints no denominator.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922692/",
+    "location": "Results, 4.2.1 Evidence strength and quality",
+    "text": "35% (n = 9) of the respondents considered the harmonisation of regulatory systems and enabling cooperation with other NRAs to be a benefit of domesticating and implementing the model law."
+   },
+   "cohort": "p367-au-respondents"
+  },
+  {
+   "id": "36793874-internal-champions",
+   "endpoint": "Internal facilitators or champions for domestication",
+   "endpointType": "clinical",
+   "population": "National medicines regulatory authorities of African Union member states that answered the survey",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "reported-percentage",
+   "assessment": "Questionnaires completed between October and November 2021",
+   "groups": [
+    {
+     "group": "Participating authorities",
+     "numerator": 16,
+     "percent": 76
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922692/",
+    "location": "Results, 4.5.1 Engaging",
+    "text": "76% of the NRAs (n = 16) reported that they had internal facilitators in the process of AU Model Law domestication."
+   },
+   "cohort": "p367-au-regulators"
+  },
+  {
+   "id": "36793874-external-champions",
+   "endpoint": "External facilitators or champions for domestication",
+   "endpointType": "clinical",
+   "population": "National medicines regulatory authorities of African Union member states that answered the survey",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "observed-proportion",
+   "assessment": "Questionnaires completed between October and November 2021",
+   "groups": [
+    {
+     "group": "Participating authorities",
+     "numerator": 14,
+     "denominator": 21
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922692/",
+    "location": "Results, 4.5.1 Engaging",
+    "text": "two thirds (n = 14) of the NRAs had external facilitators, advocates, or champions involved in the AU Model Law domestication and implementation process."
+   },
+   "context": {
+    "location": "Results, 4.1 Overview of legislation",
+    "text": "Twenty-six completed questionnaires were received from 21 NRAs."
+   },
+   "cohort": "p367-au-regulators"
+  },
+  {
+   "id": "36793874-staff-shortage",
+   "endpoint": "Lack of competent staff named as a barrier",
+   "endpointType": "clinical",
+   "population": "Questionnaire respondents, officials of African national medicines regulatory authorities",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "reported-percentage",
+   "assessment": "Questionnaires completed between October and November 2021",
+   "groups": [
+    {
+     "group": "Respondents",
+     "numerator": 7,
+     "percent": 27
+    }
+   ],
+   "missingData": "The sentence prints no denominator.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9922692/",
+    "location": "Results, 4.5.2.2 Challenges",
+    "text": "A total of 27% (n = 7) of participants stated that one of the challenges they encounter in adopting the model law is the lack of competent human resources."
+   },
+   "cohort": "p367-au-respondents"
+  }
+ ],
+ "36862976": [
+  {
+   "id": "36862976-unit-activity",
+   "kind": "stated-comparison",
+   "endpoint": "Activity of the chemotherapy unit over time",
+   "endpointType": "clinical",
+   "population": "Oncology Unit of the National Referral Hospital, Honiara, Solomon Islands",
+   "groupBasis": "repeated-measurement",
+   "groups": [
+    {
+     "group": "At establishment of the unit"
+    },
+    {
+     "group": "Later years"
+    }
+   ],
+   "direction": "Activity has steadily increased since the unit was established",
+   "numbersIn": "Table 4, an image with no text layer",
+   "missingData": "Yearly new chemotherapy cases and sessions are printed only in the table image and were not transcribed.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10497292/",
+    "location": "Challenges and effects of the global pandemic",
+    "text": "Activity of the NRH Oncology Unit has steadily increased since its establishment (Table 4)."
+   },
+   "cohort": "p367-sb-oncology-unit"
+  }
+ ]
+}

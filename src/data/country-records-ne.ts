@@ -148,7 +148,7 @@ const papers: PaperInput[] = [
       "Barriers were lack of human and financial resources, competing national priorities, overlapping roles of government bodies and slow law reform.",
     ],
     whatItMeans: "Explains why medicines regulation is changing across Africa and records the legal basis of regulators, including Niger's, whose 1997 pharmacy law was being revised at the time.",
-    caveats: ["Self-reported by regulators; fewer than half of African regulators responded.", "Survey responses predate publication; a regulator's status may since have changed."],
+    caveats: ["Self-reported by regulators; fewer than half of African regulators responded.", "Survey responses predate publication; a regulator's status may since have changed.", "The survey covers medicines regulation in general and reports nothing specific to cancer medicines.", "The paper disagrees with itself: one table lists Eswatini as not having adopted the law, while another lists a participant from Eswatini among those reporting benefits from putting it into effect."],
     institutions: ["dpmt-niger"],
     links: [doi("10.3389/fmed.2023.1117439", "Front Med 2023"), pubmed("36793874")] }),
 ];

@@ -154,7 +154,7 @@ const papers: PaperInput[] = [
       "The most attacks in Myanmar were recorded in the first three months after the coup: 183 in the WHO data and 212 in the Coalition's.",
     ],
     whatItMeans: "It quantifies, from two independent databases, attacks on health workers and facilities in Myanmar after the 2021 coup. It does not measure their effect on cancer care.",
-    caveats: ["The two databases differ widely in their counts, and the authors report significant differences for Myanmar.", "Counts are of reported incidents."],
+    caveats: ["The databases count reported incidents and may miss different events.", "The abstract says the two counts differ significantly. The tests shown in the results compare three-month periods within each database."],
     related: ["paper-thu-hospital-access-conflict-myanmar-2026"],
     links: [doi("10.1186/s12963-025-00442-5", "Popul Health Metr 2025"), pubmed("41392142"), epmc("PMC12822187")] }),
 

@@ -1190,31 +1190,6 @@
    }
   },
   {
-   "id": "41390714-screening-region-test",
-   "cohort": "p343-ge-screening",
-   "endpoint": "Difference in cervical screening participation between regions",
-   "endpointType": "clinical",
-   "population": "Women aged 25 to 60 in Georgia",
-   "groupBasis": "measured-characteristic",
-   "kind": "comparison-test",
-   "groups": [
-    "Adjara",
-    "Tbilisi",
-    "Shida-Kartli"
-   ],
-   "hypothesisTest": {
-    "pValue": 0.05,
-    "relation": "less-than"
-   },
-   "missingData": "The paper gives no regional screening figures behind this test.",
-   "source": {
-    "section": "full-text",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
-    "location": "Results",
-    "text": "Chi-square analysis confirmed significant regional differences in vaccination coverage across Georgia (p < 0.01), with higher coverage in Adjara compared to Tbilisi and Shida-Kartli. Similarly, participation in cervical cancer screening varied significantly by region (p < 0.05)."
-   }
-  },
-  {
    "id": "41390714-regression-first-dose",
    "cohort": "p343-ge-years",
    "endpoint": "Cervical cancer incidence rate per 1% higher first-dose coverage",
@@ -2394,56 +2369,6 @@
    }
   },
   {
-   "id": "41392142-myanmar-trend-who",
-   "cohort": "p343-attacks-myanmar",
-   "endpoint": "Change in attack counts across three-month periods, Myanmar, WHO SSA",
-   "endpointType": "clinical",
-   "population": "Attacks on healthcare recorded in Myanmar from 1 February 2021 to 31 December 2024",
-   "groupBasis": "repeated-measurement",
-   "kind": "comparison-test",
-   "groups": [
-    "First three months",
-    "Later three-month periods"
-   ],
-   "direction": "The paper reports that counts differ between three-month periods",
-   "hypothesisTest": {
-    "pValue": 0.001,
-    "relation": "less-than"
-   },
-   "missingData": "One test across all the three-month periods, not a test between two of them.",
-   "source": {
-    "section": "full-text",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
-    "location": "Temporal trends, Myanmar",
-    "text": "The temporal trends were analyzed with the chi-square test, resulting in a p value of <0.001 for the WHO SSA database and <0.001 for the SHCC database, indicating a difference in the number of events between 3-month periods."
-   }
-  },
-  {
-   "id": "41392142-myanmar-trend-shcc",
-   "cohort": "p343-attacks-myanmar",
-   "endpoint": "Change in attack counts across three-month periods, Myanmar, SHCC",
-   "endpointType": "clinical",
-   "population": "Attacks on healthcare recorded in Myanmar from 1 February 2021 to 31 December 2024",
-   "groupBasis": "repeated-measurement",
-   "kind": "comparison-test",
-   "groups": [
-    "First three months",
-    "Later three-month periods"
-   ],
-   "direction": "The paper reports that counts differ between three-month periods",
-   "hypothesisTest": {
-    "pValue": 0.001,
-    "relation": "less-than"
-   },
-   "missingData": "One test across all the three-month periods, not a test between two of them.",
-   "source": {
-    "section": "full-text",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
-    "location": "Temporal trends, Myanmar",
-    "text": "The temporal trends were analyzed with the chi-square test, resulting in a p value of <0.001 for the WHO SSA database and <0.001 for the SHCC database, indicating a difference in the number of events between 3-month periods."
-   }
-  },
-  {
    "id": "41392142-ukraine-peak",
    "cohort": "p343-attacks-ukraine",
    "endpoint": "Attacks in the three-month period with the highest count, Ukraine (months 0–2 in both databases after the start date)",
@@ -2491,56 +2416,6 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
     "location": "Temporal trends, Ukraine",
     "text": "The highest number of attacks was reported in the 0–2 month period for both databases (WHO SSA: 89 reported attacks; SHCC: 150). The lowest number of attacks was observed in the 33–35-month period for the WHO SSA database (n = 18) and in the 30–32-month period in the SHCC database (n = 13)."
-   }
-  },
-  {
-   "id": "41392142-ukraine-trend-who",
-   "cohort": "p343-attacks-ukraine",
-   "endpoint": "Change in attack counts across three-month periods, Ukraine, WHO SSA",
-   "endpointType": "clinical",
-   "population": "Attacks on healthcare recorded in Ukraine from 24 February 2022 to 31 December 2024",
-   "groupBasis": "repeated-measurement",
-   "kind": "comparison-test",
-   "groups": [
-    "First three months",
-    "Later three-month periods"
-   ],
-   "direction": "The paper reports that counts differ between three-month periods",
-   "hypothesisTest": {
-    "pValue": 0.0001,
-    "relation": "less-than"
-   },
-   "missingData": "One test across all the three-month periods, not a test between two of them.",
-   "source": {
-    "section": "full-text",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
-    "location": "Temporal trends, Ukraine",
-    "text": "Temporal trends in both databases were analyzed with the chi-square test, resulting in p values of < 0.0001 for the WHO SSA database and < 0.001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
-   }
-  },
-  {
-   "id": "41392142-ukraine-trend-shcc",
-   "cohort": "p343-attacks-ukraine",
-   "endpoint": "Change in attack counts across three-month periods, Ukraine, SHCC",
-   "endpointType": "clinical",
-   "population": "Attacks on healthcare recorded in Ukraine from 24 February 2022 to 31 December 2024",
-   "groupBasis": "repeated-measurement",
-   "kind": "comparison-test",
-   "groups": [
-    "First three months",
-    "Later three-month periods"
-   ],
-   "direction": "The paper reports that counts differ between three-month periods",
-   "hypothesisTest": {
-    "pValue": 0.001,
-    "relation": "less-than"
-   },
-   "missingData": "One test across all the three-month periods, not a test between two of them.",
-   "source": {
-    "section": "full-text",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
-    "location": "Temporal trends, Ukraine",
-    "text": "Temporal trends in both databases were analyzed with the chi-square test, resulting in p values of < 0.0001 for the WHO SSA database and < 0.001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
    }
   },
   {
@@ -2594,56 +2469,6 @@
    }
   },
   {
-   "id": "41392142-sudan-trend-who",
-   "cohort": "p343-attacks-sudan",
-   "endpoint": "Change in attack counts across three-month periods, Sudan, WHO SSA",
-   "endpointType": "clinical",
-   "population": "Attacks on healthcare recorded in Sudan from 15 April 2023 to 31 December 2024",
-   "groupBasis": "repeated-measurement",
-   "kind": "comparison-test",
-   "groups": [
-    "First three months",
-    "Later three-month periods"
-   ],
-   "direction": "The paper reports that counts differ between three-month periods",
-   "hypothesisTest": {
-    "pValue": 0.001,
-    "relation": "less-than"
-   },
-   "missingData": "One test across all the three-month periods, not a test between two of them.",
-   "source": {
-    "section": "full-text",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
-    "location": "Temporal trends, Sudan",
-    "text": "Temporal trends were analyzed with the chi-square test, resulting in a p value of < 0.001 for the WHO SSA database and < 0.001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
-   }
-  },
-  {
-   "id": "41392142-sudan-trend-shcc",
-   "cohort": "p343-attacks-sudan",
-   "endpoint": "Change in attack counts across three-month periods, Sudan, SHCC",
-   "endpointType": "clinical",
-   "population": "Attacks on healthcare recorded in Sudan from 15 April 2023 to 31 December 2024",
-   "groupBasis": "repeated-measurement",
-   "kind": "comparison-test",
-   "groups": [
-    "First three months",
-    "Later three-month periods"
-   ],
-   "direction": "The paper reports that counts differ between three-month periods",
-   "hypothesisTest": {
-    "pValue": 0.001,
-    "relation": "less-than"
-   },
-   "missingData": "One test across all the three-month periods, not a test between two of them.",
-   "source": {
-    "section": "full-text",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
-    "location": "Temporal trends, Sudan",
-    "text": "Temporal trends were analyzed with the chi-square test, resulting in a p value of < 0.001 for the WHO SSA database and < 0.001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
-   }
-  },
-  {
    "id": "41392142-opt-peak",
    "cohort": "p343-attacks-opt",
    "endpoint": "Attacks in the three-month period with the highest count, Occupied Palestinian territory (months 0–2 in both databases after the start date)",
@@ -2694,56 +2519,6 @@
    }
   },
   {
-   "id": "41392142-opt-trend-who",
-   "cohort": "p343-attacks-opt",
-   "endpoint": "Change in attack counts across three-month periods, Occupied Palestinian territory, WHO SSA",
-   "endpointType": "clinical",
-   "population": "Attacks on healthcare recorded in Occupied Palestinian territory from 7 October 2023 to 31 December 2024",
-   "groupBasis": "repeated-measurement",
-   "kind": "comparison-test",
-   "groups": [
-    "First three months",
-    "Later three-month periods"
-   ],
-   "direction": "The paper reports that counts differ between three-month periods",
-   "hypothesisTest": {
-    "pValue": 0.001,
-    "relation": "less-than"
-   },
-   "missingData": "One test across all the three-month periods, not a test between two of them.",
-   "source": {
-    "section": "full-text",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
-    "location": "Temporal trends, occupied Palestinian territory",
-    "text": "Temporal trend analyses via the chi-square test revealed a p value of < 0.001 for the WHO SSA database and < 0.001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
-   }
-  },
-  {
-   "id": "41392142-opt-trend-shcc",
-   "cohort": "p343-attacks-opt",
-   "endpoint": "Change in attack counts across three-month periods, Occupied Palestinian territory, SHCC",
-   "endpointType": "clinical",
-   "population": "Attacks on healthcare recorded in Occupied Palestinian territory from 7 October 2023 to 31 December 2024",
-   "groupBasis": "repeated-measurement",
-   "kind": "comparison-test",
-   "groups": [
-    "First three months",
-    "Later three-month periods"
-   ],
-   "direction": "The paper reports that counts differ between three-month periods",
-   "hypothesisTest": {
-    "pValue": 0.001,
-    "relation": "less-than"
-   },
-   "missingData": "One test across all the three-month periods, not a test between two of them.",
-   "source": {
-    "section": "full-text",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
-    "location": "Temporal trends, occupied Palestinian territory",
-    "text": "Temporal trend analyses via the chi-square test revealed a p value of < 0.001 for the WHO SSA database and < 0.001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
-   }
-  },
-  {
    "id": "41392142-lebanon-peak",
    "cohort": "p343-attacks-lebanon",
    "endpoint": "Attacks in the three-month period with the highest count, Lebanon (months 9–11 in both databases after the start date)",
@@ -2791,56 +2566,6 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
     "location": "Temporal trends, Lebanon",
     "text": "The highest number of attacks occurred in the 9–11 month period of both databases (WHO SSA: 63 reported attacks; SHCC 86). The lowest number of attacks was documented in the 0–2 month period of both databases (WHO SSA: 4; SHCC: 11)."
-   }
-  },
-  {
-   "id": "41392142-lebanon-trend-who",
-   "cohort": "p343-attacks-lebanon",
-   "endpoint": "Change in attack counts across three-month periods, Lebanon, WHO SSA",
-   "endpointType": "clinical",
-   "population": "Attacks on healthcare recorded in Lebanon from 8 October 2023 to 31 December 2024",
-   "groupBasis": "repeated-measurement",
-   "kind": "comparison-test",
-   "groups": [
-    "First three months",
-    "Later three-month periods"
-   ],
-   "direction": "The paper reports that counts differ between three-month periods",
-   "hypothesisTest": {
-    "pValue": 0.0001,
-    "relation": "less-than"
-   },
-   "missingData": "One test across all the three-month periods, not a test between two of them.",
-   "source": {
-    "section": "full-text",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
-    "location": "Temporal trends, Lebanon",
-    "text": "Temporal trends were analyzed with the chi-square test, resulting in a p value of < 0.0001 for the WHO SSA database and < 0.0001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
-   }
-  },
-  {
-   "id": "41392142-lebanon-trend-shcc",
-   "cohort": "p343-attacks-lebanon",
-   "endpoint": "Change in attack counts across three-month periods, Lebanon, SHCC",
-   "endpointType": "clinical",
-   "population": "Attacks on healthcare recorded in Lebanon from 8 October 2023 to 31 December 2024",
-   "groupBasis": "repeated-measurement",
-   "kind": "comparison-test",
-   "groups": [
-    "First three months",
-    "Later three-month periods"
-   ],
-   "direction": "The paper reports that counts differ between three-month periods",
-   "hypothesisTest": {
-    "pValue": 0.0001,
-    "relation": "less-than"
-   },
-   "missingData": "One test across all the three-month periods, not a test between two of them.",
-   "source": {
-    "section": "full-text",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
-    "location": "Temporal trends, Lebanon",
-    "text": "Temporal trends were analyzed with the chi-square test, resulting in a p value of < 0.0001 for the WHO SSA database and < 0.0001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
    }
   }
  ]

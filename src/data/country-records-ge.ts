@@ -134,11 +134,11 @@ const papers: PaperInput[] = [
     summary: "Published as \"HPV vaccination and cervical cancer control in Georgia: evidence and projections\". The authors analysed national data from 2016 to 2022 on HPV vaccination, cervical screening and cervical cancer incidence, and used scenario models to project the effect of 60%, 80% and 90% vaccination coverage through 2032. They give about 330 new cervical cancers and 200 deaths a year in Georgia.",
     findings: [
       "In 2022, 38% of eligible adolescents received the first HPV vaccine dose and 26% completed the second.",
-      "Uptake varied from 83% in Adjara to 14% in Shida Kartli, and was consistently lower in rural than urban areas.",
-      "Screening participation fell from 26,348 women in 2016 (4.4% of those eligible) to 13,890 in 2022 (2.3%); 90% vaccine coverage could prevent up to 276 cervical cancers over the next decade.",
+      "In 2022, first-dose uptake was 83% in Adjara, 21% in Tbilisi and 14% in Shida Kartli.",
+      "Screening participation fell from 26,348 women in 2016 (4.4% of those eligible) to 13,890 in 2022 (2.3%). The authors report regional differences in screening but give no regional figures.",
     ],
     whatItMeans: "Cervical cancer prevention in Georgia is held back by low HPV vaccine uptake and falling screening; the authors argue for coverage of at least 80% alongside screening.",
-    caveats: ["Projections depend on model assumptions.", "The association between vaccination coverage and incidence was not statistically significant over this short period."],
+    caveats: ["The projected reductions in cancer cases do not match the calculation described in the methods.", "The paper gives two different estimates of the link between vaccination coverage and cancer incidence. Only one reached statistical significance. Neither establishes cause and effect."],
     cancers: ["cervical"],
     links: [doi("10.1186/s12889-025-25958-1", "BMC Public Health 2025"), pubmed("41390714")] }),
 

@@ -1,0 +1,1651 @@
+{
+ "42471650": [
+  {
+   "id": "p318-total-delay",
+   "cohort": "p318-bf",
+   "endpoint": "Total diagnostic delay",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "nAnalysed": 30,
+   "endpointDefinition": "Sum of prehospital, referral and hospital delay, from symptom onset to confirmed diagnosis.",
+   "kind": "continuous-summary",
+   "measure": "Median total diagnostic delay (printed range 6 to 947 days)",
+   "measureUnit": "days",
+   "groups": [
+    {
+     "group": "All children",
+     "n": 30,
+     "summary": {
+      "statistic": "median",
+      "value": 103.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 58,
+       "upper": 196
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, distribution of diagnostic delay",
+    "text": "Among the 30 children who presented with an initial episode of cancer, the median total diagnostic delay was 103.5 days (IQR 58–196; range 6–947). The distribution was strongly right-skewed, with a mean of 161.2 days, reflecting a small number of extreme delays."
+   }
+  },
+  {
+   "id": "p318-total-delay-mean",
+   "cohort": "p318-bf",
+   "endpoint": "Total diagnostic delay, mean",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "nAnalysed": 30,
+   "kind": "continuous-summary",
+   "measure": "Mean total diagnostic delay in a right-skewed distribution",
+   "measureUnit": "days",
+   "groups": [
+    {
+     "group": "All children",
+     "n": 30,
+     "summary": {
+      "statistic": "mean",
+      "value": 161.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, distribution of diagnostic delay",
+    "text": "Among the 30 children who presented with an initial episode of cancer, the median total diagnostic delay was 103.5 days (IQR 58–196; range 6–947). The distribution was strongly right-skewed, with a mean of 161.2 days, reflecting a small number of extreme delays."
+   }
+  },
+  {
+   "id": "p318-prehospital-delay",
+   "cohort": "p318-bf",
+   "endpoint": "Prehospital delay",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "endpointDefinition": "Symptom onset to first biomedical consultation.",
+   "kind": "continuous-summary",
+   "measure": "Median prehospital delay",
+   "measureUnit": "days",
+   "groups": [
+    {
+     "group": "All children",
+     "n": 30,
+     "summary": {
+      "statistic": "median",
+      "value": 9,
+      "spread": {
+       "type": "iqr",
+       "lower": 0,
+       "upper": 91
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, distribution of diagnostic delay",
+    "text": "The median prehospital delay (symptom onset to first biomedical consultation) was 9 days (IQR 0–91), whereas the median hospital delay from the first POU consultation to diagnosis was 7 days (IQR 3–19)."
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-hospital-delay",
+   "cohort": "p318-bf",
+   "endpoint": "Hospital delay",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "endpointDefinition": "First paediatric oncology unit consultation to confirmed cancer diagnosis.",
+   "kind": "continuous-summary",
+   "measure": "Median hospital delay",
+   "measureUnit": "days",
+   "groups": [
+    {
+     "group": "All children",
+     "n": 30,
+     "summary": {
+      "statistic": "median",
+      "value": 7,
+      "spread": {
+       "type": "iqr",
+       "lower": 3,
+       "upper": 19
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, distribution of diagnostic delay",
+    "text": "The median prehospital delay (symptom onset to first biomedical consultation) was 9 days (IQR 0–91), whereas the median hospital delay from the first POU consultation to diagnosis was 7 days (IQR 3–19)."
+   },
+   "missingData": "Dates of first tertiary hospital entry were not consistently retrievable, so delay within tertiary hospitals before the paediatric oncology consultation may sit inside the referral interval.",
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-referral-delay",
+   "cohort": "p318-bf",
+   "endpoint": "Referral delay",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "endpointDefinition": "First biomedical consultation to first paediatric oncology unit consultation.",
+   "kind": "continuous-summary",
+   "measure": "Median referral delay",
+   "measureUnit": "days",
+   "groups": [
+    {
+     "group": "All children",
+     "n": 30,
+     "summary": {
+      "statistic": "median",
+      "value": 33,
+      "spread": {
+       "type": "iqr",
+       "lower": 9,
+       "upper": 97
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, distribution of diagnostic delay",
+    "text": "In contrast, the median referral delay between the first consultation at a biomedical facility and arrival at the POU was 33 days (IQR 9–97)"
+   },
+   "missingData": "Dates of first tertiary hospital entry were not consistently retrievable, so delay within tertiary hospitals before the paediatric oncology consultation may sit inside the referral interval.",
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-delay-by-entry",
+   "cohort": "p318-bf",
+   "endpoint": "Total diagnostic delay by entry-point provider",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "measured-characteristic",
+   "kind": "continuous-summary",
+   "measure": "Median total diagnostic delay",
+   "measureUnit": "days",
+   "groups": [
+    {
+     "group": "Non-biomedical provider",
+     "n": 11,
+     "summary": {
+      "statistic": "median",
+      "value": 196,
+      "spread": {
+       "type": "iqr",
+       "lower": 108,
+       "upper": 304
+      }
+     }
+    },
+    {
+     "group": "Primary care facility",
+     "n": 13,
+     "summary": {
+      "statistic": "median",
+      "value": 117,
+      "spread": {
+       "type": "iqr",
+       "lower": 65,
+       "upper": 135
+      }
+     }
+    },
+    {
+     "group": "Higher-level biomedical facility",
+     "n": 6,
+     "summary": {
+      "statistic": "median",
+      "value": 39,
+      "spread": {
+       "type": "iqr",
+       "lower": 36,
+       "upper": 54
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.006,
+    "test": "Kruskal-Wallis"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, type of entry-point provider",
+    "text": "Total diagnostic delay varied by entry-point provider. Children whose first contact was with non-biomedical providers (primarily traditional healers, but also pharmacy-based self-medication) had the longest median total delay, at 196 days (IQR 108–304; n = 11), followed by those whose first contact was with primary care facilities, at 117 days (IQR 65–135; n = 13). Children entering higher-level biomedical facilities experienced substantially shorter delays, at 39 days (IQR 36–54; n = 6) (Kruskal–Wallis χ² = 10.3, df = 2, p = 0.006)."
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-delay-by-encounters",
+   "cohort": "p318-bf",
+   "endpoint": "Total diagnostic delay by number of provider encounters",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "kind": "continuous-summary",
+   "measure": "Median total diagnostic delay; the source prints each interquartile range as one width (37.5, 83 and 246 days), not as quartiles",
+   "measureUnit": "days",
+   "groups": [
+    {
+     "group": "1 provider encounter",
+     "n": 4,
+     "summary": {
+      "statistic": "median",
+      "value": 24
+     }
+    },
+    {
+     "group": "2 to 3 provider encounters",
+     "n": 16,
+     "summary": {
+      "statistic": "median",
+      "value": 120
+     }
+    },
+    {
+     "group": "4 or more provider encounters",
+     "n": 10,
+     "summary": {
+      "statistic": "median",
+      "value": 196
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, number of provider encounters",
+    "text": "The number of provider encounters was positively associated with total diagnostic delay (Spearman’s ρ = 0.54, p = 0.002). When analysed categorically, the median total diagnostic delay increased in a dose‒dependent manner (Fig. 2). 24 days (IQR, 37.5) among children with one provider encounter (n = 4), 120 days (IQR, 83) among those with 2–3 provider encounters (n = 16), 196 days (IQR, 246) among those with ≥ 4 provider encounters (n = 10)."
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "kind": "correlation",
+   "variables": [
+    "Number of provider encounters",
+    "Total diagnostic delay"
+   ],
+   "coefficient": "spearman",
+   "value": 0.54,
+   "n": 30,
+   "direction": "positive",
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "test": "Spearman rank correlation"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, number of provider encounters",
+    "text": "The number of provider encounters was positively associated with total diagnostic delay (Spearman’s ρ = 0.54, p = 0.002)."
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-encounter-counts",
+   "cohort": "p318-bf",
+   "endpoint": "Provider encounters before the paediatric oncology unit",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "categorical-distribution",
+   "categories": [
+    "1",
+    "2 to 3",
+    "4 or more"
+   ],
+   "ordered": true,
+   "groups": [
+    {
+     "group": "All children",
+     "denominator": 30,
+     "counts": [
+      {
+       "category": "1",
+       "n": 4,
+       "percent": 13
+      },
+      {
+       "category": "2 to 3",
+       "n": 16,
+       "percent": 53
+      },
+      {
+       "category": "4 or more",
+       "n": 10,
+       "percent": 33
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, number of provider encounters",
+    "text": "Before diagnosis, 4 children (13%) consulted only one care provider, whereas 16 (53%) consulted 2–3 providers and 10 (33%) consulted ≥ 4 providers."
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-beta-nonbiomed",
+   "cohort": "p318-bf",
+   "endpoint": "Total diagnostic delay regression coefficient: Non-biomedical provider versus primary care facility",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "nAnalysed": 30,
+   "model": {
+    "type": "linear",
+    "covariates": [
+     "entry-point provider type",
+     "number of provider encounters"
+    ]
+   },
+   "kind": "continuous-summary",
+   "measure": "Linear regression coefficient on log(1 + total delay in days)",
+   "measureUnit": "log delay units",
+   "difference": {
+    "comparison": "Non-biomedical provider versus primary care facility",
+    "value": 0.32,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -0.52,
+     "upper": 1.16
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.44
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 2",
+    "text": "Entry-point: Non-biomedical provider | 0.32 | -0.52 to 1.16 | 0.44",
+    "tableHeader": "Predictor | β | 95% CI | p-value"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-beta-higher",
+   "cohort": "p318-bf",
+   "endpoint": "Total diagnostic delay regression coefficient: Higher-level biomedical facility versus primary care facility",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "nAnalysed": 30,
+   "model": {
+    "type": "linear",
+    "covariates": [
+     "entry-point provider type",
+     "number of provider encounters"
+    ]
+   },
+   "kind": "continuous-summary",
+   "measure": "Linear regression coefficient on log(1 + total delay in days)",
+   "measureUnit": "log delay units",
+   "difference": {
+    "comparison": "Higher-level biomedical facility versus primary care facility",
+    "value": -0.7,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -1.7,
+     "upper": 0.3
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.16
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 2",
+    "text": "Entry-point: Higher-level biomedical facility | -0.70 | -1.70 to 0.30 | 0.16",
+    "tableHeader": "Predictor | β | 95% CI | p-value"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-beta-per-encounter",
+   "cohort": "p318-bf",
+   "endpoint": "Total diagnostic delay regression coefficient: Each additional provider encounter",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "nAnalysed": 30,
+   "model": {
+    "type": "linear",
+    "covariates": [
+     "entry-point provider type",
+     "number of provider encounters"
+    ]
+   },
+   "kind": "continuous-summary",
+   "measure": "Linear regression coefficient on log(1 + total delay in days)",
+   "measureUnit": "log delay units",
+   "difference": {
+    "comparison": "Each additional provider encounter",
+    "value": 0.22,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.02,
+     "upper": 0.41
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.03
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 2",
+    "text": "Each additional provider encounter | 0.22 | 0.02 to 0.41 | 0.03",
+    "tableHeader": "Predictor | β | 95% CI | p-value"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-pct-per-encounter",
+   "cohort": "p318-bf",
+   "endpoint": "Modelled change in total diagnostic delay: Each additional provider encounter",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "nAnalysed": 30,
+   "model": {
+    "type": "linear",
+    "covariates": [
+     "entry-point provider type",
+     "number of provider encounters"
+    ]
+   },
+   "kind": "continuous-summary",
+   "measure": "Percent change derived from the log1p regression coefficient; negative interval bounds mean a shorter delay",
+   "measureUnit": "percent",
+   "difference": {
+    "comparison": "Each additional provider encounter",
+    "value": 24.3,
+    "direction": "increase",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 2.3,
+     "upper": 51.1
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.03
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, minimal linear regression model",
+    "text": "Each additional provider encounter was associated with a 24.3% increase in total diagnostic delay (95% CI 2.3%–51.1%; β = 0.22, p = 0.03)."
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-pct-nonbiomed",
+   "cohort": "p318-bf",
+   "endpoint": "Modelled change in total diagnostic delay: Non-biomedical provider versus primary care facility",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "nAnalysed": 30,
+   "model": {
+    "type": "linear",
+    "covariates": [
+     "entry-point provider type",
+     "number of provider encounters"
+    ]
+   },
+   "kind": "continuous-summary",
+   "measure": "Percent change derived from the log1p regression coefficient; negative interval bounds mean a shorter delay",
+   "measureUnit": "percent",
+   "difference": {
+    "comparison": "Non-biomedical provider versus primary care facility",
+    "value": 38.1,
+    "direction": "increase",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -40.3,
+     "upper": 219.0
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.44
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, minimal linear regression model",
+    "text": "Compared with children who first presented to primary care facilities (reference category), those who initially sought non-biomedical care experienced a 38.1% longer delay (95% CI − 40.3% to 219.0%; p = 0.44)"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-pct-higher",
+   "cohort": "p318-bf",
+   "endpoint": "Modelled change in total diagnostic delay: Higher-level biomedical facility versus primary care facility",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "nAnalysed": 30,
+   "model": {
+    "type": "linear",
+    "covariates": [
+     "entry-point provider type",
+     "number of provider encounters"
+    ]
+   },
+   "kind": "continuous-summary",
+   "measure": "Percent change derived from the log1p regression coefficient; negative interval bounds mean a shorter delay",
+   "measureUnit": "percent",
+   "difference": {
+    "comparison": "Higher-level biomedical facility versus primary care facility",
+    "value": 50.1,
+    "direction": "decrease",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -81.6,
+     "upper": 35.0
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.16
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, minimal linear regression model",
+    "text": "Compared with children who first presented to primary care facilities (reference category), those who initially sought non-biomedical care experienced a 38.1% longer delay (95% CI − 40.3% to 219.0%; p = 0.44), whereas those who entered higher-level biomedical facilities had a 50.1% shorter delay (95% CI − 81.6% to 35.0%; p = 0.16)."
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-beta-no-outliers",
+   "cohort": "p318-bf-no-outliers",
+   "endpoint": "Total diagnostic delay regression coefficient after excluding two extreme referral delays",
+   "endpointType": "clinical",
+   "population": "Children left after excluding two extreme referral-delay cases (more than 222.75 days)",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "model": {
+    "type": "linear",
+    "covariates": [
+     "entry-point provider type",
+     "number of provider encounters"
+    ]
+   },
+   "kind": "continuous-summary",
+   "measure": "Linear regression coefficient per additional provider encounter on log(1 + total delay); 0.218 with all children",
+   "measureUnit": "log delay units",
+   "difference": {
+    "comparison": "Each additional provider encounter",
+    "value": 0.223
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Results, sensitivity analyses",
+    "text": "Sensitivity analyses excluding two extreme referral-delay cases (> 222.75 days) yielded nearly identical effect estimates for the association between the number of provider encounters and total diagnostic delay (β = 0.218 in the original model and β = 0.223 after exclusion)"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-s1-nonbiomed",
+   "cohort": "p318-bf-chu-date",
+   "endpoint": "Sensitivity analysis, hospital delay from tertiary hospital entry: Non-biomedical provider versus primary care facility",
+   "endpointType": "clinical",
+   "population": "27 children with a tertiary hospital entry date",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "nAnalysed": 27,
+   "model": {
+    "type": "linear",
+    "covariates": [
+     "entry-point provider type",
+     "number of provider encounters"
+    ]
+   },
+   "missingData": "Three of the 30 children were excluded for a missing tertiary hospital (CHU) entry date.",
+   "endpointDefinition": "Hospital delay defined from CHU entry date. The main model's outcome is total diagnostic delay, so the two are not like for like.",
+   "kind": "continuous-summary",
+   "measure": "Percent change derived from a log1p regression coefficient; negative interval bounds mean a shorter delay",
+   "measureUnit": "percent",
+   "difference": {
+    "comparison": "Non-biomedical provider versus primary care facility",
+    "value": 37.2,
+    "direction": "increase",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -21.6,
+     "upper": 140.1
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.26
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Supplementary Table S1, 12885_2026_16462_MOESM1_ESM.docx, page 1",
+    "text": "Entry-point: Non-biomedical provider\t+37.2%\t−21.6% to 140.1%\t0.26",
+    "tableHeader": "Predictor\tPercent change in delay\t95% CI\tp-value"
+   },
+   "context": {
+    "location": "Results, sensitivity analyses",
+    "text": "Sensitivity analyses using CHU admission-based hospital delays (n = 27) yielded similar effect estimates"
+   }
+  },
+  {
+   "id": "p318-s1-higher",
+   "cohort": "p318-bf-chu-date",
+   "endpoint": "Sensitivity analysis, hospital delay from tertiary hospital entry: Higher-level biomedical facility versus primary care facility",
+   "endpointType": "clinical",
+   "population": "27 children with a tertiary hospital entry date",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "nAnalysed": 27,
+   "model": {
+    "type": "linear",
+    "covariates": [
+     "entry-point provider type",
+     "number of provider encounters"
+    ]
+   },
+   "missingData": "Three of the 30 children were excluded for a missing tertiary hospital (CHU) entry date.",
+   "endpointDefinition": "Hospital delay defined from CHU entry date. The main model's outcome is total diagnostic delay, so the two are not like for like.",
+   "kind": "continuous-summary",
+   "measure": "Percent change derived from a log1p regression coefficient; negative interval bounds mean a shorter delay",
+   "measureUnit": "percent",
+   "difference": {
+    "comparison": "Higher-level biomedical facility versus primary care facility",
+    "value": 52.9,
+    "direction": "decrease",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -74.1,
+     "upper": -14.2
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.016
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Supplementary Table S1, 12885_2026_16462_MOESM1_ESM.docx, page 1",
+    "text": "Entry-point: Higher-level biomedical facility\t−52.9%\t−74.1% to −14.2%\t0.016",
+    "tableHeader": "Predictor\tPercent change in delay\t95% CI\tp-value"
+   },
+   "context": {
+    "location": "Results, sensitivity analyses",
+    "text": "Sensitivity analyses using CHU admission-based hospital delays (n = 27) yielded similar effect estimates"
+   }
+  },
+  {
+   "id": "p318-s1-per-encounter",
+   "cohort": "p318-bf-chu-date",
+   "endpoint": "Sensitivity analysis, hospital delay from tertiary hospital entry: Each additional provider encounter",
+   "endpointType": "clinical",
+   "population": "27 children with a tertiary hospital entry date",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "nAnalysed": 27,
+   "model": {
+    "type": "linear",
+    "covariates": [
+     "entry-point provider type",
+     "number of provider encounters"
+    ]
+   },
+   "missingData": "Three of the 30 children were excluded for a missing tertiary hospital (CHU) entry date.",
+   "endpointDefinition": "Hospital delay defined from CHU entry date. The main model's outcome is total diagnostic delay, so the two are not like for like.",
+   "kind": "continuous-summary",
+   "measure": "Percent change derived from a log1p regression coefficient; negative interval bounds mean a shorter delay",
+   "measureUnit": "percent",
+   "difference": {
+    "comparison": "Each additional provider encounter",
+    "value": 21.9,
+    "direction": "increase",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 7.2,
+     "upper": 38.5
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.004
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Supplementary Table S1, 12885_2026_16462_MOESM1_ESM.docx, page 1",
+    "text": "Each additional provider encounter\t+21.9%\t7.2% to 38.5%\t0.004",
+    "tableHeader": "Predictor\tPercent change in delay\t95% CI\tp-value"
+   },
+   "context": {
+    "location": "Results, sensitivity analyses",
+    "text": "Sensitivity analyses using CHU admission-based hospital delays (n = 27) yielded similar effect estimates"
+   }
+  },
+  {
+   "id": "p318-sex",
+   "cohort": "p318-bf",
+   "endpoint": "Sex",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "categorical-distribution",
+   "categories": [
+    "Male",
+    "Female"
+   ],
+   "groups": [
+    {
+     "group": "All children",
+     "denominator": 30,
+     "counts": [
+      {
+       "category": "Male",
+       "n": 16,
+       "percent": 53
+      },
+      {
+       "category": "Female",
+       "n": 14,
+       "percent": 47
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 1",
+    "text": "Male 16 (53%) Female 14 (47%)",
+    "tableHeader": "Characteristic | N = 30"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-age",
+   "cohort": "p318-bf",
+   "endpoint": "Age category",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "categorical-distribution",
+   "categories": [
+    "0-4 years",
+    "5-9 years",
+    "10-14 years"
+   ],
+   "groups": [
+    {
+     "group": "All children",
+     "denominator": 30,
+     "counts": [
+      {
+       "category": "0-4 years",
+       "n": 16,
+       "percent": 53
+      },
+      {
+       "category": "5-9 years",
+       "n": 9,
+       "percent": 30
+      },
+      {
+       "category": "10-14 years",
+       "n": 5,
+       "percent": 17
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 1",
+    "text": "0-4 years 16 (53%) 5-9 years 9 (30%) 10-14 years 5 (17%)",
+    "tableHeader": "Characteristic | N = 30"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-cancer-type",
+   "cohort": "p318-bf",
+   "endpoint": "Cancer type",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "categorical-distribution",
+   "categories": [
+    "Solid tumour",
+    "Haematological malignancy"
+   ],
+   "groups": [
+    {
+     "group": "All children",
+     "denominator": 30,
+     "counts": [
+      {
+       "category": "Solid tumour",
+       "n": 15,
+       "percent": 50
+      },
+      {
+       "category": "Haematological malignancy",
+       "n": 15,
+       "percent": 50
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 1",
+    "text": "Solid tumour 15 (50%) Haematological malignancy 15 (50%)",
+    "tableHeader": "Characteristic | N = 30"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-entry-point",
+   "cohort": "p318-bf",
+   "endpoint": "Entry-point provider",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "categorical-distribution",
+   "categories": [
+    "Non-biomedical provider",
+    "Primary care facility (CSPS)",
+    "Private biomedical facility",
+    "Public higher-level hospital"
+   ],
+   "groups": [
+    {
+     "group": "All children",
+     "denominator": 30,
+     "counts": [
+      {
+       "category": "Non-biomedical provider",
+       "n": 11,
+       "percent": 37
+      },
+      {
+       "category": "Primary care facility (CSPS)",
+       "n": 13,
+       "percent": 43
+      },
+      {
+       "category": "Private biomedical facility",
+       "n": 4,
+       "percent": 13
+      },
+      {
+       "category": "Public higher-level hospital",
+       "n": 2,
+       "percent": 7
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 1",
+    "text": "Non-biomedical provider 11 (37%) Primary care facility (CSPS) * 13 (43%) Private biomedical facility 4 (13%) Public higher-level hospital (CMA/CHU) ** 2 (7%)",
+    "tableHeader": "Characteristic | N = 30"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-mother-education",
+   "cohort": "p318-bf",
+   "endpoint": "Mother's education",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "categorical-distribution",
+   "categories": [
+    "None",
+    "Primary",
+    "Secondary or higher"
+   ],
+   "groups": [
+    {
+     "group": "All children",
+     "denominator": 30,
+     "counts": [
+      {
+       "category": "None",
+       "n": 15,
+       "percent": 50
+      },
+      {
+       "category": "Primary",
+       "n": 7,
+       "percent": 23
+      },
+      {
+       "category": "Secondary or higher",
+       "n": 8,
+       "percent": 27
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 1",
+    "text": "None 15 (50%) Primary 7 (23%) Secondary or higher 8 (27%)",
+    "tableHeader": "Characteristic | N = 30"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-father-education",
+   "cohort": "p318-bf",
+   "endpoint": "Father's education",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "categorical-distribution",
+   "categories": [
+    "None",
+    "Primary",
+    "Secondary or higher"
+   ],
+   "groups": [
+    {
+     "group": "All children",
+     "denominator": 30,
+     "counts": [
+      {
+       "category": "None",
+       "n": 14,
+       "percent": 47
+      },
+      {
+       "category": "Primary",
+       "n": 4,
+       "percent": 13
+      },
+      {
+       "category": "Secondary or higher",
+       "n": 12,
+       "percent": 40
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 1",
+    "text": "None 14 (47%) Primary 4 (13%) Secondary or higher 12 (40%)",
+    "tableHeader": "Characteristic | N = 30"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-rooms",
+   "cohort": "p318-bf",
+   "endpoint": "Rooms in the household",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "categorical-distribution",
+   "categories": [
+    "1-2",
+    "3 or more"
+   ],
+   "groups": [
+    {
+     "group": "All children",
+     "denominator": 30,
+     "counts": [
+      {
+       "category": "1-2",
+       "n": 27,
+       "percent": 90
+      },
+      {
+       "category": "3 or more",
+       "n": 3,
+       "percent": 10
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 1",
+    "text": "1-2 27 (90%) ≥ 3 3 (10%)",
+    "tableHeader": "Characteristic | N = 30"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-healer",
+   "cohort": "p318-bf",
+   "endpoint": "Traditional healer consulted",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "At enrolment",
+   "groups": [
+    {
+     "group": "All",
+     "numerator": 15,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 1",
+    "text": "Traditional healer consulted 15 (50%)",
+    "tableHeader": "Characteristic | N = 30"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-french",
+   "cohort": "p318-bf",
+   "endpoint": "French proficiency",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "At enrolment",
+   "groups": [
+    {
+     "group": "All",
+     "numerator": 21,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 1",
+    "text": "French proficiency 21 (70%)",
+    "tableHeader": "Characteristic | N = 30"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-displaced",
+   "cohort": "p318-bf",
+   "endpoint": "Displaced household",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "At enrolment",
+   "groups": [
+    {
+     "group": "All",
+     "numerator": 4,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 1",
+    "text": "Displaced household 4 (13%)",
+    "tableHeader": "Characteristic | N = 30"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-electricity",
+   "cohort": "p318-bf",
+   "endpoint": "Electricity access",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "At enrolment",
+   "groups": [
+    {
+     "group": "All",
+     "numerator": 12,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 1",
+    "text": "Electricity access 12 (40%)",
+    "tableHeader": "Characteristic | N = 30"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-capital",
+   "cohort": "p318-bf",
+   "endpoint": "Resident of the capital region",
+   "endpointType": "clinical",
+   "population": "30 children with a first cancer diagnosis at the two paediatric oncology units in Ouagadougou",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "At enrolment",
+   "groups": [
+    {
+     "group": "All",
+     "numerator": 12,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Table 1",
+    "text": "Resident of the capital region 12 (40%)",
+    "tableHeader": "Characteristic | N = 30"
+   },
+   "context": {
+    "location": "Results, participant characteristics",
+    "text": "The analytic cohort included 30 children at initial presentation."
+   }
+  },
+  {
+   "id": "p318-declined",
+   "cohort": "p318-bf-eligible",
+   "endpoint": "Eligible families declining participation",
+   "endpointType": "clinical",
+   "population": "Eligible cases admitted December 2023 to January 2024",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "At recruitment",
+   "groups": [
+    {
+     "group": "All",
+     "numerator": 12,
+     "denominator": 52
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Methods, study setting and participants",
+    "text": "Of 52 eligible cases, 12 families declined participation, commonly citing distress related to the child’s condition, reluctance to engage during a period of suffering, and practical constraints. The remaining 40 caregivers consented to participate and completed an interviewer-administered structured questionnaire. During data cleaning, 10 cases were excluded (3 without confirmed diagnosis, 1 due to age criteria, and 6 follow-up cases), resulting in a final quantitative analytic sample of 30 cases."
+   }
+  },
+  {
+   "id": "p318-cleaning-excluded",
+   "cohort": "p318-bf-consented",
+   "endpoint": "Consented cases excluded at data cleaning (3 without confirmed diagnosis, 1 for age, 6 follow-up cases)",
+   "endpointType": "clinical",
+   "population": "Caregivers who completed the questionnaire",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Data cleaning",
+   "groups": [
+    {
+     "group": "All",
+     "numerator": 10,
+     "denominator": 40
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Methods, study setting and participants",
+    "text": "Of 52 eligible cases, 12 families declined participation, commonly citing distress related to the child’s condition, reluctance to engage during a period of suffering, and practical constraints. The remaining 40 caregivers consented to participate and completed an interviewer-administered structured questionnaire. During data cleaning, 10 cases were excluded (3 without confirmed diagnosis, 1 due to age criteria, and 6 follow-up cases), resulting in a final quantitative analytic sample of 30 cases."
+   }
+  },
+  {
+   "id": "p318-interviews-retained",
+   "cohort": "p318-bf-selected",
+   "endpoint": "Interviewed caregivers retained in the final dataset",
+   "endpointType": "clinical",
+   "population": "Caregivers purposively selected for interview",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Interview analysis",
+   "groups": [
+    {
+     "group": "All",
+     "numerator": 20,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647889/",
+    "location": "Methods, study setting and participants",
+    "text": "From the questionnaire sample, 23 caregivers were purposively selected for in-depth interviews to ensure variation across children’s sex, age, diagnosis, socio-economic conditions, place of origin, displacement status, and caregiver relationship to the child. Of these, 20 corresponded to cases retained in the final quantitative dataset and were therefore included in the qualitative analyses and mixed-methods integration."
+   }
+  }
+ ],
+ "42613556": [
+  {
+   "id": "p318-district-distribution",
+   "cohort": "p318-bt-crc",
+   "endpoint": "District of colorectal cancer cases, 2018 to 2024",
+   "endpointType": "clinical",
+   "population": "Colorectal cancer cases counted at the national referral hospital in Thimphu, 2018 to 2024",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "kind": "categorical-distribution",
+   "categories": [
+    "Bumthang",
+    "Chukha",
+    "Dagana",
+    "Gasa",
+    "Haa",
+    "Lhuentse",
+    "Mongar",
+    "Paro",
+    "Pema Gatshel",
+    "Punakha",
+    "Samdrup Jongkhar",
+    "Samtse",
+    "Sarpang",
+    "Thimphu",
+    "Trashi Yangtse",
+    "Trashigang",
+    "Trongsa",
+    "Tsirang",
+    "Wangdue Phodrang",
+    "Zhemgang",
+    "No information"
+   ],
+   "groups": [
+    {
+     "group": "All cases",
+     "denominator": 182,
+     "counts": [
+      {
+       "category": "Bumthang",
+       "n": 6,
+       "percent": 3.3
+      },
+      {
+       "category": "Chukha",
+       "n": 10,
+       "percent": 5.5
+      },
+      {
+       "category": "Dagana",
+       "n": 7,
+       "percent": 3.8
+      },
+      {
+       "category": "Gasa",
+       "n": 1,
+       "percent": 0.5
+      },
+      {
+       "category": "Haa",
+       "n": 2,
+       "percent": 1.1
+      },
+      {
+       "category": "Lhuentse",
+       "n": 9,
+       "percent": 4.9
+      },
+      {
+       "category": "Mongar",
+       "n": 14,
+       "percent": 7.7
+      },
+      {
+       "category": "Paro",
+       "n": 7,
+       "percent": 3.8
+      },
+      {
+       "category": "Pema Gatshel",
+       "n": 15,
+       "percent": 8.2
+      },
+      {
+       "category": "Punakha",
+       "n": 4,
+       "percent": 2.2
+      },
+      {
+       "category": "Samdrup Jongkhar",
+       "n": 13,
+       "percent": 7.1
+      },
+      {
+       "category": "Samtse",
+       "n": 14,
+       "percent": 7.7
+      },
+      {
+       "category": "Sarpang",
+       "n": 14,
+       "percent": 7.7
+      },
+      {
+       "category": "Thimphu",
+       "n": 7,
+       "percent": 3.8
+      },
+      {
+       "category": "Trashi Yangtse",
+       "n": 5,
+       "percent": 2.7
+      },
+      {
+       "category": "Trashigang",
+       "n": 28,
+       "percent": 15.4
+      },
+      {
+       "category": "Trongsa",
+       "n": 4,
+       "percent": 2.2
+      },
+      {
+       "category": "Tsirang",
+       "n": 6,
+       "percent": 3.2
+      },
+      {
+       "category": "Wangdue Phodrang",
+       "n": 7,
+       "percent": 3.8
+      },
+      {
+       "category": "Zhemgang",
+       "n": 7,
+       "percent": 3.8
+      },
+      {
+       "category": "No information",
+       "n": 2,
+       "percent": 1.1
+      }
+     ]
+    }
+   ],
+   "missingData": "District not recorded for 2 of 182 cases. These are hospital case counts, not population rates.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13486305/",
+    "location": "Table 1",
+    "text": "Bumthang 6 3.3 Chukha 10 5.5 Dagana 7 3.8 Gasa 1 0.5 Haa 2 1.1 Lhuentse 9 4.9 Mongar 14 7.7 Paro 7 3.8 Pema Gatshel 15 8.2 Punakha 4 2.2 Samdrup Jongkhar 13 7.1 Samtse 14 7.7 Sarpang 14 7.7 Thimphu 7 3.8 Trashi Yangtse 5 2.7 Trashigang 28 15.4 Trongsa 4 2.2 Tsirang 6 3.2 Wangdue Phodrang 7 3.8 Zhemgang 7 3.8 No information 2 1.1 Total 182 100.0",
+    "tableHeader": "District | Frequency | Percentage"
+   },
+   "sourceConflict": {
+    "text": "The numbers from each district were collated from patients who presented to JDWNRH (total number screened as the denominator) and screened based on their clinical presentations.",
+    "location": "Contextualising the CRC Numbers",
+    "note": "The text calls the number screened the denominator; the table's percentages are shares of its 182 cases, and no number screened is printed."
+   }
+  },
+  {
+   "id": "p318-gender",
+   "cohort": "p318-bt-stakeholders",
+   "endpoint": "Participant gender",
+   "endpointType": "clinical",
+   "population": "20 stakeholders interviewed about colorectal cancer care in Bhutan",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "categorical-distribution",
+   "categories": [
+    "Male",
+    "Female"
+   ],
+   "groups": [
+    {
+     "group": "Participants",
+     "denominator": 20,
+     "counts": [
+      {
+       "category": "Male",
+       "n": 15,
+       "percent": 75
+      },
+      {
+       "category": "Female",
+       "n": 5,
+       "percent": 25
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13486305/",
+    "location": "Table 2",
+    "text": "Gender Male 15 75 Female 5 25",
+    "tableHeader": "Parameter | Category | Frequency | (%)"
+   },
+   "context": {
+    "location": "Methods, sample size",
+    "text": "resulting in twenty participants with no dropouts."
+   }
+  },
+  {
+   "id": "p318-role",
+   "cohort": "p318-bt-stakeholders",
+   "endpoint": "Participant role",
+   "endpointType": "clinical",
+   "population": "20 stakeholders interviewed about colorectal cancer care in Bhutan",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "categorical-distribution",
+   "categories": [
+    "Clinician",
+    "Nurse",
+    "Traditional medicine practitioner",
+    "Policymaker",
+    "Civil society",
+    "Pharmacist",
+    "Public health researcher"
+   ],
+   "groups": [
+    {
+     "group": "Participants",
+     "denominator": 20,
+     "counts": [
+      {
+       "category": "Clinician",
+       "n": 10,
+       "percent": 50
+      },
+      {
+       "category": "Nurse",
+       "n": 3,
+       "percent": 15
+      },
+      {
+       "category": "Traditional medicine practitioner",
+       "n": 1,
+       "percent": 5
+      },
+      {
+       "category": "Policymaker",
+       "n": 2,
+       "percent": 10
+      },
+      {
+       "category": "Civil society",
+       "n": 1,
+       "percent": 5
+      },
+      {
+       "category": "Pharmacist",
+       "n": 1,
+       "percent": 5
+      },
+      {
+       "category": "Public health researcher",
+       "n": 1,
+       "percent": 5
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13486305/",
+    "location": "Table 2",
+    "text": "Role Clinician 10 50 Nurse 3 15 Traditional medicine practitioner 1 5 Policymaker 2 10 Civil society 1 5 Pharmacist 1 5 Public health researcher 1 5",
+    "tableHeader": "Parameter | Category | Frequency | (%)"
+   },
+   "missingData": "The printed role counts add to 19 of the 20 participants; the remaining participant's role is not listed.",
+   "context": {
+    "location": "Methods, sample size",
+    "text": "resulting in twenty participants with no dropouts."
+   }
+  },
+  {
+   "id": "p318-sampling",
+   "cohort": "p318-bt-stakeholders",
+   "endpoint": "Sampling method",
+   "endpointType": "clinical",
+   "population": "20 stakeholders interviewed about colorectal cancer care in Bhutan",
+   "groupBasis": "single-group",
+   "analysisUnit": "stakeholders",
+   "kind": "categorical-distribution",
+   "categories": [
+    "Purposive",
+    "Snowball"
+   ],
+   "groups": [
+    {
+     "group": "Participants",
+     "denominator": 20,
+     "counts": [
+      {
+       "category": "Purposive",
+       "n": 14,
+       "percent": 70
+      },
+      {
+       "category": "Snowball",
+       "n": 6,
+       "percent": 30
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13486305/",
+    "location": "Table 2",
+    "text": "Sampling method Purposive 14 70 Snowball 6 30",
+    "tableHeader": "Parameter | Category | Frequency | (%)"
+   },
+   "context": {
+    "location": "Methods, sample size",
+    "text": "resulting in twenty participants with no dropouts."
+   }
+  }
+ ]
+}

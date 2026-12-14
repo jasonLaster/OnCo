@@ -145,4 +145,5 @@ import { pool314 } from "./ingestion-backfill-pool314-tsc-saotome-2026-12"; inge
 import { pool315 } from "./ingestion-backfill-pool315-cjrb-saudi-2026-12"; ingestionPools.push(pool315);
 import { pool316 } from "./ingestion-backfill-pool316-sa-crc-monitor-2026-12"; ingestionPools.push(pool316);
 import { pool317 } from "./ingestion-backfill-pool317-exvivo-cervix-2026-12"; ingestionPools.push(pool317);
+import { pool318 } from "./ingestion-backfill-pool318-bf-bt-2026-12"; ingestionPools.push(pool318);
 import { pool319 } from "./ingestion-backfill-pool319-lb-2026-12"; ingestionPools.push(pool319);

@@ -30,7 +30,9 @@ were half of all context. Three rules decide most of the rest:
 For cohort work, save `--pmid <id> --pmcid <id> --inventory` to a temporary file once. Select rows by ID from
 that file. Print each shared heading and note once per table, then only the cells needed for review. Read the
 owning record once by ID. Keep large gate logs on disk and inspect summaries and failure locations only.
-Use `--supplement --inventory` for the page index. Keep arm counts,
+Use `--supplement --inventory` for the page index. For DOCX tables, map cells to headers with empty
+cells still in place. Only then omit blanks when formatting the quote for verification. A matching
+quote alone cannot establish which sex, age band or time interval a value belongs to. Keep arm counts,
 measurement timing and missingness with the analysis that reports them. Read sibling levels, null tests, notes
 and sensitivity analyses before making claims. Record inaccessible regions and conflicts in the handoff.
 Separate coefficients, effect sizes and interaction tests when the source prints them separately.

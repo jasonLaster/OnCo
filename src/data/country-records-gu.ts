@@ -5,7 +5,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * read raw on 16 November 2026: MACPAC's fact sheet "Medicaid and CHIP in Guam" (February 2021, PDF text), the Guam
  * Cancer Registry's fiscal year 2023 annual report (PDF text), and the Guam Comprehensive Cancer Control Plan 2018-2022
  * (PDF text, June 2017). DOIs were resolved through Europe PMC and the figures in `findings` are taken from the indexed
- * abstracts.
+ * abstracts. The tobacco tax report was subsequently checked against its full text.
  *
  * The Department's own programme pages redirected to its home page when the record was written, so it is written
  * from what those three documents say about it. On the second check on 16 November 2026 its pages for the
@@ -19,7 +19,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
 const asOf = "2026-11-16";
 type I = Omit<InstitutionInput, "kind" | "asOf">;
 const i = (x: I): InstitutionInput => ({ kind: "institution", asOf, ...x });
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & Partial<Pick<PaperInput, "asOf">>;
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
@@ -64,16 +64,18 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-david-tobacco-tax-guam-cancer-registry-jcpo-2017", name: "Tobacco tax revenues to fund the Guam Cancer Registry",
     journal: "Journal of Cancer Policy", year: 2017, doi: "10.1016/j.jcpo.2017.03.006", pmid: "29130031", authors: "David AM, Haddock RL, Bordallo R, Dirige JT, Mery L.", paperType: "observational",
-    tldr: "Guam raised its tobacco taxes and earmarked a percentage of the revenue for its cancer registry, giving the registry a reliable funding stream while youth tobacco consumption fell.",
-    summary: "Published as \"The use of tobacco tax revenues to fund the Guam Cancer Registry: A double win for cancer control\". The authors describe Guam, which they call an unincorporated Territory of the United States of America in the Western Pacific, enacting a bill that raised tobacco taxes and earmarked a percentage of the revenue for its cancer registry.",
+    asOf: "2026-12-13",
+    tldr: "Guam set aside 1% of tobacco tax revenue for its cancer registry. The money helped pay for staff and training when grant support was ending.",
+    summary: "Guam passed a law in 2010 raising the tax on cigarettes by $2 per pack. The law took effect in 2011. The authors report that the cancer registry received about $139,000 a year on average from then to the time of their report. The amount set aside for the 2016 fiscal year was $203,097.\n\nThe registry collected reports from hospitals and also actively sought out cancer cases. It provided data on cancer diagnoses and deaths, and its staff helped train registry teams on other Pacific islands.",
     findings: [
-      "The earmark provided a reliable funding stream for the registry, allowing continued staffing and capacity building.",
-      "Youth tobacco consumption decreased following the tax increase.",
+      "The law allocated 1% of tobacco tax revenue to the registry, 15% to a cancer care fund and 72% to the Healthy Futures Fund.",
+      "Annual surveys showed that smoking declined after the increase, particularly among young people.",
     ],
-    whatItMeans: "Linking tobacco tax to registry funding lowers a cause of cancer and pays for counting cancer at the same time; the authors call it a feasible strategy with a double benefit.",
-    caveats: ["A description of one territory's policy, not a controlled study.", "The abstract gives no figures for the size of the change in youth tobacco use."],
+    whatItMeans: "Guam used a dedicated share of tax revenue to keep counting cancer cases as a research grant was ending.",
+    caveats: ["The report describes one territory without a comparison group. It gives no survey sample sizes or figures for the decline in smoking and cannot isolate the effect of the tax increase.", "The amount set aside for the 2016 fiscal year came from a personal communication. The report does not say how much of it was spent."],
     institutions: ["guam-cancer-registry", "guam-dphss"], cancers: ["lung-cancer"], related: ["cancer-registries-surveillance"],
-    links: [doi("10.1016/j.jcpo.2017.03.006", "J Cancer Policy 2017"), pubmed("29130031")] }),
+    links: [doi("10.1016/j.jcpo.2017.03.006", "J Cancer Policy 2017"), pubmed("29130031"),
+      { label: "Full report", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5679000/" }] }),
 
   p({ id: "paper-badowski-early-onset-colorectal-guam-pmedr-2024", name: "Early-onset colorectal cancer incidence, screening and risk factors across Guam's ethnic groups",
     journal: "Preventive Medicine Reports", year: 2024, doi: "10.1016/j.pmedr.2024.102774", pmid: "38883927", authors: "Badowski G, Teria R, Nagata M, Legaspi J, Dulana LJB, Bordallo R, Hernandez BY.", paperType: "observational",

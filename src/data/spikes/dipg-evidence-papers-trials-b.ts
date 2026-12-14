@@ -6,12 +6,12 @@ import { CX, asOf, doi, epmc, pubmed } from "./dipg-evidence-shared";
  * diffuse midline glioma (cell therapies, re-irradiation, targeted and repurposed drugs, delivery methods, vaccines,
  * protocols and the dordaviprone approval papers). Facet C of the deep dive.
  *
- * The Ronsley and Hipp analyses also draw on the full text. The original metadata and figures came from the raw Europe PMC
+ * The Ronsley, Hipp and Macy analyses also draw on the full text. The original metadata and figures came from the raw Europe PMC
  * record for that paper, read as text on 30 November 2026. Nothing was added from memory. Where the indexed
  * abstract was visibly cut (Europe PMC drops text after a "less than" sign in several of these records), the
  * affected sentence was left out and the record's caveats say so.
  */
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & Partial<Pick<PaperInput, "asOf">>;
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, tags: ["dipg-evidence"], ...x });
 
 export const dipgTrialPapersB: PaperInput[] = [
@@ -166,23 +166,49 @@ export const dipgTrialPapersB: PaperInput[] = [
 
   p({ id: "paper-macy-cetuximab-radiation-irinotecan-pontine-glioma-pediatr-blood-cancer-2017",
     name: "A pediatric trial of radiation/cetuximab followed by irinotecan/cetuximab in newly diagnosed diffuse pontine gliomas and high-grade astrocytomas: A Pediatric Oncology Experimental Therapeutics Investigators' Consortium study",
-    aka: ["Macy 2017"],
-    tldr: "A phase 2 trial gave cetuximab with radiotherapy, then cetuximab with irinotecan, to 25 children with diffuse intrinsic pontine glioma and 20 with high-grade astrocytoma. Survival was not markedly better than in past patients, and the authors do not recommend further study of the regimen.",
-    summary: "A phase 2 trial by the Pediatric Oncology Experimental Therapeutics Investigators' Consortium in patients aged 3 to 21 with newly diagnosed diffuse intrinsic pontine glioma or high-grade astrocytoma. Patients received radiotherapy (5,940 cGy) with cetuximab, an antibody against the epidermal growth factor receptor. After radiotherapy they received weekly cetuximab with irinotecan, a chemotherapy drug, given daily for 5 days a week for 2 weeks every 21 days, for 30 weeks. The regimen was to be considered promising if at least six of 25 patients with diffuse intrinsic pontine glioma, and at least 14 of 26 with high-grade astrocytoma, were free of progression at one year.\n\nForty-five evaluable patients were enrolled, 25 with diffuse intrinsic pontine glioma and 20 with high-grade astrocytoma. Six patients with diffuse intrinsic pontine glioma and five with high-grade astrocytoma were free of progression one year from the start of therapy, giving one-year progression-free survival of 29.6 per cent and 18 per cent. Fatigue, gastrointestinal complaints, electrolyte abnormalities and rash were the most common adverse events and were generally grade 1 and 2. The trial did not meet its preset endpoint for high-grade astrocytoma. It met the preset endpoint for diffuse intrinsic pontine glioma, but overall survival was not markedly improved from historical controls.",
+    aka: ["Macy 2017"], asOf: "2026-12-13",
+    tldr: "In this phase 2 trial, six of 25 children with diffuse intrinsic pontine glioma were alive without progression at one year. That met the study target. Overall survival was similar to earlier reports, and the researchers did not recommend further study of this regimen.",
+    summary: "The trial was open to patients aged 3 to 21 with newly diagnosed tumours. It tested cetuximab with radiotherapy, followed by weekly cetuximab and courses of irinotecan. Of 48 patients enrolled, three withdrew before treatment. All 45 who started treatment were assessed for side effects. One received only a partial dose of cetuximab, leaving 44 for the main analysis.\n\nThe main question was how many patients were alive without progression one year after starting treatment. Doctors examined patients and used scans to check for progression. Six patients with diffuse intrinsic pontine glioma met that goal, reaching the preset target of six of 25. Five with high-grade astrocytoma met it. That group closed early when the target of 14 of 26 was out of reach.\n\nThe researchers also estimated the chance of remaining alive without progression, accounting for incomplete follow-up. At one year these estimates were 29.6% for diffuse intrinsic pontine glioma and 18% for high-grade astrocytoma. Median overall survival from treatment start was 12.1 and 17.4 months respectively.",
     journal: "Pediatric Blood & Cancer", year: 2017, doi: "10.1002/pbc.26621", pmid: "28544128",
-    authors: "Macy ME, Kieran MW, Chi SN, et al.", paperType: "observational", participants: 45,
+    authors: "Macy ME, Kieran MW, Chi SN, et al.", paperType: "nonrandomized-trial", studyRole: "primary-report", participants: 45,
+    sampleFlow: [
+      { stage: "Enrolled according to the full report", n: 48, unit: "patients" },
+      { stage: "Treated and assessed for side effects", n: 45, unit: "patients", excluded: [
+        { reason: "Diffuse intrinsic pontine glioma group, withdrew before treatment", n: 2 },
+        { reason: "High-grade astrocytoma group, withdrew before treatment", n: 1 },
+      ] },
+      { stage: "Eligible for the primary outcome", n: 44, unit: "patients", excluded: [{ reason: "Received only a partial cetuximab dose", n: 1 }] },
+    ],
+    cohorts: [
+      { name: "Treated patients", role: "study-cohort", n: 45, unit: "patients", subgroups: [
+        { label: "Diffuse intrinsic pontine glioma", n: 25 }, { label: "High-grade astrocytoma", n: 20 },
+      ] },
+      { name: "Progression analysis", role: "study-cohort", n: 44, unit: "patients", subgroups: [
+        { label: "Diffuse intrinsic pontine glioma", n: 25 }, { label: "High-grade astrocytoma", n: 19 },
+      ] },
+      { name: "Paraffin tumour sections", role: "study-cohort", n: 19, unit: "specimens", composition: "18 high-grade astrocytomas and one diffuse intrinsic pontine glioma" },
+      { name: "Gene expression analysis", role: "discovery", n: 9, unit: "specimens", description: "A screen of 45 transcripts. One patient with a frozen specimen had no paraffin specimen." },
+    ],
     findings: [
-      "Forty-five evaluable patients were enrolled: 25 with diffuse intrinsic pontine glioma and 20 with high-grade astrocytoma.",
-      "Six patients with diffuse intrinsic pontine glioma and five with high-grade astrocytoma were progression free at 1 year from the start of therapy, with one-year progression-free survival of 29.6 per cent and 18 per cent.",
-      "The most common adverse events were fatigue, gastrointestinal complaints, electrolyte abnormalities and rash, generally of grade 1 and 2.",
-      "Increased epidermal growth factor receptor copy number, but no K-ras mutations, were identified in available samples.",
+      "The team checked scans before the second treatment phase, every third cycle during it and every three months after therapy until progression or 42 months after completion.",
+      "Side effects were collected during treatment and for 30 days after the last cetuximab dose. Across both groups, 26 of 45 patients had a grade 3 or 4 fall in lymphocytes, a type of white blood cell.",
+      "Four patients had allergic reactions. Half had to stop cetuximab permanently. Five had their irinotecan dose reduced and one stopped treatment because of diarrhoea. No patient needed a lower dose of cetuximab.",
+      "Of 19 tumour specimens, 18 had extra copies of the EGFR gene and five had more than four copies. The researchers found no KRAS exon 2 mutations. They did not find a clear link between high EGFR copy gain and survival.",
+      "At last follow-up, one patient with diffuse intrinsic pontine glioma was alive at 42 months and five with high-grade astrocytoma were alive at 25 to 45 months from treatment start.",
+      "In a screen of nine tumour samples, lower expression of CDH1 and ERBB3 was associated with longer survival. The report does not say which group served as the reference for the hazard ratios.",
+      "None of the reported changes in blood proteins with rash remained significant after accounting for multiple tests.",
     ],
-    whatItMeans: "The regimen passed its own one-year test in diffuse intrinsic pontine glioma but, in the authors' words, overall survival was not markedly improved from historical controls, and they conclude it does not merit further study in this population.",
+    whatItMeans: "The trial had no comparison group. Meeting the target for diffuse intrinsic pontine glioma does not show that adding the drugs helped children live longer.",
     caveats: [
-      "Single arm, judged against a preset threshold and against historical controls.",
-      "The abstract gives no overall survival figure and no registry number; the link to the trial record is by protocol.",
+      "The registry lists 47 participants and the paper reports 48 enrolled. The abstract counts 45 evaluable patients, but only 44 were eligible for the main analysis.",
+      "For diffuse intrinsic pontine glioma the results give 24% and the discussion gives 28% for the same six patients. For high-grade astrocytoma the reported 25% fits the 20 treated patients, although only 19 were in the progression analysis.",
+      "The baseline table lists 21 high-grade astrocytomas. Some grade, surgery and performance percentages do not agree with the counts. The report also gives inconsistent totals for rash.",
+      "The blood protein table for patients without rash reports six participants after six doses. The methods describe eight after the first cycle. For patients with rash, the table shows a fall in interleukin 33 where the text describes a rise.",
+      "The supplementary gene list was unavailable for review. The small gene expression analysis cannot establish which patients would benefit from cetuximab.",
     ],
-    links: [doi("10.1002/pbc.26621", "Pediatric Blood & Cancer 2017"), pubmed("28544128"), epmc("28544128")],
+    links: [doi("10.1002/pbc.26621", "Pediatric Blood & Cancer 2017"), pubmed("28544128"), epmc("28544128"),
+      { label: "Full report", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5605460/" },
+      { label: "Trial registry", url: "https://clinicaltrials.gov/study/NCT01012609" }],
     cancers: [CX.dipg, CX.phgg], drugs: ["cetuximab", "irinotecan"], targets: ["egfr"], terms: ["radiotherapy"],
     trials: ["nct01012609"], journals: ["pediatric-blood-and-cancer"] }),
 

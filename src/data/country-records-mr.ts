@@ -28,11 +28,17 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-mamina-breast-cancer-cno-nouakchott-pamj-2025", name: "Breast cancer in Mauritania: a retrospective series of 200 cases at the Centre National d'Oncologie in Nouakchott",
     journal: "Pan African Medical Journal", year: 2025, doi: "10.11604/pamj.2025.52.36.45258", pmid: "41356129", authors: "Mamina AEH, Hassen FME, Bouka J, Menny EH, Tolba CSA.", paperType: "observational", participants: 200,
-    tldr: "Among 200 people with breast cancer at Mauritania's national oncology centre, the mean age was 50.46 years and about a third had waited three months or more before consulting. Of the 102 tumours tested, 35.3% were triple negative.",
-    summary: "A letter to the editors reporting a retrospective study of 200 patients with usable clinical and pathology records, out of 429 breast cancers recorded at the Centre National d'Oncologie in 2020 and 2021, which were 15.71% of all cancers diagnosed there. The article is in French.",
-    findings: ["98.5% of patients were women; the mean age was 50.46 years, with 32% of cases between 45 and 55.", "About a third of patients consulted between 3 and 6 months after the first signs.", "85% were invasive ductal carcinomas of no special type.", "Immunohistochemistry was available for 102 patients (51%): 52.94% were ER negative, 58.82% PR negative, 20.6% HER2 positive and 35.3% triple negative."],
-    whatItMeans: "The authors point to two weaknesses: late diagnosis, and tumour testing that became reliably available at the centre in 2024 and is limited to hormone receptors, HER2 and Ki-67, with FISH not done locally.",
-    caveats: ["The authors warn that the high share of triple-negative results may partly reflect false negatives from sample handling.", "A letter, retrospective, with biomarkers for half the series; it reports no treatment or survival figures."],
+    tldr: "Among 200 people with breast cancer at Mauritania's national oncology centre, about a third first sought care three to six months after noticing symptoms. Tumour marker profiles were available for 102 people.",
+    summary: "The Centre National d'Oncologie in Nouakchott recorded 429 breast cancers in 2020 and 2021, or 15.71% of its cancer diagnoses. This retrospective study included 200 people with usable clinical and pathology records. The authors reported the results in a letter in French.",
+    sampleFlow: [
+      { stage: "Breast cancers recorded at the centre in 2020 and 2021", n: 429 },
+      { stage: "Included with usable clinical and pathology records", n: 200 },
+      { stage: "Immunohistochemistry profile available", n: 102 },
+    ],
+    cohorts: [{ name: "Nouakchott breast cancer series", role: "study-cohort", n: 200, period: "2020 to 2021", subgroups: [{ label: "Ki-67 assessed", n: 55 }] }],
+    findings: ["Women accounted for 98.5% of cases. The mean age was 50.46 years and 32% were between 45 and 55.", "Invasive ductal carcinoma of no special type accounted for 85% of cases.", "Among the 102 with immunohistochemistry results, 52.94% were ER negative, 58.82% were PR negative and the authors classified 20.6% as HER2 positive.", "The authors included three cases with a HER2 score of 2+ and reported confirmation of amplification by FISH in two. Ki-67 was assessed in 55 people."],
+    whatItMeans: "The authors describe delays in seeking care and limited access to testing. The centre began offering immunohistochemistry regularly in 2024, after the study period. Testing covered hormone receptors, HER2 and Ki-67. FISH was unavailable locally.",
+    caveats: ["The authors report 35.3% triple-negative cancers without specifying the denominator. They warn that sample handling could have caused false-negative results.", "The letter reports no treatment or survival figures."],
     cancers: ["breast-cancer", "tnbc"], institutions: ["cno-nouakchott"], related: ["paper-baba-nouakchott-hospital-register-pamj-2013"],
     links: [doi("10.11604/pamj.2025.52.36.45258", "DOI"), pubmed("41356129")] }),
 ];

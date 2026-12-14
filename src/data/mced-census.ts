@@ -384,12 +384,23 @@ export const mcedPapers: PaperInput[] = [
   // so each paper below was found through PubMed (E-utilities), its abstract and affiliations read there, and its DOI
   // resolved through Crossref.
   p2({ id: "paper-inspector-geneplus-cancer-commun-2025", name: "The INSPECTOR study: enhanced feasibility for clinical translation of a multi-cancer early detection method based on enzyme-assisted high signal-to-noise ratio sequencing of methylated circulating tumor DNA",
-    tldr: "A Chinese study with Geneplus-Beijing of a methylation blood test for eight cancers that found about eight in ten cancers, and about two in three stage I cancers, in people already diagnosed, at 99% specificity.",
-    summary: "Luo and colleagues (Sun Yat-sen University Cancer Center with Geneplus-Beijing) built a targeted panel of 155,362 methylated CpG sites, read by enzyme-assisted (human TET) methylation sequencing rather than bisulphite conversion, for eight cancers: lung, breast, colorectum, liver, oesophagus, stomach, pancreas and ovary. In multicentre case-control cohorts (1,071 participants for training, 581 for validation and 824 for independent validation) the test had 99.0% specificity and 81.9% sensitivity in the independent validation set. Sensitivity was 65.5% at stage I and 79.7% at stage II. The top predicted cancer origin was right in 87.4% in independent validation (94.5% within the top two).",
+    tldr: "In a Chinese study of eight cancers, a blood test detected about eight in ten cancers overall and two in three at stage I. The study compared people with and without cancer. It did not measure whether screening saves lives.",
+    summary: "Luo and colleagues at Sun Yat-sen University Cancer Center and Geneplus-Beijing developed a blood test that reads methylation at 155,362 sites in cell-free DNA. It covered cancers of the lung, breast, colorectum, liver, oesophagus, stomach, pancreas and ovary. In independent validation, the test detected 81.9% of cancers in 310 people with cancer and gave a negative result in 99.0% of 514 controls. Among the cancers detected, the first predicted site was correct in 87.4% and one of the first two sites was correct in 94.5%.",
+    cohorts: [
+      { name: "Marker discovery", role: "discovery", n: 6342, composition: "4,699 public and 1,643 in-house samples" },
+      { name: "Training", role: "training", n: 1071, subgroups: [{ label: "Cancer", n: 531 }, { label: "Controls", n: 540 }] },
+      { name: "Validation", role: "validation", n: 581, subgroups: [{ label: "Cancer", n: 274 }, { label: "Controls", n: 307 }] },
+      { name: "Independent validation", role: "external-validation", n: 824, period: "January 2024 to March 2025", subgroups: [{ label: "Cancer", n: 310 }, { label: "Controls", n: 514 }] },
+    ],
+    endpoints: [
+      { name: "Cancer detection", role: "primary", definition: "Sensitivity and specificity at a common threshold set in training.", assessmentWindow: "Blood before treatment, with cancer confirmed by pathology within 30 days before or after sampling. Controls had 12 months of follow-up." },
+      { name: "Cancer origin", role: "primary", definition: "Whether the first prediction or either of the first two predictions matched the primary site.", population: "Detected cancers" },
+      { name: "Survival", role: "not-assessed", definition: "No survival follow-up for participants with cancer." },
+    ],
     journal: "Cancer Communications", year: 2025, doi: "10.1002/cac2.70071", pmid: "41165038", authors: "Luo HY, Wei W, Li P, Zhang QH, et al.", paperType: "observational", changedPractice: false,
-    findings: ["Independent validation: 99.0% specificity, 81.9% sensitivity.", "Stage I sensitivity 65.5%; stage II 79.7%.", "Top predicted origin correct in 87.4% (top two: 94.5%)."],
-    whatItMeans: "A stage I figure this high comes from a case-control design with known cancers; the same tests usually find far fewer early cancers when they meet people without symptoms.",
-    caveats: ["Case-control cohorts; no screening population, no positive predictive value.", "Six authors are Geneplus-Beijing employees."],
+    findings: ["In independent validation, sensitivity was 65.5% at stage I, 79.7% at stage II, 90.1% at stage III and 92.4% at stage IV.", "The test detected 48.0% of lung adenocarcinomas in independent validation. Detection varied by lung cancer subtype."],
+    whatItMeans: "The study measured how often the test detected a cancer confirmed around the time of the blood draw. It cannot tell someone undergoing routine screening how likely a positive result is to mean cancer.",
+    caveats: ["The centres recruited 322 people with cancer and 516 controls for independent validation. The analysis included 310 and 514 respectively.", "The age analysis gives overall first-choice origin accuracy of 87.6% in independent validation, compared with 87.4% in the main analysis. The paper does not explain the difference.", "The validation set had no pancreatic cancer cases aged 50 or younger in the origin analysis. Some estimates by cancer type and stage are based on very few people.", "Six authors are Geneplus-Beijing employees."],
     links: [DOI("Cancer Communications 2025: INSPECTOR", "10.1002/cac2.70071"), PUBMED("41165038")],
     drugs: ["inspector-mced"], companies: ["geneplus"], institutions: ["sysucc"], technologies: ["mced", "cfdna-methylation-testing"], journals: ["cancer-communications"] }),
 

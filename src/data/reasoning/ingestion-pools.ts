@@ -93,4 +93,5 @@ import { pool262 } from "./ingestion-backfill-pool262-ivermectin-2026-12"; inges
 import { pool263 } from "./ingestion-backfill-pool263-access-2026-12"; ingestionPools.push(pool263);
 import { pool264 } from "./ingestion-backfill-pool264-breast-access-2026-12"; ingestionPools.push(pool264);
 import { pool265 } from "./ingestion-backfill-pool265-detection-prevention-2026-12"; ingestionPools.push(pool265);
+import { pool266 } from "./ingestion-backfill-pool266-detection-2026-12"; ingestionPools.push(pool266);
 import { pool267 } from "./ingestion-backfill-pool267-lesotho-her2-2026-12"; ingestionPools.push(pool267);

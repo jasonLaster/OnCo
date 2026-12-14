@@ -31,7 +31,7 @@ const papers: PaperInput[] = [
     summary: "A retrospective review of the epidemiological and pathological features of cancers observed from 1984 to 2008 at the pathology laboratory of CHU Tokoin in Lomé, which Togo's draft national cancer plan of 2021, citing this study, refers to as the laboratory of CHU Sylvanus Olympio.",
     findings: ["5,251 cancers were found, an annual average of 210; the average age was 45.3 years.", "In men the most frequent were prostate cancer (12.9%), non-melanoma skin cancer (10.4%) and gastric cancer (10.3%).", "In women they were breast cancer (27.1%), cervical cancer (11.2%) and non-Hodgkin lymphoma (6.3%).", "Childhood cancers were mainly Burkitt lymphoma (27.9%) and retinoblastoma (8.5%)."],
     whatItMeans: "The authors conclude that cancers are frequent in Togo and that the country needs a cancer registry to prevent and control them.",
-    caveats: ["One laboratory's biopsy records: relative frequencies, not incidence in the population."],
+    caveats: ["One laboratory's biopsy records: relative frequencies, not incidence in the population.", "The paper's tables disagree in places: non-Hodgkin lymphoma is 407 cases by site code and 663 by tissue type, and the table of men by age leaves out the oesophagus."],
     cancers: ["breast-cancer", "prostate", "cervical", "burkitt-lymphoma"], institutions: ["chu-sylvanus-olympio"], related: ["paper-darre-cancers-togo-2009-2016-apjcp-2017"],
     links: [doi("10.1155/2011/319872", "DOI"), pubmed("22007216")] }),
 ];

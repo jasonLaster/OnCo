@@ -76,7 +76,7 @@ const papers: PaperInput[] = [
       "Age-standardised incidence rose from 31 to 56 per 100,000 in men and from 29 to 69 in women between 1999 to 2002 and 2007 to 2010; the authors estimated at least 8,151 new cancers a year.",
     ],
     whatItMeans: "The only nationwide count in the sources read for this page; cervical cancer and Kaposi sarcoma made up most of the cancers registered, and few cancers were confirmed by a laboratory.",
-    caveats: ["The authors note under-reporting and misdiagnosis.", "Facility registers, not a continuous population-based registry for the whole country."],
+    caveats: ["The authors note under-reporting and misdiagnosis.", "Facility registers, not a continuous population-based registry for the whole country.", "The records for 2007 to 2010 end on 31 August 2010. Some public facility registers were missing, and HIV status and lifestyle data were not available.", "The text gives 17.9% laboratory diagnosis and Table 1 gives 18.2%. The age counts add to 17,861 of the 18,946 registrations."],
     institutions: ["ministry-of-health-malawi", "malawi-cancer-registry"], cancers: ["cervical", "kaposi-sarcoma", "esophageal"],
     links: [doi("10.1186/1756-0500-5-149", "BMC Res Notes 2012"), pubmed("22424105")] }),
 

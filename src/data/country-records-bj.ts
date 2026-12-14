@@ -4,7 +4,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * Benin: the hospital and papers behind /countries/bj/ (wave 14) that the corpus did not hold. The hospital record was
  * written from the Government of Benin's own pages of 2 November 2025 and 25 April 2026, read raw on 16 November 2026;
  * the papers' DOIs were resolved through Europe PMC that day and the original figures came from the abstracts.
- * The Cotonou breast cancer study was checked against the full paper on 13 December 2026.
+ * Both breast cancer studies were checked against the full papers on 13 December 2026.
  * The ministry, the regulator, the two registries and the two teaching hospitals already exist in
  * src/data/institutions/countries-2026-11-west-central-africa.ts and are linked, not rewritten.
  *
@@ -68,15 +68,31 @@ const papers: PaperInput[] = [
     cancers: ["breast-cancer", "tnbc"], institutions: ["cotonou-cancer-registry"], related: ["paper-egue-cotonou-cancer-incidence-canep-2019", "paper-schantz-oncology-access-benin-bmc-cancer-2025"],
     links: [doi("10.1245/s10434-025-18976-1", "DOI"), pubmed("41521374"), { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13083357/" }] }, "2026-12-13"),
 
-  p({ id: "paper-schantz-oncology-access-benin-bmc-cancer-2025", name: "Barriers and opportunities in access to oncology care in Benin: a qualitative study on breast cancer",
-    journal: "BMC Cancer", year: 2025, doi: "10.1186/s12885-025-14325-3", pmid: "40426065", authors: "Schantz C, Gnangnon FHR, Aboubakar M, et al.", paperType: "observational", participants: 56,
-    tldr: "Interviews with women with breast cancer, the people treating them and associations in Benin found late diagnosis, services centralised in Cotonou and costs that lead to abandoned care. With no radiotherapy in the country at the time, patients who needed it travelled abroad.",
-    summary: "A qualitative study of 56 semi-structured interviews with caregivers treating cancer, women with breast cancer and representatives of associations, with 18 days of participant observation in a chemotherapy department and a palliative care department in Cotonou, analysed with Levesque's framework on access to care.",
-    findings: ["Women met delayed diagnosis, unequal access to information, and beliefs that favour traditional medicine and discourage mastectomy.", "Care was centralised in Cotonou, with too few specialised staff, so patients travelled long distances.", "The lack of radiotherapy at the time meant patients who needed it had to travel abroad.", "High costs of tests and treatment often led to care being abandoned.", "Positive changes included a diploma in gynaecological and breast oncology since 2013, expanding palliative care, and the planned opening of the Calavi International Hospital Centre."],
-    whatItMeans: "Reaching breast cancer care in Benin has depended on where a woman lives and what she can pay; the authors see growing commitment to improve it.",
-    caveats: ["Qualitative: it describes barriers, not how common each one is.", "The abstract gives 56 interviews in total and lists groups of 26, 23 and 2, which sum to 51.", "Written before the government reported radiotherapy opening at Calavi in April 2026."],
+  p({ id: "paper-schantz-oncology-access-benin-bmc-cancer-2025", name: "Barriers and opportunities related to access to oncology care in Benin: a qualitative study on breast cancer",
+    journal: "BMC Cancer", year: 2025, doi: "10.1186/s12885-025-14325-3", pmid: "40426065", authors: "Schantz C, Gnangnon FHR, Aboubakar M, et al.", paperType: "observational", participants: 51,
+    tldr: "Women in Benin described delays in getting a breast cancer diagnosis and the cost of travelling for care. Some went without tests or had to interrupt treatment because they could not pay.",
+    summary: "From December 2022 to April 2024, researchers interviewed 51 people about breast cancer care in Benin. Five health professionals gave a second interview six months later, bringing the total to 56 interviews. The team also spent 18 days observing care in Cotonou, in October and November 2022 and again from February to April 2024.",
+    cohorts: [
+      { name: "Health professionals", role: "study-cohort", n: 26, description: "31 interviews, including five repeat interviews." },
+      { name: "Women with breast cancer", role: "study-cohort", n: 23, description: "A surgeon in Cotonou helped recruit 20 women. The team met three others in oncology wards." },
+      { name: "Association representatives", role: "study-cohort", n: 2, description: "The associations worked on breast cancer and palliative care." },
+    ],
+    findings: [
+      "Women described delays in diagnosis, uneven access to information and fears about mastectomy. Some turned to traditional medicine.",
+      "Most specialist services were in Cotonou. During the study, women who needed radiotherapy had to travel abroad.",
+      "Some women went without tests to identify the type of breast cancer. Others missed chemotherapy visits while they tried to raise the money to continue.",
+      "The authors estimated a minimum of 1,257,000 CFA francs for diagnosis, surgery and chemotherapy. With radiotherapy in Abidjan, travel and accommodation, the estimate rose to 3,982,000 CFA francs.",
+      "The researchers also described growing palliative care services, specialist training in gynaecological and breast oncology and plans for the hospital at Calavi.",
+    ],
+    whatItMeans: "Where women lived and what their families could pay affected which tests and treatments they could get.",
+    caveats: [
+      "The researchers chose people for their experience of cancer care. The interviews cannot tell us how common each barrier was.",
+      "Table 1 counts 51 people and 56 interviews. The counts listed by interviewer add up to 57. The paper does not explain that difference.",
+      "The cost estimates illustrate what care could cost at the time. They come from interviews and observation, and prices can vary by place and date.",
+      "The study took place before the government reported the opening of radiotherapy services at Calavi in April 2026.",
+    ],
     cancers: ["breast-cancer"], institutions: ["chic-abomey-calavi"], related: ["paper-gnangnon-breast-cancer-cotonou-registry-aso-2026"],
-    links: [doi("10.1186/s12885-025-14325-3", "DOI"), pubmed("40426065")] }),
+    links: [doi("10.1186/s12885-025-14325-3", "DOI"), pubmed("40426065"), { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12107913/" }] }, "2026-12-13"),
 ];
 
 /** Records behind /countries/bj/ (wave 14). */

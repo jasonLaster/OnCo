@@ -21,7 +21,7 @@ const asOf = "2026-11-11";
 type I = Omit<InstitutionInput, "kind" | "asOf">;
 const i = (x: I): InstitutionInput => ({ kind: "institution", asOf, ...x });
 type P = Omit<PaperInput, "kind" | "asOf">;
-const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
+const p = (x: P, reviewed = asOf): PaperInput => ({ kind: "paper", asOf: reviewed, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
 
@@ -136,17 +136,24 @@ const institutions: InstitutionInput[] = [
 const papers: PaperInput[] = [
   p({ id: "paper-saidu-cancer-medicines-barriers-cameroon-pgph-2026", name: "Barriers to good-quality cancer medicines in Cameroon, as regulators and frontline staff see them",
     journal: "PLOS Global Public Health", year: 2026, doi: "10.1371/journal.pgph.0005370", pmid: "41576006", authors: "Saidu Y, Makia MC, Frambo A, et al.", paperType: "observational", participants: 57,
-    tldr: "Interviews with 57 people across Cameroon's chemotherapy supply chain found weak regulation, underfunded regulatory work and high prices encouraging substandard cancer medicines and treatment.",
-    summary: "Published as \"Barriers to accessing high-quality cancer medicines in Cameroon. A qualitative study of the views and practices of regulators and frontline healthcare providers\". A cross-sectional qualitative study combining a document review with interviews of 57 stakeholders working in regulation, procurement, quality control and use of chemotherapy: 25 pharmacists, 14 medical oncologists, 12 oncology nurses, five drug distributors and one regulator, interviewed in Yaoundé and Douala in October 2023.",
-    findings: [
-      "Weak regulatory systems, inadequate funding for regulatory activities and a lack of core competencies among regulatory staff affected the quality of chemotherapy medicines.",
-      "The high cost of cancer medicines affected access to quality products and the care given to patients who could not afford high-priced products.",
-      "With no point-of-care testing tools, these weaknesses appeared to encourage substandard medicines and the use of substandard therapies or protocols.",
+    tldr: "In Cameroon, people who supply and use cancer medicines described how high prices and shortages can change the treatment patients receive. Staff also said they had few ways to check medicine quality at the bedside.",
+    summary: "From 9 to 25 October 2023, researchers interviewed 57 people in Yaoundé and Douala who regulate, supply or use cancer medicines. They selected people for their roles, excluded pilot interviews and checked accounts against documents. The study appeared as \"Barriers to accessing high-quality cancer medicines in Cameroon. A qualitative study of the views and practices of regulators and frontline healthcare providers\".",
+    cohorts: [
+      { name: "People working in the cancer medicine supply chain", role: "study-cohort", n: 57, period: "9 to 25 October 2023",
+        subgroups: [{ label: "Pharmacists", n: 25 }, { label: "Medical oncologists", n: 14 }, { label: "Oncology nurses", n: 12 }, { label: "Drug distributors", n: 5 }, { label: "Drug regulator", n: 1 }] },
     ],
-    whatItMeans: "Cancer medicines in Cameroon are often paid for by families, and the people who regulate and use them describe a market where cheaper products of uncertain quality fill the gap.",
-    caveats: ["Qualitative; it does not measure how many products are substandard."],
+    findings: [
+      "Everyone interviewed identified the price and availability of cancer medicines as problems for patients and families. Clinicians described changing treatment according to what patients could find and afford.",
+      "Nurses, oncologists and distributors raised concerns about substandard or falsified medicines. Among pharmacists, 19 of 25 saw no reason to question a medicine’s quality on the basis of irregular packaging.",
+      "Interviewees described gaps in funding and staff training for medicine regulation. Some staff checked packaging before giving treatment because they lacked tools to test medicines at the bedside.",
+    ],
+    whatItMeans: "These accounts show why families and health workers may struggle to find affordable cancer medicines and check their quality.",
+    caveats: [
+      "The researchers interviewed one regulator and no patients. They studied the formal supply chain, leaving the experiences of informal sellers outside the study.",
+      "The interviews describe concerns about medicine quality. The researchers did not test medicines or measure how often patients received substandard products.",
+    ],
     institutions: ["dpml-cameroon", "cameroon-ministry-of-public-health"],
-    links: [doi("10.1371/journal.pgph.0005370", "PLOS Glob Public Health 2026"), pubmed("41576006")] }),
+    links: [doi("10.1371/journal.pgph.0005370", "PLOS Glob Public Health 2026"), pubmed("41576006"), { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829877/" }] }, "2026-12-13"),
 
   p({ id: "paper-afungchwi-paediatric-oncology-shared-care-cameroon-jcpo-2026", name: "Setting up Cameroon's national shared care network for children with cancer",
     journal: "Journal of Cancer Policy", year: 2026, doi: "10.1016/j.jcpo.2026.100780", pmid: "42480902", authors: "Afungchwi GM, Pondy-Ongotsoyi A, Waindim Y, et al.", paperType: "observational",

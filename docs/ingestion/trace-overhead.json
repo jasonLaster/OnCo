@@ -1,0 +1,858 @@
+{
+ "through": 376,
+ "workers": 198,
+ "bySetting": {
+  "claude-opus-5-5/high": {
+   "workers": 3,
+   "withSourceRead": 3,
+   "namedAssignedPaper": 3,
+   "firstPromptTokens": {
+    "p10": 59047,
+    "p50": 59072,
+    "p90": 59072
+   },
+   "firstPromptCacheRead": {
+    "p10": 27004,
+    "p50": 27004,
+    "p90": 27004
+   },
+   "startupCharsMean": {
+    "skill-listing": 29908,
+    "instruction-files": 15372,
+    "session-hooks": 12934,
+    "connector-instructions": 6014,
+    "tool-listing": 5819,
+    "agent-listing": 5533,
+    "task-text": 2549,
+    "other-harness": 1660
+   },
+   "firstPromptNotCachedMean": {
+    "skill-listing": 12017,
+    "instruction-files": 6177,
+    "session-hooks": 5197,
+    "connector-instructions": 2416,
+    "tool-listing": 2338,
+    "agent-listing": 2223,
+    "task-text": 1024,
+    "other-harness": 667
+   },
+   "uncachedInput": {
+    "p10": 169319,
+    "p50": 189661,
+    "p90": 233740
+   },
+   "cacheRead": {
+    "p10": 9389797,
+    "p50": 11807911,
+    "p90": 18804110
+   },
+   "sourceReadAtRequest": {
+    "p10": 8,
+    "p50": 9,
+    "p90": 12
+   },
+   "requestsAfter": {
+    "p10": 54,
+    "p50": 66,
+    "p90": 91
+   },
+   "contextAtSourceRead": {
+    "p10": 98659,
+    "p50": 105080,
+    "p90": 106019
+   },
+   "peakContext": {
+    "p10": 196189,
+    "p50": 216509,
+    "p90": 260542
+   },
+   "contextPctOfPeak": {
+    "p10": 38,
+    "p50": 49,
+    "p90": 54
+   },
+   "carriedTokens": {
+    "p10": 5725026,
+    "p50": 6935280,
+    "p90": 8977969
+   },
+   "carriedPctOfCacheRead": 54.1,
+   "beforeSourceRead": {
+    "uncached": {
+     "p10": 71671,
+     "p50": 78092,
+     "p90": 79039
+    },
+    "output": {
+     "p10": 2161,
+     "p50": 2704,
+     "p90": 4407
+    },
+    "uncachedPct": 38.6,
+    "cacheReadPct": 6,
+    "outputPct": 4.8
+   },
+   "afterGate": {
+    "workers": 3,
+    "uncachedPct": 17.3
+   },
+   "contextGainedBeforeSourceReadMean": {
+    "tool:workflow-docs": 12351,
+    "harness:tool-listing": 8482,
+    "tool:pool-kit": 7856,
+    "harness:connector-instructions": 3863,
+    "tool:gate-runner": 3635,
+    "tool:corpus-records": 2821,
+    "model-output": 2509,
+    "tool:slice-wiring": 2057,
+    "tool:git": 236,
+    "harness:other-harness": 219,
+    "tool:ingestion-scripts": 124,
+    "tool:unclassified": 38
+   },
+   "readFile": {
+    "pctOfResidency": 60.3,
+    "callsPerWorker": {
+     "p10": 38,
+     "p50": 48,
+     "p90": 63
+    },
+    "mixedCallPct": 38.3,
+    "singleTargetPctOfResidency": 72.3,
+    "byTarget": {
+     "workflow-docs": {
+      "workers": 3,
+      "callsPerWorker": 3.3,
+      "outputTokens": 17303,
+      "pctOfReadFileResidency": 27.6
+     },
+     "slice-wiring": {
+      "workers": 3,
+      "callsPerWorker": 11.3,
+      "outputTokens": 18801,
+      "pctOfReadFileResidency": 19.4
+     },
+     "library-code": {
+      "workers": 3,
+      "callsPerWorker": 13,
+      "outputTokens": 12921,
+      "pctOfReadFileResidency": 12.5
+     },
+     "result-schema": {
+      "workers": 3,
+      "callsPerWorker": 9,
+      "outputTokens": 10683,
+      "pctOfReadFileResidency": 11
+     },
+     "gate-runner": {
+      "workers": 3,
+      "callsPerWorker": 5.3,
+      "outputTokens": 7436,
+      "pctOfReadFileResidency": 9.1
+     },
+     "ingestion-scripts": {
+      "workers": 3,
+      "callsPerWorker": 10,
+      "outputTokens": 6326,
+      "pctOfReadFileResidency": 7.4
+     },
+     "gate-logs": {
+      "workers": 3,
+      "callsPerWorker": 11.3,
+      "outputTokens": 10370,
+      "pctOfReadFileResidency": 6
+     },
+     "corpus-records": {
+      "workers": 3,
+      "callsPerWorker": 4.7,
+      "outputTokens": 2925,
+      "pctOfReadFileResidency": 3
+     },
+     "saved-output": {
+      "workers": 2,
+      "callsPerWorker": 6,
+      "outputTokens": 3553,
+      "pctOfReadFileResidency": 2
+     },
+     "other-pool-files": {
+      "workers": 3,
+      "callsPerWorker": 1.3,
+      "outputTokens": 854,
+      "pctOfReadFileResidency": 0.9
+     },
+     "own-pool-files": {
+      "workers": 3,
+      "callsPerWorker": 3.3,
+      "outputTokens": 714,
+      "pctOfReadFileResidency": 0.5
+     },
+     "git": {
+      "workers": 1,
+      "callsPerWorker": 0.3,
+      "outputTokens": 337,
+      "pctOfReadFileResidency": 0.4
+     },
+     "agent-memory": {
+      "workers": 3,
+      "callsPerWorker": 1,
+      "outputTokens": 817,
+      "pctOfReadFileResidency": 0.2
+     },
+     "unclassified": {
+      "workers": 1,
+      "callsPerWorker": 0.7,
+      "outputTokens": 476,
+      "pctOfReadFileResidency": 0.1
+     },
+     "paper-source": {
+      "workers": 1,
+      "callsPerWorker": 0.3,
+      "outputTokens": 27,
+      "pctOfReadFileResidency": 0
+     }
+    }
+   },
+   "noSourceRead": [],
+   "contextShrank": []
+  },
+  "claude-sonnet-5-5/medium": {
+   "workers": 79,
+   "withSourceRead": 79,
+   "namedAssignedPaper": 79,
+   "firstPromptTokens": {
+    "p10": 58733,
+    "p50": 61441,
+    "p90": 63731
+   },
+   "firstPromptCacheRead": {
+    "p10": 27248,
+    "p50": 27248,
+    "p90": 27248
+   },
+   "startupCharsMean": {
+    "skill-listing": 29897,
+    "instruction-files": 15925,
+    "session-hooks": 12934,
+    "connector-instructions": 8726,
+    "tool-listing": 7374,
+    "agent-listing": 5533,
+    "other-harness": 1754,
+    "task-text": 1034
+   },
+   "firstPromptNotCachedMean": {
+    "skill-listing": 12172,
+    "instruction-files": 6484,
+    "session-hooks": 5266,
+    "connector-instructions": 3561,
+    "tool-listing": 3014,
+    "agent-listing": 2253,
+    "other-harness": 714,
+    "task-text": 421
+   },
+   "uncachedInput": {
+    "p10": 136036,
+    "p50": 158671,
+    "p90": 197208
+   },
+   "cacheRead": {
+    "p10": 2755491,
+    "p50": 3923371,
+    "p90": 6126786
+   },
+   "sourceReadAtRequest": {
+    "p10": 2,
+    "p50": 3,
+    "p90": 4
+   },
+   "requestsAfter": {
+    "p10": 19,
+    "p50": 26,
+    "p90": 36
+   },
+   "contextAtSourceRead": {
+    "p10": 75197,
+    "p50": 90158,
+    "p90": 93171
+   },
+   "peakContext": {
+    "p10": 163228,
+    "p50": 185861,
+    "p90": 225169
+   },
+   "contextPctOfPeak": {
+    "p10": 38,
+    "p50": 47,
+    "p90": 55
+   },
+   "carriedTokens": {
+    "p10": 1568994,
+    "p50": 2343458,
+    "p90": 3099712
+   },
+   "carriedPctOfCacheRead": 54.7,
+   "beforeSourceRead": {
+    "uncached": {
+     "p10": 47960,
+     "p50": 62914,
+     "p90": 65929
+    },
+    "output": {
+     "p10": 593,
+     "p50": 814,
+     "p90": 1064
+    },
+    "uncachedPct": 36.6,
+    "cacheReadPct": 3.6,
+    "outputPct": 2.3
+   },
+   "afterGate": {
+    "workers": 78,
+    "uncachedPct": 4.5
+   },
+   "contextGainedBeforeSourceReadMean": {
+    "harness:tool-listing": 7875,
+    "tool:workflow-docs": 7084,
+    "tool:pool-brief": 3395,
+    "tool:pool-kit": 2813,
+    "harness:connector-instructions": 2624,
+    "tool:saved-output": 795,
+    "tool:corpus-records": 765,
+    "model-output": 446,
+    "tool:framework-guide": 97,
+    "tool:ingestion-scripts": 95,
+    "tool:slice-wiring": 82,
+    "tool:unclassified": 24,
+    "tool:gate-runner": 19
+   },
+   "readFile": {
+    "pctOfResidency": 55.6,
+    "callsPerWorker": {
+     "p10": 11,
+     "p50": 17,
+     "p90": 25
+    },
+    "mixedCallPct": 43.8,
+    "singleTargetPctOfResidency": 71.9,
+    "byTarget": {
+     "workflow-docs": {
+      "workers": 75,
+      "callsPerWorker": 1.1,
+      "outputTokens": 441007,
+      "pctOfReadFileResidency": 25.8
+     },
+     "result-schema": {
+      "workers": 79,
+      "callsPerWorker": 4.7,
+      "outputTokens": 437391,
+      "pctOfReadFileResidency": 17
+     },
+     "saved-output": {
+      "workers": 67,
+      "callsPerWorker": 2.7,
+      "outputTokens": 256688,
+      "pctOfReadFileResidency": 12.1
+     },
+     "corpus-records": {
+      "workers": 78,
+      "callsPerWorker": 4.1,
+      "outputTokens": 264642,
+      "pctOfReadFileResidency": 11.6
+     },
+     "paper-source": {
+      "workers": 69,
+      "callsPerWorker": 2.7,
+      "outputTokens": 212801,
+      "pctOfReadFileResidency": 10.7
+     },
+     "pool-brief": {
+      "workers": 79,
+      "callsPerWorker": 1,
+      "outputTokens": 134060,
+      "pctOfReadFileResidency": 8.1
+     },
+     "other-pool-files": {
+      "workers": 76,
+      "callsPerWorker": 2.5,
+      "outputTokens": 139474,
+      "pctOfReadFileResidency": 5.6
+     },
+     "slice-wiring": {
+      "workers": 67,
+      "callsPerWorker": 2,
+      "outputTokens": 71615,
+      "pctOfReadFileResidency": 3
+     },
+     "ingestion-scripts": {
+      "workers": 74,
+      "callsPerWorker": 3.5,
+      "outputTokens": 71889,
+      "pctOfReadFileResidency": 2.2
+     },
+     "library-code": {
+      "workers": 72,
+      "callsPerWorker": 1.9,
+      "outputTokens": 36131,
+      "pctOfReadFileResidency": 1.2
+     },
+     "unclassified": {
+      "workers": 18,
+      "callsPerWorker": 0.3,
+      "outputTokens": 22250,
+      "pctOfReadFileResidency": 0.9
+     },
+     "gate-logs": {
+      "workers": 77,
+      "callsPerWorker": 1.8,
+      "outputTokens": 72096,
+      "pctOfReadFileResidency": 0.7
+     },
+     "gate-runner": {
+      "workers": 70,
+      "callsPerWorker": 1.5,
+      "outputTokens": 16790,
+      "pctOfReadFileResidency": 0.4
+     },
+     "own-pool-files": {
+      "workers": 50,
+      "callsPerWorker": 1.2,
+      "outputTokens": 10241,
+      "pctOfReadFileResidency": 0.2
+     },
+     "agent-memory": {
+      "workers": 18,
+      "callsPerWorker": 0.3,
+      "outputTokens": 20646,
+      "pctOfReadFileResidency": 0.2
+     },
+     "framework-guide": {
+      "workers": 5,
+      "callsPerWorker": 0.1,
+      "outputTokens": 4122,
+      "pctOfReadFileResidency": 0.2
+     },
+     "pool-kit": {
+      "workers": 2,
+      "callsPerWorker": 0,
+      "outputTokens": 3638,
+      "pctOfReadFileResidency": 0.1
+     },
+     "git": {
+      "workers": 7,
+      "callsPerWorker": 0.1,
+      "outputTokens": 2132,
+      "pctOfReadFileResidency": 0
+     }
+    }
+   },
+   "noSourceRead": [],
+   "contextShrank": []
+  },
+  "gpt-6.3-astra/high": {
+   "workers": 115,
+   "withSourceRead": 115,
+   "namedAssignedPaper": 108,
+   "firstPromptTokens": {
+    "p10": 26677,
+    "p50": 26693,
+    "p90": 26748
+   },
+   "firstPromptCacheRead": {
+    "p10": 11776,
+    "p50": 11776,
+    "p90": 21120
+   },
+   "startupCharsMean": {},
+   "firstPromptNotCachedMean": {},
+   "uncachedInput": {
+    "p10": 91367,
+    "p50": 110088,
+    "p90": 150978
+   },
+   "cacheRead": {
+    "p10": 4983168,
+    "p50": 7096832,
+    "p90": 11236480
+   },
+   "sourceReadAtRequest": {
+    "p10": 3,
+    "p50": 4,
+    "p90": 5
+   },
+   "requestsAfter": {
+    "p10": 53,
+    "p50": 66,
+    "p90": 82
+   },
+   "contextAtSourceRead": {
+    "p10": 38860,
+    "p50": 45499,
+    "p90": 54840
+   },
+   "peakContext": {
+    "p10": 114329,
+    "p50": 137447,
+    "p90": 181287
+   },
+   "contextPctOfPeak": {
+    "p10": 26,
+    "p50": 33,
+    "p90": 40
+   },
+   "carriedTokens": {
+    "p10": 2253938,
+    "p50": 2948253,
+    "p90": 4251156
+   },
+   "carriedPctOfCacheRead": 42.4,
+   "beforeSourceRead": {
+    "uncached": {
+     "p10": 26124,
+     "p50": 32882,
+     "p90": 45058
+    },
+    "output": {
+     "p10": 582,
+     "p50": 697,
+     "p90": 849
+    },
+    "uncachedPct": 29,
+    "cacheReadPct": 2.3,
+    "outputPct": 4
+   },
+   "afterGate": {
+    "workers": 104,
+    "uncachedPct": 23.3
+   },
+   "contextGainedBeforeSourceReadMean": {
+    "tool:workflow-docs": 4562,
+    "tool:framework-guide": 2909,
+    "tool:gate-runner": 2822,
+    "tool:agent-memory": 2668,
+    "tool:corpus-records": 1701,
+    "tool:pool-kit": 1120,
+    "tool:pool-brief": 1108,
+    "model-output": 654,
+    "tool:ingestion-scripts": 591,
+    "tool:unclassified": 405,
+    "tool:library-code": 392,
+    "tool:saved-output": 356,
+    "tool:other-pool-files": 291,
+    "tool:gate-logs": 264,
+    "tool:slice-wiring": 159,
+    "tool:result-schema": 132
+   },
+   "readFile": {
+    "pctOfResidency": 74.4,
+    "callsPerWorker": {
+     "p10": 34,
+     "p50": 47,
+     "p90": 61
+    },
+    "mixedCallPct": 62.5,
+    "singleTargetPctOfResidency": 14.4,
+    "byTarget": {
+     "corpus-records": {
+      "workers": 115,
+      "callsPerWorker": 16.8,
+      "outputTokens": 1218847,
+      "pctOfReadFileResidency": 17.5
+     },
+     "ingestion-scripts": {
+      "workers": 115,
+      "callsPerWorker": 12.6,
+      "outputTokens": 767983,
+      "pctOfReadFileResidency": 11
+     },
+     "workflow-docs": {
+      "workers": 106,
+      "callsPerWorker": 4.6,
+      "outputTokens": 631500,
+      "pctOfReadFileResidency": 10.5
+     },
+     "slice-wiring": {
+      "workers": 115,
+      "callsPerWorker": 11,
+      "outputTokens": 654751,
+      "pctOfReadFileResidency": 9.3
+     },
+     "result-schema": {
+      "workers": 114,
+      "callsPerWorker": 9.6,
+      "outputTokens": 660965,
+      "pctOfReadFileResidency": 9.1
+     },
+     "library-code": {
+      "workers": 115,
+      "callsPerWorker": 12,
+      "outputTokens": 670896,
+      "pctOfReadFileResidency": 8.7
+     },
+     "gate-logs": {
+      "workers": 115,
+      "callsPerWorker": 20.6,
+      "outputTokens": 1100059,
+      "pctOfReadFileResidency": 6.8
+     },
+     "framework-guide": {
+      "workers": 115,
+      "callsPerWorker": 1.8,
+      "outputTokens": 290414,
+      "pctOfReadFileResidency": 5.3
+     },
+     "agent-memory": {
+      "workers": 115,
+      "callsPerWorker": 2,
+      "outputTokens": 286146,
+      "pctOfReadFileResidency": 5.1
+     },
+     "gate-runner": {
+      "workers": 112,
+      "callsPerWorker": 3.9,
+      "outputTokens": 305327,
+      "pctOfReadFileResidency": 4.9
+     },
+     "unclassified": {
+      "workers": 97,
+      "callsPerWorker": 2.4,
+      "outputTokens": 202922,
+      "pctOfReadFileResidency": 2.7
+     },
+     "other-pool-files": {
+      "workers": 33,
+      "callsPerWorker": 1.8,
+      "outputTokens": 153495,
+      "pctOfReadFileResidency": 2.5
+     },
+     "pool-brief": {
+      "workers": 105,
+      "callsPerWorker": 1.3,
+      "outputTokens": 134298,
+      "pctOfReadFileResidency": 2.3
+     },
+     "paper-source": {
+      "workers": 87,
+      "callsPerWorker": 2,
+      "outputTokens": 141957,
+      "pctOfReadFileResidency": 2.1
+     },
+     "own-pool-files": {
+      "workers": 110,
+      "callsPerWorker": 4.8,
+      "outputTokens": 123638,
+      "pctOfReadFileResidency": 1
+     },
+     "saved-output": {
+      "workers": 69,
+      "callsPerWorker": 0.6,
+      "outputTokens": 49536,
+      "pctOfReadFileResidency": 0.8
+     },
+     "git": {
+      "workers": 43,
+      "callsPerWorker": 0.5,
+      "outputTokens": 29823,
+      "pctOfReadFileResidency": 0.2
+     },
+     "pool-kit": {
+      "workers": 9,
+      "callsPerWorker": 0.1,
+      "outputTokens": 6375,
+      "pctOfReadFileResidency": 0.1
+     }
+    }
+   },
+   "noSourceRead": [],
+   "contextShrank": []
+  },
+  "gpt-6.3-astra/medium": {
+   "workers": 1,
+   "withSourceRead": 1,
+   "namedAssignedPaper": 1,
+   "firstPromptTokens": {
+    "p10": 26714,
+    "p50": 26714,
+    "p90": 26714
+   },
+   "firstPromptCacheRead": {
+    "p10": 11776,
+    "p50": 11776,
+    "p90": 11776
+   },
+   "startupCharsMean": {},
+   "firstPromptNotCachedMean": {},
+   "uncachedInput": {
+    "p10": 70905,
+    "p50": 70905,
+    "p90": 70905
+   },
+   "cacheRead": {
+    "p10": 3663616,
+    "p50": 3663616,
+    "p90": 3663616
+   },
+   "sourceReadAtRequest": {
+    "p10": 3,
+    "p50": 3,
+    "p90": 3
+   },
+   "requestsAfter": {
+    "p10": 47,
+    "p50": 47,
+    "p90": 47
+   },
+   "contextAtSourceRead": {
+    "p10": 36765,
+    "p50": 36765,
+    "p90": 36765
+   },
+   "peakContext": {
+    "p10": 91534,
+    "p50": 91534,
+    "p90": 91534
+   },
+   "contextPctOfPeak": {
+    "p10": 40,
+    "p50": 40,
+    "p90": 40
+   },
+   "carriedTokens": {
+    "p10": 1727955,
+    "p50": 1727955,
+    "p90": 1727955
+   },
+   "carriedPctOfCacheRead": 47.2,
+   "beforeSourceRead": {
+    "uncached": {
+     "p10": 24727,
+     "p50": 24727,
+     "p90": 24727
+    },
+    "output": {
+     "p10": 491,
+     "p50": 491,
+     "p90": 491
+    },
+    "uncachedPct": 34.9,
+    "cacheReadPct": 1.9,
+    "outputPct": 3.9
+   },
+   "afterGate": {
+    "workers": 1,
+    "uncachedPct": 17.6
+   },
+   "contextGainedBeforeSourceReadMean": {
+    "tool:framework-guide": 3006,
+    "tool:workflow-docs": 3006,
+    "tool:pool-kit": 2330,
+    "tool:pool-brief": 676,
+    "tool:agent-memory": 676,
+    "model-output": 356
+   },
+   "readFile": {
+    "pctOfResidency": 51,
+    "callsPerWorker": {
+     "p10": 30,
+     "p50": 30,
+     "p90": 30
+    },
+    "mixedCallPct": 40,
+    "singleTargetPctOfResidency": 28.8,
+    "byTarget": {
+     "corpus-records": {
+      "workers": 1,
+      "callsPerWorker": 7,
+      "outputTokens": 6433,
+      "pctOfReadFileResidency": 27.5
+     },
+     "ingestion-scripts": {
+      "workers": 1,
+      "callsPerWorker": 8,
+      "outputTokens": 4870,
+      "pctOfReadFileResidency": 20.2
+     },
+     "workflow-docs": {
+      "workers": 1,
+      "callsPerWorker": 4,
+      "outputTokens": 2807,
+      "pctOfReadFileResidency": 12.1
+     },
+     "result-schema": {
+      "workers": 1,
+      "callsPerWorker": 3,
+      "outputTokens": 2241,
+      "pctOfReadFileResidency": 9.3
+     },
+     "paper-source": {
+      "workers": 1,
+      "callsPerWorker": 2,
+      "outputTokens": 2124,
+      "pctOfReadFileResidency": 9.1
+     },
+     "gate-logs": {
+      "workers": 1,
+      "callsPerWorker": 13,
+      "outputTokens": 3281,
+      "pctOfReadFileResidency": 4.8
+     },
+     "agent-memory": {
+      "workers": 1,
+      "callsPerWorker": 2,
+      "outputTokens": 932,
+      "pctOfReadFileResidency": 3.9
+     },
+     "own-pool-files": {
+      "workers": 1,
+      "callsPerWorker": 3,
+      "outputTokens": 1069,
+      "pctOfReadFileResidency": 3.4
+     },
+     "pool-brief": {
+      "workers": 1,
+      "callsPerWorker": 1,
+      "outputTokens": 565,
+      "pctOfReadFileResidency": 2.8
+     },
+     "framework-guide": {
+      "workers": 1,
+      "callsPerWorker": 1,
+      "outputTokens": 565,
+      "pctOfReadFileResidency": 2.8
+     },
+     "unclassified": {
+      "workers": 1,
+      "callsPerWorker": 3,
+      "outputTokens": 845,
+      "pctOfReadFileResidency": 2
+     },
+     "gate-runner": {
+      "workers": 1,
+      "callsPerWorker": 2,
+      "outputTokens": 306,
+      "pctOfReadFileResidency": 1
+     },
+     "library-code": {
+      "workers": 1,
+      "callsPerWorker": 1,
+      "outputTokens": 338,
+      "pctOfReadFileResidency": 0.6
+     },
+     "git": {
+      "workers": 1,
+      "callsPerWorker": 1,
+      "outputTokens": 303,
+      "pctOfReadFileResidency": 0.3
+     },
+     "slice-wiring": {
+      "workers": 1,
+      "callsPerWorker": 1,
+      "outputTokens": 25,
+      "pctOfReadFileResidency": 0.1
+     }
+    }
+   },
+   "noSourceRead": [],
+   "contextShrank": []
+  }
+ },
+ "excluded": []
+}

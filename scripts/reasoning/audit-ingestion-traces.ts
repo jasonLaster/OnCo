@@ -1,6 +1,8 @@
 /** Reconcile the public ledger with local request counters and Modal receipts.
  * No commands, paths, session IDs or message content leave the machine.
  * npx tsx scripts/reasoning/audit-ingestion-traces.ts [--raw] [--through 370]
+ * npx tsx scripts/reasoning/audit-ingestion-traces.ts --overhead [--through 376]
+ *   prints what workers' contexts held before they first read a paper (worker-overhead.ts), and nothing else.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
@@ -10,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { spanReceipt, claudeTranscriptsFor, gateTime, readLedger, report, revisions, rolloutIndex, type LedgerEvent } from "./ingestion-ledger";
 import { trajectory } from "./worker-trajectory";
+import { overhead, summarizeOverhead, type OverheadRow } from "./worker-overhead";
 
 export function audit(events: LedgerEvent[]) {
   const assignments = events.filter(e => e.event === "assign");
@@ -99,12 +102,16 @@ export function checkReceipts(events: LedgerEvent[], dir = receiptDir) {
     r.verification?.receipt ? [{ key: r.pool, expected: r.verification.receipt }] : []), dir);
 }
 
-function rawAudit(events: LedgerEvent[]) {
+type Batch = { dir: string; start?: number; summary: boolean; logs: boolean; missing: number; failed: number; recovered: number[] };
+
+/** Recorded worker revisions with the Modal batches of their branch and the one session directory those name.
+ * A branch seen from two directories gets no transcripts: guessing would let another task's session in. */
+function workerSessions(events: LedgerEvent[]) {
   const index = rolloutIndex();
   const workers = [...revisions(events).values()].filter(r => !r.kind || r.kind === "pool");
   const branches = new Set(workers.map(r => r.branch));
   const root = join(homedir(), ".onco-modal", "traces");
-  const traces = new Map<string, { dir: string; start?: number; summary: boolean; logs: boolean; missing: number; failed: number; recovered: number[] }[]>();
+  const traces = new Map<string, Batch[]>();
   for (const entry of existsSync(root) ? readdirSync(root) : []) {
     const path = join(root, entry);
     if (!existsSync(join(path, "meta.json"))) continue;
@@ -120,16 +127,22 @@ function rawAudit(events: LedgerEvent[]) {
       logs: !!m.jobs?.length && m.jobs.every((j: {name:string}) => existsSync(join(path,"jobs",j.name+".log"))) });
     traces.set(m.branch,batch);
   }
-  const results = workers.map(r => {
+  return workers.map(r => {
     const batches = traces.get(r.branch) ?? [];
     const dirs = [...new Set(batches.map(b => b.dir).filter(Boolean))];
     const files = dirs.length === 1 ? [...(index.get(dirs[0]) ?? []), ...claudeTranscriptsFor(dirs[0])] : [];
     const gate = Math.min(...batches.map(b => b.start ?? Infinity));
+    return { r, batches, files, gate: Number.isFinite(gate) ? gate : undefined };
+  });
+}
+
+function rawAudit(events: LedgerEvent[]) {
+  const results = workerSessions(events).map(({ r, batches, files, gate }) => {
     const recorded = r.trajectory ?? events.filter(e => e.event === "trajectory").find(e => e.pool === r.pool && e.commit === r.commit)?.trajectory;
     let counters = "missing";
     if (files.length) {
       try {
-        const t = trajectory(files.map(f => readFileSync(f,"utf8").split("\n")), Number.isFinite(gate) ? gate : undefined);
+        const t = trajectory(files.map(f => readFileSync(f,"utf8").split("\n")), gate);
         counters = t.complete && files.length === r.usage?.sessions && t.total.output === r.usage.output &&
           t.total.read === r.usage.cached && t.total.uncached === r.usage.input - r.usage.cached &&
           JSON.stringify(t) === JSON.stringify(recorded) ? "matched" : "different";
@@ -147,22 +160,50 @@ function rawAudit(events: LedgerEvent[]) {
     exceptions: results.filter(r => r.counters !== "matched" || r.batches !== r.expected || r.missingSummary || r.missingExits || r.missingLogs) };
 }
 
+/** Fixed overhead and the read-file split, for workers whose one local session reproduces the ledger's counters.
+ * Anything else is left out and counted, so another task's session cannot enter the figures. */
+function overheadAudit(events: LedgerEvent[]) {
+  const settings = new Map(report(events).rows.filter(r => r.kind === "pool").map(r => [r.pool, r]));
+  const rows: OverheadRow[] = [];
+  const excluded: string[] = [];
+  for (const { r, files } of workerSessions(events)) {
+    const u = r.usage, row = settings.get(r.pool);
+    try {
+      if (files.length !== 1 || !u || !row) throw Error("out of scope");
+      const lines = readFileSync(files[0], "utf8").split("\n");
+      const a = events.find(e => e.event === "assign" && e.pool === r.pool);
+      const ids = a?.event === "assign" ? a.pmids.flatMap(id => [id, ...(a.sources?.[id] ? [a.sources[id].pmcid] : [])]) : r.pmids;
+      const o = overhead(lines, r.pool, ids);
+      if (!o.complete || o.total.output !== u.output || o.total.read !== u.cached || o.total.uncached !== u.input - u.cached)
+        throw Error("counters differ");
+      rows.push({ pool: r.pool, setting: row.setting, overhead: o, afterGateUncached: row.afterGate?.uncached ?? null });
+    } catch { excluded.push(r.pool); }
+  }
+  return { ...summarizeOverhead(rows), excluded };
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { values } = parseArgs({options:{snapshot:{type:"string"},raw:{type:"boolean"},through:{type:"string"}}});
+  const { values } = parseArgs({options:{overhead:{type:"boolean"},snapshot:{type:"string"},raw:{type:"boolean"},through:{type:"string"}}});
   if (values.through && !/^\d+$/.test(values.through)) throw Error("Expected a numeric pool");
   const events = readLedger().filter(e => e.event === "improve" || !values.through || Number(e.pool) <= Number(values.through));
-  const summary = audit(events);
-  const raw = values.raw ? rawAudit(events) : undefined;
-  // A snapshot can also cover independent replays that have no worker run.
-  let snapshot;
-  if (values.snapshot) {
-    const receipts: (Receipt & { revision: string })[] = JSON.parse(readFileSync(values.snapshot, "utf8")).receipts;
-    if (!Array.isArray(receipts) || !receipts.length) throw Error("Expected nonempty snapshot receipts");
-    snapshot = verifyReceipts(receipts.map(expected => ({ key: expected.revision, expected })));
+  if (values.overhead && (values.raw || values.snapshot)) throw Error("Run --overhead separately from receipt reconciliation");
+  if (values.overhead) {
+    // A diagnostic, not a reconciliation: it never fails the audit.
+    console.log(JSON.stringify({ through: values.through ? Number(values.through) : null, ...overheadAudit(events) }, null, 1));
+  } else {
+    const summary = audit(events);
+    const raw = values.raw ? rawAudit(events) : undefined;
+    // A snapshot can also cover independent replays that have no worker run.
+    let snapshot;
+    if (values.snapshot) {
+      const receipts: (Receipt & { revision: string })[] = JSON.parse(readFileSync(values.snapshot, "utf8")).receipts;
+      if (!Array.isArray(receipts) || !receipts.length) throw Error("Expected nonempty snapshot receipts");
+      snapshot = verifyReceipts(receipts.map(expected => ({ key: expected.revision, expected })));
+    }
+    console.log(JSON.stringify({ ...summary, raw, snapshot },null,2));
+    if (snapshot?.missing.length || summary.missingBrief || summary.missingRequest || summary.missingUsage.length || summary.noBoundary.length ||
+      summary.missingVerification.length || raw?.receipts.missing.length || summary.byState.blocked || summary.byState.failed ||
+      summary.byState.unexplained || summary.byState.pending || summary.byState.unmerged ||
+      summary.unknownSettings.length || summary.requestMismatch.length || raw?.exceptions.length) process.exitCode = 1;
   }
-  console.log(JSON.stringify({ ...summary, raw, snapshot },null,2));
-  if (snapshot?.missing.length || summary.missingBrief || summary.missingRequest || summary.missingUsage.length || summary.noBoundary.length ||
-    summary.missingVerification.length || raw?.receipts.missing.length || summary.byState.blocked || summary.byState.failed ||
-    summary.byState.unexplained || summary.byState.pending || summary.byState.unmerged ||
-    summary.unknownSettings.length || summary.requestMismatch.length || raw?.exceptions.length) process.exitCode = 1;
 }

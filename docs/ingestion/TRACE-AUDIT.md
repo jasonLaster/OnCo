@@ -33,4 +33,6 @@ The report now labels the percentage of assigned papers with a matched quote as 
 3. **Analysis context.** Source region IDs do not reach results. Interaction links remain opt-in for the pilot. Missing tests cannot be interpreted as evidence of no difference. A test for a stated comparison needs its own comparison-test row. Caption and table coverage checks remain missing.
 4. **Quality measurement.** The exposed development pilot recovered 1,540 of 2,018 reference items and 39 of 107 tests. No fresh adjudicated recall estimate exists. Keep the frozen 20-family holdout separate. Measure source access, pre-reading overhead, file reads, review minutes, missed critical results and tests before experimenting with pool sizes or lower effort. Use a single frozen brief and identical packets in both arms.
 
+Pre-reading overhead and file reads are now measured in [what a worker carries before it reads a paper](TRACE-OVERHEAD.md). Run `audit-ingestion-traces.ts --overhead` for the same aggregate. It changes no recorded hash, sink share or ledger row.
+
 See [worker calibration](WORKER-CALIBRATION.md) and the [cohort protocol](COHORT-DEPTH.md). No publication, schema change or model switch follows from this audit.

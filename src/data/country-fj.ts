@@ -263,11 +263,11 @@ export const FJ_DIVE: CountryDive = {
       cards: [
         {
           id: "single-dose-evidence",
-          title: "Fiji's early HPV campaign showed one dose still protecting eight years later",
+          title: "HPV detection eight years after Fiji's vaccination campaign",
           plain:
-            "In 2008 and 2009 Fiji vaccinated more than 30,000 girls aged 9 to 12 against HPV, and many received fewer than three doses. A follow-up study eight years later found that a single dose was 81% effective against the two HPV types that cause most cervical cancers.",
+            "In 2008 and 2009 Fiji vaccinated more than 30,000 girls aged 9 to 12 against HPV, and many received fewer than three doses. About eight years later, a study of pregnant women found HPV 16 or 18 less often among those who had received one dose than among unvaccinated women.",
           detail:
-            "Reyburn and colleagues studied 822 pregnant women aged 23 or under who had been eligible for the vaccine in 2008 and 2009. HPV 16 or 18 was found in 13.3% of the unvaccinated women, 2.5% of those given one dose, none of those given two and 1.6% of those given three. Adjusted effectiveness was 81% for one dose (95% CI 48 to 93), 100% for two and 89% for three (64 to 96). The authors describe it as the longest duration of protection shown for a reduced-dose schedule of this vaccine in a low- or middle-income country in the Western Pacific. The study was limited to pregnant women, and it measured infection, not cancer.",
+            "Reyburn and colleagues studied 822 pregnant women aged 23 or under who had been eligible for the vaccine in 2008 and 2009. HPV 16 or 18 was found in 13.3% of the unvaccinated women, 4 of 158 given one dose, none of those given two and 1.6% of those given three. The authors estimated 81% effectiveness for one dose (95% CI 48 to 93). Dose groups were not randomly assigned. Of 115 women tested only with the second HPV test, 92 had received one dose. None of the 115 tested positive for HPV 16 or 18. The study was limited to pregnant women, and it measured infection, not cancer.",
           links: [{ label: "Reyburn et al., single-dose quadrivalent HPV vaccine effectiveness in Fiji (Lancet Reg Health West Pac 2023)", url: REYBURN_2023 }],
         },
         {

@@ -1,6 +1,6 @@
 import { graph as corpusGraph } from "@/lib/graph";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
-import { argumentGraph, decisionModels, namedSlices, reasoningSlices } from "@/data/reasoning";
+import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
 import type { PaperResult } from "@/lib/paper-result";
 // Namespace imports on purpose: a probe that calls an API the engine does not have fails as that probe, with the name
 // of what is missing, instead of failing the whole run at load time. That is how the v2 baseline was measured.
@@ -709,14 +709,21 @@ export function runReasoningEval(options: {
   const gradeFixture = gradeFixtures(g);
   probe("reasoning", "grade-monotone", "GRADE tiers move the right way under defeaters, resolutions, duplicates, independent lines and wider intervals", L => {
     const graded = claims.filter(c => tierOf(g, c.id) !== "untested");
-    const dependents = (id: string) => claims.filter(c => c.premises.includes(id)).map(c => c.id);
+    // Each mutation checks the same direct dependents. Index the unchanged graph once,
+    // preserving claim order and counting a repeated premise just once per claim.
+    const dependents = new Map<string, string[]>();
+    for (const c of claims) for (const premise of new Set(c.premises)) {
+      const ids = dependents.get(premise);
+      if (ids) ids.push(c.id);
+      else dependents.set(premise, [c.id]);
+    }
     let n = 0;
     const kinds: Defeater["kind"][] = ["rebutting", "undermining", "undercutting"];
     const bad: Record<string, number> = { defeater: 0, resolve: 0, note: 0, duplicate: 0, sameCohort: 0, independent: 0, crossDesign: 0, widen: 0 };
     const randomizedLines = claims.flatMap(c => supportingResultLines(c).filter(l => l.inference === "randomized-comparison").map(l => ({ c, l })));
     graded.forEach((c, i) => {
       const before = tierIdx(tierOf(g, c.id));
-      const deps = dependents(c.id).map(id => [id, tierIdx(tierOf(g, id))] as const);
+      const deps = (dependents.get(c.id) ?? []).map(id => [id, tierIdx(tierOf(g, id))] as const);
       const fixture = gradeFixture([c.id, ...deps.map(([id]) => id)]);
       // (a) An open defeater never raises the tier, of the claim or of a claim resting on it.
       const Ga = mutate(fixture, d => { d.defeaters = [...d.defeaters, { id: `eval-defeater-${i}`, target: { claim: c.id }, kind: kinds[i % 3], statement: "eval", basis: { claim: c.id }, status: "open" }]; });

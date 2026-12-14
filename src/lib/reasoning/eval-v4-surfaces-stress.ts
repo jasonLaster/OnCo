@@ -891,6 +891,30 @@ export function replicate(g: ArgumentGraph, k: number): ArgumentGraph {
   return new A.ArgumentGraph({ claims, defeaters, bindings, cohorts, consumers, inputs }, results, { cancerParents: g.cancerParents });
 }
 
+// Independent of ArgumentGraph's target index. Reverse the evidence links, then
+// distribute objections in publication order. Scanning every objection for every
+// replicated claim used to dominate the benchmark outside the timed grade loop.
+export function expectedDefeaters(g: Pick<ArgumentGraph, "claims" | "defeaters">) {
+  const citing = new Map<string, Set<string>>();
+  for (const c of g.claims.values()) for (const line of c.evidence) {
+    if (!line.result) continue;
+    const ids = citing.get(line.result);
+    if (ids) ids.add(c.id);
+    else citing.set(line.result, new Set([c.id]));
+  }
+  const expected = new Map<string, string[]>();
+  for (const d of g.defeaters) {
+    // A combined claim/result target applies only to the named claim.
+    const targets = "claim" in d.target ? [d.target.claim] : citing.get(d.target.result);
+    for (const id of targets ?? []) {
+      const list = expected.get(id);
+      if (list) list.push(d.id);
+      else expected.set(id, [d.id]);
+    }
+  }
+  return expected;
+}
+
 function stress(ctx: ProbeContext) {
   const { g, claims, decisionModels, probe, rng } = ctx;
   const parents = g.cancerParents;
@@ -1166,17 +1190,18 @@ function stress(ctx: ProbeContext) {
         best = Math.min(best, performance.now() - t0);
         if (rep === 0) {
           for (let i = 0; i < k; i++) for (const c of claims) { const id = i === 0 ? c.id : `${c.id}-k${i}`; if (G.gradeClaim(id).tier !== base.get(c.id)) moved.push(`x${k} copy ${i}: ${c.id}`); }
-          // defeatersOn is the definition, indexed.
+          const expected = expectedDefeaters(G);
           for (const id of ids) {
-            const want = G.defeaters.filter(d => ("claim" in d.target && d.target.claim === id) || ("result" in d.target && !("claim" in d.target) && G.claims.get(id)?.evidence.some(l => l.result === (d.target as { result: string }).result))).map(d => d.id);
+            const want = expected.get(id) ?? [];
             if (J(G.defeatersOn(id).map(d => d.id)) !== J(want)) defeatersBad.push(`x${k} ${id}`);
           }
         }
       }
       times.push(best);
     }
-    none(L, moved, claims.length * 7, "original claims whose tier moved in a larger graph");
-    none(L, defeatersBad, 7 * claims.length, "claims whose defeatersOn differs from the definition");
+    const checked = sizes.reduce((sum, k) => sum + k * claims.length, 0);
+    none(L, moved, checked, "original claims whose tier moved in a larger graph");
+    none(L, defeatersBad, checked, "claims whose defeatersOn differs from the definition");
     // The slope of log time against log size, by least squares over the three sizes.
     const xs = sizes.map(k => Math.log(k)), ys = times.map(t => Math.log(Math.max(t, 0.05)));
     const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;

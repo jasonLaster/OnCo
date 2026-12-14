@@ -3,7 +3,7 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { createWebMCPTools } from "@/lib/webmcp-tools";
 import { buildReasoningApi, type ApiClaims, type ApiDecision, type ApiIndex } from "./api-export";
 import { runReasoningEval, type EvalReport } from "./eval";
-import { replicate } from "./eval-v4-surfaces-stress";
+import { expectedDefeaters, replicate } from "./eval-v4-surfaces-stress";
 import { extractStatementNumbers } from "./number-parser";
 import { carries, drugComponents, validatePlan } from "./reasoner";
 import { situationGaps, type Situation } from "./situation";
@@ -214,6 +214,23 @@ describe("validatePlan on a malformed plan", () => {
 });
 
 describe("a graph of several copies of the corpus", () => {
+  it("checks every target in order, including a repeated citation and a shared result", () => {
+    const g = argumentGraph();
+    const c = g.claims.get("rectal-dmmr-response")!;
+    const line = c.evidence.find(l => l.result)!;
+    const result = line.result!;
+    const claims = new Map(["a", "b"].map(id => [id, { ...c, id, evidence: [line, line] }]));
+    const d = g.defeaters[0];
+    const defeaters = [
+      { ...d, id: "first", target: { claim: "a" } },
+      { ...d, id: "shared", target: { result } },
+      { ...d, id: "specific", target: { claim: "a", result } },
+    ];
+    const expected = expectedDefeaters({ claims, defeaters });
+    expect(expected.get("a")).toEqual(["first", "shared", "specific"]);
+    expect(expected.get("b")).toEqual(["shared"]);
+  });
+
   it("grades every original claim as the corpus does", () => {
     const g = argumentGraph();
     const big = replicate(g, 3);

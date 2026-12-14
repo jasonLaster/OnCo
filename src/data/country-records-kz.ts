@@ -100,15 +100,15 @@ const institutions: InstitutionInput[] = [
 const papers: PaperInput[] = [
   p({ id: "paper-ishkinin-covid-screening-sites-kazakhstan-fonc-2024", name: "COVID-19 and the epidemiology of breast, cervical, colon and rectal cancer in Kazakhstan, 2017 to 2022",
     journal: "Frontiers in Oncology", year: 2024, doi: "10.3389/fonc.2024.1481242", pmid: "39950102", authors: "Ishkinin Y, Kaidarova D, Nazarbek S, et al.", paperType: "observational",
-    tldr: "Using national oncology service data, the authors found that detection of breast, cervical and colon cancer fell during the COVID-19 restrictions, with different patterns for people diagnosed before and after age 50.",
+    tldr: "Using national oncology service data, the authors found that detection of breast and cervical cancer fell during the COVID-19 restrictions, while colon and rectal cancer detection rose before age 50 and fell from age 50.",
     summary: "Published as \"COVID-19 pandemic shifted epidemiology for cancer screening sites: breast, cervix, colon, and rectum\". The study used data from the oncological service of the Republic of Kazakhstan for 2017 to 2022, comparing early-onset cancers (diagnosed at ages 20 to 49) with late-onset cancers (50 and over) for the four cancers covered by screening, and calculated annual and average annual percentage changes.",
     findings: [
       "Breast cancer detection rose by 22.8% for early-onset and 15.9% for late-onset cancer from 2017 to 2022, but fell by 6.1% and 15.6% during the COVID-19 restriction period.",
       "Cervical cancer detection rose by 2.3% (early onset) and 7.5% (late onset) over the period, and fell by 11.3% and 3.1% during the restrictions.",
-      "Colon cancer detection fell during the restrictions by 14.4% (early onset) and 5.8% (late onset); rectal cancer detection rose by 18.6% for early-onset and fell by 12.0% for late-onset cancer.",
+      "During the restrictions colon cancer detection rose by 14.4% for early-onset and fell by 5.8% for late-onset cancer; rectal cancer detection rose by 18.6% and fell by 12.0%.",
     ],
     whatItMeans: "Fewer breast, cervical and colon cancers were detected in Kazakhstan during the COVID-19 restrictions; the abstract does not say whether cancers were then found at a later stage.",
-    caveats: ["Detection rates from routine service data, not a survival analysis; the abstract does not give stage."],
+    caveats: ["Detection figures come from routine service reports and are changes in case counts, not a survival analysis; stage by age is not reported.", "The abstract says early-onset colon cancer detection fell during the restrictions; the results section and the case counts show it rose.", "Several printed changes do not follow from the paper's own case counts: for breast cancer from 2017 to 2022 the counts give rises of about 13.6% and 12.3%, not 22.8% and 15.9%."],
     institutions: ["kazior"], cancers: ["breast-cancer", "cervical", "colorectal"],
     links: [doi("10.3389/fonc.2024.1481242", "Front Oncol 2024"), pubmed("39950102")] }),
 

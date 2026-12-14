@@ -26,7 +26,7 @@ const papers: PaperInput[] = [
       "Colorectal cancer rates were projected to more than double by 2040 in both sexes, as were breast, thyroid and uterine cancer rates in women; cervical cancer was expected to stay stable.",
     ],
     whatItMeans: "IARC builds its national estimate for Tunisia from subnational registry data; this is the northern registry's own estimate, and its projections have colorectal cancer rates in both sexes, and breast, thyroid and uterine cancer rates in women, more than doubling by 2040.",
-    caveats: ["The 2023 figures are model estimates from registry data, not a count of 2023 cases.", "Northern Tunisia only; IARC applies subnational rates to the whole country."],
+    caveats: ["The 2023 figures are model estimates from registry data, not a count of 2023 cases.", "Northern Tunisia only; IARC applies subnational rates to the whole country.", "The paper disagrees with itself in places: breast cancer is 39.6% of female cases in a table and 36.9% in the text, uterine body cancer is 9.3 per 100,000 in one table and 8.0 in another, and male lung cancer in 2040 is 54.1 in the projection table and 51.4 in the discussion."],
     institutions: ["institut-salah-azaiez"], cancers: ["breast-cancer", "colorectal", "lung-cancer"],
     links: [doi("10.31557/APJCP.2024.25.12.4359", "Asian Pac J Cancer Prev 2024"), pubmed("39733429")] }),
 

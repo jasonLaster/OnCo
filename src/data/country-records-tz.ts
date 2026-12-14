@@ -275,7 +275,7 @@ const papers: PaperInput[] = [
       "Median daily income per person was 0.74 US dollars before this spending and 0.55 after it; caregivers described selling assets to reach care.",
     ],
     whatItMeans: "Even modest costs before a child reaches treatment can impoverish rural families, which delays diagnosis.",
-    caveats: ["Thirteen families at one hospital, recalling costs and income at interview.", "Spending counts only the period before arrival; the centre covered treatment costs.", "The abstract says all families were pushed further into poverty, but Table 2 lists twelve families and one of them with no spending and no change. The medians printed for medical and total costs also differ from those of the twelve listed rows.", "No count of families with catastrophic health spending is printed in the text or tables."],
+    caveats: ["Thirteen families at one hospital, recalling costs and income at interview.", "Spending counts only the period before arrival; the centre covered treatment costs.", "One family lacked income data, leaving 12 in Table 2. The abstract says every family fell further into poverty, yet one of the 12 reported no spending and had no change in its poverty gap. The medians printed for medical and total costs also differ from those of the twelve listed rows.", "No count of families with catastrophic health spending is printed in the text or tables."],
     institutions: ["kilimanjaro-christian-medical-centre"], cancers: ["childhood-cancers"],
     links: [doi("10.1371/journal.pone.0326755", "PLoS One 2025"), pubmed("40569998")] }),
 

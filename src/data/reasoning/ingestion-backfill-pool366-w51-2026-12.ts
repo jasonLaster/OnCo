@@ -6,7 +6,7 @@ import { definePool } from "./ingestion-pool";
 // April enquiries against counts of 24 of 34; kept as a source conflict.
 //
 // PMC10419602 (Sybil lung cancer risk model): the nine tables are images and were not quoted; the separate data
-// supplement is not in the open archive, which holds only image files. Backfill, seen in images only:
+// supplement is not in the open archive, which holds only image files. Tables A2 and A5 were checked against the PDF and saved in research/paper-archive/review/36634294.json.
 // - Table 1: yearly areas under the curve for all three test sets (no six-year value at MGH).
 // - Table A2: subgroups, with no age 70 to 80 row and no interaction tests.
 // - Table A5: baseline and follow-up rows; follow-up shows no advantage over Lung-RADS.

@@ -153,15 +153,15 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-al-jamei-yemen-cancer-screening-kap-confl-health-2025", name: "Public knowledge and uptake of cancer screening in Yemen",
     journal: "Conflict and Health", year: 2025, doi: "10.1186/s13031-025-00709-6", pmid: "41084062", authors: "Al-Jamei S, Al-Shargabi A, Al-Qafaf ED, et al.", paperType: "observational", participants: 996,
-    tldr: "In a survey of 996 people in Yemen, about half had heard of cancer screening but only 8.5% had ever been screened; cost and lack of awareness were the main barriers.",
+    tldr: "In a survey of 996 people in Yemen, about half had heard of cancer screening but only 8.5% had ever been screened. Among named single reasons for not being screened, the commonest was believing it unnecessary, then cost.",
     summary: "Published as \"Public knowledge, attitudes, practices, and key influencing factors regarding cancer screening in Yemen\". A cross-sectional survey using a validated questionnaire distributed online through social media by convenience sampling, with logistic regression for factors associated with knowledge.",
     findings: [
       "52.1% reported awareness of cancer screening, but only 21.4% rated their knowledge as good.",
-      "Breast cancer screening was the most recognised; awareness of lung, colorectal, cervical and prostate screening was minimal.",
-      "8.5% of participants had undergone any form of cancer screening; financial constraints, lack of awareness and the perception that screening is unnecessary were the main barriers.",
+      "Asked which cancers can be screened for, 18.7% named only skin and 15.7% only breast, while 18.4% named all six listed types; few named only cervical, colorectal, prostate or lung screening.",
+      "8.5% of participants had undergone any form of cancer screening; of those never screened, 16.0% gave only the belief that it is unnecessary, 11.2% only cost and 8.5% only lack of awareness.",
     ],
     whatItMeans: "Where there is no organised screening programme, few people are screened, and cost is one of the reasons they give.",
-    caveats: ["An online convenience sample in which 42.0% of respondents worked in health care; the authors say it is likely more representative of younger, educated and urban people than of Yemen as a whole."],
+    caveats: ["An online convenience sample in which 42.0% of respondents worked in health care; the authors say it is likely more representative of younger, educated and urban people than of Yemen as a whole.", "Most respondents were under 30, so most were younger than the usual screening ages.", "Parts of the paper's text disagree with its tables: the 42.2% it credits to public education alone is the share choosing all four listed measures."],
     institutions: ["yemen-ministry-of-public-health"], cancers: ["breast-cancer"],
     links: [doi("10.1186/s13031-025-00709-6", "Confl Health 2025"), pubmed("41084062")] }),
 

@@ -104,15 +104,15 @@ const institutions: InstitutionInput[] = [
 const papers: PaperInput[] = [
   p({ id: "paper-ragomzingba-essential-medicines-chad-pamj-2025", name: "Availability, prices and affordability of essential medicines in Chad, 2023",
     journal: "Pan African Medical Journal", year: 2025, doi: PAMJ_DOI, pmid: "41064686", authors: "Ragomzingba FEZ, Haroun SH, Ngabéré C, et al.", paperType: "observational",
-    tldr: "A June to July 2023 survey using the WHO and Health Action International method found essential medicines in stock in 52.6% of public health facilities on average, with the lowest availability in Batha, Kanem, Lac and Hadjer Lamis.",
+    tldr: "A June to July 2023 survey using the WHO and Health Action International method found many essential medicines out of stock. Its text gives average availability in public health facilities as 52.6%, but its own table gives 44.6%.",
     summary: "Published as \"National availability, prices and affordability of essential medicines: a comprehensive analysis using WHO/HAI methodology in Chad\". A descriptive cross-sectional study of public, private and contracted (religious) outlets, carried out from 1 June to 31 July 2023 by WHO's Chad office with staff of the General Directorate of Pharmacy, Medicines and Laboratories. Availability was the share of surveyed outlets holding each medicine, and prices were expressed as median price ratios. The introduction describes the regulatory system: the Directorate acts as the national regulator, the authors rate its maturity at level 1 on a scale of 1 to 4, and the country has no medicines manufacturer. It was the first such survey in Chad since 2004.",
     findings: [
-      "Average availability across all public health institutions was 52.6%, from roughly 46% at health centres to 61.4% at provincial supply pharmacies.",
+      "Average availability across public hospitals and health centres is 52.6% in the text and 44.6% in Table 2. For basic health centres the text says about 46% and the table 38.8%. Provincial supply pharmacies stood at 61.4%.",
       "In the private sector availability was around 38% at wholesalers, 48% at pharmacies and 58.4% at pharmaceutical depots; the contracted sector was 48%.",
       "Batha, Kanem, Lac and Hadjer Lamis had the lowest availability, between 39 and 43%; the lowest-priced generics cost 9 times less than originator brands in the contracted sector, 4 times less in the public sector and 2 times less in the private sector.",
     ],
-    whatItMeans: "The survey covers essential medicines in general, not cancer medicines, but it shows the supply system cancer care in Chad depends on: about half of listed medicines in stock in public facilities, and generics far cheaper than brands.",
-    caveats: ["Convenience sampling of outlets.", "Not specific to cancer medicines; the abstract gives no figure for any cancer drug."],
+    whatItMeans: "The survey covers essential medicines in general, not cancer medicines, but it shows the supply system cancer care in Chad depends on: many of the surveyed medicines were not in stock, and generics were far cheaper than brands.",
+    caveats: ["Convenience sampling of outlets.", "Not specific to cancer medicines: the two tables listing the surveyed items name no anticancer medicine.", "The text and tables disagree on several figures, including public-sector availability, and the paper does not say how many outlets were surveyed in each province.", "The days' wages quoted for affordability cannot be reproduced from the paper's price table, so they are not repeated here."],
     institutions: ["dgpml-chad", "chad-ministry-of-public-health", "who"],
     links: [{ label: "Pan Afr Med J 2025", url: "https://www.panafrican-med-journal.com/content/article/51/72/full/" }, pubmed("41064686"), { label: "Full text (PDF, WHO Africa)", url: "https://afro.who.int/sites/default/files/2025-10/Article%20Dispo%26Prix%20Med_Chad%20PAMJ%202025.pdf" }] }),
 

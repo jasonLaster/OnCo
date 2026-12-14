@@ -146,6 +146,10 @@ shows whether it helped. A worker writing a pool reads `scripts/reasoning/pool-k
   at import (pool 188 lost a Modal batch to it). The number check reads number words ("eight", "Twenty-five") and
   leading-dot p-values (".029"), so a count printed as a word can still be typed.
 
+- A PMC author manuscript can print a sample size with a space after the comma ("n = 7, 180" in a figure legend), which
+  `check-results.ts` reads as two numbers. Take the count from a Methods sentence that prints it whole, as `context`
+  (pool 350, PMID 38504017).
+
 ## Run the gates on Modal
 
 For an assigned pool, use the commands in the pool brief. The coordinator runs the corpus evaluation

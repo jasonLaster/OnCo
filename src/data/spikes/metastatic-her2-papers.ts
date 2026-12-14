@@ -73,10 +73,15 @@ const papers = [
     pmid: "38568692", doi: "10.1001/jamanetworkopen.2024.4435", participants: 101,
     paperType: "observational", studyRole: "primary-report", drugs: [...triplet, "trastuzumab-deruxtecan"],
     tldr: "French researchers followed people who took tucatinib, trastuzumab and capecitabine after trastuzumab deruxtecan. Everyone received the same combination.",
-    summary: "This cohort study at 12 French centres measured outcomes from the start of the tucatinib combination. Of 101 people, 82 had progressed on trastuzumab deruxtecan and 18 had stopped it because of side effects. The triplet was the immediate next treatment for 86.",
-    findings: ["Median progression-free survival was 4.7 months (95% confidence interval 3.9 to 5.6)."],
+    summary: "Researchers at 12 French centres reviewed records for 101 people from the start of the tucatinib combination. Of these, 82 had progressed on trastuzumab deruxtecan and 18 had stopped it because of side effects. The table lists the remaining reason as unknown. The combination was the immediate next treatment for 86 people.",
+    findings: [
+      "Median progression-free survival was 4.7 months (95% confidence interval 3.9 to 5.6). Median overall survival was 13.4 months. The lower confidence limit was 11.1 months and the upper limit was not reached.",
+      "Tumours shrank or disappeared in 29 of the 89 people with response data. The other 12 had no response data available.",
+      "Of 16 people with active brain metastases, 15 had brain response data. Three of those 15 had a response in the brain.",
+      "With a median follow-up of 11.6 months, 76 people stopped the combination because the cancer progressed and 25 stopped because of side effects.",
+    ],
     whatItMeans: "The study describes what happened after the switch. It cannot tell us whether another treatment would have worked better.",
-    caveats: ["Treatment was chosen in routine care.", "The overall estimate includes people who stopped trastuzumab deruxtecan for different reasons."],
+    caveats: ["Treatment was chosen in routine care. The timing of assessments was not standardised.", "The text and table disagree on how many brain responses were complete. The discussion also gives different response percentages without specifying the denominator."],
   }),
 ];
 

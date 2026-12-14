@@ -72,15 +72,16 @@ const papers: PaperInput[] = [
 
   p({ id: P_TCM, name: "Use of traditional and complementary medicine by cancer patients at the Senkatana oncology clinic, Lesotho",
     journal: "BMC Complementary Medicine and Therapies", year: 2024, doi: "10.1186/s12906-024-04388-3", pmid: "38561693", authors: "Sooro MA, Thoahlane TS, Ramathebane MV, Mputsoe KA.", paperType: "observational", participants: 50,
-    tldr: "All 50 cancer patients interviewed at Lesotho's oncology clinic in 2023 said they used traditional or complementary medicine, nearly all of them alongside their hospital treatment and without telling their oncologist.",
+    tldr: "All 50 people interviewed at a cancer clinic in Lesotho said they used traditional or complementary medicine. Of those, 47 used it alongside conventional treatment and 48 said they had not told their care team.",
     summary: "Published as \"A preliminary, quantitative study on the use of traditional and complementary medicine by cancer patients seen at the Senkatana oncology clinic, Maseru, Lesotho\". A cross-sectional study in May and June 2023 using structured interviews, by the Department of Pharmacy of the National University of Lesotho with the Senkatana Oncology Clinic. Patients were aged 14 to 82; the commonest cancer among the men was prostate cancer and among the women cervical cancer.",
     findings: [
       "All 50 patients interviewed (24 women and 26 men) reported using traditional or complementary medicine.",
       "66% said they wanted to try everything that could help, and 94% used complementary medicine during the same period as conventional treatment.",
-      "Patients said they did not tell their oncologist, because they had been advised not to use other medicines besides those given at the clinic.",
+      "Some said they kept this use private because the clinic had advised them against taking other medicines. The paper does not say how many people answered the question about reasons for keeping it private.",
+      "Of the 50 people interviewed, 27 were satisfied with the remedies and 47 reported no adverse effects. The authors reported that neither age nor gender predicted satisfaction.",
     ],
-    whatItMeans: "In this small sample every patient was using other remedies alongside clinic treatment, and the clinic was not told. The authors note that when use is not disclosed, the effects of these medicines on patients cannot be ascertained.",
-    caveats: ["A preliminary study of 50 patients at one clinic.", "It records use, not whether any remedy helped or harmed."],
+    whatItMeans: "Most people interviewed used other remedies during cancer treatment. The interviews cannot establish whether those remedies were safe or helped treat cancer.",
+    caveats: ["The researchers interviewed 50 of a planned 80 people at one clinic. They chose people who were available to speak with them.", "The paper gives no numerical estimates for the analysis of age, gender and satisfaction."],
     institutions: ["senkatana-oncology-clinic"], related: [P_BARRIERS, "lesotho-medicines-regulatory-authority"],
     links: [doi("10.1186/s12906-024-04388-3", "BMC Complement Med Ther 2024"), pubmed("38561693")] }),
 

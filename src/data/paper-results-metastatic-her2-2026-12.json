@@ -951,18 +951,13 @@
   {
    "id": "mher2-post-tdxd-pfs",
    "cohort": "mher2-french",
+   "population": "French cohort with HER2-positive metastatic breast cancer given tucatinib, trastuzumab and capecitabine after trastuzumab deruxtecan",
    "endpoint": "Progression-free survival",
-   "population": "French cohort with HER2-positive metastatic breast cancer treated with the triplet after T-DXd exposure",
-   "groupBasis": "single-group",
-   "source": {
-    "section": "abstract",
-    "url": "https://europepmc.org/article/MED/38568692",
-    "text": "The median PFS was 4.7 (95% CI, 3.9-5.6) months; median TTNT, 5.2 (95% CI, 4.5-7.0) months; and median OS, 13.4 (95% CI, 11.1 to not reached [NR]) months."
-   },
-   "timeOrigin": "start-of-treatment",
    "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
    "kind": "median-time-to-event",
-   "unit": "months",
+   "estimator": "kaplan-meier",
    "groups": [
     {
      "group": "Tucatinib plus trastuzumab and capecitabine",
@@ -973,7 +968,24 @@
       "upper": 5.6
      }
     }
-   ]
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10993071/",
+    "location": "Table 2, All patients, Progression-free survival, median",
+    "text": "Whole population | 101 | 4.7 (3.9-5.6) | 33.1 (24.8-44.3) | 13.4 (11.1-NR) | 77.0 (69.0-86.0) | 5.2 (4.5-7.0)",
+    "tableHeader": "No. of patients | PFS | OS | TTNT,median (95% CI), mo"
+   },
+   "context": {
+    "location": "Results",
+    "text": "With a median follow-up of 11.6 (95% CI, 10.5-13.4) months, 76 patients (75.2%) stopped TTC due to disease progression and 25 (24.8%) due to toxic effects."
+   },
+   "unit": "months",
+   "followUp": {
+    "statistic": "median",
+    "value": 11.6,
+    "unit": "months"
+   }
   }
  ]
 }

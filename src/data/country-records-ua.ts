@@ -103,7 +103,7 @@ const papers: PaperInput[] = [
       "Patients with melanoma were more likely to be evacuated (odds ratio 2.56) and patients with head and neck cancer less likely (odds ratio 0.20).",
     ],
     whatItMeans: "Ukraine kept some cancer patients on treatment during the first year of the full-scale war by sending them to EU hospitals, but those who were sicker were much less likely to go.",
-    caveats: ["Only 339 of 639 applications had enough data to analyse.", "Retrospective analysis of one ministry database over one year."],
+    caveats: ["Only 339 of 639 applications had enough data to analyse.", "Retrospective analysis of one ministry database over one year.", "Of the 58 applicants counted as not evacuated, 21 were still waiting for a decision when the data were taken.", "The paper's flowchart shows that 33 patients who declined evacuation and 12 with a pending decision were set aside before the 339, so the 82.9% is not the share of everyone who applied.", "Survival and quality of life after evacuation were not followed up.", "The supplement tables with the full regression results could not be retrieved, so the comparison group behind each odds ratio is not stated here."],
     related: ["paper-kovalyov-hpv-self-sampling-zaporizhzhia-2026"],
     links: [doi("10.1200/go-24-00363", "JCO Glob Oncol 2024"), pubmed("39388657")] }),
 

@@ -161,15 +161,16 @@ const papers: PaperInput[] = [
   p({ id: "paper-than-non-state-actors-myanmar-2024", name: "Assessing the role of non-state actors in health service delivery and health system resilience in Myanmar",
     journal: "International Journal for Equity in Health", year: 2024, doi: "10.1186/s12939-024-02292-3", pmid: "39449065", authors: "Than K, Bertone MP, La T, Witter S", paperType: "observational",
     tldr: "A qualitative study of how non-governmental groups, ethnic health organisations and private providers have delivered health care in Myanmar from 2010 to 2022, and how the February 2021 coup halted their collaboration with the government.",
-    summary: "Published as \"Assessing the role of non-state actors in health service delivery and health system resilience in Myanmar\". The study combined a review of 22 documents, 14 central key informant interviews and two township case studies with 13 interviews and 4 focus groups; the data, mostly qualitative, were collected in 2022, and the authors analysed them with a health system resilience framework.",
+    summary: "Published as \"Assessing the role of non-state actors in health service delivery and health system resilience in Myanmar\". The study combined a review of 22 documents, 14 central key informant interviews and two township case studies with key informant interviews and 4 focus groups; the data, mostly qualitative, were collected in 2022, and the authors analysed them with a health system resilience framework.",
     findings: [
       "Because the public health system was weak and reached little, especially in border areas, non-state providers, including local and international non-governmental organisations, civil society groups, ethnic health organisations and the private sector, have historically played an important role in Myanmar's care.",
       "From 2010 to 2020 the government increasingly recognised them and began a convergence with ethnic health systems.",
       "The authors write that the military coup of February 2021 brought a halt to this progress: collaboration with the government was interrupted and parallel systems returned.",
       "Most service provision first stopped; providers then coped by focusing on basic services, using informal communication and keeping buffer stocks.",
+      "The authors describe ways of absorbing and adapting to the shock and say they identified no strategy that transformed how the system works.",
     ],
     whatItMeans: "Providers outside the state system have an important role in Myanmar's care, especially in border areas, and the study describes how they have adapted since 2021. It does not study cancer care.",
-    caveats: ["Mostly qualitative, with a small number of interviews collected in 2022."],
+    caveats: ["Mostly qualitative, with a small number of interviews collected in 2022.", "The abstract counts 13 township interviews, but the paper's table and methods count 12.", "No government representative was interviewed, because of the funder's policy of not engaging with the government."],
     related: ["paper-thu-hospital-access-conflict-myanmar-2026"],
     links: [doi("10.1186/s12939-024-02292-3", "Int J Equity Health 2024"), pubmed("39449065"), epmc("PMC11515364")] }),
 ];

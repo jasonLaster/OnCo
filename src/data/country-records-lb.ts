@@ -154,7 +154,7 @@ const papers: PaperInput[] = [
     summary: "Published as \"Impact of the economic crisis and drug shortage on Lebanese cancer patients' care\". A questionnaire given in February 2022 to patients in the outpatient oncology department of Hôtel-Dieu de France University Hospital, Beirut.",
     findings: [
       "Among 182 patients, 31.87% experienced treatment interruption, mainly because of acute drug shortages.",
-      "87.91% had third-party coverage. Among those with a recorded source of payment for medicines, 69.60% paid out of pocket.",
+      "87.91% had third-party coverage. The payment sources listed in the table add up to 125 responses. Of these, 87 (69.6%) were out of pocket.",
       "79.12% reported financial difficulties from health care spending, and 69.78% said care had become harder to get after 2020.",
       "Seven patients reported suicidal thoughts in the previous three months.",
     ],

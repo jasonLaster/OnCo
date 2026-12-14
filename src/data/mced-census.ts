@@ -297,7 +297,7 @@ export const mcedPapers: PaperInput[] = [
     journal: "eClinicalMedicine", year: 2023, doi: "10.1016/j.eclinm.2023.102041", pmid: "37387788", authors: "Luan Y, Zhong G, Li S, et al.", paperType: "observational", participants: 9382, changedPractice: false,
     findings: ["Specificity 92.9%, sensitivity 51.7%.", "Tissue of origin correct in 66.8% of true positives."],
     whatItMeans: "Cheap and runs on hospital analysers, but at about 93% specificity a screening programme would generate many false alarms for each cancer found.",
-    caveats: ["Retrospective case-control analysis of routine testing data.", "Authors include SeekIn staff."],
+    caveats: ["Retrospective case-control analysis of routine testing data.", "Authors include SeekIn staff.", "All 159 lymphoma cases were in the group used to train the model, so the lymphoma figure has no separate check.", "Stage is reported for 1,559 of the 1,959 people with cancer."],
     links: [DOI("eClinicalMedicine 2023", "10.1016/j.eclinm.2023.102041"), PUBMED("37387788")],
     drugs: ["oncoseek"], companies: ["seekin"], technologies: ["mced", "proteomics"] }),
 

@@ -1332,7 +1332,8 @@ export const papersSubtypesWave: PaperInput[] = [
     authors: "Ang KK, Harris J, Wheeler R, et al.", paperType: "observational", participants: 323, changedPractice: true,
     findings: ["Three-year overall survival 82.4 percent HPV-positive vs 57.1 percent HPV-negative.", "Smoking of more than 10 pack-years shifted HPV-positive patients into intermediate risk."],
     whatItMeans: "HPV-positive oropharyngeal cancer is now staged and studied separately, and this risk model underlies de-escalation trials and the eighth-edition staging system.",
-    caveats: ["Retrospective analysis of a single trial population treated with chemoradiation."],
+    trials: ["rtog-0129"], studyRole: "biomarker-substudy",
+    caveats: ["Retrospective analysis of a single trial population treated with chemoradiation.", "The tumour virus analysis was added after the trial was designed, in the oropharyngeal cancers with tissue available.", "The text says performance status predicted overall survival, but the adjusted survival table does not list it for that outcome.", "The supplementary appendix could not be retrieved, so its comparisons are not included."],
     links: [{ label: "N Engl J Med 2010", url: "https://doi.org/10.1056/NEJMoa0912217" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/20530316/" }],
     cancers: ["hpv-positive-oropharyngeal-cancer", "oropharyngeal-cancer", "hpv-negative-head-and-neck-cancer"], journals: ["nejm"] }),
 
@@ -2894,13 +2895,13 @@ export const papersSubtypesWave: PaperInput[] = [
     cancers: ["pecoma"], drugs: ["sirolimus-albumin-bound"], trials: ["ampect"], journals: ["jco"], people: ["andrew-wagner"] }),
 
   p({ id: "paper-wagner-sirolimus-pecoma-jco-2010", name: "Clinical activity of mTOR inhibition with sirolimus in malignant perivascular epithelioid cell tumours",
-    tldr: "This report of three patients with malignant PEComa responding to oral sirolimus was the first evidence that these tumours, which share TSC1/TSC2 loss with tuberous sclerosis, depend on the mTOR pathway.",
+    tldr: "Three patients with malignant PEComa had tumour shrinkage on oral sirolimus, a drug that blocks the mTOR growth pathway. Responses did not last in two of them, and a report this small cannot show how often the drug works.",
     summary: "Case series of three patients with metastatic malignant PEComa treated with sirolimus, all showing radiological responses, with molecular analysis of tumour tissue demonstrating loss of TSC2 and activation of mTORC1 signalling.",
     journal: "Journal of Clinical Oncology", year: 2010, doi: "10.1200/JCO.2009.25.2981", pmid: "20048174",
     authors: "Wagner AJ, Malinowska-Kolodziej I, Morgan JA, et al.", paperType: "observational", participants: 3, changedPractice: true,
     findings: ["Radiological responses in all three patients treated with sirolimus.", "TSC2 loss and mTORC1 activation in tumour tissue."],
     whatItMeans: "mTOR inhibition became the therapeutic strategy for PEComa, culminating in the AMPECT trial and approval of nab-sirolimus.",
-    caveats: ["Three patients; hypothesis-generating."],
+    caveats: ["Three patients treated off label, with no comparison group; hypothesis-generating.", "Scans were done when the treating doctors chose, and the report does not state standard response criteria.", "Reported side effects included fatigue and diarrhoea. Lung collapse on both sides occurred in one patient after sorafenib was added."],
     links: [{ label: "J Clin Oncol 2010", url: "https://doi.org/10.1200/JCO.2009.25.2981" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/20048174/" }],
     cancers: ["pecoma"], journals: ["jco"], people: ["andrew-wagner"] }),
 

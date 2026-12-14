@@ -130,3 +130,4 @@ import { pool299 } from "./ingestion-backfill-pool299-dipg-pmbcl-2026-12"; inges
 import { pool300 } from "./ingestion-backfill-pool300-bankruptcy-rabat-2026-12"; ingestionPools.push(pool300);
 import { pool301 } from "./ingestion-backfill-pool301-gambia-dipg-2026-12"; ingestionPools.push(pool301);
 import { pool302 } from "./ingestion-backfill-pool302-togo-malawi-2026-12"; ingestionPools.push(pool302);
+import { pool303 } from "./ingestion-backfill-pool303-ang-pecoma-2026-12"; ingestionPools.push(pool303);

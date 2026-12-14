@@ -1,0 +1,78 @@
+{
+ "paper-dalla-torre-nat-methods": {
+  "pmid": "39609566",
+  "sourceTexts": [
+   "The highest performance obtained for the ClinVar variants (AUC 0.80 for the Multispecies 2.5B model), suggests that, at least for highly pathogenic variants, zero-shot scores might be readily applicable.",
+   "Moreover, when compared to zero-shot scores, the dot-product yielded AUC values of 0.73 and 0.71 for eQTLs and meQTLs, respectively, slightly surpassing or matching those obtained by the fine-tuned models.",
+   "Regarding the prediction of whether each position in a pre-mRNA transcript is a splice donor, splice acceptor or neither, we adapted the NT model to deliver nucleotide-level splice site predictions and achieved a top-k accuracy of 95% and a precision-recall AUC of 0.98 (Fig. 2d).",
+   "Compared to the NT 6-kb models, our NT-v2 500M 12-kb model improved performance by 1% to a top-k accuracy of 96% and a precision-recall AUC of 0.98 (Fig. 5e).",
+   "Using this criterion, NT models matched the baseline BPNet models in 5 tasks and exceeded them in 8 out of the 18 tasks through probing alone (Supplementary Fig. 1 and Supplementary Table 6) and significantly outperformed probing from raw tokens.",
+   "Compared to our probing strategy, our fine-tuned models either matched (n = 6) or surpassed (n = 12) out of the 18 baseline models (Fig. 2a,b and Supplementary Tables 7 and 9).",
+   "Notably, despite HyenaDNA being pre-trained on the human reference genome, our Multispecies 2.5B model matched (n = 7) or outperformed (n = 11) it in all 18 tasks, highlighting the advantage of pre-training on a diverse set of genome sequences."
+  ],
+  "replace": {
+   "asOf": "2026-12-13",
+   "paperType": "computational",
+   "tags": [],
+   "tldr": "Researchers built computer models that read DNA sequence and tested them on prediction tasks. The models did well on several tasks. The study did not test them in patient care.",
+   "summary": "The authors trained a family of models, called Nucleotide Transformer, on DNA from people and from other species. They then tested the models on 18 prediction tasks, such as finding where genes are switched on and where RNA is cut and joined. After further training on each task, the models matched a standard comparison model on 6 tasks and did better on 12.\n\nThe authors also asked whether the models could pick out DNA changes that matter. Using a score the models were never trained for, the best model separated changes listed as likely to cause disease from common changes fairly well. These changes were not limited to cancer.",
+   "findings": [
+    "After further training on each task, the models did better than the standard comparison model on 12 of 18 tasks and matched it on 6.",
+    "When the models were left unchanged and only a simple add-on was trained, they did better than the standard comparison model on 8 of 18 tasks and matched it on 5.",
+    "The largest model trained on many species did better than another DNA model, HyenaDNA, on 11 of 18 tasks and matched it on 7."
+   ],
+   "whatItMeans": "This is a research tool for reading DNA. A score from it is not a test result that a patient or doctor should act on.",
+   "caveats": [
+    "The tests of harmful DNA changes used equal numbers of harmful and common changes. Real patient samples are not split that way, so the same accuracy should not be expected there.",
+    "The best result reported for the disease changes was picked from several models and scores tested on the same data, and no range of uncertainty is given.",
+    "The text reports a squared correlation with negative values, which cannot be right as printed, so that figure is not recorded here.",
+    "Numbers shown only in figures and in the supplementary files were not read."
+   ]
+  }
+ },
+ "paper-xiang-nature": {
+  "pmid": "39779851",
+  "sourceTexts": [
+   "Compared with existing vision-language foundation models, MUSK achieved the highest AUC of 0.833 (95% CI: 0.8180.847) for predicting 5-year relapse, significantly outperforming PLIP, Quilt1M, BiomedCLIP, and CONCH (Extended Data Fig. 4a, b).",
+   "On average, MUSK achieved a c-index of 0.746, significantly above the c-index of 0.645 (P<0.0001) for overall stage, and 0.667 (P<0.0001), 0.672 (P<0.0001), 0.668 (P<0.0001), and 0.684 (P<0.0001) for multimodal foundation models PLIP15, Quilt1M46, BiomedCLIP47, and CONCH16, and 0.649 (P<0.0001), 0.684 (P<0.0001), and 0.672 (P<0.0001) for pathology foundation models UNI11, GigaPath10, and Virchow12, respectively (two-sided Mann-Whitney U test, Figure 4a, Extended Data Fig. 3, Supplementary Fig. 7, and Supplementary Table 7).",
+   "These models showed reasonable performance with an average c-index of 0.654 (P<0.0001) and 0.673 (P<0.0001).",
+   "The best prediction was achieved for renal cell carcinoma, with a c-index of 0.887 (95% CI: 0.854–0.920).",
+   "Strikingly, the model achieved a hazard ratio of greater than 30 in renal cell carcinoma, with a 10-year survival rate of 95.3% vs. 48.3% in the low and high-risk groups.",
+   "For predicting response, MUSK achieved an AUC of 0.768 (95% CI: 0.724–0.812), significantly higher than existing biomarkers such as tumor PD-L1 expression with an AUC of 0.606 (95% CI: 0.492–0.699, P<0.0001).",
+   "Similarly, for predicting PFS, MUSK demonstrated a significant improvement over existing biomarkers, with a c-index of 0.705 (95% CI: 0.677–0.732) compared to 0.574 (95% 0.447–0.691, P<0.0001) for tumor PD-L1 expression (Supplementary Fig. 10a).",
+   "In the entire cohort, MUSK separated patients into two risk groups with a hazard ratio (HR) of 2.54 (1.66–3.90), P<0.0001.",
+   "The median progression-free survival was 4.3 and 13.4 months for the high- and low-risk groups, respectively.",
+   "The results are particularly striking for patients with PD-L1 negative (TPS = 0) tumors, with an HR of 7.38 (2.15–25.38), P=0.0002.",
+   "Our results indicate that MUSK is the most significant predictor of progression-free survival with P=0.0012 (Supplementary Fig. 9).",
+   "In this cohort, MSI-H status had a modest accuracy for predicting immunotherapy response with an AUC of 0.616 (95% CI: 0.550–0.682, P<0.0001).",
+   "In comparison, MUSK achieved a much higher AUC of 0.762 (95% CI: 0.718–0.805), which significantly outperformed other multimodal foundation models such as PLIP, Quilt1M, BiomedCLIP, and CONCH, with AUCs between 0.652 and 0.693 (Extended Data Fig. 5a).",
+   "While PD-L1 expression did not significantly stratify patients for progression-free survival (Supplementary Fig. 10b), MUSK separated patients into two risk groups with a hazard ratio of 3.49 (2.02–6.01), P<0.0001.",
+   "The median PFS was 3.6 and 14.1 months for the high- and low-risk groups, respectively.",
+   "Finally, we performed multivariate Cox regression analyses and our results show that MUSK is the only significant predictor of progression-free survival (P=0.0013) besides MSI status (Extended Data Fig. 5d).",
+   "For instance, our model achieved an AUC of 0.826 (95% CI: 0.813–0.839) for predicting HER2 status, which is a significant improvement over leading comparison methods: GigaPath (0.786, 95% CI: 0.756–0.817) and CONCH (0.771, 95% CI: 0.745–0.796), P=0.008.",
+   "The MUSK model achieved a substantially higher specificity than other foundation models, with an improvement of about 12% (P=0.0079).",
+   "c. At 90% sensitivity for relapse prediction, MUSK substantially improved the specificity by about 15% over other foundation models.",
+   "it is worth noting that they are obtained based on relatively small cohorts of about 220 patients from one academic medical center."
+  ],
+  "replace": {
+   "asOf": "2026-12-13",
+   "paperType": "computational",
+   "tags": [],
+   "tldr": "A computer model read tissue slides and written reports to estimate how patients with cancer would fare. It was tested only on records collected in the past. It has not been shown to improve care.",
+   "summary": "The authors built a model called MUSK and trained it on pathology images and text. They tested it on several tasks, including predicting whether melanoma would come back, how long people with 16 types of cancer would live without dying of that cancer, and who would respond to immunotherapy.\n\nThe immunotherapy tests used records from one medical centre: 118 people with advanced non-small cell lung cancer and 101 with advanced cancer of the stomach or food pipe. People the model placed in the higher risk half had their cancer grow sooner than those in the lower risk half. The study did not test whether using the model to choose treatment helps anyone.",
+   "findings": [
+    "Across 16 cancer types, the model ranked patients by survival better on average than cancer stage did.",
+    "In the lung cancer group, the middle time before the cancer grew or the person died was 4.3 months for the higher risk half and 13.4 months for the lower risk half.",
+    "In the stomach and food pipe cancer group, the same times were 3.6 months and 14.1 months."
+   ],
+   "whatItMeans": "The model is a research tool. It should not be used to decide whether someone gets immunotherapy.",
+   "caveats": [
+    "The immunotherapy results come from 219 people at one centre, looked back on after treatment, with no separate outside group to check them. The authors say larger studies and trials are needed.",
+    "The risk groups were split at the middle score. Group sizes, numbers of events and missing test results are not given in the text that could be read.",
+    "The text gives a gain of about 12% in ruling out melanoma return, while a figure caption gives about 15%.",
+    "Some patient subgroups, such as those defined by gene changes or treatment type, are said to be separated by the model but no numbers for them are in the text.",
+    "The supplementary file could not be retrieved, so its tables were not read. The text read is the author manuscript."
+   ]
+  }
+ }
+}

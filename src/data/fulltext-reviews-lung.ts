@@ -8,6 +8,7 @@ import pool278Reviews from "./fulltext-reviews-pool278-2026-12.json";
 import pool285Reviews from "./fulltext-reviews-pool285-2026-12.json";
 import pool293Reviews from "./fulltext-reviews-pool293-2026-12.json";
 import pool295Reviews from "./fulltext-reviews-pool295-2026-12.json";
+import pool324Reviews from "./fulltext-reviews-pool324-2026-12.json";
 
 /**
  * Twenty-five lung cancer publications read in full (December 2026), all already held as records, and the trials
@@ -30,7 +31,7 @@ export type FulltextReview = {
 export const lungReviews = reviews as unknown as { papers: Record<string, FulltextReview>; trials: Record<string, FulltextReview> };
 const REVIEWED_ON = "2026-12-10";
 
-const byId = new Map<string, FulltextReview>([...Object.entries(lungReviews.papers), ...Object.entries(lungReviews.trials), ...Object.entries(pool207Reviews), ...Object.entries(pool244Reviews), ...Object.entries(pool268Reviews), ...Object.entries(pool278Reviews), ...Object.entries(pool285Reviews), ...Object.entries(pool293Reviews), ...Object.entries(cohortReviews), ...Object.entries(pool295Reviews)]);
+const byId = new Map<string, FulltextReview>([...Object.entries(lungReviews.papers), ...Object.entries(lungReviews.trials), ...Object.entries(pool207Reviews), ...Object.entries(pool244Reviews), ...Object.entries(pool268Reviews), ...Object.entries(pool278Reviews), ...Object.entries(pool285Reviews), ...Object.entries(pool293Reviews), ...Object.entries(cohortReviews), ...Object.entries(pool295Reviews), ...Object.entries(pool324Reviews)]);
 const applied = new Set<string>();
 
 export function applyFulltextReview(e: EntityInput): EntityInput {

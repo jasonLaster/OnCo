@@ -135,16 +135,25 @@ const institutions: InstitutionInput[] = [
 const papers: PaperInput[] = [
   p({ id: "paper-m-amen-kurdistan-cancer-incidence-apjcp-2022", name: "Cancer incidence in Erbil and Duhok, Kurdistan Region of Iraq, 2013 to 2019",
     journal: "Asian Pacific Journal of Cancer Prevention", year: 2022, doi: "10.31557/APJCP.2022.23.2.601", pmid: "35225473", authors: "M-Amen K, Abdullah OS, Amin AMS, et al.", paperType: "observational",
-    tldr: "Seven years of population-based cancer registration in two Kurdistan Region governorates show the incidence of cancer more than doubling between 2013 and 2019, with lung cancer and breast cancer the most common.",
-    summary: "Published as \"Cancer Incidence in the Kurdistan Region of Iraq: Results of a Seven-Year Cancer Registration in Erbil and Duhok Governorates\". The authors analysed population-based cancer registry data for 2013 to 2019 retrieved from the Medical Statistics Department of the Ministry of Health of the Kurdistan Regional Government, and projected case numbers for the following decade with LSTM and bidirectional LSTM models.",
-    findings: [
-      "Incidence rose between 2013 and 2019 from 73 to 174 per 100,000 people in Erbil and from 36 to 85 in Duhok, by the paper's table 1; in 2019 the rates were 192 in women and 157 in men in Erbil, and 93 and 77 in Duhok.",
-      "More cancers were recorded in women than in men in both governorates.",
-      "Lung cancer and female breast cancer were the most common cancers diagnosed from 2013.",
-      "The models projected Erbil's cases rising from 3,457 to about 4,450 to 4,550, and Duhok's from 1,365 to about 2,630 to 2,740 by 2028.",
+    tldr: "The rate of newly registered cancers more than doubled in both Erbil and Duhok from 2013 to 2019. Breast cancer led among women and lung cancer among men over the seven years.",
+    summary: "Researchers reviewed cancer registrations from the Ministry of Health of the Kurdistan Regional Government. Between 2013 and 2019 the registries recorded 15,739 cases in Erbil and 7,330 in Duhok. The researchers examined rates by year, sex, age, cancer type and area of residence. They also used two models to project case counts for 2028.",
+    cohorts: [
+      { name: "Erbil cancer registrations", role: "study-cohort", n: 15739, period: "2013 to 2019", description: "The annual counts by sex disagree with the published totals by sex." },
+      { name: "Duhok cancer registrations", role: "study-cohort", n: 7330, period: "2013 to 2019", subgroups: [{ label: "Female", n: 3798 }, { label: "Male", n: 3532 }] },
     ],
-    whatItMeans: "It is the published account of cancer registration in the Kurdistan Region, which keeps its own health statistics, and it shows registered cancer rising fast there; the authors give the arrival of displaced people in Erbil in 2014 as a plausible explanation for the sharp rise between 2013 and 2014.",
-    caveats: ["Two of the region's three governorates; Sulaymaniyah is not included.", "The abstract gives 73 to 174 and 36 to 85 per 100,000 as the rates for women and men; the paper's table 1 and results text show they are the both-sexes rates for Erbil and Duhok.", "The abstract does not state whether the rates are crude or age-standardised; read the full text before comparing them with other figures.", "Projections are model outputs, not counts."],
+    findings: [
+      "Between 2013 and 2019, registered cases per 100,000 people rose from 73 to 174 in Erbil and from 36 to 85 in Duhok. In 2019 the rates were 192 in women and 157 in men in Erbil, and 93 and 77 in Duhok.",
+      "Both registries recorded more cancers in women than in men over the full period.",
+      "At first detection the grade was unknown for 38.75% of registrations in Erbil and 83.56% in Duhok.",
+      "The models projected 4,547 or 4,449 cases in Erbil and 2,633 or 2,737 in Duhok for 2028. These forecasts differ from the paper's general claim that cases would more than double.",
+    ],
+    whatItMeans: "These figures describe the cancers the registries recorded. The authors suggest that people moving to Erbil after displacement in 2014 may explain some of the early rise. The study cannot establish the cause.",
+    caveats: [
+      "The study covered two governorates and excluded Sulaymaniyah. The authors give rates per 100,000 people but do not specify the standard population for age adjustment.",
+      "The abstract labels the two sets of rates by sex. Table 1 and the results identify them as the combined rates for Erbil and Duhok.",
+      "In Erbil the annual counts by sex do not add up to the published totals by sex. The age groups below 20 also disagree with the reported share under 20 in both governorates.",
+      "Table 5 and the text disagree about the leading cancer in Erbil at age 90 and above. The high proportion of unknown grades limits comparisons of grade at detection.",
+    ],
     institutions: ["iraqi-cancer-board", "rizgary-oncology-center"], cancers: ["breast-cancer", "lung-cancer"],
     links: [doi("10.31557/APJCP.2022.23.2.601", "Asian Pac J Cancer Prev 2022"), pubmed("35225473")] }),
 

@@ -239,7 +239,7 @@ const papers: PaperInput[] = [
       "Five-year survival was 17.5% in adults and 29.7% in children.",
     ],
     whatItMeans: "Access to a host country's health system was not enough to give Syrian refugees with cancer good outcomes; the authors call for refugee cancer care to be planned within national cancer programmes.",
-    caveats: ["Hospital-based; refugees who were never treated are not counted.", "Follow-up was limited for children."],
+    caveats: ["Hospital-based; refugees who were never treated are not counted.", "Follow-up was limited for children.", "The paper prints two different five-year survival figures for women, one in the text and a lower one in a supplement table.", "Its survival figures for children by period of diagnosis do not agree with each other, so they are not repeated here."],
     institutions: ["hacettepe-cancer-institute"], cancers: ["breast-cancer", "childhood-cancers"],
     links: [doi("10.1001/jamanetworkopen.2023.12903", "JAMA Netw Open 2023"), pubmed("37219908")] }),
 

@@ -4,7 +4,7 @@ import type { EntityInput, PaperInput } from "@/lib/schema";
  * Botswana: the papers behind /countries/bw/ (wave 15) that the corpus did not hold. The institutions the page relies
  * on already exist (src/data/institutions/countries-2026-11-east-southern-africa.ts) and are linked, not repeated.
  * Each DOI was resolved through Europe PMC on 16 November 2026 against the indexed abstract.
- * Ramogola-Masire was reviewed against the full text on 13 December 2026.
+ * Ramogola-Masire and Martei were reviewed against the full text on 13 December 2026.
  *
  * Inbound links: the six papers list each other in `related`. No existing record links to them yet; the Botswana
  * registry and ministry records could carry them in `keyPapers`.
@@ -120,18 +120,24 @@ const papers: PaperInput[] = [
     institutions: ["botswana-ministry-of-health", "gaborone-private-hospital"], related: [MARTEI, RAMOGOLA, "global-oncology-access"],
     links: [doi("10.1200/go.24.00196", "JCO Global Oncology 2024"), pubmed("39348622")] }),
 
-  p({ id: MARTEI, name: "Availability of essential cancer medicines in Botswana's public sector, 2015",
+  p({ id: MARTEI, asOf: "2026-12-13", name: "Availability of essential cancer medicines in Botswana's public sector, 2015",
     journal: "Journal of Global Oncology", year: 2018, doi: "10.1200/jgo.17.00063", pmid: "30241225", authors: "Martei YM, Chiyapo S, Grover S, et al.", paperType: "observational",
-    tldr: "Botswana's 2015 national list of essential cancer medicines matched four fifths of the World Health Organization's list. Even so, at least 40% of the essential cancer drugs were out of stock for a median of 30 days during that year.",
-    summary: "Published as \"Availability of WHO Essential Medicines for Cancer Treatment in Botswana\". The authors analysed the weekly stock catalogue that the government's Central Medical Store sends to pharmacy departments in government hospitals, compared prices with an international price guide, and interviewed key informants about the national essential medicines list and the public supply chain.",
+    tldr: "Botswana listed four fifths of the cancer medicines recommended by the World Health Organization in 2015. The central store ran out of at least 13 of the 33 drugs studied that year.",
+    summary: "Researchers compared Botswana's national list of essential cancer medicines with the World Health Organization's list. They checked weekly stock records from the central public store throughout 2015, compared government purchase prices with international prices and interviewed people involved in the supply chain. They excluded medicines for palliative and supportive care.",
+    cohorts: [
+      { name: "Cancer drugs in the stock review", role: "study-cohort", n: 33, period: "January to December 2015" },
+      { name: "Drugs with Botswana purchase prices", from: "Cancer drugs in the stock review", role: "study-cohort", n: 18,
+        subgroups: [{ label: "Ran out of stock", n: 7 }, { label: "Stayed in stock", n: 11 }] },
+    ],
     findings: [
       "The 2015 national essential medicines list for cancer had 80.5% alignment with WHO's list.",
-      "At least 40% of essential cancer drugs were out of stock for a median of 30 days in 2015.",
-      "Stock-outs affected chemotherapy in first-line regimens for cervical, breast and colorectal cancer and were not associated with the price of the drug.",
-      "The median price ratio was above 1 for 61% of the listed drugs, which the authors read as inefficient procurement.",
+      "For the 13 drugs with recorded shortages, the median time out of stock was 30 days. It was 29 days when the researchers excluded drugs that required a special order.",
+      "Shortages affected drugs used to treat cervical, breast, prostate and colorectal cancer. More drugs were out of stock towards the end of the year.",
+      "The researchers found no statistically significant link between estimated treatment cost and whether a drug ran out or how long a shortage lasted.",
+      "Among the 18 medicines with a recorded local price, 61% cost more than the international median for that medicine.",
     ],
     whatItMeans: "Having a medicine on the national list did not guarantee it was on the shelf. The authors propose using cancer registry data and treatment guidelines to forecast how much chemotherapy is needed.",
-    caveats: ["Data are for 2015 and the public sector only.", "The study measured stock at the central store, not what individual patients received."],
+    caveats: ["Central store records cannot show whether a patient missed a dose.", "The small number of drugs with prices could have obscured a link between costs and shortages.", "A pattern seen in one year may not hold in other years."],
     institutions: ["botswana-ministry-of-health", "botswana-national-cancer-registry"], related: [SWART, MATHOMA, "global-oncology-access"],
     links: [doi("10.1200/jgo.17.00063", "Journal of Global Oncology 2018"), pubmed("30241225")] }),
 ];

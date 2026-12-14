@@ -117,3 +117,4 @@ import { pool286 } from "./ingestion-backfill-pool286-screening-biomarkers-2026-
 import { pool287 } from "./ingestion-backfill-pool287-lithuania-dmg-2026-12"; ingestionPools.push(pool287);
 import { pool288 } from "./ingestion-backfill-pool288-santiago-posh-2026-12"; ingestionPools.push(pool288);
 import { pool289 } from "./ingestion-backfill-pool289-genitourinary-2026-12"; ingestionPools.push(pool289);
+import { pool291 } from "./ingestion-backfill-pool291-tosca-botswana-2026-12"; ingestionPools.push(pool291);

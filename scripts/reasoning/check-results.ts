@@ -4,15 +4,25 @@
  * time origin.
  *
  *   npx tsx scripts/reasoning/check-results.ts <file.json> [...]   files shaped { "<pmid>": PaperResult[] }
+ *   npx tsx scripts/reasoning/check-results.ts                     all result batches in src/data
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { PaperResultSchema, unsourcedNumbers } from "../../src/lib/paper-result";
 
 const TIMED = new Set(["landmark-rate", "median-time-to-event", "restricted-mean-time"]);
 let problems = 0;
 let checked = 0;
 const ids = new Map<string, string>();
-for (const file of process.argv.slice(2)) {
+const files = process.argv.slice(2);
+if (!files.length) {
+  const dir = fileURLToPath(new URL("../../src/data/", import.meta.url));
+  for (const name of readdirSync(dir).sort()) {
+    if (/paper-results.*\.json$/.test(name)) files.push(join(dir, name));
+  }
+}
+for (const file of files) {
   const batch = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown[]>;
   for (const [pmid, results] of Object.entries(batch)) {
     if (!/^\d+$/.test(pmid)) { console.log(`${file} ${pmid}: key is not a PubMed id`); problems++; }
@@ -39,5 +49,7 @@ for (const file of process.argv.slice(2)) {
     });
   }
 }
+if (!checked && !problems) throw new Error("No publication results to check");
+if (process.argv.length === 2) console.log(`Raw JSON audit: ${files.length} files, ${checked} schema-valid results`);
 console.log(problems ? `${problems} problem(s)` : `ok: ${checked} results`);
 process.exit(problems ? 1 : 0);

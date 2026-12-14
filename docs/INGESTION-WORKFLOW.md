@@ -249,6 +249,12 @@ span is a lead, never a verified quote); `check-results.ts` clean (with no argum
 fails on known gaps as well as on regressions. Then run the audit on the paper again and keep its before and after
 in the pull request.
 
+With no filenames, `check-results.ts` audits every raw `*paper-results*.json` file in `src/data` and checks IDs
+across files. It exits nonzero for an empty audit. Record both the file count and schema-valid row count.
+Raw-file findings include missing fields and repeated IDs that the corpus assembler may resolve when loading
+older batches. Check the assembled graph separately before attributing these findings to published records.
+Run the same command with the changed filenames to isolate the batch. Preserve both outcomes.
+
 ### Before you commit
 
 - No orphan paper. A new paper record needs an inbound link, usually the trial's or the cancer's `keyPapers`;

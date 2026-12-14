@@ -1,0 +1,2779 @@
+{
+ "37933467": [
+  {
+   "id": "p345-ca-age-child",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports involving people under 18",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 34.4
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 36.9
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 28.2
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Age, <18",
+    "text": "<18 | 34.4 (0.5) | 36.9 (0.5) | 28.2 (0.5) | <.001",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-age-adult",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports involving adults",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 65.6
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 63.2
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 71.8
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Age, ≥18",
+    "text": "≥18 | 65.6 (0.5) | 63.2 (0.5) | 71.8 (0.5) | <.001",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-female",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports involving females",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 57.1
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 56.3
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 58.9
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Sex, Female",
+    "text": "Female | 57.1 (0.5) | 56.3 (0.5) | 58.9 (0.5) | <.001",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-male",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports involving males",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 42.9
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 43.7
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 41.1
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Sex, Male",
+    "text": "Male | 42.9 (0.5) | 43.7 (0.5) | 41.1 (0.5) | <.001",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-bleach",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports involving bleach",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 62.2
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 63.0
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 60.0
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Exposure, Bleach",
+    "text": "Bleach | 62.2 (0.5) | 63.0 (0.5) | 60.0 (0.5) | <.001",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-peroxide",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports involving peroxide",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 21.7
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 21.8
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 21.2
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.07,
+    "relation": "equal",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Exposure, Peroxide",
+    "text": "Peroxide | 21.7 (0.4) | 21.8 (0.4) | 21.2 (0.4) | .07",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-disinfectant",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports involving disinfectant",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 12.6
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 11.7
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 14.9
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Exposure, Disinfectant",
+    "text": "Disinfectant | 12.6 (0.3) | 11.7 (0.3) | 14.9 (0.4) | <.001",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-antimalarial",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports involving antimalarials",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 1.3
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 1.3
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 1.2
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.64,
+    "relation": "equal",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Exposure, Antimalarial",
+    "text": "Antimalarial | 1.3 (0.1) | 1.3 (0.1) | 1.2 (0.1) | .64",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-ivermectin",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports involving ivermectin",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 2.3
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 2.2
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 2.7
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Exposure, Ivermectin",
+    "text": "Ivermectin | 2.3 (0.2) | 2.2 (0.2) | 2.7 (0.2) | <.001",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-unintentional",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports that were unintentional",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 89.1
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 89.1
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 89.3
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.49,
+    "relation": "equal",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Primary reason for exposure, Unintentional",
+    "text": "Unintentional | 89.1 (0.3) | 89.1 (0.3) | 89.3 (0.3) | .49",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-intentional",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports that were intentional",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 6.2
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 6.6
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 5.4
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Primary reason for exposure, Intentional",
+    "text": "Intentional | 6.2 (0.2) | 6.6 (0.3) | 5.4 (0.2) | <.001",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-inhalation",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports by inhalation",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 19.7
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 17.8
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 24.5
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Route of exposure, Inhalation",
+    "text": "Inhalation | 19.7 (0.4) | 17.8 (0.4) | 24.5 (0.4) | <.001",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-ingestion",
+   "cohort": "p345-ca-reports",
+   "kind": "reported-percentage",
+   "endpoint": "Share of exposure reports by ingestion",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At the time of the report to the poison control system",
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "percent": 59.8
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "percent": 62.0
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "percent": 54.2
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Route of exposure, Ingestion",
+    "text": "Ingestion | 59.8 (0.5) | 62.0 (0.5) | 54.2 (0.5) | <.001",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   }
+  },
+  {
+   "id": "p345-ca-age-mean",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Age of the person exposed",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "measure": "Age",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "summary": {
+      "statistic": "mean",
+      "value": 27.9,
+      "spread": {
+       "type": "sd",
+       "value": 23.6
+      }
+     }
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "summary": {
+      "statistic": "mean",
+      "value": 27.2,
+      "spread": {
+       "type": "sd",
+       "value": 23.6
+      }
+     }
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "summary": {
+      "statistic": "mean",
+      "value": 30.0,
+      "spread": {
+       "type": "sd",
+       "value": 23.3
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Continuous variable, Age, y",
+    "text": "Age, y | 27.9 (23.6) | 27.2 (23.6) | 30.0 (23.3) | <.001",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic.",
+   "measureUnit": "years"
+  },
+  {
+   "id": "p345-ca-substances",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Number of substances in each exposure",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "measure": "Substances per exposure",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.2,
+      "spread": {
+       "type": "sd",
+       "value": 0.5
+      }
+     }
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.2,
+      "spread": {
+       "type": "sd",
+       "value": 0.5
+      }
+     }
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.2,
+      "spread": {
+       "type": "sd",
+       "value": 0.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, Continuous variable, No. of substances in exposure",
+    "text": "No. of substances in exposure | 1.2 (0.5) | 1.2 (0.5) | 1.2 (0.6) | <.001",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "t test of the period before the pandemic against the period during it"
+   },
+   "missingData": "Cases with missing data were kept and the missing values left out of the analysis. The paper does not give the number missing for each characteristic."
+  },
+  {
+   "id": "p345-ca-monthly",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Exposure reports per month",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "measured-characteristic",
+   "measure": "Mean number of exposure reports per month",
+   "groups": [
+    {
+     "group": "2015 to 2021",
+     "summary": {
+      "statistic": "mean",
+      "value": 719.9
+     }
+    },
+    {
+     "group": "January 2015 to February 2020",
+     "summary": {
+      "statistic": "mean",
+      "value": 697.7
+     }
+    },
+    {
+     "group": "March 2020 to December 2021",
+     "summary": {
+      "statistic": "mean",
+      "value": 782.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 1, No. of exposures per month",
+    "text": "No. of exposures per month | 719.9 | 697.7 | 782.7 | - e",
+    "tableHeader": "Characteristic | Overall (N = 60 474) | January 1, 2015, through February 29, 2020 (n = 43 255) | March 1, 2020, through December 31, 2021 (n = 17 219) | P value b"
+   },
+   "measureUnit": "reports per month"
+  },
+  {
+   "id": "p345-ca-excluded",
+   "cohort": "p345-ca-retrieved",
+   "kind": "continuous-summary",
+   "endpoint": "Reports excluded before analysis",
+   "endpointType": "clinical",
+   "population": "All reports retrieved for the products studied, before exclusions",
+   "groupBasis": "single-group",
+   "measure": "Reports excluded because they did not meet study criteria",
+   "groups": [
+    {
+     "group": "Excluded reports",
+     "summary": {
+      "statistic": "observed",
+      "value": 15240
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Characteristics of Exposures",
+    "text": "We excluded 15 240 exposures that did not meet study criteria (eg, calls for information), leaving 60 474 exposures for analysis (Table 1)."
+   },
+   "context": {
+    "location": "Results, Characteristics of Exposures",
+    "text": "From January 1, 2015, through December 31, 2021, a total of 75 714 exposures were reported to CPCS relating to the use of household cleaning products, antimalarials, and ivermectin."
+   }
+  },
+  {
+   "id": "p345-ca-count-bleach",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Exposure reports involving bleach, 2015 to 2021",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Number of exposure reports involving bleach",
+   "groups": [
+    {
+     "group": "Bleach",
+     "summary": {
+      "statistic": "observed",
+      "value": 37590
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Characteristics of Exposures",
+    "text": "Household cleaning products consisted of bleach (37 590 exposures), peroxide (13 093 exposures), and disinfectants (7615 exposures); medications were antimalarials (hydroxychloroquine and chloroquine; 765 exposures) and ivermectin (1411 exposures)."
+   },
+   "sourceConflict": {
+    "location": "Results, Characteristics of Exposures",
+    "text": "From January 1, 2015, through December 31, 2021, a total of 75 714 exposures were reported to CPCS relating to the use of household cleaning products, antimalarials, and ivermectin.",
+    "note": "The sentence follows the count of 75,714 reports before exclusions, yet the five product counts add up to the 60,474 reports analysed and match the Table 1 percentages."
+   }
+  },
+  {
+   "id": "p345-ca-count-peroxide",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Exposure reports involving peroxide, 2015 to 2021",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Number of exposure reports involving peroxide",
+   "groups": [
+    {
+     "group": "Peroxide",
+     "summary": {
+      "statistic": "observed",
+      "value": 13093
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Characteristics of Exposures",
+    "text": "Household cleaning products consisted of bleach (37 590 exposures), peroxide (13 093 exposures), and disinfectants (7615 exposures); medications were antimalarials (hydroxychloroquine and chloroquine; 765 exposures) and ivermectin (1411 exposures)."
+   },
+   "sourceConflict": {
+    "location": "Results, Characteristics of Exposures",
+    "text": "From January 1, 2015, through December 31, 2021, a total of 75 714 exposures were reported to CPCS relating to the use of household cleaning products, antimalarials, and ivermectin.",
+    "note": "The sentence follows the count of 75,714 reports before exclusions, yet the five product counts add up to the 60,474 reports analysed and match the Table 1 percentages."
+   }
+  },
+  {
+   "id": "p345-ca-count-disinfectant",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Exposure reports involving disinfectants, 2015 to 2021",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Number of exposure reports involving disinfectants",
+   "groups": [
+    {
+     "group": "Disinfectants",
+     "summary": {
+      "statistic": "observed",
+      "value": 7615
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Characteristics of Exposures",
+    "text": "Household cleaning products consisted of bleach (37 590 exposures), peroxide (13 093 exposures), and disinfectants (7615 exposures); medications were antimalarials (hydroxychloroquine and chloroquine; 765 exposures) and ivermectin (1411 exposures)."
+   },
+   "sourceConflict": {
+    "location": "Results, Characteristics of Exposures",
+    "text": "From January 1, 2015, through December 31, 2021, a total of 75 714 exposures were reported to CPCS relating to the use of household cleaning products, antimalarials, and ivermectin.",
+    "note": "The sentence follows the count of 75,714 reports before exclusions, yet the five product counts add up to the 60,474 reports analysed and match the Table 1 percentages."
+   }
+  },
+  {
+   "id": "p345-ca-count-antimalarial",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Exposure reports involving antimalarials, 2015 to 2021",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Number of exposure reports involving antimalarials",
+   "groups": [
+    {
+     "group": "Antimalarials",
+     "summary": {
+      "statistic": "observed",
+      "value": 765
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Characteristics of Exposures",
+    "text": "Household cleaning products consisted of bleach (37 590 exposures), peroxide (13 093 exposures), and disinfectants (7615 exposures); medications were antimalarials (hydroxychloroquine and chloroquine; 765 exposures) and ivermectin (1411 exposures)."
+   },
+   "sourceConflict": {
+    "location": "Results, Characteristics of Exposures",
+    "text": "From January 1, 2015, through December 31, 2021, a total of 75 714 exposures were reported to CPCS relating to the use of household cleaning products, antimalarials, and ivermectin.",
+    "note": "The sentence follows the count of 75,714 reports before exclusions, yet the five product counts add up to the 60,474 reports analysed and match the Table 1 percentages."
+   }
+  },
+  {
+   "id": "p345-ca-count-ivermectin",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Exposure reports involving ivermectin, 2015 to 2021",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Number of exposure reports involving ivermectin",
+   "groups": [
+    {
+     "group": "Ivermectin",
+     "summary": {
+      "statistic": "observed",
+      "value": 1411
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Characteristics of Exposures",
+    "text": "Household cleaning products consisted of bleach (37 590 exposures), peroxide (13 093 exposures), and disinfectants (7615 exposures); medications were antimalarials (hydroxychloroquine and chloroquine; 765 exposures) and ivermectin (1411 exposures)."
+   },
+   "sourceConflict": {
+    "location": "Results, Characteristics of Exposures",
+    "text": "From January 1, 2015, through December 31, 2021, a total of 75 714 exposures were reported to CPCS relating to the use of household cleaning products, antimalarials, and ivermectin.",
+    "note": "The sentence follows the count of 75,714 reports before exclusions, yet the five product counts add up to the 60,474 reports analysed and match the Table 1 percentages."
+   }
+  },
+  {
+   "id": "p345-ca-child-under6",
+   "cohort": "p345-ca-children",
+   "kind": "reported-percentage",
+   "endpoint": "Share of child and adolescent reports involving children under 6",
+   "endpointType": "clinical",
+   "population": "Exposure reports involving people under 18",
+   "groupBasis": "single-group",
+   "assessment": "2015 to 2021",
+   "groups": [
+    {
+     "group": "Children and adolescents",
+     "percent": 78.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Characteristics of Exposures",
+    "text": "Overall, 34.4% of total exposures involved children and adolescents (of these, 78.5% were children aged <6 years), 65.6% were adults, and 57.1% were female."
+   }
+  },
+  {
+   "id": "p345-ca-its-all-base",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "All household cleaning products: estimated monthly reports at January 2015",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Estimated monthly exposure reports at baseline",
+   "groups": [
+    {
+     "group": "All household cleaning products",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 707.33
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, All",
+    "text": "All | 707.33 | -1.71 (-2.87 to -0.56) [.001] | 466.57 (328.08 to 605.07) [<.001] | -23.40 (-32.48 to -14.32) [<.001]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "January 2015"
+  },
+  {
+   "id": "p345-ca-its-all-pre",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "All household cleaning products: trend in monthly reports before the pandemic",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Change in monthly reports per month",
+   "groups": [
+    {
+     "group": "All household cleaning products",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -1.71,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -2.87,
+       "upper": -0.56
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, All",
+    "text": "All | 707.33 | -1.71 (-2.87 to -0.56) [.001] | 466.57 (328.08 to 605.07) [<.001] | -23.40 (-32.48 to -14.32) [<.001]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month, per month",
+   "timepoint": "January 2015 to February 2020",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal",
+    "test": "Interrupted time series of monthly report counts, intervention point March 2020"
+   },
+   "endpointDefinition": "Interrupted time series of monthly report counts, intervention point March 2020. The table footnote defines the during-pandemic coefficient as the difference between the slopes before and after, while the text reads it as the monthly change during the pandemic."
+  },
+  {
+   "id": "p345-ca-its-all-step",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "All household cleaning products: step change in monthly reports in March 2020",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Step change in monthly reports",
+   "groups": [
+    {
+     "group": "All household cleaning products",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 466.57,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 328.08,
+       "upper": 605.07
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, All",
+    "text": "All | 707.33 | -1.71 (-2.87 to -0.56) [.001] | 466.57 (328.08 to 605.07) [<.001] | -23.40 (-32.48 to -14.32) [<.001]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "March 2020",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Interrupted time series of monthly report counts, intervention point March 2020"
+   },
+   "endpointDefinition": "Interrupted time series of monthly report counts, intervention point March 2020. The table footnote defines the during-pandemic coefficient as the difference between the slopes before and after, while the text reads it as the monthly change during the pandemic."
+  },
+  {
+   "id": "p345-ca-its-all-post",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "All household cleaning products: trend coefficient during the pandemic",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Trend coefficient during the pandemic",
+   "groups": [
+    {
+     "group": "All household cleaning products",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -23.4,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -32.48,
+       "upper": -14.32
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, All",
+    "text": "All | 707.33 | -1.71 (-2.87 to -0.56) [.001] | 466.57 (328.08 to 605.07) [<.001] | -23.40 (-32.48 to -14.32) [<.001]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month, per month",
+   "timepoint": "March 2020 to December 2021",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Interrupted time series of monthly report counts, intervention point March 2020"
+   },
+   "endpointDefinition": "Interrupted time series of monthly report counts, intervention point March 2020. The table footnote defines the during-pandemic coefficient as the difference between the slopes before and after, while the text reads it as the monthly change during the pandemic."
+  },
+  {
+   "id": "p345-ca-its-bleach-base",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Bleach: estimated monthly reports at January 2015",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Estimated monthly exposure reports at baseline",
+   "groups": [
+    {
+     "group": "Bleach",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 476.72
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, Bleach",
+    "text": "Bleach | 476.72 | -1.58 (-2.47 to 0.70) [.001] | 300.50 (231.35 to 369.64) [<.001] | -15.35 (-19.55 to -11.16) [<.001]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "January 2015"
+  },
+  {
+   "id": "p345-ca-its-bleach-pre",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Bleach: trend in monthly reports before the pandemic",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Change in monthly reports per month",
+   "groups": [
+    {
+     "group": "Bleach",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -1.58,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -2.47,
+       "upper": 0.7
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, Bleach",
+    "text": "Bleach | 476.72 | -1.58 (-2.47 to 0.70) [.001] | 300.50 (231.35 to 369.64) [<.001] | -15.35 (-19.55 to -11.16) [<.001]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month, per month",
+   "timepoint": "January 2015 to February 2020",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal",
+    "test": "Interrupted time series of monthly report counts, intervention point March 2020"
+   },
+   "endpointDefinition": "Interrupted time series of monthly report counts, intervention point March 2020. The table footnote defines the during-pandemic coefficient as the difference between the slopes before and after, while the text reads it as the monthly change during the pandemic.",
+   "sourceConflict": {
+    "location": "Table 2, Bleach",
+    "text": "Bleach | 476.72 | -1.58 (-2.47 to 0.70) [.001]",
+    "note": "The printed interval runs from -2.47 to 0.70, which includes zero and does not fit P = .001. A missing minus sign is likely but the printed value is kept."
+   }
+  },
+  {
+   "id": "p345-ca-its-bleach-step",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Bleach: step change in monthly reports in March 2020",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Step change in monthly reports",
+   "groups": [
+    {
+     "group": "Bleach",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 300.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 231.35,
+       "upper": 369.64
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, Bleach",
+    "text": "Bleach | 476.72 | -1.58 (-2.47 to 0.70) [.001] | 300.50 (231.35 to 369.64) [<.001] | -15.35 (-19.55 to -11.16) [<.001]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "March 2020",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Interrupted time series of monthly report counts, intervention point March 2020"
+   },
+   "endpointDefinition": "Interrupted time series of monthly report counts, intervention point March 2020. The table footnote defines the during-pandemic coefficient as the difference between the slopes before and after, while the text reads it as the monthly change during the pandemic."
+  },
+  {
+   "id": "p345-ca-its-bleach-post",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Bleach: trend coefficient during the pandemic",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Trend coefficient during the pandemic",
+   "groups": [
+    {
+     "group": "Bleach",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -15.35,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -19.55,
+       "upper": -11.16
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, Bleach",
+    "text": "Bleach | 476.72 | -1.58 (-2.47 to 0.70) [.001] | 300.50 (231.35 to 369.64) [<.001] | -15.35 (-19.55 to -11.16) [<.001]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month, per month",
+   "timepoint": "March 2020 to December 2021",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Interrupted time series of monthly report counts, intervention point March 2020"
+   },
+   "endpointDefinition": "Interrupted time series of monthly report counts, intervention point March 2020. The table footnote defines the during-pandemic coefficient as the difference between the slopes before and after, while the text reads it as the monthly change during the pandemic."
+  },
+  {
+   "id": "p345-ca-its-peroxide-base",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Peroxide: estimated monthly reports at January 2015",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Estimated monthly exposure reports at baseline",
+   "groups": [
+    {
+     "group": "Peroxide",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 154.73
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, Peroxide",
+    "text": "Peroxide | 154.73 | -0.18 (-0.49 to 0.13) [.26] | 56.12 (27.68 to 84.56) [<.001] | -2.17 (-4.16 to -0.19) [.03]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "January 2015"
+  },
+  {
+   "id": "p345-ca-its-peroxide-pre",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Peroxide: trend in monthly reports before the pandemic",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Change in monthly reports per month",
+   "groups": [
+    {
+     "group": "Peroxide",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -0.18,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -0.49,
+       "upper": 0.13
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, Peroxide",
+    "text": "Peroxide | 154.73 | -0.18 (-0.49 to 0.13) [.26] | 56.12 (27.68 to 84.56) [<.001] | -2.17 (-4.16 to -0.19) [.03]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month, per month",
+   "timepoint": "January 2015 to February 2020",
+   "hypothesisTest": {
+    "pValue": 0.26,
+    "relation": "equal",
+    "test": "Interrupted time series of monthly report counts, intervention point March 2020"
+   },
+   "endpointDefinition": "Interrupted time series of monthly report counts, intervention point March 2020. The table footnote defines the during-pandemic coefficient as the difference between the slopes before and after, while the text reads it as the monthly change during the pandemic."
+  },
+  {
+   "id": "p345-ca-its-peroxide-step",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Peroxide: step change in monthly reports in March 2020",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Step change in monthly reports",
+   "groups": [
+    {
+     "group": "Peroxide",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 56.12,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 27.68,
+       "upper": 84.56
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, Peroxide",
+    "text": "Peroxide | 154.73 | -0.18 (-0.49 to 0.13) [.26] | 56.12 (27.68 to 84.56) [<.001] | -2.17 (-4.16 to -0.19) [.03]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "March 2020",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Interrupted time series of monthly report counts, intervention point March 2020"
+   },
+   "endpointDefinition": "Interrupted time series of monthly report counts, intervention point March 2020. The table footnote defines the during-pandemic coefficient as the difference between the slopes before and after, while the text reads it as the monthly change during the pandemic."
+  },
+  {
+   "id": "p345-ca-its-peroxide-post",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Peroxide: trend coefficient during the pandemic",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Trend coefficient during the pandemic",
+   "groups": [
+    {
+     "group": "Peroxide",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -2.17,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -4.16,
+       "upper": -0.19
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, Peroxide",
+    "text": "Peroxide | 154.73 | -0.18 (-0.49 to 0.13) [.26] | 56.12 (27.68 to 84.56) [<.001] | -2.17 (-4.16 to -0.19) [.03]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month, per month",
+   "timepoint": "March 2020 to December 2021",
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "relation": "equal",
+    "test": "Interrupted time series of monthly report counts, intervention point March 2020"
+   },
+   "endpointDefinition": "Interrupted time series of monthly report counts, intervention point March 2020. The table footnote defines the during-pandemic coefficient as the difference between the slopes before and after, while the text reads it as the monthly change during the pandemic."
+  },
+  {
+   "id": "p345-ca-its-disinfectants-base",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Disinfectants: estimated monthly reports at January 2015",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Estimated monthly exposure reports at baseline",
+   "groups": [
+    {
+     "group": "Disinfectants",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 75.88
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, Disinfectants",
+    "text": "Disinfectants | 75.88 | 0.05 (-0.07 to 0.17) [.44] | 109.95 (51.12 to 168.78) [<.001] | -5.87 (-9.72 to -2.02) [.003]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "January 2015"
+  },
+  {
+   "id": "p345-ca-its-disinfectants-pre",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Disinfectants: trend in monthly reports before the pandemic",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Change in monthly reports per month",
+   "groups": [
+    {
+     "group": "Disinfectants",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 0.05,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -0.07,
+       "upper": 0.17
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, Disinfectants",
+    "text": "Disinfectants | 75.88 | 0.05 (-0.07 to 0.17) [.44] | 109.95 (51.12 to 168.78) [<.001] | -5.87 (-9.72 to -2.02) [.003]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month, per month",
+   "timepoint": "January 2015 to February 2020",
+   "hypothesisTest": {
+    "pValue": 0.44,
+    "relation": "equal",
+    "test": "Interrupted time series of monthly report counts, intervention point March 2020"
+   },
+   "endpointDefinition": "Interrupted time series of monthly report counts, intervention point March 2020. The table footnote defines the during-pandemic coefficient as the difference between the slopes before and after, while the text reads it as the monthly change during the pandemic."
+  },
+  {
+   "id": "p345-ca-its-disinfectants-step",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Disinfectants: step change in monthly reports in March 2020",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Step change in monthly reports",
+   "groups": [
+    {
+     "group": "Disinfectants",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 109.95,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 51.12,
+       "upper": 168.78
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, Disinfectants",
+    "text": "Disinfectants | 75.88 | 0.05 (-0.07 to 0.17) [.44] | 109.95 (51.12 to 168.78) [<.001] | -5.87 (-9.72 to -2.02) [.003]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "March 2020",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Interrupted time series of monthly report counts, intervention point March 2020"
+   },
+   "endpointDefinition": "Interrupted time series of monthly report counts, intervention point March 2020. The table footnote defines the during-pandemic coefficient as the difference between the slopes before and after, while the text reads it as the monthly change during the pandemic."
+  },
+  {
+   "id": "p345-ca-its-disinfectants-post",
+   "cohort": "p345-ca-reports",
+   "kind": "continuous-summary",
+   "endpoint": "Disinfectants: trend coefficient during the pandemic",
+   "endpointType": "clinical",
+   "population": "Poison exposure reports to the California Poison Control System, 2015 to 2021, involving household cleaning products, antimalarials or ivermectin, from California callers",
+   "groupBasis": "single-group",
+   "measure": "Trend coefficient during the pandemic",
+   "groups": [
+    {
+     "group": "Disinfectants",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -5.87,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -9.72,
+       "upper": -2.02
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Table 2, Disinfectants",
+    "text": "Disinfectants | 75.88 | 0.05 (-0.07 to 0.17) [.44] | 109.95 (51.12 to 168.78) [<.001] | -5.87 (-9.72 to -2.02) [.003]",
+    "tableHeader": " | Estimated monthly exposures, no. | Trend in estimated monthly reported exposures (95% CI) [P value] b / Cleaning product | At baseline, January 1, 2015 | Before pandemic: January 1, 2015, through February 29, 2020 | In March 2020 | During pandemic: March 1, 2020, through December 31, 2021"
+   },
+   "measureUnit": "reports per month, per month",
+   "timepoint": "March 2020 to December 2021",
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "relation": "equal",
+    "test": "Interrupted time series of monthly report counts, intervention point March 2020"
+   },
+   "endpointDefinition": "Interrupted time series of monthly report counts, intervention point March 2020. The table footnote defines the during-pandemic coefficient as the difference between the slopes before and after, while the text reads it as the monthly change during the pandemic."
+  },
+  {
+   "id": "p345-ca-its-adult-base",
+   "cohort": "p345-ca-adult-cleaning",
+   "kind": "continuous-summary",
+   "endpoint": "Adults: baseline monthly cleaning product reports",
+   "endpointType": "clinical",
+   "population": "Household cleaning product exposure reports, adults",
+   "groupBasis": "single-group",
+   "measure": "Baseline monthly exposure reports",
+   "groups": [
+    {
+     "group": "Adults",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 414.09
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Exposure to Household Cleaning Products Among Adults Versus Children",
+    "text": "The baseline number of reported monthly exposures to household cleaning products among adults from 2015 through February 2020 was 414.09 and increased by 392.15 (95% CI, 289.24-495.05) in March 2020, a 95% increase (P < .001). In subsequent months, the number of exposures decreased by an average of 19.57 (95% CI, –26.61 to –12.54) per month (P < .001)."
+   },
+   "measureUnit": "reports per month",
+   "subgroup": {
+    "definition": "Adults (18 years or older)",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p345-ca-its-adult-step",
+   "cohort": "p345-ca-adult-cleaning",
+   "kind": "continuous-summary",
+   "endpoint": "Adults: step change in cleaning product reports in March 2020",
+   "endpointType": "clinical",
+   "population": "Household cleaning product exposure reports, adults",
+   "groupBasis": "single-group",
+   "measure": "Step change in monthly reports",
+   "groups": [
+    {
+     "group": "Adults",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 392.15,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 289.24,
+       "upper": 495.05
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Exposure to Household Cleaning Products Among Adults Versus Children",
+    "text": "The baseline number of reported monthly exposures to household cleaning products among adults from 2015 through February 2020 was 414.09 and increased by 392.15 (95% CI, 289.24-495.05) in March 2020, a 95% increase (P < .001). In subsequent months, the number of exposures decreased by an average of 19.57 (95% CI, –26.61 to –12.54) per month (P < .001)."
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "March 2020",
+   "subgroup": {
+    "definition": "Adults (18 years or older)",
+    "basis": "measured-characteristic"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Multiple-group interrupted time series"
+   }
+  },
+  {
+   "id": "p345-ca-its-adult-pct",
+   "cohort": "p345-ca-adult-cleaning",
+   "kind": "continuous-summary",
+   "endpoint": "Adults: relative increase in cleaning product reports in March 2020",
+   "endpointType": "clinical",
+   "population": "Household cleaning product exposure reports, adults",
+   "groupBasis": "single-group",
+   "measure": "Relative increase over baseline",
+   "groups": [
+    {
+     "group": "Adults",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Exposure to Household Cleaning Products Among Adults Versus Children",
+    "text": "The baseline number of reported monthly exposures to household cleaning products among adults from 2015 through February 2020 was 414.09 and increased by 392.15 (95% CI, 289.24-495.05) in March 2020, a 95% increase (P < .001). In subsequent months, the number of exposures decreased by an average of 19.57 (95% CI, –26.61 to –12.54) per month (P < .001)."
+   },
+   "measureUnit": "percent",
+   "timepoint": "March 2020",
+   "subgroup": {
+    "definition": "Adults (18 years or older)",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p345-ca-its-adult-post",
+   "cohort": "p345-ca-adult-cleaning",
+   "kind": "continuous-summary",
+   "endpoint": "Adults: trend in cleaning product reports during the pandemic",
+   "endpointType": "clinical",
+   "population": "Household cleaning product exposure reports, adults",
+   "groupBasis": "single-group",
+   "measure": "Trend coefficient during the pandemic",
+   "groups": [
+    {
+     "group": "Adults",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 19.57,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 12.54,
+       "upper": 26.61
+      },
+      "direction": "decrease"
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Exposure to Household Cleaning Products Among Adults Versus Children",
+    "text": "The baseline number of reported monthly exposures to household cleaning products among adults from 2015 through February 2020 was 414.09 and increased by 392.15 (95% CI, 289.24-495.05) in March 2020, a 95% increase (P < .001). In subsequent months, the number of exposures decreased by an average of 19.57 (95% CI, –26.61 to –12.54) per month (P < .001)."
+   },
+   "measureUnit": "reports per month, per month",
+   "timepoint": "March 2020 to December 2021",
+   "subgroup": {
+    "definition": "Adults (18 years or older)",
+    "basis": "measured-characteristic"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Multiple-group interrupted time series"
+   }
+  },
+  {
+   "id": "p345-ca-its-child-base",
+   "cohort": "p345-ca-child-cleaning",
+   "kind": "continuous-summary",
+   "endpoint": "Children and adolescents: baseline monthly cleaning product reports",
+   "endpointType": "clinical",
+   "population": "Household cleaning product exposure reports, children and adolescents",
+   "groupBasis": "single-group",
+   "measure": "Baseline monthly exposure reports",
+   "groups": [
+    {
+     "group": "Children and adolescents",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 293.24
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Exposure to Household Cleaning Products Among Adults Versus Children",
+    "text": "In contrast, among children, the baseline number of monthly exposures from 2015 through February 2020 was 293.24; it increased by 74.43 (95% CI, 47.71-101.15) in March 2020, a 24% increase (P < .001), and then decreased by an average of 3.82 (95% CI, –5.41 to –2.24) through December 31, 2021 (P < .001; eFigure 1 in Supplemental Material)."
+   },
+   "measureUnit": "reports per month",
+   "subgroup": {
+    "definition": "Children and adolescents (under 18 years)",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p345-ca-its-child-step",
+   "cohort": "p345-ca-child-cleaning",
+   "kind": "continuous-summary",
+   "endpoint": "Children and adolescents: step change in cleaning product reports in March 2020",
+   "endpointType": "clinical",
+   "population": "Household cleaning product exposure reports, children and adolescents",
+   "groupBasis": "single-group",
+   "measure": "Step change in monthly reports",
+   "groups": [
+    {
+     "group": "Children and adolescents",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 74.43,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 47.71,
+       "upper": 101.15
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Exposure to Household Cleaning Products Among Adults Versus Children",
+    "text": "In contrast, among children, the baseline number of monthly exposures from 2015 through February 2020 was 293.24; it increased by 74.43 (95% CI, 47.71-101.15) in March 2020, a 24% increase (P < .001), and then decreased by an average of 3.82 (95% CI, –5.41 to –2.24) through December 31, 2021 (P < .001; eFigure 1 in Supplemental Material)."
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "March 2020",
+   "subgroup": {
+    "definition": "Children and adolescents (under 18 years)",
+    "basis": "measured-characteristic"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Multiple-group interrupted time series"
+   }
+  },
+  {
+   "id": "p345-ca-its-child-pct",
+   "cohort": "p345-ca-child-cleaning",
+   "kind": "continuous-summary",
+   "endpoint": "Children and adolescents: relative increase in cleaning product reports in March 2020",
+   "endpointType": "clinical",
+   "population": "Household cleaning product exposure reports, children and adolescents",
+   "groupBasis": "single-group",
+   "measure": "Relative increase over baseline",
+   "groups": [
+    {
+     "group": "Children and adolescents",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 24
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Exposure to Household Cleaning Products Among Adults Versus Children",
+    "text": "In contrast, among children, the baseline number of monthly exposures from 2015 through February 2020 was 293.24; it increased by 74.43 (95% CI, 47.71-101.15) in March 2020, a 24% increase (P < .001), and then decreased by an average of 3.82 (95% CI, –5.41 to –2.24) through December 31, 2021 (P < .001; eFigure 1 in Supplemental Material)."
+   },
+   "measureUnit": "percent",
+   "timepoint": "March 2020",
+   "subgroup": {
+    "definition": "Children and adolescents (under 18 years)",
+    "basis": "measured-characteristic"
+   },
+   "sourceConflict": {
+    "location": "Results, adults versus children",
+    "text": "293.24; it increased by 74.43",
+    "note": "The printed 24% does not quite match the printed counts, which give about 25%."
+   }
+  },
+  {
+   "id": "p345-ca-its-child-post",
+   "cohort": "p345-ca-child-cleaning",
+   "kind": "continuous-summary",
+   "endpoint": "Children and adolescents: trend in cleaning product reports during the pandemic",
+   "endpointType": "clinical",
+   "population": "Household cleaning product exposure reports, children and adolescents",
+   "groupBasis": "single-group",
+   "measure": "Trend coefficient during the pandemic",
+   "groups": [
+    {
+     "group": "Children and adolescents",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 3.82,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 2.24,
+       "upper": 5.41
+      },
+      "direction": "decrease"
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Exposure to Household Cleaning Products Among Adults Versus Children",
+    "text": "In contrast, among children, the baseline number of monthly exposures from 2015 through February 2020 was 293.24; it increased by 74.43 (95% CI, 47.71-101.15) in March 2020, a 24% increase (P < .001), and then decreased by an average of 3.82 (95% CI, –5.41 to –2.24) through December 31, 2021 (P < .001; eFigure 1 in Supplemental Material)."
+   },
+   "measureUnit": "reports per month, per month",
+   "timepoint": "March 2020 to December 2021",
+   "subgroup": {
+    "definition": "Children and adolescents (under 18 years)",
+    "basis": "measured-characteristic"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Multiple-group interrupted time series"
+   }
+  },
+  {
+   "id": "p345-ca-its-antimalarial-base",
+   "cohort": "p345-ca-antimalarial",
+   "kind": "continuous-summary",
+   "endpoint": "Antimalarials: monthly reports in January 2015",
+   "endpointType": "clinical",
+   "population": "California Poison Control System exposure reports involving antimalarials, 2015 to 2021",
+   "groupBasis": "single-group",
+   "measure": "Monthly exposure reports in January 2015",
+   "groups": [
+    {
+     "group": "Antimalarials",
+     "summary": {
+      "statistic": "observed",
+      "value": 9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Supplemental material, Table S2, Antimalarials (supplement DOCX, one unpaged text)",
+    "text": "Antimalarials 9 0.001 [CI: -0.04, 0.05] 1.25 [CI: -2.80, 5.30] 0.008 [CI: -0.25, 0.27]",
+    "tableHeader": "Table S2 | Number of exposures in January 2015 | Trend in Exposures from 1 January 2015 to 29 February 2020 | Shift in Exposures in March 2020 for Antimalarials & December 2020 for Ivermectin | Trend in Exposures During COVID-19 Effect"
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "January 2015"
+  },
+  {
+   "id": "p345-ca-its-antimalarial-pre",
+   "cohort": "p345-ca-antimalarial",
+   "kind": "continuous-summary",
+   "endpoint": "Antimalarials: trend in monthly reports from January 2015 to February 2020",
+   "endpointType": "clinical",
+   "population": "California Poison Control System exposure reports involving antimalarials, 2015 to 2021",
+   "groupBasis": "single-group",
+   "measure": "Change in monthly reports per month",
+   "groups": [
+    {
+     "group": "Antimalarials",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 0.001,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -0.04,
+       "upper": 0.05
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Supplemental material, Table S2, Antimalarials (supplement DOCX, one unpaged text)",
+    "text": "Antimalarials 9 0.001 [CI: -0.04, 0.05] 1.25 [CI: -2.80, 5.30] 0.008 [CI: -0.25, 0.27]",
+    "tableHeader": "Table S2 | Number of exposures in January 2015 | Trend in Exposures from 1 January 2015 to 29 February 2020 | Shift in Exposures in March 2020 for Antimalarials & December 2020 for Ivermectin | Trend in Exposures During COVID-19 Effect"
+   },
+   "measureUnit": "reports per month, per month"
+  },
+  {
+   "id": "p345-ca-its-antimalarial-step",
+   "cohort": "p345-ca-antimalarial",
+   "kind": "continuous-summary",
+   "endpoint": "Antimalarials: step change in monthly reports in March 2020",
+   "endpointType": "clinical",
+   "population": "California Poison Control System exposure reports involving antimalarials, 2015 to 2021",
+   "groupBasis": "single-group",
+   "measure": "Step change in monthly reports",
+   "groups": [
+    {
+     "group": "Antimalarials",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 1.25,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -2.8,
+       "upper": 5.3
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Supplemental material, Table S2, Antimalarials (supplement DOCX, one unpaged text)",
+    "text": "Antimalarials 9 0.001 [CI: -0.04, 0.05] 1.25 [CI: -2.80, 5.30] 0.008 [CI: -0.25, 0.27]",
+    "tableHeader": "Table S2 | Number of exposures in January 2015 | Trend in Exposures from 1 January 2015 to 29 February 2020 | Shift in Exposures in March 2020 for Antimalarials & December 2020 for Ivermectin | Trend in Exposures During COVID-19 Effect"
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "March 2020"
+  },
+  {
+   "id": "p345-ca-its-antimalarial-post",
+   "cohort": "p345-ca-antimalarial",
+   "kind": "continuous-summary",
+   "endpoint": "Antimalarials: trend coefficient after March 2020",
+   "endpointType": "clinical",
+   "population": "California Poison Control System exposure reports involving antimalarials, 2015 to 2021",
+   "groupBasis": "single-group",
+   "measure": "Trend coefficient during the pandemic",
+   "groups": [
+    {
+     "group": "Antimalarials",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 0.008,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -0.25,
+       "upper": 0.27
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Supplemental material, Table S2, Antimalarials (supplement DOCX, one unpaged text)",
+    "text": "Antimalarials 9 0.001 [CI: -0.04, 0.05] 1.25 [CI: -2.80, 5.30] 0.008 [CI: -0.25, 0.27]",
+    "tableHeader": "Table S2 | Number of exposures in January 2015 | Trend in Exposures from 1 January 2015 to 29 February 2020 | Shift in Exposures in March 2020 for Antimalarials & December 2020 for Ivermectin | Trend in Exposures During COVID-19 Effect"
+   },
+   "measureUnit": "reports per month, per month",
+   "timepoint": "March 2020 to December 2021"
+  },
+  {
+   "id": "p345-ca-its-ivermectin-base",
+   "cohort": "p345-ca-ivermectin",
+   "kind": "continuous-summary",
+   "endpoint": "Ivermectin: monthly reports in January 2015",
+   "endpointType": "clinical",
+   "population": "California Poison Control System exposure reports involving ivermectin, 2015 to 2021",
+   "groupBasis": "single-group",
+   "measure": "Monthly exposure reports in January 2015",
+   "groups": [
+    {
+     "group": "Ivermectin",
+     "summary": {
+      "statistic": "observed",
+      "value": 14
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Supplemental material, Table S2, Ivermectin (supplement DOCX, one unpaged text)",
+    "text": "Ivermectin 14 0.02 [CI: -0.04,0.07] -2.06 [CI: -10.55, 6.43] 2.05** [CI: 0.58, 3.53]",
+    "tableHeader": "Table S2 | Number of exposures in January 2015 | Trend in Exposures from 1 January 2015 to 29 February 2020 | Shift in Exposures in March 2020 for Antimalarials & December 2020 for Ivermectin | Trend in Exposures During COVID-19 Effect"
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "January 2015",
+   "sourceConflict": {
+    "location": "Abstract, Results",
+    "text": "The number of reported ivermectin exposures before December 2020 was initially stable at 14.50 per month",
+    "note": "The abstract gives a stable level of 14.50 a month; the supplement table gives 14 in January 2015."
+   }
+  },
+  {
+   "id": "p345-ca-its-ivermectin-pre",
+   "cohort": "p345-ca-ivermectin",
+   "kind": "continuous-summary",
+   "endpoint": "Ivermectin: trend in monthly reports from January 2015 to February 2020",
+   "endpointType": "clinical",
+   "population": "California Poison Control System exposure reports involving ivermectin, 2015 to 2021",
+   "groupBasis": "single-group",
+   "measure": "Change in monthly reports per month",
+   "groups": [
+    {
+     "group": "Ivermectin",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 0.02,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -0.04,
+       "upper": 0.07
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Supplemental material, Table S2, Ivermectin (supplement DOCX, one unpaged text)",
+    "text": "Ivermectin 14 0.02 [CI: -0.04,0.07] -2.06 [CI: -10.55, 6.43] 2.05** [CI: 0.58, 3.53]",
+    "tableHeader": "Table S2 | Number of exposures in January 2015 | Trend in Exposures from 1 January 2015 to 29 February 2020 | Shift in Exposures in March 2020 for Antimalarials & December 2020 for Ivermectin | Trend in Exposures During COVID-19 Effect"
+   },
+   "measureUnit": "reports per month, per month"
+  },
+  {
+   "id": "p345-ca-its-ivermectin-step",
+   "cohort": "p345-ca-ivermectin",
+   "kind": "continuous-summary",
+   "endpoint": "Ivermectin: step change in monthly reports in December 2020",
+   "endpointType": "clinical",
+   "population": "California Poison Control System exposure reports involving ivermectin, 2015 to 2021",
+   "groupBasis": "single-group",
+   "measure": "Step change in monthly reports",
+   "groups": [
+    {
+     "group": "Ivermectin",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": -2.06,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -10.55,
+       "upper": 6.43
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Supplemental material, Table S2, Ivermectin (supplement DOCX, one unpaged text)",
+    "text": "Ivermectin 14 0.02 [CI: -0.04,0.07] -2.06 [CI: -10.55, 6.43] 2.05** [CI: 0.58, 3.53]",
+    "tableHeader": "Table S2 | Number of exposures in January 2015 | Trend in Exposures from 1 January 2015 to 29 February 2020 | Shift in Exposures in March 2020 for Antimalarials & December 2020 for Ivermectin | Trend in Exposures During COVID-19 Effect"
+   },
+   "measureUnit": "reports per month",
+   "timepoint": "December 2020"
+  },
+  {
+   "id": "p345-ca-its-ivermectin-post",
+   "cohort": "p345-ca-ivermectin",
+   "kind": "continuous-summary",
+   "endpoint": "Ivermectin: trend coefficient after December 2020",
+   "endpointType": "clinical",
+   "population": "California Poison Control System exposure reports involving ivermectin, 2015 to 2021",
+   "groupBasis": "single-group",
+   "measure": "Trend coefficient during the pandemic",
+   "groups": [
+    {
+     "group": "Ivermectin",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 2.05,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 0.58,
+       "upper": 3.53
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Medication Exposures",
+    "text": "The number of exposures for ivermectin before December 2020 was stable, but after December 2020, it increased by an average of 2.05 (95% CI, 0.58-3.53) per month through December 2021 (P = .007)."
+   },
+   "measureUnit": "reports per month, per month",
+   "timepoint": "December 2020 to December 2021",
+   "hypothesisTest": {
+    "pValue": 0.007,
+    "relation": "equal",
+    "test": "Interrupted time series with intervention point December 2020"
+   }
+  },
+  {
+   "id": "p345-ca-meds-child",
+   "cohort": "p345-ca-child-meds",
+   "kind": "continuous-summary",
+   "endpoint": "Children: monthly medication reports before and during the pandemic",
+   "endpointType": "clinical",
+   "population": "Antimalarial and ivermectin exposure reports, children",
+   "groupBasis": "measured-characteristic",
+   "measure": "Monthly medication exposure reports as printed",
+   "groups": [
+    {
+     "group": "Before the pandemic",
+     "summary": {
+      "statistic": "observed",
+      "value": 16.78
+     }
+    },
+    {
+     "group": "During the pandemic",
+     "summary": {
+      "statistic": "observed",
+      "value": 17.85
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Medication Exposures Among Adults Versus Children",
+    "text": "Before and after widespread awareness of the pandemic in March 2020, the number of reported exposures for all medications differed significantly between children (16.78 per month before the pandemic and 17.85 during the pandemic) and adults (21.15 and 22.25, respectively; eFigure 2 in Supplemental Material)."
+   },
+   "measureUnit": "reports per month",
+   "sourceConflict": {
+    "location": "Discussion",
+    "text": "We identified no significant differences in the number of exposures between children and adults for medications (hydroxychloroquine, chloroquine, ivermectin).",
+    "note": "Results say children and adults differed significantly and the Discussion says they did not. No test value is printed. The monthly figures also add up to more than the medicine report counts allow, so what they measure is unclear."
+   },
+   "subgroup": {
+    "definition": "Children",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p345-ca-meds-adult",
+   "cohort": "p345-ca-adult-meds",
+   "kind": "continuous-summary",
+   "endpoint": "Adults: monthly medication reports before and during the pandemic",
+   "endpointType": "clinical",
+   "population": "Antimalarial and ivermectin exposure reports, adults",
+   "groupBasis": "measured-characteristic",
+   "measure": "Monthly medication exposure reports as printed",
+   "groups": [
+    {
+     "group": "Before the pandemic",
+     "summary": {
+      "statistic": "observed",
+      "value": 21.15
+     }
+    },
+    {
+     "group": "During the pandemic",
+     "summary": {
+      "statistic": "observed",
+      "value": 22.25
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10905766/",
+    "location": "Results, Medication Exposures Among Adults Versus Children",
+    "text": "Before and after widespread awareness of the pandemic in March 2020, the number of reported exposures for all medications differed significantly between children (16.78 per month before the pandemic and 17.85 during the pandemic) and adults (21.15 and 22.25, respectively; eFigure 2 in Supplemental Material)."
+   },
+   "measureUnit": "reports per month",
+   "sourceConflict": {
+    "location": "Discussion",
+    "text": "We identified no significant differences in the number of exposures between children and adults for medications (hydroxychloroquine, chloroquine, ivermectin).",
+    "note": "Results say children and adults differed significantly and the Discussion says they did not. No test value is printed. The monthly figures also add up to more than the medicine report counts allow, so what they measure is unclear."
+   },
+   "subgroup": {
+    "definition": "Adults",
+    "basis": "measured-characteristic"
+   }
+  }
+ ],
+ "38109210": [
+  {
+   "id": "p345-match-n",
+   "cohort": "p345-match-all",
+   "kind": "continuous-summary",
+   "endpoint": "Patients analysed",
+   "endpointType": "clinical",
+   "population": "Patients in ten published NCI-MATCH subprotocols, with tumour volume and progression data read from published graphs",
+   "groupBasis": "single-group",
+   "measure": "Patients in the ten analysed subprotocols",
+   "groups": [
+    {
+     "group": "Ten subprotocols",
+     "summary": {
+      "statistic": "observed",
+      "value": 435
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Abstract",
+    "text": "To test the hypothesis that certain tumor types are more sensitive to specific therapies than other tumor types, we applied permutation testing to tumor volume change and progression-free survival data from ten published NCI-MATCH subprotocols (together n=435 patients)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Of 12 published subprotocols, two studying crizotinib had a combined accrual of nine patients and were considered unevaluable in our analysis34."
+   }
+  },
+  {
+   "id": "p345-match-orr-h",
+   "cohort": "p345-match-h",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate, subprotocol H",
+   "endpointType": "surrogate",
+   "endpointDefinition": "Primary endpoint of each subprotocol in all tumour types, as reported by the original subprotocol publication and restated here",
+   "population": "NCI-MATCH subprotocol H: dabrafenib plus trametinib, BRAF V600E",
+   "groupBasis": "single-group",
+   "assessment": "As published by August 2022",
+   "groups": [
+    {
+     "group": "Subprotocol H",
+     "percent": 38
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "Subprotocol H tested dabrafenib plus trametinib for BRAF V600E tumors14 (Figure 1A). With a 38% objective response rate (ORR), this was one of the most successful basket trials, resulting in a tumor-agnostic FDA approval."
+   }
+  },
+  {
+   "id": "p345-match-orr-y",
+   "cohort": "p345-match-y",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate, subprotocol Y",
+   "endpointType": "surrogate",
+   "endpointDefinition": "Primary endpoint of each subprotocol in all tumour types, as reported by the original subprotocol publication and restated here",
+   "population": "NCI-MATCH subprotocol Y: capivasertib, AKT1 E17K",
+   "groupBasis": "single-group",
+   "assessment": "As published by August 2022",
+   "groups": [
+    {
+     "group": "Subprotocol Y",
+     "percent": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "Subprotocol Y tested the pan-AKT inhibitor capivasertib in AKT1 E17K mutant tumors and demonstrated an ORR of 29%29 (Figure 1B)."
+   }
+  },
+  {
+   "id": "p345-match-orr-w",
+   "cohort": "p345-match-w",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate, subprotocol W",
+   "endpointType": "surrogate",
+   "endpointDefinition": "Primary endpoint of each subprotocol in all tumour types, as reported by the original subprotocol publication and restated here",
+   "population": "NCI-MATCH subprotocol W: AZD4547, FGFR1 to 3 aberrations",
+   "groupBasis": "single-group",
+   "assessment": "As published by August 2022",
+   "groups": [
+    {
+     "group": "Subprotocol W",
+     "percent": 8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "AZD4547 did not meet the primary efficacy endpoint, eliciting an 8% ORR."
+   }
+  },
+  {
+   "id": "p345-match-orr-r",
+   "cohort": "p345-match-r",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate, subprotocol R",
+   "endpointType": "surrogate",
+   "endpointDefinition": "Primary endpoint of each subprotocol in all tumour types, as reported by the original subprotocol publication and restated here",
+   "population": "NCI-MATCH subprotocol R: trametinib, BRAF non-V600 mutations or fusions",
+   "groupBasis": "single-group",
+   "assessment": "As published by August 2022",
+   "groups": [
+    {
+     "group": "Subprotocol R",
+     "percent": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "Assessed in all patients, trametinib was not effective, having an ORR of 3% and an average tumor volume change of −4%."
+   }
+  },
+  {
+   "id": "p345-match-orr-b",
+   "cohort": "p345-match-b",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate, subprotocol B",
+   "endpointType": "surrogate",
+   "endpointDefinition": "Primary endpoint of each subprotocol in all tumour types, as reported by the original subprotocol publication and restated here",
+   "population": "NCI-MATCH subprotocol B: afatinib, HER2 activating mutations",
+   "groupBasis": "single-group",
+   "assessment": "As published by August 2022",
+   "groups": [
+    {
+     "group": "Subprotocol B",
+     "percent": 2.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "Subprotocol B tested the HER2 family inhibitor afatinib in tumors with HER2 activating mutations, and had an ORR of 2.7%33 (Figure 1E)."
+   }
+  },
+  {
+   "id": "p345-match-orr-z1a",
+   "cohort": "p345-match-z1a",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate, subprotocol Z1A",
+   "endpointType": "surrogate",
+   "endpointDefinition": "Primary endpoint of each subprotocol in all tumour types, as reported by the original subprotocol publication and restated here",
+   "population": "NCI-MATCH subprotocol Z1A: binimetinib, NRAS mutations",
+   "groupBasis": "single-group",
+   "assessment": "As published by August 2022",
+   "groups": [
+    {
+     "group": "Subprotocol Z1A",
+     "percent": 2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "Subprotocol Z1A tested the MEK inhibitor binimetinib in NRAS mutant tumors, which was overall ineffective with an ORR of 2%30 (Figure 1F)."
+   }
+  },
+  {
+   "id": "p345-match-orr-z1d",
+   "cohort": "p345-match-z1d",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate, subprotocol Z1D",
+   "endpointType": "surrogate",
+   "endpointDefinition": "Primary endpoint of each subprotocol in all tumour types, as reported by the original subprotocol publication and restated here",
+   "population": "NCI-MATCH subprotocol Z1D: nivolumab, mismatch repair deficiency",
+   "groupBasis": "single-group",
+   "assessment": "As published by August 2022",
+   "groups": [
+    {
+     "group": "Subprotocol Z1D",
+     "percent": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "No statistically significant differences between tumor types were observed in subprotocols Z1D, Z1F, Q, and I, which tested (respectively) nivolumab in mismatch-repair deficient non-colorectal cancers (ORR 36%)26, copanlisib in PIK3CA-mutated tumors (ORR 16%)32, ado-trastuzumab emtansine in HER2-amplified tumors excluding breast and gastric adenocarcinoma (ORR 6%)25, and taselisib in PIK3CA-mutated tumors (ORR 0%)31 (Figure 1G, H, I, J)."
+   }
+  },
+  {
+   "id": "p345-match-orr-z1f",
+   "cohort": "p345-match-z1f",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate, subprotocol Z1F",
+   "endpointType": "surrogate",
+   "endpointDefinition": "Primary endpoint of each subprotocol in all tumour types, as reported by the original subprotocol publication and restated here",
+   "population": "NCI-MATCH subprotocol Z1F: copanlisib, PIK3CA mutations",
+   "groupBasis": "single-group",
+   "assessment": "As published by August 2022",
+   "groups": [
+    {
+     "group": "Subprotocol Z1F",
+     "percent": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "No statistically significant differences between tumor types were observed in subprotocols Z1D, Z1F, Q, and I, which tested (respectively) nivolumab in mismatch-repair deficient non-colorectal cancers (ORR 36%)26, copanlisib in PIK3CA-mutated tumors (ORR 16%)32, ado-trastuzumab emtansine in HER2-amplified tumors excluding breast and gastric adenocarcinoma (ORR 6%)25, and taselisib in PIK3CA-mutated tumors (ORR 0%)31 (Figure 1G, H, I, J)."
+   }
+  },
+  {
+   "id": "p345-match-orr-q",
+   "cohort": "p345-match-q",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate, subprotocol Q",
+   "endpointType": "surrogate",
+   "endpointDefinition": "Primary endpoint of each subprotocol in all tumour types, as reported by the original subprotocol publication and restated here",
+   "population": "NCI-MATCH subprotocol Q: ado-trastuzumab emtansine, HER2 amplification",
+   "groupBasis": "single-group",
+   "assessment": "As published by August 2022",
+   "groups": [
+    {
+     "group": "Subprotocol Q",
+     "percent": 6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "No statistically significant differences between tumor types were observed in subprotocols Z1D, Z1F, Q, and I, which tested (respectively) nivolumab in mismatch-repair deficient non-colorectal cancers (ORR 36%)26, copanlisib in PIK3CA-mutated tumors (ORR 16%)32, ado-trastuzumab emtansine in HER2-amplified tumors excluding breast and gastric adenocarcinoma (ORR 6%)25, and taselisib in PIK3CA-mutated tumors (ORR 0%)31 (Figure 1G, H, I, J)."
+   }
+  },
+  {
+   "id": "p345-match-orr-i",
+   "cohort": "p345-match-i",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response rate, subprotocol I",
+   "endpointType": "surrogate",
+   "endpointDefinition": "Primary endpoint of each subprotocol in all tumour types, as reported by the original subprotocol publication and restated here",
+   "population": "NCI-MATCH subprotocol I: taselisib, PIK3CA mutations",
+   "groupBasis": "single-group",
+   "assessment": "As published by August 2022",
+   "groups": [
+    {
+     "group": "Subprotocol I",
+     "percent": 0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "No statistically significant differences between tumor types were observed in subprotocols Z1D, Z1F, Q, and I, which tested (respectively) nivolumab in mismatch-repair deficient non-colorectal cancers (ORR 36%)26, copanlisib in PIK3CA-mutated tumors (ORR 16%)32, ado-trastuzumab emtansine in HER2-amplified tumors excluding breast and gastric adenocarcinoma (ORR 6%)25, and taselisib in PIK3CA-mutated tumors (ORR 0%)31 (Figure 1G, H, I, J)."
+   }
+  },
+  {
+   "id": "p345-match-tvc-h-gyn",
+   "cohort": "p345-match-h",
+   "kind": "continuous-summary",
+   "endpoint": "Tumour volume change, gynaecological cancers, subprotocol H",
+   "endpointType": "surrogate",
+   "population": "NCI-MATCH subprotocol H: dabrafenib plus trametinib, BRAF V600E",
+   "groupBasis": "measured-characteristic",
+   "measure": "Mean change in tumour volume",
+   "groups": [
+    {
+     "group": "Gynaecological cancers",
+     "summary": {
+      "statistic": "mean",
+      "value": -52
+     },
+     "n": 6,
+     "hypothesisTest": {
+      "pValue": 0.036,
+      "relation": "equal",
+      "test": "Monte Carlo permutation test of the tumour type against all tumour types, Benjamini-Hochberg at a false discovery rate of 25%"
+     }
+    },
+    {
+     "group": "All tumour types in the subprotocol",
+     "summary": {
+      "statistic": "mean",
+      "value": -35
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "Patients with gynecological cancers (n=6; 5 being low-grade serous ovarian carcinoma; LGSOC) had greater tumor volume shrinkage (−52% versus trial average −35%; P = 0.036) and, at an FDR of 25% by Benjamini-Hochberg, also longer PFS versus all tumors in the trial (HR 0.5; P = 0.056)."
+   },
+   "referenceGroup": "All tumour types in the subprotocol",
+   "measureUnit": "percent",
+   "analysis": "exploratory",
+   "missingData": "Some patients had no measurable tumour volume change, often because of treatment failure, and were left out of the primary analysis. In a post hoc check that counted them as progression, using the mean or the maximum growth seen in progressive disease, the signal stayed significant.",
+   "subgroup": {
+    "definition": "Gynaecological cancers",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p345-match-tvc-h-biliary",
+   "cohort": "p345-match-h",
+   "kind": "continuous-summary",
+   "endpoint": "Tumour volume change, intrahepatic cholangiocarcinoma, subprotocol H",
+   "endpointType": "surrogate",
+   "population": "NCI-MATCH subprotocol H: dabrafenib plus trametinib, BRAF V600E",
+   "groupBasis": "measured-characteristic",
+   "measure": "Mean change in tumour volume",
+   "groups": [
+    {
+     "group": "Intrahepatic cholangiocarcinoma",
+     "summary": {
+      "statistic": "mean",
+      "value": -60
+     },
+     "n": 4,
+     "hypothesisTest": {
+      "pValue": 0.016,
+      "relation": "equal",
+      "test": "Monte Carlo permutation test of the tumour type against all tumour types, Benjamini-Hochberg at a false discovery rate of 25%"
+     }
+    },
+    {
+     "group": "All tumour types in the subprotocol",
+     "summary": {
+      "statistic": "mean",
+      "value": -35
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "Patients with intrahepatic cholangiocarcinoma (denoted biliary; n=4) also exhibited significantly greater tumor shrinkage (−60% versus trial average −35%; P = 0.016)."
+   },
+   "referenceGroup": "All tumour types in the subprotocol",
+   "measureUnit": "percent",
+   "analysis": "exploratory",
+   "missingData": "Some patients had no measurable tumour volume change, often because of treatment failure, and were left out of the primary analysis. In a post hoc check that counted them as progression, using the mean or the maximum growth seen in progressive disease, the signal stayed significant.",
+   "subgroup": {
+    "definition": "Intrahepatic cholangiocarcinoma",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p345-match-tvc-y-breast",
+   "cohort": "p345-match-y",
+   "kind": "continuous-summary",
+   "endpoint": "Tumour volume change, breast carcinomas, subprotocol Y",
+   "endpointType": "surrogate",
+   "population": "NCI-MATCH subprotocol Y: capivasertib, AKT1 E17K",
+   "groupBasis": "measured-characteristic",
+   "measure": "Mean change in tumour volume",
+   "groups": [
+    {
+     "group": "Breast carcinomas",
+     "summary": {
+      "statistic": "mean",
+      "value": -45
+     },
+     "hypothesisTest": {
+      "pValue": 0.025,
+      "relation": "equal",
+      "test": "Monte Carlo permutation test of the tumour type against all tumour types, Benjamini-Hochberg at a false discovery rate of 25%"
+     }
+    },
+    {
+     "group": "All tumour types in the subprotocol",
+     "summary": {
+      "statistic": "mean",
+      "value": -34
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "The most prevalent qualifying tumor type was breast carcinomas, which demonstrated significantly greater tumor volume change versus all patients (−45% versus trial average −34%; P = 0.025)."
+   },
+   "referenceGroup": "All tumour types in the subprotocol",
+   "measureUnit": "percent",
+   "analysis": "exploratory",
+   "missingData": "Some patients had no measurable tumour volume change, often because of treatment failure, and were left out of the primary analysis. In a post hoc check that counted them as progression, using the mean or the maximum growth seen in progressive disease, the signal stayed significant.",
+   "subgroup": {
+    "definition": "Breast carcinomas",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p345-match-tvc-w-urothelial",
+   "cohort": "p345-match-w",
+   "kind": "continuous-summary",
+   "endpoint": "Tumour volume change, urothelial carcinomas, subprotocol W",
+   "endpointType": "surrogate",
+   "population": "NCI-MATCH subprotocol W: AZD4547, FGFR1 to 3 aberrations",
+   "groupBasis": "measured-characteristic",
+   "measure": "Mean change in tumour volume",
+   "groups": [
+    {
+     "group": "Urothelial carcinomas",
+     "summary": {
+      "statistic": "mean",
+      "value": -31
+     },
+     "n": 5,
+     "hypothesisTest": {
+      "pValue": 0.011,
+      "relation": "equal",
+      "test": "Monte Carlo permutation test of the tumour type against all tumour types, Benjamini-Hochberg at a false discovery rate of 25%"
+     }
+    },
+    {
+     "group": "All tumour types in the subprotocol",
+     "summary": {
+      "statistic": "mean",
+      "value": -3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "Patients with urothelial carcinomas (n=5) had significantly greater tumor shrinkage versus all patients (−31% versus trial average −3%; P = 0.011)."
+   },
+   "referenceGroup": "All tumour types in the subprotocol",
+   "measureUnit": "percent",
+   "analysis": "exploratory",
+   "missingData": "Some patients had no measurable tumour volume change, often because of treatment failure, and were left out of the primary analysis. In a post hoc check that counted them as progression, using the mean or the maximum growth seen in progressive disease, the signal stayed significant.",
+   "subgroup": {
+    "definition": "Urothelial carcinomas",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p345-match-tvc-r-lung",
+   "cohort": "p345-match-r",
+   "kind": "continuous-summary",
+   "endpoint": "Tumour volume change, lung cancers, subprotocol R",
+   "endpointType": "surrogate",
+   "population": "NCI-MATCH subprotocol R: trametinib, BRAF non-V600 mutations or fusions",
+   "groupBasis": "measured-characteristic",
+   "measure": "Mean change in tumour volume",
+   "groups": [
+    {
+     "group": "Lung cancers",
+     "summary": {
+      "statistic": "mean",
+      "value": -22
+     },
+     "n": 7,
+     "hypothesisTest": {
+      "pValue": 0.026,
+      "relation": "equal",
+      "test": "Monte Carlo permutation test of the tumour type against all tumour types, Benjamini-Hochberg at a false discovery rate of 25%"
+     }
+    },
+    {
+     "group": "All tumour types in the subprotocol",
+     "summary": {
+      "statistic": "mean",
+      "value": -4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "However, patients with BRAF non-V600 mutant lung cancer (n=7 evaluable for TVC) exhibited significantly greater tumor shrinkage versus all patients in the trial (−22% versus trial average −4%; P = 0.026), with 3 of 7 patients (42%) experiencing greater than 30% reduction in target lesion size."
+   },
+   "referenceGroup": "All tumour types in the subprotocol",
+   "measureUnit": "percent",
+   "analysis": "exploratory",
+   "missingData": "Some patients had no measurable tumour volume change, often because of treatment failure, and were left out of the primary analysis. In a post hoc check that counted them as progression, using the mean or the maximum growth seen in progressive disease, the signal stayed significant.",
+   "subgroup": {
+    "definition": "Lung cancers",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p345-match-tvc-b-breast",
+   "cohort": "p345-match-b",
+   "kind": "continuous-summary",
+   "endpoint": "Tumour volume change, oestrogen receptor positive breast cancers, subprotocol B",
+   "endpointType": "surrogate",
+   "population": "NCI-MATCH subprotocol B: afatinib, HER2 activating mutations",
+   "groupBasis": "measured-characteristic",
+   "measure": "Mean change in tumour volume",
+   "groups": [
+    {
+     "group": "Oestrogen receptor positive breast cancers",
+     "summary": {
+      "statistic": "mean",
+      "value": -3.3
+     },
+     "n": 10,
+     "hypothesisTest": {
+      "pValue": 0.091,
+      "relation": "equal",
+      "test": "Monte Carlo permutation test of the tumour type against all tumour types, Benjamini-Hochberg at a false discovery rate of 25%"
+     }
+    },
+    {
+     "group": "All tumour types in the subprotocol",
+     "summary": {
+      "statistic": "mean",
+      "value": 6.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "Patients with ER+ breast cancer (n=10) demonstrated a nominally greater tumor volume change versus all patients (−3.3% versus trial average +6.4%; P = 0.091; this passes the cut-off in the Benjamini-Hochberg procedure)."
+   },
+   "referenceGroup": "All tumour types in the subprotocol",
+   "measureUnit": "percent",
+   "analysis": "exploratory",
+   "missingData": "Some patients had no measurable tumour volume change, often because of treatment failure, and were left out of the primary analysis. In a post hoc check that counted them as progression, using the mean or the maximum growth seen in progressive disease, the signal stayed significant.",
+   "subgroup": {
+    "definition": "Oestrogen receptor positive breast cancers",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p345-match-tvc-z1a-biliary",
+   "cohort": "p345-match-z1a",
+   "kind": "continuous-summary",
+   "endpoint": "Tumour volume change, cholangiocarcinoma, subprotocol Z1A",
+   "endpointType": "surrogate",
+   "population": "NCI-MATCH subprotocol Z1A: binimetinib, NRAS mutations",
+   "groupBasis": "measured-characteristic",
+   "measure": "Mean change in tumour volume",
+   "groups": [
+    {
+     "group": "Cholangiocarcinoma",
+     "summary": {
+      "statistic": "mean",
+      "value": -9.8
+     },
+     "n": 6,
+     "hypothesisTest": {
+      "pValue": 0.047,
+      "relation": "equal",
+      "test": "Monte Carlo permutation test of the tumour type against all tumour types, Benjamini-Hochberg at a false discovery rate of 25%"
+     }
+    },
+    {
+     "group": "All tumour types in the subprotocol",
+     "summary": {
+      "statistic": "mean",
+      "value": 6.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "Patients with cholangiocarcinoma (denoted biliary; n=6) exhibited a statistically significant difference in tumor shrinkage compared to all patients (−9.8% versus trial average +6.6%; P = 0.047); although the absolute magnitude of tumor shrinkage in this group remains poor."
+   },
+   "referenceGroup": "All tumour types in the subprotocol",
+   "measureUnit": "percent",
+   "analysis": "exploratory",
+   "missingData": "Some patients had no measurable tumour volume change, often because of treatment failure, and were left out of the primary analysis. In a post hoc check it stayed significant when they were given the mean growth seen in progressive disease, and was lost when given the maximum.",
+   "subgroup": {
+    "definition": "Cholangiocarcinoma",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "p345-match-pfs-h-gyn",
+   "cohort": "p345-match-h",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Progression-free survival, gynaecological cancers, subprotocol H",
+   "endpointType": "clinical",
+   "population": "NCI-MATCH subprotocol H: dabrafenib plus trametinib, BRAF V600E",
+   "group": "Gynaecological cancers",
+   "referenceGroup": "All tumour types in the subprotocol",
+   "estimate": 0.5,
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "timeOrigin": "not-stated",
+   "nAnalysed": 6,
+   "subgroup": {
+    "definition": "Gynaecological cancers, five of six low-grade serous ovarian carcinoma",
+    "basis": "measured-characteristic"
+   },
+   "hypothesisTest": {
+    "pValue": 0.056,
+    "relation": "equal",
+    "test": "Permutation test of the Cox hazard ratio, Benjamini-Hochberg at a false discovery rate of 25%"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "Patients with gynecological cancers (n=6; 5 being low-grade serous ovarian carcinoma; LGSOC) had greater tumor volume shrinkage (−52% versus trial average −35%; P = 0.036) and, at an FDR of 25% by Benjamini-Hochberg, also longer PFS versus all tumors in the trial (HR 0.5; P = 0.056)."
+   }
+  },
+  {
+   "id": "p345-match-h-gyn-lgsoc",
+   "cohort": "p345-match-h",
+   "kind": "observed-proportion",
+   "endpoint": "Low-grade serous ovarian carcinoma within the gynaecological group",
+   "endpointType": "clinical",
+   "population": "Gynaecological cancers in subprotocol H",
+   "groupBasis": "single-group",
+   "assessment": "At the August 2022 publication cutoff",
+   "groups": [
+    {
+     "group": "Gynaecological cancers in subprotocol H",
+     "numerator": 5,
+     "denominator": 6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "Patients with gynecological cancers (n=6; 5 being low-grade serous ovarian carcinoma; LGSOC) had greater tumor volume shrinkage"
+   }
+  },
+  {
+   "id": "p345-match-r-lung-30",
+   "cohort": "p345-match-r",
+   "kind": "observed-proportion",
+   "endpoint": "Lung cancers with more than 30% shrinkage of target lesions, subprotocol R",
+   "endpointType": "surrogate",
+   "population": "Evaluable BRAF non-V600 mutant lung cancers",
+   "groupBasis": "single-group",
+   "assessment": "At the August 2022 publication cutoff",
+   "groups": [
+    {
+     "group": "Evaluable BRAF non-V600 mutant lung cancers",
+     "numerator": 3,
+     "denominator": 7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Results",
+    "text": "However, patients with BRAF non-V600 mutant lung cancer (n=7 evaluable for TVC) exhibited significantly greater tumor shrinkage versus all patients in the trial (−22% versus trial average −4%; P = 0.026), with 3 of 7 patients (42%) experiencing greater than 30% reduction in target lesion size."
+   },
+   "sourceConflict": {
+    "location": "Results",
+    "text": "3 of 7 patients (42%)",
+    "note": "Three of seven is about 43%, not the printed 42%. The counts are kept."
+   }
+  },
+  {
+   "id": "p345-match-signals",
+   "cohort": "p345-match-all",
+   "kind": "observed-proportion",
+   "endpoint": "Tumour type tests that passed the threshold",
+   "endpointType": "clinical",
+   "population": "Tumour type subgroups tested for differences in shrinkage",
+   "groupBasis": "single-group",
+   "assessment": "At the August 2022 publication cutoff",
+   "groups": [
+    {
+     "group": "Tumour type subgroups tested for differences in shrinkage",
+     "numerator": 7,
+     "denominator": 39
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Discussion",
+    "text": "An empiric estimate of type 1 error can be obtained from results in a manner less sensitive to assumptions: among 39 subgroups tested for differences, 7 passed significance thresholds at FDR 25%, and therefore approximately 2 false positives are expected (7×0.25), corresponding to a type 1 error rate of ≈5% (≈7×0.25/(39–5))."
+   },
+   "analysisUnit": "features"
+  },
+  {
+   "id": "p345-match-protocols",
+   "cohort": "p345-match-all",
+   "kind": "observed-proportion",
+   "endpoint": "Subprotocols with at least one tumour type signal",
+   "endpointType": "clinical",
+   "population": "Analysed NCI-MATCH subprotocols",
+   "groupBasis": "single-group",
+   "assessment": "At the August 2022 publication cutoff",
+   "groups": [
+    {
+     "group": "Analysed NCI-MATCH subprotocols",
+     "numerator": 6,
+     "denominator": 10
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922532/",
+    "location": "Discussion",
+    "text": "Our secondary analysis of the NCI-MATCH basket trial uncovered evidence in six of ten subprotocols that a specific tumor type was significantly more sensitive to targeted therapy than other types (Figure 2)."
+   },
+   "analysisUnit": "studies"
+  }
+ ]
+}

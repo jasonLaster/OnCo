@@ -331,12 +331,12 @@ export const ivermectinPapers: PaperInput[] = [
     links: [L.hoang, pubmed("36374218")], drugs: ["ivermectin"] }),
 
   p({ id: "paper-ghai-california-poison-control-ivermectin-2024", name: "Exposures to bleach, peroxide, disinfectants, antimalarials, and ivermectin reported to the California Poison Control System before and during the COVID-19 pandemic, 2015 to 2021",
-    tldr: "California's poison control system saw ivermectin exposures rise steadily through 2021 as people tried it against COVID-19, from about 14 a month to a rising monthly count.",
+    tldr: "California poison control reports about ivermectin were steady before December 2020, then rose month by month through December 2021 after claims that it treated COVID-19.",
     summary: "Interrupted time-series analysis of California Poison Control System reports from 2015 through 2021 found that reported ivermectin exposures were stable at 14.5 a month before December 2020 and then increased by 2.05 a month through December 2021 (Ghai poison centre trends 2024). Exposures to household cleaning products also rose sharply in March 2020, while antimalarial exposures did not change significantly (Ghai poison centre trends 2024).",
     journal: "Public Health Reports", year: 2024, doi: "10.1177/00333549231201679", pmid: "37933467", authors: "Ghai A, Sabour E, Salonga R, Ho R, Apollonio DE.", paperType: "observational", changedPractice: false,
-    findings: ["Ivermectin exposure reports rose by about two a month from December 2020 through December 2021, from a baseline of 14.5 a month."],
+    findings: ["Ivermectin exposure reports were stable before December 2020, then rose by about two a month through December 2021.", "Household cleaning product reports jumped in March 2020 and then declined; most exposures of all kinds studied were unintentional.", "Antimalarial exposure reports showed no significant change."],
     whatItMeans: "Population-level evidence that when a drug is promoted online for an unproven use, poison centres see the result.",
-    caveats: ["Reports to a poison centre undercount exposures and do not record severity in this analysis."],
+    caveats: ["Reports to a poison centre count only the exposures someone called about, and this analysis does not report how severe they were.", "The paper contradicts itself on whether medicine reports differed between children and adults, and prints an interval for bleach that does not fit its stated result.", "The authors write that reliance on calls may have inflated the counts, although calls not made would lower them."],
     links: [L.ghai, pubmed("37933467")], drugs: ["ivermectin"] }),
 
   // ---- Anecdotal reports of benefit ----

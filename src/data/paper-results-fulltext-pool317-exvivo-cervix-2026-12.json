@@ -1,0 +1,1682 @@
+{
+ "42346609": [
+  {
+   "id": "p317-cr-report",
+   "cohort": "p317-cr",
+   "kind": "observed-proportion",
+   "endpoint": "Tests that produced a report",
+   "endpointType": "clinical",
+   "population": "Patients whose tumour samples were sent for the commercial cResponse test in Israel, in a post-market survey run by the maker of the test",
+   "groupBasis": "single-group",
+   "assessment": "Samples tested between February 2021 and August 2024",
+   "groups": [
+    {
+     "group": "All samples sent",
+     "numerator": 278,
+     "denominator": 312
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Results",
+    "text": "As part of post-market surveillance, data analysis was performed on 312 patient cases, from which 278 patient cResponse test results were provided between February 2021 and August 2024."
+   },
+   "sourceConflict": {
+    "text": "The 34 (12.2%) tests that did not yield a report were mostly the result of non-viable cancer tissue being provided in the biopsy",
+    "location": "Results",
+    "note": "34 of 312 is 10.9 percent, not 12.2 percent. Methods gives a different reason for the 34 exclusions: the physician's first choice could not be evaluated, or was the only score available."
+   }
+  },
+  {
+   "id": "p317-cr-surveyed",
+   "cohort": "p317-cr",
+   "kind": "observed-proportion",
+   "endpoint": "Patients with a report who returned clinical outcomes",
+   "endpointType": "clinical",
+   "population": "Patients whose tumour samples were sent for the commercial cResponse test in Israel, in a post-market survey run by the maker of the test",
+   "groupBasis": "single-group",
+   "assessment": "Post-market survey 6 months after the test",
+   "groups": [
+    {
+     "group": "Patients with a test report",
+     "numerator": 45,
+     "denominator": 278
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Discussion, limitations",
+    "text": "we only report 16.1% (45/278) of the clinical data points, a relatively small number of patients."
+   }
+  },
+  {
+   "id": "p317-cr-lines",
+   "cohort": "p317-cr-survey",
+   "kind": "reported-percentage",
+   "endpoint": "Line of treatment among survey responders",
+   "endpointType": "clinical",
+   "population": "Survey responders tested with cResponse, a self-selected group, in a study run by the maker of the test",
+   "groupBasis": "single-group",
+   "assessment": "At the time of testing",
+   "groups": [
+    {
+     "group": "Second-line or later",
+     "percent": 91.1,
+     "numerator": 41,
+     "denominator": 45
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Results",
+    "text": "These patients had various cancer types, and 91.1% (41/45) received second-line treatment or later, with 53.3% of patients receiving third-line therapy or later (24/45)"
+   },
+   "sourceConflict": {
+    "text": "99160122019  47  Female  Breast  Response  TP  4",
+    "location": "Supplementary Table S1, treatment line column",
+    "note": "Counting the 45 rows of the table's treatment-line column gives 26 at line 3 or later, not the 24 in the text; 4 rows are unknown and 1 is not applicable."
+   }
+  },
+  {
+   "id": "p317-cr-lines-third",
+   "cohort": "p317-cr-survey",
+   "kind": "reported-percentage",
+   "endpoint": "Third-line treatment or later among survey responders",
+   "endpointType": "clinical",
+   "population": "Survey responders tested with cResponse, a self-selected group, in a study run by the maker of the test",
+   "groupBasis": "single-group",
+   "assessment": "At the time of testing",
+   "groups": [
+    {
+     "group": "Third-line or later",
+     "percent": 53.3,
+     "numerator": 24,
+     "denominator": 45
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Results",
+    "text": "91.1% (41/45) received second-line treatment or later, with 53.3% of patients receiving third-line therapy or later (24/45)"
+   },
+   "sourceConflict": {
+    "text": "Patient  Age  Gender  Cancer Type  Follow Up  Response Treatment Line",
+    "location": "Supplementary Table S1",
+    "note": "The supplement's 45 rows list 26 at treatment line 3 or later, not 24."
+   }
+  },
+  {
+   "id": "p317-cr-benefit",
+   "cohort": "p317-cr-survey",
+   "kind": "observed-proportion",
+   "endpoint": "Patient-reported response to the treatment given (stable disease or partial response)",
+   "endpointType": "clinical",
+   "population": "Survey responders tested with cResponse, a self-selected group, in a study run by the maker of the test",
+   "groupBasis": "single-group",
+   "assessment": "Survey sent 6 months after the test; response meant stable disease or partial response within 3 to 6 months, reported by patients and not confirmed by RECIST",
+   "groups": [
+    {
+     "group": "Survey responders",
+     "numerator": 32,
+     "denominator": 45
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Results",
+    "text": "Thirty-two patients reported response to therapy (either stable disease or partial response within three to six months of performing the test), while 13 patients did not respond to therapy (progressed)."
+   },
+   "context": {
+    "location": "Methods, Patients",
+    "text": "All patients were sent a post market surveillance survey that was provided 6 months following the test, to which 45 patients responded with their treatment and response as confirmed by their oncologist."
+   },
+   "sourceConflict": {
+    "text": "Supplementary Table S1. Patients Included in the Analysis with Known Clinical Data. 30 patients",
+    "location": "Supplementary Table S1 caption",
+    "note": "The caption says 30 patients; the table lists 45 rows and the article says 45."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "cResponse ex vivo tumour slice culture score",
+   "referenceStandard": "Patient-reported stable disease or partial response within three to six months, from radiology or biochemical markers, not confirmed by RECIST",
+   "population": "Survey responders tested with cResponse, a self-selected group, in a study run by the maker of the test",
+   "threshold": "cScore of 45 or more on a scale of 0 to 100 predicts response; the threshold was set in an earlier study",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 96.88,
+     "numerator": 31,
+     "denominator": 32,
+     "confidenceIntervalProportion": {
+      "levelPercent": 95,
+      "lower": 0.83,
+      "upper": 0.99
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Table 1, Sensitivity",
+    "text": "Sensitivity | 96.88% (31/32) | 0.83-0.99",
+    "tableHeader": "Clinical Performance | Outcome | Confidence Interval"
+   },
+   "sourceConflict": {
+    "text": "31 out of 32 drug sensitive patients were correctly identified as responders (96.87% sensitivity CI 0.83–992)",
+    "location": "Results",
+    "note": "The text prints 96.87 percent and an upper limit of 992; Table 1 prints 96.88 percent and 0.99, which is kept."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "cResponse ex vivo tumour slice culture score",
+   "referenceStandard": "Patient-reported stable disease or partial response within three to six months, from radiology or biochemical markers, not confirmed by RECIST",
+   "population": "Survey responders tested with cResponse, a self-selected group, in a study run by the maker of the test",
+   "threshold": "cScore of 45 or more on a scale of 0 to 100 predicts response; the threshold was set in an earlier study",
+   "measures": [
+    {
+     "measure": "specificity",
+     "percent": 76.92,
+     "numerator": 10,
+     "denominator": 13,
+     "confidenceIntervalProportion": {
+      "levelPercent": 95,
+      "lower": 0.46,
+      "upper": 0.94
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Table 1, Specificity",
+    "text": "Specificity | 76.92% (10/13) | 0.46-0.94",
+    "tableHeader": "Clinical Performance | Outcome | Confidence Interval"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "cResponse ex vivo tumour slice culture score",
+   "referenceStandard": "Patient-reported stable disease or partial response within three to six months, from radiology or biochemical markers, not confirmed by RECIST",
+   "population": "Survey responders tested with cResponse, a self-selected group, in a study run by the maker of the test",
+   "threshold": "cScore of 45 or more on a scale of 0 to 100 predicts response; the threshold was set in an earlier study",
+   "measures": [
+    {
+     "measure": "positive-predictive-value",
+     "percent": 91.18,
+     "numerator": 31,
+     "denominator": 34,
+     "confidenceIntervalProportion": {
+      "levelPercent": 95,
+      "lower": 0.79,
+      "upper": 0.96
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Table 1, PPV",
+    "text": "PPV | 91.18% (31/34) | 0.79-0.96",
+    "tableHeader": "Clinical Performance | Outcome | Confidence Interval"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "cResponse ex vivo tumour slice culture score",
+   "referenceStandard": "Patient-reported stable disease or partial response within three to six months, from radiology or biochemical markers, not confirmed by RECIST",
+   "population": "Survey responders tested with cResponse, a self-selected group, in a study run by the maker of the test",
+   "threshold": "cScore of 45 or more on a scale of 0 to 100 predicts response; the threshold was set in an earlier study",
+   "measures": [
+    {
+     "measure": "negative-predictive-value",
+     "percent": 90.91,
+     "numerator": 10,
+     "denominator": 11,
+     "confidenceIntervalProportion": {
+      "levelPercent": 95,
+      "lower": 0.58,
+      "upper": 0.98
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Table 1, NPV",
+    "text": "NPV | 90.91% (10/11) | 0.58-0.98",
+    "tableHeader": "Clinical Performance | Outcome | Confidence Interval"
+   }
+  },
+  {
+   "id": "p317-cr-alternative",
+   "cohort": "p317-cr-survey",
+   "kind": "observed-proportion",
+   "endpoint": "Physician's first choice predicted ineffective and another tested drug predicted effective",
+   "endpointType": "clinical",
+   "population": "Survey responders tested with cResponse, a self-selected group, in a study run by the maker of the test",
+   "groupBasis": "single-group",
+   "assessment": "At the test report",
+   "groups": [
+    {
+     "group": "Survey responders",
+     "numerator": 29,
+     "denominator": 45
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Results",
+    "text": "Twenty-nine patients (64.4%, 29/45) received cResponse reports recommending a drug that demonstrated superior efficacy compared to the physician-selected intent-to-treat drug, which was predicted to be ineffective in the cResponse assay"
+   },
+   "sourceConflict": {
+    "text": "9929032023143  Breast  4  Enhertu  15  5Fu  44",
+    "location": "Supplementary Table S2",
+    "note": "One of the listed alternatives scored 44, below the threshold of 45 that defines a predicted response."
+   }
+  },
+  {
+   "id": "p317-cr-switched",
+   "cohort": "p317-cr-survey",
+   "kind": "observed-proportion",
+   "endpoint": "Oncologist chose the cResponse-recommended drug",
+   "endpointType": "clinical",
+   "population": "Survey responders tested with cResponse, a self-selected group, in a study run by the maker of the test",
+   "groupBasis": "single-group",
+   "assessment": "After the test report; choice left to the oncologist",
+   "groups": [
+    {
+     "group": "Survey responders",
+     "numerator": 23,
+     "denominator": 45
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Results",
+    "text": "The oncologist then chose the cResponse-recommended drug in 23 of those cases (clinical utility on the whole cohort: 51.1%, 23/45)"
+   }
+  },
+  {
+   "id": "p317-cr-switched-response",
+   "cohort": "p317-cr-switched",
+   "kind": "observed-proportion",
+   "endpoint": "Positive response among patients given the recommended drug, with no comparison group",
+   "endpointType": "clinical",
+   "population": "Survey responders tested with cResponse, a self-selected group, in a study run by the maker of the test",
+   "groupBasis": "single-group",
+   "assessment": "Survey sent 6 months after the test; response meant stable disease or partial response within 3 to 6 months, reported by patients and not confirmed by RECIST",
+   "groups": [
+    {
+     "group": "Given the cResponse-recommended drug",
+     "numerator": 21,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Results",
+    "text": "among those, 21 patients showed a positive response to therapy in the clinic (positive predictive value: 91.3%, 21/23)."
+   },
+   "context": {
+    "location": "Methods, Patients",
+    "text": "All patients were sent a post market surveillance survey that was provided 6 months following the test, to which 45 patients responded with their treatment and response as confirmed by their oncologist."
+   }
+  },
+  {
+   "id": "p317-cr-groups",
+   "cohort": "p317-cr-reports",
+   "kind": "categorical-distribution",
+   "endpoint": "cResponse result category",
+   "endpointType": "clinical",
+   "population": "Patients whose tumour samples were sent for the commercial cResponse test in Israel, in a post-market survey run by the maker of the test",
+   "groupBasis": "single-group",
+   "categories": [
+    "Only the physician's choice effective",
+    "Physician's choice and others equally effective",
+    "No tested therapy effective",
+    "Physician's choice ineffective, another effective"
+   ],
+   "groups": [
+    {
+     "group": "All test reports",
+     "denominator": 278,
+     "counts": [
+      {
+       "category": "Only the physician's choice effective",
+       "percent": 6.1
+      },
+      {
+       "category": "Physician's choice and others equally effective",
+       "percent": 18.3
+      },
+      {
+       "category": "No tested therapy effective",
+       "percent": 16.1
+      },
+      {
+       "category": "Physician's choice ineffective, another effective",
+       "percent": 59.3
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Results",
+    "text": "Group 1 patients made up 6.1% of samples, and group 2 patients made up 18.3%. While these cases did not yield improvement in patient response (since the oncologist selected drug was shown by the test to be effective), doctors noted that these outcomes were also beneficial, as they gave additional confidence in their treatment choice, and when more drug options were identified, it allowed for additional treatment selection that had lower toxicity or cost. Group 3, showing no effective therapy, composed 16.1% of cases, which was also valuable to clinical practice, as it suggested that the physician needed to examine new options for the patient’s care, since the current options were predicted to have no efficacy. Finally, Group 4 made up 59.3% of all cases"
+   },
+   "sourceConflict": {
+    "text": "Total  278  17  52  44  165",
+    "location": "Supplementary Table S4, total row",
+    "note": "The counts give 18.7 percent for group 2 and 15.8 percent for group 3, against 18.3 and 16.1 percent in Table 2 and the text."
+   },
+   "context": {
+    "location": "Results",
+    "text": "data analysis was performed on 312 patient cases, from which 278 patient cResponse test results were provided between February 2021 and August 2024."
+   }
+  },
+  {
+   "id": "p317-cr-any-effective",
+   "cohort": "p317-cr-reports",
+   "kind": "observed-proportion",
+   "endpoint": "At least one tested treatment predicted effective",
+   "endpointType": "clinical",
+   "population": "Patients whose tumour samples were sent for the commercial cResponse test in Israel, in a post-market survey run by the maker of the test",
+   "groupBasis": "single-group",
+   "assessment": "At the test report",
+   "groups": [
+    {
+     "group": "All test reports",
+     "numerator": 233,
+     "denominator": 278
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Results",
+    "text": "Of a total of 278 successfully tests, at least one effective treatment (groups 1, 2, and 4) was found for 233 patients (83.7%) (Table 2)."
+   },
+   "sourceConflict": {
+    "text": "Total  278  17  52  44  165",
+    "location": "Supplementary Table S4, total row",
+    "note": "Groups 1, 2 and 4 in this row add to 234, not 233."
+   }
+  },
+  {
+   "id": "p317-cr-groups-bladder",
+   "cohort": "p317-cr-reports",
+   "kind": "categorical-distribution",
+   "endpoint": "cResponse result category: bladder tumours",
+   "endpointType": "clinical",
+   "population": "Patients whose tumour samples were sent for the commercial cResponse test in Israel, in a post-market survey run by the maker of the test; bladder tumours",
+   "groupBasis": "single-group",
+   "categories": [
+    "Only the physician's choice effective",
+    "Physician's choice and others equally effective",
+    "No tested therapy effective",
+    "Physician's choice ineffective, another effective"
+   ],
+   "groups": [
+    {
+     "group": "Bladder",
+     "denominator": 17,
+     "counts": [
+      {
+       "category": "Only the physician's choice effective",
+       "n": 2
+      },
+      {
+       "category": "Physician's choice and others equally effective",
+       "n": 9
+      },
+      {
+       "category": "No tested therapy effective",
+       "n": 4
+      },
+      {
+       "category": "Physician's choice ineffective, another effective",
+       "n": 2
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Supplementary Table S4, Bladder",
+    "text": "Bladder  17  2  9  4  2",
+    "tableHeader": "Cancer Tissue Type | # Patients | 1 | 2 | 3 | 4"
+   }
+  },
+  {
+   "id": "p317-cr-groups-breast",
+   "cohort": "p317-cr-reports",
+   "kind": "categorical-distribution",
+   "endpoint": "cResponse result category: breast tumours",
+   "endpointType": "clinical",
+   "population": "Patients whose tumour samples were sent for the commercial cResponse test in Israel, in a post-market survey run by the maker of the test; breast tumours",
+   "groupBasis": "single-group",
+   "categories": [
+    "Only the physician's choice effective",
+    "Physician's choice and others equally effective",
+    "No tested therapy effective",
+    "Physician's choice ineffective, another effective"
+   ],
+   "groups": [
+    {
+     "group": "Breast",
+     "denominator": 94,
+     "counts": [
+      {
+       "category": "Only the physician's choice effective",
+       "n": 3
+      },
+      {
+       "category": "Physician's choice and others equally effective",
+       "n": 20
+      },
+      {
+       "category": "No tested therapy effective",
+       "n": 9
+      },
+      {
+       "category": "Physician's choice ineffective, another effective",
+       "n": 62
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Supplementary Table S4, Breast",
+    "text": "Breast  94  3  20  9  62",
+    "tableHeader": "Cancer Tissue Type | # Patients | 1 | 2 | 3 | 4"
+   }
+  },
+  {
+   "id": "p317-cr-groups-colon",
+   "cohort": "p317-cr-reports",
+   "kind": "categorical-distribution",
+   "endpoint": "cResponse result category: colon tumours",
+   "endpointType": "clinical",
+   "population": "Patients whose tumour samples were sent for the commercial cResponse test in Israel, in a post-market survey run by the maker of the test; colon tumours",
+   "groupBasis": "single-group",
+   "categories": [
+    "Only the physician's choice effective",
+    "Physician's choice and others equally effective",
+    "No tested therapy effective",
+    "Physician's choice ineffective, another effective"
+   ],
+   "groups": [
+    {
+     "group": "Colon",
+     "denominator": 28,
+     "counts": [
+      {
+       "category": "Only the physician's choice effective",
+       "n": 7
+      },
+      {
+       "category": "Physician's choice and others equally effective",
+       "n": 5
+      },
+      {
+       "category": "No tested therapy effective",
+       "n": 8
+      },
+      {
+       "category": "Physician's choice ineffective, another effective",
+       "n": 8
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Supplementary Table S4, Colon",
+    "text": "Colon  28  7  5  8  8",
+    "tableHeader": "Cancer Tissue Type | # Patients | 1 | 2 | 3 | 4"
+   }
+  },
+  {
+   "id": "p317-cr-groups-ovarian",
+   "cohort": "p317-cr-reports",
+   "kind": "categorical-distribution",
+   "endpoint": "cResponse result category: ovarian tumours",
+   "endpointType": "clinical",
+   "population": "Patients whose tumour samples were sent for the commercial cResponse test in Israel, in a post-market survey run by the maker of the test; ovarian tumours",
+   "groupBasis": "single-group",
+   "categories": [
+    "Only the physician's choice effective",
+    "Physician's choice and others equally effective",
+    "No tested therapy effective",
+    "Physician's choice ineffective, another effective"
+   ],
+   "groups": [
+    {
+     "group": "Ovarian",
+     "denominator": 17,
+     "counts": [
+      {
+       "category": "Only the physician's choice effective",
+       "n": 2
+      },
+      {
+       "category": "Physician's choice and others equally effective",
+       "n": 3
+      },
+      {
+       "category": "No tested therapy effective",
+       "n": 1
+      },
+      {
+       "category": "Physician's choice ineffective, another effective",
+       "n": 11
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Supplementary Table S4, Ovarian",
+    "text": "Ovarian  17  2  3  1  11",
+    "tableHeader": "Cancer Tissue Type | # Patients | 1 | 2 | 3 | 4"
+   }
+  },
+  {
+   "id": "p317-cr-groups-pancreas",
+   "cohort": "p317-cr-reports",
+   "kind": "categorical-distribution",
+   "endpoint": "cResponse result category: pancreas tumours",
+   "endpointType": "clinical",
+   "population": "Patients whose tumour samples were sent for the commercial cResponse test in Israel, in a post-market survey run by the maker of the test; pancreas tumours",
+   "groupBasis": "single-group",
+   "categories": [
+    "Only the physician's choice effective",
+    "Physician's choice and others equally effective",
+    "No tested therapy effective",
+    "Physician's choice ineffective, another effective"
+   ],
+   "groups": [
+    {
+     "group": "Pancreas",
+     "denominator": 15,
+     "counts": [
+      {
+       "category": "Only the physician's choice effective",
+       "n": 1
+      },
+      {
+       "category": "Physician's choice and others equally effective",
+       "n": 3
+      },
+      {
+       "category": "No tested therapy effective",
+       "n": 2
+      },
+      {
+       "category": "Physician's choice ineffective, another effective",
+       "n": 9
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Supplementary Table S4, Pancreas",
+    "text": "Pancreas  15  1  3  2  9",
+    "tableHeader": "Cancer Tissue Type | # Patients | 1 | 2 | 3 | 4"
+   }
+  },
+  {
+   "id": "p317-cr-types",
+   "cohort": "p317-cr-reports",
+   "kind": "categorical-distribution",
+   "endpoint": "Cancer type of survey responders and of all reports",
+   "endpointType": "clinical",
+   "population": "Survey responders and all patients with a cResponse report",
+   "groupBasis": "measured-characteristic",
+   "categories": [
+    "Breast",
+    "Colon",
+    "Pancreas",
+    "Lung"
+   ],
+   "groups": [
+    {
+     "group": "Survey responders",
+     "denominator": 45,
+     "counts": [
+      {
+       "category": "Breast",
+       "percent": 42
+      },
+      {
+       "category": "Colon",
+       "percent": 9
+      },
+      {
+       "category": "Pancreas",
+       "percent": 8.8
+      },
+      {
+       "category": "Lung",
+       "percent": 8.8
+      }
+     ]
+    },
+    {
+     "group": "All test reports",
+     "denominator": 278,
+     "counts": [
+      {
+       "category": "Breast",
+       "percent": 33.8
+      },
+      {
+       "category": "Colon",
+       "percent": 10
+      },
+      {
+       "category": "Pancreas",
+       "percent": 5.4
+      },
+      {
+       "category": "Lung",
+       "percent": 7.55
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Results",
+    "text": "The cancer type composition of the 45 responding patients paralleled the larger group of 278 with 42% breast cancer (33.8% in the larger group), 9% colon cancer (10% in the larger group), 8.8% pancreatic cancer (5.4% in the larger group) and 8.8% lung cancer (7.55% in the larger group)."
+   }
+  },
+  {
+   "id": "p317-cr-sex",
+   "cohort": "p317-cr-reports",
+   "kind": "categorical-distribution",
+   "endpoint": "Sex of patients with a test report",
+   "endpointType": "clinical",
+   "population": "Patients whose tumour samples were sent for the commercial cResponse test in Israel, in a post-market survey run by the maker of the test",
+   "groupBasis": "single-group",
+   "categories": [
+    "Male",
+    "Female",
+    "Not recorded"
+   ],
+   "groups": [
+    {
+     "group": "All test reports",
+     "denominator": 278,
+     "counts": [
+      {
+       "category": "Male",
+       "n": 93
+      },
+      {
+       "category": "Female",
+       "n": 176
+      },
+      {
+       "category": "Not recorded",
+       "n": 9
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13301710/",
+    "location": "Supplementary Table S3, gender rows",
+    "text": "Male Gender - n  93\nFemale Gender - n  176\nNA  9"
+   },
+   "context": {
+    "location": "Results",
+    "text": "data analysis was performed on 312 patient cases, from which 278 patient cResponse test results were provided between February 2021 and August 2024."
+   }
+  }
+ ],
+ "42437065": [
+  {
+   "id": "p317-ve-stage-ib3",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "FIGO 2018 stage IB3",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 4,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 1, Stages",
+    "text": "IB3 | 4 | 1.7",
+    "tableHeader": " | N (233) | %"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "N (233) | %"
+   }
+  },
+  {
+   "id": "p317-ve-stage-iia",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "FIGO 2018 stage IIA",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 10,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 1, Stages",
+    "text": "IIA | 10 | 4.3",
+    "tableHeader": " | N (233) | %"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "N (233) | %"
+   }
+  },
+  {
+   "id": "p317-ve-stage-iib",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "FIGO 2018 stage IIB",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 107,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 1, Stages",
+    "text": "IIB | 107 | 45.9",
+    "tableHeader": " | N (233) | %"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "N (233) | %"
+   }
+  },
+  {
+   "id": "p317-ve-stage-iiia",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "FIGO 2018 stage IIIA",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 1,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 1, Stages",
+    "text": "IIIA | 1 | 0.4",
+    "tableHeader": " | N (233) | %"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "N (233) | %"
+   }
+  },
+  {
+   "id": "p317-ve-stage-iiib",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "FIGO 2018 stage IIIB",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 85,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 1, Stages",
+    "text": "IIIB | 85 | 36.5",
+    "tableHeader": " | N (233) | %"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "N (233) | %"
+   }
+  },
+  {
+   "id": "p317-ve-stage-iiic",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "FIGO 2018 stage IIIC",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 12,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 1, Stages",
+    "text": "IIIC | 12 | 5.2",
+    "tableHeader": " | N (233) | %"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "N (233) | %"
+   }
+  },
+  {
+   "id": "p317-ve-stage-iva",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "FIGO 2018 stage IVA",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 10,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 1, Stages",
+    "text": "IVA | 10 | 4.3",
+    "tableHeader": " | N (233) | %"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "N (233) | %"
+   }
+  },
+  {
+   "id": "p317-ve-stage-ivb",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "FIGO 2018 stage IVB",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 4,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 1, Stages",
+    "text": "IVB | 4 | 1.7",
+    "tableHeader": " | N (233) | %"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "N (233) | %"
+   }
+  },
+  {
+   "id": "p317-ve-hist-scc",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Histological type: Squamous cell carcinoma",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 216,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 1, Histological types",
+    "text": "Squamous cell carcinoma | 216 | 92.7",
+    "tableHeader": " | N (233) | %"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "N (233) | %"
+   }
+  },
+  {
+   "id": "p317-ve-hist-adeno",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Histological type: Adenocarcinoma",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 16,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 1, Histological types",
+    "text": "Adenocarcinoma | 16 | 6.9",
+    "tableHeader": " | N (233) | %"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "N (233) | %"
+   }
+  },
+  {
+   "id": "p317-ve-hist-adenosq",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Histological type: Adenosquamous carcinoma",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 1,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 1, Histological types",
+    "text": "Adenosquamous | 1 | 0.4",
+    "tableHeader": " | N (233) | %"
+   },
+   "context": {
+    "location": "Table 1 header",
+    "text": "N (233) | %"
+   }
+  },
+  {
+   "id": "p317-ve-age",
+   "cohort": "p317-ve",
+   "kind": "continuous-summary",
+   "endpoint": "Age",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "measure": "Age",
+   "measureUnit": "years",
+   "timepoint": "At diagnosis",
+   "groups": [
+    {
+     "group": "All patients",
+     "n": 233,
+     "summary": {
+      "statistic": "mean",
+      "value": 49.9,
+      "spread": {
+       "type": "sd",
+       "value": 12.2
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "The median age of the patients was 49.9 ± 12.2 years, with a median age of 49 years (95% CI 48.3–51.4). The youngest patient was 25 years old, and the oldest was 84 years old."
+   },
+   "context": {
+    "location": "Results",
+    "text": "resulting in a final sample of 233 patients with LACC."
+   },
+   "sourceConflict": {
+    "text": "with a median age of 49 years (95% CI 48.3–51.4)",
+    "location": "Results",
+    "note": "The same sentence calls 49.9 plus or minus 12.2 a median. A value with a standard deviation is read here as the mean."
+   }
+  },
+  {
+   "id": "p317-ve-sym-bladder",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Urinary symptoms recorded",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 17,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "Urinary symptoms were reported in 7.3% (17/233) of patients, while rectal symptoms were reported in 5.6% (13/233)."
+   }
+  },
+  {
+   "id": "p317-ve-sym-rectal",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Rectal symptoms recorded",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 13,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "Urinary symptoms were reported in 7.3% (17/233) of patients, while rectal symptoms were reported in 5.6% (13/233)."
+   }
+  },
+  {
+   "id": "p317-ve-mri-bladder",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Bladder invasion on MRI",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 12,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "Regarding imaging studies, 5.2% (12/233) of patients were diagnosed with bladder invasion and 2.1% (5/233) with rectal invasion."
+   }
+  },
+  {
+   "id": "p317-ve-mri-rectal",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Rectal invasion on MRI",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 5,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "Regarding imaging studies, 5.2% (12/233) of patients were diagnosed with bladder invasion and 2.1% (5/233) with rectal invasion."
+   }
+  },
+  {
+   "id": "p317-ve-scope-bladder",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Bladder mucosal invasion confirmed by cystoscopy",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 14,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "6% (14/233) and 3% (7/233) of patients were diagnosed with tumour invasion by cystoscopy and rectosigmoidoscopy, respectively"
+   }
+  },
+  {
+   "id": "p317-ve-scope-rectal",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Rectal mucosal invasion confirmed by rectosigmoidoscopy",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "single-group",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "All patients",
+     "numerator": 7,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "6% (14/233) and 3% (7/233) of patients were diagnosed with tumour invasion by cystoscopy and rectosigmoidoscopy, respectively"
+   }
+  },
+  {
+   "id": "p317-ve-conf-urinary",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Bladder invasion on cystoscopy by urinary symptoms",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "Urinary symptoms",
+     "numerator": 4,
+     "denominator": 17
+    },
+    {
+     "group": "No urinary symptoms",
+     "numerator": 10,
+     "denominator": 216
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "Among the 17 patients with urinary symptoms, 23.5% (4/17) were diagnosed with tumour invasion by cystoscopy and biopsy. In contrast, only 4.6% (10/216) of the 216 patients without urinary symptoms were diagnosed with tumour invasion by cystoscopy and biopsy."
+   }
+  },
+  {
+   "id": "p317-ve-conf-rectal",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Rectal invasion on rectosigmoidoscopy by rectal symptoms",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "Rectal symptoms",
+     "numerator": 3,
+     "denominator": 13
+    },
+    {
+     "group": "No rectal symptoms",
+     "numerator": 4,
+     "denominator": 220
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "Among the 13 patients with rectal symptoms, 23.1% (3/13) were diagnosed with tumour invasion by rectosigmoidoscopy and biopsy. In comparison, only 1.8% (4/220) of the 220 patients without rectal symptoms"
+   }
+  },
+  {
+   "id": "p317-ve-conf-mri-bladder",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Bladder invasion on cystoscopy by MRI finding",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "Invasion on MRI",
+     "numerator": 5,
+     "denominator": 12
+    },
+    {
+     "group": "No invasion on MRI",
+     "numerator": 9,
+     "denominator": 221
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "Of the 12 patients with bladder invasion on imaging, 41.7% (5/12) were diagnosed with tumour invasion by cystoscopy and biopsy. Of the 221 patients without bladder invasion, 4.2% (9/221) were diagnosed with tumour invasion by cystoscopy and biopsy."
+   }
+  },
+  {
+   "id": "p317-ve-conf-mri-rectal",
+   "cohort": "p317-ve",
+   "kind": "observed-proportion",
+   "endpoint": "Rectal invasion on rectosigmoidoscopy by MRI finding",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "measured-characteristic",
+   "assessment": "At initial work-up, before treatment",
+   "groups": [
+    {
+     "group": "Invasion on MRI",
+     "numerator": 1,
+     "denominator": 5
+    },
+    {
+     "group": "No invasion on MRI",
+     "numerator": 6,
+     "denominator": 228
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "Of the five patients with rectal invasion on imaging, 20% (1/5) were diagnosed with tumour invasion by rectosigmoidoscopy and biopsy. Of the 228 patients without rectal invasion on imaging, only 2.6% (6/228) were diagnosed with tumour invasion by rectosigmoidoscopy and biopsy"
+   }
+  },
+  {
+   "id": "p317-ve-rr-urinary",
+   "cohort": "p317-ve",
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "endpoint": "Bladder invasion on cystoscopy",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "measured-characteristic",
+   "group": "Urinary symptoms",
+   "referenceGroup": "No urinary symptoms",
+   "estimate": 5.1,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.74,
+    "upper": 14.97
+   },
+   "hypothesisTest": {
+    "pValue": 0.012,
+    "test": "Fisher exact"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 2, Urinary symptoms",
+    "text": "Yes | 17 | 4 (23.5) | 0.012 | 0.202 | 5.1 | 1.74-14.97",
+    "tableHeader": " | n | Tumoural invasion*n (%) | p value | Phi coefficient (rφ) | RR | 95% CI"
+   }
+  },
+  {
+   "id": "p317-ve-rr-rectal",
+   "cohort": "p317-ve",
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "endpoint": "Rectal invasion on rectosigmoidoscopy",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "measured-characteristic",
+   "group": "Rectal symptoms",
+   "referenceGroup": "No rectal symptoms",
+   "estimate": 12.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 3.33,
+    "upper": 49.24
+   },
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "test": "Fisher exact"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 2, Rectal symptoms",
+    "text": "Yes | 13 | 3 (23.1) | 0.004 | 0.286 | 12.8 | 3.33-49.24",
+    "tableHeader": " | n | Tumoural invasion*n (%) | p value | Phi coefficient (rφ) | RR | 95% CI"
+   }
+  },
+  {
+   "id": "p317-ve-rr-mri-bladder",
+   "cohort": "p317-ve",
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "endpoint": "Bladder invasion on cystoscopy",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "measured-characteristic",
+   "group": "Bladder invasion on MRI",
+   "referenceGroup": "No bladder invasion on MRI",
+   "estimate": 9.9,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 3.6,
+    "upper": 27.24
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "test": "Fisher exact"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 2, Bladder invasion on MRI",
+    "text": "Yes | 12 | 5 (41.7) | 0.001 | 0.350 | 9.9 | 3.60-27.24",
+    "tableHeader": " | n | Tumoural invasion*n (%) | p value | Phi coefficient (rφ) | RR | 95% CI"
+   },
+   "sourceConflict": {
+    "text": "For patients with an imaging diagnosis of bladder invasion, there is an almost 10-fold higher probability that cystoscopy will confirm invasion (41.7% versus 4.1%)",
+    "location": "Results",
+    "note": "The printed counts, 5 of 12 against 9 of 221, give a ratio of about 10.2, not the printed 9.9."
+   }
+  },
+  {
+   "id": "p317-ve-rr-mri-rectal",
+   "cohort": "p317-ve",
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "endpoint": "Rectal invasion on rectosigmoidoscopy",
+   "endpointType": "clinical",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "groupBasis": "measured-characteristic",
+   "group": "Rectal invasion on MRI",
+   "referenceGroup": "No rectal invasion on MRI",
+   "estimate": 7.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.04,
+    "upper": 56.77
+   },
+   "hypothesisTest": {
+    "pValue": 0.014,
+    "test": "Fisher exact"
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Table 2, Rectal invasion on MRI",
+    "text": "Yes | 5 | 1 (20.0) | 0.014 | 0.147 | 7.7 | 1.04-56.77",
+    "tableHeader": " | n | Tumoural invasion*n (%) | p value | Phi coefficient (rφ) | RR | 95% CI"
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Urinary symptoms",
+   "referenceStandard": "Endoscopy with biopsy",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 28.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.4,
+      "upper": 58.1
+     }
+    },
+    {
+     "measure": "specificity",
+     "percent": 94.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 90,
+      "upper": 96.8
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 22.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.8,
+      "upper": 49.9
+     }
+    },
+    {
+     "measure": "negative-predictive-value",
+     "percent": 95.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 91.7,
+      "upper": 97.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "Urinary symptoms demonstrated a sensitivity of 28.6% (95% CI 8.4–58.1) and a specificity of 94.1% (95% CI 90–96.8) for detecting bladder invasion, with a PPV of 22.5% (95% CI 6.8–49.9) and an NPV of 95.1% (95% CI 91.7–97.7)."
+   },
+   "sourceConflict": {
+    "text": "Yes | 17 | 4 (23.5) | 0.012 | 0.202 | 5.1 | 1.74-14.97",
+    "location": "Table 2",
+    "note": "Table 2 counts, 4 of 17 and 10 of 216 confirmed, give a positive predictive value of 23.5 percent and a negative predictive value of 95.4 percent, not 22.5 and 95.1 percent."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Rectal symptoms",
+   "referenceStandard": "Endoscopy with biopsy",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 42.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.9,
+      "upper": 81.6
+     }
+    },
+    {
+     "measure": "specificity",
+     "percent": 95.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 95.4,
+      "upper": 99.5
+     }
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 23.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.0,
+      "upper": 53.8
+     }
+    },
+    {
+     "measure": "negative-predictive-value",
+     "percent": 98.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 96.7,
+      "upper": 99.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "Rectal symptoms showed a sensitivity of 42.9% (95% CI 9.9–81.6) and a specificity of 95.6% (95% CI 95.4–99.5) for detecting rectal invasion, with a PPV of 23.1% (95% CI 5.0–53.8) and a NPV of 98.2% (95% CI 96.7–99.9)."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "MRI finding of bladder invasion",
+   "referenceStandard": "Endoscopy with biopsy",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 35.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.8,
+      "upper": 64.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "When imaging findings were compared against endoscopic confirmation, sensitivity was low (35.7% (95% CI 12.8–64.9) for bladder and 14.3% (95% CI 0.4–57.9) for rectal invasion), although the NPV remained high (above 95% for both)."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "MRI finding of bladder invasion",
+   "referenceStandard": "Endoscopy with biopsy",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "measures": [
+    {
+     "measure": "negative-predictive-value",
+     "percent": 95.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 92.5,
+      "upper": 98.1
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Abstract, Results",
+    "text": "MRI demonstrated high negative predictive values for bladder (95.9%, confidence interval (CI) 95% 92.5-98.1) and rectal (97.4% CI 95% 92.2-97.8) invasion."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "MRI finding of rectal invasion",
+   "referenceStandard": "Endoscopy with biopsy",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 14.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.4,
+      "upper": 57.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Results",
+    "text": "When imaging findings were compared against endoscopic confirmation, sensitivity was low (35.7% (95% CI 12.8–64.9) for bladder and 14.3% (95% CI 0.4–57.9) for rectal invasion), although the NPV remained high (above 95% for both)."
+   }
+  },
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "MRI finding of rectal invasion",
+   "referenceStandard": "Endoscopy with biopsy",
+   "population": "Women with locally advanced cervical cancer (FIGO 2018 IB3 to IVB) at four centres in Venezuela, 2015 to 2022, all with MRI, cystoscopy and rectosigmoidoscopy",
+   "measures": [
+    {
+     "measure": "negative-predictive-value",
+     "percent": 97.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 92.2,
+      "upper": 97.8
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13354808/",
+    "location": "Abstract, Results",
+    "text": "MRI demonstrated high negative predictive values for bladder (95.9%, confidence interval (CI) 95% 92.5-98.1) and rectal (97.4% CI 95% 92.2-97.8) invasion."
+   }
+  }
+ ]
+}

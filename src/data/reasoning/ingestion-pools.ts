@@ -142,4 +142,5 @@ import { pool312 } from "./ingestion-backfill-pool312-lk-sa-2026-12"; ingestionP
 import { pool313 } from "./ingestion-backfill-pool313-kazakhstan-saudi-2026-12"; ingestionPools.push(pool313);
 import { pool314 } from "./ingestion-backfill-pool314-tsc-saotome-2026-12"; ingestionPools.push(pool314);
 import { pool315 } from "./ingestion-backfill-pool315-cjrb-saudi-2026-12"; ingestionPools.push(pool315);
+import { pool317 } from "./ingestion-backfill-pool317-exvivo-cervix-2026-12"; ingestionPools.push(pool317);
 import { pool319 } from "./ingestion-backfill-pool319-lb-2026-12"; ingestionPools.push(pool319);

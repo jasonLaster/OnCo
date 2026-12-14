@@ -204,15 +204,16 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-hoegl-lacc-endoscopy-venezuela-ecancer-2026", name: "Routine cystoscopy and rectosigmoidoscopy in staging locally advanced cervical cancer in Venezuela",
     journal: "ecancermedicalscience", year: 2026, doi: "10.3332/ecancer.2026.2139", pmid: "42437065", authors: "Hoegl J, Fernandes A, Hidalgo F, et al.", paperType: "observational", participants: 233,
-    tldr: "In 233 Venezuelan women with locally advanced cervical cancer, routine endoscopy found bladder or rectal invasion in 6.0% and 3.0%, almost always already suspected on MRI or from symptoms, and changed no treatment plan.",
+    tldr: "In 233 Venezuelan women with locally advanced cervical cancer, routine endoscopy found bladder invasion in 6.0% and rectal invasion in 3.0%, and the authors report that it changed no treatment plan.",
     summary: "Published as \"Diagnostic value of routine endoscopic studies in staging locally advanced cervical cancer: a multicenter experience from a low and middle-income country\". A retrospective cohort of 233 patients (FIGO 2018 stages IB3 to IVB) from centres in Caracas, Valencia, Barquisimeto and Punto Fijo who all had clinical examination, MRI and routine cystoscopy and rectosigmoidoscopy.",
     findings: [
-      "Endoscopy confirmed bladder mucosal invasion in 6.0% and rectal in 3.0%; in 95% of positive cases MRI or symptoms had already raised suspicion.",
+      "Endoscopy confirmed bladder mucosal invasion in 6.0% and rectal in 3.0%.",
+      "The abstract says 95% of positive cases were already suspected on MRI or from symptoms, but the paper's own counts do not support that: of 14 bladder invasions, 4 were in patients with urinary symptoms and 5 in patients whose MRI showed invasion, so at least 5 had neither.",
       "MRI's negative predictive value was 95.9% for bladder and 97.4% for rectal invasion.",
       "No treatment plan was changed on endoscopic findings alone.",
     ],
     whatItMeans: "The authors recommend dropping routine endoscopy from local staging protocols in favour of imaging-guided selection, saving scarce resources.",
-    caveats: ["Retrospective; all patients had MRI, which may not be available everywhere in Venezuela."],
+    caveats: ["Retrospective; all patients had MRI, which may not be available everywhere in Venezuela.", "MRI missed most of the invasions that endoscopy found: it showed 5 of 14 bladder cases and 1 of 7 rectal cases."],
     cancers: ["cervical"],
     links: [doi("10.3332/ecancer.2026.2139", "ecancermedicalscience 2026"), pubmed("42437065")] }),
 ];

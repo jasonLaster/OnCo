@@ -369,12 +369,12 @@ export const ivermectinPapers: PaperInput[] = [
 
   // ---- Fenbendazole ----
   p({ id: "paper-thakurdesai-fenbendazole-liver-injury-2024", name: "Severe drug-induced liver injury due to self-administration of the veterinary anthelmintic medication fenbendazole",
-    tldr: "The first biopsy-confirmed case of severe liver injury from a dog dewormer taken for cancer: a 67-year-old woman with two weeks of jaundice whose liver tests took three months to recover.",
+    tldr: "The first biopsy-confirmed case of severe liver injury from a dog dewormer: a 67-year-old woman took it for a precancerous skin lesion, and her liver tests returned to normal within three months of follow-up.",
     summary: "Fenbendazole is approved for veterinary use only, and its human use appears to be increasing because social media popularises its potential anticancer effects (Thakurdesai case report 2024). The authors describe the first case of histologically confirmed severe drug-induced liver injury, hepatocellular pattern, in a 67-year-old woman who presented with two weeks of jaundice after self-administering fenbendazole; liver function tests normalised three months after she stopped (Thakurdesai case report 2024).",
     journal: "ACG Case Reports Journal", year: 2024, doi: "10.14309/crj.0000000000001354", pmid: "38706451", authors: "Thakurdesai A, Rivera-Matos L, Nagra N, Busch B, Mais DD, Cave MC.", paperType: "observational", participants: 1, changedPractice: false,
     findings: ["Histologically confirmed hepatocellular liver injury from self-administered fenbendazole; recovery over three months."],
-    whatItMeans: "Fenbendazole has never been tested for safety in people. This is what that absence means in practice.",
-    caveats: ["Single case."],
+    whatItMeans: "The authors write that the safety of fenbendazole has not been established in people. This case shows serious harm that can follow.",
+    caveats: ["Single case.", "The patient also drank wine daily, took hormone therapy and had recently taken an antibiotic; the authors judged these unlikely to explain the liver injury."],
     links: [L.thakurdesai, pubmed("38706451")], drugs: ["fenbendazole"], terms: ["hepatotoxicity"], bottlenecks: ["b-misinformation"] }),
 
   p({ id: "paper-makis-fenbendazole-case-series-retracted-2025", name: "RETRACTED: Fenbendazole as an anticancer agent? A case series of self-administration in three patients",

@@ -94,7 +94,14 @@ const papers: PaperInput[] = [
       "An average of 17.9 years of life were lost per death, 67,964 years in all.",
     ],
     whatItMeans: "It is a count from Nicaragua's own death registry, and it shows the stomach cancer death rate without significant change through 2012. IARC's mortality estimates for Nicaragua also start from national death data.",
-    caveats: ["Deaths to 2012; no later analysis was found.", "Deaths, not new cases: the authors note that population-based registries of new cases are lacking."],
+    caveats: [
+      "Deaths to 2012; no later analysis was found.",
+      "Deaths, not new cases: the authors note that population-based registries of new cases are lacking.",
+      "The paper's figures disagree: Table 1's deaths add to 3,967, not the 3,886 in the text, and its years of life lost do not match the text or add up across rows.",
+      "The adjusted urban versus rural rate ratio is near 1, although the urban death rates in Table 1 are far higher. The paper does not explain this.",
+      "The abstract says deaths from any cause among people with stomach cancer were included, while the methods count deaths from stomach cancer.",
+      "The paper mentions a projected rise in mortality but reports no projection. Its supplementary files could not be retrieved.",
+    ],
     institutions: ["minsa-nicaragua"], cancers: ["gastric"],
     links: [doi("10.1158/1055-9965.epi-23-1392", "Cancer Epidemiol Biomarkers Prev 2024"), pubmed("38884563")] }),
 ];

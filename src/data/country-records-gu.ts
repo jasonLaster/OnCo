@@ -87,7 +87,12 @@ const papers: PaperInput[] = [
       "Screening prevalence and risk factors varied considerably among ethnic groups.",
     ],
     whatItMeans: "The authors say the findings support starting colorectal screening at 45 and efforts to raise screening in Guam.",
-    caveats: ["One territory's registry; the abstract gives no case counts for the age and ethnic groups compared.", "Screening and risk factor data are self-reported survey answers."],
+    caveats: [
+      "One territory's registry with small numbers: 453 cases at ages 35 to 64 over 1998 to 2020, of which 40.8% had no recorded stage (the discussion prints 42.4%).",
+      "The paper does not test whether the rise with age differs between CHamorus and Filipinos.",
+      "The abstract speaks of elevated rates under 50 in the Guam population. In the three age bands under 50, Guam's rates were lower than the US comparison registries' and no difference was statistically significant.",
+      "Screening and risk factor data are self-reported survey answers. The stool test percentages by health insurance in Table 3 cannot be reconciled with the overall figure, and the text's lowest groups by education and income do not match the table.",
+    ],
     institutions: ["guam-cancer-registry"], cancers: ["colorectal"],
     links: [doi("10.1016/j.pmedr.2024.102774", "Prev Med Rep 2024"), pubmed("38883927")] }),
 

@@ -116,17 +116,17 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-hanafi-lung-cancer-syrian-war-jama-netw-open-2024", name: "Lung cancer diagnoses and survival at a Syrian oncology centre during the war, 2011 to 2018",
     journal: "JAMA Network Open", year: 2024, doi: "10.1001/jamanetworkopen.2024.2091", pmid: "38477917", authors: "Hanafi I, Abo Samra D, Alsaqqa R, et al.", paperType: "observational", participants: 5160,
-    tldr: "Of 5,160 people newly diagnosed with lung cancer at a large Syrian oncology centre in the first eight years of the war, 60 to 80% each year already had metastases, 13.1% of those followed were alive at one year and 0.1% at five years.",
+    tldr: "At one Syrian oncology centre, 60% to 80% of new lung cancer diagnoses each year were stage IV. Many patients could not return for follow-up.",
     summary: "Published as \"Lung Cancer Diagnoses and Outcomes During the Syrian War, 2011-2018\". A cohort of all patients newly diagnosed with lung cancer at a large oncology centre in Syria, from every governorate, with histology, stage and yearly follow-up to five years, analysed by how involved each patient's region was in armed conflict.",
     findings: [
       "5,160 patients were included, mean age 59.6 years, 4,399 (85.3%) men.",
-      "New diagnoses fell sharply in the first three years of the war and partly recovered afterwards; 60% to 80% of each year's diagnoses presented with metastases.",
-      "One-year survival was 13.1% (423 of 3,238 with follow-up) and five-year survival 0.1% (2 of 1,853).",
+      "New diagnoses fell sharply in the first three years of the war and partly recovered afterwards; the results section reports stage IV disease in 60% to 80% of cases each year.",
+      "Among patients with follow-up records at each visit, 423 of 3,238 (13.1%) were alive at one year and 2 of 1,853 (0.1%) at five years.",
       "Patients from regions more involved in armed conflict had lower odds of survival (0.51 to 0.61) than those from safer regions for up to two years.",
       "In the paper's own regression, odds of one-year survival for region and year groups ran both below and above those in central Syria in 2011.",
     ],
-    whatItMeans: "Most Syrians with lung cancer were diagnosed too late for curative treatment, and access to care, not only the disease, shaped who survived.",
-    caveats: ["One centre; patients who never reached it are not counted.", "Follow-up was incomplete for many patients, and survival is the share of those still attending who were alive, not a time-to-event estimate.", "The abstract calls the 60% to 80% yearly range metastases; the results call it stage IV and report metastases in 63.6% overall.", "The abstract gives 7.5% of survival variation for war-related access problems; the results give 12.2% for the model that includes stage and age.", "The northern and eastern Syria comparison is called significant at a p-value above the level the methods set."],
+    whatItMeans: "Most patients at this centre had advanced disease. The study cannot separate the effects of access to care from other differences between regions.",
+    caveats: ["One centre; patients who never reached it are not counted.", "Follow-up was incomplete for many patients, and survival is the share of those still attending who were alive, not a time-to-event estimate.", "The abstract calls the 60% to 80% yearly range metastases; the results call it stage IV and report metastases in 63.6% overall.", "The abstract gives 7.5% of survival variation for war-related access problems; the results give 12.2% for the model that includes stage and age.", "The authors call the northern and eastern Syria comparison significant. The reported bound of p below 0.03 does not establish whether it met their threshold of 0.001."],
     institutions: ["syria-ministry-of-health"], cancers: ["lung-cancer"],
     links: [doi("10.1001/jamanetworkopen.2024.2091", "JAMA Netw Open 2024"), pubmed("38477917")] }),
 

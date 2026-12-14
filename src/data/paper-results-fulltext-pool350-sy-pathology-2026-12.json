@@ -2330,8 +2330,11 @@
    "kind": "comparison-test",
    "endpointType": "clinical",
    "groups": [
-    "Disease stage levels",
-    "Reference level"
+    "Stage I",
+    "Stage II",
+    "Stage IIIa",
+    "Stage IIIb",
+    "Stage IV"
    ],
    "adjustment": "adjusted",
    "hypothesisTest": {
@@ -2355,8 +2358,10 @@
    "kind": "comparison-test",
    "endpointType": "clinical",
    "groups": [
-    "Age group levels",
-    "Reference level"
+    "Under 50",
+    "50 to 59",
+    "60 to 69",
+    "Over 70"
    ],
    "adjustment": "adjusted",
    "hypothesisTest": {
@@ -2369,7 +2374,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
     "location": "eTable 1, jamanetwopen-e242091-s001.pdf, page 2",
     "text": "Age groups .012"
-   }
+   },
+   "missingData": "The table prints the oldest group as over 70 and does not say where it counts people aged exactly 70."
   },
   {
    "id": "38477917-e2-omnibus-region",
@@ -2377,12 +2383,8 @@
    "endpoint": "Region by diagnosis year term in the one-year survival regression, eTable 2",
    "population": "Patients with newly diagnosed lung cancer at Al-Beiruni Cancer Center, Damascus, 2011 to 2018",
    "groupBasis": "measured-characteristic",
-   "kind": "comparison-test",
+   "kind": "interaction-test",
    "endpointType": "clinical",
-   "groups": [
-    "Region by diagnosis year levels",
-    "Reference level"
-   ],
    "adjustment": "adjusted",
    "hypothesisTest": {
     "pValue": 0.001,
@@ -2394,6 +2396,16 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
     "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
     "text": "Region*Diagnosis year <.001"
+   },
+   "contrast": "Geographic region of residence, with central Syria as the reference",
+   "modifier": "Year of diagnosis, with 2011 as the reference",
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Disease stage",
+     "Age group",
+     "Region by diagnosis year"
+    ]
    }
   },
   {
@@ -2405,8 +2417,11 @@
    "kind": "comparison-test",
    "endpointType": "clinical",
    "groups": [
-    "Disease stage levels",
-    "Reference level"
+    "Stage I",
+    "Stage II",
+    "Stage IIIa",
+    "Stage IIIb",
+    "Stage IV"
    ],
    "adjustment": "adjusted",
    "hypothesisTest": {
@@ -2430,8 +2445,10 @@
    "kind": "comparison-test",
    "endpointType": "clinical",
    "groups": [
-    "Age group levels",
-    "Reference level"
+    "Under 50",
+    "50 to 59",
+    "60 to 69",
+    "Over 70"
    ],
    "adjustment": "adjusted",
    "hypothesisTest": {
@@ -2444,7 +2461,8 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938179/",
     "location": "eTable 2, jamanetwopen-e242091-s001.pdf, page 3",
     "text": "Age groups .006"
-   }
+   },
+   "missingData": "The table prints the oldest group as over 70 and does not say where it counts people aged exactly 70."
   }
  ],
  "38504017": [

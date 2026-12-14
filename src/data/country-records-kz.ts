@@ -155,16 +155,16 @@ const papers: PaperInput[] = [
     links: [doi("10.1177/0969141320902482", "J Med Screen 2021"), pubmed("31980007")] }),
 
   p({ id: "paper-dyussupov-semipalatinsk-cancer-mortality-ijerph-2026", name: "Radiation exposure and cancer mortality around the Semipalatinsk nuclear test site",
-    journal: "International Journal of Environmental Research and Public Health", year: 2026, doi: "10.3390/ijerph23081037", pmid: "42652352", authors: "Dyussupov A, Kissina R, Chaizhunussova N, et al.", paperType: "observational", participants: 2192,
-    tldr: "Among people living near the former Semipalatinsk nuclear test site, cancer mortality was higher in exposed districts than in a low-dose district, and the risk rose with radiation dose.",
-    summary: "Published as \"Radiation Exposure and Cancer Mortality in Populations Living Around the Semipalatinsk Nuclear Test Site in Kazakhstan\". The study used the mortality sub-register of the population living near the test site, comparing residents of the Abay (1,300) and Beskaragay (414) districts with 478 residents of the Kokpekty district, where doses were minimal.",
+    journal: "International Journal of Environmental Research and Public Health", year: 2026, doi: "10.3390/ijerph23081037", pmid: "42652352", authors: "Dyussupov A, Kissina R, Chaizhunussova N, et al.", paperType: "observational",
+    tldr: "The study found higher cancer death rates in two districts near the former Semipalatinsk test site than in a district with lower radiation exposure.",
+    summary: "Published as \"Radiation Exposure and Cancer Mortality in Populations Living Around the Semipalatinsk Nuclear Test Site in Kazakhstan\". The authors compared cancer mortality in Abay and Beskaragay with mortality in Kokpekty from 1949 to 2024. The register listed 11,955 people, including 2,192 deaths attributed to cancer.",
     findings: [
       "The median effective dose was 864 mSv in the exposed group and 67 mSv in the control group.",
       "Relative risks of cancer mortality were highest in 1965 to 1969 and 1970 to 1974 (both 6.14), and age-standardised mortality was significantly higher in the exposed group.",
-      "Each 10 mSv increase in dose was associated with a 0.9% higher risk of cancer death (odds ratio 1.009).",
+      "The association between radiation dose and the odds of cancer death persisted after the authors accounted for age at death, sex and birth cohort.",
     ],
     whatItMeans: "Among people who lived near the test site, deaths from cancer were more frequent where radiation doses were higher; the relative risks were highest in 1965 to 1974.",
-    caveats: ["A small cohort from one sub-register; the abstract does not say how other causes of cancer were accounted for."],
+    caveats: ["The methods describe dose increases of 1 mSv and the results use 10 mSv. The demographic table also accounts for fewer people than the reported number of cancer deaths.", "Smoking, occupational exposures and changes in diagnosis over time could affect these comparisons."],
     institutions: ["kazakhstan-ministry-of-health"], cancers: [],
     links: [doi("10.3390/ijerph23081037", "Int J Environ Res Public Health 2026"), pubmed("42652352")] }),
 ];

@@ -171,13 +171,28 @@ describe("the rest of the corpus", () => {
     for (const r of rows) expect(r.source.text).toContain("during the first 28 months");
   });
 
+  it("keeps the early and late estimates with the periods the papers report", () => {
+    const periods = (pmid: string) => ratios(pmid).filter(r => r.effectTime).map(r => {
+      expect(unsourcedNumbers(r)).toEqual([]);
+      return [r.estimate, effectTimeText(r)];
+    });
+    expect(periods("29946728")).toEqual([[0.2, "up to 1.85 months"], [0.12, "from 1.85 months"]]);
+    expect(ratios("29946728").filter(r => r.effectTime).map(r => r.hazards)).toEqual(["non-proportional", "non-proportional"]);
+    expect(periods("38740044")).toEqual([[1.28, "up to 42 months"]]);
+    expect(periods("41037274")).toEqual([2.93, 1.61, 1.56, 0.58].map(hr => [hr, "from 6 years"]));
+    expect(periods("43013837")).toEqual([
+      [0.99, "up to 6 months"], [0.42, "from 6 months"],
+      [1.01, "up to 6 months"], [0.5, "from 6 months"],
+    ]);
+  });
+
   it("holds no ratio typed against its own model or scale", () => {
     for (const { pmid, r } of all) {
       if (r.effectTime) expect(r.hazards, `${pmid} ${r.id ?? r.endpoint}`).not.toBe("proportional");
       if (r.effectTime && "at" in r.effectTime) expect(r.measure, `${pmid} ${r.id ?? r.endpoint}`).toBe("hazard-ratio");
       if (r.measure === "hazard-ratio" && timeVaryingRatioModel(r.model?.name)) expect(r.effectTime, `${pmid} ${r.id ?? r.endpoint}`).toBeDefined();
     }
-    expect(new Set(all.filter(x => x.r.effectTime).map(x => x.pmid))).toEqual(new Set([POSH, "37071094"]));
+    expect(new Set(all.filter(x => x.r.effectTime).map(x => x.pmid))).toEqual(new Set([POSH, "37071094", "29946728", "38740044", "41037274", "43013837"]));
   });
 
   /**
@@ -186,12 +201,13 @@ describe("the rest of the corpus", () => {
    * follow-up. This list only shrinks. It is not filled from the endpoint string, which is how the error it guards
    * against would be made.
    */
-  const AWAITING_SOURCE_REVIEW: Record<string, number> = { "38238616": 4 };
+  // PMID 38238616 reports one-year survival probabilities but gives no time-specific hazard model.
+  const UNRESOLVED_TIMING: Record<string, number> = { "38238616": 4 };
 
   it("has no new hazard ratio that names a time in its endpoint and leaves it untyped", () => {
     const found: Record<string, number> = {};
     for (const { pmid, r } of all) if (untypedRatioTime(r)) found[pmid] = (found[pmid] ?? 0) + 1;
-    expect(found).toEqual(AWAITING_SOURCE_REVIEW);
+    expect(found).toEqual(UNRESOLVED_TIMING);
     expect(untypedRatioTime({ kind: "relative-effect", measure: "hazard-ratio", endpoint: "Time to progression by age (per 10 years)" })).toBeUndefined();
     expect(untypedRatioTime({ kind: "relative-effect", measure: "hazard-ratio", endpoint: "5-year overall survival" })).toBeUndefined();
     expect(untypedRatioTime({ kind: "relative-effect", measure: "odds-ratio", endpoint: "Response at 12 weeks" })).toBeUndefined();

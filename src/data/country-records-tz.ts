@@ -239,7 +239,15 @@ const papers: PaperInput[] = [
       "It was less likely among rural women (aOR 0.66), the poorest (aOR 0.49) and women never covered by health insurance (aOR 0.58).",
     ],
     whatItMeans: "Cervical screening reached very few Tanzanian women by 2022, far below WHO's 70% target, and least of all those with the fewest resources.",
-    caveats: ["Self-reported screening.", "The 15 to 49 age range includes women younger than the screening target age."],
+    caveats: [
+      "Self-reported screening.",
+      "The 15 to 49 age range includes women younger than the screening target age.",
+      "A one-time survey: it cannot show that any of these characteristics caused a woman to be screened or not. Wealth was measured on the day of the survey, which may be long after screening.",
+      "The abstract gives an adjusted odds ratio of 3.56 for ages 30 to 49 and Table 2 prints 3.65.",
+      "In Table 2 the primary education and middle wealth ratios do not agree with the screening percentages in Table 1. Table 2 also labels the smoking rows the other way round from the text.",
+      "The HIV status categories in Table 1 add to 12,204 of the 15,254 women, with no explanation of the rest. The paper does not say how many women the adjusted model included.",
+      "Screening by zone is given in the text for three of nine zones; the others appear only in a figure and were not read. No sensitivity analysis is reported, and no interaction estimates are printed.",
+    ],
     cancers: ["cervical"],
     links: [doi("10.1186/s13690-025-01629-w", "Arch Public Health 2025"), pubmed("40410900")] }),
 

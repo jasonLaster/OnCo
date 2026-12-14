@@ -1,0 +1,3347 @@
+{
+ "40342845": [
+  {
+   "id": "40342845-emr-priority",
+   "cohort": "p332-ncg-survey",
+   "kind": "observed-proportion",
+   "endpoint": "Survey respondents who prioritised electronic medical records",
+   "endpointType": "clinical",
+   "analysisUnit": "stakeholders",
+   "population": "Respondents to a 2022 survey of National Cancer Grid member organizations in India about adopting digital technology in cancer care",
+   "groupBasis": "single-group",
+   "assessment": "2022 member survey",
+   "missingData": "The report gives the number who responded but not the number invited",
+   "groups": [
+    {
+     "group": "Survey respondents",
+     "numerator": 81,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12057217/",
+    "location": "Setting",
+    "text": "In a 2022 survey of member organizations to identify the requirements of oncologists in the adoption of digital technology to enhance cancer care, 80% of those who responded (81/101) prioritized electronic medical records."
+   }
+  }
+ ],
+ "40410900": [
+  {
+   "id": "40410900-ever-screened",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "single-group",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "groups": [
+    {
+     "group": "Women aged 15 to 49",
+     "percent": 7,
+     "denominator": 15254,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.58,
+      "upper": 7.93
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Results, prevalence of cervical cancer screening",
+    "text": "The overall prevalence of cervical cancer screening among women of reproductive aged 15–49 in Tanzania is 7% (95% CI: 6.58,7.93)."
+   },
+   "context": {
+    "location": "Methods, Study population",
+    "text": "The current analysis involved a weighted sample of 15,254 women of reproductive age (15–49 years)"
+   }
+  },
+  {
+   "id": "40410900-zones",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer by geographical zone, three of nine zones",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "missingData": "The text gives three of nine zones; values for the others appear only in the Figure 1 image and were not read",
+   "groups": [
+    {
+     "group": "Southern Highlands zone",
+     "percent": 13
+    },
+    {
+     "group": "Eastern zone",
+     "percent": 10
+    },
+    {
+     "group": "Southern zone",
+     "percent": 2.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Results, prevalence of cervical cancer screening",
+    "text": "The prevalence varied significantly across geographical zones and was higher (13%) and (10%) in the Southern Highlands and Eastern respectively and lowest (2.6%) in Southern zone as indicated in (Fig. 1)."
+   }
+  },
+  {
+   "id": "40410900-age-15-to-29",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, age: 15–29",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Age: 15–29",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Age: 15–29",
+     "percent": 3.1,
+     "denominator": 8343
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Age, 15–29",
+    "text": "Age | 15–29 | 8343 | 54.7 | 96.9 | 3.1 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-age-30-to-49",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, age: 30–49",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Age: 30–49",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Age: 30–49",
+     "percent": 12.2,
+     "denominator": 6911
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Age, 30–49",
+    "text": "30–49 | 6,911 | 45.3 | 87.8 | 12.2",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-age-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across age categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Age: 15–29",
+    "Age: 30–49"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Age, P-value",
+    "text": "Age | 15–29 | 8343 | 54.7 | 96.9 | 3.1 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-residence-urban",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, residence: Urban",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Residence: Urban",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Residence: Urban",
+     "percent": 11.7,
+     "denominator": 5446
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Residence, Urban",
+    "text": "Residence | Urban | 5446 | 35.7 | 88.3 | 11.7 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-residence-rural",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, residence: Rural",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Residence: Rural",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Residence: Rural",
+     "percent": 4.7,
+     "denominator": 9808
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Residence, Rural",
+    "text": "Rural | 9808 | 64.3 | 95.3 | 4.7",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-residence-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across residence categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Residence: Urban",
+    "Residence: Rural"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Residence, P-value",
+    "text": "Residence | Urban | 5446 | 35.7 | 88.3 | 11.7 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-education-none",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, education: None",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Education: None",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Education: None",
+     "percent": 3.1,
+     "denominator": 2450
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Education, None",
+    "text": "Education | None | 2450 | 16.1 | 96.9 | 3.1 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-education-primary",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, education: Primary",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Education: Primary",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Education: Primary",
+     "percent": 7.8,
+     "denominator": 8123
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Education, Primary",
+    "text": "Primary | 8123 | 53.3 | 92.2 | 7.8",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-education-secondary-and-above",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, education: Secondary and above",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Education: Secondary and above",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Education: Secondary and above",
+     "percent": 8.4,
+     "denominator": 4681
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Education, Secondary and above",
+    "text": "Secondary and above | 4681 | 30.7 | 91.6 | 8.4",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-education-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across education categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Education: None",
+    "Education: Primary",
+    "Education: Secondary and above"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Education, P-value",
+    "text": "Education | None | 2450 | 16.1 | 96.9 | 3.1 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-wealth-poor",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, wealth: Poor",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Wealth: Poor",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Wealth: Poor",
+     "percent": 3.0,
+     "denominator": 5044
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Wealth, Poor",
+    "text": "Wealth | Poor | 5044 | 33.1 | 97.0 | 3.0 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-wealth-middle",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, wealth: Middle",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Wealth: Middle",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Wealth: Middle",
+     "percent": 5.0,
+     "denominator": 2880
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Wealth, Middle",
+    "text": "Middle | 2880 | 18.9 | 95.0 | 5.0",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-wealth-rich",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, wealth: Rich",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Wealth: Rich",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Wealth: Rich",
+     "percent": 11.0,
+     "denominator": 7330
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Wealth, Rich",
+    "text": "Rich | 7330 | 48.0 | 89.0 | 11.0",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-wealth-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across wealth categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Wealth: Poor",
+    "Wealth: Middle",
+    "Wealth: Rich"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Wealth, P-value",
+    "text": "Wealth | Poor | 5044 | 33.1 | 97.0 | 3.0 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-occupation-unemployed",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, occupation: Unemployed",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Occupation: Unemployed",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Occupation: Unemployed",
+     "percent": 4.5,
+     "denominator": 5452
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Occupation, Unemployed",
+    "text": "Occupation | Unemployed | 5452 | 35.7 | 95.5 | 4.5 | 0.006",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-occupation-employed",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, occupation: Employed",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Occupation: Employed",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Occupation: Employed",
+     "percent": 8.8,
+     "denominator": 9802
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Occupation, Employed",
+    "text": "Employed | 9802 | 64.3 | 91.2 | 8.8",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-occupation-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across occupation categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Occupation: Unemployed",
+    "Occupation: Employed"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.006,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Occupation, P-value",
+    "text": "Occupation | Unemployed | 5452 | 35.7 | 95.5 | 4.5 | 0.006",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-marital-status-never-in-union",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, marital status: Never in union",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Marital status: Never in union",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Marital status: Never in union",
+     "percent": 3.6,
+     "denominator": 4047
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Marital status, Never in union",
+    "text": "Marital status | Never in union | 4047 | 26.5 | 96.4 | 3.6 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-marital-status-married",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, marital status: Married",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Marital status: Married",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Marital status: Married",
+     "percent": 8.1,
+     "denominator": 9252
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Marital status, Married",
+    "text": "Married | 9252 | 60.7 | 91.9 | 8.1",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-marital-status-separated",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, marital status: Separated",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Marital status: Separated",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Marital status: Separated",
+     "percent": 10.6,
+     "denominator": 1955
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Marital status, Separated",
+    "text": "Separated | 1955 | 12.8 | 89.4 | 10.6",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-marital-status-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across marital status categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Marital status: Never in union",
+    "Marital status: Married",
+    "Marital status: Separated"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Marital status, P-value",
+    "text": "Marital status | Never in union | 4047 | 26.5 | 96.4 | 3.6 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-sex-of-household-head-male",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, sex of household head: Male",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Sex of household head: Male",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Sex of household head: Male",
+     "percent": 6.9,
+     "denominator": 10918
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Sex of household head, Male",
+    "text": "Sex of household head | Male | 10,918 | 71.6 | 93.1 | 6.9 | 0.0370",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-sex-of-household-head-female",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, sex of household head: Female",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Sex of household head: Female",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Sex of household head: Female",
+     "percent": 8.2,
+     "denominator": 4336
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Sex of household head, Female",
+    "text": "Female | 4336 | 28.4 | 91.8 | 8.2",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-sex-of-household-head-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across sex of household head categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Sex of household head: Male",
+    "Sex of household head: Female"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.037,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Sex of household head, P-value",
+    "text": "Sex of household head | Male | 10,918 | 71.6 | 93.1 | 6.9 | 0.0370",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-parity-le-2",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, parity: ≤ 2",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Parity: ≤ 2",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Parity: ≤ 2",
+     "percent": 5.2,
+     "denominator": 8452
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Parity, ≤ 2",
+    "text": "Parity | ≤ 2 | 8452 | 55.4 | 94.8 | 5.2 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-parity-3-to-5",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, parity: 3–5",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Parity: 3–5",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Parity: 3–5",
+     "percent": 11.0,
+     "denominator": 4676
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Parity, 3–5",
+    "text": "3–5 | 4676 | 30.7 | 89.0 | 11.0",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-parity-ge-6",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, parity: ≥ 6",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Parity: ≥ 6",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Parity: ≥ 6",
+     "percent": 7.1,
+     "denominator": 2126
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Parity, ≥ 6",
+    "text": "≥ 6 | 2126 | 13.9 | 92.9 | 7.1",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-parity-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across parity categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Parity: ≤ 2",
+    "Parity: 3–5",
+    "Parity: ≥ 6"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Parity, P-value",
+    "text": "Parity | ≤ 2 | 8452 | 55.4 | 94.8 | 5.2 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-contraceptive-use-no",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, contraceptive use: No",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Contraceptive use: No",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Contraceptive use: No",
+     "percent": 5.9,
+     "denominator": 10536
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Contraceptive use, No",
+    "text": "Contraceptive use | No | 10,536 | 69.1 | 94.1 | 5.9 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-contraceptive-use-yes",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, contraceptive use: Yes",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Contraceptive use: Yes",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Contraceptive use: Yes",
+     "percent": 10.2,
+     "denominator": 4718
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Contraceptive use, Yes",
+    "text": "Yes | 4718 | 30.9 | 89.8 | 10.2",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-contraceptive-use-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across contraceptive use categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Contraceptive use: No",
+    "Contraceptive use: Yes"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Contraceptive use, P-value",
+    "text": "Contraceptive use | No | 10,536 | 69.1 | 94.1 | 5.9 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-covered-by-health-insurance-no",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, covered by health insurance: No",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Covered by health insurance: No",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Covered by health insurance: No",
+     "percent": 6.6,
+     "denominator": 14366
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Covered by health insurance, No",
+    "text": "Covered by health insurance | No | 14,366 | 94.2 | 93.4 | 6.6 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-covered-by-health-insurance-yes",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, covered by health insurance: Yes",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Covered by health insurance: Yes",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Covered by health insurance: Yes",
+     "percent": 18.0,
+     "denominator": 888
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Covered by health insurance, Yes",
+    "text": "Yes | 888 | 5.8 | 82.0 | 18.0",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-covered-by-health-insurance-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across covered by health insurance categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Covered by health insurance: No",
+    "Covered by health insurance: Yes"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Covered by health insurance, P-value",
+    "text": "Covered by health insurance | No | 14,366 | 94.2 | 93.4 | 6.6 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-terminated-pregnancy-no",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, terminated pregnancy: No",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Terminated pregnancy: No",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Terminated pregnancy: No",
+     "percent": 6.5,
+     "denominator": 13102
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Terminated pregnancy, No",
+    "text": "Terminated pregnancy | No | 13,102 | 85.9 | 93.5 | 6.5 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-terminated-pregnancy-yes",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, terminated pregnancy: Yes",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Terminated pregnancy: Yes",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Terminated pregnancy: Yes",
+     "percent": 11.7,
+     "denominator": 2152
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Terminated pregnancy, Yes",
+    "text": "Yes | 2152 | 14.1 | 88.3 | 11.7",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-terminated-pregnancy-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across terminated pregnancy categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Terminated pregnancy: No",
+    "Terminated pregnancy: Yes"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Terminated pregnancy, P-value",
+    "text": "Terminated pregnancy | No | 13,102 | 85.9 | 93.5 | 6.5 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-smoking-status-no",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, smoking status: No",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Smoking status: No",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Smoking status: No",
+     "percent": 7.2,
+     "denominator": 15243
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Smoking status, No",
+    "text": "Smoking status | No | 15,243 | 99.9 | 92.8 | 7.2 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-smoking-status-yes",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, smoking status: Yes",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Smoking status: Yes",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Smoking status: Yes",
+     "percent": 53.5,
+     "denominator": 11
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Smoking status, Yes",
+    "text": "Yes | 11 | 0.1 | 46.5 | 53.5",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-smoking-status-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across smoking status categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Smoking status: No",
+    "Smoking status: Yes"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Smoking status, P-value",
+    "text": "Smoking status | No | 15,243 | 99.9 | 92.8 | 7.2 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-hiv-status-positive",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, hiv status: Positive",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "HIV status: Positive",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "HIV status: Positive",
+     "percent": 33.0,
+     "denominator": 485
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, HIV status, Positive",
+    "text": "HIV status | Positive | 485 | 4.0 | 67.0 | 33.0 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "missingData": "The HIV status categories do not add up to the full sample, and the paper does not explain the remainder"
+  },
+  {
+   "id": "40410900-hiv-status-negative",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, hiv status: Negative",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "HIV status: Negative",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "HIV status: Negative",
+     "percent": 7.4,
+     "denominator": 11664
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, HIV status, Negative",
+    "text": "Negative | 11,664 | 95.6 | 92.6 | 7.4",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "missingData": "The HIV status categories do not add up to the full sample, and the paper does not explain the remainder"
+  },
+  {
+   "id": "40410900-hiv-status-declined-to-answer",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, hiv status: Declined to answer",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "HIV status: Declined to answer",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "HIV status: Declined to answer",
+     "percent": 26.1,
+     "denominator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, HIV status, Declined to answer",
+    "text": "Declined to answer | 4 | 0.04 | 73.9 | 26.1",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "missingData": "The HIV status categories do not add up to the full sample, and the paper does not explain the remainder"
+  },
+  {
+   "id": "40410900-hiv-status-do-not-know",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, hiv status: Do not know",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "HIV status: Do not know",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "HIV status: Do not know",
+     "percent": 2.3,
+     "denominator": 51
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, HIV status, Do not know",
+    "text": "Do not know | 51 | 0.4 | 97.7 | 2.3",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "missingData": "The HIV status categories do not add up to the full sample, and the paper does not explain the remainder"
+  },
+  {
+   "id": "40410900-hiv-status-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across hiv status categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "HIV status: Positive",
+    "HIV status: Negative",
+    "HIV status: Declined to answer",
+    "HIV status: Do not know"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, HIV status, P-value",
+    "text": "HIV status | Positive | 485 | 4.0 | 67.0 | 33.0 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-distance-to-health-facility-big-problem",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, distance to health facility: Big problem",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Distance to health facility: Big problem",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Distance to health facility: Big problem",
+     "percent": 5.1,
+     "denominator": 4393
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Distance to health facility, Big problem",
+    "text": "Distance to health facility | Big problem | 4393 | 28.8 | 94.9 | 5.1 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-distance-to-health-facility-not-a-big-problem",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, distance to health facility: Not a big problem",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Distance to health facility: Not a big problem",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Distance to health facility: Not a big problem",
+     "percent": 8.1,
+     "denominator": 10861
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Distance to health facility, Not a big problem",
+    "text": "Not a big problem | 10,861 | 71.2 | 91.9 | 8.1",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-distance-to-health-facility-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across distance to health facility categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Distance to health facility: Big problem",
+    "Distance to health facility: Not a big problem"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Distance to health facility, P-value",
+    "text": "Distance to health facility | Big problem | 4393 | 28.8 | 94.9 | 5.1 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-listening-radio-not-at-all",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, listening radio: Not at all",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Listening radio: Not at all",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Listening radio: Not at all",
+     "percent": 4.5,
+     "denominator": 6485
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Listening radio, Not at all",
+    "text": "Listening radio | Not at all | 6485 | 42.5 | 95.5 | 4.5 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-listening-radio-less-than-once-a-week",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, listening radio: Less than once a week",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Listening radio: Less than once a week",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Listening radio: Less than once a week",
+     "percent": 8.0,
+     "denominator": 3900
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Listening radio, Less than once a week",
+    "text": "Less than once a week | 3900 | 25.6 | 92.0 | 8.0",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-listening-radio-at-least-once-a-week",
+   "cohort": "p332-tz",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened for cervical cancer, listening radio: At least once a week",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened for cervical cancer, lifetime answer at the 2022 survey interview",
+   "subgroup": {
+    "definition": "Listening radio: At least once a week",
+    "basis": "measured-characteristic",
+    "containedIn": "p332-tz"
+   },
+   "groups": [
+    {
+     "group": "Listening radio: At least once a week",
+     "percent": 10.3,
+     "denominator": 4869
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Listening radio, At least once a week",
+    "text": "At least once a week | 4869 | 31.9 | 89.7 | 10.3",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   }
+  },
+  {
+   "id": "40410900-listening-radio-test",
+   "cohort": "p332-tz",
+   "kind": "comparison-test",
+   "endpoint": "Ever screened for cervical cancer, difference across listening radio categories",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Listening radio: Not at all",
+    "Listening radio: Less than once a week",
+    "Listening radio: At least once a week"
+   ],
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 1, Listening radio, P-value",
+    "text": "Listening radio | Not at all | 6485 | 42.5 | 95.5 | 4.5 | < 0.001",
+    "tableHeader": "Variable | Number of women and its percentage | Cervical cancer screening | Frequency | Percentage | No(%) | Yes (%) | P-value"
+   },
+   "context": {
+    "location": "Methods, Data management",
+    "text": "In the bivariate analysis using chi-square to determine the factors associated with CCS"
+   }
+  },
+  {
+   "id": "40410900-age-30-to-49-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, age: 30–49 versus 15–29",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "30–49",
+   "referenceGroup": "15–29",
+   "adjustment": "unadjusted",
+   "estimate": 4.32,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 3.6,
+    "upper": 5.18
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Age, 30–49",
+    "text": "30–49 | 4.32 | 3.60–5.18 | < 0.001 | 3.65 | 2.75–4.60",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-age-30-to-49-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, age: 30–49 versus 15–29",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "30–49",
+   "referenceGroup": "15–29",
+   "adjustment": "adjusted",
+   "estimate": 3.65,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.75,
+    "upper": 4.6
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Age, 30–49",
+    "text": "30–49 | 4.32 | 3.60–5.18 | < 0.001 | 3.65 | 2.75–4.60",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   },
+   "sourceConflict": {
+    "text": "women aged 30–49 years (adjusted Odds Ratio (aOR) = 3.56, 95% CI = 2.75, 4.60)",
+    "location": "Abstract, Results",
+    "note": "The abstract and Results text give 3.56; Table 2 prints 3.65 with the same interval."
+   }
+  },
+  {
+   "id": "40410900-residence-rural-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, residence: Rural versus Urban",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Rural",
+   "referenceGroup": "Urban",
+   "adjustment": "unadjusted",
+   "estimate": 0.38,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.31,
+    "upper": 0.45
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Residence, Rural",
+    "text": "Rural | 0.38 | 0.31–0.45 | < 0.001 | 0.66 | 0.53–0.82",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-residence-rural-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, residence: Rural versus Urban",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Rural",
+   "referenceGroup": "Urban",
+   "adjustment": "adjusted",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 0.82
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Residence, Rural",
+    "text": "Rural | 0.38 | 0.31–0.45 | < 0.001 | 0.66 | 0.53–0.82",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-education-primary-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, education: Primary versus Secondary + (printed value conflicts with Table 1)",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Primary",
+   "referenceGroup": "Secondary +",
+   "adjustment": "unadjusted",
+   "estimate": 2.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.94,
+    "upper": 3.59
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Education, Primary",
+    "text": "Primary | 2.64 | 0.94–3.59 | 0.567 | 1.90 | 0.78–2.60",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.567,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "Education | None | 2450 | 16.1 | 96.9 | 3.1; Primary | 8123 | 53.3 | 92.2 | 7.8; Secondary and above | 4681 | 30.7 | 91.6 | 8.4",
+    "location": "Table 1, Education",
+    "note": "The printed ratio does not agree with the screening percentages in Table 1 and does not sit centrally in its interval. Its direction cannot be relied on."
+   }
+  },
+  {
+   "id": "40410900-education-primary-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, education: Primary versus Secondary + (printed value conflicts with Table 1)",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Primary",
+   "referenceGroup": "Secondary +",
+   "adjustment": "adjusted",
+   "estimate": 1.9,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.78,
+    "upper": 2.6
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Education, Primary",
+    "text": "Primary | 2.64 | 0.94–3.59 | 0.567 | 1.90 | 0.78–2.60",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   },
+   "sourceConflict": {
+    "text": "Education | None | 2450 | 16.1 | 96.9 | 3.1; Primary | 8123 | 53.3 | 92.2 | 7.8; Secondary and above | 4681 | 30.7 | 91.6 | 8.4",
+    "location": "Table 1, Education",
+    "note": "The printed ratio does not agree with the screening percentages in Table 1 and does not sit centrally in its interval. Its direction cannot be relied on."
+   }
+  },
+  {
+   "id": "40410900-education-no-education-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, education: No education versus Secondary +",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "No education",
+   "referenceGroup": "Secondary +",
+   "adjustment": "unadjusted",
+   "estimate": 0.35,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.25,
+    "upper": 0.48
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Education, No education",
+    "text": "No education | 0.35 | 0.25-0.48 | < 0.001 | 0.43 | 0.30–0.60",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-education-no-education-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, education: No education versus Secondary +",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "No education",
+   "referenceGroup": "Secondary +",
+   "adjustment": "adjusted",
+   "estimate": 0.43,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.6
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Education, No education",
+    "text": "No education | 0.35 | 0.25-0.48 | < 0.001 | 0.43 | 0.30–0.60",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-wealth-middle-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, wealth: Middle versus Rich (printed value conflicts with Table 1)",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Middle",
+   "referenceGroup": "Rich",
+   "adjustment": "unadjusted",
+   "estimate": 1.72,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.81,
+    "upper": 2.23
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Wealth, Middle",
+    "text": "Middle | 1.72 | 0.81–2.23 | 0.283 | 1.18 | 0.52–1.60",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.283,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "text": "Wealth | Poor | 5044 | 33.1 | 97.0 | 3.0; Middle | 2880 | 18.9 | 95.0 | 5.0; Rich | 7330 | 48.0 | 89.0 | 11.0",
+    "location": "Table 1, Wealth",
+    "note": "The printed ratio does not agree with the screening percentages in Table 1 and does not sit centrally in its interval. Its direction cannot be relied on."
+   }
+  },
+  {
+   "id": "40410900-wealth-middle-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, wealth: Middle versus Rich (printed value conflicts with Table 1)",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Middle",
+   "referenceGroup": "Rich",
+   "adjustment": "adjusted",
+   "estimate": 1.18,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 1.6
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Wealth, Middle",
+    "text": "Middle | 1.72 | 0.81–2.23 | 0.283 | 1.18 | 0.52–1.60",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   },
+   "sourceConflict": {
+    "text": "Wealth | Poor | 5044 | 33.1 | 97.0 | 3.0; Middle | 2880 | 18.9 | 95.0 | 5.0; Rich | 7330 | 48.0 | 89.0 | 11.0",
+    "location": "Table 1, Wealth",
+    "note": "The printed ratio does not agree with the screening percentages in Table 1 and does not sit centrally in its interval. Its direction cannot be relied on."
+   }
+  },
+  {
+   "id": "40410900-wealth-poor-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, wealth: Poor versus Rich",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Poor",
+   "referenceGroup": "Rich",
+   "adjustment": "unadjusted",
+   "estimate": 0.24,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.2,
+    "upper": 0.31
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Wealth, Poor",
+    "text": "Poor | 0.24 | 0.20–0.31 | < 0.001 | 0.49 | 0.37–0.66",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-wealth-poor-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, wealth: Poor versus Rich",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Poor",
+   "referenceGroup": "Rich",
+   "adjustment": "adjusted",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 0.66
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Wealth, Poor",
+    "text": "Poor | 0.24 | 0.20–0.31 | < 0.001 | 0.49 | 0.37–0.66",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-occupation-unemployed-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, occupation: Unemployed versus Employed",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Unemployed",
+   "referenceGroup": "Employed",
+   "adjustment": "unadjusted",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.59
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Occupation, Unemployed",
+    "text": "Unemployed | 0.49 | 0.41–0.59 | < 0.001 | 0.78 | 0.65–0.95",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-occupation-unemployed-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, occupation: Unemployed versus Employed",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Unemployed",
+   "referenceGroup": "Employed",
+   "adjustment": "adjusted",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.65,
+    "upper": 0.95
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Occupation, Unemployed",
+    "text": "Unemployed | 0.49 | 0.41–0.59 | < 0.001 | 0.78 | 0.65–0.95",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   },
+   "sourceConflict": {
+    "text": "unemployed (aOR = 0.78, 95% CI = 0.65, 0.952)",
+    "location": "Abstract, Results",
+    "note": "The abstract prints the upper bound as 0.952; Table 2 prints 0.95."
+   }
+  },
+  {
+   "id": "40410900-marital-status-married-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, marital status: Married versus Never in union",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Married",
+   "referenceGroup": "Never in union",
+   "adjustment": "unadjusted",
+   "estimate": 2.39,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.91,
+    "upper": 3.0
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Marital status, Married",
+    "text": "Married | 2.39 | 1.91-3.00 | < 0.001 | 1.44 | 1.11–1.87",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-marital-status-married-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, marital status: Married versus Never in union",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Married",
+   "referenceGroup": "Never in union",
+   "adjustment": "adjusted",
+   "estimate": 1.44,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.11,
+    "upper": 1.87
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Marital status, Married",
+    "text": "Married | 2.39 | 1.91-3.00 | < 0.001 | 1.44 | 1.11–1.87",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-marital-status-separated-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, marital status: Separated versus Never in union",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Separated",
+   "referenceGroup": "Never in union",
+   "adjustment": "unadjusted",
+   "estimate": 3.22,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.43,
+    "upper": 4.28
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Marital status, Separated",
+    "text": "Separated | 3.22 | 2.43–4.28 | < 0.001 | 1.64 | 1.20–2.24",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-marital-status-separated-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, marital status: Separated versus Never in union",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Separated",
+   "referenceGroup": "Never in union",
+   "adjustment": "adjusted",
+   "estimate": 1.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.2,
+    "upper": 2.24
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Marital status, Separated",
+    "text": "Separated | 3.22 | 2.43–4.28 | < 0.001 | 1.64 | 1.20–2.24",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-sex-of-household-head-female-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, sex of household head: Female versus Male",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Female",
+   "referenceGroup": "Male",
+   "adjustment": "unadjusted",
+   "estimate": 1.21,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.01,
+    "upper": 1.45
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Sex of household head, Female",
+    "text": "Female | 1.21 | 1.01–1.45 | 0.037 | 1.04 | 0.84–1.29",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.037,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "40410900-sex-of-household-head-female-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, sex of household head: Female versus Male",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Female",
+   "referenceGroup": "Male",
+   "adjustment": "adjusted",
+   "estimate": 1.04,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.84,
+    "upper": 1.29
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Sex of household head, Female",
+    "text": "Female | 1.21 | 1.01–1.45 | 0.037 | 1.04 | 0.84–1.29",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-parity-3-to-5-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, parity: 3–5 versus ≥ 6",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "3–5",
+   "referenceGroup": "≥ 6",
+   "adjustment": "unadjusted",
+   "estimate": 1.63,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.3,
+    "upper": 2.03
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Parity, 3–5",
+    "text": "3–5 | 1.63 | 1.30–2.03 | < 0.001 | 1.26 | 0.99–1.60",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-parity-3-to-5-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, parity: 3–5 versus ≥ 6",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "3–5",
+   "referenceGroup": "≥ 6",
+   "adjustment": "adjusted",
+   "estimate": 1.26,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.99,
+    "upper": 1.6
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Parity, 3–5",
+    "text": "3–5 | 1.63 | 1.30–2.03 | < 0.001 | 1.26 | 0.99–1.60",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-parity-le-2-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, parity: ≤ 2 versus ≥ 6",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "≤ 2",
+   "referenceGroup": "≥ 6",
+   "adjustment": "unadjusted",
+   "estimate": 0.71,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 0.91
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Parity, ≤ 2",
+    "text": "≤ 2 | 0.71 | 0.56–0.91 | 0.006 | 1.06 | 0.80–1.40",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.006,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "40410900-parity-le-2-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, parity: ≤ 2 versus ≥ 6",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "≤ 2",
+   "referenceGroup": "≥ 6",
+   "adjustment": "adjusted",
+   "estimate": 1.06,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.8,
+    "upper": 1.4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Parity, ≤ 2",
+    "text": "≤ 2 | 0.71 | 0.56–0.91 | 0.006 | 1.06 | 0.80–1.40",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-contraceptive-use-no-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, contraceptive use: No versus Yes",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "No",
+   "referenceGroup": "Yes",
+   "adjustment": "unadjusted",
+   "estimate": 0.55,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.47,
+    "upper": 0.67
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Contraceptive use, No",
+    "text": "No | 0.55 | 0.47–0.67 | < 0.001 | 0.82 | 0.70–0.97",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-contraceptive-use-no-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, contraceptive use: No versus Yes",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "No",
+   "referenceGroup": "Yes",
+   "adjustment": "adjusted",
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 0.97
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Contraceptive use, No",
+    "text": "No | 0.55 | 0.47–0.67 | < 0.001 | 0.82 | 0.70–0.97",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-covered-by-health-insurance-no-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, covered by health insurance: No versus Yes",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "No",
+   "referenceGroup": "Yes",
+   "adjustment": "unadjusted",
+   "estimate": 0.32,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.25,
+    "upper": 0.41
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Covered by health insurance, No",
+    "text": "No | 0.32 | 0.25–0.41 | < 0.001 | 0.58 | 0.45–0.74",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-covered-by-health-insurance-no-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, covered by health insurance: No versus Yes",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "No",
+   "referenceGroup": "Yes",
+   "adjustment": "adjusted",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 0.74
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Covered by health insurance, No",
+    "text": "No | 0.32 | 0.25–0.41 | < 0.001 | 0.58 | 0.45–0.74",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-terminated-pregnancy-yes-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, terminated pregnancy: Yes versus No",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Yes",
+   "referenceGroup": "No",
+   "adjustment": "unadjusted",
+   "estimate": 1.91,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.56,
+    "upper": 2.33
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Terminated pregnancy, Yes",
+    "text": "Yes | 1.91 | 1.56–2.33 | < 0.001 | 1.21 | 0.99–1.48",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-terminated-pregnancy-yes-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, terminated pregnancy: Yes versus No",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Yes",
+   "referenceGroup": "No",
+   "adjustment": "adjusted",
+   "estimate": 1.21,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.99,
+    "upper": 1.48
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Terminated pregnancy, Yes",
+    "text": "Yes | 1.91 | 1.56–2.33 | < 0.001 | 1.21 | 0.99–1.48",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-smoking-status-smokers-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, smoking status: Smokers versus Non-smokers",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Smokers",
+   "referenceGroup": "Non-smokers",
+   "adjustment": "unadjusted",
+   "estimate": 14.85,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 3.0,
+    "upper": 73.62
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Smoking status, No",
+    "text": "No | 14.85 | 3.00-73.62 | < 0.001 | 11.75 | 1.93–71.60",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "sourceConflict": {
+    "text": "Smoking status | Yes | 1 | No | 14.85",
+    "location": "Table 2, Smoking status",
+    "note": "Table 2 labels smoking Yes as the reference and prints this ratio on the No row. The abstract and Results give the adjusted ratio for smokers, and Table 1 shows more screening among smokers. Read here as smokers versus non-smokers."
+   }
+  },
+  {
+   "id": "40410900-smoking-status-smokers-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, smoking status: Smokers versus Non-smokers",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Smokers",
+   "referenceGroup": "Non-smokers",
+   "adjustment": "adjusted",
+   "estimate": 11.75,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.93,
+    "upper": 71.6
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Smoking status, No",
+    "text": "No | 14.85 | 3.00-73.62 | < 0.001 | 11.75 | 1.93–71.60",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   },
+   "sourceConflict": {
+    "text": "Smoking status | Yes | 1 | No | 11.75",
+    "location": "Table 2, Smoking status",
+    "note": "Table 2 labels smoking Yes as the reference and prints this ratio on the No row. The abstract and Results give the adjusted ratio for smokers, and Table 1 shows more screening among smokers. Read here as smokers versus non-smokers."
+   }
+  },
+  {
+   "id": "40410900-hiv-status-positive-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, hiv status: Positive versus Negative",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Positive",
+   "referenceGroup": "Negative",
+   "adjustment": "unadjusted",
+   "estimate": 6.16,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 4.66,
+    "upper": 8.14
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, HIV status, Positive",
+    "text": "Positive | 6.16 | 4.66–8.14 | < 0.001 | 5.72 | 4.33–7.56",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-hiv-status-positive-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, hiv status: Positive versus Negative",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Positive",
+   "referenceGroup": "Negative",
+   "adjustment": "adjusted",
+   "estimate": 5.72,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 4.33,
+    "upper": 7.56
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, HIV status, Positive",
+    "text": "Positive | 6.16 | 4.66–8.14 | < 0.001 | 5.72 | 4.33–7.56",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-hiv-status-declined-to-answer-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, hiv status: Declined to answer versus Negative",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Declined to answer",
+   "referenceGroup": "Negative",
+   "adjustment": "unadjusted",
+   "estimate": 4.43,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 42.56
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, HIV status, Declined to answer",
+    "text": "Declined to answer | 4.43 | 0.46–42.56 | 0.197 | 5.66 | 0.38–83.82",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.197,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "40410900-hiv-status-declined-to-answer-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, hiv status: Declined to answer versus Negative",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Declined to answer",
+   "referenceGroup": "Negative",
+   "adjustment": "adjusted",
+   "estimate": 5.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 83.82
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, HIV status, Declined to answer",
+    "text": "Declined to answer | 4.43 | 0.46–42.56 | 0.197 | 5.66 | 0.38–83.82",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-hiv-status-do-not-know-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, hiv status: Do not know versus Negative",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Do not know",
+   "referenceGroup": "Negative",
+   "adjustment": "unadjusted",
+   "estimate": 0.3,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.04,
+    "upper": 2.17
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, HIV status, Do not know",
+    "text": "Do not know | 0.30 | 0.04–2.17 | 0.230 | 0.53 | 0.07–4.24",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.23,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "40410900-hiv-status-do-not-know-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, hiv status: Do not know versus Negative",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Do not know",
+   "referenceGroup": "Negative",
+   "adjustment": "adjusted",
+   "estimate": 0.53,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.07,
+    "upper": 4.24
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, HIV status, Do not know",
+    "text": "Do not know | 0.30 | 0.04–2.17 | 0.230 | 0.53 | 0.07–4.24",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-distance-to-health-facility-big-problem-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, distance to health facility: Big problem versus Not big problem",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Big problem",
+   "referenceGroup": "Not big problem",
+   "adjustment": "unadjusted",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 0.74
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Distance to health facility, Big problem",
+    "text": " | Big problem | 0.61 | 0.50–0.74 | < 0.001 | 0.94 | 0.76–1.16",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-distance-to-health-facility-big-problem-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, distance to health facility: Big problem versus Not big problem",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Big problem",
+   "referenceGroup": "Not big problem",
+   "adjustment": "adjusted",
+   "estimate": 0.94,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.76,
+    "upper": 1.16
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Distance to health facility, Big problem",
+    "text": " | Big problem | 0.61 | 0.50–0.74 | < 0.001 | 0.94 | 0.76–1.16",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-listening-radio-less-than-once-a-week-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, listening radio: Less than once a week versus Not at all",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Less than once a week",
+   "referenceGroup": "Not at all",
+   "adjustment": "unadjusted",
+   "estimate": 1.86,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.49,
+    "upper": 2.33
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Listening radio, Less than once a week",
+    "text": "Less than once a week | 1.86 | 1.49–2.33 | <0.001 | 1.24 | 0.98–1.57",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-listening-radio-less-than-once-a-week-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, listening radio: Less than once a week versus Not at all",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "Less than once a week",
+   "referenceGroup": "Not at all",
+   "adjustment": "adjusted",
+   "estimate": 1.24,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.98,
+    "upper": 1.57
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Listening radio, Less than once a week",
+    "text": "Less than once a week | 1.86 | 1.49–2.33 | <0.001 | 1.24 | 0.98–1.57",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  },
+  {
+   "id": "40410900-listening-radio-at-least-once-a-week-or",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, listening radio: At least once a week versus Not at all",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "At least once a week",
+   "referenceGroup": "Not at all",
+   "adjustment": "unadjusted",
+   "estimate": 2.47,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.04,
+    "upper": 2.99
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Listening radio, At least once a week",
+    "text": "At least once a week | 2.47 | 2.04–2.99 | <0.001 | 1.46 | 1.20–1.78",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "40410900-listening-radio-at-least-once-a-week-aor",
+   "cohort": "p332-tz",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Ever screened for cervical cancer, listening radio: At least once a week versus Not at all",
+   "endpointType": "clinical",
+   "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
+   "groupBasis": "measured-characteristic",
+   "group": "At least once a week",
+   "referenceGroup": "Not at all",
+   "adjustment": "adjusted",
+   "estimate": 1.46,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.2,
+    "upper": 1.78
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
+    "location": "Table 2, Listening radio, At least once a week",
+    "text": "At least once a week | 2.47 | 2.04–2.99 | <0.001 | 1.46 | 1.20–1.78",
+    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+   },
+   "model": {
+    "type": "logistic",
+    "name": "Survey-weighted multivariable binary logistic regression",
+    "covariates": [
+     "Age",
+     "Residence",
+     "Education",
+     "Wealth",
+     "Occupation",
+     "Marital status",
+     "Sex of household head",
+     "Parity",
+     "Contraceptive use",
+     "Covered by health insurance",
+     "Terminated pregnancy",
+     "Smoking status",
+     "HIV status",
+     "Distance to health facility",
+     "Listening radio"
+    ]
+   }
+  }
+ ]
+}

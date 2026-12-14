@@ -23,7 +23,7 @@ const limits = {
   paired: "Repeat biopsy selected people who survived to sampling. Treatment histories overlap and the paper gives no separate denominators for the two drug classes.",
   era: "Relative survival compares survival after diagnosis with expected survival in the general population. Earlier detection and changes in treatment can both affect it.",
   age: "The comparison uses expected survival among Swiss men. Screening, underlying health and stage at diagnosis may differ by age.",
-  stage: "The denominator is expected survival in the general population. A relative estimate above 100% is possible if healthier people are more likely to undergo testing. Missing stage or grade limits comparisons.",
+  stage: "The denominator is expected survival in the general population. Relative survival can exceed that expectation if healthier people are more likely to undergo testing. Missing stage or grade limits comparisons.",
   mortality: "The denominator is the male population of Switzerland. A population mortality rate cannot estimate an individual patient's risk or the effect of screening.",
   scores: "The trial was open label. Scores were assessed only until progression, with no adjustment for multiple comparisons. The reported mean differences were below the study’s threshold for clinical importance.",
   early: "This early comparison was exploratory. The interval allows both more and less deterioration with enzalutamide.",

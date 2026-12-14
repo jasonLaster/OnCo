@@ -98,7 +98,7 @@ herb("objective-response", ["p27-herb-positive-orr"],
   "The one-sided test compared response with a 15% benchmark. It cannot show a survival benefit.");
 herb("objective-response", ["p27-herb-low-orr"],
   "One person in the exploratory HER2-low cohort responded to trastuzumab deruxtecan (12.5%).",
-  "With only 8 people, the response estimate is very uncertain. The 95% confidence interval spans 0.3% to 52.7%.");
+  "With only eight people, the response estimate is very uncertain. The 95% confidence interval spans 0.3% to 52.7%.");
 herb("progression-free-survival", ["p27-herb-positive-pfs", "p27-herb-low-pfs"],
   "Local investigators estimated median progression-free survival of 5.1 months in HER2-positive disease and 3.5 months in HER2-low disease.",
   "Local investigators knew the treatment when they assessed progression. The groups differed in prior therapy and performance status.");

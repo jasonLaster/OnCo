@@ -84,7 +84,7 @@ export const decisions: DecisionModelInput[] = [
         intervention: ["nivolumab", "cabozantinib"],
         argumentsFor: [
           { claim: "rcc-1l-nivolumab-cabozantinib-os-intermediate-poor", summary: "In intermediate- or poor-risk disease survival was longer than with sunitinib at 44 months." },
-          { claim: "rcc-1l-nivolumab-cabozantinib-os-narrowing", summary: "Survival stayed longer than with sunitinib at 5.6 years, by a narrower margin." },
+          { claim: "rcc-1l-nivolumab-cabozantinib-os-narrowing", summary: "Survival stayed longer than with sunitinib after a median follow-up of 67.6 months, by a narrower margin." },
         ],
         argumentsAgainst: [
           { claim: "rcc-1l-nivolumab-cabozantinib-os-favorable", summary: "In favourable-risk disease no survival advantage was seen." },

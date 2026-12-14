@@ -238,7 +238,7 @@ const limits = {
   series: "This individual study contributes to the pooled review. It does not supply an independent confirmation of the pooled rate.",
   incidence: "These are study-level estimates. The authors used random effects for interpretation and had no separate estimate for open operations alone.",
   registry: "Hospital case mix and referral patterns can affect detection. The comparison between studies cannot establish the effect of an operation.",
-  stage: "The stages draw on different subsets of studies. The separate pooled rates do not form a distribution that adds to 100%.",
+  stage: "The stages draw on different subsets of studies. The separate pooled rates are not shares of a single total.",
   demog: "The paper uses inconsistent labels for the overall group. The study subsets vary and these characteristics cannot predict an individual diagnosis.",
   prognosis: "Differences in stage at diagnosis may explain the association. Some survival estimates were reconstructed from published curves.",
   dfs: "Only one study contributed the two stage groups. The interval allows both a higher and a lower hazard.",

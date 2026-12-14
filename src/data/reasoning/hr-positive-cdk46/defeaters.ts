@@ -47,7 +47,7 @@ export const defeaters: Defeater[] = [
     basis: { result: "pallas-palbociclib-early-discontinuation" },
     status: "resolved",
     resolution: {
-      statement: "Mayer et al. (J Clin Oncol 2022, PMID 34995105) found no association between longer palbociclib duration or exposure intensity of 70% or more and invasive disease-free survival, and an inverse-probability-weighted per-protocol analysis still showed no benefit (hazard ratio 0.89, 95% CI 0.72 to 1.11).",
+      statement: "Mayer et al. (J Clin Oncol 2022, PMID 34995105) found no association between longer palbociclib duration, or exposure intensity at or above the threshold they tested, and invasive disease-free survival, and an inverse-probability-weighted per-protocol analysis still showed no benefit (hazard ratio 0.89, 95% CI 0.72 to 1.11).",
       basis: { result: "pallas-idfs-hr-weighted-per-protocol" },
     },
   },

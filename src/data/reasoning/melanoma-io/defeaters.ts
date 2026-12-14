@@ -58,7 +58,7 @@ export const defeaters: Defeater[] = [
     id: "checkmate-238-comparator-was-active",
     target: { claim: "mel-adjuvant-nivolumab-vs-ipilimumab-os" },
     kind: "undercutting",
-    statement: "CheckMate-238 compared nivolumab with ipilimumab, itself an active adjuvant drug, not with observation. Its survival result does not say whether adjuvant nivolumab lengthens life against no adjuvant treatment, and KEYNOTE-054's 7-year report gives no overall survival for pembrolizumab against placebo.",
+    statement: "CheckMate-238 compared nivolumab with ipilimumab, itself an active adjuvant drug, not with observation. Its survival result does not say whether adjuvant nivolumab lengthens life against no adjuvant treatment, and KEYNOTE-054's seven-year report gives no overall survival for pembrolizumab against placebo.",
     basis: { result: "checkmate-238-os-hr-9y" },
     status: "residual",
   },

@@ -44,7 +44,7 @@ const limits = {
   attrition: "The discussion gives approximate reasons for attrition without exact denominators. They cannot be added across different stages of eligibility.",
   cvt: "The Costa Rican cohort was older with no age overlap for adjustment. This is an antibody response measured by ELISA, with no direct measure of cancer prevention.",
   india: "Age and vaccine formulation differed between cohorts. The measured response was an antibody concentration or seroconversion. Clinical protection was not measured.",
-  discrepancy: "The abstract gives the estimate for the younger subgroup. The main Results and Table 3 agree on the estimate across ages. This comparison used historical controls.",
+  discrepancy: "The abstract gives the estimate for the younger subgroup. The main Results and the comparison table agree on the estimate across ages. This comparison used historical controls.",
   young: "The age restriction was post hoc. The comparison used different vaccine formulations and measured antibody response only.",
   primary: "The event was the first qualifying diagnosis by any route during follow-up. The trial was not powered to establish a mortality benefit.",
   sequence: "Formal testing stopped at the first comparison. These intervals have no multiplicity adjustment and cannot establish benefit.",

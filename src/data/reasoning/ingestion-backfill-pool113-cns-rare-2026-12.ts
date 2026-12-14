@@ -69,7 +69,7 @@ const limits = {
   netSafety: "Follow-up for late toxicity was limited. The study could miss uncommon or delayed harms.",
   nineteen: "The text uses a smaller denominator than the treated cohort. It does not explain the missing assessment.",
   hold: "These overlapping events prompted a protocol change. The initial second-dose experience cannot estimate risk under the revised schedule.",
-  marrow: "The estimated exposures do not establish a safe threshold. The text reports severe neutropenia throughout the higher exposure group, but Table 4 lists grade 2 for one such patient.",
+  marrow: "The estimated exposures do not establish a safe threshold. The text reports severe neutropenia throughout the higher exposure group, but the table of blood toxicity lists grade 2 for one such patient.",
   discrepancy: "Table 4 gives each patient's maximum grades. The narrative differs on concurrent white cell and neutrophil toxicity. The table cannot assign each maximum to a particular cycle.",
   netIndividual: "This participant is part of the overall response analysis. Exposure was estimated and treatment timing changed during the trial.",
   device: "Patients had to be suitable for implantation at surgery. The small study may have missed uncommon complications.",

@@ -50,13 +50,13 @@ const limits = {
   responders: "Response is determined after randomisation. Duration among responders cannot be generalised to every participant or used to infer longer survival.",
   ocFatal: "The authors describe the fatal event in each arm during the safety window. Timing alone cannot establish causation.",
   ocDeaths: "These are crude percentages in the treated population. Survival analyses instead followed all randomised patients and accounted for censoring.",
-  severity: "The text lists these percentages after discussing grade 4 events without repeating the grade. The preferred-term table separately combines grades 3 through 5.",
+  severity: "The text lists these percentages after discussing grade 4 events without repeating the grade. The preferred-term table separately combines grades 3 to 5.",
   earlySafety: "These figures are historical. The final report updates safety follow-up and explains changes to event coding. A value below one percent is an upper bound.",
   ocSafe: "Safety followed treatment received. Some placebo recipients received bevacizumab and were counted with that group. Exposure differed and adverse events may overlap.",
   interest: "The safety categories group related events. Their counts can differ from individual preferred terms. The analysis grouped patients by treatment received.",
   preferred: "The table lists selected coded terms regardless of attribution. These can overlap broader safety categories. Exposure differed between the treated groups.",
   subsequent: "Post-progression therapy was unrestricted and can influence overall survival. A subsequent treatment was not randomly assigned.",
-  reversed: "Table 2 and the discussion agree on the placebo arm. The results paragraph reverses the arms, so the direction should be read cautiously.",
+  reversed: "The subsequent-therapy table and the discussion agree on the placebo arm. The results paragraph reverses the arms, so the direction should be read cautiously.",
 };
 
 type Design = Pick<ResultBindingInput, "intervention" | "comparator" | "comparatorKind" | "regimen"> & {

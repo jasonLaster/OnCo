@@ -313,7 +313,7 @@ sun("deaths", ae,
   "The causes included disease progression and sepsis. The investigators attributed the cardiac arrest in a patient with prior heart disease to treatment.");
 
 // Paclitaxel versus pegylated liposomal doxorubicin
-const ksSafety = "The toxicity analysis included 82 patients, more than the 73 in the main analysis. The populations should be kept separate.";
+const ksSafety = "The toxicity analysis included more patients than the 73 in the main analysis. The populations should be kept separate.";
 
 ks("pfs", pfs,
   "Median progression-free survival was 17.5 months on paclitaxel (95% CI 12.8–21) and 12.2 months on liposomal doxorubicin (95% CI 8.2–33.7).",

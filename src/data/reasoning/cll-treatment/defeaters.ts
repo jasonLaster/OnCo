@@ -37,7 +37,7 @@ export const defeaters: Defeater[] = [
   },
   {
     id: "cll-flair-tp53-gap", kind: "undermining", status: "open", target: { claim: "cll-flair-pfs" },
-    statement: "The abstract does not state how people with deletion 17p or a TP53 mutation were handled in the comparison with fludarabine, cyclophosphamide and rituximab. The estimate is read here as covering fit patients with TP53 status left open, and it may not describe TP53-altered disease.",
+    statement: "The abstract does not state how people with a deletion of the chromosome arm that carries TP53, or a TP53 mutation, were handled in the comparison with fludarabine, cyclophosphamide and rituximab. The estimate is read here as covering fit patients with TP53 status left open, and it may not describe TP53-altered disease.",
     basis: { result: "cll-flair-pfs-hr-2024" },
   },
   {
@@ -77,7 +77,7 @@ export const defeaters: Defeater[] = [
   },
   {
     id: "cll-cll13-tp53-excluded", kind: "undermining", status: "residual", target: { claim: "cll-cll13-gv-pfs" },
-    statement: "CLL13 enrolled fit patients without a TP53 aberration. The estimate does not describe people with deletion 17p or a TP53 mutation, who were not randomised in this trial.",
+    statement: "CLL13 enrolled fit patients without a TP53 aberration. The estimate does not describe people with a deletion of the chromosome arm that carries TP53, or a TP53 mutation, who were not randomised in this trial.",
     basis: { result: "cll-cll13-pfs-hr-gv-2023" },
   },
   {

@@ -80,7 +80,7 @@ const limits = {
   small: "Few patients had this lymphoma subtype. Its response and progression rates are uncertain.",
   cause: "The cause remained undetermined in two deaths classified as unrelated to relapse.",
   tox: "The safety data include lymphodepletion and supportive care. The first ten patients received prophylactic tocilizumab.",
-  icans: "The Results and Discussion report 31.6% for neurotoxicity of any grade. The abstract reports 26.3%.",
+  icans: "The Results and Discussion report 31.6% for neurotoxicity of any grade. The abstract reports a lower percentage.",
   assessed: "The paper gives no clear denominator for this assessment. Its percentage cannot be applied to all infused patients.",
   update: "This is the five-year MURANO update. The authors treated the P values as descriptive. Investigators assessed progression.",
   arm: "This estimate describes the venetoclax arm alone. Follow-up continued beyond the reported analysis.",

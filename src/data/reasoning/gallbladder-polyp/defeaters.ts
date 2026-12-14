@@ -12,7 +12,7 @@ export const defeaters: Defeater[] = [
     { quote: { label: "Fung et al., Canadian update, abstract", url: "https://pubmed.ncbi.nlm.nih.gov/40483673/", checkedOn: "2026-12-11",
       text: "The updated guidance reflects a shift toward assessing polyp morphology and reduced surveillance and intervention for small polyps, endorsing the SRU's evidence-based, risk-stratified approach over the more conservative European recommendations." } }),
   doubt("wrong-review-year", "ethnicity", "open",
-    "The surgery card and ethnicity hint date Babu to 2020. The guideline’s reference 42 and the indexed article give 2015.", { claim: "gbpolyp-babu" }),
+    "The surgery card and ethnicity hint give Babu a later year. The guideline’s reference 42 and the indexed article give 2015.", { claim: "gbpolyp-babu" }),
   doubt("shape-unknown", "discharge", "open",
     "An undescribed shape with no other reported factor can route to discharge. The scan has not established absence of sessile morphology or focal thickening.",
     { claim: "gbpolyp-operate-risk" }),

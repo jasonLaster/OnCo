@@ -147,7 +147,7 @@ const stop = "Stopping included a switch or death as well as a prolonged interru
 const progress = "Progression could be identified by codes, clinical records or starting therapy for metastatic disease. Testing and treatment selection may differ even after adjustment.";
 const mfs = "Metastasis-free survival counts both metastasis and death. Adjustment cannot remove unmeasured differences in prescribing or how often patients were assessed.";
 const survival = "These Kaplan–Meier estimates are unadjusted. Patients started treatment in different calendar years and may have differed in health at baseline.";
-const psa = "This analysis required a baseline PSA above 1.0 ng/mL. Testing schedules varied and a PSA response alone cannot establish longer survival.";
+const psa = "This analysis included only patients whose baseline PSA exceeded a minimum level. Testing schedules varied and a PSA response alone cannot establish longer survival.";
 
 dear("stop", "treatment-discontinuation", "In DEAR-EXT, 211 of 565 patients starting darolutamide, 301 of 609 starting enzalutamide and 99 of 201 starting apalutamide discontinued treatment.", crude);
 dear("progression", "clinical-progression", "Metastatic progression was recorded in 128 of 565 patients starting darolutamide, 196 of 609 starting enzalutamide and 63 of 201 starting apalutamide.", crude);

@@ -65,7 +65,7 @@ const limits = {
   assay: "The assay groups overlap. Within-group estimates cannot establish that the treatment effect differs by test result or that the tests are interchangeable.",
   nonstandard: "The authors used a nonstandard immune cell scoring method for this assay. The same samples contributed to other assay groups.",
   model: "Investigators selected this cutoff to improve agreement with SP142 in these samples. The exploratory comparison does not validate a treatment selection rule.",
-  rounding: "The authors rounded the model-derived immune cell cutoff from 3.5% to 4% in the table. These exploratory estimates use the table’s labels.",
+  rounding: "The authors rounded the model-derived immune cell cutoff up to 4% in the table. These exploratory estimates use the table’s labels.",
   early: "This planned subgroup analysis used early follow-up and a nominal P value. The paper gives no overall survival estimate for this group.",
   nodes: "The nodal analysis was exploratory. Some patients lacked node counts at surgery, and the paper reports no test of whether benefit differed by nodal group.",
   size: "The residual tumour size analysis was exploratory and unadjusted. Patients in this analysis also contributed to the analysis by lymph node status.",

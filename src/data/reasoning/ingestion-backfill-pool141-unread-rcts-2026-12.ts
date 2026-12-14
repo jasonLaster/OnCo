@@ -19,7 +19,7 @@ const limits = {
   central: "The committee reviewed locally reported responses in the same patients. This check is not an independent trial.",
   pfs: "The hazards were not proportional. The investigators compared restricted mean times, so the difference between the medians is descriptive.",
   os: "Patients could switch to the other drug after progression or toxicity. Subsequent treatment complicates attribution of survival to the assigned drug.",
-  mut: "Only 43 participants carried a germline mutation. The trial could not reliably distinguish effects by gene or by hormone receptor status in this subset.",
+  mut: "Only 25 participants assigned carboplatin and 18 assigned docetaxel carried a germline mutation. The trial could not reliably distinguish effects by gene or by hormone receptor status in this subset.",
   wt: "This subgroup excludes participants without germline results. The response comparison does not establish equivalence.",
   hrd: "The assay used primary tumour tissue collected before treatment. The score may not reflect DNA repair in a later metastasis.",
   events: "These are event counts across the trial. Patients could switch drugs and have repeated events, so the counts do not measure each patient’s risk.",

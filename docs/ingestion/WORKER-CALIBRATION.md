@@ -1,6 +1,6 @@
 # Choosing a model and reasoning effort
 
-Keep Sonnet at medium for ordinary extraction during measurement. This is the current operating choice. The history cannot establish that it is cheapest or most accurate. Route by the work remaining on the paper. A more capable reader cannot recover a source that the parser withheld.
+Run ordinary Sonnet extraction through **Antigravity Sonnet** (`providerInstanceId: "antigravity"`, `model: "claude-sonnet-5-5"`, `options: { thought_level: "medium" }`) rather than Claude Code (`claudeAgent`, `effort: "medium"`). This is the current operating choice during measurement. The history cannot establish that it is cheapest or most accurate. Route by the work remaining on the paper. A more capable reader cannot recover a source that the parser withheld.
 
 ## What we measured
 
@@ -24,7 +24,7 @@ At dispatch, pass the actual requested model and effort together to the ledger p
     npx tsx $L replay --write         # append missing observations once
     npx tsx $L report --json
 
-The report counts unique Claude messages and differences between successive cumulative Codex counters. A boundary is the first launch containing verification plus validation or typecheck. Missing timestamps, multiple sessions or a boundary outside the observed requests give an unknown phase split. A trace can contain multiple settings. Never assign its total to one of them. The ledger stores aggregate measurements. Keep raw transcripts, paths, source packets and adjudication notes local.
+The report counts unique Claude messages, Antigravity `PLANNER_RESPONSE` turns, and differences between successive cumulative Codex counters, keeping `antigravity`, `claude` and `codex` medians separate because provider token definitions differ. A boundary is the first launch containing verification plus validation or typecheck. Missing timestamps, multiple sessions or a boundary outside the observed requests give an unknown phase split. A trace can contain multiple settings. Never assign its total to one of them. The ledger stores aggregate measurements. Keep raw transcripts, paths, source packets and adjudication notes local.
 
 ## Measuring an alternative
 

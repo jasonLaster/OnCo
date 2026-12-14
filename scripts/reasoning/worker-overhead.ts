@@ -115,6 +115,13 @@ function requestsOf(lines: string[]) {
       injected.push({ at: i, label, chars: chars(body) });
     }
     if (o.type === "user" && !requests.length && m && !o.isMeta) task += chars(m.content);
+    if (o.type === "USER_INPUT" && !requests.length) task += chars(o.content);
+    if (o.type === "PLANNER_RESPONSE") {
+      const uncached = o.input_tokens, read = o.cache_read_tokens ?? 0, output = o.output_tokens;
+      if (![uncached, read, output].every(valid)) { complete = false; continue; }
+      requests.push({ at: i, uncached, read, output, prompt: uncached + read });
+      continue;
+    }
     if (o.type !== "assistant" || !m?.usage || m.model === "<synthetic>") continue;
     const key = m.id ?? o.requestId;
     if (!key) { complete = false; continue; }
@@ -136,9 +143,9 @@ export type Overhead = ReturnType<typeof overhead>;
 export function overhead(lines: string[], pool?: string, ids: string[] = []) {
   const parsed = parseTranscript(lines);
   const { requests, injected, complete, task } = requestsOf(lines);
-  const claude = parsed.provider === "claude";
-  // Claude reports usage with the response that issues a call. Codex reports it after the call has returned.
-  const issuer = (at: number) => claude ? requests.findLastIndex(r => r.at <= at) : requests.findIndex(r => r.at > at);
+  const reportsOnIssue = parsed.provider === "claude" || parsed.provider === "antigravity";
+  // Claude and Antigravity report usage with the response that issues a call. Codex reports it after the call has returned.
+  const issuer = (at: number) => reportsOnIssue ? requests.findLastIndex(r => r.at <= at) : requests.findIndex(r => r.at > at);
   const steps = parsed.steps.map(s => ({ ...s, request: issuer(s.at), targets: targets(s.command, pool) }));
   const total = requests.reduce((s, r) => ({ uncached: s.uncached + r.uncached, read: s.read + r.read, output: s.output + r.output }),
     { uncached: 0, read: 0, output: 0 });
@@ -187,7 +194,7 @@ export function overhead(lines: string[], pool?: string, ids: string[] = []) {
   }
   const startup: Counts = {};
   if (requests.length) for (const a of injected) if (a.at < requests[0].at) add(startup, a.label, a.chars);
-  if (claude) add(startup, "task-text", task);
+  if (reportsOnIssue) add(startup, "task-text", task);
   return { provider: parsed.provider, complete, requests: requests.length, total,
     firstPrompt: requests[0] ? { tokens: requests[0].prompt, read: requests[0].read } : null,
     /** Characters the harness placed in a Claude session before its first request. Exact sizes, not tokens. */

@@ -107,6 +107,52 @@ describe("Claude transcripts", () => {
   });
 });
 
+describe("Antigravity transcripts", () => {
+  it("counts Antigravity Sonnet turns, tool errors and worktree matching without matching coordinator transcripts", async () => {
+    const { antigravityTranscriptsFor, summarizeAntigravityTranscript } = await import("./ingestion-ledger");
+    const { trajectory } = await import("./worker-trajectory");
+    const line = (o: object) => JSON.stringify(o);
+    const lines = [
+      line({ step_index: 0, type: "USER_INPUT", status: "DONE", created_at: "2026-12-14T00:00:00Z", content: "Pool 377" }),
+      line({ step_index: 1, type: "PLANNER_RESPONSE", status: "DONE", created_at: "2026-12-14T00:00:10Z",
+        model: "claude-sonnet-5-5-medium", input_tokens: 1000, cache_read_tokens: 0, output_tokens: 120,
+        tool_calls: [{ name: "read_file", args: { Path: "/tmp/worktrees/onco-reference/t3-ag-pool/docs/ingestion/POOL-BRIEF.md" } }] }),
+      line({ step_index: 2, type: "GENERIC", status: "ERROR", created_at: "2026-12-14T00:00:12Z", content: "missing" }),
+      line({ step_index: 3, type: "PLANNER_RESPONSE", status: "DONE", created_at: "2026-12-14T00:03:10Z",
+        model: "claude-sonnet-5-5-medium", input_tokens: 300, cache_read_tokens: 1000, output_tokens: 80,
+        tool_calls: [{ name: "run_command", args: { CommandLine: "npx tsx scripts/reasoning/pool-kit.ts" } }] }),
+      line({ step_index: 4, type: "GENERIC", status: "DONE", created_at: "2026-12-14T00:03:12Z", content: "ok" }),
+    ];
+    expect(summarizeAntigravityTranscript(lines)).toEqual({
+      input: 2300, cached: 1000, output: 200, peakContext: 1300, toolCalls: 2, commands: 2,
+      failedCommands: 1, minutes: 3.2, sessions: 1, providers: ["antigravity"], models: ["claude-sonnet-5-5"],
+    });
+    expect(trajectory([lines], Date.parse("2026-12-14T00:01:00Z"))).toEqual({
+      settings: ["claude-sonnet-5-5/medium"],
+      total: { requests: 2, uncached: 1300, read: 1000, output: 200, reasoning: null },
+      afterGate: { requests: 1, uncached: 300, read: 1000, output: 80, reasoning: null },
+      complete: true,
+    });
+
+    const { mkdtempSync, mkdirSync, writeFileSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const root = mkdtempSync(join(tmpdir(), "ag-ledger-"));
+    const workerLog = join(root, "hash", "antigravity-acp", "brain", "worker-1", ".system_generated", "logs", "transcript.jsonl");
+    const coordLog = join(root, "hash", "antigravity-acp", "brain", "coord-1", ".system_generated", "logs", "transcript.jsonl");
+    mkdirSync(join(workerLog, ".."), { recursive: true });
+    mkdirSync(join(coordLog, ".."), { recursive: true });
+    writeFileSync(workerLog, lines.join("\n"));
+    writeFileSync(coordLog, [
+      ...lines,
+      line({ step_index: 5, type: "PLANNER_RESPONSE", status: "DONE", created_at: "2026-12-14T00:04:00Z",
+        model: "gemini-4-neon-high", input_tokens: 10, cache_read_tokens: 100, output_tokens: 10,
+        tool_calls: [{ name: "mcp_t3-code_delegate_task", args: {} }] }),
+    ].join("\n"));
+    expect(antigravityTranscriptsFor("/tmp/worktrees/onco-reference/t3-ag-pool", root)).toEqual([workerLog]);
+  });
+});
+
 describe("verified yield", () => {
   it("separates model costs, mixed sessions and unknown models without guessing", () => {
     const u = summarizeRollout(["b", "a", "a"].map(model =>

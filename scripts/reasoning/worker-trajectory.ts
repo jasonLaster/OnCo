@@ -4,6 +4,12 @@ type Spend = { requests: number; uncached: number; read: number; output: number;
 const empty = (): Spend => ({ requests: 0, uncached: 0, read: 0, output: 0, reasoning: 0 });
 const valid = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
 const label = (s: unknown) => typeof s === "string" && /^[a-z0-9][a-z0-9._-]{0,79}$/i.test(s) ? s : "unknown";
+export function splitAntigravityModel(raw: unknown, explicitEffort?: unknown): { model: string; effort: string } {
+  if (typeof raw !== "string" || !raw) return { model: "unknown", effort: label(explicitEffort) };
+  if (typeof explicitEffort === "string" && explicitEffort) return { model: label(raw), effort: label(explicitEffort) };
+  const m = /^(.+?)-(low|medium|high|xhigh)$/.exec(raw);
+  return m ? { model: label(m[1]), effort: label(m[2]) } : { model: label(raw), effort: "unknown" };
+}
 export type Trajectory = {
   settings: string[];
   total: Spend;
@@ -50,6 +56,13 @@ export function trajectory(sessions: string[][], gateStart?: number): Trajectory
         count(o.timestamp, uncached - previous.uncached, read - previous.read, output - previous.output,
           valid(t.reasoning_output_tokens) && previous.reasoning !== null ? t.reasoning_output_tokens - previous.reasoning : null);
         previous = { requests: 0, uncached, read, output, reasoning: t.reasoning_output_tokens ?? null };
+      }
+      if (o.type === "PLANNER_RESPONSE") {
+        const parsed = splitAntigravityModel(o.model, o.thought_level ?? o.effort);
+        model = parsed.model; effort = parsed.effort;
+        const read = o.cache_read_tokens ?? 0;
+        count(o.created_at, o.input_tokens, read, o.output_tokens, valid(o.reasoning_tokens) ? o.reasoning_tokens : null);
+        continue;
       }
       if (o.type !== "assistant" || !m?.usage || m.model === "<synthetic>") continue;
       const key = m.id ?? o.requestId;

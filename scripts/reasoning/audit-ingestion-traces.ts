@@ -10,7 +10,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { spanReceipt, claudeTranscriptsFor, gateTime, readLedger, report, revisions, rolloutIndex, type LedgerEvent } from "./ingestion-ledger";
+import { spanReceipt, antigravityIndex, claudeTranscriptsFor, gateTime, readLedger, report, revisions, rolloutIndex, type LedgerEvent } from "./ingestion-ledger";
 import { trajectory } from "./worker-trajectory";
 import { overhead, summarizeOverhead, type OverheadRow } from "./worker-overhead";
 
@@ -108,6 +108,7 @@ type Batch = { dir: string; start?: number; summary: boolean; logs: boolean; mis
  * A branch seen from two directories gets no transcripts: guessing would let another task's session in. */
 function workerSessions(events: LedgerEvent[]) {
   const index = rolloutIndex();
+  const agIndex = antigravityIndex();
   const workers = [...revisions(events).values()].filter(r => !r.kind || r.kind === "pool");
   const branches = new Set(workers.map(r => r.branch));
   const root = join(homedir(), ".onco-modal", "traces");
@@ -130,7 +131,7 @@ function workerSessions(events: LedgerEvent[]) {
   return workers.map(r => {
     const batches = traces.get(r.branch) ?? [];
     const dirs = [...new Set(batches.map(b => b.dir).filter(Boolean))];
-    const files = dirs.length === 1 ? [...(index.get(dirs[0]) ?? []), ...claudeTranscriptsFor(dirs[0])] : [];
+    const files = dirs.length === 1 ? [...(index.get(dirs[0]) ?? []), ...claudeTranscriptsFor(dirs[0]), ...(agIndex.get(dirs[0]) ?? [])] : [];
     const gate = Math.min(...batches.map(b => b.start ?? Infinity));
     return { r, batches, files, gate: Number.isFinite(gate) ? gate : undefined };
   });

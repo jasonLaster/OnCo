@@ -13,7 +13,7 @@
  * plan     drops papers already ingested from full text or assigned to a pool that has not merged, drops
  *          papers without a verified article body, and prints each pool's brief from docs/ingestion/POOL-BRIEF.md.
  * record   reads what a finished pool cost (tokens, tool calls, failed commands, Modal runs and seconds) and what it
- *          added (results new and changed per PMID), from the Codex rollout or Claude Code transcript, Modal traces and git.
+ *          added (results new and changed per PMID), from the Codex rollout, Claude Code or Antigravity transcript, Modal traces and git.
  * merge    notes which commit landed and which duplicate PMIDs were thrown away at merge.
  * report   prints cost per result by pool and by wave, every PMID that went to more than one pool, and each process
  *          change with the medians of the runs before and after it.
@@ -36,7 +36,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import holdout from "../../docs/ingestion/cohort-holdout.json";
 import { parseArgs } from "node:util";
-import { trajectory, type Trajectory } from "./worker-trajectory";
+import { splitAntigravityModel, trajectory, type Trajectory } from "./worker-trajectory";
 import { resultLocator } from "./result-locator";
 import { diagnose, formatDiagnosis, parseTranscript } from "./agent-diagnose";
 
@@ -239,9 +239,76 @@ export function summarizeClaudeTranscript(lines: string[]): Usage {
     sessions: 1, providers: ["claude"], models: [...models].sort(), cacheWrite };
 }
 
+/** Cost of one Antigravity transcript (brain/<id>/.system_generated/logs/transcript.jsonl).
+ * input_tokens is uncached prompt input and cache_read_tokens is cached input, so prompt = input_tokens + cache_read_tokens. */
+export function summarizeAntigravityTranscript(lines: string[]): Usage {
+  const models = new Set<string>();
+  let input = 0, cached = 0, output = 0, peak = 0, toolCalls = 0, commands = 0, failed = 0;
+  let first = "", last = "";
+  for (const line of lines) {
+    if (!line) continue;
+    const o = JSON.parse(line);
+    if (o.created_at) { first ||= o.created_at; last = o.created_at; }
+    if (o.type === "PLANNER_RESPONSE") {
+      const parsed = splitAntigravityModel(o.model, o.thought_level ?? o.effort);
+      if (parsed.model !== "unknown") models.add(parsed.model);
+      const uncached = o.input_tokens ?? 0, read = o.cache_read_tokens ?? 0;
+      const prompt = uncached + read;
+      input += prompt; cached += read; output += o.output_tokens ?? 0;
+      peak = Math.max(peak, prompt);
+      if (Array.isArray(o.tool_calls)) toolCalls += o.tool_calls.length;
+    }
+    if (o.type === "GENERIC") {
+      commands++;
+      if (o.status === "ERROR") failed++;
+    }
+  }
+  const minutes = first && last ? Math.round((Date.parse(last) - Date.parse(first)) / 600) / 100 : 0;
+  return { input, cached, output, peakContext: peak, toolCalls, commands, failedCommands: failed, minutes, sessions: 1,
+    providers: ["antigravity"], ...(models.size ? { models: [...models].sort() } : {}) };
+}
+
 /** Claude Code keeps a worktree's transcripts in ~/.claude/projects/<path with / and . as ->, subagents included. */
 export function claudeTranscriptsFor(worktree: string, root = join(homedir(), ".claude", "projects")) {
   return [...walk(join(root, worktree.replace(/[/.]/g, "-")))];
+}
+
+const WORKTREE_PATH = /^(.+\/worktrees\/[^/]+\/[^/]+)\//;
+
+/** Every Antigravity worker transcript whose file tool calls operated exclusively inside one worktree (no delegate_task). */
+export function antigravityIndex(root = join(homedir(), ".t3", "userdata", "providers", "antigravity")) {
+  const out = new Map<string, string[]>();
+  for (const f of walk(root)) {
+    if (!f.endsWith("/.system_generated/logs/transcript.jsonl")) continue;
+    const worktrees = new Set<string>();
+    let delegates = false;
+    try {
+      for (const line of readFileSync(f, "utf8").split("\n")) {
+        if (!line || !line.includes("PLANNER_RESPONSE")) continue;
+        const o = JSON.parse(line);
+        if (o.type !== "PLANNER_RESPONSE" || !Array.isArray(o.tool_calls)) continue;
+        for (const tc of o.tool_calls) {
+          if (typeof tc?.name === "string" && tc.name.includes("delegate_task")) { delegates = true; break; }
+          const path = tc?.args?.Path;
+          if (typeof path === "string") {
+            const m = WORKTREE_PATH.exec(path);
+            if (m) worktrees.add(m[1]);
+          }
+        }
+        if (delegates || worktrees.size > 1) break;
+      }
+    } catch { continue; }
+    if (!delegates && worktrees.size === 1) {
+      const dir = [...worktrees][0];
+      if (!out.has(dir)) out.set(dir, []);
+      out.get(dir)!.push(f);
+    }
+  }
+  return out;
+}
+
+export function antigravityTranscriptsFor(worktree: string, root?: string) {
+  return antigravityIndex(root).get(worktree) ?? [];
 }
 
 function sumUsage(all: Usage[]): Usage | undefined {
@@ -396,7 +463,7 @@ function gitJson(ref: string, path: string): Record<string, ResultRow[]> {
 }
 
 export function transcriptsFor(worktree: string) {
-  return [...rolloutsFor(worktree), ...claudeTranscriptsFor(worktree)];
+  return [...rolloutsFor(worktree), ...claudeTranscriptsFor(worktree), ...antigravityTranscriptsFor(worktree)];
 }
 
 export function record(opts: { pool: string; branch: string; commit?: string; base?: string; worktree?: string; kind?: string; verification?: string }): Run {
@@ -415,8 +482,10 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
   const read = (f: string) => readFileSync(f, "utf8").split("\n");
   const codex = worktree ? rolloutsFor(worktree) : [];
   const claude = worktree ? claudeTranscriptsFor(worktree) : [];
-  const sessions = [...codex, ...claude].map(read);
-  const usage = sumUsage(sessions.map((lines, i) => i < codex.length ? summarizeRollout(lines) : summarizeClaudeTranscript(lines)));
+  const antigravity = worktree ? antigravityTranscriptsFor(worktree) : [];
+  const sessions = [...codex, ...claude, ...antigravity].map(read);
+  const usage = sumUsage(sessions.map((lines, i) => i < codex.length ? summarizeRollout(lines)
+    : i < codex.length + claude.length ? summarizeClaudeTranscript(lines) : summarizeAntigravityTranscript(lines)));
   const sinks = sessions.length ? sinkShares(sessions.flat()) : undefined;
   const assignment = readLedger().find((e): e is Assign => e.event === "assign" && e.pool === opts.pool);
   const path = opts.verification ?? modal.spans;
@@ -665,11 +734,12 @@ async function main() {
       dirs.get(branch)!.add(worktree);
     }
     const index = rolloutIndex();
+    const agIndex = antigravityIndex();
     for (const run of runs.values()) {
       if (!run.usage || run.trajectory || known.has(run.pool + "/" + run.commit)) continue;
       const paths = dirs.get(run.branch);
       const dir = paths?.size === 1 ? [...paths][0] : undefined;
-      const files = dir ? [...(index.get(dir) ?? []), ...claudeTranscriptsFor(dir)] : [];
+      const files = dir ? [...(index.get(dir) ?? []), ...claudeTranscriptsFor(dir), ...(agIndex.get(dir) ?? [])] : [];
       const t = trajectory(files.map(f => readFileSync(f, "utf8").split("\n")), gates.get(run.branch));
       const u = run.usage;
       if (!t.complete || !u || t.total.output !== u.output || t.total.uncached !== u.input - u.cached || t.total.read !== u.cached) {

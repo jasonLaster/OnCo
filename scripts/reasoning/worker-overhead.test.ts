@@ -124,6 +124,34 @@ describe("overhead before the first source read", () => {
     expect(c.total).toEqual({ uncached: t.total.uncached, read: t.total.read, output: t.total.output });
   });
 
+  it("measures Antigravity Sonnet sessions and agrees with trajectory and diagnose", () => {
+    const ag = [
+      line({ type: "USER_INPUT", created_at: time(0), content: "Pool 377 assigned 111." }),
+      line({ type: "PLANNER_RESPONSE", created_at: time(1), model: "claude-sonnet-5-5-medium",
+        input_tokens: 1000, cache_read_tokens: 0, output_tokens: 20,
+        tool_calls: [{ name: "read_file", args: { Path: "docs/ingestion/POOL-BRIEF.md" } }] }),
+      line({ type: "GENERIC", status: "DONE", created_at: time(2), content: "b".repeat(400) }),
+      line({ type: "PLANNER_RESPONSE", created_at: time(3), model: "claude-sonnet-5-5-medium",
+        input_tokens: 120, cache_read_tokens: 1000, output_tokens: 30,
+        tool_calls: [{ name: "run_command", args: { CommandLine: DIGEST } }] }),
+      line({ type: "GENERIC", status: "DONE", created_at: time(4), content: "d".repeat(80) }),
+      line({ type: "PLANNER_RESPONSE", created_at: time(5), model: "claude-sonnet-5-5-medium",
+        input_tokens: 50, cache_read_tokens: 1120, output_tokens: 10,
+        tool_calls: [] }),
+    ];
+    const a = overhead(ag, "377", ["111"]);
+    expect(a).toMatchObject({ provider: "antigravity", complete: true, requests: 3,
+      firstPrompt: { tokens: 1000, read: 0 }, peakContext: 1170 });
+    expect(a.boundary).toMatchObject({ request: 2, context: 1120, later: 1, namedAssigned: true,
+      spend: { requests: 2, uncached: 1120, read: 1000, output: 50 } });
+    expect(a.startupChars).toEqual({ "task-text": 22 });
+    const t = trajectory([ag]);
+    expect(a.total).toEqual({ uncached: t.total.uncached, read: t.total.read, output: t.total.output });
+    const d = diagnose(parseTranscript(ag));
+    expect(a.residency).toBe(d.residency);
+    expect(a.readFile.residency).toBe(d.categories.find(c => c.category === "read file")?.residency);
+  });
+
   it("reports no boundary for a session that never read a paper", () => {
     expect(overhead(claude.slice(0, 5)).boundary).toBeNull();
     expect(overhead([]).complete).toBe(false);

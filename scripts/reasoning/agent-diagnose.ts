@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 export type Step = { at: number; command: string; outputChars: number; failed: boolean };
-export type Parsed = { steps: Step[]; requests: number[]; firstPromptTokens: number; provider: "codex" | "claude" };
+export type Parsed = { steps: Step[]; requests: number[]; firstPromptTokens: number; provider: "codex" | "claude" | "antigravity" };
 
 const textOf = (out: unknown): string => typeof out === "string" ? out
   : Array.isArray(out) ? out.map(x => typeof x === "string" ? x : (x as { text?: string })?.text ?? "").join("") : "";
@@ -25,6 +25,7 @@ export function parseTranscript(lines: string[]): Parsed {
   const steps: Step[] = [];
   const requests: number[] = [];
   const pending = new Map<string, number>();
+  const agQueue: number[] = [];
   const seen = new Set<string>();
   let provider: Parsed["provider"] = "codex";
   let firstPromptTokens = 0;
@@ -73,6 +74,21 @@ export function parseTranscript(lines: string[]): Parsed {
       steps[k].outputChars += textOf(c.content).length;
       if (c.is_error) steps[k].failed = true;
     }
+    // Antigravity
+    if (o.type === "PLANNER_RESPONSE") {
+      provider = "antigravity";
+      requests.push(i);
+      firstPromptTokens ||= (o.input_tokens ?? 0) + (o.cache_read_tokens ?? 0);
+      for (const c of Array.isArray(o.tool_calls) ? o.tool_calls : []) {
+        agQueue.push(steps.length);
+        steps.push({ at: i, command: `${c.name}: ${JSON.stringify(c.args ?? {})}`, outputChars: 0, failed: false });
+      }
+    }
+    if (o.type === "GENERIC" && provider === "antigravity" && agQueue.length) {
+      const k = agQueue.shift()!;
+      steps[k].outputChars += textOf(o.content).length;
+      if (o.status === "ERROR") steps[k].failed = true;
+    }
   }
   return { steps, requests, firstPromptTokens, provider };
 }
@@ -84,8 +100,8 @@ export function categorize(command: string): string {
   if (/onco_modal\.py\s+(run|cache|trace)/.test(c)) return "modal run";
   if (/tsx\s+\S*fulltext-digest\.ts/.test(c)) return "digest (paper text)";
   if (/tsx\s+\S*pool-kit\.ts/.test(c)) return "pool kit";
-  if (/^Read:|"file_path"/.test(c) && !/^(Edit|Write):/.test(c)) return "read file";
-  if (/^(Edit|Write):|apply_patch|\*\*\* (Begin|Update|Add) /.test(c)) return "edit file";
+  if (/^(?:Read|read_file):|"file_path"|"Path"/.test(c) && !/^(?:Edit|Write|edit_file|write_file):/.test(c)) return "read file";
+  if (/^(?:Edit|Write|edit_file|write_file):|apply_patch|\*\*\* (Begin|Update|Add) /.test(c)) return "edit file";
   if (/curl |fetch\(|urllib|requests\.|efetch|europepmc|ncbi\.nlm/.test(c)) return "network fetch";
   if (/xml\.etree|JSDOM|fullTextXML|BeautifulSoup/.test(c)) return "parse XML by hand";
   if (/\b(rg|grep|ugrep)\b/.test(c) && !/\b(cat|sed -n|head|tail)\b/.test(c)) return "search";

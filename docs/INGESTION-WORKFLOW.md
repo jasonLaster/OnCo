@@ -290,7 +290,7 @@ L=scripts/reasoning/ingestion-ledger.ts
 # 1. Pull back queue.json from the Modal --candidates run above. Omit --write for a dry run.
 npx tsx $L plan --wave <id> --pools <new-pool-ids> --per 2 --candidates queue.json --model <model> --effort <level> --write   # prints one brief per pool
 # 2. Brief each pool with exactly the text plan printed (docs/ingestion/POOL-BRIEF.md, filled in).
-# 3. When a pool finishes, record what it cost and added (Codex rollout or Claude Code transcript, Modal traces, git diff):
+# 3. When a pool finishes, record what it cost and added (Codex rollout, Claude Code or Antigravity transcript, Modal traces, git diff):
 npx tsx $L record --pool <pool> --branch <branch> --commit <sha> --write
 # 4. At merge, note the commit that landed and any duplicate PMIDs thrown away:
 npx tsx $L merge --pool <pool> --commit <integration sha> --dropped <pmid,...> --write
@@ -318,8 +318,9 @@ on every later step. In the first recorded wave (pools 177 to 187, December 2026
 input tokens, 98.7 per cent of them cached, with peak context near the 258,000-token window, 455,000 input tokens per
 result, and 5.5 per cent of commands failing; six PMIDs went to more than one pool. Those are the numbers to beat.
 Compare each wave's `report` medians with the last wave on the same provider before changing the process again: `report`
-splits medians by provider, because Codex and Claude count and spend tokens differently. For Claude, `input` counts
-cache reads and cache writes as well as fresh input, so the two providers share one definition of input tokens.
+splits medians by provider, because Codex, Claude Code and Antigravity count and spend tokens differently. For Claude Code
+and Antigravity, `input` counts cache reads (and cache writes where reported) as well as fresh input, so all providers share
+one definition of input tokens.
 
 ### Counting verified results
 

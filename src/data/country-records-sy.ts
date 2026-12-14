@@ -139,9 +139,10 @@ const papers: PaperInput[] = [
       "Fewer than 5% of cancers were detected by screening mammography.",
       "32.4% were diagnosed by biopsy and 64.8% by surgery (lumpectomy or mastectomy).",
       "8% presented at stage 0 or I, 73% at stage II or III and 19% at stage IV.",
+      "Stage at diagnosis differed across age groups and cities of residence; stage IV was reported in 26% of women from Homs and 23% from Hama.",
     ],
     whatItMeans: "Breast cancer in Syria is mostly found late and often diagnosed by surgery rather than a needle biopsy, which points to screening and diagnostic services as the first gaps to close.",
-    caveats: ["One hospital whose patients are mostly of low socioeconomic status.", "Some cases were diagnosed during the COVID-19 pandemic."],
+    caveats: ["One hospital whose patients are mostly of low socioeconomic status.", "Some cases were diagnosed during the COVID-19 pandemic.", "Women given treatment before surgery (neoadjuvant chemotherapy) were left out, so the stage shares do not describe all women treated at the hospital.", "Screening is given as less than 5% in the abstract and as 119 of 2,367 (5%) in the results table. Surgical diagnoses number 1,533 in one table but add to 1,515 in the table by stage. The comparisons across cities are printed only as P values (2.4% for stage and 0.0002% for method of diagnosis) without the counts for each city."],
     institutions: ["al-bairouni-university-hospital"], cancers: ["breast-cancer"],
     links: [doi("10.1186/s12885-023-11740-2", "BMC Cancer 2023"), pubmed("38097985")] }),
 

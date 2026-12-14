@@ -139,6 +139,7 @@ export const wave11BreastBackfillPapers: PaperInput[] = [
     caveats: [
       "The cohort included only 35 surgical patients and counted both neoadjuvant and post-neoadjuvant immune-related adverse events, introducing exposure-duration and post-surgery ascertainment issues.",
       "No adjustment was possible for tumour-infiltrating lymphocytes, homologous recombination deficiency, germline BRCA status or tumour mutational burden, and median follow-up was only 181 days.",
+      "The paper prints some figures two ways: immune-related side effects in 63.9 percent in the abstract and 62.9 percent (22 of 35) in the results, 181 days as both a mean and a median follow-up, and 18 of 22 patients with these side effects stopping pembrolizumab in Table 4 against 13 stops before surgery in Table 2.",
     ],
     links: [doi("Oncoimmunology 2023", "10.1080/2162402X.2023.2275846"), pubmed("38025838"), pmc("PMC10653620")],
     journals: ["oncoimmunology"],

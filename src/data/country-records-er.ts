@@ -138,10 +138,10 @@ const papers: PaperInput[] = [
     findings: [
       "372 confirmed cases; the median age was 48 years (range 2 to 91), with 1.3 men for each woman.",
       "The crude incidence over the period was 9.22 per 100,000; chronic myeloid leukaemia was the commonest type, then chronic lymphocytic, acute lymphoblastic and acute myeloid leukaemia.",
-      "The burden was stable overall, with an upward trend in acute lymphoblastic leukaemia.",
+      "The authors report an upward trend in acute lymphoblastic leukaemia. Their estimates for leukaemia overall disagree, so the direction of the overall trend is unclear.",
     ],
     whatItMeans: "It shows what leukaemia diagnosis in Eritrea rests on: two laboratories in Asmara and a microscope. The authors ask for diagnostic services in other regions, a national cancer registry and more research.",
-    caveats: ["Cases are counted over eleven years, so the rates are cumulative, not annual.", "Leukaemia types were assigned by microscope alone, without flow cytometry, immunohistochemistry or molecular testing.", "The authors expect underreporting and underdiagnosis.", "The paper's text and tables disagree on several figures, including ages, the direction of the trend in men and whether the fall in women was significant; the results recorded here keep both."],
+    caveats: ["Cases are counted over eleven years, so the rates are cumulative, not annual.", "Leukaemia types were assigned by microscope alone, without flow cytometry, immunohistochemistry or molecular testing.", "The authors expect underreporting and underdiagnosis.", "Table 5 totals 371 cases, while the report gives 372. The text and tables also disagree on ages, the direction of the trend in men and whether the fall in women was significant; the results recorded here keep both."],
     cancers: ["cml", "cll", "all-leukemia", "aml"], related: ["cancer-registries-surveillance"],
     institutions: ["eritrea-national-health-laboratory", "orotta-referral-hospital", "eritrea-nmfa"],
     links: [doi(LEUK, "Cancer Rep 2025"), pubmed("40524139")] }),

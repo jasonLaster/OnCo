@@ -174,11 +174,15 @@ const papers: PaperInput[] = [
     summary: "Published as \"Cancer Treatment Disruption by Residence Region in the Aftermath of Hurricanes Irma and María in Puerto Rico\". Telephone surveys were conducted with breast and colorectal cancer patients aged 40 or over who had been diagnosed within six months before the hurricanes and were in treatment when they struck. Disruption meant any pause in surgery, chemotherapy, radiotherapy or oral treatment because of the hurricanes.",
     findings: [
       "59% of respondents reported treatment disruption; half of these were disrupted for more than 30 days, and 14% of those for more than 90 days.",
-      "Disruption was 48% more common outside the San Juan metropolitan area (prevalence ratio 1.48, 95% CI 1.06 to 2.07).",
-      "The Arecibo, Bayamón, Caguas and Mayagüez regions had higher disruption.",
+      "Disruption was 48% more common outside the San Juan metropolitan area (prevalence ratio 1.48, 95% CI 1.06 to 2.07, adjusted for age and marital status).",
+      "The Arecibo, Bayamón, Caguas and Mayagüez regions had higher disruption. Fajardo and Ponce did not differ significantly from San Juan.",
     ],
     whatItMeans: "Disaster plans for cancer care need to reach patients outside the capital, where interruptions were more common.",
-    caveats: ["Survivors who could be reached by telephone; those who died or moved away are missing."],
+    caveats: [
+      "A small survey that relied on what people remembered when interviewed from December 2019 to March 2021. It covers breast and colorectal cancer only.",
+      "Delay length was missing for 31 of 83 people whose chemotherapy was disrupted, 20 of 42 for radiotherapy and 5 of 6 for oral treatment.",
+      "The paper gives half disrupted for more than 30 days without saying how many people that share is out of.",
+    ],
     institutions: ["upr-comprehensive-cancer-center", "puerto-rico-central-cancer-registry"], cancers: ["breast-cancer", "colorectal"],
     links: [doi("10.3390/ijerph21101334", "Int J Environ Res Public Health 2024"), pubmed("39457307")] }),
 

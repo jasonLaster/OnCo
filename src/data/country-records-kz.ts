@@ -128,15 +128,21 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-akhmedullin-cancer-mortality-kazakhstan-bmc-cancer-2024", name: "Cancer mortality trends in Kazakhstan, 2014 to 2022, from the national electronic health system",
     journal: "BMC Cancer", year: 2024, doi: "10.1186/s12885-024-13128-2", pmid: "39482619", authors: "Akhmedullin R, Aimyshev T, Zhakhina G, et al.", paperType: "observational", participants: 123622,
-    tldr: "Across 123,622 cancer deaths recorded in 2014 to 2022, lung, stomach and colorectal cancer caused over a third; mortality fell in people aged 45 to 74 but rose in adults aged 18 to 44.",
+    tldr: "Across 123,622 deaths coded as cancer or other neoplasm in 2014 to 2022, lung, stomach and colorectal cancer caused over a third; mortality fell in people aged 45 to 74 but rose in adults aged 18 to 44.",
     summary: "Published as \"In-depth analysis and trends of cancer mortality in Kazakhstan: a joinpoint analysis of nationwide healthcare data 2014-2022\". The authors used Kazakhstan's Unified National Electronic Health System and joinpoint regression to estimate average annual percent changes in cancer mortality, and also examined mortality-to-incidence ratios.",
     findings: [
-      "123,622 cancer death reports were analysed; trachea, bronchus and lung (16.01%), stomach (11.43%) and colon and rectum (10.05%) together caused 37.48% of cancer deaths.",
+      "123,622 death reports coded as cancer or other neoplasm were analysed; trachea, bronchus and lung (16.01%), stomach (11.43%) and colon and rectum (10.05%) together caused 37.48% of cancer deaths.",
       "Mortality rose in people aged 18 to 44 (average annual change 1.36%) and fell in those aged 45 to 59 (minus 2.02%) and 60 to 74 (minus 2.10%).",
-      "Oesophageal cancer mortality fell in women and men, ovarian cancer mortality rose by 0.95% a year, and the Kyzylorda region showed a pronounced increase.",
+      "Oesophageal cancer mortality fell in women and men and ovarian cancer mortality rose by 0.95% a year.",
+      "The Kyzylorda region showed a 27.18% yearly rise, which the authors suspect reflects errors in the low death reports for 2014 and 2015; for 2016 to 2022 the estimate was 16.65% and not statistically significant.",
     ],
     whatItMeans: "The authors conclude that overall cancer mortality trends in Kazakhstan were stable over 2014 to 2022, and that adults aged 18 to 44, ovarian cancer and regional differences need attention.",
-    caveats: ["Routine health system data; the mortality-to-incidence ratio rose in 2020 and 2021."],
+    caveats: [
+      "The trends use crude rates, which are not adjusted for the changing age of the population, and death certificates can name the wrong cause.",
+      "The deaths counted include benign, in situ and uncertain neoplasms (ICD-10 D00 to D48), which are not all cancers.",
+      "The paper's totals do not agree: Table 1 counts 123,622 deaths, but its site percentages and the yearly supplement match 123,077. The difference equals the thyroid cancer row; the paper does not explain it.",
+      "The discussion lists West Kazakhstan among the fastest rising regions, but the supplement table shows no rise there (minus 0.93% a year, not significant).",
+    ],
     institutions: [], cancers: ["lung-cancer", "gastric", "colorectal"],
     links: [doi("10.1186/s12885-024-13128-2", "BMC Cancer 2024"), pubmed("39482619")] }),
 

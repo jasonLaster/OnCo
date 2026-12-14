@@ -231,7 +231,7 @@ const papers: PaperInput[] = [
       "Target timelines were not well followed at department or agency level.",
     ],
     whatItMeans: "An inside view of the regulator's review process, written as ZAMRA works towards WHO maturity level 3.",
-    caveats: ["Self-reported by the Authority's own assessors; two of the five authors give ZAMRA as an affiliation."],
+    caveats: ["Self-reported by the Authority's own assessors; two of the five authors give ZAMRA as an affiliation.", "The abstract says 5 assessors (42%) reported full adoption across the agency; the results section describes their department's daily practice, and one assessor gave two answers.", "Several percentages in the results do not match their counts, and the number answering varies between questions.", "The study is about how medicine applications are reviewed in general and reports nothing about cancer or cancer medicines."],
     institutions: ["zamra-zambia"],
     links: [doi("10.3389/fmed.2025.1706139", "Front Med 2025"), pubmed("41306499")] }),
 ];

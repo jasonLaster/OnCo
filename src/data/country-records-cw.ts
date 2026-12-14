@@ -89,16 +89,22 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-blake-colorectal-screening-decisions-curacao-bmc-public-health-2023", name: "How people in Curaçao decide about colorectal cancer screening",
     journal: "BMC Public Health", year: 2023, doi: "10.1186/s12889-023-16335-x", pmid: "37501171", authors: "Blake SN, Hugtenburg JG, van der Vlugt M, Dekker E, Fransen MP.", paperType: "observational",
-    tldr: "About 20% of people invited took part in the first year of Curaçao's colorectal cancer screening programme; interviews with 23 people not yet invited found trust in the organiser but little knowledge of the test.",
-    summary: "Published as \"Decision-making on colorectal cancer screening in Curaçao - interviews with the target population\". Semi-structured interviews with 23 individuals who had not yet been invited were recorded, transcribed and analysed.",
+    tldr: "Interviews in Curaçao with 23 people not yet invited to colorectal cancer screening found trust in the organiser but little knowledge of how the testing works. The authors report that about 20% of those invited took part in the programme's first year.",
+    summary: "Published as \"Decision-making on colorectal cancer screening in Curaçao - interviews with the target population\". Semi-structured interviews with 23 individuals who had not yet been invited, 13 men and 10 women with a mean age of 64.3 years, were held from September 2021 to February 2022, then recorded, transcribed and analysed. Twenty came from phone calls to a random sample and three were referred by other participants.",
     findings: [
-      "During the first year of the population-based programme about 20% of invitees participated.",
-      "Most respondents were aware of the programme but not familiar with the screening procedure.",
+      "Most respondents were aware of the programme but not familiar with its steps: most did not know that a stool test comes first and that colonoscopy follows only if it is positive.",
+      "Fear of learning of a cancer, shame and taboo, and ideas about manliness among men came up as possible barriers to taking part.",
+      "Respondents wanted to make the decision themselves, while also weighing the experiences of family and peers.",
       "The programme was regarded positively, which seemed related to trust in the Caribbean Prevention Center, the organiser.",
       "A personal approach, visual aids and media were the preferred sources of information.",
     ],
     whatItMeans: "The authors suggest presenting screening information in the context of personal health, with sensitivity to fear of cancer and respect for people's wish to decide for themselves.",
-    caveats: ["A qualitative study of 23 people.", "The participation figure is for the programme's first year."],
+    caveats: [
+      "A qualitative study of 23 people; it does not measure how common any view or barrier is.",
+      "The authors say people who agreed to be interviewed may be more health conscious, more positive about screening and more trusting of the organiser, and that being interviewed by a doctor may have shaped answers.",
+      "None had yet been invited, so some answers were hypothetical, and many remarks about barriers were about other people.",
+      "The 20% participation figure is the programme's, cited in the paper, not something this study measured.",
+    ],
     institutions: ["fundashon-prevenshon"], cancers: ["colorectal"],
     links: [doi("10.1186/s12889-023-16335-x", "BMC Public Health 2023"), pubmed("37501171")] }),
 

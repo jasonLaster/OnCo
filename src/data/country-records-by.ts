@@ -217,12 +217,18 @@ const papers: PaperInput[] = [
     tldr: "A survey of nine countries found routine check-up examinations running beside new screening programmes; in Belarus mammography screening, introduced or piloted, is organised at a national oncology or screening centre, and the check-up smears are stained by Romanowsky-Giemsa, not the Papanicolaou method.",
     summary: "Published as \"Breast and cervical cancer screening practices in nine countries of Eastern Europe and Central Asia: A population-based survey\". A questionnaire on early detection, including the dispensarization system of routine check-ups, was answered by collaborators in Armenia, Belarus, Georgia, Kazakhstan, Kyrgyzstan, Russia (three regions), Tajikistan, Ukraine and Uzbekistan.",
     findings: [
-      "Mammography screening, commonly from age 40, was introduced or piloted in eight of nine countries, organised at national oncology or screening centres in Armenia, Belarus and Georgia.",
+      "Table 1 shows a mammography screening programme, introduced or piloted, in seven of the nine countries (not Kyrgyzstan or Tajikistan); the abstract says eight.",
       "Six countries had dispensarization for cervical cancer, mostly from age 18, with smears stained by Romanowsky-Giemsa alone in Belarus, Tajikistan and Ukraine.",
+      "Cervical screening programmes had been introduced in seven countries, several of them as pilots; Belarus and Tajikistan had none in Table 2.",
+      "Reported cervical screening coverage was 35% in Armenia (2019 to 2021), 70% or more in Kazakhstan, and 18% in Tbilisi and 12% elsewhere in Georgia.",
+      "Reported mammography coverage was 25.1% in the Tomsk region, 23% in Tbilisi and 10% elsewhere in Georgia, and 50% or more in Kazakhstan, where the authors say the figure relates only to a selected part of the target age group.",
       "Parallel screening systems and departures from evidence-based practice were widespread.",
     ],
-    whatItMeans: "Belarus, like its neighbours, runs old-style check-ups alongside new screening programmes, and the authors recommend replacing opportunistic screening with organised, quality-assured programmes.",
-    caveats: ["Survey answers from collaborators, not audited programme data."],
+    whatItMeans: "Belarus, like several of its neighbours, runs old-style check-ups alongside new screening programmes, and the authors recommend replacing opportunistic screening with organised, quality-assured programmes.",
+    caveats: [
+      "Survey answers, mostly from cancer registry staff who did not run the screening programmes, not audited programme data. Few could report coverage.",
+      "The abstract, text and tables disagree on some counts, including how many countries had mammography programmes and which programmes invite women from a register.",
+    ],
     cancers: ["breast-cancer", "cervical"], institutions: ["alexandrov-national-cancer-centre-belarus", "iarc", "who"],
     links: [doi("10.1016/j.jcpo.2023.100436", "J Cancer Policy 2023"), pubmed("37544479")] }),
 

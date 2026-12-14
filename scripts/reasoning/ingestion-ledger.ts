@@ -51,7 +51,8 @@ export type Usage = { input: number; cached: number; output: number; peakContext
   providers?: string[]; models?: string[]; cacheWrite?: number };
 export type Run = { trajectory?: Trajectory; event: "run"; at: string; pool: string; branch: string; commit: string; base: string;
   pmids: string[]; resultsAdded: number; resultsChanged: number; filesChanged: number;
-  verification?: { byPmid: Record<string, number>; checked: number };
+  verification?: { byPmid: Record<string, number>; checked: number; receipt?: ReturnType<typeof spanReceipt> };
+  gateJobs?: string[];
   firstBatchPassed?: boolean;
   firstBatchFailures?: string[];
   usage?: Usage; modalRuns: number; modalSeconds: number; kind?: string;
@@ -61,7 +62,12 @@ export type Merge = { event: "merge"; at: string; pool: string; commit: string; 
 /** A change to the process, and the measure it is meant to move. */
 export type Improve = { event: "improve"; at: string; hypothesis: string; change: string; metric: string };
 type Replay = { event: "trajectory"; pool: string; commit: string; trajectory: Trajectory };
-export type LedgerEvent = Replay | Assign | Run | Merge | Improve;
+export type Disposition = { event: "disposition"; at: string; pool: string; pmids: string[];
+  reason: "blocked" | "retracted" | "no-original-results" | "no-eligible-results" | "failed";
+  // Only for an attempt that produced no commit. Partial runs already carry spend.
+  failedAttempt?: { branch: string; usage: Usage; trajectory: Trajectory } };
+type BriefReplay = { event: "brief-replay"; pool: string; briefHash: string; renderedHash: string };
+export type LedgerEvent = BriefReplay | Disposition | Replay | Assign | Run | Merge | Improve;
 
 export function readLedger(path = LEDGER): LedgerEvent[] {
   if (!existsSync(path)) return [];
@@ -92,6 +98,10 @@ export function openAssignments(events: LedgerEvent[]): Map<string, string> {
   for (const e of events) {
     if ((e.event === "assign" || e.event === "run") && !merged.has(e.pool)) for (const p of e.pmids) open.set(p, e.pool);
   }
+  // A merged sibling does not clear a blocked or deliberately excluded paper.
+  const done = new Set(events.flatMap(e => e.event === "run" ? e.pmids : []));
+  for (const e of events) if (e.event === "disposition") for (const id of e.pmids)
+    if (!done.has(id)) open.set(id, e.pool);
   return open;
 }
 
@@ -257,7 +267,7 @@ function* walk(dir: string): Generator<string> {
 export function rolloutsFor(worktree: string, roots?: string[]) {
   return rolloutIndex(roots).get(worktree) ?? [];
 }
-function rolloutIndex(roots = [join(homedir(), ".codex", "sessions"), join(homedir(), ".codex", "archived_sessions")]) {
+export function rolloutIndex(roots = [join(homedir(), ".codex", "sessions"), join(homedir(), ".codex", "archived_sessions")]) {
   const out = new Map<string, string[]>();
   for (const root of roots) for (const f of walk(root)) {
     // The session index can be many GB. Read just the header, once per file.
@@ -276,17 +286,21 @@ function rolloutIndex(roots = [join(homedir(), ".codex", "sessions"), join(homed
   return out;
 }
 
-function gateTime(meta: { started?: string; jobs?: { cmd?: string }[] }) {
+export function gateTime(meta: { started?: string; jobs?: { cmd?: string }[] }) {
   if (!meta.started || !meta.jobs?.some(j => j.cmd?.includes("verify-fulltext-spans.ts")) ||
       !meta.jobs.some(j => /\b(?:typecheck|validate)\b/.test(j.cmd ?? ""))) return;
   const t = Date.parse(meta.started);
   if (Number.isFinite(t)) return t;
 }
 
+function gateCategory(name: string) {
+  return /^(eval|lint|fresh|spans|tests|validate|typecheck|lineage|style|audit|results)$/.test(name) ? name : "other";
+}
+
 /** Modal traces for a branch: run count, wall seconds, and the worktree the runs came from. */
 export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "traces")) {
   let runs = 0, seconds = 0, gateStart: number | undefined;
-  let firstBatchFailures: string[] | undefined;
+  let firstBatchFailures: string[] | undefined, gateJobs: string[] | undefined;
   let worktree: string | undefined, firstBatchPassed: boolean | undefined, spans: string | undefined;
   for (const run of existsSync(root) ? readdirSync(root).sort() : []) {
     const meta = join(root, run, "meta.json");
@@ -305,10 +319,11 @@ export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "
       // Only count batches that actually ran verification. A stand-alone lookup is not a gate.
       if (firstBatchPassed === undefined && m.jobs.some((j: { cmd?: string }) => /\b(?:typecheck|validate)\b/.test(j.cmd ?? ""))) {
         firstBatchPassed = result.ok;
+        gateJobs = m.jobs.map((j: {name?: string}) => gateCategory(j.name ?? "")).sort();
         // Keep the aggregate verdict. Distinguish a stopped evaluation from an extraction failure
         // without copying local paths, commands or arbitrary job names to the published ledger.
         if (result.failed?.length) firstBatchFailures = result.failed.map((name: string) => {
-          const category = /^(eval|lint|fresh|spans|tests|validate|typecheck|lineage|style|audit|results)$/.test(name) ? name : "other";
+          const category = gateCategory(name);
           const exit = result.jobs?.find((j: { job: string }) => j.job === name)?.exit;
           return Number.isInteger(exit) ? `${category}(${exit})` : category;
         });
@@ -322,14 +337,28 @@ export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "
       seconds += Math.round(Math.max(0, ...ts));
     }
   }
-  return { runs, seconds, gateStart, worktree, firstBatchPassed, firstBatchFailures, spans };
+  return { runs, seconds, gateStart, worktree, gateJobs, firstBatchPassed, firstBatchFailures, spans };
 }
 
 type ResultRow = { id?: string; source?: { section?: string; location?: string; text?: string } };
 type SpanCheck = { pmid: string; pmcid: string; result: string; status: string; sha256?: string; location?: string; quoteHash?: string };
 type ChangedSpan = { pmid: string; id: string; location?: string; quoteHash: string };
 
-/** Join checks to changed full-text rows only. A missing check, different source version or ambiguous ID gets no credit. */
+export function spanReceipt(checks: SpanCheck[], options?: {strict?: boolean; supplements?: boolean}) {
+  const statuses: Record<string,number> = {};
+  for (const c of checks) {
+    const status = /^(matched-(body|table|footnote|supplement)|mismatch|xml-unavailable|in-figure|in-supplementary-appendix)$/.test(c.status) ? c.status : "other";
+    statuses[status] = (statuses[status] ?? 0) + 1;
+  }
+  const matched = checks.filter(c => /^matched-(body|table|footnote|supplement)$/.test(c.status));
+  return { spans: checks.length, matched: matched.length, statuses,
+    strict: typeof options?.strict === "boolean" ? options.strict : null,
+    includeSupplements: typeof options?.supplements === "boolean" ? options.supplements : null,
+    supplements: matched.filter(c => c.status === "matched-supplement").length,
+    digest: createHash("sha256").update(JSON.stringify(checks)).digest("hex") };
+}
+
+/** A missing check, different source version or ambiguous ID gets no credit. */
 export function verificationYield(changes: ChangedSpan[], assignment: Assign, checks: SpanCheck[]) {
   const byPmid: Record<string, number> = {};
   for (const row of changes) {
@@ -393,15 +422,15 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
   const path = opts.verification ?? modal.spans;
   let verification: Run["verification"];
   if (path && assignment?.sources) {
-    const { checks } = JSON.parse(readFileSync(path, "utf8"));
+    const { checks, strict, supplements } = JSON.parse(readFileSync(path, "utf8"));
     if (!Array.isArray(checks)) throw new Error("Expected --verification to contain the verifier JSON checks");
     if (checks.some(c => !c.quoteHash)) {
       console.error("Verifier log predates quote fingerprints. Run the current verifier on the integrated batches and pass --verification.");
-    } else verification = verificationYield(changes, assignment, checks);
+    } else verification = { ...verificationYield(changes, assignment, checks), receipt: spanReceipt(checks, { strict, supplements }) };
   }
   return { event: "run", at: new Date().toISOString(), pool: opts.pool, branch: opts.branch, commit, base,
     pmids: [...pmids].sort(), resultsAdded: added, resultsChanged: changed, filesChanged: files.length,
-    verification, firstBatchPassed: modal.firstBatchPassed, firstBatchFailures: modal.firstBatchFailures,
+    verification, gateJobs: modal.gateJobs, firstBatchPassed: modal.firstBatchPassed, firstBatchFailures: modal.firstBatchFailures,
     ...(usage ? { usage, trajectory: trajectory(sessions, modal.gateStart) } : {}), modalRuns: modal.runs, modalSeconds: modal.seconds,
     ...(opts.kind && opts.kind !== "pool" ? { kind: opts.kind } : {}), ...(sinks ? { sinks } : {}) };
 }
@@ -423,12 +452,27 @@ export function duplicates(events: LedgerEvent[]): Map<string, string[]> {
   return new Map([...pools].filter(([, s]) => s.size > 1).map(([p, s]) => [p, [...s].sort()]));
 }
 
+// A new verification of the same revision supersedes the earlier observation.
+// Separate work, including a coordinator rescue, must retain its own cost and yield.
+export function revisions(events: LedgerEvent[]) {
+  const runs = new Map<string, Run>();
+  for (const e of events) if (e.event === "run") runs.set([e.pool, e.kind ?? "pool", e.branch, e.commit].join(":"), e);
+  return runs;
+}
+
+export function unaccounted(events: LedgerEvent[], merge: Merge) {
+  const related = events.filter(e => "pool" in e && e.pool === merge.pool);
+  const known = new Set([...merge.dropped, ...merge.noCancerResults ?? [],
+    ...related.flatMap(e => e.event === "run" || e.event === "disposition" ? e.pmids : [])]);
+  return related.flatMap(e => e.event === "assign" ? e.pmids.filter(id => !known.has(id)) : []);
+}
+
 export function report(events: LedgerEvent[], wave?: string) {
   const waveOf = new Map(events.filter(e => e.event === "assign").map(e => [e.pool, (e as Assign).wave]));
-  const runs = new Map<string, Run>();
-  for (const e of events) if (e.event === "run") runs.set(e.pool, e);   // the latest record of a pool wins
+  const runs = revisions(events);
   const assignments = new Map(events.filter((e): e is Assign => e.event === "assign").map(e => [e.pool, e]));
   const merges = events.filter((e): e is Merge => e.event === "merge");
+  const briefs = new Map(events.filter(e => e.event === "brief-replay").map(e => [e.pool,e.briefHash]));
   const traces = new Map(events.filter((e): e is Replay => e.event === "trajectory").map(e => [e.pool + "/" + e.commit, e.trajectory]));
   const rows = [...runs.values()].filter(r => !wave || waveOf.get(r.pool) === wave).map(r => {
     const results = r.resultsAdded + r.resultsChanged;
@@ -436,7 +480,7 @@ export function report(events: LedgerEvent[], wave?: string) {
     // Scope a mixed session to its own group. Never guess the model from the branch or provider.
     const a = assignments.get(r.pool);
     const trace = r.trajectory ?? traces.get(r.pool + "/" + r.commit);
-    const usable = trace?.complete && u && trace.total.output === u.output &&
+    const usable = trace?.complete && trace.settings.length > 0 && !trace.settings.some(s => s.split("/").includes("unknown")) && u && trace.total.output === u.output &&
       trace.total.read === u.cached && trace.total.uncached === u.input - u.cached;
     const setting = usable ? trace.settings.join("+") : "unknown";
     const model = (usable ? [...new Set(trace.settings.map(s => s.split("/")[0]))].join("+") : "") || u?.models?.filter(m => m !== "<synthetic>").sort().join("+") || "unknown";
@@ -449,14 +493,14 @@ export function report(events: LedgerEvent[], wave?: string) {
         ? a.pmids.reduce((n, id) => n + (a.sources?.[id]?.rows ?? 0), 0) : null,
       unparsedTables: a?.sources && a.pmids.every(id => a.sources?.[id]?.unparsedTables !== undefined)
         ? a.pmids.reduce((n, id) => n + (a.sources?.[id]?.unparsedTables ?? 0), 0) : null,
-      model, setting, requested: a?.requested ?? null, briefHash: a?.briefHash ?? null,
+      model, setting, requested: a?.requested ?? null, briefHash: a?.briefHash ?? briefs.get(r.pool) ?? null,
       matchedRequest: a?.requested && usable ? setting === a.requested.model + "/" + a.requested.effort : null,
       reasoningTokens: usable ? trace.total.reasoning : null, requests: usable ? trace.total.requests : null,
       afterGate: usable ? trace.afterGate : null, verifiedResults: count, verifiedPapers: verified?.length ?? null,
       outputPerVerifiedResult: u && count ? Math.round(u.output / count) : null,
-      coveragePct: verified && assigned ? Math.round(1000 * verified.length / assigned) / 10 : null,
+      quotedPaperPct: verified && assigned ? Math.round(1000 * verified.length / assigned) / 10 : null,
       uncachedPerVerifiedResult: u && count ? Math.round((u.input - u.cached) / count) : null,
-      firstBatchPassed: r.firstBatchPassed ?? null, firstBatchFailures: r.firstBatchFailures ?? null,
+      gateJobs: r.gateJobs ?? null, firstBatchPassed: r.firstBatchPassed ?? null, firstBatchFailures: r.firstBatchFailures ?? null,
       resultsChanged: r.resultsChanged, inputTokens: u?.input ?? null, uncachedInput: u ? u.input - u.cached : null,
       outputTokens: u?.output ?? null, peakContext: u?.peakContext ?? null, toolCalls: u?.toolCalls ?? null,
       failedCommandPct: u && u.commands ? Math.round(1000 * u.failedCommands / u.commands) / 10 : null,
@@ -477,11 +521,17 @@ export function report(events: LedgerEvent[], wave?: string) {
     output: median(rs.map(r => r.outputTokens)), reasoning: median(rs.map(r => r.reasoningTokens)),
     observedGates: rs.filter(r => r.afterGate !== null).length,
     outputAfterGate: median(rs.map(r => r.afterGate?.output ?? null)),
-    coveragePct: median(rs.map(r => r.coveragePct)),
+    quotedPaperPct: median(rs.map(r => r.quotedPaperPct)),
     inputTokensPerResult: median(rs.map(r => r.inputTokensPerResult)), peakContext: median(rs.map(r => r.peakContext)),
     failedCommandPct: median(rs.map(r => r.failedCommandPct)), modalRuns: median(rs.map(r => r.modalRuns)) });
   // Ingestion cost per result is a pool measure: other kinds of task are listed but kept out of the medians.
-  const pools = rows.filter(r => r.kind === "pool");
+  const rescues = rows.filter(r => r.kind === "coordinator").map(r => {
+    const parts = rows.filter(p => p.pool === r.pool && ["pool","coordinator"].includes(p.kind));
+    const total = (key: "uncachedInput" | "outputTokens") => parts.every(p => p[key] !== null)
+      ? parts.reduce((n,p) => n + (p[key] ?? 0), 0) : null;
+    return { pool: r.pool, uncached: total("uncachedInput"), output: total("outputTokens") };
+  });
+  const pools = rows.filter(r => r.kind === "pool" && !rescues.some(x => x.pool === r.pool));
   const byProvider = Object.fromEntries([...new Set(pools.map(r => r.provider))].sort()
     .map(p => [p, mediansOf(pools.filter(r => r.provider === p))]));
   const group = (r: typeof pools[number]) => r.provider + "/" + r.model;
@@ -494,15 +544,23 @@ export function report(events: LedgerEvent[], wave?: string) {
   // pool after a change must not credit that change. Legacy runs lack assignments.
   const atOf = new Map([...runs.values()].map(r => [r.pool, assignments.get(r.pool)?.at || r.at]));
   const improvements = events.filter((e): e is Improve => e.event === "improve").map(i => {
-    const key = i.metric as keyof ReturnType<typeof mediansOf>;
+    const key = (i.metric === "coveragePct" ? "quotedPaperPct" : i.metric) as keyof ReturnType<typeof mediansOf>;
     const before = pools.filter(r => (atOf.get(r.pool) ?? "") < i.at), after = pools.filter(r => (atOf.get(r.pool) ?? "") >= i.at);
-    return { at: i.at, hypothesis: i.hypothesis, change: i.change, metric: i.metric,
-      before: { runs: before.length, value: mediansOf(before)[key] ?? null },
-      after: { runs: after.length, value: mediansOf(after)[key] ?? null } };
+    const strata = new Set(pools.filter(r => r.briefHash && !r.setting.includes("+") && r.setting !== "unknown")
+      .map(r => r.setting + ":" + r.briefHash));
+    const comparisons = [...strata].flatMap(stratum => {
+      const same = (r: typeof pools[number]) => r.setting + ":" + r.briefHash === stratum;
+      const left = before.filter(same), right = after.filter(same);
+      if (!left.length || !right.length) return [];
+      return [{ stratum, before: { runs: left.length, value: mediansOf(left)[key] ?? null },
+        after: { runs: right.length, value: mediansOf(right)[key] ?? null } }];
+    });
+    return { at: i.at, hypothesis: i.hypothesis, change: i.change, metric: key,
+      beforeRuns: before.length, afterRuns: after.length, comparisons };
   });
   const batches = pools.filter(p => p.firstBatchPassed !== null);
   const firstBatch = { assessed: batches.length, passed: batches.filter(p => p.firstBatchPassed).length };
-  return { rows, firstBatch, medians: mediansOf(pools), byProvider, byModel, bySetting, improvements,
+  return { rows, rescues, unaccounted: merges.filter(m => !wave || waveOf.get(m.pool) === wave).flatMap(m => unaccounted(events, m)), firstBatch, medians: mediansOf(pools), byProvider, byModel, bySetting, improvements,
     duplicatePmids: Object.fromEntries(dup), droppedAtMerge: merges.reduce((n, m) => n + m.dropped.length, 0) };
 }
 
@@ -511,7 +569,7 @@ export function report(events: LedgerEvent[], wave?: string) {
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   const { values: v } = parseArgs({ args: rest, options: {
-    model: { type: "string" }, effort: { type: "string" },
+    reason: { type: "string" }, model: { type: "string" }, effort: { type: "string" },
     wave: { type: "string" }, pools: { type: "string" }, per: { type: "string" }, candidates: { type: "string" },
     pmids: { type: "string" }, base: { type: "string" }, write: { type: "boolean" }, pool: { type: "string" },
     kind: { type: "string" }, verification: { type: "string" }, transcript: { type: "string", multiple: true }, top: { type: "string" },
@@ -554,6 +612,17 @@ async function main() {
     }
     return;
   }
+  if (cmd === "disposition") {
+    const pool = v.pool, pmids = list(v.pmids), reason = v.reason;
+    if (!pool || !pmids.length || !reason ||
+        !["blocked","failed","retracted","no-original-results","no-eligible-results"].includes(reason) ||
+        !pmids.every(id => events.some(e => e.event === "assign" && e.pool === pool && e.pmids.includes(id))))
+      throw Error("Expected --pool, assigned --pmids and a valid --reason");
+    const e: Disposition = { event: "disposition", at: new Date().toISOString(), pool, pmids, reason: reason as Disposition["reason"] };
+    console.log(JSON.stringify(e));
+    if (v.write) append(e);
+    return;
+  }
   if (cmd === "record") {
     if (!v.pool || !v.branch) throw new Error("record needs --pool and --branch");
     const run = record({ pool: v.pool, branch: v.branch, commit: v.commit, base: v.base, worktree: v.worktree, kind: v.kind, verification: v.verification });
@@ -572,13 +641,15 @@ async function main() {
         throw Error("Only assigned papers without full-text results can be marked as reviewed without cancer results");
       e.noCancerResults = reviewed;
     }
+    const missing = unaccounted(events, e);
+    if (missing.length) throw Error("Missing paper disposition: " + missing.join(", "));
     console.log(JSON.stringify(e));
     if (v.write) append(e);
     return;
   }
   if (cmd === "replay") {
     const known = new Set(events.filter((e): e is Replay => e.event === "trajectory").map(e => e.pool + "/" + e.commit));
-    const runs = new Map(events.filter((e): e is Run => e.event === "run").map(e => [e.pool, e]));
+    const runs = revisions(events);
     const gates = new Map<string, number>();
     const dirs = new Map<string, Set<string>>();
     const root = join(homedir(), ".onco-modal", "traces");
@@ -595,7 +666,7 @@ async function main() {
     }
     const index = rolloutIndex();
     for (const run of runs.values()) {
-      if (run.trajectory || known.has(run.pool + "/" + run.commit)) continue;
+      if (!run.usage || run.trajectory || known.has(run.pool + "/" + run.commit)) continue;
       const paths = dirs.get(run.branch);
       const dir = paths?.size === 1 ? [...paths][0] : undefined;
       const files = dir ? [...(index.get(dir) ?? []), ...claudeTranscriptsFor(dir)] : [];
@@ -614,7 +685,8 @@ async function main() {
     const r = report(events, v.wave);
     if (v.json) { console.log(JSON.stringify(r, null, 1)); return; }
     const cols = ["pool", "provider", "model", "setting", "matchedRequest", "reasoningTokens", "requests", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
-      "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult", "verifiedResults", "coveragePct", "uncachedPerVerifiedResult", "firstBatchPassed", "firstBatchFailures"] as const;
+      "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult", "verifiedResults", "quotedPaperPct", "uncachedPerVerifiedResult", "firstBatchPassed", "firstBatchFailures"] as const;
+    if (r.unaccounted.length) console.error("Missing dispositions", r.unaccounted.join(", "));
     console.log(cols.join("\t"));
     for (const row of r.rows) console.log(cols.map(c => row[c] ?? "-").join("\t"));
     console.log(`\nmedians ${JSON.stringify(r.medians)}`);
@@ -625,7 +697,7 @@ async function main() {
     console.log(`PMIDs in more than one pool: ${dups.length}${dups.length ? " : " + dups.map(([p, s]) => `${p} (${s.join(", ")})`).join("; ") : ""}`);
     console.log(`duplicate PMIDs dropped at merge: ${r.droppedAtMerge}`);
     for (const i of r.improvements) console.log(`change ${i.change.slice(0, 9)} (${i.at.slice(0, 10)}) ${i.hypothesis}\n  ${i.metric}: ` +
-      `${i.before.value ?? "-"} over ${i.before.runs} runs before, ${i.after.value ?? "-"} over ${i.after.runs} after`);
+      `${i.beforeRuns} before, ${i.afterRuns} after. ${i.comparisons.length ? JSON.stringify(i.comparisons) : "No comparable groups"}`);
     return;
   }
   if (cmd === "diagnose") {
@@ -646,7 +718,7 @@ async function main() {
     if (v.write) append(e);
     return;
   }
-  throw new Error("usage: ingestion-ledger.ts plan|record|merge|replay|report|diagnose|improve (see the header)");
+  throw new Error("usage: ingestion-ledger.ts plan|record|disposition|merge|replay|report|diagnose|improve (see the header)");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

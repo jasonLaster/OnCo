@@ -55,6 +55,9 @@ it("requires identical packets, a complete pair and independent review, and expo
     expect(() => run(a,{ ...b, ...change })).toThrow();
   expect(() => run(a,a)).toThrow();
   expect(() => run(a)).toThrow();
+  expect(run(a,{ ...b, reviewMinutes: 3 })).toMatchObject({ reviewIncreased: true, passes: false });
+  expect(run(a,{ ...b, submitted: 0, matched: 0, reviewed: 0, output: 0 })).toMatchObject({
+    zeroOutput: ["study"], passes: false, candidate: { recall: 0, precision: null } });
   expect(run(a,{ ...b, safetyErrors: 1 }).candidate.meetsFloors).toBe(false);
 });
 

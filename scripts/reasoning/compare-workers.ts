@@ -54,7 +54,7 @@ export function compareWorkers(bytes: Buffer, input: unknown) {
       const rows = scores.filter(r => r.family === family && r.setting === s);
       const r = rows[0];
       if (rows.length !== 1 || r.packetHash !== packetHash || r.briefHash !== p.briefHash) throw Error("Unpaired run " + family);
-      if (r.reviewed !== r.submitted || r.unresolved || !r.output || r.matched > Math.min(r.eligible, r.submitted) ||
+      if (r.reviewed !== r.submitted || r.unresolved || (!r.output && r.submitted > 0) || r.matched > Math.min(r.eligible, r.submitted) ||
           r.tests > r.eligible || r.matchedTests > Math.min(r.matched, r.tests) ||
           r.matched - r.matchedTests > r.eligible - r.tests) throw Error("Incomplete review or inconsistent counts " + family);
       return r;
@@ -70,7 +70,11 @@ export function compareWorkers(bytes: Buffer, input: unknown) {
     testDelta: b.matchedTests - a.matchedTests, uncachedDelta: b.uncached - a.uncached, readDelta: b.read - a.read,
     outputDelta: b.output - a.output, reviewMinutesDelta: b.reviewMinutes - a.reviewMinutes, secondsDelta: b.seconds - a.seconds }));
   // This is a diagnostic comparison. A small or previously exposed panel never authorizes promotion.
-  return { job: p.job, planHash, control: { setting: p.control, ...control }, candidate: { setting: p.candidate, ...candidate },
+  const zeroOutput = pairs.filter(({ b }) => !b.output).map(({ b }) => b.family);
+  const reviewIncreased = candidate.reviewMinutes > control.reviewMinutes;
+  const passes = pairs.length >= protocol.holdoutSize && candidate.meetsFloors && !candidate.criticalMisses &&
+    !regressions.length && candidate.testRecall !== null && !zeroOutput.length && !reviewIncreased;
+  return { job: p.job, planHash, passes, zeroOutput, reviewIncreased, control: { setting: p.control, ...control }, candidate: { setting: p.candidate, ...candidate },
     paired, regressions, enoughFamilies: pairs.length >= protocol.holdoutSize,
     sameModel: p.control.split("/")[0] === p.candidate.split("/")[0] };
 }
@@ -78,6 +82,5 @@ export function compareWorkers(bytes: Buffer, input: unknown) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const result = compareWorkers(readFileSync(process.argv[2]), JSON.parse(readFileSync(process.argv[3], "utf8")));
   console.log(JSON.stringify(result, null, 2));
-  if (!result.enoughFamilies || !result.candidate.meetsFloors || result.candidate.criticalMisses ||
-      result.regressions.length || result.candidate.testRecall === null) process.exitCode = 1;
+  if (!result.passes) process.exitCode = 1;
 }

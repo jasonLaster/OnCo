@@ -85,7 +85,8 @@ and compare findings with the assigned base. Keep each gate in its own job.
 - `npx tsx scripts/reasoning/lint.ts`, `trace-lineage.ts --audit`, `check-freshness-ratchet.ts --strict-all-fields`,
   `verify-fulltext-spans.ts --pmid <your pmids> --cloud-first --strict --json --no-supplement` in its own job named spans,
   `ingestion-audit.ts --paper <pmid>` for each paper. For supplement quotes, omit --strict in the Modal spans job
-  and run the complete strict check locally with pdftotext and without --no-supplement.
+  and run the complete strict check locally with pdftotext, using `--cloud-first --strict --json --trace`
+  without `--no-supplement`. Report the receipt digest, including any failed attempt. Repeat after the last result edit.
 - `npx vitest run src/lib/reasoning/gates.test.ts src/lib/paper-result.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts`
 
 A failure in a file you did not touch: compare with a Modal run on {{BASE}} before reporting it. Report: commit sha,

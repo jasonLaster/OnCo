@@ -1,0 +1,491 @@
+{
+  "through": 376,
+  "ledger": {
+    "assignments": 189,
+    "papers": 384,
+    "recoveredBriefs": 112,
+    "missingBrief": 9,
+    "missingRequest": 121,
+    "byState": {
+      "merged": 363,
+      "no-original-results": 1,
+      "coordinator": 2,
+      "retracted": 1,
+      "blocked": 3,
+      "no-cancer-results": 2,
+      "unmerged": 10,
+      "no-eligible-results": 2
+    },
+    "exceptions": [
+      {
+        "pool": "282",
+        "pmid": "32302564",
+        "state": "no-original-results",
+        "reason": "no-original-results"
+      },
+      {
+        "pool": "307",
+        "pmid": "41575069",
+        "state": "coordinator",
+        "reason": "blocked"
+      },
+      {
+        "pool": "319",
+        "pmid": "42652352",
+        "state": "coordinator",
+        "reason": "blocked"
+      },
+      {
+        "pool": "337",
+        "pmid": "40605964",
+        "state": "retracted",
+        "reason": "retracted"
+      },
+      {
+        "pool": "344",
+        "pmid": "41402780",
+        "state": "blocked",
+        "reason": "blocked"
+      },
+      {
+        "pool": "344",
+        "pmid": "37592036",
+        "state": "blocked",
+        "reason": "blocked"
+      },
+      {
+        "pool": "362",
+        "pmid": "39449065",
+        "state": "no-cancer-results"
+      },
+      {
+        "pool": "369",
+        "pmid": "37145599",
+        "state": "blocked",
+        "reason": "blocked"
+      },
+      {
+        "pool": "370",
+        "pmid": "37258680",
+        "state": "no-cancer-results"
+      },
+      {
+        "pool": "371",
+        "pmid": "37370167",
+        "state": "unmerged"
+      },
+      {
+        "pool": "371",
+        "pmid": "37387788",
+        "state": "unmerged"
+      },
+      {
+        "pool": "372",
+        "pmid": "37413761",
+        "state": "unmerged"
+      },
+      {
+        "pool": "372",
+        "pmid": "37433327",
+        "state": "no-eligible-results",
+        "reason": "no-eligible-results"
+      },
+      {
+        "pool": "373",
+        "pmid": "37501171",
+        "state": "no-eligible-results",
+        "reason": "no-eligible-results"
+      },
+      {
+        "pool": "373",
+        "pmid": "37544479",
+        "state": "unmerged"
+      },
+      {
+        "pool": "374",
+        "pmid": "37750053",
+        "state": "unmerged"
+      },
+      {
+        "pool": "374",
+        "pmid": "37859884",
+        "state": "unmerged"
+      },
+      {
+        "pool": "375",
+        "pmid": "38025838",
+        "state": "unmerged"
+      },
+      {
+        "pool": "375",
+        "pmid": "38097985",
+        "state": "unmerged"
+      },
+      {
+        "pool": "376",
+        "pmid": "38249409",
+        "state": "unmerged"
+      },
+      {
+        "pool": "376",
+        "pmid": "33962839",
+        "state": "unmerged"
+      }
+    ],
+    "superseded": 1,
+    "workers": 198,
+    "failedWithoutCommit": 1,
+    "observedWorkerTokens": {
+      "uncached": 27220086,
+      "read": 1258508788,
+      "output": 5590112
+    },
+    "missingUsage": [
+      [
+        "319",
+        "coordinator"
+      ],
+      [
+        "307",
+        "coordinator"
+      ]
+    ],
+    "unknownSettings": [],
+    "requestMismatch": [],
+    "noBoundary": [
+      "177",
+      "179",
+      "180",
+      "181",
+      "182",
+      "183",
+      "185",
+      "186",
+      "187",
+      "237",
+      "271",
+      "308"
+    ],
+    "missingVerification": [
+      "177",
+      "179",
+      "180",
+      "181",
+      "182",
+      "183",
+      "184",
+      "185",
+      "186",
+      "187",
+      "189",
+      "188",
+      "190"
+    ],
+    "raw": {
+      "receipts": {
+        "linked": 6,
+        "missing": []
+      },
+      "matched": 198,
+      "batches": 350,
+      "exceptions": [
+        {
+          "pool": "190",
+          "counters": "matched",
+          "batches": 5,
+          "expected": 5,
+          "missingExits": 2,
+          "summaryOnlyExits": [
+            137
+          ],
+          "unknownExits": 1,
+          "knownFailuresWithoutSummary": 0,
+          "missingSummary": 1,
+          "missingLogs": 0
+        },
+        {
+          "pool": "205",
+          "counters": "matched",
+          "batches": 3,
+          "expected": 3,
+          "missingExits": 4,
+          "summaryOnlyExits": [
+            99,
+            99
+          ],
+          "unknownExits": 2,
+          "knownFailuresWithoutSummary": 1,
+          "missingSummary": 2,
+          "missingLogs": 0
+        },
+        {
+          "pool": "210",
+          "counters": "matched",
+          "batches": 2,
+          "expected": 2,
+          "missingExits": 3,
+          "summaryOnlyExits": [],
+          "unknownExits": 3,
+          "knownFailuresWithoutSummary": 0,
+          "missingSummary": 2,
+          "missingLogs": 0
+        },
+        {
+          "pool": "224",
+          "counters": "matched",
+          "batches": 1,
+          "expected": 1,
+          "missingExits": 2,
+          "summaryOnlyExits": [
+            99,
+            99
+          ],
+          "unknownExits": 0,
+          "knownFailuresWithoutSummary": 0,
+          "missingSummary": 0,
+          "missingLogs": 0
+        },
+        {
+          "pool": "284",
+          "counters": "matched",
+          "batches": 2,
+          "expected": 2,
+          "missingExits": 2,
+          "summaryOnlyExits": [
+            99,
+            99
+          ],
+          "unknownExits": 0,
+          "knownFailuresWithoutSummary": 0,
+          "missingSummary": 0,
+          "missingLogs": 0
+        },
+        {
+          "pool": "288",
+          "counters": "matched",
+          "batches": 2,
+          "expected": 2,
+          "missingExits": 1,
+          "summaryOnlyExits": [],
+          "unknownExits": 1,
+          "knownFailuresWithoutSummary": 2,
+          "missingSummary": 1,
+          "missingLogs": 0
+        },
+        {
+          "pool": "325",
+          "counters": "matched",
+          "batches": 4,
+          "expected": 4,
+          "missingExits": 2,
+          "summaryOnlyExits": [
+            99,
+            99
+          ],
+          "unknownExits": 0,
+          "knownFailuresWithoutSummary": 0,
+          "missingSummary": 0,
+          "missingLogs": 0
+        }
+      ]
+    }
+  },
+  "receipts": [
+    {
+      "revision": "c8064ad82",
+      "papers": 353,
+      "spans": 28573,
+      "matched": 28573,
+      "statuses": {
+        "matched-body": 6409,
+        "matched-table": 15107,
+        "matched-footnote": 34,
+        "matched-supplement": 7023
+      },
+      "strict": true,
+      "includeSupplements": true,
+      "supplements": 7023,
+      "digest": "8ffcb07d382bda1c00a6a05ef6debe4dd6fa78e136432eac6ea141a023449682"
+    },
+    {
+      "revision": "c8064ad82",
+      "papers": 36,
+      "spans": 815,
+      "matched": 310,
+      "statuses": {
+        "matched-table": 20,
+        "matched-body": 290,
+        "xml-unavailable": 505
+      },
+      "strict": true,
+      "includeSupplements": true,
+      "supplements": 0,
+      "digest": "b36e392bbda1d9fd41c5a84eeaf42ef418bfe269ad3de4ed810be60054d1e706"
+    },
+    {
+      "revision": "c0726288d8d809ecaa016d6a1aa71bf7dd495fee",
+      "papers": 2,
+      "spans": 115,
+      "matched": 115,
+      "statuses": {
+        "matched-table": 77,
+        "matched-supplement": 9,
+        "matched-body": 29
+      },
+      "strict": null,
+      "includeSupplements": true,
+      "supplements": 9,
+      "digest": "c5251e0027d65af3a3fb96112c3261a428af40241b4747cfd47b054ef2131094"
+    },
+    {
+      "revision": "c737e2251a3456c38b0330971d2b1c5068c57e1a",
+      "papers": 1,
+      "spans": 9,
+      "matched": 9,
+      "statuses": {
+        "matched-body": 9
+      },
+      "strict": null,
+      "includeSupplements": true,
+      "supplements": 0,
+      "digest": "e46aa87839625f3547b5620787f1e4987fc56931d3ee4cc27a41267a4a40ac05"
+    },
+    {
+      "revision": "13c556daae406bba3640496d01c82337fb407cda",
+      "papers": 1,
+      "spans": 6,
+      "matched": 6,
+      "statuses": {
+        "matched-table": 3,
+        "matched-footnote": 2,
+        "matched-body": 1
+      },
+      "strict": null,
+      "includeSupplements": true,
+      "supplements": 0,
+      "digest": "1cc21711743609a455417e85be292197474ccb89cbb6210d41ac68274a3c8b9a"
+    },
+    {
+      "revision": "b52f7931fe43a564c99356e23e58890d3b1065f4",
+      "papers": 2,
+      "spans": 42,
+      "matched": 42,
+      "statuses": {
+        "matched-body": 7,
+        "matched-table": 35
+      },
+      "strict": null,
+      "includeSupplements": true,
+      "supplements": 0,
+      "digest": "e91cb443f95e56a007cebe24e7ea1cd0eaad9dc9555749d02e68b76d8fd70228"
+    },
+    {
+      "revision": "3a5f4d87fe979fe986060b7ca693ca98ecdf586a",
+      "papers": 2,
+      "spans": 62,
+      "matched": 62,
+      "statuses": {
+        "matched-body": 33,
+        "matched-table": 29
+      },
+      "strict": null,
+      "includeSupplements": true,
+      "supplements": 0,
+      "digest": "517be0bb408cd377e0a1c8a5522dd85340b9ed5ca4510e4ba97a1ef679385760"
+    },
+    {
+      "revision": "6149247a9ee2ab70c6cc09a52cbeab1d64ea40de",
+      "papers": 2,
+      "spans": 107,
+      "matched": 107,
+      "statuses": {
+        "matched-body": 12,
+        "matched-table": 95
+      },
+      "strict": null,
+      "includeSupplements": true,
+      "supplements": 0,
+      "digest": "e263e1b5d2dc6eabb9867ee1c20ad0aadaca238fb510954222d094487c4534b7"
+    }
+  ],
+  "diagnosticOnlySamePaperUrl": {
+    "24768112": {
+      "matched-body": 4,
+      "matched-table": 1
+    },
+    "27604504": {
+      "matched-body": 13
+    },
+    "28249141": {
+      "matched-body": 2
+    },
+    "28632865": {
+      "matched-body": 23,
+      "mismatch": 1
+    },
+    "29224502": {
+      "matched-body": 1,
+      "mismatch": 2
+    },
+    "31262657": {
+      "matched-body": 19,
+      "mismatch": 2,
+      "in-supplementary-appendix": 93
+    },
+    "34928708": {
+      "matched-body": 7,
+      "in-figure": 4,
+      "mismatch": 20
+    },
+    "35108059": {
+      "matched-body": 11,
+      "in-supplementary-appendix": 71,
+      "in-figure": 12
+    },
+    "35263150": {
+      "matched-body": 16,
+      "mismatch": 17,
+      "in-figure": 31
+    },
+    "35427471": {
+      "matched-body": 28,
+      "mismatch": 2
+    },
+    "37404773": {
+      "matched-body": 4
+    },
+    "38245661": {
+      "matched-body": 16,
+      "mismatch": 3,
+      "in-figure": 13
+    },
+    "38538574": {
+      "matched-body": 3,
+      "in-supplementary-appendix": 3,
+      "mismatch": 2
+    },
+    "38547438": {
+      "matched-body": 2
+    },
+    "39293462": {
+      "matched-body": 16,
+      "in-figure": 2,
+      "mismatch": 1,
+      "in-supplementary-appendix": 3
+    },
+    "41314029": {
+      "matched-body": 6,
+      "in-supplementary-appendix": 3,
+      "mismatch": 2
+    },
+    "41378992": {
+      "matched-body": 22,
+      "in-supplementary-appendix": 10
+    },
+    "42636977": {
+      "matched-body": 6,
+      "in-figure": 6,
+      "mismatch": 2
+    }
+  }
+}

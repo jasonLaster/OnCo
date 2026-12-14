@@ -51,15 +51,18 @@ describe("improvement loop", () => {
   it("reports each process change against the pool runs before and after it, leaving other kinds out", () => {
     const run = (pool: string, at: string, input: number, kind?: string): LedgerEvent => ({ event: "run", at, pool, branch: "b", commit: "c",
       base: "a", pmids: ["1"], resultsAdded: 10, resultsChanged: 0, filesChanged: 1, modalRuns: 1, modalSeconds: 60, ...(kind ? { kind } : {}),
+      trajectory: { settings: ["m/medium"], total: {requests:1,uncached:input,read:0,output:0,reasoning:null}, complete:true, afterGate:null },
       usage: { input, cached: 0, output: 0, peakContext: 0, toolCalls: 0, commands: 0, failedCommands: 0, minutes: 0, sessions: 1 } });
     const events: LedgerEvent[] = [run("1", "2026-12-01", 5000), run("2", "2026-12-02", 7000),
       { event: "improve", at: "2026-12-03", hypothesis: "digest first", change: "abc", metric: "inputTokensPerResult" },
       run("3", "2026-12-04", 2000), run("fix-1", "2026-12-04", 90000, "fix")];
+    for (const pool of ["1","2","3"]) events.push({ event:"brief-replay", pool, briefHash:"hash", renderedHash:"rendered" });
     const r = report(events);
     expect(r.medians.pools).toBe(3);
     expect(r.rows.find(x => x.pool === "fix-1")?.kind).toBe("fix");
     // The two per-result costs are 500 and 700. Their median is the midpoint.
     expect(r.improvements).toEqual([{ at: "2026-12-03", hypothesis: "digest first", change: "abc", metric: "inputTokensPerResult",
-      before: { runs: 2, value: 600 }, after: { runs: 1, value: 200 } }]);
+      beforeRuns: 2, afterRuns: 1, comparisons: [{ stratum: "m/medium:hash",
+        before: { runs: 2, value: 600 }, after: { runs: 1, value: 200 } }] }]);
   });
 });

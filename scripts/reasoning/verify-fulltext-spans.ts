@@ -1,7 +1,7 @@
 /**
  * npx tsx scripts/reasoning/verify-fulltext-spans.ts [--pmid 34380663,35864254] [--limit 25] [--json] [--no-supplement] [--strict] [--cloud-first]
  * Repeat --pmid to add IDs. Apply the limit after filtering in corpus order.
- * Read-only audit. One check per non-abstract result, even for shared spans.
+ * --trace saves a local receipt, including failed checks, under ~/.onco-modal/span-traces. One check per non-abstract result, even for shared spans.
  * A table match checks cell order, not the interpretation of merged headings.
  * Figure locations are leads, never verified quotes. An appendix or supplement location is a lead too, unless its
  * text is found in the text layer of the paper's open-access supplement (pdftotext for PDFs, the document XML for
@@ -10,7 +10,8 @@
  * skips the supplement step (the Modal image has no pdftotext), leaving every appendix span a lead.
  */
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -267,7 +268,7 @@ export async function verifyPaper(pmid: string, spans: Span[], request: RequestX
 
 export function selectPapers(all: [string, Span[]][], args: string[]) {
   const { values } = parseArgs({ args, options: {
-    pmid: { type: "string", multiple: true }, limit: { type: "string" }, json: { type: "boolean" },
+    trace: { type: "boolean" }, pmid: { type: "string", multiple: true }, limit: { type: "string" }, json: { type: "boolean" },
     "no-supplement": { type: "boolean" }, strict: { type: "boolean" }, "cloud-first": { type: "boolean" },
   } });
   if (values.limit !== undefined && (!/^\d+$/.test(values.limit) || !Number.isSafeInteger(Number(values.limit)))) {
@@ -280,13 +281,13 @@ export function selectPapers(all: [string, Span[]][], args: string[]) {
   const papers = selected.slice(0, values.limit === undefined ? selected.length : Number(values.limit));
   if (values.strict && (!papers.length || (requested && requested.size !== papers.length)))
     throw new Error("Strict verification requires full-text results for every requested PMID");
-  return { papers, json: values.json, strict: values.strict, cloudFirst: values["cloud-first"],
+  return { papers, trace: values.trace, json: values.json, strict: values.strict, cloudFirst: values["cloud-first"],
     noSupplement: values["no-supplement"] };
 }
 
 async function main() {
   const all = loadPapers();
-  const { papers, json, noSupplement, strict, cloudFirst } = selectPapers(all, process.argv.slice(2));
+  const { papers, trace, json, noSupplement, strict, cloudFirst } = selectPapers(all, process.argv.slice(2));
   // Allow slow responses to overlap, spacing request starts across both providers.
   let ready = Promise.resolve();
   const request: RequestXml = async (url, init) => {
@@ -313,7 +314,15 @@ async function main() {
     totals[c.status]++;
     if (c.status.startsWith("matched-")) totals.matched++;
   }
-  if (json) console.log(JSON.stringify({ totals, checks }, null, 2));
+  if (trace) {
+    const dir = resolve(homedir(), ".onco-modal", "span-traces");
+    mkdirSync(dir, { recursive: true, mode: 0o700 });
+    const payload = JSON.stringify({ strict: !!strict, supplements: !noSupplement, cloudFirst: !!cloudFirst, totals, checks });
+    const hash = createHash("sha256").update(JSON.stringify(checks)).digest("hex");
+    writeFileSync(resolve(dir, Date.now() + "-" + hash + ".json"), payload + "\n", { mode: 0o600, flag: "wx" });
+    console.error("Span receipt", hash);
+  }
+  if (json) console.log(JSON.stringify({ strict: !!strict, supplements: !noSupplement, totals, checks }, null, 2));
   else console.log(JSON.stringify(totals));
   if (strict && (!totals.spans || totals.matched !== totals.spans)) process.exitCode = 1;
 }

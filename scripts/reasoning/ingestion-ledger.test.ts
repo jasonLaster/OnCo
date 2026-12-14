@@ -12,8 +12,7 @@ describe("ingestion ledger", () => {
     const { improvements } = report([assign("1", ["10"]),
       { event: "improve", at: "2026-12-13T00:00:00Z", hypothesis: "fewer retries", change: "x", metric: "modalRuns" },
       run, { ...run, modalRuns: 3 }, { ...run, pool: "legacy" }]);
-    expect(improvements[0].before).toEqual({ runs: 1, value: 3 });
-    expect(improvements[0].after).toEqual({ runs: 1, value: 2 });
+    expect(improvements[0]).toMatchObject({ beforeRuns: 1, afterRuns: 1, comparisons: [] });
   });
 
   it("keeps frozen holdout reports out of routine pool assignments", () => {
@@ -142,7 +141,7 @@ describe("verified yield", () => {
       usage: { input: 1000, cached: 900, output: 10, peakContext: 5, toolCalls: 4, commands: 4, failedCommands: 0, minutes: 1, sessions: 1 } };
     const r = report([assign("1", ["10", "20"]), { ...run, firstBatchPassed: false },
       { event: "merge", at: "", commit: "d", pool: "1", dropped: ["20"] }, { ...run, pool: "2", verification: undefined }]);
-    expect(r.rows[0]).toMatchObject({ verifiedResults: 2, coveragePct: 50, uncachedPerVerifiedResult: 50 });
+    expect(r.rows[0]).toMatchObject({ verifiedResults: 2, quotedPaperPct: 50, uncachedPerVerifiedResult: 50 });
     expect(r.rows[1].uncachedPerVerifiedResult).toBeNull();
     expect(r.firstBatch).toEqual({ assessed: 1, passed: 0 });
   });
@@ -188,4 +187,34 @@ it("skips explicit reviews without cancer results but keeps unfinished assignmen
     noCancerResults: new Set(["10"]) })).toEqual({
     keep: ["11"], skipped: [{ pmid: "10", reason: "reviewed without cancer results" }],
   });
+});
+
+it("preserves worker spend after a coordinator rescue and keeps unresolved siblings held", async () => {
+  const { audit, exits } = await import("./audit-ingestion-traces");
+  const run = { event: "run" as const, at: "", pool: "1", branch: "b", base: "a", commit: "c",
+    pmids: ["10"], resultsAdded: 1, resultsChanged: 0, filesChanged: 1, modalRuns: 2, modalSeconds: 5 };
+  const events: LedgerEvent[] = [assign("1", ["10","11","12"]), run, run,
+    { event: "disposition", pool: "1", at: "", pmids: ["11","12"], reason: "blocked" },
+    { event: "merge", pool: "1", at: "", commit: "d", dropped: [] },
+    { ...run, kind: "coordinator", commit: "e", pmids: ["11"] },
+    { event: "brief-replay", pool: "1", briefHash: "abc", renderedHash: "xyz" }];
+  expect(report(events).rows.map(r => [r.kind,r.briefHash])).toEqual([["pool","abc"],["coordinator","abc"]]);
+  expect(audit(events)).toMatchObject({ workers: 1, superseded: 1, missingBrief: 0, missingRequest: 1,
+    byState: { merged: 1, coordinator: 1, blocked: 1 } });
+  expect([...openAssignments(events).keys()]).toEqual(["12"]);
+  expect(exits(["a","b"], [JSON.stringify({ event:"end", phase:"command", job:"a", exit:1 })]))
+    .toEqual({ missing:1, failed:1, recovered:[] });
+  expect(exits(["a","b"], [], [{ job:"a", exit:137 }])).toEqual({ missing:2, failed:0, recovered:[137] });
+});
+
+it("requires a paper disposition and keeps incomplete span receipts distinct from verified rows", async () => {
+  const { spanReceipt, unaccounted } = await import("./ingestion-ledger");
+  const merge = { event: "merge" as const, pool: "2", at: "", commit: "ab", dropped: ["2"] };
+  expect(unaccounted([assign("2",["1","2"])],merge)).toEqual(["1"]);
+  expect(unaccounted([assign("2",["1","2"])],{...merge,noCancerResults:["1"]})).toEqual([]);
+  const check = { pmid:"1", pmcid:"PMC2", result:"a", status:"matched-supplement" };
+  const receipt = spanReceipt([check,{...check,result:"b",status:"in-supplementary-appendix"}],{strict:false,supplements:true});
+  expect(receipt).toMatchObject({spans:2, matched:1, supplements:1, strict:false, includeSupplements:true});
+  expect(spanReceipt([check]).strict).toBeNull();
+  expect(spanReceipt([check]).digest).not.toBe(receipt.digest);
 });

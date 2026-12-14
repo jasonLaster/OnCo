@@ -5,6 +5,7 @@
  *       (--candidates top-backfill.json | --pmids 1,2,3) [--base <sha>] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts record --pool 188 --branch t3/pool-188 [--commit <sha>] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts merge --pool 188 --commit <sha> [--dropped 123,456] [--write]
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts replay [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts report [--wave <id>] [--json]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts diagnose (--branch <b> | --worktree <dir> | --transcript f.jsonl) [--top 12]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts improve --hypothesis "..." --change <sha> [--metric inputTokensPerResult] [--write]
@@ -35,19 +36,20 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import holdout from "../../docs/ingestion/cohort-holdout.json";
 import { parseArgs } from "node:util";
+import { trajectory, type Trajectory } from "./worker-trajectory";
 import { resultLocator } from "./result-locator";
 import { diagnose, formatDiagnosis, parseTranscript } from "./agent-diagnose";
 
 export const LEDGER = resolve("docs/ingestion/ledger.jsonl");
 const BRIEF = resolve("docs/ingestion/POOL-BRIEF.md");
 
-type Source = { pmcid: string; sha256: string; provider: string; tables: number; supplements: number };
-export type Assign = { sources?: Record<string, Source>; event: "assign"; at: string; wave: string; pool: string; pmids: string[]; base?: string };
+type Source = { pmcid: string; sha256: string; provider: string; tables: number; supplements: number; rows?: number; unparsedTables?: number };
+export type Assign = { requested?: { model: string; effort: string }; briefHash?: string; sources?: Record<string, Source>; event: "assign"; at: string; wave: string; pool: string; pmids: string[]; base?: string };
 /** input counts every prompt token, cached or not, so Codex and Claude compare on one scale. */
 export type Usage = { input: number; cached: number; output: number; peakContext: number; toolCalls: number;
   commands: number; failedCommands: number; minutes: number; sessions: number;
   providers?: string[]; models?: string[]; cacheWrite?: number };
-export type Run = { event: "run"; at: string; pool: string; branch: string; commit: string; base: string;
+export type Run = { trajectory?: Trajectory; event: "run"; at: string; pool: string; branch: string; commit: string; base: string;
   pmids: string[]; resultsAdded: number; resultsChanged: number; filesChanged: number;
   verification?: { byPmid: Record<string, number>; checked: number };
   firstBatchPassed?: boolean;
@@ -58,7 +60,8 @@ export type Run = { event: "run"; at: string; pool: string; branch: string; comm
 export type Merge = { event: "merge"; at: string; pool: string; commit: string; dropped: string[] };
 /** A change to the process, and the measure it is meant to move. */
 export type Improve = { event: "improve"; at: string; hypothesis: string; change: string; metric: string };
-export type LedgerEvent = Assign | Run | Merge | Improve;
+type Replay = { event: "trajectory"; pool: string; commit: string; trajectory: Trajectory };
+export type LedgerEvent = Replay | Assign | Run | Merge | Improve;
 
 export function readLedger(path = LEDGER): LedgerEvent[] {
   if (!existsSync(path)) return [];
@@ -132,7 +135,11 @@ export async function preflight(candidates: string[], ctx: LocalCoverage, capaci
       try {
         const doc = await reader.xmlFor(pmid, pmcid, true);
         if (doc.cached) cached++;
-        sources.set(pmid, { pmcid, sha256: doc.sha256, provider: doc.provider,
+        const tables = doc.article.tables;
+        const sizes = tables.map(t => t && typeof t === "object" && "rows" in t && Array.isArray(t.rows)
+          ? t.rows.length : undefined);
+        sources.set(pmid, { ...(!sizes.includes(undefined) ? { rows: sizes.reduce<number>((sum, n) => sum + (n ?? 0), 0),
+          unparsedTables: sizes.filter(n => !n).length } : {}), pmcid, sha256: doc.sha256, provider: doc.provider,
           tables: doc.article.tables.length, supplements: doc.article.supplements.length });
       } catch (e) {
         skipped.push({ pmid, reason: e instanceof Error ? e.message : String(e) });
@@ -246,23 +253,38 @@ function* walk(dir: string): Generator<string> {
 }
 
 /** Every Codex rollout whose session ran in this worktree. Reads only each file's first line to match. */
-export function rolloutsFor(worktree: string, roots = [join(homedir(), ".codex", "sessions"), join(homedir(), ".codex", "archived_sessions")]) {
-  const out: string[] = [];
+export function rolloutsFor(worktree: string, roots?: string[]) {
+  return rolloutIndex(roots).get(worktree) ?? [];
+}
+function rolloutIndex(roots = [join(homedir(), ".codex", "sessions"), join(homedir(), ".codex", "archived_sessions")]) {
+  const out = new Map<string, string[]>();
   for (const root of roots) for (const f of walk(root)) {
     // The session index can be many GB. Read just the header, once per file.
     const fd = openSync(f, "r");
     try {
       const buf = Buffer.allocUnsafe(4096);
       const head = buf.toString("utf8", 0, readSync(fd, buf, 0, buf.length, 0)).split("\n", 1)[0];
-      if (head.includes(`"cwd":${JSON.stringify(worktree)}`)) out.push(f);
+      const raw = /"cwd":("(?:[^"\\]|\\.)*")/.exec(head)?.[1];
+      if (raw) {
+        const dir = JSON.parse(raw);
+        if (!out.has(dir)) out.set(dir, []);
+        out.get(dir)!.push(f);
+      }
     } finally { closeSync(fd); }
   }
   return out;
 }
 
+function gateTime(meta: { started?: string; jobs?: { cmd?: string }[] }) {
+  if (!meta.started || !meta.jobs?.some(j => j.cmd?.includes("verify-fulltext-spans.ts")) ||
+      !meta.jobs.some(j => /\b(?:typecheck|validate)\b/.test(j.cmd ?? ""))) return;
+  const t = Date.parse(meta.started);
+  if (Number.isFinite(t)) return t;
+}
+
 /** Modal traces for a branch: run count, wall seconds, and the worktree the runs came from. */
 export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "traces")) {
-  let runs = 0, seconds = 0;
+  let runs = 0, seconds = 0, gateStart: number | undefined;
   let firstBatchFailures: string[] | undefined;
   let worktree: string | undefined, firstBatchPassed: boolean | undefined, spans: string | undefined;
   for (const run of existsSync(root) ? readdirSync(root).sort() : []) {
@@ -272,6 +294,8 @@ export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "
     if (m.branch !== branch) continue;
     runs++;
     worktree ??= m.worktree;
+    const gate = gateTime(m);
+    if (gate !== undefined) gateStart = Math.min(gateStart ?? Infinity, gate);
     const summary = join(root, run, "summary.json");
     // Jobs backed by a script file can omit cmd in the Modal trace.
     const job = m.jobs?.find((j: { cmd?: string }) => j.cmd?.includes("verify-fulltext-spans.ts"));
@@ -297,7 +321,7 @@ export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "
       seconds += Math.round(Math.max(0, ...ts));
     }
   }
-  return { runs, seconds, worktree, firstBatchPassed, firstBatchFailures, spans };
+  return { runs, seconds, gateStart, worktree, firstBatchPassed, firstBatchFailures, spans };
 }
 
 type ResultRow = { id?: string; source?: { section?: string; location?: string; text?: string } };
@@ -377,7 +401,7 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
   return { event: "run", at: new Date().toISOString(), pool: opts.pool, branch: opts.branch, commit, base,
     pmids: [...pmids].sort(), resultsAdded: added, resultsChanged: changed, filesChanged: files.length,
     verification, firstBatchPassed: modal.firstBatchPassed, firstBatchFailures: modal.firstBatchFailures,
-    ...(usage ? { usage } : {}), modalRuns: modal.runs, modalSeconds: modal.seconds,
+    ...(usage ? { usage, trajectory: trajectory(sessions, modal.gateStart) } : {}), modalRuns: modal.runs, modalSeconds: modal.seconds,
     ...(opts.kind && opts.kind !== "pool" ? { kind: opts.kind } : {}), ...(sinks ? { sinks } : {}) };
 }
 
@@ -404,17 +428,30 @@ export function report(events: LedgerEvent[], wave?: string) {
   for (const e of events) if (e.event === "run") runs.set(e.pool, e);   // the latest record of a pool wins
   const assignments = new Map(events.filter((e): e is Assign => e.event === "assign").map(e => [e.pool, e]));
   const merges = events.filter((e): e is Merge => e.event === "merge");
+  const traces = new Map(events.filter((e): e is Replay => e.event === "trajectory").map(e => [e.pool + "/" + e.commit, e.trajectory]));
   const rows = [...runs.values()].filter(r => !wave || waveOf.get(r.pool) === wave).map(r => {
     const results = r.resultsAdded + r.resultsChanged;
     const u = r.usage;
     // Scope a mixed session to its own group. Never guess the model from the branch or provider.
-    const model = u?.models?.filter(m => m !== "<synthetic>").sort().join("+") || "unknown";
+    const a = assignments.get(r.pool);
+    const trace = r.trajectory ?? traces.get(r.pool + "/" + r.commit);
+    const usable = trace?.complete && u && trace.total.output === u.output &&
+      trace.total.read === u.cached && trace.total.uncached === u.input - u.cached;
+    const setting = usable ? trace.settings.join("+") : "unknown";
+    const model = (usable ? [...new Set(trace.settings.map(s => s.split("/")[0]))].join("+") : "") || u?.models?.filter(m => m !== "<synthetic>").sort().join("+") || "unknown";
     const assigned = assignments.get(r.pool)?.pmids.length;
     const dropped = new Set(merges.filter(m => m.pool === r.pool).flatMap(m => m.dropped));
     const verified = r.verification && Object.entries(r.verification.byPmid).filter(([id]) => !dropped.has(id));
     const count = verified?.reduce((sum, [, n]) => sum + n, 0) ?? null;
     return { pool: r.pool, kind: r.kind ?? "pool", wave: waveOf.get(r.pool) ?? "-", provider: u?.providers?.join("+") ?? "-", papers: r.pmids.length, resultsAdded: r.resultsAdded,
-      model, verifiedResults: count, verifiedPapers: verified?.length ?? null,
+      sourceRows: a?.sources && a.pmids.every(id => a.sources?.[id]?.rows !== undefined)
+        ? a.pmids.reduce((n, id) => n + (a.sources?.[id]?.rows ?? 0), 0) : null,
+      unparsedTables: a?.sources && a.pmids.every(id => a.sources?.[id]?.unparsedTables !== undefined)
+        ? a.pmids.reduce((n, id) => n + (a.sources?.[id]?.unparsedTables ?? 0), 0) : null,
+      model, setting, requested: a?.requested ?? null, briefHash: a?.briefHash ?? null,
+      matchedRequest: a?.requested && usable ? setting === a.requested.model + "/" + a.requested.effort : null,
+      reasoningTokens: usable ? trace.total.reasoning : null, requests: usable ? trace.total.requests : null,
+      afterGate: usable ? trace.afterGate : null, verifiedResults: count, verifiedPapers: verified?.length ?? null,
       outputPerVerifiedResult: u && count ? Math.round(u.output / count) : null,
       coveragePct: verified && assigned ? Math.round(1000 * verified.length / assigned) / 10 : null,
       uncachedPerVerifiedResult: u && count ? Math.round((u.input - u.cached) / count) : null,
@@ -427,13 +464,18 @@ export function report(events: LedgerEvent[], wave?: string) {
   });
   const median = (xs: (number | null)[]) => {
     const v = xs.filter((x): x is number => x !== null).sort((a, b) => a - b);
-    return v.length ? v[Math.floor(v.length / 2)] : null;
+    // An even-sized sample has two central observations. Using the upper one
+    // overstated small cohorts, including the first six Sonnet workers.
+    return v.length ? (v[Math.floor((v.length - 1) / 2)] + v[Math.floor(v.length / 2)]) / 2 : null;
   };
   const dup = duplicates(events);
   const mediansOf = (rs: typeof rows) => ({ pools: rs.length,
     uncachedPerVerifiedResult: median(rs.map(r => r.uncachedPerVerifiedResult)),
     outputPerVerifiedResult: median(rs.map(r => r.outputPerVerifiedResult)),
     uncachedInput: median(rs.map(r => r.uncachedInput)),
+    output: median(rs.map(r => r.outputTokens)), reasoning: median(rs.map(r => r.reasoningTokens)),
+    observedGates: rs.filter(r => r.afterGate !== null).length,
+    outputAfterGate: median(rs.map(r => r.afterGate?.output ?? null)),
     coveragePct: median(rs.map(r => r.coveragePct)),
     inputTokensPerResult: median(rs.map(r => r.inputTokensPerResult)), peakContext: median(rs.map(r => r.peakContext)),
     failedCommandPct: median(rs.map(r => r.failedCommandPct)), modalRuns: median(rs.map(r => r.modalRuns)) });
@@ -442,6 +484,8 @@ export function report(events: LedgerEvent[], wave?: string) {
   const byProvider = Object.fromEntries([...new Set(pools.map(r => r.provider))].sort()
     .map(p => [p, mediansOf(pools.filter(r => r.provider === p))]));
   const group = (r: typeof pools[number]) => r.provider + "/" + r.model;
+  const bySetting = Object.fromEntries([...new Set(pools.map(r => r.setting))].sort()
+    .map(key => [key, mediansOf(pools.filter(r => r.setting === key))]));
   const byModel = Object.fromEntries([...new Set(pools.map(group))].sort()
     .map(key => [key, mediansOf(pools.filter(r => group(r) === key))]));
   // Models differ in tokenisation and habits: compare a wave with the last one on the same provider.
@@ -457,7 +501,7 @@ export function report(events: LedgerEvent[], wave?: string) {
   });
   const batches = pools.filter(p => p.firstBatchPassed !== null);
   const firstBatch = { assessed: batches.length, passed: batches.filter(p => p.firstBatchPassed).length };
-  return { rows, firstBatch, medians: mediansOf(pools), byProvider, byModel, improvements,
+  return { rows, firstBatch, medians: mediansOf(pools), byProvider, byModel, bySetting, improvements,
     duplicatePmids: Object.fromEntries(dup), droppedAtMerge: merges.reduce((n, m) => n + m.dropped.length, 0) };
 }
 
@@ -466,6 +510,7 @@ export function report(events: LedgerEvent[], wave?: string) {
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   const { values: v } = parseArgs({ args: rest, options: {
+    model: { type: "string" }, effort: { type: "string" },
     wave: { type: "string" }, pools: { type: "string" }, per: { type: "string" }, candidates: { type: "string" },
     pmids: { type: "string" }, base: { type: "string" }, write: { type: "boolean" }, pool: { type: "string" },
     kind: { type: "string" }, verification: { type: "string" }, transcript: { type: "string", multiple: true }, top: { type: "string" },
@@ -477,6 +522,10 @@ async function main() {
   const list = (s?: string) => (s ?? "").split(/[,\s]+/).filter(Boolean);
 
   if (cmd === "plan") {
+    const requested = v.model && v.effort ? { model: v.model, effort: v.effort } : undefined;
+    if ((v.model !== undefined || v.effort !== undefined) &&
+      (!requested || !/^[a-z0-9][a-z0-9._-]{0,79}$/i.test(requested.model) || !/^(none|minimal|low|medium|high|very_high|xhigh|max|adaptive)$/.test(requested.effort)))
+      throw Error("Provide both --model and --effort");
     if (!v.wave || !v.pools) throw new Error("plan needs --wave and --pools");
     const pools = list(v.pools);
     const fromFile = v.candidates
@@ -498,8 +547,8 @@ async function main() {
       if (pmids.length < per) console.error(`pool ${pool} has ${pmids.length} of ${per} papers: too few candidates`);
       console.log(`\n===== POOL ${pool} =====\n` + brief(template, { POOL: pool, WAVE: v.wave, BASE: base.slice(0, 9),
         PMIDS: pmids.map(p => `${p} (${sources.get(p)!.pmcid})`).join(", ") }));
-      if (v.write && pmids.length) append({ event: "assign", at: new Date().toISOString(), wave: v.wave, pool, pmids, base,
-        sources: Object.fromEntries(pmids.map(p => [p, sources.get(p)!])) });
+      if (v.write && pmids.length) append({ event: "assign", at: new Date().toISOString(), wave: v.wave, pool, pmids, base, requested,
+        briefHash: createHash("sha256").update(template).digest("hex"), sources: Object.fromEntries(pmids.map(p => [p, sources.get(p)!])) });
     }
     return;
   }
@@ -517,17 +566,51 @@ async function main() {
     if (v.write) append(e);
     return;
   }
+  if (cmd === "replay") {
+    const known = new Set(events.filter((e): e is Replay => e.event === "trajectory").map(e => e.pool + "/" + e.commit));
+    const runs = new Map(events.filter((e): e is Run => e.event === "run").map(e => [e.pool, e]));
+    const gates = new Map<string, number>();
+    const dirs = new Map<string, Set<string>>();
+    const root = join(homedir(), ".onco-modal", "traces");
+    if (existsSync(root)) for (const entry of readdirSync(root)) {
+      const meta = join(root, entry, "meta.json");
+      if (!existsSync(meta)) continue;
+      const m = JSON.parse(readFileSync(meta, "utf8"));
+      const { branch, worktree } = m;
+      const gate = gateTime(m);
+      if (gate !== undefined) gates.set(branch, Math.min(gate, gates.get(branch) ?? Infinity));
+      if (!branch || !worktree) continue;
+      if (!dirs.has(branch)) dirs.set(branch, new Set());
+      dirs.get(branch)!.add(worktree);
+    }
+    const index = rolloutIndex();
+    for (const run of runs.values()) {
+      if (run.trajectory || known.has(run.pool + "/" + run.commit)) continue;
+      const paths = dirs.get(run.branch);
+      const dir = paths?.size === 1 ? [...paths][0] : undefined;
+      const files = dir ? [...(index.get(dir) ?? []), ...claudeTranscriptsFor(dir)] : [];
+      const t = trajectory(files.map(f => readFileSync(f, "utf8").split("\n")), gates.get(run.branch));
+      const u = run.usage;
+      if (!t.complete || !u || t.total.output !== u.output || t.total.uncached !== u.input - u.cached || t.total.read !== u.cached) {
+        console.error("Unmatched trace for pool", run.pool); continue;
+      }
+      const event: Replay = { event: "trajectory", pool: run.pool, commit: run.commit, trajectory: t };
+      console.log(JSON.stringify(event));
+      if (v.write) append(event);
+    }
+    return;
+  }
   if (cmd === "report") {
     const r = report(events, v.wave);
     if (v.json) { console.log(JSON.stringify(r, null, 1)); return; }
-    const cols = ["pool", "provider", "model", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
+    const cols = ["pool", "provider", "model", "setting", "matchedRequest", "reasoningTokens", "requests", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
       "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult", "verifiedResults", "coveragePct", "uncachedPerVerifiedResult", "firstBatchPassed", "firstBatchFailures"] as const;
     console.log(cols.join("\t"));
     for (const row of r.rows) console.log(cols.map(c => row[c] ?? "-").join("\t"));
     console.log(`\nmedians ${JSON.stringify(r.medians)}`);
     console.log(`first batch passed: ${r.firstBatch.passed}/${r.firstBatch.assessed} assessed pools`);
     for (const [p, m] of Object.entries(r.byProvider)) console.log(`  ${p}: ${JSON.stringify(m)}`);
-    for (const [key, m] of Object.entries(r.byModel)) console.log(`  ${key}: ${JSON.stringify(m)}`);
+    for (const [key, m] of Object.entries(r.bySetting)) console.log(`  ${key}: ${JSON.stringify(m)}`);
     const dups = Object.entries(r.duplicatePmids);
     console.log(`PMIDs in more than one pool: ${dups.length}${dups.length ? " : " + dups.map(([p, s]) => `${p} (${s.join(", ")})`).join("; ") : ""}`);
     console.log(`duplicate PMIDs dropped at merge: ${r.droppedAtMerge}`);
@@ -553,7 +636,7 @@ async function main() {
     if (v.write) append(e);
     return;
   }
-  throw new Error("usage: ingestion-ledger.ts plan|record|merge|report|diagnose|improve (see the header)");
+  throw new Error("usage: ingestion-ledger.ts plan|record|merge|replay|report|diagnose|improve (see the header)");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

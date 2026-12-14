@@ -57,7 +57,7 @@ export type Run = { trajectory?: Trajectory; event: "run"; at: string; pool: str
   usage?: Usage; modalRuns: number; modalSeconds: number; kind?: string;
   /** Share of context residency by kind of tool call, in per cent, from agent-diagnose. */
   sinks?: Record<string, number> };
-export type Merge = { event: "merge"; at: string; pool: string; commit: string; dropped: string[] };
+export type Merge = { event: "merge"; at: string; pool: string; commit: string; dropped: string[]; noCancerResults?: string[] };
 /** A change to the process, and the measure it is meant to move. */
 export type Improve = { event: "improve"; at: string; hypothesis: string; change: string; metric: string };
 type Replay = { event: "trajectory"; pool: string; commit: string; trajectory: Trajectory };
@@ -96,7 +96,7 @@ export function openAssignments(events: LedgerEvent[]): Map<string, string> {
 }
 
 export type Skip = { pmid: string; reason: string };
-type LocalCoverage = { fullText: Set<string>; open: Map<string, string> };
+type LocalCoverage = { fullText: Set<string>; open: Map<string, string>; noCancerResults?: Set<string> };
 
 // Keep the frozen evaluation isolated from normal workers until adjudication and scoring finish.
 const reserved = new Set(holdout.map(r => r.pmid));
@@ -107,6 +107,7 @@ export function filterCandidates(candidates: string[], ctx: LocalCoverage) {
     if (!/^[1-9]\d*$/.test(pmid)) throw new Error(`Invalid PMID: ${pmid}`);
     if (reserved.has(pmid)) skipped.push({ pmid, reason: "reserved for the blinded cohort pilot" });
     else if (ctx.fullText.has(pmid)) skipped.push({ pmid, reason: "already has full-text results" });
+    else if (ctx.noCancerResults?.has(pmid)) skipped.push({ pmid, reason: "reviewed without cancer results" });
     else if (ctx.open.has(pmid)) skipped.push({ pmid, reason: `assigned to pool ${ctx.open.get(pmid)}, not yet merged` });
     else keep.push(pmid);
   }
@@ -515,7 +516,7 @@ async function main() {
     pmids: { type: "string" }, base: { type: "string" }, write: { type: "boolean" }, pool: { type: "string" },
     kind: { type: "string" }, verification: { type: "string" }, transcript: { type: "string", multiple: true }, top: { type: "string" },
     hypothesis: { type: "string" }, change: { type: "string" }, metric: { type: "string" },
-    branch: { type: "string" }, commit: { type: "string" }, worktree: { type: "string" }, dropped: { type: "string" },
+    branch: { type: "string" }, commit: { type: "string" }, worktree: { type: "string" }, dropped: { type: "string" }, "no-cancer-results": { type: "string" },
     json: { type: "boolean" },
   } });
   const events = readLedger();
@@ -535,7 +536,8 @@ async function main() {
     if (!Number.isSafeInteger(per) || per < 1 || !pools.length || new Set(pools).size !== pools.length)
       throw new Error("Expected distinct pool names and a positive --per");
     if (v.write && events.some(e => "pool" in e && pools.includes(e.pool))) throw new Error("Pool name already used");
-    const { sources, skipped, stats } = await preflight(candidates, { fullText: fullTextPmids(), open: openAssignments(events) },
+    const noCancerResults = new Set(events.flatMap(e => e.event === "merge" ? e.noCancerResults ?? [] : []));
+    const { sources, skipped, stats } = await preflight(candidates, { fullText: fullTextPmids(), open: openAssignments(events), noCancerResults },
       pools.length * per, await import("./fulltext-digest"));
     console.error(JSON.stringify(stats));
     const plan = deal([...sources.keys()], pools, per);
@@ -562,6 +564,14 @@ async function main() {
   if (cmd === "merge") {
     if (!v.pool || !v.commit) throw new Error("merge needs --pool and --commit");
     const e: Merge = { event: "merge", at: new Date().toISOString(), pool: v.pool, commit: git("rev-parse", v.commit), dropped: list(v.dropped) };
+    const reviewed = list(v["no-cancer-results"]);
+    if (reviewed.length) {
+      const assigned = events.flatMap(a => a.event === "assign" && a.pool === v.pool ? a.pmids : []);
+      const extracted = fullTextPmids();
+      if (reviewed.some(id => !assigned.includes(id) || extracted.has(id) || e.dropped.includes(id)))
+        throw Error("Only assigned papers without full-text results can be marked as reviewed without cancer results");
+      e.noCancerResults = reviewed;
+    }
     console.log(JSON.stringify(e));
     if (v.write) append(e);
     return;

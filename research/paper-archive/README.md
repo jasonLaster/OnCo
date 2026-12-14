@@ -2,6 +2,8 @@
 
 [The manifest](manifest.json) lists original source files and parsed inventories by PMC version. Every file has a byte count and SHA-256. The article PDF is distinct from supplementary PDFs. `repository.pdf` is a separately obtained manuscript or publisher copy whose first page carries the expected DOI. Its pagination and wording may differ from the XML. The `review` list points to text mentioning subgroup, interaction, stratification or sensitivity analyses. It is a starting point for inspection. It cannot establish completeness.
 
+When a reviewed paper has no cancer results, pass its PMID with `--no-cancer-results` to the ingestion ledger merge command. This preserves the source and prevents repeat assignment. Leave unfinished papers and inaccessible sources unmarked so they remain eligible for follow-up.
+
 ## Using the archive
 
 Run these commands at the repository root. Use a Git checkout because source export bundles omit the large files.
@@ -15,7 +17,7 @@ npx tsx scripts/reasoning/fulltext-digest.ts --pmid 38538574 --pmcid PMC10973408
 
 Restore works offline. It verifies the files and repopulates the digest cache under the user's home directory. If two XML versions share a PMCID, it leaves existing XML intact. Compare the digest hash with the desired manifest entry. Recover also retrieves missing versioned raw files directly from PMC, accepting only the pinned bytes. Rebuild missing parsed inventories using the digest's `--inventory` option. Neither command follows third-party links.
 
-The coordinator runs `python3 scripts/reasoning/paper_archive.py save` after integration. It uses the cached XML of result-bearing papers, excludes the frozen pilot, checks the PMC version, matches the PDF and XML to the provider's checksums and checks versioned attachments against the media list. Use `--pmid` for one paper. Inspect changes before committing. Run `verify --complete` on the collecting machine to require every listed file. A missing PDF is an access gap. Never substitute the parsed text or an attachment for the original PDF.
+The coordinator runs `python3 scripts/reasoning/paper_archive.py save` after integration. It uses the cached XML of result-bearing papers and papers explicitly reviewed without cancer results, excludes the frozen pilot, checks the PMC version, matches the PDF and XML to the provider's checksums and checks versioned attachments against the media list. Use `--pmid` for one paper. Inspect changes before committing. Run `verify --complete` on the collecting machine to require every listed file. A missing PDF is an access gap. Never substitute the parsed text or an attachment for the original PDF.
 
 ## Storage and rights
 

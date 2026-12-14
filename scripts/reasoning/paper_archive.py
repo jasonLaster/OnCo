@@ -1,4 +1,4 @@
-"""Preserve source bytes for result-bearing papers. Run from the repository root."""
+"""Preserve source bytes for extracted and explicitly reviewed papers. Run from the repository root."""
 import argparse
 import hashlib
 import http.client
@@ -85,6 +85,13 @@ def papers():
     assigned = set()
     for file in Path("src/data").glob("*paper-results*.json"):
         assigned.update(p for p, rows in json.loads(file.read_bytes()).items() if rows and p.isdigit())
+    ledger = Path("docs/ingestion/ledger.jsonl")
+    if ledger.exists():
+        for line in ledger.read_text().splitlines():
+            if line.strip():
+                event = json.loads(line)
+                if event["event"] == "merge":
+                    assigned.update(event.get("noCancerResults", []))
     assigned.difference_update(x["pmid"] for x in json.loads(Path("docs/ingestion/cohort-holdout.json").read_bytes()))
     for file in sorted(HOME.glob("PMC*.xml")):
         xml = file.read_bytes()

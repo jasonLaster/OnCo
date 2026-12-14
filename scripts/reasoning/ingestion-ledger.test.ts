@@ -180,3 +180,12 @@ it("keeps distinct checks for diagnostic results without a graph ID", () => {
     .toEqual({ added: 1, changed: 0, pmids: ["123"] });
   expect(changes.map(c => c.id)).toEqual(["paper-results-screen.json#123[1]"]);
 });
+
+it("skips explicit reviews without cancer results but keeps unfinished assignments eligible after merge", () => {
+  const events: LedgerEvent[] = [assign("1", ["10", "11"]),
+    { event: "merge", at: "2026-12-13T00:00:00Z", pool: "1", commit: "a", dropped: [], noCancerResults: ["10"] }];
+  expect(filterCandidates(["10", "11"], { fullText: new Set(), open: openAssignments(events),
+    noCancerResults: new Set(["10"]) })).toEqual({
+    keep: ["11"], skipped: [{ pmid: "10", reason: "reviewed without cancer results" }],
+  });
+});

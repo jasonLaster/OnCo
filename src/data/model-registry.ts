@@ -100,7 +100,7 @@ export const models: ModelRecord[] = [
   // ---- Phenomics, clinical text, EHR, multimodal ----
   { id: "phenom-2", modality: "phenomics", parametersM: 1900, trainingData: "8 billion cell-painting images (Recursion).", weights: "proprietary", year: 2024 },
   { id: "med-gemini", modality: "clinical-text", trainingData: "Gemini models fine-tuned on medical text, images and genomics.", weights: "api", benchmark: "91.1% on MedQA (USMLE) in the arXiv report.", paper: "arXiv:2404.18416", year: 2024 },
-  { id: "foresight-ehr", modality: "EHR", trainingData: "Coded EHR timelines from King's College Hospital and South London and Maudsley; Foresight 2 extended to more than 5 million patients.", weights: "request", paper: "10.1016/S2589-7500(24)00025-6", year: 2024 },
+  { id: "foresight-ehr", modality: "EHR", trainingData: "Timelines derived from clinical notes at King's College Hospital, South London and Maudsley, and in the MIMIC-III intensive care dataset; Foresight 2 extended to more than 5 million patients.", weights: "request", paper: "10.1016/S2589-7500(24)00025-6", year: 2024 },
   { id: "tempus-multimodal", modality: "multimodal", trainingData: "Tempus clinico-genomic and imaging data; details in company publications.", weights: "proprietary", year: 2024 },
 ];
 

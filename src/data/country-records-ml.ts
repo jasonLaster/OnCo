@@ -139,7 +139,7 @@ const papers: PaperInput[] = [
     summary: "Survival for 18 cancers in patients diagnosed from 2005 to 2014 in 13 registries of the African Cancer Registry Network across 11 countries, including Bamako in Mali, followed to the end of 2018.",
     findings: ["10,500 patients were included; 87.4% of cases were morphologically verified.", "3-year age-standardised net survival was 52.3% for cervical cancer, 18.1% for liver cancer and 32.4% for lung cancer.", "Fewer than half of patients were alive 3 years after diagnosis for eight cancer types."],
     whatItMeans: "Survival from cancers that can be prevented or found early is poor across the region, which argues for prevention and earlier diagnosis.",
-    caveats: ["Pooled across registries; the abstract does not give figures for Bamako alone."],
+    caveats: ["The headline figures are pooled across registries. The supplementary appendix gives breast and cervical cancer figures for Bamako from small numbers of patients.", "Net survival estimates survival in the absence of other causes of death. It is not the share of patients still alive."],
     cancers: ["cervical", "hcc"], links: [doi("10.1016/S2214-109X(24)00130-X", "DOI"), pubmed("38762297")] }),
 
   p({ id: "paper-teguete-weekend70-screening-aogs-2021", name: "A population-based combination strategy to improve the cervical cancer screening coverage rate in Bamako, Mali",

@@ -80,7 +80,7 @@ const papers: PaperInput[] = [
     summary: "A five-year retrospective review of electronic records for all women attending the Women's Wellness Clinic in Suva, Fiji, from 2014 to 2018. The women included were Fijian citizens over 18 registered at the clinic.",
     findings: ["Of 39,579 women attending the clinic, 12,074 were screened for cervical cancer (30.5%).", "The mean age of the women screened was 37.6 years; 76.4% were under 46 and 53.9% were iTaukei.", "The share having a Pap smear rose in 2015, dipped in 2016 and reached 35.1% in 2018."],
     whatItMeans: "Even among women already attending a women's health clinic in the capital, fewer than a third had cervical screening.",
-    caveats: ["One clinic in Suva, so it does not measure national coverage.", "Retrospective records review."],
+    caveats: ["One clinic in Suva, so it does not measure national coverage.", "Retrospective records review.", "The counts of urban and rural women with abnormal results do not agree with the rest of the table they come from, so the odds ratio for where women live is not used here."],
     cancers: ["cervical"], links: [doi("10.1016/j.heliyon.2024.e30220", "DOI"), pubmed("38707371")] }),
 ];
 

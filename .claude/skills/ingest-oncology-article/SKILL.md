@@ -51,7 +51,10 @@ Its readers include patients.
    ```
 
    A table row printed by `--table` is already in the verifier's cell form: a run of its cells joined by `|` is a
-   valid `source.text` for a table span. Run `--check` on every span before writing the JSON, then
+   valid `source.text` for a table span. Pipes hold within one row only: for a block of several rows (an
+   `adverse-event-table`), join all the cells with spaces and no pipes. `--check` takes no table location, so a span
+   it matches can still fail `--check-batch` (a cell holding two paragraphs, or a figure dash printed as a hyphen);
+   treat `--check-batch` as the answer. Run `--check` on every span before writing the JSON, then
    `verify-fulltext-spans.ts --pmid <pmid>` as the gate. A supplement span found in a supplement's text layer
    (pdftotext, or a DOCX's XML) is `matched-supplement`, a verified quote; write its PDF page index in the location,
    which can differ from the printed page. OCR output from `--ocr` can never be verified: compare each value with the

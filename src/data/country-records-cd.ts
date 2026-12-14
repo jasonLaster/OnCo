@@ -189,15 +189,16 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-bukasa-kakamba-kinshasa-pathology-cancers-wjem-2023", name: "Cancers diagnosed by Kinshasa's pathology laboratories, 2005 to 2019",
     journal: "World Journal of Experimental Medicine", year: 2023, doi: "10.5493/wjem.v13.i3.17", pmid: "37396884", authors: "Bukasa-Kakamba J, Bangolo AI, Bayauli P, et al.", paperType: "observational", participants: 6106,
-    tldr: "In 6,106 cancers recorded by four Kinshasa pathology laboratories from 2005 to 2019, 68% were in women; breast and cervical cancer led in women, and prostate and skin cancer in men.",
-    summary: "Published as \"Proportion of thyroid cancer and other cancers in the democratic republic of Congo\". A retrospective, descriptive study of all consecutive cancer cases in the pathology registers of four laboratories in Kinshasa between 2005 and 2019, written to measure the share of thyroid cancer.",
+    tldr: "Thyroid cancer accounted for 106 of the 6,106 cancers (1.7%) recorded by four Kinshasa pathology laboratories. Papillary carcinoma was the most common type of thyroid cancer.",
+    summary: "Published as \"Proportion of thyroid cancer and other cancers in the democratic republic of Congo\". The researchers reviewed consecutive cancer diagnoses in the pathology registers of four laboratories in Kinshasa. Three contributed records from 2005 to 2019. The fourth, LEBOMA, contributed records only from 2015 to 2019. The researchers compared the share of each cancer among diagnoses by sex and by age.",
     findings: [
-      "Of 6,106 cancers, 68.3% were in women and 31.7% in men.",
-      "Breast and cervical cancer were the commonest in women; prostate and skin cancer the commonest in men.",
-      "Thyroid cancer ranked sixth in women and eleventh in men, and papillary carcinoma was the commonest type.",
+      "The laboratories recorded 4,169 cancers in women (68.3%) and 1,937 in men (31.7%). Breast and cervical cancer were the most common in women, and prostate and skin cancer in men.",
+      "Thyroid cancer accounted for 84 diagnoses in women (2%) and 22 in men (1.1%).",
+      "Among people aged 40 or younger, 37 of 1,409 diagnoses were thyroid cancer (2.6%). The corresponding counts were 45 of 2,689 at ages 41 to 60 (1.7%) and 24 of 2,008 at age 61 or older (1.2%).",
+      "Of the 106 thyroid cancers, 71 were papillary carcinomas (67%) and 23 were follicular carcinomas (21.7%).",
     ],
-    whatItMeans: "With no registry found by the 2021 imPACT Review, laboratory registers are the main window on which cancers are diagnosed in the capital; this series shows a pattern close to IARC's modelled estimate, led by breast, cervical and prostate cancer.",
-    caveats: ["Proportions among biopsied cancers, not incidence rates.", "Four laboratories in one city."],
+    whatItMeans: "These figures describe the cancers that reached the four laboratories. They cannot tell us how often people in Kinshasa or across the country developed cancer.",
+    caveats: ["The study missed people who had no tissue examined. The years covered also varied by laboratory.", "The text and tables disagree about the share of cases in men and the percentages for some thyroid cancer types. The figures here use the table counts and their denominators."],
     institutions: ["cliniques-universitaires-de-kinshasa"], cancers: ["breast-cancer", "cervical", "prostate", "thyroid"],
     links: [doi("10.5493/wjem.v13.i3.17", "World J Exp Med 2023"), pubmed("37396884")] }),
 

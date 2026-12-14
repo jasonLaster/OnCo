@@ -143,13 +143,14 @@ const papers: PaperInput[] = [
   p({ id: "paper-cambia-prolonged-treatment-delay-rizal-ccc-2025", name: "Burden of prolonged treatment delay among patients with common cancers in the Philippines",
     journal: "Cancer Causes & Control", year: 2025, doi: "10.1007/s10552-025-01969-6", pmid: "39992497", authors: "Cambia JM, Wannasri A, Orlina ECA, Calvez GAC, Grafilo WM, Liu JJ", paperType: "observational",
     tldr: "Among 20,654 treated patients in the Department of Health's Rizal Cancer Registry, about a third waited more than 30 days for their first cancer treatment and one in five more than 90 days, with longer waits for children and young people, men, patients at non-private hospitals and those with more advanced cancer.",
-    summary: "A population-based retrospective cohort of 20,654 patients diagnosed from 1990 to 2012 with ten common cancers who received treatment, from the Department of Health Rizal Cancer Registry, which the authors describe as the country's first population-based registry (established 1974, covering about 7 million people by 2012). Poisson regression with robust variance identified predictors of delays beyond 30, 60 and 90 days, overall and by first treatment.",
+    summary: "A population-based retrospective cohort of 20,654 patients diagnosed from 1990 to 2012 with ten common cancers who received treatment, from the Department of Health Rizal Cancer Registry, which the authors describe as the country's first population-based registry (established 1974, covering about 7 million people by 2012). Poisson regression with robust variance, taking one factor at a time, examined delays beyond 30, 60 and 90 days, overall and by first treatment. A second analysis filled in missing values by multiple imputation.",
     findings: [
       "35.1% waited more than 30 days from diagnosis to first treatment, 25.2% more than 60 days and 20.0% more than 90 days.",
       "Delays over 90 days were more likely for patients aged 0 to 19, men, those treated at non-private hospitals, those diagnosed in the 1990s, more advanced stage and non-surgical first treatment.",
+      "After missing values were filled in, the difference between the 1990s and 2000 to 2012 was no longer seen (risk ratio 1.02, 95% interval 0.98 to 1.06), and the excess for men was smaller (1.11 against 1.35).",
     ],
     whatItMeans: "It names the groups a national navigation programme would reach first if the aim is to shorten waits for treatment.",
-    caveats: ["Data end in 2012, the latest year available in the registry for analysis.", "Only patients who were treated; those never treated are not counted."],
+    caveats: ["Data end in 2012, the latest year available in the registry for analysis.", "Only patients who were treated; those never treated are not counted.", "Each factor was compared on its own, without adjusting for the others, and the paper reports no test of whether differences between groups vary.", "The paper's printed totals do not add up: 7,348 patients delayed more than 30 days is 35.6% of 20,654, not 35.1%, and the 60 and 90 day totals disagree in the same way.", "Stage percentages cover only patients with a recorded stage."],
     institutions: ["doh-rizal-cancer-registry"],
     links: [doi("10.1007/s10552-025-01969-6", "Cancer Causes Control 2025"), pubmed("39992497")] }),
 

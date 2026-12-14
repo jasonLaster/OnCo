@@ -209,6 +209,38 @@ describe("screening alternatives", () => {
 });
 
 describe("versioned archive supplements", () => {
+  it("inventories workbook structure without exposing cells or creating verifiable text", async () => {
+    const { workbookInventory } = await import("./fulltext-digest");
+    const { supplementFiles, pagesOf } = await import("./supplements");
+    const data = zip({
+      "xl/workbook.xml": "<workbook/>",
+      "xl/worksheets/sheet3.xml": '<worksheet><sheetData><row><c r="A1"><v>private</v></c>' +
+        '<c r="J1"><f>private</f><v>private</v></c></row><row><c r="A2"/></row></sheetData></worksheet>',
+    }, true);
+    const inventory = workbookInventory(data);
+    expect(inventory).toMatchObject({ state: "structure-only", pages: [], worksheets: [
+      { part: "xl/worksheets/sheet3.xml", rows: 2, referencedColumns: 2, formulas: 1 },
+    ] });
+    expect(JSON.stringify(inventory)).not.toContain("private");
+    expect(workbookInventory(Buffer.from("private"))).toMatchObject({ state: "unreadable", pages: [] });
+    expect(() => readZip(data, 8)).toThrow("budget");
+    const urls: string[] = [];
+    const archive = { version: "PMC456.2", hrefs: ["a.pdf", "a.xlsx", "missing.xlsx", "../outside.xlsx"] };
+    const cacheDir = mkdtempSync(join(tmpdir(), "onco-workbook-"));
+    const request = async (url: string) => {
+      urls.push(url);
+      if (url.endsWith("missing.xlsx")) return new Response(null, { status: 404 });
+      return new Response(url.endsWith(".pdf") ? "%PDF-1.4" : new Uint8Array(data));
+    };
+    const options = { cacheDir, request, archive };
+    expect((await supplementFiles("PMC456", options)).files.map(f => f.name)).toEqual(["a.pdf"]);
+    const result = await supplementFiles("PMC456", { ...options, inventory: true });
+    expect(result.files.map(f => f.name)).toEqual(["a.pdf", "a.xlsx"]);
+    expect(result.missingWorkbooks).toEqual(["missing.xlsx"]);
+    expect(pagesOf(result.files[1], "layout")).toEqual([]);
+    expect(urls.map(url => url.split("/").pop())).toEqual(["a.pdf", "a.xlsx", "missing.xlsx"]);
+  });
+
   it("reads only manifest files from the same archive version and caches them outside the ZIP cache", async () => {
     const { supplementFiles } = await import("./supplements");
     const cacheDir = mkdtempSync(join(tmpdir(), "onco-manifest-"));

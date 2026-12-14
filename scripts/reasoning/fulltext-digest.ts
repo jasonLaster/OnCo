@@ -39,7 +39,7 @@ import { inventory, digestOf } from "./region-inventory";
 import { JSDOM } from "jsdom";
 import { checkedArticle, classify, type Span, fetchArticle, findInSupplement, matchesFullTextSpan, normalize, readTable, tableText } from "./verify-fulltext-spans";
 import { headings, IMAGE_ONLY_CHARS, pdftotext, MissingToolError, OCR_HEADER, ocrPages, pagesOf, POPPLER, requireTool, squeeze,
-  supplementFiles, textChars, type SupplementFile } from "./supplements";
+  readZip, supplementFiles, textChars, type SupplementFile } from "./supplements";
 
 const CACHE = join(homedir(), ".cache", "onco-jats");
 const UA = { "User-Agent": "OnCo-fulltext-digest/1.0" };
@@ -225,6 +225,37 @@ function digest(xml: string) {
   return { title, journal, year, ids, figures, supplements, tables, sections };
 }
 
+// Workbook sheets can contain individual records. Expose only structural counts.
+// The ZIP entry order need not match tab order. Never emit parser errors containing source text.
+export function workbookInventory(data: Buffer) {
+  const base = { method: "xlsx", sha256: digestOf(data), pages: [] };
+  try {
+    const parts = readZip(data, 4 * 1024 * 1024);
+    const sheets = parts.filter(p => /^xl\/worksheets\/sheet\d+\.xml$/i.test(p.name));
+    if (!sheets.length || !parts.some(p => p.name === "xl/workbook.xml")) throw Error();
+    const worksheets = sheets.map(part => {
+      const xml = part.data.toString("utf8");
+      if (/<!DOCTYPE/i.test(xml)) throw Error();
+      const dom = new JSDOM(xml, { contentType: "text/xml" });
+      try {
+        const root = dom.window.document.documentElement;
+        const grid = root.getElementsByTagNameNS("*", "sheetData")[0];
+        if (root.localName !== "worksheet" || !grid) throw Error();
+        const columns = new Set<string>();
+        for (const cell of grid.getElementsByTagNameNS("*", "c")) {
+          const column = /^([A-Z]+)\d+$/.exec(cell.getAttribute("r") ?? "")?.[1];
+          if (column) columns.add(column);
+        }
+        return { part: part.name, rows: grid.getElementsByTagNameNS("*", "row").length,
+          referencedColumns: columns.size, formulas: grid.getElementsByTagNameNS("*", "f").length };
+      } finally { dom.window.close(); }
+    });
+    return { ...base, state: "structure-only", worksheets };
+  } catch {
+    return { ...base, state: "unreadable" };
+  }
+}
+
 async function supplementMode(pmid: string, pmcid: string | undefined, values: {
   inventory?: boolean; grep?: string; page?: string; check?: string[]; ocr?: string; wide?: boolean; max: number;
 }) {
@@ -233,7 +264,7 @@ async function supplementMode(pmid: string, pmcid: string | undefined, values: {
   let supp;
   try {
     const { article } = await xmlFor(pmid, id, true);
-    supp = await supplementFiles(id, { archive: article.archive });
+    supp = await supplementFiles(id, { archive: article.archive, inventory: values.inventory });
   } catch (e) {
     if (e instanceof MissingToolError) throw e;
     throw new Error(`${pmid} ${id}: no supplement read. ${e instanceof Error ? e.message : e}`);
@@ -249,10 +280,13 @@ async function supplementMode(pmid: string, pmcid: string | undefined, values: {
   const pages = (f: SupplementFile) => pagesOf(f, "layout");
 
   if (values.inventory) {
-    console.log(JSON.stringify(supp.files.map(f => ({
+    const files = supp.files.map(f => /\.xlsx$/i.test(f.name)
+      ? { name: f.name, ...workbookInventory(readFileSync(f.path)) } : ({
       name: f.name, sha256: digestOf(readFileSync(f.path)), method: f.type, state: "pending",
       pages: pages(f).map((text, i) => ({ page: i + 1, chars: textChars(text), headings: headings(text) })),
-    }))));
+    }));
+    const missing = (supp.missingWorkbooks ?? []).map(name => ({ name, method: "xlsx", state: "unavailable", pages: [] }));
+    console.log(JSON.stringify([...files, ...missing]));
     return;
   }
   if (values.ocr) {

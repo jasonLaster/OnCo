@@ -104,11 +104,18 @@ versioned copies separate from the ZIP. Nothing in a supplement is executed.
 
 ```
 npx tsx $D --pmid <pmid> --supplement                       # files, types, PDF pages; Table S4 / eFigure 2 lines per page
+npx tsx $D --pmid <pmid> --supplement --inventory           # hashes, page headings and XLSX structure
 npx tsx $D --pmid <pmid> --supplement --grep "Any AE|Rash"  # matching lines, with file and PDF page
 npx tsx $D --pmid <pmid> --supplement --page <file>:<n>     # one page, pdftotext -layout, padding squeezed (--wide keeps it)
 npx tsx $D --pmid <pmid> --supplement --check "<span>"      # which file and page hold it, judged as the verifier will
 npx tsx $D --pmid <pmid> --supplement --ocr <file>:<pages>  # marker OCR of an image-only page or figure: leads only
 ```
+
+Inventory also checks XLSX files in the identified manifest or ZIP. A `structure-only` worksheet entry counts
+XML rows, distinct referenced columns and formula elements. Rows can include headings and empty cells. Never use
+these counts as patient denominators. The inventory omits worksheet names and cell contents. Workbook files never
+verify a quotation. A failed workbook fetch is `unavailable`. Invalid workbooks and those over the 4 MiB
+uncompressed inspection limit are `unreadable`. Record these gaps separately from missing appendices.
 
 Supplement text is the file's own text layer: poppler's `pdftotext` (`-layout` and default mode) for a PDF, the
 document XML for a DOCX, never OCR. A span found there is `matched-supplement` in `verify-fulltext-spans.ts` and is a

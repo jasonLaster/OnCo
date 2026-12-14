@@ -23,10 +23,10 @@ export type Request = (url: string, init: RequestInit) => Promise<Response>;
 export type TextMode = "layout" | "default";
 /** Pages of a PDF as `pdftotext` prints them; injectable so tests need neither poppler nor a real PDF. */
 export type PdfText = (path: string, mode: TextMode) => string[];
-export type SupplementOptions = { cacheDir?: string; request?: Request; pdfText?: PdfText;
+export type SupplementOptions = { cacheDir?: string; request?: Request; pdfText?: PdfText; inventory?: boolean;
   archive?: { version: string; hrefs: string[] } };
 export type SupplementFile = { name: string; path: string; type: "pdf" | "docx" | "other" };
-export type Supplements = { pmcid: string; dir: string; files: SupplementFile[]; cached: boolean };
+export type Supplements = { pmcid: string; dir: string; files: SupplementFile[]; cached: boolean; missingWorkbooks?: string[] };
 
 /** A tool the supplement reader needs is not installed. Callers must not swallow this as "no supplement". */
 export class MissingToolError extends Error {}
@@ -60,7 +60,7 @@ export type ZipEntry = { name: string; data: Buffer };
 
 /** A small ZIP reader (stored and deflated entries) so no unzip tool or dependency is needed. It reads the
  * central directory, checks each entry's CRC and refuses encryption, ZIP64 and paths that leave the archive. */
-export function readZip(buf: Buffer): ZipEntry[] {
+export function readZip(buf: Buffer, remaining = Infinity): ZipEntry[] {
   let eocd = -1;
   for (let i = buf.length - 22; i >= Math.max(0, buf.length - 22 - 0xffff); i--) {
     if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
@@ -83,9 +83,12 @@ export function readZip(buf: Buffer): ZipEntry[] {
     if (buf.readUInt32LE(local) !== 0x04034b50) throw new Error(`corrupt ZIP entry ${name}`);
     const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
     const raw = buf.subarray(start, start + size);
-    const data = method === 0 ? Buffer.from(raw) : method === 8 ? inflateRawSync(raw) : null;
+    if (length > remaining || (method === 0 && size > remaining)) throw new Error("ZIP exceeds inventory budget");
+    const data = method === 0 ? Buffer.from(raw) : method === 8 ? inflateRawSync(raw,
+      Number.isFinite(remaining) ? { maxOutputLength: Math.max(1, length) } : {}) : null;
     if (!data) throw new Error(`ZIP entry ${name} uses unsupported compression ${method}`);
     if (data.length !== length || crc32(data) !== crc) throw new Error(`ZIP entry ${name} failed its CRC check`);
+    remaining -= length;
     entries.push({ name, data });
   }
   return entries;
@@ -134,12 +137,13 @@ function listFiles(dir: string, root = dir): SupplementFile[] {
 async function archiveFiles(pmcid: string, options: SupplementOptions): Promise<Supplements | undefined> {
   const archive = options.archive;
   if (!archive || !/^PMC[1-9]\d*\.[1-9]\d*$/.test(archive.version) || archive.version.split(".")[0] !== pmcid) return;
-  const names = [...new Set(archive.hrefs.filter(href => /^[a-z0-9][a-z0-9._-]*\.(pdf|docx)$/i.test(href)))];
+  const names = [...new Set(archive.hrefs.filter(href => /^[a-z0-9][a-z0-9._-]*\.(pdf|docx|xlsx)$/i.test(href)
+    && (options.inventory || !/\.xlsx$/i.test(href))))];
   if (!names.length) return;
   const dir = join(options.cacheDir ?? SUPPLEMENT_CACHE, archive.version);
   const files: SupplementFile[] = [];
   let cached = true;
-  for (const name of names) {
+  const getFile = async (name: string) => {
     const path = join(dir, "files", name);
     if (!existsSync(path)) {
       const url = "https://pmc-oa-opendata.s3.amazonaws.com/" + archive.version + "/" + name;
@@ -155,8 +159,17 @@ async function archiveFiles(pmcid: string, options: SupplementOptions): Promise<
       cached = false;
     }
     files.push({ name, path, type: typeOf(name) });
+  };
+  const missingWorkbooks: string[] = [];
+  for (const name of names) {
+    // An unavailable workbook must not suppress a readable appendix.
+    try { await getFile(name); }
+    catch (error) {
+      if (!/\.xlsx$/i.test(name)) throw error;
+      missingWorkbooks.push(name);
+    }
   }
-  return { pmcid, dir, files, cached };
+  return { pmcid, dir, files, cached, missingWorkbooks };
 }
 
 /** The supplement files of one PMCID, fetched once and cached. Throws with a plain reason when there are none. */

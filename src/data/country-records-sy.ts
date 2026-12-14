@@ -195,8 +195,8 @@ const papers: PaperInput[] = [
       "99 cancer patients were recruited; 28 confirmed consistent receipt of humanitarian aid throughout follow-up.",
       "Humanitarian aid had no significant relationship with reduced financial toxicity.",
     ],
-    whatItMeans: "Aid as delivered did not lift the cost burden of cancer for patients in northwest Syria; the authors call for models built for chronic disease.",
-    caveats: ["Small, purposive sample.", "Only 28 patients received aid consistently."],
+    whatItMeans: "The study leaves open how much aid helped. The initial average covered all 99 patients and the later average covered only 28. Comparing those averages cannot show how much the same people improved.",
+    caveats: ["Small, purposive sample.", "Only 28 patients who reported receiving aid consistently took part in the second interview. The text says most did not pay for treatment, but Table 4 lists 27 of 28 as paying."],
     institutions: ["idlib-oncology-centre-sams"],
     links: [doi("10.1186/s12913-024-11077-x", "BMC Health Serv Res 2024"), pubmed("38762456")] }),
 

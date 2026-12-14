@@ -152,5 +152,6 @@ import { pool321 } from "./ingestion-backfill-pool321-ye-melanoma-2026-12"; inge
 import { pool322 } from "./ingestion-backfill-pool322-uz-eg-2026-12"; ingestionPools.push(pool322);
 import { pool323 } from "./ingestion-backfill-pool323-icaro-hpv-2026-12"; ingestionPools.push(pool323);
 import { pool324 } from "./ingestion-backfill-pool324-fm-2026-12"; ingestionPools.push(pool324);
+import { pool325 } from "./ingestion-backfill-pool325-india-borzoi-2026-12"; ingestionPools.push(pool325);
 import { pool326 } from "./ingestion-backfill-pool326-si-fj-2026-12"; ingestionPools.push(pool326);
 import { pool327 } from "./ingestion-backfill-pool327-ph-png-2026-12"; ingestionPools.push(pool327);

@@ -143,7 +143,7 @@ const papers: PaperInput[] = [
       "One hospital and 71 patients; costs elsewhere in Nigeria may differ. The authors say these patients were wealthier than average for the region.",
       "Costs, income and debts are self-reported. The study does not say how many patients completed the six-month follow-up.",
       "The paper gives two different regional averages for capacity to pay: 652.51 US dollars in the text and 1,230.90 in Table 3.",
-      "The text reads one cell of Table 7 as a share of the poorest households; the table's rows suggest it is a share of those with the largest loss.",
+      "The text treats 35.3% as the share of the poorest households with the largest loss. The rows in Table 7 suggest the reverse, the share of households with the largest loss that were in the poorest group.",
       "The link reported between trastuzumab and catastrophic spending comes with a test result only: no size of effect and no patient counts.",
     ],
     links: [doi("10.1016/j.jcpo.2024.100518", "J Cancer Policy 2024"), pubmed("39522636")] }),

@@ -167,14 +167,14 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-lubeya-zamphia-cervical-screening-cancercontrol-2024", name: "Cervical screening uptake in Zambia in the 2021 ZAMPHIA survey",
     journal: "Cancer Control", year: 2024, doi: "10.1177/10732748241307361", pmid: "39710618", authors: "Lubeya MK, Sinyani A, Mukosha M, et al.", paperType: "observational", participants: 8801,
-    tldr: "In Zambia's 2021 population-based HIV impact survey, 22.2% of 8,801 women aged 15 to 49 said they had ever been screened for cervical cancer, far below the WHO target of 70%.",
+    tldr: "In Zambia's 2021 population-based HIV impact survey, 1,954 of 8,801 women aged 15 to 49 (22.2%) said they had ever been screened for cervical cancer.",
     summary: "Published as \"Self-Reported Cervical Cancer Screening Uptake Among Women of Reproductive Age in Zambia: Evidence from the 2021 Zambia Population-Based HIV Impact Assessment (ZAMPHIA) Survey\". A two-stage cluster sample across all ten provinces; women aged 15 to 49 were asked whether they had been screened, and HIV status was tested from biological samples.",
     findings: [
       "22.2% of 8,801 surveyed women reported cervical cancer screening.",
-      "Screening was more likely among women living with HIV than HIV-negative women (adjusted odds ratio 3.92) and among women aged 35 to 49 (2.65) than younger women.",
+      "The adjusted odds of reporting screening were higher among women living with HIV than among HIV-negative women (odds ratio 3.92) and among women aged 35 to 49 compared with those aged 15 to 24 (2.65).",
       "Marital status, education and number of live births were also associated with screening.",
     ],
-    whatItMeans: "A national, survey-based measure of screening coverage, close to the 16.4% the Ministry quotes from its 2017 STEPS survey and far from the 70% target.",
+    whatItMeans: "The survey counted women who reported ever having screening. It cannot tell us how many were up to date with screening.",
     caveats: [
       "Self-reported; the age range 15 to 49 includes young women not yet eligible for screening.",
       "The question was whether a woman had ever been screened, asked at one interview. Traits such as marital status were recorded then, possibly long after the screening.",

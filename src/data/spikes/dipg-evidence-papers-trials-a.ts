@@ -238,7 +238,9 @@ export const dipgTrialPapersA: PaperInput[] = [
     whatItMeans: "Low-dose pegylated interferon after radiotherapy did not significantly improve 2-year survival in children with diffuse intrinsic pontine glioma compared with a historical control population. The authors conclude it did delay progression, a claim that rests on comparison with other trials.",
     caveats: [
       "Single arm: both the survival and the time-to-progression comparisons are with historical or published groups, not a randomised control.",
-      "Thirty-two patients; the abstract does not give the historic cohort's survival figure.",
+      "The full paper takes the historic figures from a review of work from 1980 to 2000, with 2-year survival under 20 per cent, and the authors say those figures may be too high.",
+      "The abstract gives a median time to progression of 7.8 months; the Results give 235 days.",
+      "Quality of life was measured before the third cycle in only 7 of the 32 children.",
     ],
     links: [doi("10.1002/cncr.26659", "Cancer 2012"), pubmed("22086404"), epmc("22086404")],
     cancers: [CX.dipg], drugs: ["peginterferon-alfa-2b"], terms: ["radiotherapy"],

@@ -100,6 +100,22 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Client("https://example.org", "x"*32, False)
 
+    def test_session_cache_matches_uncached_root(self):
+        client = Fake()
+        client.fail = False
+        session = {}
+        oid = self.oid()
+        with patch("mirror.index", return_value={LEDGER: oid}):
+            first = mirror(client, "HEAD~1", session=session)
+            with patch("mirror.parts", side_effect=AssertionError("should reuse cached file")), \
+                 patch("mirror.git", return_value=b"changed\n"):
+                second = mirror(client, "HEAD", session=session)
+            verified = mirror(client, "HEAD", verify=True)
+        self.assertEqual(first["root"], second["root"])
+        self.assertEqual(first["ledger"], second["ledger"])
+        self.assertEqual(verified["root"], second["root"])
+        self.assertEqual(second["uploaded"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

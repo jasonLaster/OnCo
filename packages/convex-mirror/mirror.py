@@ -158,7 +158,7 @@ class Client:
         self("attach", storage=result["storageId"], digest=ref["digest"], bytes=len(data))
 
 
-def mirror(client, commit, local=False, verify=False):
+def mirror(client, commit, local=False, verify=False, session=None):
     rev = dict(commit=commit, format="v1-local" if local else "v1-portable")
     existing = client("status", **rev) if client else None
     if existing and not verify:
@@ -172,43 +172,57 @@ def mirror(client, commit, local=False, verify=False):
                     if client("seal", **rev, root=root) != root:
                         raise ValueError("Parent edition mismatch")
                     return dict(**rev, root=root, reusedParent=parent, uploaded=0)
+    use_cache = session is not None and not verify
+    cached_files = session.setdefault("files", {}) if use_cache else {}
+    known = session.setdefault("known", set()) if use_cache else None
     paths = index(commit)
     entries = json.loads(git("cat-file", "blob", paths[MANIFEST])) if MANIFEST in paths else {}
     files = list(archive(entries, paths, local))
     refs = [ref for ref, _ in files]
     stats = dict(**rev, files=0, blobs=len(files), result=0, ledger=0, archive=0, uploaded=0)
     pending = {}
+    stage_cache = {}
 
     def transfer():
-        if not pending or not client:
+        if not client:
             pending.clear()
+            stage_cache.clear()
             return
-        if verify:
-            def check(digest):
-                if sha(PREFIX + encode(client("read", digest=digest))) != digest:
-                    raise ValueError("Readback mismatch " + digest)
-            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as readers:
-                list(readers.map(check, pending))
-        else:
-            missing = client("missing", digests=list(pending))
-            parts = (dict(digest=d, body=pending[d]) for d in missing)
-            for group in batches(parts, 8, lambda r: len(r["body"].encode()), 1024 * 1024):
-                client("put", entries=group)
-                stats["uploaded"] += len(group)
-        pending.clear()
+        if pending:
+            if verify:
+                def check(digest):
+                    if sha(PREFIX + encode(client("read", digest=digest))) != digest:
+                        raise ValueError("Readback mismatch " + digest)
+                with concurrent.futures.ThreadPoolExecutor(max_workers=4) as readers:
+                    list(readers.map(check, pending))
+            else:
+                to_check = [d for d in pending if known is None or d not in known]
+                missing = client("missing", digests=to_check) if to_check else []
+                parts_to_put = (dict(digest=d, body=pending[d]) for d in missing)
+                for group in batches(parts_to_put, 8, lambda r: len(r["body"].encode()), 1024 * 1024):
+                    client("put", entries=group)
+                    stats["uploaded"] += len(group)
+                if known is not None:
+                    known.update(to_check)
+            pending.clear()
+        if stage_cache:
+            cached_files.update(stage_cache)
+            stage_cache.clear()
 
     def add(kind, data, **fields):
         body = encode(dict(kind=kind, data=data))
         digest = sha(PREFIX + body)
-        pending[digest] = body.decode()
-        if len(pending) >= 128:
-            transfer()
+        if known is None or digest not in known:
+            pending[digest] = body.decode()
+            if len(pending) >= 128:
+                transfer()
         return dict(kind=kind, digest=digest, **fields)
 
     if client:
         unique = {ref["digest"]:(ref, source) for ref, source in files}
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            for group in batches(unique):
+            to_check = list(unique) if known is None else [d for d in unique if d not in known]
+            for group in batches(to_check):
                 if verify:
                     def check_blob(d):
                         if client("read", digest=d) != dict(sha256=d, bytes=unique[d][0]["bytes"]):
@@ -218,26 +232,48 @@ def mirror(client, commit, local=False, verify=False):
                     missing = client("missing", digests=group)
                     list(pool.map(client.blob, (unique[d] for d in missing)))
                     stats["uploaded"] += len(missing)
+                    if known is not None:
+                        known.update(group)
 
-    with subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as cat:
-        try:
-            for path, oid in sorted(paths.items()):
-                if path.startswith(ARCHIVE + "/files/"):
-                    continue
-                cat.stdin.write((oid + "\n").encode())
-                cat.stdin.flush()
-                name, kind, length = cat.stdout.readline().split()
-                data = cat.stdout.read(int(length))
-                if name.decode() != oid or kind != b"blob" or cat.stdout.read(1) != b"\n":
-                    raise ValueError("Git read failed")
-                stats["files"] += 1
-                for part, (kind, content) in enumerate(parts(path, data)):
-                    if kind == "rows":
-                        for row in content:
-                            stats[row["collection"]] += 1
-                    refs.append(add(kind, content, path=path, part=part, oid=oid))
-        finally:
+    cat = None
+    try:
+        for path, oid in sorted(paths.items()):
+            if path.startswith(ARCHIVE + "/files/"):
+                continue
+            stats["files"] += 1
+            hit = cached_files.get((path, oid)) if use_cache else None
+            if hit is not None:
+                file_refs, counts = hit
+                refs.extend(file_refs)
+                for col, n in counts.items():
+                    stats[col] += n
+                continue
+            if cat is None:
+                cat = subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            cat.stdin.write((oid + "\n").encode())
+            cat.stdin.flush()
+            name, kind, length = cat.stdout.readline().split()
+            data = cat.stdout.read(int(length))
+            if name.decode() != oid or kind != b"blob" or cat.stdout.read(1) != b"\n":
+                raise ValueError("Git read failed")
+            file_refs = []
+            counts = {}
+            for part, (kind, content) in enumerate(parts(path, data)):
+                if kind == "rows":
+                    for row in content:
+                        col = row["collection"]
+                        stats[col] += 1
+                        counts[col] = counts.get(col, 0) + 1
+                ref = add(kind, content, path=path, part=part, oid=oid)
+                refs.append(ref)
+                file_refs.append(ref)
+            if use_cache:
+                stage_cache[(path, oid)] = (file_refs, counts)
+    finally:
+        if cat is not None:
             cat.stdin.close()
+            cat.stdout.close()
+            cat.wait()
     transfer()
     if not refs:
         raise ValueError("No data to mirror")
@@ -262,9 +298,10 @@ def drain(client, queue, local):
     with (queue / "lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         failed = 0
+        session = {}
         for job in sorted(queue.glob("*.pending")):
             try:
-                result = mirror(client, job.stem, local)
+                result = mirror(client, job.stem, local, session=session)
                 print(json.dumps(result), flush=True)
                 job.unlink()
             except Exception as error:
@@ -333,9 +370,12 @@ def main():
     if args.since:
         start = revision(args.since)
         git("merge-base", "--is-ancestor", start, commit)
+        session = None if args.action == "verify" else {}
         for oid in git("rev-list", "--reverse", "--full-history", start + ".." + commit,
                        "--", "src/data", ARCHIVE, LEDGER).decode().splitlines():
-            print(json.dumps(mirror(client, oid, local, args.action == "verify")), flush=True)
+            print(json.dumps(mirror(client, oid, local, args.action == "verify", session=session)), flush=True)
+        print(json.dumps(mirror(client, commit, local, args.action == "verify", session=session)))
+        return 0
     print(json.dumps(mirror(client, commit, local, args.action == "verify")))
     return 0
 

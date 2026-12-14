@@ -1,0 +1,3141 @@
+{
+ "39302614": [
+  {
+   "id": "39302614-orr-irc",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Confirmed objective response by independent review",
+   "endpointDefinition": "Complete or partial response confirmed after at least 4 weeks, RECIST 1.1, in all treated patients",
+   "endpointType": "surrogate",
+   "analysis": "primary",
+   "analysisSet": "safety",
+   "assessment": "Early data cut, median follow-up 6.1 months",
+   "hypothesisTest": {
+    "pValue": 0.0077,
+    "relation": "equal",
+    "sidedness": "one-sided",
+    "prespecifiedAlpha": 0.025,
+    "test": "Exact binomial test against a 10% response threshold"
+   },
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "numerator": 9,
+     "denominator": 36,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.1,
+      "upper": 42.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Efficacy outcomes",
+    "text": "Confirmed ORR per IRC was 25% (95% CI 12.1–42.2; P = 0.0077) (Table 4). Best overall response by IRC was PR in 9 patients (25%), stable disease (SD) in 20 patients (56%), and PD in 6 patients (17%)."
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "The safety and efficacy analysis sets comprised all patients who received at least one dose of study treatment. A total of up to 26 patients were planned to be enrolled in the phase 1 dose-escalation cohorts. In the phase 2 mTNBC cohort, a sample size of 35 patients was planned to be enrolled. The confirmed ORR by IRC was tested against the threshold of 10% using the exact binomial test at a one-sided significance level of 0.025. In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-orr-inv",
+   "kind": "reported-percentage",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Confirmed objective response by investigator",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "assessment": "Early data cut, median follow-up 6.1 months",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "percent": 28,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.2,
+      "upper": 45.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Efficacy outcomes",
+    "text": "ORR by investigator assessment was 28% (95% CI 14.2–45.2)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-bor-irc",
+   "kind": "categorical-distribution",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Best overall response by independent review",
+   "endpointType": "surrogate",
+   "analysisSet": "safety",
+   "categories": [
+    "Complete response",
+    "Partial response",
+    "Stable disease",
+    "Progressive disease",
+    "Not evaluable"
+   ],
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "denominator": 36,
+     "counts": [
+      {
+       "category": "Complete response",
+       "n": 0
+      },
+      {
+       "category": "Partial response",
+       "n": 9,
+       "percent": 25
+      },
+      {
+       "category": "Stable disease",
+       "n": 20,
+       "percent": 56
+      },
+      {
+       "category": "Progressive disease",
+       "n": 6,
+       "percent": 17
+      },
+      {
+       "category": "Not evaluable",
+       "n": 1,
+       "percent": 3
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 4, best overall response",
+    "text": "Complete response 0 1 (3) Partial response 9 (25) 9 (25) Stable diseasea 20 (56) 20 (56) Progressive disease 6 (17) 6 (17) Not evaluable 1 (3) 0",
+    "tableHeader": "Independent review committee (N = 36) | Investigator assessment (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-bor-inv",
+   "kind": "categorical-distribution",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Best overall response by investigator assessment",
+   "endpointType": "surrogate",
+   "analysisSet": "safety",
+   "categories": [
+    "Complete response",
+    "Partial response",
+    "Stable disease",
+    "Progressive disease",
+    "Not evaluable"
+   ],
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "denominator": 36,
+     "counts": [
+      {
+       "category": "Complete response",
+       "n": 1,
+       "percent": 3
+      },
+      {
+       "category": "Partial response",
+       "n": 9,
+       "percent": 25
+      },
+      {
+       "category": "Stable disease",
+       "n": 20,
+       "percent": 56
+      },
+      {
+       "category": "Progressive disease",
+       "n": 6,
+       "percent": 17
+      },
+      {
+       "category": "Not evaluable",
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 4, best overall response",
+    "text": "Complete response 0 1 (3) Partial response 9 (25) 9 (25) Stable diseasea 20 (56) 20 (56) Progressive disease 6 (17) 6 (17) Not evaluable 1 (3) 0",
+    "tableHeader": "Independent review committee (N = 36) | Investigator assessment (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-pfs-irc",
+   "kind": "median-time-to-event",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Progression-free survival by independent review",
+   "endpointType": "surrogate",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "median": 5.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.9,
+      "upper": "not-reached"
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Efficacy outcomes",
+    "text": "Median PFS was 5.6 months (95% CI 3.9–NR) by IRC (Fig. 3A)"
+   },
+   "maturity": {
+    "final": false,
+    "note": "Early data cut about 18 weeks after the last patient enrolled. Data cutoff May 12, 2023. Median follow-up 6.1 months (range 2.4 to 9.1)."
+   },
+   "estimator": "kaplan-meier",
+   "analysis": "secondary",
+   "timeOrigin": "start-of-treatment",
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-pfs-inv",
+   "kind": "median-time-to-event",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Progression-free survival by investigator",
+   "endpointType": "surrogate",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "median": 5.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.1,
+      "upper": 7.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Efficacy outcomes",
+    "text": "Median PFS was 5.6 months (95% CI 3.9–NR) by IRC (Fig. 3A) and 5.6 months (95% CI 4.1–7.2) by investigator assessment (Fig. 3B)."
+   },
+   "maturity": {
+    "final": false,
+    "note": "Early data cut about 18 weeks after the last patient enrolled. Data cutoff May 12, 2023. Median follow-up 6.1 months (range 2.4 to 9.1)."
+   },
+   "estimator": "kaplan-meier",
+   "analysis": "secondary",
+   "timeOrigin": "start-of-treatment",
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-os",
+   "kind": "median-time-to-event",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "median": "not-reached"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Efficacy outcomes",
+    "text": "Median OS was not reached at the time of this analysis (Supplementary Fig. 1; online only)."
+   },
+   "maturity": {
+    "final": false,
+    "note": "Early data cut about 18 weeks after the last patient enrolled. Data cutoff May 12, 2023. Median follow-up 6.1 months (range 2.4 to 9.1)."
+   },
+   "estimator": "kaplan-meier",
+   "analysis": "secondary",
+   "timeOrigin": "start-of-treatment",
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-dor-irc",
+   "kind": "median-time-to-event",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles, responders",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Duration of response by independent review",
+   "endpointType": "surrogate",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "median": 6.2,
+     "n": 9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.1,
+      "upper": "not-reached"
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Efficacy outcomes",
+    "text": "The median DOR per IRC was 6.2 months (95% CI 3.1–NR) and median TTR was 1.6 months (range,1.2–3.0) (Table 4)."
+   },
+   "maturity": {
+    "final": false,
+    "note": "Early data cut about 18 weeks after the last patient enrolled. Data cutoff May 12, 2023. Median follow-up 6.1 months (range 2.4 to 9.1)."
+   },
+   "endpointDefinition": "From the first documented response to progression or death",
+   "estimator": "kaplan-meier",
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "context": {
+    "location": "Table 4, footnotes",
+    "text": "Evaluated in n = 9 patients"
+   }
+  },
+  {
+   "id": "39302614-dor-inv",
+   "kind": "median-time-to-event",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles, responders",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Duration of response by investigator",
+   "endpointType": "surrogate",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "median": 5.5,
+     "n": 10,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.9,
+      "upper": "not-reached"
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Efficacy outcomes",
+    "text": "By investigator assessment, the median DOR and median TTR were 5.5 months (95% CI 3.9–NR) and 1.6 months (range 1.1–4.2), respectively."
+   },
+   "maturity": {
+    "final": false,
+    "note": "Early data cut about 18 weeks after the last patient enrolled. Data cutoff May 12, 2023. Median follow-up 6.1 months (range 2.4 to 9.1)."
+   },
+   "endpointDefinition": "From the first documented response to progression or death",
+   "estimator": "kaplan-meier",
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "context": {
+    "location": "Table 4, footnotes",
+    "text": "Evaluated in n = 10 patients"
+   }
+  },
+  {
+   "id": "39302614-ttr-irc",
+   "kind": "median-time-to-event",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles, responders",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Time to response by independent review",
+   "endpointType": "surrogate",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "median": 1.6,
+     "n": 9,
+     "range": {
+      "lower": 1.2,
+      "upper": 3.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Efficacy outcomes",
+    "text": "The median DOR per IRC was 6.2 months (95% CI 3.1–NR) and median TTR was 1.6 months (range,1.2–3.0) (Table 4)."
+   },
+   "maturity": {
+    "final": false,
+    "note": "Early data cut about 18 weeks after the last patient enrolled. Data cutoff May 12, 2023. Median follow-up 6.1 months (range 2.4 to 9.1)."
+   },
+   "estimator": "observed",
+   "analysis": "secondary",
+   "timeOrigin": "start-of-treatment",
+   "context": {
+    "location": "Table 4, footnotes",
+    "text": "Evaluated in n = 9 patients"
+   }
+  },
+  {
+   "id": "39302614-ttr-inv",
+   "kind": "median-time-to-event",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles, responders",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Time to response by investigator",
+   "endpointType": "surrogate",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "median": 1.6,
+     "n": 10,
+     "range": {
+      "lower": 1.1,
+      "upper": 4.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Efficacy outcomes",
+    "text": "By investigator assessment, the median DOR and median TTR were 5.5 months (95% CI 3.9–NR) and 1.6 months (range 1.1–4.2), respectively."
+   },
+   "maturity": {
+    "final": false,
+    "note": "Early data cut about 18 weeks after the last patient enrolled. Data cutoff May 12, 2023. Median follow-up 6.1 months (range 2.4 to 9.1)."
+   },
+   "estimator": "observed",
+   "analysis": "secondary",
+   "timeOrigin": "start-of-treatment",
+   "context": {
+    "location": "Table 4, footnotes",
+    "text": "Evaluated in n = 10 patients"
+   }
+  },
+  {
+   "id": "39302614-any-ae",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Any-grade adverse event",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "numerator": 36,
+     "denominator": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 5",
+    "text": "Any-grade TEAEs | 36 (100)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | Phase 2 mTNBC cohort (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-related-ae",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Any-grade treatment-related adverse event",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "numerator": 35,
+     "denominator": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 5",
+    "text": "Any-grade TEAEs 36 (100) Related to study treatment 35 (97)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | Phase 2 mTNBC cohort (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-g3",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Grade 3 or higher adverse event",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "numerator": 26,
+     "denominator": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 5",
+    "text": "Grade ≥ 3 TEAEs | 26 (72)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | Phase 2 mTNBC cohort (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "39302614-g3-related",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Grade 3 or higher treatment-related adverse event",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "numerator": 26,
+     "denominator": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 5",
+    "text": "Grade ≥ 3 TEAEs 26 (72) Related to study treatment 26 (72)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | Phase 2 mTNBC cohort (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "39302614-serious",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Serious adverse event",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "numerator": 5,
+     "denominator": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 5",
+    "text": "Serious TEAEs | 5 (14)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | Phase 2 mTNBC cohort (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-serious-related",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Serious treatment-related adverse event",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "numerator": 1,
+     "denominator": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 5",
+    "text": "Serious TEAEs 5 (14) Related to study treatment 1 (3)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | Phase 2 mTNBC cohort (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-interrupt",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Adverse event leading to temporary interruption",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "numerator": 27,
+     "denominator": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 5",
+    "text": "TEAEs leading to temporary treatment interruption | 27 (75)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | Phase 2 mTNBC cohort (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-reduce",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Adverse event leading to dose reduction",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "numerator": 10,
+     "denominator": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 5",
+    "text": "TEAEs leading to dose reduction | 10 (28)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | Phase 2 mTNBC cohort (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-stop",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Adverse event leading to discontinuation",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "numerator": 0,
+     "denominator": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 5",
+    "text": "TEAEs leading to treatment discontinuation | 0",
+    "tableHeader": "Safety-evaluable patients,a n (%) | Phase 2 mTNBC cohort (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-death",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Adverse event leading to death",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "numerator": 0,
+     "denominator": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 5",
+    "text": "TEAEs leading to death | 0",
+    "tableHeader": "Safety-evaluable patients,a n (%) | Phase 2 mTNBC cohort (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-g3-neutropenia",
+   "kind": "reported-percentage",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Grade 3 or higher neutropenia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "percent": 58
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Phase 2 safety",
+    "text": "The most frequent grade ≥ 3 TEAEs (≥ 15%) were neutropenia (58%) and leukopenia (36%)."
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "39302614-g3-leukopenia",
+   "kind": "reported-percentage",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Grade 3 or higher leukopenia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "percent": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Phase 2 safety",
+    "text": "The most frequent grade ≥ 3 TEAEs (≥ 15%) were neutropenia (58%) and leukopenia (36%)."
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "39302614-neutropenia-reduce",
+   "kind": "reported-percentage",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Neutropenia leading to dose reduction",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "percent": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Phase 2 safety",
+    "text": "with neutropenia being the most common TEAE leading to dose reduction (25%) and treatment interruption (61%)."
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-neutropenia-interrupt",
+   "kind": "reported-percentage",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Neutropenia leading to interruption",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "percent": 61
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Phase 2 safety",
+    "text": "with neutropenia being the most common TEAE leading to dose reduction (25%) and treatment interruption (61%)."
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-gcsf",
+   "kind": "reported-percentage",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Granulocyte colony-stimulating factor given",
+   "endpointType": "clinical",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "percent": 39
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Phase 2 safety",
+    "text": "G-CSF was administered in a total of 39% of patients, as prophylaxis in 19% and/or as a treatment in 25% of patients."
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-gcsf-prophylaxis",
+   "kind": "reported-percentage",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Granulocyte colony-stimulating factor as prophylaxis",
+   "endpointType": "clinical",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "percent": 19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Phase 2 safety",
+    "text": "G-CSF was administered in a total of 39% of patients, as prophylaxis in 19% and/or as a treatment in 25% of patients."
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-gcsf-treatment",
+   "kind": "reported-percentage",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Granulocyte colony-stimulating factor as treatment",
+   "endpointType": "clinical",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "percent": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Phase 2 safety",
+    "text": "G-CSF was administered in a total of 39% of patients, as prophylaxis in 19% and/or as a treatment in 25% of patients."
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-exposure",
+   "kind": "continuous-summary",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Duration of exposure",
+   "endpointType": "clinical",
+   "analysisSet": "safety",
+   "measure": "Duration of exposure",
+   "measureUnit": "months",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "n": 36,
+     "summary": {
+      "statistic": "median",
+      "value": 5.1,
+      "spread": {
+       "type": "range",
+       "lower": 0.3,
+       "upper": 9.1
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Phase 2 safety",
+    "text": "The median duration of exposure to SG was 5.1 months (range 0.3–9.1) and the median number of treatment cycles received was 7 (range 1–13)."
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-cycles",
+   "kind": "continuous-summary",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Treatment cycles received",
+   "endpointType": "clinical",
+   "analysisSet": "safety",
+   "measure": "Treatment cycles received",
+   "measureUnit": "cycles",
+   "groups": [
+    {
+     "group": "Sacituzumab govitecan 10 mg/kg",
+     "n": 36,
+     "summary": {
+      "statistic": "median",
+      "value": 7,
+      "spread": {
+       "type": "range",
+       "lower": 1,
+       "upper": 13
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Phase 2 safety",
+    "text": "The median duration of exposure to SG was 5.1 months (range 0.3–9.1) and the median number of treatment cycles received was 7 (range 1–13)."
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-prior-regimens",
+   "kind": "categorical-distribution",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Prior systemic regimens for metastatic disease",
+   "endpointType": "clinical",
+   "categories": [
+    "1",
+    "2 or 3",
+    "More than 3"
+   ],
+   "ordered": true,
+   "groups": [
+    {
+     "group": "Phase 2 cohort",
+     "denominator": 36,
+     "counts": [
+      {
+       "category": "1",
+       "n": 4,
+       "percent": 11
+      },
+      {
+       "category": "2 or 3",
+       "n": 23,
+       "percent": 64
+      },
+      {
+       "category": "More than 3",
+       "n": 9,
+       "percent": 25
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 3",
+    "text": "Prior systemic anticancer regimens for treatment of metastatic disease, n (%) 1b 4 (11) 2 or 3 23 (64) > 3 9 (25)",
+    "tableHeader": "Phase 2 mTNBC cohort (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-prior-cpi",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Prior checkpoint inhibitor therapy",
+   "endpointType": "clinical",
+   "assessment": "Baseline",
+   "groups": [
+    {
+     "group": "Phase 2 cohort",
+     "numerator": 19,
+     "denominator": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 3",
+    "text": "Prior checkpoint inhibitor therapy, n (%)c Yes 19 (53)",
+    "tableHeader": "Phase 2 mTNBC cohort (N = 36)"
+   },
+   "context": {
+    "location": "Results, Phase 2 patient characteristics",
+    "text": "In the phase 2 mTNBC cohort, 36 patients were enrolled and treated."
+   }
+  },
+  {
+   "id": "39302614-ugt-related",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Any-grade treatment-related adverse event by UGT1A1 genotype",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "missingData": "No test between genotype groups is printed. The polymorphism group has 4 patients. The paper says the safety profile was generally similar.",
+   "groups": [
+    {
+     "group": "UGT1A1 wild type",
+     "numerator": 31,
+     "denominator": 32
+    },
+    {
+     "group": "UGT1A1 polymorphism",
+     "numerator": 4,
+     "denominator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Supplementary Table 2",
+    "text": "Related to study treatment 31 (97) 4 (100) 35 (97)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | UGT1A1 wild type (n = 32) | UGT1A1 polymorphism (n = 4) | Total (N = 36)"
+   },
+   "context": {
+    "location": "Supplementary Table 2, column headings",
+    "text": "Safety-evaluable patients,a n (%) | UGT1A1 wild type (n = 32) | UGT1A1 polymorphism (n = 4) | Total (N = 36)"
+   }
+  },
+  {
+   "id": "39302614-ugt-g3",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Grade 3 or higher adverse event by UGT1A1 genotype",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "missingData": "No test between genotype groups is printed. The polymorphism group has 4 patients. The paper says the safety profile was generally similar.",
+   "groups": [
+    {
+     "group": "UGT1A1 wild type",
+     "numerator": 22,
+     "denominator": 32
+    },
+    {
+     "group": "UGT1A1 polymorphism",
+     "numerator": 4,
+     "denominator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Supplementary Table 2",
+    "text": "Grade ≥ 3 TEAEs 22 (69) 4 (100) 26 (72)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | UGT1A1 wild type (n = 32) | UGT1A1 polymorphism (n = 4) | Total (N = 36)"
+   },
+   "context": {
+    "location": "Supplementary Table 2, column headings",
+    "text": "Safety-evaluable patients,a n (%) | UGT1A1 wild type (n = 32) | UGT1A1 polymorphism (n = 4) | Total (N = 36)"
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "39302614-ugt-serious",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Serious adverse event by UGT1A1 genotype",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "missingData": "No test between genotype groups is printed. The polymorphism group has 4 patients. The paper says the safety profile was generally similar.",
+   "groups": [
+    {
+     "group": "UGT1A1 wild type",
+     "numerator": 4,
+     "denominator": 32
+    },
+    {
+     "group": "UGT1A1 polymorphism",
+     "numerator": 1,
+     "denominator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Supplementary Table 2",
+    "text": "Serious TEAEs 4 (13) 1 (25) 5 (14)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | UGT1A1 wild type (n = 32) | UGT1A1 polymorphism (n = 4) | Total (N = 36)"
+   },
+   "context": {
+    "location": "Supplementary Table 2, column headings",
+    "text": "Safety-evaluable patients,a n (%) | UGT1A1 wild type (n = 32) | UGT1A1 polymorphism (n = 4) | Total (N = 36)"
+   }
+  },
+  {
+   "id": "39302614-ugt-interrupt",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Adverse event leading to temporary interruption by UGT1A1 genotype",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "missingData": "No test between genotype groups is printed. The polymorphism group has 4 patients. The paper says the safety profile was generally similar.",
+   "groups": [
+    {
+     "group": "UGT1A1 wild type",
+     "numerator": 24,
+     "denominator": 32
+    },
+    {
+     "group": "UGT1A1 polymorphism",
+     "numerator": 3,
+     "denominator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Supplementary Table 2",
+    "text": "TEAEs leading to temporary treatment interruption 24 (75) 3 (75) 27 (75)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | UGT1A1 wild type (n = 32) | UGT1A1 polymorphism (n = 4) | Total (N = 36)"
+   },
+   "context": {
+    "location": "Supplementary Table 2, column headings",
+    "text": "Safety-evaluable patients,a n (%) | UGT1A1 wild type (n = 32) | UGT1A1 polymorphism (n = 4) | Total (N = 36)"
+   }
+  },
+  {
+   "id": "39302614-ugt-reduce",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Adverse event leading to dose reduction by UGT1A1 genotype",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "missingData": "No test between genotype groups is printed. The polymorphism group has 4 patients. The paper says the safety profile was generally similar.",
+   "groups": [
+    {
+     "group": "UGT1A1 wild type",
+     "numerator": 10,
+     "denominator": 32
+    },
+    {
+     "group": "UGT1A1 polymorphism",
+     "numerator": 0,
+     "denominator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Supplementary Table 2",
+    "text": "TEAEs leading to dose reduction 10 (31) 0 10 (28)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | UGT1A1 wild type (n = 32) | UGT1A1 polymorphism (n = 4) | Total (N = 36)"
+   },
+   "context": {
+    "location": "Supplementary Table 2, column headings",
+    "text": "Safety-evaluable patients,a n (%) | UGT1A1 wild type (n = 32) | UGT1A1 polymorphism (n = 4) | Total (N = 36)"
+   }
+  },
+  {
+   "id": "39302614-ugt-stop",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with previously treated metastatic triple-negative breast cancer in the ASCENT-J02 phase 2 cohort, sacituzumab govitecan 10 mg/kg on days 1 and 8 of 21-day cycles",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p361-aj02-p2",
+   "endpoint": "Adverse event leading to discontinuation by UGT1A1 genotype",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "missingData": "No test between genotype groups is printed. The polymorphism group has 4 patients. The paper says the safety profile was generally similar.",
+   "groups": [
+    {
+     "group": "UGT1A1 wild type",
+     "numerator": 0,
+     "denominator": 32
+    },
+    {
+     "group": "UGT1A1 polymorphism",
+     "numerator": 0,
+     "denominator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Supplementary Table 2",
+    "text": "TEAEs leading to treatment discontinuation 0 0 0",
+    "tableHeader": "Safety-evaluable patients,a n (%) | UGT1A1 wild type (n = 32) | UGT1A1 polymorphism (n = 4) | Total (N = 36)"
+   },
+   "context": {
+    "location": "Supplementary Table 2, column headings",
+    "text": "Safety-evaluable patients,a n (%) | UGT1A1 wild type (n = 32) | UGT1A1 polymorphism (n = 4) | Total (N = 36)"
+   }
+  },
+  {
+   "id": "39302614-p1-dlt",
+   "kind": "dose-escalation",
+   "population": "Japanese adults with advanced solid tumours refractory to or intolerant of standard therapy, ASCENT-J02 phase 1",
+   "groupBasis": "received-treatment",
+   "cohort": "p361-aj02-p1",
+   "endpoint": "Dose-limiting toxicity in the first 21 days",
+   "endpointType": "safety",
+   "design": "3+3",
+   "dltWindow": "21 days",
+   "doseLevels": [
+    {
+     "level": "6 mg/kg",
+     "nEvaluable": 3,
+     "nWithDlt": 0
+    },
+    {
+     "level": "10 mg/kg",
+     "nEvaluable": 6,
+     "nWithDlt": 1,
+     "dlts": [
+      "Grade 3 increased transaminases"
+     ]
+    }
+   ],
+   "rp2d": "10 mg/kg",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 2",
+    "text": "Dose-limiting toxicitiesb | 0 | 1 (17)c | 1 (11)"
+   },
+   "context": {
+    "location": "Table 2 footnotes",
+    "text": "DLT-evaluable patients (6 mg/kg [n = 3], 10 mg/kg [n = 6])cGrade 3 transaminases increased"
+   }
+  },
+  {
+   "id": "39302614-p1-g3",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with advanced solid tumours refractory to or intolerant of standard therapy, ASCENT-J02 phase 1",
+   "groupBasis": "received-treatment",
+   "cohort": "p361-aj02-p1",
+   "endpoint": "Grade 3 or higher adverse event by phase 1 dose",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "6 mg/kg",
+     "numerator": 1,
+     "denominator": 6
+    },
+    {
+     "group": "10 mg/kg",
+     "numerator": 7,
+     "denominator": 9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 2",
+    "text": "Grade ≥ 3 TEAEs | 1 (17) | 7 (78) | 8 (53)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | SG6 mg/kg (n = 6) | SG10 mg/kg (n = 9) | Total (N = 15)"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Safety-evaluable patients,a n (%) | SG6 mg/kg (n = 6) | SG10 mg/kg (n = 9) | Total (N = 15)"
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "39302614-p1-serious",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with advanced solid tumours refractory to or intolerant of standard therapy, ASCENT-J02 phase 1",
+   "groupBasis": "received-treatment",
+   "cohort": "p361-aj02-p1",
+   "endpoint": "Serious adverse event by phase 1 dose",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "6 mg/kg",
+     "numerator": 0,
+     "denominator": 6
+    },
+    {
+     "group": "10 mg/kg",
+     "numerator": 1,
+     "denominator": 9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 2",
+    "text": "Serious TEAEs | 0 | 1 (11) | 1 (7)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | SG6 mg/kg (n = 6) | SG10 mg/kg (n = 9) | Total (N = 15)"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Safety-evaluable patients,a n (%) | SG6 mg/kg (n = 6) | SG10 mg/kg (n = 9) | Total (N = 15)"
+   }
+  },
+  {
+   "id": "39302614-p1-interrupt",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with advanced solid tumours refractory to or intolerant of standard therapy, ASCENT-J02 phase 1",
+   "groupBasis": "received-treatment",
+   "cohort": "p361-aj02-p1",
+   "endpoint": "Adverse event leading to temporary interruption by phase 1 dose",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "6 mg/kg",
+     "numerator": 3,
+     "denominator": 6
+    },
+    {
+     "group": "10 mg/kg",
+     "numerator": 7,
+     "denominator": 9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 2",
+    "text": "TEAEs leading to temporary treatment interruption | 3 (50) | 7 (78) | 10 (67)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | SG6 mg/kg (n = 6) | SG10 mg/kg (n = 9) | Total (N = 15)"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Safety-evaluable patients,a n (%) | SG6 mg/kg (n = 6) | SG10 mg/kg (n = 9) | Total (N = 15)"
+   }
+  },
+  {
+   "id": "39302614-p1-reduce",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with advanced solid tumours refractory to or intolerant of standard therapy, ASCENT-J02 phase 1",
+   "groupBasis": "received-treatment",
+   "cohort": "p361-aj02-p1",
+   "endpoint": "Adverse event leading to dose reduction by phase 1 dose",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "6 mg/kg",
+     "numerator": 1,
+     "denominator": 6
+    },
+    {
+     "group": "10 mg/kg",
+     "numerator": 2,
+     "denominator": 9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 2",
+    "text": "TEAEs leading to dose reduction | 1 (17) | 2 (22) | 3 (20)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | SG6 mg/kg (n = 6) | SG10 mg/kg (n = 9) | Total (N = 15)"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Safety-evaluable patients,a n (%) | SG6 mg/kg (n = 6) | SG10 mg/kg (n = 9) | Total (N = 15)"
+   }
+  },
+  {
+   "id": "39302614-p1-stop",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with advanced solid tumours refractory to or intolerant of standard therapy, ASCENT-J02 phase 1",
+   "groupBasis": "received-treatment",
+   "cohort": "p361-aj02-p1",
+   "endpoint": "Adverse event leading to discontinuation by phase 1 dose",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "6 mg/kg",
+     "numerator": 0,
+     "denominator": 6
+    },
+    {
+     "group": "10 mg/kg",
+     "numerator": 1,
+     "denominator": 9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Table 2",
+    "text": "TEAEs leading to treatment discontinuation | 0 | 1 (11) | 1 (7)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | SG6 mg/kg (n = 6) | SG10 mg/kg (n = 9) | Total (N = 15)"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Safety-evaluable patients,a n (%) | SG6 mg/kg (n = 6) | SG10 mg/kg (n = 9) | Total (N = 15)"
+   }
+  },
+  {
+   "id": "39302614-p1-g3-neutropenia",
+   "kind": "reported-percentage",
+   "population": "Japanese adults with advanced solid tumours refractory to or intolerant of standard therapy, ASCENT-J02 phase 1",
+   "groupBasis": "received-treatment",
+   "cohort": "p361-aj02-p1",
+   "endpoint": "Grade 3 or higher neutropenia by phase 1 dose",
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "6 mg/kg",
+     "percent": 17
+    },
+    {
+     "group": "10 mg/kg",
+     "percent": 67
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Phase 1 safety",
+    "text": "The most frequent grade ≥ 3 TEAEs (≥ 15%) with SG 6 mg/kg was neutropenia (17%), and with SG 10 mg/kg were neutropenia (67%), leukopenia (33%), and anemia (22%)."
+   }
+  },
+  {
+   "id": "39302614-p1-g3-leukopenia",
+   "kind": "reported-percentage",
+   "population": "Japanese adults with advanced solid tumours refractory to or intolerant of standard therapy, ASCENT-J02 phase 1",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p1",
+   "endpoint": "Grade 3 or higher leukopenia at 10 mg/kg in phase 1",
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "10 mg/kg",
+     "percent": 33
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Phase 1 safety",
+    "text": "The most frequent grade ≥ 3 TEAEs (≥ 15%) with SG 6 mg/kg was neutropenia (17%), and with SG 10 mg/kg were neutropenia (67%), leukopenia (33%), and anemia (22%)."
+   }
+  },
+  {
+   "id": "39302614-p1-g3-anemia",
+   "kind": "reported-percentage",
+   "population": "Japanese adults with advanced solid tumours refractory to or intolerant of standard therapy, ASCENT-J02 phase 1",
+   "groupBasis": "single-group",
+   "cohort": "p361-aj02-p1",
+   "endpoint": "Grade 3 or higher anaemia at 10 mg/kg in phase 1",
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "groups": [
+    {
+     "group": "10 mg/kg",
+     "percent": 22
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Results, Phase 1 safety",
+    "text": "The most frequent grade ≥ 3 TEAEs (≥ 15%) with SG 6 mg/kg was neutropenia (17%), and with SG 10 mg/kg were neutropenia (67%), leukopenia (33%), and anemia (22%)."
+   }
+  },
+  {
+   "id": "39302614-p1-ugt-g3",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with advanced solid tumours refractory to or intolerant of standard therapy, ASCENT-J02 phase 1",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p361-aj02-p1",
+   "endpoint": "Grade 3 or higher adverse event by phase 1 dose and UGT1A1 genotype",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "missingData": "Groups hold 2 to 6 patients.",
+   "groups": [
+    {
+     "group": "6 mg/kg, wild type",
+     "numerator": 0,
+     "denominator": 2
+    },
+    {
+     "group": "6 mg/kg, polymorphism",
+     "numerator": 1,
+     "denominator": 4
+    },
+    {
+     "group": "10 mg/kg, wild type",
+     "numerator": 5,
+     "denominator": 6
+    },
+    {
+     "group": "10 mg/kg, polymorphism",
+     "numerator": 2,
+     "denominator": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Supplementary Table 1",
+    "text": "Grade ≥ 3 TEAEs 0 1 (25) 1 (17) 5 (83) 2 (67) 7 (78)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | SG 6 mg/kg | SG 10 mg/kg | UGT1A1 wild type (n = 2) | UGT1A1 polymorphism (n = 4) | Total (n = 6) | UGT1A1 wild type (n = 6) | UGT1A1 polymorphism (n = 3) | Total (n = 9)"
+   },
+   "context": {
+    "location": "Supplementary Table 1, column headings",
+    "text": "Safety-evaluable patients,a n (%) | SG 6 mg/kg | SG 10 mg/kg | UGT1A1 wild type (n = 2) | UGT1A1 polymorphism (n = 4) | Total (n = 6) | UGT1A1 wild type (n = 6) | UGT1A1 polymorphism (n = 3) | Total (n = 9)"
+   },
+   "sourceConflict": {
+    "text": "Cohort A of phase 1 comprised patients who were wild type for the UGT1A1 genotype",
+    "location": "Methods, Patients",
+    "note": "The methods say cohort A enrolled UGT1A1 wild-type patients, yet this table lists 4 patients with a polymorphism at 6 mg/kg. No test between genotype groups is printed."
+   },
+   "adverseEventGrade": {
+    "minimum": 3
+   }
+  },
+  {
+   "id": "39302614-p1-ugt-interrupt",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with advanced solid tumours refractory to or intolerant of standard therapy, ASCENT-J02 phase 1",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p361-aj02-p1",
+   "endpoint": "Adverse event leading to temporary interruption by phase 1 dose and UGT1A1 genotype",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "missingData": "Groups hold 2 to 6 patients.",
+   "groups": [
+    {
+     "group": "6 mg/kg, wild type",
+     "numerator": 1,
+     "denominator": 2
+    },
+    {
+     "group": "6 mg/kg, polymorphism",
+     "numerator": 2,
+     "denominator": 4
+    },
+    {
+     "group": "10 mg/kg, wild type",
+     "numerator": 5,
+     "denominator": 6
+    },
+    {
+     "group": "10 mg/kg, polymorphism",
+     "numerator": 2,
+     "denominator": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Supplementary Table 1",
+    "text": "TEAEs leading to temporary treatment interruption 1 (50) 2 (50) 3 (50) 5 (83) 2 (67) 7 (78)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | SG 6 mg/kg | SG 10 mg/kg | UGT1A1 wild type (n = 2) | UGT1A1 polymorphism (n = 4) | Total (n = 6) | UGT1A1 wild type (n = 6) | UGT1A1 polymorphism (n = 3) | Total (n = 9)"
+   },
+   "context": {
+    "location": "Supplementary Table 1, column headings",
+    "text": "Safety-evaluable patients,a n (%) | SG 6 mg/kg | SG 10 mg/kg | UGT1A1 wild type (n = 2) | UGT1A1 polymorphism (n = 4) | Total (n = 6) | UGT1A1 wild type (n = 6) | UGT1A1 polymorphism (n = 3) | Total (n = 9)"
+   },
+   "sourceConflict": {
+    "text": "Cohort A of phase 1 comprised patients who were wild type for the UGT1A1 genotype",
+    "location": "Methods, Patients",
+    "note": "The methods say cohort A enrolled UGT1A1 wild-type patients, yet this table lists 4 patients with a polymorphism at 6 mg/kg. No test between genotype groups is printed."
+   }
+  },
+  {
+   "id": "39302614-p1-ugt-reduce",
+   "kind": "observed-proportion",
+   "population": "Japanese adults with advanced solid tumours refractory to or intolerant of standard therapy, ASCENT-J02 phase 1",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p361-aj02-p1",
+   "endpoint": "Adverse event leading to dose reduction by phase 1 dose and UGT1A1 genotype",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Treatment-emergent adverse events from the first dose to 30 days after the last dose or the start of another anticancer therapy",
+   "missingData": "Groups hold 2 to 6 patients.",
+   "groups": [
+    {
+     "group": "6 mg/kg, wild type",
+     "numerator": 0,
+     "denominator": 2
+    },
+    {
+     "group": "6 mg/kg, polymorphism",
+     "numerator": 1,
+     "denominator": 4
+    },
+    {
+     "group": "10 mg/kg, wild type",
+     "numerator": 2,
+     "denominator": 6
+    },
+    {
+     "group": "10 mg/kg, polymorphism",
+     "numerator": 0,
+     "denominator": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/",
+    "location": "Supplementary Table 1",
+    "text": "TEAEs leading to dose reduction 0 1 (25) 1 (17) 2 (33) 0 2 (22)",
+    "tableHeader": "Safety-evaluable patients,a n (%) | SG 6 mg/kg | SG 10 mg/kg | UGT1A1 wild type (n = 2) | UGT1A1 polymorphism (n = 4) | Total (n = 6) | UGT1A1 wild type (n = 6) | UGT1A1 polymorphism (n = 3) | Total (n = 9)"
+   },
+   "context": {
+    "location": "Supplementary Table 1, column headings",
+    "text": "Safety-evaluable patients,a n (%) | SG 6 mg/kg | SG 10 mg/kg | UGT1A1 wild type (n = 2) | UGT1A1 polymorphism (n = 4) | Total (n = 6) | UGT1A1 wild type (n = 6) | UGT1A1 polymorphism (n = 3) | Total (n = 9)"
+   },
+   "sourceConflict": {
+    "text": "Cohort A of phase 1 comprised patients who were wild type for the UGT1A1 genotype",
+    "location": "Methods, Patients",
+    "note": "The methods say cohort A enrolled UGT1A1 wild-type patients, yet this table lists 4 patients with a polymorphism at 6 mg/kg. No test between genotype groups is printed."
+   }
+  }
+ ],
+ "39333949": [
+  {
+   "id": "39333949-hcv-overall",
+   "kind": "observed-proportion",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Chronic hepatitis C infection in the whole study sample",
+   "endpointType": "biomarker",
+   "groupBasis": "single-group",
+   "assessment": "Screening and viraemia records",
+   "groups": [
+    {
+     "group": "Cases and controls",
+     "numerator": 445,
+     "denominator": 3874
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 1, part A",
+    "text": "Yes | 445 | 11.5%",
+    "tableHeader": "Overall Frequency | %"
+   },
+   "context": {
+    "location": "Table 1, part A",
+    "text": "Total | 3874 | 100%"
+   }
+  },
+  {
+   "id": "39333949-hcv-by-case",
+   "kind": "observed-proportion",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Chronic hepatitis C infection in liver cancer cases and controls",
+   "endpointType": "biomarker",
+   "groupBasis": "observed-outcome",
+   "assessment": "Screening and viraemia records",
+   "groups": [
+    {
+     "group": "Liver cancer cases",
+     "numerator": 264,
+     "denominator": 496
+    },
+    {
+     "group": "Controls",
+     "numerator": 181,
+     "denominator": 3378
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 1, part B",
+    "text": "Positive | 264 (53.2%) | 181 (5.4%)",
+    "tableHeader": "Liver Cancer (All ICD-10 codes for hepatobiliary cancer diagnoses included), n = 496, N (%) | No Liver Cancer N (%)"
+   },
+   "context": {
+    "location": "Methods, Participant selection",
+    "text": "The total study sample size came to 3874, with 496 cases and 3378 controls, for a case-to-control ratio of 1:7."
+   }
+  },
+  {
+   "id": "39333949-hcv-by-hcc",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Chronic hepatitis C infection with and without a hepatocellular carcinoma code",
+   "endpointType": "biomarker",
+   "groupBasis": "observed-outcome",
+   "assessment": "Screening and viraemia records",
+   "groups": [
+    {
+     "group": "Hepatocellular carcinoma",
+     "percent": 63.3,
+     "numerator": 100,
+     "denominator": 158
+    },
+    {
+     "group": "No hepatocellular carcinoma code",
+     "percent": 9.3,
+     "numerator": 345
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 1, part C",
+    "text": "Positive | 100 (63.3%) | 345 (9.3%)",
+    "tableHeader": "Hepatocellular Carcinoma (Only hepatocellular carcinoma-specific ICD-10 code-C22.0 -included), n = 158, N (%) | No Hepatocellular Carcinoma N (%)"
+   },
+   "context": {
+    "location": "Table 1, part C headings",
+    "text": "Hepatocellular Carcinoma (Only hepatocellular carcinoma-specific ICD-10 code-C22.0 -included), n = 158, N (%) | No Hepatocellular Carcinoma N (%)"
+   }
+  },
+  {
+   "id": "39333949-case-age",
+   "kind": "categorical-distribution",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Age of liver cancer cases",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "categories": [
+    "18 to 35",
+    "36 to 49",
+    "50 to 61",
+    "Over 61"
+   ],
+   "groups": [
+    {
+     "group": "Liver cancer cases",
+     "denominator": 496,
+     "counts": [
+      {
+       "category": "18 to 35",
+       "n": 4,
+       "percent": 0.8
+      },
+      {
+       "category": "36 to 49",
+       "n": 43,
+       "percent": 8.7
+      },
+      {
+       "category": "50 to 61",
+       "n": 205,
+       "percent": 41.3
+      },
+      {
+       "category": "Over 61",
+       "n": 244,
+       "percent": 49.2
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 1",
+    "text": "18-35 4 (0.8%) 1157 (34.3%) 36-49 43 (8.7%) 765 (22.6%) 50-61 205 (41.3%) 637 (18.9%) > 61 244 (49.2%) 819 (24.2%)",
+    "tableHeader": "Liver Cancer (All ICD-10 codes for hepatobiliary cancer diagnoses included), n = 496, N (%) | No Liver Cancer N (%)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Liver Cancer (All ICD-10 codes for hepatobiliary cancer diagnoses included), n = 496, N (%) | No Liver Cancer N (%)"
+   }
+  },
+  {
+   "id": "39333949-hcc-age",
+   "kind": "categorical-distribution",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Age of hepatocellular carcinoma cases",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "categories": [
+    "18 to 35",
+    "36 to 49",
+    "50 to 61",
+    "Over 61"
+   ],
+   "groups": [
+    {
+     "group": "Hepatocellular carcinoma cases",
+     "denominator": 158,
+     "counts": [
+      {
+       "category": "18 to 35",
+       "n": 2,
+       "percent": 1.3
+      },
+      {
+       "category": "36 to 49",
+       "n": 16,
+       "percent": 10.1
+      },
+      {
+       "category": "50 to 61",
+       "n": 73,
+       "percent": 46.2
+      },
+      {
+       "category": "Over 61",
+       "n": 67,
+       "percent": 42.4
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 1",
+    "text": "18-35 2 (1.3%) 1159 (31.2%) 36-49 16 (10.1%) 792 (21.3%) 50-61 73 (46.2%) 769 (20.7%) > 61 67 (42.4%) 996 (26.8%)",
+    "tableHeader": "Hepatocellular Carcinoma (Only hepatocellular carcinoma-specific ICD-10 code-C22.0 -included), n = 158, N (%) | No Hepatocellular Carcinoma N (%)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Hepatocellular Carcinoma (Only hepatocellular carcinoma-specific ICD-10 code-C22.0 -included), n = 158, N (%) | No Hepatocellular Carcinoma N (%)"
+   }
+  },
+  {
+   "id": "39333949-case-sex",
+   "kind": "categorical-distribution",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Sex of liver cancer cases",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "categories": [
+    "Female",
+    "Male"
+   ],
+   "groups": [
+    {
+     "group": "Liver cancer cases",
+     "denominator": 496,
+     "counts": [
+      {
+       "category": "Female",
+       "n": 124,
+       "percent": 25.0
+      },
+      {
+       "category": "Male",
+       "n": 372,
+       "percent": 75.0
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 1",
+    "text": "Females 124 (25.0%) 1791 (53.0%) Males 372 (75.0%) 1587 (47.0%)",
+    "tableHeader": "Liver Cancer (All ICD-10 codes for hepatobiliary cancer diagnoses included), n = 496, N (%) | No Liver Cancer N (%)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Liver Cancer (All ICD-10 codes for hepatobiliary cancer diagnoses included), n = 496, N (%) | No Liver Cancer N (%)"
+   }
+  },
+  {
+   "id": "39333949-hcc-sex",
+   "kind": "categorical-distribution",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Sex of hepatocellular carcinoma cases",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "categories": [
+    "Female",
+    "Male"
+   ],
+   "groups": [
+    {
+     "group": "Hepatocellular carcinoma cases",
+     "denominator": 158,
+     "counts": [
+      {
+       "category": "Female",
+       "n": 38,
+       "percent": 24.1
+      },
+      {
+       "category": "Male",
+       "n": 120,
+       "percent": 75.9
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 1",
+    "text": "Females 38 (24.1%) 1877 (50.5%) Males 120 (75.9%) 1839 (49.5%)",
+    "tableHeader": "Hepatocellular Carcinoma (Only hepatocellular carcinoma-specific ICD-10 code-C22.0 -included), n = 158, N (%) | No Hepatocellular Carcinoma N (%)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Hepatocellular Carcinoma (Only hepatocellular carcinoma-specific ICD-10 code-C22.0 -included), n = 158, N (%) | No Hepatocellular Carcinoma N (%)"
+   }
+  },
+  {
+   "id": "39333949-dx-timing",
+   "kind": "event-count",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Hepatitis C diagnosed after hepatocellular carcinoma",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "diagnosis",
+   "groups": [
+    {
+     "group": "Hepatocellular carcinoma with hepatitis C diagnosed later, within three months",
+     "events": 39
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Results",
+    "text": "for 39 cases, HCV diagnosis followed HCC diagnosis. However, in all 39 cases, the HCV diagnosis was made within three months of the HCC diagnosis."
+   }
+  },
+  {
+   "id": "39333949-excluded-unscreened",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Liver cancer cases left out because there was no hepatitis C screening",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Case selection, 2015 to 2019",
+   "groups": [
+    {
+     "group": "All registry liver cancer cases",
+     "percent": 34
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Discussion, Limitations",
+    "text": "Cases were included in the study only if they had been screened for HCV, this meant excluding around 34% of all liver cancer cases in the years between 2015–2019."
+   }
+  },
+  {
+   "id": "39333949-or-liver",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Liver cancer, any C22 code",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 20.1,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 15.97,
+    "upper": 25.37
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Abstract, Results",
+    "text": "The odds for HCV-infected individuals developing liver cancer was 20.1 (95% confidence interval [CI] 15.97-25.37)"
+   },
+   "sourceConflict": {
+    "text": "Hepatitis C positive | 445 | 20.01 (15.97 -25.37)",
+    "location": "Table 2",
+    "note": "Table 2 and the Results print 20.01. The Table 1 counts give about 20.1. The Results also print a lower bound of 15.95."
+   },
+   "missingData": "People with a positive antibody test and no viraemia test were left out."
+  },
+  {
+   "id": "39333949-or-hcc",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Hepatocellular carcinoma, C22.0 code",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 16.84,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 12.01,
+    "upper": 23.83
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 2",
+    "text": "Hepatitis C positive | 445 | 20.01 (15.97 -25.37) | 445 | 16.84 (12.01-23.83)",
+    "tableHeader": "General liver cancer analysis bivariate regression model (All ICD-10 codes for hepatobiliary cancer diagnoses included): AICb 2303 | Hepatocellular sub-analysis bivariate regression model (Only hepatocellular carcinoma-specific ICD-10 code-C22.0 -included): AIC 1066"
+   },
+   "missingData": "Other liver cancer codes were counted as controls, and people with no viraemia test were left out."
+  },
+  {
+   "id": "39333949-or-sens-positive",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Liver cancer, untested antibody-positive people counted as infected",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 19.38,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 15.57,
+    "upper": 24.19
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 2, sensitivity analyses",
+    "text": "Hepatitis C positive | 515 | 19.38 (15.57-24.19) | 445 | 17.51 (13.98-21.99)",
+    "tableHeader": "Bivariate logistic Regression- All hepatitis C screened individuals with positive test results without a viremia test considered hepatitis C positive (AIC 2400) | Bivariate logistic Regression- All hepatitis C screened individuals with positive test results without a viremia test considered hepatitis C positive (AIC 2502)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "anti-HCV positive individuals without viremia testing (n = 70) were considered as either HCV positive or negative."
+   }
+  },
+  {
+   "id": "39333949-or-sens-negative",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Liver cancer, untested antibody-positive people counted as not infected",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 17.51,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 13.98,
+    "upper": 21.99
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 2, sensitivity analyses",
+    "text": "Hepatitis C positive | 515 | 19.38 (15.57-24.19) | 445 | 17.51 (13.98-21.99)",
+    "tableHeader": "Bivariate logistic Regression- All hepatitis C screened individuals with positive test results without a viremia test considered hepatitis C positive (AIC 2400) | Bivariate logistic Regression- All hepatitis C screened individuals with positive test results without a viremia test considered hepatitis C positive (AIC 2502)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "anti-HCV positive individuals without viremia testing (n = 70) were considered as either HCV positive or negative."
+   },
+   "sourceConflict": {
+    "text": "in the model that considered these cases as negative, the odds ratio was 17.51 (95% CI 13.98–21.99)",
+    "location": "Results",
+    "note": "Results give the second column as counting these people negative. The table heads both columns as positive."
+   }
+  },
+  {
+   "id": "39333949-or-liver-18-35",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019, age 18 to 35",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Liver cancer, any C22 code, age 18 to 35",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 10.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 85.84
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 3",
+    "text": "Hepatitis C positive | 10.69 (0.52-85.84) | 19.94(10.25-40.52) | 27.84(18.54-42.53) | 20.44 (12.64-34.36) | 14.84 (11.39-29.43) | 25.76 (15.09-44.45)",
+    "tableHeader": "18 - 35 ORa (95% CIb) | 36 -49 OR (95% CI) | 50 -61 OR (95% CI) | > 61 OR (95% CI) | Male OR (95% CI) | Female OR (95% CI)"
+   },
+   "subgroup": {
+    "definition": "age 18 to 35",
+    "basis": "measured-characteristic"
+   },
+   "sourceConflict": {
+    "text": "All observed ORs in the age and sex-stratified analyses were statistically significant for both analyses.",
+    "location": "Results",
+    "note": "This interval includes 1. The group had 4 liver cancer cases."
+   }
+  },
+  {
+   "id": "39333949-or-liver-36-49",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019, age 36 to 49",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Liver cancer, any C22 code, age 36 to 49",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 19.94,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 10.25,
+    "upper": 40.52
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 3",
+    "text": "Hepatitis C positive | 10.69 (0.52-85.84) | 19.94(10.25-40.52) | 27.84(18.54-42.53) | 20.44 (12.64-34.36) | 14.84 (11.39-29.43) | 25.76 (15.09-44.45)",
+    "tableHeader": "18 - 35 ORa (95% CIb) | 36 -49 OR (95% CI) | 50 -61 OR (95% CI) | > 61 OR (95% CI) | Male OR (95% CI) | Female OR (95% CI)"
+   },
+   "subgroup": {
+    "definition": "age 36 to 49",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "39333949-or-liver-50-61",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019, age 50 to 61",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Liver cancer, any C22 code, age 50 to 61",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 27.84,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 18.54,
+    "upper": 42.53
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 3",
+    "text": "Hepatitis C positive | 10.69 (0.52-85.84) | 19.94(10.25-40.52) | 27.84(18.54-42.53) | 20.44 (12.64-34.36) | 14.84 (11.39-29.43) | 25.76 (15.09-44.45)",
+    "tableHeader": "18 - 35 ORa (95% CIb) | 36 -49 OR (95% CI) | 50 -61 OR (95% CI) | > 61 OR (95% CI) | Male OR (95% CI) | Female OR (95% CI)"
+   },
+   "subgroup": {
+    "definition": "age 50 to 61",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "39333949-or-liver-61plus",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019, over 61",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Liver cancer, any C22 code, over 61",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 20.44,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 12.64,
+    "upper": 34.36
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 3",
+    "text": "Hepatitis C positive | 10.69 (0.52-85.84) | 19.94(10.25-40.52) | 27.84(18.54-42.53) | 20.44 (12.64-34.36) | 14.84 (11.39-29.43) | 25.76 (15.09-44.45)",
+    "tableHeader": "18 - 35 ORa (95% CIb) | 36 -49 OR (95% CI) | 50 -61 OR (95% CI) | > 61 OR (95% CI) | Male OR (95% CI) | Female OR (95% CI)"
+   },
+   "subgroup": {
+    "definition": "over 61",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "39333949-or-liver-male",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019, men",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Liver cancer, any C22 code, men",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 14.84,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 11.39,
+    "upper": 29.43
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 3",
+    "text": "Hepatitis C positive | 10.69 (0.52-85.84) | 19.94(10.25-40.52) | 27.84(18.54-42.53) | 20.44 (12.64-34.36) | 14.84 (11.39-29.43) | 25.76 (15.09-44.45)",
+    "tableHeader": "18 - 35 ORa (95% CIb) | 36 -49 OR (95% CI) | 50 -61 OR (95% CI) | > 61 OR (95% CI) | Male OR (95% CI) | Female OR (95% CI)"
+   },
+   "subgroup": {
+    "definition": "men",
+    "basis": "measured-characteristic"
+   },
+   "sourceConflict": {
+    "text": "in men with a history of chronic HCV, 92.3% of liver cancer cases can be attributed to HCV",
+    "location": "Results",
+    "note": "A share of 92.3% matches an odds ratio near 13, not 14.84. The estimate also sits close to the lower bound of its interval."
+   }
+  },
+  {
+   "id": "39333949-or-liver-female",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019, women",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Liver cancer, any C22 code, women",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 25.76,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 15.09,
+    "upper": 44.45
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 3",
+    "text": "Hepatitis C positive | 10.69 (0.52-85.84) | 19.94(10.25-40.52) | 27.84(18.54-42.53) | 20.44 (12.64-34.36) | 14.84 (11.39-29.43) | 25.76 (15.09-44.45)",
+    "tableHeader": "18 - 35 ORa (95% CIb) | 36 -49 OR (95% CI) | 50 -61 OR (95% CI) | > 61 OR (95% CI) | Male OR (95% CI) | Female OR (95% CI)"
+   },
+   "subgroup": {
+    "definition": "women",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "39333949-or-hcc-18-35",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019, age 18 to 35",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Hepatocellular carcinoma, C22.0 code, age 18 to 35",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 32.11,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.25,
+    "upper": 823.3
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 3",
+    "text": "Hepatitis C positive | 32.11 (1.25-823.3) | 12.84 (4.6-38.52) | 12.33 (7.22-21.95) | 13.43(7.88-23.02) | 12.26 (8.43-29.3) | 24.35(11.78-49.18)",
+    "tableHeader": "18 - 35 ORa (95% CIb) | 36 -49 OR (95% CI) | 50 -61 OR (95% CI) | > 61 OR (95% CI) | Male OR (95% CI) | Female OR (95% CI)"
+   },
+   "subgroup": {
+    "definition": "age 18 to 35",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "39333949-or-hcc-36-49",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019, age 36 to 49",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Hepatocellular carcinoma, C22.0 code, age 36 to 49",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 12.84,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 4.6,
+    "upper": 38.52
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 3",
+    "text": "Hepatitis C positive | 32.11 (1.25-823.3) | 12.84 (4.6-38.52) | 12.33 (7.22-21.95) | 13.43(7.88-23.02) | 12.26 (8.43-29.3) | 24.35(11.78-49.18)",
+    "tableHeader": "18 - 35 ORa (95% CIb) | 36 -49 OR (95% CI) | 50 -61 OR (95% CI) | > 61 OR (95% CI) | Male OR (95% CI) | Female OR (95% CI)"
+   },
+   "subgroup": {
+    "definition": "age 36 to 49",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "39333949-or-hcc-50-61",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019, age 50 to 61",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Hepatocellular carcinoma, C22.0 code, age 50 to 61",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 12.33,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 7.22,
+    "upper": 21.95
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 3",
+    "text": "Hepatitis C positive | 32.11 (1.25-823.3) | 12.84 (4.6-38.52) | 12.33 (7.22-21.95) | 13.43(7.88-23.02) | 12.26 (8.43-29.3) | 24.35(11.78-49.18)",
+    "tableHeader": "18 - 35 ORa (95% CIb) | 36 -49 OR (95% CI) | 50 -61 OR (95% CI) | > 61 OR (95% CI) | Male OR (95% CI) | Female OR (95% CI)"
+   },
+   "subgroup": {
+    "definition": "age 50 to 61",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "39333949-or-hcc-61plus",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019, over 61",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Hepatocellular carcinoma, C22.0 code, over 61",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 13.43,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 7.88,
+    "upper": 23.02
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 3",
+    "text": "Hepatitis C positive | 32.11 (1.25-823.3) | 12.84 (4.6-38.52) | 12.33 (7.22-21.95) | 13.43(7.88-23.02) | 12.26 (8.43-29.3) | 24.35(11.78-49.18)",
+    "tableHeader": "18 - 35 ORa (95% CIb) | 36 -49 OR (95% CI) | 50 -61 OR (95% CI) | > 61 OR (95% CI) | Male OR (95% CI) | Female OR (95% CI)"
+   },
+   "subgroup": {
+    "definition": "over 61",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "39333949-or-hcc-male",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019, men",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Hepatocellular carcinoma, C22.0 code, men",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 12.26,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 8.43,
+    "upper": 29.3
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 3",
+    "text": "Hepatitis C positive | 32.11 (1.25-823.3) | 12.84 (4.6-38.52) | 12.33 (7.22-21.95) | 13.43(7.88-23.02) | 12.26 (8.43-29.3) | 24.35(11.78-49.18)",
+    "tableHeader": "18 - 35 ORa (95% CIb) | 36 -49 OR (95% CI) | 50 -61 OR (95% CI) | > 61 OR (95% CI) | Male OR (95% CI) | Female OR (95% CI)"
+   },
+   "subgroup": {
+    "definition": "men",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "39333949-or-hcc-female",
+   "kind": "relative-effect",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019, women",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Hepatocellular carcinoma, C22.0 code, women",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "odds-ratio",
+   "estimate": 24.35,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 11.78,
+    "upper": 49.18
+   },
+   "group": "Chronic hepatitis C",
+   "referenceGroup": "No chronic hepatitis C",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "logistic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 3",
+    "text": "Hepatitis C positive | 32.11 (1.25-823.3) | 12.84 (4.6-38.52) | 12.33 (7.22-21.95) | 13.43(7.88-23.02) | 12.26 (8.43-29.3) | 24.35(11.78-49.18)",
+    "tableHeader": "18 - 35 ORa (95% CIb) | 36 -49 OR (95% CI) | 50 -61 OR (95% CI) | > 61 OR (95% CI) | Male OR (95% CI) | Female OR (95% CI)"
+   },
+   "subgroup": {
+    "definition": "women",
+    "basis": "measured-characteristic"
+   }
+  },
+  {
+   "id": "39333949-int-age-liver",
+   "kind": "interaction-test",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Liver cancer, any C22 code",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "contrast": "Chronic hepatitis C versus none",
+   "modifier": "Age",
+   "strata": [
+    "18 to 35",
+    "36 to 49",
+    "50 to 61",
+    "Over 61"
+   ],
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Hepatitis C",
+     "Age",
+     "Hepatitis C by age"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.859,
+    "relation": "equal",
+    "test": "Multiplicative interaction term in logistic regression"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 4",
+    "text": "Hepatitis C*Age | 1.03 (0.859) | 1.00 (0.988)",
+    "tableHeader": "Liver cancer analysis bivariate regression model (All ICD-10 codes for hepatobiliary cancer diagnoses included): | Hepatocellular sub-analysis bivariate regression model (Only hepatocellular carcinoma-specific ICD-10 code-C22.0- included):"
+   }
+  },
+  {
+   "id": "39333949-int-age-hcc",
+   "kind": "interaction-test",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Hepatocellular carcinoma, C22.0 code",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "contrast": "Chronic hepatitis C versus none",
+   "modifier": "Age",
+   "strata": [
+    "18 to 35",
+    "36 to 49",
+    "50 to 61",
+    "Over 61"
+   ],
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Hepatitis C",
+     "Age",
+     "Hepatitis C by age"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.988,
+    "relation": "equal",
+    "test": "Multiplicative interaction term in logistic regression"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 4",
+    "text": "Hepatitis C*Age | 1.03 (0.859) | 1.00 (0.988)",
+    "tableHeader": "Liver cancer analysis bivariate regression model (All ICD-10 codes for hepatobiliary cancer diagnoses included): | Hepatocellular sub-analysis bivariate regression model (Only hepatocellular carcinoma-specific ICD-10 code-C22.0- included):"
+   }
+  },
+  {
+   "id": "39333949-int-sex-liver",
+   "kind": "interaction-test",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Liver cancer, any C22 code",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "contrast": "Chronic hepatitis C versus none",
+   "modifier": "Sex",
+   "strata": [
+    "Female",
+    "Male"
+   ],
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Hepatitis C",
+     "Sex",
+     "Hepatitis C by sex"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.0721,
+    "relation": "equal",
+    "test": "Multiplicative interaction term in logistic regression"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 4",
+    "text": "Hepatitis C* Sex | 0.58 (0.0721) | 0.52 (0.1189)",
+    "tableHeader": "Liver cancer analysis bivariate regression model (All ICD-10 codes for hepatobiliary cancer diagnoses included): | Hepatocellular sub-analysis bivariate regression model (Only hepatocellular carcinoma-specific ICD-10 code-C22.0- included):"
+   }
+  },
+  {
+   "id": "39333949-int-sex-hcc",
+   "kind": "interaction-test",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Hepatocellular carcinoma, C22.0 code",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "contrast": "Chronic hepatitis C versus none",
+   "modifier": "Sex",
+   "strata": [
+    "Female",
+    "Male"
+   ],
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Hepatitis C",
+     "Sex",
+     "Hepatitis C by sex"
+    ]
+   },
+   "hypothesisTest": {
+    "pValue": 0.1189,
+    "relation": "equal",
+    "test": "Multiplicative interaction term in logistic regression"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 4",
+    "text": "Hepatitis C* Sex | 0.58 (0.0721) | 0.52 (0.1189)",
+    "tableHeader": "Liver cancer analysis bivariate regression model (All ICD-10 codes for hepatobiliary cancer diagnoses included): | Hepatocellular sub-analysis bivariate regression model (Only hepatocellular carcinoma-specific ICD-10 code-C22.0- included):"
+   }
+  },
+  {
+   "id": "39333949-ape-liver-age",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Share of liver cancer attributed to hepatitis C in people with chronic hepatitis C, by age",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Calculated from unadjusted odds ratios",
+   "groups": [
+    {
+     "group": "18 to 35",
+     "percent": 90.6
+    },
+    {
+     "group": "36 to 49",
+     "percent": 95.13
+    },
+    {
+     "group": "50 to 61",
+     "percent": 96.4
+    },
+    {
+     "group": "Over 61",
+     "percent": 95.1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 5",
+    "text": "Hepatitis C positive | 90.6% (2.8%) | 95.13% (11.9%) | 96.4% (23.5%) | 95.1% (10.1%) | 92.3% (18.1%) | 96.1% (2.8%)",
+    "tableHeader": "18-35APea (APtb) | 36-49APe (APt) | 50-61APe (APt) | > 61APe (APt) | MalesAPe (APt) | FemalesAPe (APt) | Overall APe (APt)"
+   }
+  },
+  {
+   "id": "39333949-ape-liver-sex",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Share of liver cancer attributed to hepatitis C in people with chronic hepatitis C, by sex",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Calculated from unadjusted odds ratios",
+   "groups": [
+    {
+     "group": "Men",
+     "percent": 92.3
+    },
+    {
+     "group": "Women",
+     "percent": 96.1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 5",
+    "text": "Hepatitis C positive | 90.6% (2.8%) | 95.13% (11.9%) | 96.4% (23.5%) | 95.1% (10.1%) | 92.3% (18.1%) | 96.1% (2.8%)",
+    "tableHeader": "18-35APea (APtb) | 36-49APe (APt) | 50-61APe (APt) | > 61APe (APt) | MalesAPe (APt) | FemalesAPe (APt) | Overall APe (APt)"
+   },
+   "sourceConflict": {
+    "text": "Hepatitis C positive | 10.69 (0.52-85.84) | 19.94(10.25-40.52) | 27.84(18.54-42.53) | 20.44 (12.64-34.36) | 14.84 (11.39-29.43) | 25.76 (15.09-44.45)",
+    "location": "Table 3",
+    "note": "The stated formula applied to the odds ratio for men, 14.84, gives about 93%, not 92.3%."
+   }
+  },
+  {
+   "id": "39333949-apt-liver-age",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Share of liver cancer attributed to hepatitis C in the whole stratum, by age",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Calculated from unadjusted odds ratios",
+   "groups": [
+    {
+     "group": "18 to 35",
+     "percent": 2.8
+    },
+    {
+     "group": "36 to 49",
+     "percent": 11.9
+    },
+    {
+     "group": "50 to 61",
+     "percent": 23.5
+    },
+    {
+     "group": "Over 61",
+     "percent": 10.1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 5",
+    "text": "Hepatitis C positive | 90.6% (2.8%) | 95.13% (11.9%) | 96.4% (23.5%) | 95.1% (10.1%) | 92.3% (18.1%) | 96.1% (2.8%)",
+    "tableHeader": "18-35APea (APtb) | 36-49APe (APt) | 50-61APe (APt) | > 61APe (APt) | MalesAPe (APt) | FemalesAPe (APt) | Overall APe (APt)"
+   }
+  },
+  {
+   "id": "39333949-apt-liver-sex",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Share of liver cancer attributed to hepatitis C in the whole stratum, by sex",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Calculated from unadjusted odds ratios",
+   "groups": [
+    {
+     "group": "Men",
+     "percent": 18.1
+    },
+    {
+     "group": "Women",
+     "percent": 2.8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 5",
+    "text": "Hepatitis C positive | 90.6% (2.8%) | 95.13% (11.9%) | 96.4% (23.5%) | 95.1% (10.1%) | 92.3% (18.1%) | 96.1% (2.8%)",
+    "tableHeader": "18-35APea (APtb) | 36-49APe (APt) | 50-61APe (APt) | > 61APe (APt) | MalesAPe (APt) | FemalesAPe (APt) | Overall APe (APt)"
+   }
+  },
+  {
+   "id": "39333949-ape-hcc-age",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Share of hepatocellular carcinoma attributed to hepatitis C in people with chronic hepatitis C, by age",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Calculated from unadjusted odds ratios",
+   "groups": [
+    {
+     "group": "18 to 35",
+     "percent": 96.8
+    },
+    {
+     "group": "36 to 49",
+     "percent": 92.2
+    },
+    {
+     "group": "50 to 61",
+     "percent": 91.8
+    },
+    {
+     "group": "Over 61",
+     "percent": 92.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 5",
+    "text": "Hepatitis C positive | 96.8% (3.0%) | 92.2% (11.5%) | 91.8% (22.1%) | 92.5% (9.5%) | 91.9% (17.8%) | 92.5% (3.5%)",
+    "tableHeader": "18-35APea (APtb) | 36-49APe (APt) | 50-61APe (APt) | > 61APe (APt) | MalesAPe (APt) | FemalesAPe (APt) | Overall APe (APt)"
+   }
+  },
+  {
+   "id": "39333949-ape-hcc-sex",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Share of hepatocellular carcinoma attributed to hepatitis C in people with chronic hepatitis C, by sex",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Calculated from unadjusted odds ratios",
+   "groups": [
+    {
+     "group": "Men",
+     "percent": 91.9
+    },
+    {
+     "group": "Women",
+     "percent": 92.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 5",
+    "text": "Hepatitis C positive | 96.8% (3.0%) | 92.2% (11.5%) | 91.8% (22.1%) | 92.5% (9.5%) | 91.9% (17.8%) | 92.5% (3.5%)",
+    "tableHeader": "18-35APea (APtb) | 36-49APe (APt) | 50-61APe (APt) | > 61APe (APt) | MalesAPe (APt) | FemalesAPe (APt) | Overall APe (APt)"
+   },
+   "sourceConflict": {
+    "text": "Hepatitis C positive | 32.11 (1.25-823.3) | 12.84 (4.6-38.52) | 12.33 (7.22-21.95) | 13.43(7.88-23.02) | 12.26 (8.43-29.3) | 24.35(11.78-49.18)",
+    "location": "Table 3",
+    "note": "The stated formula applied to the odds ratio for women, 24.35, gives about 96%, not 92.5%."
+   }
+  },
+  {
+   "id": "39333949-apt-hcc-age",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Share of hepatocellular carcinoma attributed to hepatitis C in the whole stratum, by age",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Calculated from unadjusted odds ratios",
+   "groups": [
+    {
+     "group": "18 to 35",
+     "percent": 3.0
+    },
+    {
+     "group": "36 to 49",
+     "percent": 11.5
+    },
+    {
+     "group": "50 to 61",
+     "percent": 22.1
+    },
+    {
+     "group": "Over 61",
+     "percent": 9.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 5",
+    "text": "Hepatitis C positive | 96.8% (3.0%) | 92.2% (11.5%) | 91.8% (22.1%) | 92.5% (9.5%) | 91.9% (17.8%) | 92.5% (3.5%)",
+    "tableHeader": "18-35APea (APtb) | 36-49APe (APt) | 50-61APe (APt) | > 61APe (APt) | MalesAPe (APt) | FemalesAPe (APt) | Overall APe (APt)"
+   }
+  },
+  {
+   "id": "39333949-apt-hcc-sex",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Share of hepatocellular carcinoma attributed to hepatitis C in the whole stratum, by sex",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Calculated from unadjusted odds ratios",
+   "groups": [
+    {
+     "group": "Men",
+     "percent": 17.8
+    },
+    {
+     "group": "Women",
+     "percent": 3.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 5",
+    "text": "Hepatitis C positive | 96.8% (3.0%) | 92.2% (11.5%) | 91.8% (22.1%) | 92.5% (9.5%) | 91.9% (17.8%) | 92.5% (3.5%)",
+    "tableHeader": "18-35APea (APtb) | 36-49APe (APt) | 50-61APe (APt) | > 61APe (APt) | MalesAPe (APt) | FemalesAPe (APt) | Overall APe (APt)"
+   }
+  },
+  {
+   "id": "39333949-ape-liver-overall",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Share of liver cancer attributed to hepatitis C in people with it",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Calculated from unadjusted odds ratios",
+   "groups": [
+    {
+     "group": "Overall",
+     "percent": 95.0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 5, overall column",
+    "text": "95.0% (11.4%)",
+    "tableHeader": "Overall APe (APt)"
+   }
+  },
+  {
+   "id": "39333949-apt-liver-overall",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Share of liver cancer attributed to hepatitis C in the study population",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Calculated from unadjusted odds ratios",
+   "groups": [
+    {
+     "group": "Overall",
+     "percent": 11.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 5, overall column",
+    "text": "95.0% (11.4%)",
+    "tableHeader": "Overall APe (APt)"
+   },
+   "sourceConflict": {
+    "text": "The Ape for the overall study population was 95.0% and the Apt was 11.3%.",
+    "location": "Results",
+    "note": "The text prints 11.3% and Table 5 prints 11.4%."
+   }
+  },
+  {
+   "id": "39333949-ape-hcc-overall",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Share of hepatocellular carcinoma attributed to hepatitis C in people with it",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Calculated from unadjusted odds ratios",
+   "groups": [
+    {
+     "group": "Overall",
+     "percent": 94.1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 5, overall column",
+    "text": "94.1% (11.3%)",
+    "tableHeader": "Overall APe (APt)"
+   }
+  },
+  {
+   "id": "39333949-apt-hcc-overall",
+   "kind": "reported-percentage",
+   "population": "Adults screened for hepatitis C antibody, with viraemia testing if positive, drawn from Georgia's national screening database and cancer registry, 2015 to 2019",
+   "cohort": "p361-ge-hcv-liver",
+   "endpoint": "Share of hepatocellular carcinoma attributed to hepatitis C in the study population",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Calculated from unadjusted odds ratios",
+   "groups": [
+    {
+     "group": "Overall",
+     "percent": 11.3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429595/",
+    "location": "Table 5, overall column",
+    "text": "94.1% (11.3%)",
+    "tableHeader": "Overall APe (APt)"
+   }
+  }
+ ]
+}

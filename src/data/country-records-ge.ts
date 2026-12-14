@@ -166,7 +166,13 @@ const papers: PaperInput[] = [
       "Much of the liver cancer in infected people was attributable to hepatitis C, but in the general population hepatitis C alone did not explain the burden.",
     ],
     whatItMeans: "Hepatitis C is a major driver of liver cancer in Georgia, and the authors call for closer liver cancer monitoring of people with hepatitis C.",
-    caveats: ["Case-control design with programme data; other causes such as hepatitis B and alcohol were not the focus."],
+    caveats: [
+      "Cases and controls were not matched, and the main odds ratios are not adjusted for other causes such as hepatitis B or alcohol.",
+      "About 34% of all registry liver cancer cases were left out because the person had not been screened for hepatitis C.",
+      "Table 2 and the Results print the main odds ratio as 20.01. The abstract prints 20.1, which the counts in Table 1 support.",
+      "The authors say risk was higher in women and older people, but their tests for interaction by age and sex found no significant difference.",
+      "Some figures disagree. The formula for the attributable share does not reproduce the printed values for men with liver cancer or women with hepatocellular carcinoma.",
+    ],
     institutions: ["ncdc-georgia", "georgia-population-cancer-registry"], cancers: ["hcc"],
     links: [doi("10.1186/s12879-024-09916-7", "BMC Infect Dis 2024"), pubmed("39333949")] }),
 

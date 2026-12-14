@@ -109,15 +109,15 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-suarez-ramos-hurricanes-covid-colorectal-incidence-pr-cancer-2025", name: "Hurricanes Irma and María, COVID-19 and colorectal cancer diagnoses in Puerto Rico",
     journal: "Cancer", year: 2025, doi: "10.1002/cncr.35793", pmid: "40223414", authors: "Suárez-Ramos T, Verganza S, Pagán-Santana Y, et al.", paperType: "observational",
-    tldr: "Registry data for 2012 to 2021 show colorectal cancer diagnoses in Puerto Rico fell 17.5% in the month the 2017 hurricanes struck and 24.2% after the COVID-19 lockdown, with early-stage diagnoses still below expected numbers at the end of the study.",
+    tldr: "A model of registry data for 2012 to 2021 estimates that colorectal cancer diagnoses in Puerto Rico dropped 17.5% when the 2017 hurricanes struck and 24.2% at the COVID-19 lockdown, relative to expected numbers. By December 2021 the estimate for early-stage diagnoses was still below the expected number, though not clearly so.",
     summary: "Published as \"Evaluating the impact of hurricanes and the COVID-19 pandemic on colorectal cancer incidence in Puerto Rico: An interrupted time-series analysis\". Colorectal cancer cases from 2012 to 2021 in the Puerto Rico Central Cancer Registry were analysed across three periods: before the hurricanes, after the hurricanes, and after the COVID-19 lockdown restrictions.",
     findings: [
-      "An immediate fall of 8.3 cases a month (17.5%) in the month the hurricanes struck.",
-      "A second fall of 39.4 cases (24.2%) after the COVID-19 lockdown restrictions.",
-      "By the end of the study early-stage cases and cases in people aged 50 to 75 had not reached expected numbers, while late-stage cases and cases in people under 50 or over 75 exceeded them.",
+      "A modelled immediate fall of 28.3 cases a month (17.5% of the expected number) when the hurricanes struck. The registry counted 82 cases in September 2017.",
+      "A second modelled fall of 39.4 cases (24.2%) at the COVID-19 lockdown. The registry counted 50 cases in April 2020.",
+      "In December 2021 the estimates for early-stage cases and ages 50 to 75 were below the expected numbers, and those for late-stage cases, people under 50 and people 76 or older were above them. The authors found no clear evidence that any of these differed from expected.",
     ],
     whatItMeans: "When screening services were interrupted, fewer colorectal cancers were found early; the authors expect the effect to show in later years and call for continued monitoring.",
-    caveats: ["The authors infer reduced screening access; the study does not measure screening directly."],
+    caveats: ["The authors infer reduced screening access; the study does not measure screening directly.", "The abstract prints a fall of 8.3 cases for the hurricanes; the table and the results text print 28.3.", "The text calls all the falls by stage and age significant, but the table's intervals for late-stage cases and people under 50 include no change.", "Stage was unknown for 1,985 of 18,089 patients, who are left out of the stage analysis."],
     institutions: ["puerto-rico-central-cancer-registry", "upr-comprehensive-cancer-center"], cancers: ["colorectal"],
     links: [doi("10.1002/cncr.35793", "Cancer 2025"), pubmed("40223414")] }),
 

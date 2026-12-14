@@ -35,11 +35,11 @@ const papers: PaperInput[] = [
     findings: [
       "4,498 new cancers among Kabul residents in 2018 to 2020, a male-to-female ratio of 0.82 to 1.",
       "Age-standardised incidence was 44.3 per 100,000 person-years in men and 60.9 in women.",
-      "In men the top sites were stomach (9.1), oesophagus (5.5), colorectum (3.7), lymphoma (2.4) and liver (2.1); in women breast (14.9), oesophagus (6.7), stomach (4.2), colorectum (3.8) and gallbladder (1.8).",
+      "In men the top sites were stomach (9.1), oesophagus (5.5), colorectum (3.5), lymphoma (2.4) and liver (2.1); in women breast (14.9), oesophagus (6.7), stomach (4.2), colorectum (3.8) and gallbladder (1.8).",
       "Children aged 0 to 14 had 6.8% of cancers; leukaemia was 43.5% of childhood cancers.",
     ],
     whatItMeans: "The first population-based cancer figures for any part of Afghanistan. The rates are far below IARC's modelled national estimate for 2024 (119.0 per 100,000), and the authors call for the registry to be strengthened to improve data quality.",
-    caveats: ["Kabul residents only.", "The authors say data quality needs to improve."],
+    caveats: ["Kabul residents only.", "The authors say data quality needs to improve.", "The abstract gives a colorectal rate of 3.7 for men; the results text and supplement give 3.5.", "No death records were used, about one in five cases was confirmed without a microscope, and registration stopped from August 2021 to October 2022."],
     institutions: ["kabul-cancer-registry"], cancers: ["breast-cancer", "gastric", "esophageal"],
     links: [doi("10.1002/cam4.70844", "Cancer Med 2025"), pubmed("40249646")] }),
 

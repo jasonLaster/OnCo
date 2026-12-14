@@ -16,7 +16,7 @@ const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.n
 
 const papers: PaperInput[] = [
   p({ id: "paper-darre-cancers-togo-2009-2016-apjcp-2017", name: "Descriptive epidemiology of cancers in Togo from 2009 to 2016",
-    journal: "Asian Pacific Journal of Cancer Prevention", year: 2017, doi: "10.22034/apjcp.2017.18.12.3407", pmid: "29286611", authors: "Darre T, Kpatcha TM, Bagny A, et al.", paperType: "observational", participants: 1738,
+    journal: "Asian Pacific Journal of Cancer Prevention", year: 2017, doi: "10.22034/apjcp.2017.18.12.3407", pmid: "29286611", authors: "Darre T, Kpatcha TM, Bagny A, et al.", paperType: "observational",
     tldr: "The register of the pathology laboratory in Lomé held 1,738 confirmed cancers from 2009 to 2016. Prostate, breast, stomach and cervical cancer were the commonest, and Burkitt lymphoma led among children.",
     summary: "A retrospective, descriptive study over eight years of all histologically confirmed cancers in the register of the anatomical pathology laboratory that the authors describe as Togo's only one, reporting frequency, site, histological type, age and sex.",
     findings: ["1,738 cancers were found, in patients aged from 4 months to 109 years; the male to female ratio was 1.3.", "Overall the most frequent sites were prostate (10.3%), breast (9.9%), stomach (8.4%) and cervix (7.2%).", "In women breast cancer was 21.2% and cervical cancer 16.3%; in men prostate cancer was 18.5%, non-Hodgkin lymphoma 13.2% and stomach cancer 10.7%.", "In children Burkitt lymphoma was 41.8%, retinoblastoma 11.6% and nephroblastoma 9.6%."],

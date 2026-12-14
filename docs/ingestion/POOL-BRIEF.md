@@ -40,6 +40,8 @@ Compare signed differences with arm order and rates. Check model coding against 
 If direction is unclear, preserve the printed sign, flag the conflict and withhold the directional claim.
 Keep clinical stage distinct from postoperative staging. Never infer a joint subgroup by combining marginal
 rows or use an interaction p-value as the test for one row. See [cohort review](COHORT-DEPTH.md).
+Use `timeOrigin: "sequencing"` when survival starts at sequencing. For an explicitly age-zero risk window,
+use `timeOrigin: "birth"` with `timeScale: "attained-age"`. A reported upper age alone is insufficient.
 
 Before the first Modal batch, run both checks locally on the new JSON. Resolve failures before submitting.
 - `npx tsx scripts/reasoning/check-results.ts <file>` checks the schema and quoted numbers.

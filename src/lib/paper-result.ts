@@ -380,6 +380,9 @@ export const TIME_ORIGINS = [
   "start-of-treatment", "post-treatment",
   // Gallbladder polyp follow-up starts with the scan, before any cancer diagnosis.
   "index-ultrasound",
+  // Population risk starting at age zero and post-sequencing survival use distinct clocks.
+  // An age cutoff alone does not identify the lower bound of a conditional risk.
+  "birth", "sequencing",
 ] as const;
 
 const clinical = {

@@ -160,7 +160,11 @@ span, and every number in it must appear in that span or its context. In order:
 3. Grade 3 or higher events and discontinuations, per arm.
 4. Subgroups, and an interaction test where the paper gives one. Where it only says the effect was consistent,
    record that as an effect-modification claim and say it has no test.
-5. The clock: `timeOrigin` on every timed result. If the paper does not say, write `not-stated`. Never guess.
+5. Record `timeOrigin` on every timed result. Use `sequencing` only if the analysis starts at sequencing.
+   A sample collection date or a diagnosis can precede it. For risk calculated over ages 0 through 74, use
+   `birth` with `timeScale: "attained-age"` and a 75-year landmark. This describes the age range in the estimate.
+   It does not imply 75 years of individual follow-up. An upper age alone cannot establish a start at birth.
+   Where the lower bound or starting event is unknown, use `not-stated`.
 6. Cohorts with their sample sizes, contained in the trial's wider cohort.
 7. Supersession: if a result replaces an earlier cut, say which one.
 

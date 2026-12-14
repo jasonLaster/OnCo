@@ -1130,6 +1130,18 @@ describe("shapes added by the lung full-text reviews", () => {
     expect(PaperResultSchema.safeParse({ ...risk, landmark: "time-not-stated" }).success).toBe(false);
   });
 
+  it("preserves the age-zero risk window and the sequencing date as distinct analysis origins", () => {
+    const risks = paperResults["40151163"].filter(r => r.kind === "landmark-rate");
+    expect(risks).toHaveLength(173);
+    for (const risk of risks) {
+      expect(risk).toMatchObject({ timeOrigin: "birth", timeScale: "attained-age",
+        landmark: { value: 75, unit: "years" }, estimand: "cumulative-incidence" });
+    }
+    const survival = paperResults["34667026"].filter(r => r.kind === "relative-effect" && r.measure === "hazard-ratio");
+    expect(survival).toHaveLength(3);
+    for (const result of survival) expect(result).toMatchObject({ timeOrigin: "sequencing" });
+  });
+
   it("holds a model's estimate per 1,000 people without converting it to a percentage", () => {
     const harms = {
       kind: "continuous-summary", endpoint: "Adverse event", population: "Synthetic adults", groupBasis: "single-group",

@@ -45,6 +45,8 @@ Label counts by arm or subgroup. Leave the fitted sample size unknown unless the
 Check eligibility criteria against baseline tables and the people included in each analysis.
 When those sources disagree, flag the conflict and keep pooled findings out of subgroup-specific claims.
 Keep a shared bound linked to the variables it covers. Never duplicate it as separate measured p-values.
+Record a log-rank test of survival curves as a separate comparison. Attaching it to a survival rate
+at a single time point changes what the graph says was tested. Keep observed and net survival distinct.
 Check the observation window for each outcome, including activities that continue beyond the primary endpoint.
 Compare signed differences with arm order and rates. Check model coding against reported subgroup estimates.
 If direction is unclear, preserve the printed sign, flag the conflict and withhold the directional claim.

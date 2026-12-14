@@ -685,18 +685,36 @@
    "referenceGroup": "Breast conservation with radiotherapy",
    "estimate": 1.02,
    "measure": "hazard-ratio",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "diagnosis",
    "confidenceInterval": {
     "lower": 0.94,
     "upper": 1.11,
     "levelPercent": 95
    },
    "source": {
-    "section": "abstract",
-    "text": "There was no significant mortality difference compared with bilateral mastectomy (HR, 1.02 [95% CI, 0.94-1.11]; 10-year mortality, 18.8% [95% CI, 18.6%-19.0%])."
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5747359/",
+    "location": "Table 4, Surgical procedure, Bilateral mastectomy",
+    "text": "Bilateral mastectomy | 635 | 9907 | 1.02 (0.94-1.11)",
+    "tableHeader": "Variable | Deceased Patients | Total Patients | HR (95% CI)"
    },
    "context": {
-    "text": "Compared with breast-conserving surgery with radiation (10-year mortality, 16.8% [95% CI, 16.6%-17.1%]), unilateral mastectomy was associated with higher all-cause mortality (hazard ratio [HR], 1.35 [95% CI, 1.32-1.39]; 10-year mortality, 20.1% [95% CI, 19.9%-20.4%])."
+    "location": "Results",
+    "text": "Mortality analyses included 174 917 women; median follow-up time was 89.1 months (inter quartile range, 54.8–129.9 months)."
+   },
+   "endpointDefinition": "Days from diagnosis to death from any cause; alive women censored at last follow-up or 31 December 2010",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "stratifiedBy": [
+     "American Joint Committee on Cancer stage"
+    ]
+   },
+   "nAnalysed": 174917,
+   "followUp": {
+    "statistic": "median",
+    "value": 89.1,
+    "unit": "months"
    }
   }
  ],

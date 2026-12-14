@@ -2,7 +2,7 @@ import type { PaperInput } from "@/lib/schema";
 import type { Spike } from "./index";
 
 // PubMed XML and Crossref. The hereditary breast cancer guideline already belongs to the TNBC spike.
-function paper(p: Pick<PaperInput, "id" | "name" | "authors" | "journal" | "year" | "paperType" | "tldr" | "summary" | "whatItMeans"> & { pmid: string; doi: string }): PaperInput {
+function paper(p: Pick<PaperInput, "id" | "name" | "authors" | "journal" | "year" | "paperType" | "tldr" | "summary" | "whatItMeans"> & Partial<Pick<PaperInput, "caveats">> & { pmid: string; doi: string }): PaperInput {
   return {
     ...p, kind: "paper", cancers: ["breast-cancer"], asOf: "2026-12-11", tags: ["reasoning-pilot"],
     links: [{ label: p.journal, url: `https://doi.org/${p.doi}` }, { label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` }],
@@ -193,6 +193,7 @@ const papers = [
     tldr: "Removing both breasts showed no clear survival advantage over breast conservation with radiation.",
     summary: "The California registry included people with cancer on one side. Use of bilateral surgery varied by insurance and where people received care.",
     whatItMeans: "These differences make it hard to isolate the effect of surgery on mortality.",
+    caveats: ["In women aged 65 or older, survival was slightly better after conservation with radiation than after bilateral mastectomy. The supplement with the figures by age could not be read."],
   }),
   paper({
     id: "paper-z11102-local-2023", name: "Local Recurrence After Breast-Conserving Therapy in Patients With Multiple Ipsilateral Breast Cancer: Results From ACOSOG Z11102 (Alliance)",

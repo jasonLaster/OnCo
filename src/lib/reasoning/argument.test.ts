@@ -80,6 +80,50 @@ describe("surrogate closure", () => {
     expect(copy.surrogateClosure([{ ...first, options: [{ ...restricted, appliesTo: option.appliesTo }] }]))
       .toMatchObject([{ survivalClaims: [os.id] }]);
   });
+
+  // One survival claim is taken off an option that keeps another from the same corpus trial page. What is left
+  // closes the gap only when it shows the same evidence: the same comparison, for the same eligible people, from the
+  // same study. Removing a claim the option does not cite changes nothing, so a gap open in the corpus still counts.
+  const cites = (model: string, option: string) => {
+    const o = decisionModels.find(m => m.id === model)!.options.find(x => x.id === option)!;
+    return [...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim);
+  };
+  const gapsWithout = (model: string, option: string, removed: string) => {
+    const m = decisionModels.find(x => x.id === model)!;
+    const strip = <T extends { claim: string }>(args: T[]) => args.filter(a => a.claim !== removed);
+    const edited = { ...m, options: m.options.map(o => (o.id === option ? { ...o, argumentsFor: strip(o.argumentsFor), argumentsAgainst: strip(o.argumentsAgainst) } : o)) };
+    return g.surrogateClosure([edited]).filter(r => r.option === option).flatMap(r => r.survivalClaims.map(s => `${r.claim} needs ${s}`));
+  };
+
+  it.each([
+    // ELEVATE-TN: survival against chlorambucil-obinutuzumab does not answer whether adding obinutuzumab to acalabrutinib helped.
+    ["another comparison of the same trial", "cll-treatment-decision", "cll-acalabrutinib-obinutuzumab", "cll-elevate-tn-ao-vs-a", "p91-et-os-combo", "cll-elevate-tn-ao-os"],
+    // SPOTLIGHT and GLOW share one corpus page and differ in chemotherapy.
+    ["another trial and backbone on the same page", "gastric-gej-treatment-decision", "gge-zolbetuximab", "gge-spot-pfs", "gge-spot-os", "gge-glow-os"],
+    // HER2CLIMB survival in people with brain metastases, on an option for people with none.
+    ["the same trial in people the option does not cover", "metastatic-her2-decision", "mher2-tucatinib-clear", "mher2-climb-pfs", "mher2-climb-os", "mher2-active-os"],
+    // GOG-0218's null survival result beside ICON7's exploratory high-risk subgroup.
+    ["another trial on the same page", "ovarian-maintenance-decision", "ovarian-bevacizumab", "ovarian-bev-pfs", "ovarian-bev-os", "ovarian-bev-high-risk"],
+    // MIRASOL survival in the subgroup given bevacizumab before, on an option that also covers people who were not.
+    ["a subgroup that leaves eligible people out", "ovarian-recurrent-decision", "ovrec-mirvetuximab-soravtansine", "ovrec-mirasol-pfs", "ovrec-mirasol-os", "ovrec-mirasol-prior-bev-os"],
+    // Death from breast cancer in SEER beside death from any cause in the California registry: two studies that share some patients.
+    ["another study that shares some patients", "mastectomy-type-decision", "mst-cpm", "mst-opposite", "p298-ca-os-bilateral-vs-unilateral-claim", "mst-mortality"],
+  ])("stays open beside survival from %s", (_why, model, option, surrogate, removed, stays) => {
+    expect(cites(model, option)).toEqual(expect.arrayContaining([surrogate, stays]));
+    expect(gapsWithout(model, option, removed)).toContain(`${surrogate} needs ${removed}`);
+  });
+
+  it.each([
+    // KEYNOTE-355's regional survival analysis beside the trial's own.
+    ["the same trial, comparison and people", "metastatic-tnbc-sequencing-decision", "mtnbc-pembro-chemo", "mtnbc-keynote-pfs", "mtnbc-keynote-355-asia-os", "mtnbc-keynote-os"],
+    // The stable-metastasis result is still a line of the whole-trial survival claim.
+    ["the same result under another cited claim", "metastatic-her2-decision", "mher2-tucatinib-stable", "mher2-stable-cns", "mher2-stable-os", "mher2-climb-os"],
+    // Survival with active brain metastases is not owed to an option for people with none.
+    ["a claim about people the option does not cover", "metastatic-her2-decision", "mher2-tucatinib-clear", "mher2-climb-pfs", "mher2-active-os", "mher2-climb-os"],
+  ])("stays closed when what was removed is %s", (_why, model, option, surrogate, removed, stays) => {
+    expect(cites(model, option)).toEqual(expect.arrayContaining([surrogate, removed, stays]));
+    expect(gapsWithout(model, option, removed)).not.toContain(`${surrogate} needs ${removed}`);
+  });
 });
 
 it("distinguishes an unanswered survival comparison from a direct result and a single-arm estimate", () => {

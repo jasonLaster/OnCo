@@ -1493,10 +1493,28 @@ export type SurrogateClosureGap = {
  * Options argued for on an endpoint short of survival (progression, response, PSA, pCR) when the graph holds a
  * survival claim on the same cancer, the same treatments compared and overlapping people that the option cites neither
  * for nor against. A surrogate stands for survival; when survival was measured, the option shows it.
+ *
+ * An uncited survival claim is not a gap when the option already shows what it rests on, and only then:
+ *
+ *   - every result it cites is cited, itself or as a later cut, by a survival claim the option does cite; or
+ *   - for each group of eligible people it speaks for, the option cites a survival claim on the same comparison that
+ *     speaks for all of that group, drawn from the same studies.
+ *
+ * A survival claim on another comparison of the trial (ELEVATE-TN against chlorambucil beside the question of adding
+ * obinutuzumab to acalabrutinib), on other people (a brain-metastasis subgroup beside people without one) or from
+ * another study that shares a corpus page or some patients (ICON7 beside GOG-0218) shows something else, and the gap
+ * stays open.
  */
 export function surrogateClosure(g: ArgumentGraph, models: readonly DecisionModel[]): SurrogateClosureGap[] {
   const out: SurrogateClosureGap[] = [];
-  const survival = [...g.claims.values()].filter(c => c.kind === "effect" && c.outcome && HARD_ENDPOINTS.has(c.outcome.endpoint) && c.evidence.some(l => l.result));
+  const resultsOf = (c: Claim) => c.evidence.flatMap(l => l.result ? [l.result] : []);
+  const comparisonOf = (c: Claim) => `${keySet(c.intervention)}|${keySet(c.comparator)}`;
+  const survival = new Map<string, Claim[]>();
+  for (const c of g.claims.values()) {
+    if (c.kind !== "effect" || !c.outcome || !HARD_ENDPOINTS.has(c.outcome.endpoint) || !c.evidence.some(l => l.result)) continue;
+    const k = comparisonOf(c);
+    survival.set(k, [...(survival.get(k) ?? []), c]);
+  }
   const coveredResults = (ids: Iterable<string>) => {
     const seen = new Set<string>();
     const stack = [...ids];
@@ -1510,29 +1528,45 @@ export function surrogateClosure(g: ArgumentGraph, models: readonly DecisionMode
     }
     return seen;
   };
+  /**
+   * Whether two results come from one study: one paper, one cohort or a cohort inside the other, or one corpus trial
+   * under a shared root cohort. A trial page alone is not enough, since one page can hold two trials, and neither is a
+   * declared overlap, which says two studies share some patients and not that they are one study.
+   */
+  const sameStudy = (a: string, b: string) => {
+    if (a === b) return true;
+    const pa = g.results.get(a)?.pmid, pb = g.results.get(b)?.pmid;
+    if (pa && pa === pb) return true;
+    const ca = cohortOf(g, a), cb = cohortOf(g, b);
+    if (!ca || !cb) return false;
+    if (g.cohortChain(ca).includes(cb) || g.cohortChain(cb).includes(ca)) return true;
+    const tb = trialsOf(g, b);
+    if (!trialsOf(g, a).some(t => tb.includes(t))) return false;
+    const rb = g.rootCohorts(cb);
+    return g.rootCohorts(ca).some(r => rb.includes(r));
+  };
   for (const m of models) for (const o of m.options) {
     const cited = new Set([...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim));
-    const citedHard = coveredResults([...cited].flatMap(id => {
-      const c = g.claims.get(id);
-      return c?.outcome && HARD_ENDPOINTS.has(c.outcome.endpoint) ? c.evidence.flatMap(l => l.result ? [l.result] : []) : [];
-    }));
-    const citedHardTrials = new Set([...citedHard].flatMap(id => trialsOf(g, id)));
-    const rootOf = (id: string) => { const c = cohortOf(g, id); return c ? g.cohortChain(c).at(-1) : undefined; };
-    const citedHardRoots = new Set([...citedHard].map(rootOf).filter((r): r is string => Boolean(r)));
+    const citedHard = [...cited].map(id => g.claims.get(id)).filter((c): c is Claim => Boolean(c?.outcome && HARD_ENDPOINTS.has(c.outcome.endpoint)));
+    const shown = coveredResults(citedHard.flatMap(resultsOf));
+    const branches = optionSituations(o);
     for (const a of o.argumentsFor) {
       const c = g.claims.get(a.claim);
       if (!c || c.kind !== "effect" || !c.outcome || HARD_ENDPOINTS.has(c.outcome.endpoint) || !c.intervention.length) continue;
-      const ki = keySet(c.intervention), kc = keySet(c.comparator);
-      const os = survival.filter(s => {
-        if (cited.has(s.id)) return false;
-        const results = s.evidence.flatMap(l => l.result ? [l.result] : []);
-        if (results.length && results.every(id => citedHard.has(id))) return false;
-        const ts = results.flatMap(id => trialsOf(g, id));
-        if (ts.length && ts.every(t => citedHardTrials.has(t))) return false;
-        const rs = results.map(rootOf).filter((r): r is string => Boolean(r));
-        if (rs.length && rs.every(r => citedHardRoots.has(r))) return false;
-        return keySet(s.intervention) === ki && keySet(s.comparator) === kc
-          && cancerRelation(s.situation.cancer, c.situation.cancer, g.cancerParents) !== "differs" && speaksFor(g, s.situation, c.situation);
+      const comparison = comparisonOf(c);
+      const candidates = (survival.get(comparison) ?? []).filter(s => !cited.has(s.id)
+        && cancerRelation(s.situation.cancer, c.situation.cancer, g.cancerParents) !== "differs" && speaksFor(g, s.situation, c.situation));
+      if (!candidates.length) continue;
+      // The eligible people the surrogate argument is about, one group per branch of the option.
+      const settings = branches.flatMap(b => { const x = meetSituations(b, c.situation, g.cancerParents); return x ? [x] : []; });
+      const sameComparison = citedHard.filter(x => comparisonOf(x) === comparison).map(x => ({ situation: x.situation, results: [...coveredResults(resultsOf(x))] }));
+      const os = candidates.filter(s => {
+        const results = resultsOf(s);
+        if (results.every(r => shown.has(r))) return false;
+        const people = settings.flatMap(st => { const y = meetSituations(st, s.situation, g.cancerParents); return y ? [y] : []; });
+        const showsFor = (y: Situation) => sameComparison.some(x => within(y, x.situation, g.cancerParents)
+          && results.every(r => shown.has(r) || x.results.some(q => sameStudy(q, r))));
+        return !(people.length && people.every(showsFor));
       }).map(s => s.id);
       if (os.length) out.push({ model: m.id, option: o.id, claim: c.id, endpoint: c.outcome.endpoint, survivalClaims: os.sort() });
     }

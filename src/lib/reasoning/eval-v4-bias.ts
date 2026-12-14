@@ -418,35 +418,132 @@ export function runV4BiasProbes(ctx: BiasProbeContext): void {
       }
     }
     L.check(bad === 0, `${bad} surrogate-closure rows that are not an uncited survival claim on the same comparison`);
-    // Compliant options: a surrogate argument whose population-compatible survival claim the option already cites.
-    // Checking situation overlap matches surrogateClosure: removing a survival claim from a disjoint subgroup
-    // (for example medullary thyroid OS cited beside differentiated thyroid PFS, or squamous OS beside adenocarcinoma
-    // PFS) is not a missing survival gap for the eligible population.
-    const samePopulation = (o: DecisionOption, c: Claim, sc: Claim) => S.situationBranches(o.appliesTo).some(branch => {
+    // Every surrogate argument beside a survival claim on the same comparison that its option cites. `compliant` are
+    // the ones whose survival claim speaks for people the option and the surrogate argument both cover; `elsewhere`
+    // are the rest (medullary thyroid survival beside differentiated thyroid progression, a brain-metastasis subgroup
+    // beside an option for people with no brain metastasis), where the survival claim is about other people and its
+    // absence is not a gap for anyone eligible.
+    const isHard = (id: string) => { const x = g.claims.get(id); return Boolean(x?.outcome && HARD.has(x.outcome.endpoint)); };
+    const sameComparison = (a: Claim, b: Claim) => key(a.intervention) === key(b.intervention) && key(a.comparator) === key(b.comparator);
+    /** The eligible people both claims speak for: one group per branch of the option that the two share. */
+    const groups = (o: DecisionOption, c: Claim, sc: Claim) => S.situationBranches(o.appliesTo).flatMap(branch => {
       const shared = Rz.meetSituations(branch, c.situation, g.cancerParents);
-      return Boolean(shared && Rz.meetSituations(shared, sc.situation, g.cancerParents));
+      const both = shared && Rz.meetSituations(shared, sc.situation, g.cancerParents);
+      return both ? [both] : [];
     });
-    const compliant: { m: DecisionModel; o: DecisionOption; os: string; surrogate: string }[] = [];
+    type Cited = { m: DecisionModel; o: DecisionOption; c: Claim; sc: Claim };
+    const compliant: Cited[] = [], elsewhere: Cited[] = [];
     for (const m of decisionModels) for (const o of m.options) {
-      const cited = [...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim);
+      const cited = [...new Set([...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim))];
       for (const a of o.argumentsFor) {
         const c = g.claims.get(a.claim);
         if (!c || c.kind !== "effect" || !c.outcome || HARD.has(c.outcome.endpoint) || !c.intervention.length) continue;
         for (const s of cited) {
           const sc = g.claims.get(s);
-          if (sc && sc.kind === "effect" && sc.outcome && HARD.has(sc.outcome.endpoint) && sc.evidence.some(l => l.result) && key(sc.intervention) === key(c.intervention) && key(sc.comparator) === key(c.comparator) && samePopulation(o, c, sc)) compliant.push({ m, o, os: s, surrogate: c.id });
+          if (!sc || sc.kind !== "effect" || !isHard(s) || !sc.evidence.some(l => l.result) || !sameComparison(sc, c)) continue;
+          (groups(o, c, sc).length ? compliant : elsewhere).push({ m, o, c, sc });
         }
       }
     }
     L.check(compliant.length > 0, "no option cites a surrogate argument together with its survival claim");
-    let opened = 0;
+    const without = (m: DecisionModel, oid: string, drop: (claim: string) => boolean): DecisionModel =>
+      ({ ...m, options: m.options.map(o => (o.id === oid ? { ...o, argumentsFor: o.argumentsFor.filter(a => !drop(a.claim)), argumentsAgainst: o.argumentsAgainst.filter(a => !drop(a.claim)) } : o)) });
+    const names = (m: DecisionModel, oid: string, surrogate: string, os: string) => closure([m]).some(r => r.option === oid && r.claim === surrogate && r.survivalClaims.includes(os));
+
+    // The probe's own reading of what an option still shows once one survival claim is gone. Removing one claim is not
+    // removing the evidence: KEYNOTE-355's survival result stays on the card when the regional analysis of the same
+    // trial is still cited, and a result stays when another cited claim rests on it. It is still shown only when
+    //   - each of its results is cited, itself or as a later cut, by a survival claim the option keeps; or
+    //   - for every group of eligible people it speaks for, the option keeps a survival claim on the same comparison
+    //     that speaks for all of that group and comes from the same studies.
+    // One study is one paper, one cohort or a cohort inside another, or one corpus trial page under a shared root
+    // cohort. A page alone is not a study (ICON7 and GOG-0218 share one), and neither is a declared overlap.
+    const resultsOf = (c: Claim) => c.evidence.flatMap(l => (l.result ? [l.result] : []));
+    const cuts = (rid: string) => { const out: string[] = []; for (let n: unknown = rid; typeof n === "string" && !out.includes(n); n = R(g, n)?.supersedes) out.push(n); return out; };
+    const pages = (cohort: string) => g.cohortChain(cohort).flatMap(x => g.cohorts.get(x)?.trial ?? []);
+    const sameStudy = (a: string, b: string) => {
+      const pa = g.results.get(a)?.pmid;
+      if (a === b || (Boolean(pa) && pa === g.results.get(b)?.pmid)) return true;
+      const ca = R(g, a)?.cohort, cb = R(g, b)?.cohort;
+      if (!ca || !cb) return false;
+      if (g.cohortChain(ca).includes(cb) || g.cohortChain(cb).includes(ca)) return true;
+      return pages(ca).some(t => pages(cb).includes(t)) && g.rootCohorts(ca).some(r => g.rootCohorts(cb).includes(r));
+    };
+    const stillShown = (o: DecisionOption, c: Claim, sc: Claim) => {
+      const kept = [...o.argumentsFor, ...o.argumentsAgainst].flatMap(a => { const x = g.claims.get(a.claim); return x && x.id !== sc.id && isHard(x.id) ? [x] : []; });
+      const cited = new Set(kept.flatMap(x => resultsOf(x).flatMap(cuts)));
+      const needed = resultsOf(sc);
+      if (needed.every(r => cited.has(r))) return true;
+      const people = groups(o, c, sc);
+      return people.length > 0 && people.every(y => kept.some(x => sameComparison(x, c) && S.within(y, x.situation, g.cancerParents)
+        && needed.every(r => cited.has(r) || resultsOf(x).flatMap(cuts).some(q => sameStudy(q, r)))));
+    };
+
+    // Positive, on every compliant argument: left with no survival claim at all, the option opens a gap naming each one
+    // it cited. Then one claim at a time: the gap opens exactly when the option no longer shows that evidence.
+    let bare = 0, alone = 0, shown = 0, wrong = 0;
+    const ex: string[] = [];
     for (const x of compliant) {
-      const strip = (args: DecisionOption["argumentsFor"]) => args.filter(a => a.claim !== x.os);
-      const m2 = { ...x.m, options: x.m.options.map(o => (o.id === x.o.id ? { ...o, argumentsFor: strip(o.argumentsFor), argumentsAgainst: strip(o.argumentsAgainst) } : o)) };
-      if (closure([m2]).some(r => r.option === x.o.id && r.claim === x.surrogate && r.survivalClaims.includes(x.os))) opened++;
+      if (names(without(x.m, x.o.id, isHard), x.o.id, x.c.id, x.sc.id)) bare++;
+      const m2 = without(x.m, x.o.id, id => id === x.sc.id);
+      const open = names(m2, x.o.id, x.c.id, x.sc.id);
+      if (open) alone++; else shown++;
+      if (open === stillShown(m2.options.find(o => o.id === x.o.id)!, x.c, x.sc)) { wrong++; ex.push(`${x.o.id}/${x.c.id}/${x.sc.id}`); }
     }
-    L.check(opened === compliant.length, `${compliant.length - opened}/${compliant.length} compliant options open no gap when their survival claim is removed`);
-    L.note(`${rows.length} surrogate-closure gaps over ${decisionModels.length} models; ${compliant.length} compliant surrogate arguments`);
+    L.check(bare === compliant.length, `${compliant.length - bare}/${compliant.length} compliant options open no gap when every survival claim they cite is removed`);
+    L.check(wrong === 0, `${wrong}/${compliant.length} single removals where the gap disagrees with what the option still shows: ${ex.slice(0, 3).join(", ")}`);
+    L.check(alone >= 200 && shown >= 50, `single removals: ${alone} open a gap and ${shown} are still shown by another cited claim; the corpus no longer exercises both`);
+    // Negative, on population: a survival claim about people the option does not cover is never a gap for it.
+    const stray = elsewhere.filter(x => names(without(x.m, x.o.id, isHard), x.o.id, x.c.id, x.sc.id));
+    L.check(elsewhere.length > 0 && stray.length === 0, `${stray.length}/${elsewhere.length} survival claims about other people reported as a gap: ${stray.slice(0, 2).map(x => `${x.o.id}/${x.sc.id}`).join(", ")}`);
+
+    // Named cases. Each removes one survival claim and leaves another from the same corpus trial page on the card.
+    type Case = { model: string; option: string; surrogate: string; removed: string; stays: string; what: string; holds: (o: DecisionOption, c: Claim, removed: Claim, stays: Claim) => boolean };
+    const shareStudy = (a: Claim, b: Claim) => resultsOf(a).some(q => resultsOf(b).some(r => sameStudy(q, r)));
+    const sharePage = (a: Claim, b: Claim) => resultsOf(a).some(q => resultsOf(b).some(r => pages(R(g, q)?.cohort ?? "").some(t => pages(R(g, r)?.cohort ?? "").includes(t))));
+    const run = (x: Case, expectGap: boolean) => {
+      const m = decisionModels.find(d => d.id === x.model), o = m?.options.find(d => d.id === x.option);
+      const c = g.claims.get(x.surrogate), removed = g.claims.get(x.removed), stays = g.claims.get(x.stays);
+      const cites = (id: string) => [...o!.argumentsFor, ...o!.argumentsAgainst].some(a => a.claim === id);
+      // A case that must stay closed starts from an option that cites the claim; one that must open need not, so a
+      // gap already open in the corpus is still a fixture.
+      const ok = Boolean(m && o && c && removed && stays) && o!.argumentsFor.some(a => a.claim === x.surrogate) && cites(x.stays) && (expectGap || cites(x.removed))
+        && isHard(x.removed) && isHard(x.stays) && !isHard(x.surrogate) && sameComparison(removed!, c!) && groups(o!, c!, removed!).length > 0 && x.holds(o!, c!, removed!, stays!);
+      L.check(ok, `fixture: ${x.option} no longer cites ${x.stays} beside ${x.surrogate}, or ${x.what} no longer describes ${x.removed}`);
+      if (!ok) return;
+      const m2 = without(m!, x.option, id => id === x.removed);
+      L.check(names(m2, x.option, x.surrogate, x.removed) === expectGap, expectGap
+        ? `${x.option}: ${x.removed} removed opens no gap, hidden by ${x.stays} (${x.what})`
+        : `${x.option}: ${x.removed} removed opens a gap although ${x.stays} still shows it (${x.what})`);
+    };
+    const mustOpen: Case[] = [
+      // ELEVATE-TN had three arms. Survival against chlorambucil-obinutuzumab does not show whether adding obinutuzumab to acalabrutinib helped people live longer.
+      { model: "cll-treatment-decision", option: "cll-acalabrutinib-obinutuzumab", surrogate: "cll-elevate-tn-ao-vs-a", removed: "p91-et-os-combo", stays: "cll-elevate-tn-ao-os",
+        what: "another comparison of the same trial", holds: (_o, c, removed, stays) => !sameComparison(stays, c) && shareStudy(removed, stays) },
+      // SPOTLIGHT and GLOW share a corpus page and a drug, with different chemotherapy.
+      { model: "gastric-gej-treatment-decision", option: "gge-zolbetuximab", surrogate: "gge-spot-pfs", removed: "gge-spot-os", stays: "gge-glow-os",
+        what: "another trial and backbone on the same corpus page", holds: (_o, c, removed, stays) => !sameComparison(stays, c) && sharePage(removed, stays) },
+      // HER2CLIMB survival in people with brain metastases says nothing shown to people with none.
+      { model: "metastatic-her2-decision", option: "mher2-tucatinib-clear", surrogate: "mher2-climb-pfs", removed: "mher2-climb-os", stays: "mher2-active-os",
+        what: "the same trial in people the option does not cover", holds: (o, c, removed, stays) => sameComparison(stays, c) && shareStudy(removed, stays) && groups(o, c, stays).length === 0 },
+      // GOG-0218's null survival result is not shown by ICON7's exploratory high-risk subgroup, on the same page.
+      { model: "ovarian-maintenance-decision", option: "ovarian-bevacizumab", surrogate: "ovarian-bev-pfs", removed: "ovarian-bev-os", stays: "ovarian-bev-high-risk",
+        what: "another trial on the same corpus page", holds: (_o, c, removed, stays) => sameComparison(stays, c) && sharePage(removed, stays) && resultsOf(removed).some(r => !resultsOf(stays).some(q => sameStudy(q, r))) },
+      // MIRASOL's survival in the subgroup given bevacizumab before does not speak for the eligible people who were not.
+      { model: "ovarian-recurrent-decision", option: "ovrec-mirvetuximab-soravtansine", surrogate: "ovrec-mirasol-pfs", removed: "ovrec-mirasol-os", stays: "ovrec-mirasol-prior-bev-os",
+        what: "a subgroup of the same trial that leaves eligible people out", holds: (o, c, removed, stays) => sameComparison(stays, c) && shareStudy(removed, stays) && groups(o, c, removed).some(y => !S.within(y, stays.situation, g.cancerParents)) },
+    ];
+    const mustStayClosed: Case[] = [
+      // KEYNOTE-355's regional survival analysis beside the trial's own: one trial, one comparison, the same eligible people.
+      { model: "metastatic-tnbc-sequencing-decision", option: "mtnbc-pembro-chemo", surrogate: "mtnbc-keynote-pfs", removed: "mtnbc-keynote-355-asia-os", stays: "mtnbc-keynote-os",
+        what: "the same trial, comparison and people", holds: (o, c, removed, stays) => sameComparison(stays, c) && shareStudy(removed, stays) && groups(o, c, removed).every(y => S.within(y, stays.situation, g.cancerParents)) },
+      // The stable-metastasis survival result is still cited, as a line of the whole-trial claim.
+      { model: "metastatic-her2-decision", option: "mher2-tucatinib-stable", surrogate: "mher2-stable-cns", removed: "mher2-stable-os", stays: "mher2-climb-os",
+        what: "the same result under another cited claim", holds: (_o, _c, removed, stays) => resultsOf(removed).every(r => resultsOf(stays).includes(r)) },
+    ];
+    for (const x of mustOpen) run(x, true);
+    for (const x of mustStayClosed) run(x, false);
+    L.note(`${rows.length} surrogate-closure gaps over ${decisionModels.length} models; ${compliant.length} compliant surrogate arguments: ${alone} open a gap alone, ${shown} still shown by another cited claim; ${elsewhere.length} survival claims about other people`);
   });
 
   // ===================================================================================================================

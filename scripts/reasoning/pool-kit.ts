@@ -11,6 +11,9 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { z } from "zod";
+import { PaperResultSchema } from "../../src/lib/paper-result";
 
 type Row = { kind: string; source?: { section?: string } } & Record<string, unknown>;
 
@@ -22,7 +25,9 @@ export function exampleRows(dir = resolve("src/data"), top = 8): Row[] {
     for (const rows of Object.values(data)) for (const r of rows) {
       if (!r?.kind || r.source?.section === "abstract") continue;
       const key = `${r.kind}/${String(r.endpointType ?? "")}`;
-      byKind.set(key, [...(byKind.get(key) ?? []), r]);
+      const group = byKind.get(key);
+      if (group) group.push(r);
+      else byKind.set(key, [r]);
     }
   }
   return [...byKind.values()].sort((a, b) => b.length - a.length).slice(0, top).map(rows => {
@@ -35,6 +40,27 @@ function between(text: string, from: RegExp, to: RegExp) {
   const a = text.search(from);
   const b = text.slice(a).search(to);
   return a < 0 ? "" : text.slice(a, b < 0 ? undefined : a + b);
+}
+
+type InputShape = { properties: Record<string, { const?: string; type?: string; enum?: string[] }>; required?: string[] };
+
+/** Read the input schema on demand. Refinements and provenance checks still run in check-results. */
+export function describeKind(kind: string, field?: string) {
+  const options = z.toJSONSchema(PaperResultSchema, { io: "input" }).oneOf as InputShape[];
+  const variant = options.find(v => v.properties.kind.const === kind);
+  if (!variant) throw Error("Choose a kind from " + options.map(v => v.properties.kind.const).join(", "));
+  const fields = variant.properties;
+  if (field) {
+    if (!Object.hasOwn(fields, field)) throw Error(kind + " has no field " + field);
+    return JSON.stringify(fields[field]);
+  }
+  return [
+    kind + " input fields (? optional in the schema)",
+    ...Object.entries(fields).map(([name, value]) =>
+      name + (variant.required?.includes(name) ? "" : "?") + " " + (value.enum?.join("|") ?? value.const ?? value.type ?? "union")),
+    ...(Object.hasOwn(fields, "endpoint") ? ["Supply id and cohort for the batch checker. Timed results also need timeOrigin."] : []),
+    "Use --field NAME for the nested input shape. Run check-results for cross-field and source checks.",
+  ].join("\n");
 }
 
 export function kit() {
@@ -50,7 +76,7 @@ export function kit() {
     "",
     "## Result rows: a typical full-text row of each of the eight commonest kind/endpointType pairs",
     "Rows live in a new src/data/paper-results-fulltext-pool<N>.json keyed by PMID. Ids: <pmid>-<short-slug>.",
-    "The schema is PaperResultSchema in src/lib/paper-result.ts; `npm run validate` names any field you get wrong.",
+    "For exact fields run npx tsx scripts/reasoning/pool-kit.ts --kind relative-effect [--field effectTime].",
     ...exampleRows().map(r => "- " + JSON.stringify(r)),
     "",
     "## What a pool module fills (src/data/reasoning/ingestion-pool.ts)",
@@ -64,4 +90,8 @@ export function kit() {
   ].join("\n");
 }
 
-if (process.argv[1]?.endsWith("pool-kit.ts")) console.log(kit());
+if (process.argv[1]?.endsWith("pool-kit.ts")) {
+  const { values } = parseArgs({ options: { kind: { type: "string" }, field: { type: "string" } } });
+  if (values.field && !values.kind) throw Error("--field requires --kind");
+  console.log(values.kind ? describeKind(values.kind, values.field) : kit());
+}

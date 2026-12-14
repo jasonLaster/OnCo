@@ -170,10 +170,10 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-munoz-torres-hurricane-treatment-disruption-pr-ijerph-2024", name: "Cancer treatment disruption by region after Hurricanes Irma and María in Puerto Rico",
     journal: "International Journal of Environmental Research and Public Health", year: 2024, doi: "10.3390/ijerph21101334", pmid: "39457307", authors: "Muñoz-Torres F, Soto-Salgado M, Ortiz-Ortiz KJ, et al.", paperType: "observational", participants: 241,
-    tldr: "Of 241 people being treated for breast or colorectal cancer when the 2017 hurricanes struck, 59% had their treatment interrupted, half of them for more than 30 days, and interruptions were more common outside the San Juan metropolitan area.",
+    tldr: "Of 241 people being treated for breast or colorectal cancer when the 2017 hurricanes struck, 59% had their treatment interrupted, and interruptions were more common outside the San Juan metropolitan area.",
     summary: "Published as \"Cancer Treatment Disruption by Residence Region in the Aftermath of Hurricanes Irma and María in Puerto Rico\". Telephone surveys were conducted with breast and colorectal cancer patients aged 40 or over who had been diagnosed within six months before the hurricanes and were in treatment when they struck. Disruption meant any pause in surgery, chemotherapy, radiotherapy or oral treatment because of the hurricanes.",
     findings: [
-      "59% of respondents reported treatment disruption; half of these were disrupted for more than 30 days, and 14% of those for more than 90 days.",
+      "59% of respondents reported treatment disruption. The authors report that half of interruptions lasted over 30 days and 14% of those lasted over 90 days.",
       "Disruption was 48% more common outside the San Juan metropolitan area (prevalence ratio 1.48, 95% CI 1.06 to 2.07, adjusted for age and marital status).",
       "The Arecibo, Bayamón, Caguas and Mayagüez regions had higher disruption. Fajardo and Ponce did not differ significantly from San Juan.",
     ],
@@ -181,7 +181,7 @@ const papers: PaperInput[] = [
     caveats: [
       "A small survey that relied on what people remembered when interviewed from December 2019 to March 2021. It covers breast and colorectal cancer only.",
       "Delay length was missing for 31 of 83 people whose chemotherapy was disrupted, 20 of 42 for radiotherapy and 5 of 6 for oral treatment.",
-      "The paper gives half disrupted for more than 30 days without saying how many people that share is out of.",
+      "The paper gives no counts behind the percentages for delays over 30 and 90 days.",
     ],
     institutions: ["upr-comprehensive-cancer-center", "puerto-rico-central-cancer-registry"], cancers: ["breast-cancer", "colorectal"],
     links: [doi("10.3390/ijerph21101334", "Int J Environ Res Public Health 2024"), pubmed("39457307")] }),

@@ -43,7 +43,8 @@
     "text": "More than half (59%) reported cancer treatment disruption; among them, half (50%) experienced disruptions lasting more than 30 days, with 14% of these lasting more than 90 days."
    },
    "population": "Breast and colorectal cancer patients aged 40 or older in Puerto Rico, in treatment when Hurricanes Irma and María struck, surveyed by telephone",
-   "endpointType": "clinical"
+   "endpointType": "clinical",
+   "missingData": "The authors give no count for the denominator. Table 4 shows some delay lengths were missing."
   },
   {
    "id": "39457307-delay-over-90",
@@ -65,7 +66,8 @@
     "text": "More than half (59%) reported cancer treatment disruption; among them, half (50%) experienced disruptions lasting more than 30 days, with 14% of these lasting more than 90 days."
    },
    "population": "Breast and colorectal cancer patients aged 40 or older in Puerto Rico, in treatment when Hurricanes Irma and María struck, surveyed by telephone",
-   "endpointType": "clinical"
+   "endpointType": "clinical",
+   "missingData": "The authors give no count for the denominator. Table 4 shows some delay lengths were missing."
   },
   {
    "id": "39457307-region-percent",
@@ -102,7 +104,7 @@
    "endpointType": "clinical"
   },
   {
-   "id": "39457307-pr-outsidethesanjua-unadjusted",
+   "id": "39457307-pr-outside-san-juan-unadjusted",
    "kind": "relative-effect",
    "cohort": "p363-pr",
    "measure": "risk-ratio",
@@ -133,7 +135,7 @@
    }
   },
   {
-   "id": "39457307-pr-outsidethesanjua-adjusted",
+   "id": "39457307-pr-outside-san-juan-adjusted",
    "kind": "relative-effect",
    "cohort": "p363-pr",
    "measure": "risk-ratio",
@@ -1972,13 +1974,14 @@
     "tableHeader": "2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | Total"
    },
    "population": "Cancer and neoplasm deaths (ICD-10 C00 to C97 and D00 to D48) in Kazakhstan, 2014 to 2022, from the national electronic health system",
-   "endpointType": "clinical"
+   "endpointType": "clinical",
+   "missingData": "Table 1 and Supplementary Table S2 give different death counts. In each year the difference equals the thyroid cancer count in Table 1. The authors do not explain why."
   },
   {
    "id": "39482619-t1-under-18",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths at age < 18",
+   "endpoint": "Share of recorded neoplasm deaths at age < 18",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2047,7 +2050,7 @@
    "id": "39482619-t1-18-44",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: 18–44",
+   "endpoint": "Share of recorded neoplasm deaths: 18–44",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2116,7 +2119,7 @@
    "id": "39482619-t1-45-59",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: 45–59",
+   "endpoint": "Share of recorded neoplasm deaths: 45–59",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2185,7 +2188,7 @@
    "id": "39482619-t1-60-74",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: 60–74",
+   "endpoint": "Share of recorded neoplasm deaths: 60–74",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2254,7 +2257,7 @@
    "id": "39482619-t1-over-75",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths at age ≥ 75",
+   "endpoint": "Share of recorded neoplasm deaths at age ≥ 75",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2323,7 +2326,7 @@
    "id": "39482619-t1-female",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: female",
+   "endpoint": "Share of recorded neoplasm deaths: female",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2392,7 +2395,7 @@
    "id": "39482619-t1-male",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: male",
+   "endpoint": "Share of recorded neoplasm deaths: male",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2461,7 +2464,7 @@
    "id": "39482619-t1-trachea-bronchus-lung-cancers",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Trachea, bronchus, lung cancers",
+   "endpoint": "Share of recorded neoplasm deaths: Trachea, bronchus, lung cancers",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2530,7 +2533,7 @@
    "id": "39482619-t1-stomach-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Stomach cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Stomach cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2599,7 +2602,7 @@
    "id": "39482619-t1-colon-and-rectum-cancers",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Colon and rectum cancers",
+   "endpoint": "Share of recorded neoplasm deaths: Colon and rectum cancers",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2668,7 +2671,7 @@
    "id": "39482619-t1-breast-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Breast cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Breast cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2737,7 +2740,7 @@
    "id": "39482619-t1-other-malignant-neoplasms",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Other malignant neoplasms",
+   "endpoint": "Share of recorded neoplasm deaths: Other malignant neoplasms",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2806,7 +2809,7 @@
    "id": "39482619-t1-pancreas-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Pancreas cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Pancreas cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2875,7 +2878,7 @@
    "id": "39482619-t1-oesophagus-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Oesophagus cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Oesophagus cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -2944,7 +2947,7 @@
    "id": "39482619-t1-liver-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Liver cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Liver cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3013,7 +3016,7 @@
    "id": "39482619-t1-cervix-uteri-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Cervix uteri cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Cervix uteri cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3082,7 +3085,7 @@
    "id": "39482619-t1-ovary-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Ovary cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Ovary cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3151,7 +3154,7 @@
    "id": "39482619-t1-mouth-and-oropharynx-cancers",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Mouth and oropharynx cancers",
+   "endpoint": "Share of recorded neoplasm deaths: Mouth and oropharynx cancers",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3220,7 +3223,7 @@
    "id": "39482619-t1-leukaemia",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Leukaemia",
+   "endpoint": "Share of recorded neoplasm deaths: Leukaemia",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3289,7 +3292,7 @@
    "id": "39482619-t1-brain-and-nervous-system-cancers",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Brain and nervous system cancers",
+   "endpoint": "Share of recorded neoplasm deaths: Brain and nervous system cancers",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3358,7 +3361,7 @@
    "id": "39482619-t1-prostate-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Prostate cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Prostate cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3427,7 +3430,7 @@
    "id": "39482619-t1-kidney-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Kidney cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Kidney cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3496,7 +3499,7 @@
    "id": "39482619-t1-lymphomas-multiple-myeloma",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Lymphomas, multiple myeloma",
+   "endpoint": "Share of recorded neoplasm deaths: Lymphomas, multiple myeloma",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3565,7 +3568,7 @@
    "id": "39482619-t1-other-neoplasms",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Other neoplasms",
+   "endpoint": "Share of recorded neoplasm deaths: Other neoplasms",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3634,7 +3637,7 @@
    "id": "39482619-t1-corpus-uteri-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Corpus uteri cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Corpus uteri cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3703,7 +3706,7 @@
    "id": "39482619-t1-bladder-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Bladder cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Bladder cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3772,7 +3775,7 @@
    "id": "39482619-t1-larynx-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Larynx cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Larynx cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3841,7 +3844,7 @@
    "id": "39482619-t1-melanoma-and-other-skin-cancers",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Melanoma and other skin cancers",
+   "endpoint": "Share of recorded neoplasm deaths: Melanoma and other skin cancers",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3910,7 +3913,7 @@
    "id": "39482619-t1-gallbladder-and-biliary-tract-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Gallbladder and biliary tract cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Gallbladder and biliary tract cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -3979,7 +3982,7 @@
    "id": "39482619-t1-ill-defined-malignant-neoplasms",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Ill-defined malignant neoplasms",
+   "endpoint": "Share of recorded neoplasm deaths: Ill-defined malignant neoplasms",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -4048,7 +4051,7 @@
    "id": "39482619-t1-thyroid-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Thyroid cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Thyroid cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -4117,7 +4120,7 @@
    "id": "39482619-t1-testicular-cancer",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Testicular cancer",
+   "endpoint": "Share of recorded neoplasm deaths: Testicular cancer",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -4186,7 +4189,7 @@
    "id": "39482619-t1-mesothelioma",
    "kind": "reported-percentage",
    "cohort": "p363-kz",
-   "endpoint": "Share of cancer deaths: Mesothelioma",
+   "endpoint": "Share of recorded neoplasm deaths: Mesothelioma",
    "assessment": "Deaths in each calendar year and in all nine years together",
    "groupBasis": "measured-characteristic",
    "groups": [
@@ -4413,7 +4416,8 @@
     "text": "Cancer Deaths 12599 13658 14138 13742 13342 13401 13748 14485 13964"
    },
    "population": "Cancer and neoplasm deaths (ICD-10 C00 to C97 and D00 to D48) in Kazakhstan, 2014 to 2022, from the national electronic health system",
-   "endpointType": "clinical"
+   "endpointType": "clinical",
+   "missingData": "Table 1 and Supplementary Table S2 give different death counts. In each year the difference equals the thyroid cancer count in Table 1. The authors do not explain why."
   },
   {
    "id": "39482619-s2-mir",

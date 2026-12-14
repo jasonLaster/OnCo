@@ -128,10 +128,10 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-akhmedullin-cancer-mortality-kazakhstan-bmc-cancer-2024", name: "Cancer mortality trends in Kazakhstan, 2014 to 2022, from the national electronic health system",
     journal: "BMC Cancer", year: 2024, doi: "10.1186/s12885-024-13128-2", pmid: "39482619", authors: "Akhmedullin R, Aimyshev T, Zhakhina G, et al.", paperType: "observational", participants: 123622,
-    tldr: "Across 123,622 deaths coded as cancer or other neoplasm in 2014 to 2022, lung, stomach and colorectal cancer caused over a third; mortality fell in people aged 45 to 74 but rose in adults aged 18 to 44.",
+    tldr: "From 2014 to 2022, death rates from cancer and other neoplasms in Kazakhstan fell in people aged 45 to 74 but rose in adults aged 18 to 44.",
     summary: "Published as \"In-depth analysis and trends of cancer mortality in Kazakhstan: a joinpoint analysis of nationwide healthcare data 2014-2022\". The authors used Kazakhstan's Unified National Electronic Health System and joinpoint regression to estimate average annual percent changes in cancer mortality, and also examined mortality-to-incidence ratios.",
     findings: [
-      "123,622 death reports coded as cancer or other neoplasm were analysed; trachea, bronchus and lung (16.01%), stomach (11.43%) and colon and rectum (10.05%) together caused 37.48% of cancer deaths.",
+      "The largest shares in Table 1 were cancers of the trachea, bronchus and lung (16.01%), stomach (11.43%) and colon and rectum (10.05%). These percentages do not match the table’s overall death count.",
       "Mortality rose in people aged 18 to 44 (average annual change 1.36%) and fell in those aged 45 to 59 (minus 2.02%) and 60 to 74 (minus 2.10%).",
       "Oesophageal cancer mortality fell in women and men and ovarian cancer mortality rose by 0.95% a year.",
       "The Kyzylorda region showed a 27.18% yearly rise, which the authors suspect reflects errors in the low death reports for 2014 and 2015; for 2016 to 2022 the estimate was 16.65% and not statistically significant.",

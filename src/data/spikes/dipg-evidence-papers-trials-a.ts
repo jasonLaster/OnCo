@@ -7,7 +7,7 @@ import { CX, asOf, doi, epmc, pubmed } from "./dipg-evidence-shared";
  *
  * Every record carries the title, author string, journal, year, DOI and PubMed id of the Europe PMC record, and
  * the initial figures came from the indexed abstracts on 30 November 2026. The vandetanib and dasatinib
- * report was checked against PMC3685168 on 13 December 2026.
+ * report and the ONC201 expanded access series were checked against PMC3685168 and PMC7241441 respectively on 13 December 2026.
  */
 type P = Omit<PaperInput, "kind" | "asOf"> & Partial<Pick<PaperInput, "asOf">>;
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, tags: ["dipg-evidence"], ...x });
@@ -614,20 +614,28 @@ export const dipgTrialPapersA: PaperInput[] = [
   p({ id: "paper-chi-h3-k27m-diffuse-midline-glioma-onc201-j-neurooncol-2019",
     name: "Pediatric and adult H3 K27M-mutant diffuse midline glioma treated with the selective DRD2 antagonist ONC201",
     aka: ["Chi 2019", "ONC201 expanded access"],
-    tldr: "This report describes 18 patients with H3 K27M-mutant diffuse midline glioma, children and adults, given the weekly oral drug ONC201 (dordaviprone) outside a formal trial. Some tumours shrank, and two children with pontine tumours stayed free of progression for at least 53 and 81 weeks; the authors present it as preliminary proof of concept.",
-    summary: "A report of an expanded access programme, which supplies an unapproved drug to individual patients outside a trial. It was started after a durable response in the first patient with H3 K27M-mutant diffuse midline glioma to receive ONC201, a selective antagonist of the dopamine receptors D2 and D3, in trial NCT02525692. Patients with H3 K27M-mutant gliomas who had received at least prior radiation were eligible, and those with spread along the lining of the brain were excluded. All took ONC201 by mouth once a week. By August 2018, 18 patients with H3 K27M-mutant diffuse midline glioma or diffuse intrinsic pontine glioma were enrolled. Seven adults (over 20 years old) and seven children (under 20) started ONC201 with recurrent disease, and four children started it after radiation but before recurrence.\n\nAmong the 14 patients whose disease had recurred before starting ONC201, median progression-free survival was 14 weeks and median overall survival was 17 weeks, medians of that group of 14. Three adults among them remained on treatment and free of progression at a median follow-up of 49.6 weeks (range 41 to 76.1). Among the 4 children who started ONC201 after radiation, two with diffuse intrinsic pontine glioma remained free of progression for at least 53 and 81 weeks. Investigators reported tumour regressions on scans, including a complete response, in a subset of patients with thalamic and pontine gliomas, along with improvements in neurological symptoms.",
+    asOf: "2026-12-13",
+    cohorts: [
+      { name: "Recurrent disease at the first dose", role: "study-cohort", n: 14, unit: "patients",
+        subgroups: [{ label: "Adults over 20", n: 7 }, { label: "Children under 20", n: 7 }] },
+      { name: "Children starting after radiotherapy before recurrence", role: "study-cohort", n: 4, unit: "patients" },
+    ],
+    tldr: "Doctors reported tumour shrinkage in some of the 18 children and adults who received weekly ONC201 (dordaviprone) through expanded access. Everyone received the drug, so the study cannot tell us whether it helped people live longer.",
+    summary: "After a lasting response in the earlier trial NCT02525692, doctors offered weekly oral ONC201 through separate expanded access programmes. All 18 patients had already received radiotherapy. All but one had a confirmed H3 K27M mutation. Seven adults and seven children started treatment after their cancer had returned. Four children started after radiotherapy while their disease was stable.\n\nDoctors examined patients and checked blood tests every three or four weeks. They checked scans at the start and every six or eight weeks. They counted time without progression from the first dose until the cancer worsened on a scan, symptoms showed progression or the patient died. They used different criteria for diffuse intrinsic pontine glioma. At the reporting date of 25 April 2019, five patients were still taking the drug without progression.",
     journal: "Journal of Neuro-Oncology", year: 2019, doi: "10.1007/s11060-019-03271-3", pmid: "31456142",
     authors: "Chi AS, Tarapore RS, Hall MD, et al.", paperType: "observational", participants: 18,
     findings: [
-      "Among the 14 patients with recurrent disease before starting ONC201, median progression-free survival was 14 weeks and median overall survival was 17 weeks.",
-      "Three adults among the 14 recurrent patients remained on treatment progression-free with a median follow-up of 49.6 weeks (range 41 to 76.1).",
-      "Among the 4 paediatric patients who started adjuvant ONC201 following radiation, two with diffuse intrinsic pontine glioma remained progression-free for at least 53 and 81 weeks.",
-      "Radiographic regressions, including a complete response, were reported by investigators in a subset of patients with thalamic and pontine gliomas, along with improvements in disease-associated neurological symptoms.",
+      "Among the 14 patients with recurrent disease, median time without progression was 14 weeks from the first dose. It was 15 weeks in the seven adults and 13 weeks in the seven children.",
+      "The abstract reports median overall survival of 17 weeks in the recurrent group without specifying when that clock started.",
+      "Three adults with recurrent disease were still taking ONC201 without progression after a median follow-up of 49.6 weeks.",
+      "Of the four children who started before recurrence, two remained on treatment without progression for more than 53 and 81 weeks respectively. The other two had progression at 46.3 and 28.4 weeks.",
+      "Doctors reported no dose-limiting toxicity or treatment stops due to drug toxicity. They did not collect every side effect.",
     ],
-    whatItMeans: "This was the early clinical signal that led to formal trials of ONC201 in H3 K27M-mutant diffuse midline glioma. It is a series of 18 individually treated patients with responses judged by their own doctors, so it shows that responses happen, not how often or how long they last.",
+    whatItMeans: "One adult had a complete response on scans. These individual observations cannot show how often people respond or whether the drug works better in adults or children.",
     caveats: [
-      "Uncontrolled expanded access series of 18 patients; responses were assessed by investigators, not by central review.",
-      "Follow-up was short when the report was written.",
+      "The treating doctors judged responses themselves. Recent radiotherapy can make scans hard to interpret, and one patient also received bevacizumab for part of treatment.",
+      "The abstract describes both children still free of progression as having pontine tumours. The results describe one pontine and one thalamic tumour. The report also gives slightly different follow-up times for those still taking the drug.",
+      "The supplementary files could not be checked.",
     ],
     links: [doi("10.1007/s11060-019-03271-3", "Journal of Neuro-Oncology 2019"), pubmed("31456142"), epmc("31456142")],
     cancers: [CX.dipg], drugs: ["dordaviprone"], targets: ["drd2"], terms: ["h3k27m", "expanded-access", "median-survival"],

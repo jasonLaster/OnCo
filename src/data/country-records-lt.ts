@@ -9,7 +9,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * December 2021 through the Internet Archive. The Lithuanian government sites on lrv.lt (Ministry of Health, National
  * Health Insurance Fund, State Medicines Control Agency) answered a plain request with a bot challenge and were not read
  * live; otherwise what these records say about those bodies comes from the Country Cancer Profile. DOIs were resolved through Europe PMC and the figures in `findings` are taken from the
- * indexed abstracts.
+ * indexed abstracts. The mammography record was checked against PMC6327347 on 13 December 2026.
  *
  * Inbound links: the Ministry links the registry, the insurer, the regulator, POLA and the four cancer hospitals; the
  * registry links the National Cancer Institute and its papers. The National Cancer Institute, Santaros Klinikos, Kauno
@@ -19,7 +19,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
 const asOf = "2026-11-11";
 type I = Omit<InstitutionInput, "kind" | "asOf">;
 const i = (x: I): InstitutionInput => ({ kind: "institution", asOf, ...x });
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & Partial<Pick<PaperInput, "asOf">>;
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
@@ -129,16 +129,27 @@ const papers: PaperInput[] = [
     links: [doi("10.1186/s12889-022-14207-4", "BMC Public Health 2022"), pubmed("36151551")] }),
 
   p({ id: "paper-steponaviciene-lithuania-mammography-stage-cancer-control-2019", name: "Breast cancer stage at diagnosis before and during Lithuania's mammography screening programme",
-    journal: "Cancer Control", year: 2019, doi: "10.1177/1073274818821096", pmid: "30808202", authors: "Steponaviciene L, Briediene R, Vanseviciute R, Smailyte G.", paperType: "observational",
-    tldr: "Using registry data from 1998 to 2012, the authors found that early breast cancers were already being found more often before mammography screening began in Lithuania, and that the programme's introduction did not significantly change the trends in early and advanced disease.",
-    summary: "Published as \"Trends in Breast Cancer Incidence and Stage Distribution Before and During the Introduction of the Mammography Screening Program in Lithuania\". Incidence of localised and advanced breast cancer was compared between a prescreening period (1998 to 2005) and the implementation period (2006 to 2012) in three age groups, including the target group aged 50 to 69.",
-    findings: [
-      "In the target group, stage I breast cancer incidence rose by 10.3% a year, from 3.3 per 100,000 in 1998 to 12.2 per 100,000 in 2012.",
-      "The rise in localised cancers was faster before the programme (10.3% a year) than during its introduction (5.7%).",
-      "Advanced breast cancer fell slightly over the whole period (by 1.1% a year), with no significant change during the programme's introduction.",
+    asOf: "2026-12-13",
+    cohorts: [
+      { name: "Invasive breast cancer diagnoses before organised screening", role: "study-cohort", from: "Lithuanian Cancer Registry, Table 1", period: "1998 to 2005", n: 10252,
+        subgroups: [{ label: "Stage I", n: 1915 }, { label: "Stage II or higher", n: 8033 }, { label: "Stage unspecified", n: 304 }] },
+      { name: "Invasive breast cancer diagnoses during introduction", role: "study-cohort", from: "Lithuanian Cancer Registry, Table 1", period: "2006 to 2012", n: 10492,
+        subgroups: [{ label: "Stage I", n: 3054 }, { label: "Stage II or higher", n: 6687 }, { label: "Stage unspecified", n: 751 }] },
     ],
-    whatItMeans: "In its first years the programme did not by itself shift breast cancers to earlier stages; awareness and better diagnosis may explain the trends.",
-    caveats: ["Covers the programme's first seven years only, when participation was lower than later.", "Registry stage data, not outcomes."],
+    journal: "Cancer Control", year: 2019, doi: "10.1177/1073274818821096", pmid: "30808202", authors: "Steponaviciene L, Briediene R, Vanseviciute R, Smailyte G.", paperType: "observational",
+    tldr: "In Lithuania, the rate of new stage I breast cancer diagnoses was rising before organised mammography began. Among women aged 50 to 69, the study found no statistically significant change in the rate of advanced cancer during the programme's first seven years.",
+    summary: "The Lithuanian Cancer Registry recorded invasive breast cancers diagnosed in women from 1998 to 2012. The researchers compared trends before organised screening (1998 to 2005) and during its introduction (2006 to 2012). They looked at women in the target age group of 50 to 69 and at younger and older women. They counted stage II or higher as advanced disease.",
+    findings: [
+      "Among women aged 50 to 69, the rate of stage I diagnoses rose from 3.3 per 100,000 in 1998 to 12.2 per 100,000 in 2012.",
+      "In that age group the rate rose by 10.3% a year before the programme and 5.7% a year during its introduction.",
+      "Across all ages the share of cancers with no stage recorded rose from 3.0% to 7.2% between the two periods.",
+    ],
+    whatItMeans: "The study could not separate the effects of screening from greater awareness and better diagnosis. It did not measure whether screening prevented deaths.",
+    caveats: [
+      "Participation was low, some women had screening before the programme began and follow-up was short. The registry did not systematically record cancers in situ.",
+      "The text reports 13,874 cases overall, which conflicts with the separate totals of 10,252 and 10,492 in Table 1. The text and tables also differ on the earlier share of stage I cancers and the age boundary for the oldest group.",
+      "For women aged 50 to 69 the abstract and results give different annual changes over the full study period. Several confidence intervals in Table 2 have reversed limits or exclude their estimate.",
+    ],
     institutions: ["lithuanian-cancer-registry", "nci-vilnius"], cancers: ["breast-cancer"],
     links: [doi("10.1177/1073274818821096", "Cancer Control 2019"), pubmed("30808202")] }),
 

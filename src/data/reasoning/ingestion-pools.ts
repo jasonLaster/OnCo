@@ -181,3 +181,4 @@ import { pool351 } from "./ingestion-backfill-pool351-w50-2026-12"; ingestionPoo
 import { pool352 } from "./ingestion-backfill-pool352-fj-ml-2026-12"; ingestionPools.push(pool352);
 import { pool353 } from "./ingestion-backfill-pool353-w50-2026-12"; ingestionPools.push(pool353);
 import { pool354 } from "./ingestion-backfill-pool354-w50-2026-12"; ingestionPools.push(pool354);
+import { pool356 } from "./ingestion-backfill-pool356-w50-2026-12"; ingestionPools.push(pool356);

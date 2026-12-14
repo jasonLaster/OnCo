@@ -260,7 +260,7 @@ const papers: PaperInput[] = [
       "For antineoplastic and immunomodulating agents (ATC group L) the mean relative lag was 77.2 months against the US agency, 63.96 against the European agency and 57.93 against the Japanese agency.",
     ],
     whatItMeans: "It is the only published measure OnCo found of how long new cancer medicines take to be approved in Iran, and it puts the delay in years rather than months.",
-    caveats: ["Approval dates were taken as the start of the year when only the year was known.", "It measures registration, not when a medicine became available or reimbursed.", "It covers only medicines approved by both the US agency and the Iranian regulator, and excludes vaccines, combinations and new versions of medicines already approved."],
+    caveats: ["Approval dates were taken as the start of the year when only the year was known.", "It measures registration, not when a medicine became available or reimbursed.", "Each lag counts only medicines approved by both the Iranian regulator and the agency it is compared with, and the study excludes vaccines, combinations and new versions of medicines already approved.", "The paper's yearly and category tables add to different totals from each other and from the figures above, and put the Iranian regulator at 737 approvals rather than 148, so the counts should be read with caution."],
     institutions: ["iran-fda"], bottlenecks: ["b-global-access", "b-regulatory-fragmentation"],
     links: [doi("10.1097/MD.0000000000038142", "Medicine 2024"), pubmed("38905367")] }),
 

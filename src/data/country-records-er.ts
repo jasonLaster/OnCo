@@ -152,11 +152,11 @@ const papers: PaperInput[] = [
     summary: "Published as \"High Incidence of Esophageal Cancer in Women in Eritrea and Its Potential Link to Low Age at Menopause: Evidence from a 10-Year Retrospective Data Analysis\". A retrospective study of the logbook kept at the National Health Laboratory, which the full text says has the country's only histopathology laboratory and its only pathologists.",
     findings: [
       "189 patients' samples were evaluated: 134 (70.9%) from women and 55 (29.1%) from men.",
-      "Of 155 patients with oesophageal cancer, 111 (71.6%) had squamous cell carcinoma and 44 (28.4%) adenocarcinoma; the median age was 60 years.",
+      "Of 155 patients with oesophageal cancer, the median age was 60 years. The abstract gives 111 (71.6%) with squamous cell carcinoma and 44 (28.4%) with adenocarcinoma, but elsewhere the paper counts 124 and 31, and its table 125 and 30.",
       "Among patients with squamous cell carcinoma aged 40 to 49 there were 10.5 women for each man.",
     ],
     whatItMeans: "In most of the world oesophageal cancer is commoner in men. The authors suggest exposures that differ by sex and call for research into risk factors in Eritrea; the link to age at menopause in the title is their hypothesis, not a finding of cause.",
-    caveats: ["About 14 confirmed cancers a year (155 over eleven years), from one laboratory.", "The authors believe underdiagnosis and underreporting were severe in some sub-zones, and say tumour types may have been misclassified."],
+    caveats: ["A small series from one laboratory: 155 confirmed cancers from 2011 to 2021, with no samples processed in 2015.", "The paper's own counts disagree: the split between the two cancer types, and yearly tables that add to 159 and 151 cancers rather than 155.", "No one's age at menopause was measured in this study.", "The authors believe underdiagnosis and underreporting were severe in some sub-zones, and say tumour types may have been misclassified."],
     cancers: ["esophageal"], related: ["cancer-registries-surveillance"],
     institutions: ["eritrea-national-health-laboratory", "eritrea-ministry-of-health"],
     links: [doi(OES, "J Cancer Epidemiol 2024"), pubmed("38962101")] }),

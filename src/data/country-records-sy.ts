@@ -230,7 +230,7 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-kutluk-syrian-refugees-cancer-turkey-jama-netw-open-2023", name: "Cancer among Syrian refugees treated in southern Türkiye, 2011 to 2020",
     journal: "JAMA Network Open", year: 2023, doi: "10.1001/jamanetworkopen.2023.12903", pmid: "37219908", authors: "Kutluk T, Sahin B, Kirazli M, et al.", paperType: "observational", participants: 1535,
-    tldr: "Among 1,114 adults and 421 children from Syria treated for cancer at eight university hospitals in southern Türkiye, five-year survival was 17.5% for adults and 29.7% for children, despite universal health coverage.",
+    tldr: "Among 1,114 adults and 421 children from Syria diagnosed or treated for cancer at eight university hospitals in southern Türkiye, estimated five-year survival was 17.5% for adults and 29.7% for children.",
     summary: "Published as \"Clinical Characteristics and Outcomes of Cancer Cases Among Syrian Refugees From Southern Turkey\". A retrospective hospital-based study of all Syrian refugees diagnosed or treated for cancer between 2011 and 2020 in the haematology and oncology departments of eight university hospitals in Türkiye's southern border provinces, which host more than half of the 3.6 million Syrian refugees in Türkiye. The first author is at Hacettepe University's cancer institute.",
     findings: [
       "1,114 adults (median age 48.2) and 421 children (median age 5.7) were included.",
@@ -238,8 +238,8 @@ const papers: PaperInput[] = [
       "Commonest in adults: breast cancer (13.8%), leukaemia and myeloma (13.2%), lymphoma (12.7%); in children leukaemias (42.8%), lymphomas (15.7%) and brain tumours (9.5%).",
       "Five-year survival was 17.5% in adults and 29.7% in children.",
     ],
-    whatItMeans: "Access to a host country's health system was not enough to give Syrian refugees with cancer good outcomes; the authors call for refugee cancer care to be planned within national cancer programmes.",
-    caveats: ["Hospital-based; refugees who were never treated are not counted.", "Follow-up was limited for children.", "The paper prints two different five-year survival figures for women, one in the text and a lower one in a supplement table.", "Its survival figures for children by period of diagnosis do not agree with each other, so they are not repeated here."],
+    whatItMeans: "The study describes outcomes at eight hospitals. It cannot isolate the effect of health coverage. The authors call for refugee care to be included in national cancer programmes.",
+    caveats: ["The study covers only patients seen at the participating hospitals.", "Median follow-up was 37.5 months for adults and 25.4 months for children. The paper does not specify when the survival clock started.", "For women, the text reports 25.7% survival at five years. Supplementary Table 5 reports 21.3% at 60 months.", "Its survival figures for children by period of diagnosis do not agree with each other, so they are not repeated here."],
     institutions: ["hacettepe-cancer-institute"], cancers: ["breast-cancer", "childhood-cancers"],
     links: [doi("10.1001/jamanetworkopen.2023.12903", "JAMA Netw Open 2023"), pubmed("37219908")] }),
 

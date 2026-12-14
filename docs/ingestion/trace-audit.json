@@ -7,14 +7,12 @@
     "missingBrief": 9,
     "missingRequest": 121,
     "byState": {
-      "merged": 363,
+      "merged": 373,
       "no-original-results": 1,
       "coordinator": 2,
       "retracted": 1,
       "blocked": 3,
-      "no-cancer-results": 2,
-      "unmerged": 10,
-      "no-eligible-results": 2
+      "no-cancer-results": 4
     },
     "exceptions": [
       {
@@ -70,66 +68,16 @@
         "state": "no-cancer-results"
       },
       {
-        "pool": "371",
-        "pmid": "37370167",
-        "state": "unmerged"
-      },
-      {
-        "pool": "371",
-        "pmid": "37387788",
-        "state": "unmerged"
-      },
-      {
-        "pool": "372",
-        "pmid": "37413761",
-        "state": "unmerged"
-      },
-      {
         "pool": "372",
         "pmid": "37433327",
-        "state": "no-eligible-results",
+        "state": "no-cancer-results",
         "reason": "no-eligible-results"
       },
       {
         "pool": "373",
         "pmid": "37501171",
-        "state": "no-eligible-results",
+        "state": "no-cancer-results",
         "reason": "no-eligible-results"
-      },
-      {
-        "pool": "373",
-        "pmid": "37544479",
-        "state": "unmerged"
-      },
-      {
-        "pool": "374",
-        "pmid": "37750053",
-        "state": "unmerged"
-      },
-      {
-        "pool": "374",
-        "pmid": "37859884",
-        "state": "unmerged"
-      },
-      {
-        "pool": "375",
-        "pmid": "38025838",
-        "state": "unmerged"
-      },
-      {
-        "pool": "375",
-        "pmid": "38097985",
-        "state": "unmerged"
-      },
-      {
-        "pool": "376",
-        "pmid": "38249409",
-        "state": "unmerged"
-      },
-      {
-        "pool": "376",
-        "pmid": "33962839",
-        "state": "unmerged"
       }
     ],
     "superseded": 1,
@@ -406,6 +354,21 @@
       "includeSupplements": true,
       "supplements": 0,
       "digest": "e263e1b5d2dc6eabb9867ee1c20ad0aadaca238fb510954222d094487c4534b7"
+    },
+    {
+      "revision": "f4a45505b",
+      "papers": 36,
+      "spans": 815,
+      "matched": 510,
+      "statuses": {
+        "matched-table": 21,
+        "matched-body": 489,
+        "xml-unavailable": 305
+      },
+      "strict": false,
+      "includeSupplements": true,
+      "supplements": 0,
+      "digest": "e3f4d619f6830655621daf5f39889e61d05d1a3c729f091f5d90eb6d0106e587"
     }
   ],
   "diagnosticOnlySamePaperUrl": {

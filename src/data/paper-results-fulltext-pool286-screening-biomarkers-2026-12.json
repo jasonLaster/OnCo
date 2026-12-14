@@ -1,0 +1,3345 @@
+{
+  "33255919": [
+    {
+      "id": "p286-lt-ever",
+      "cohort": "p286-lt",
+      "kind": "reported-percentage",
+      "endpoint": "Screened at least once",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "single-group",
+      "assessment": "Over the first seven rounds, 2006 to 2015",
+      "groups": [
+        {
+          "group": "Target age group",
+          "percent": 70.1,
+          "numerator": 459667,
+          "denominator": 655487
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "3. Results",
+        "text": "Between 2006 and 2015, 655,487 men belonged to the target age group of screening (born between the years 1931 and 1966) and 459,667 (70.1%) of them were screened for prostate cancer at least once."
+      }
+    },
+    {
+      "id": "p286-lt-diagnosis",
+      "cohort": "p286-lt",
+      "kind": "reported-percentage",
+      "endpoint": "Prostate cancer diagnosis by screening history",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Over the first seven rounds, 2006 to 2015",
+      "groups": [
+        {
+          "group": "Ever screened",
+          "percent": 5.8,
+          "numerator": 26896,
+          "denominator": 459667
+        },
+        {
+          "group": "Never screened",
+          "percent": 0.7,
+          "numerator": 1455,
+          "denominator": 195820
+        }
+      ],
+      "sourceConflict": {
+        "location": "3. Results",
+        "text": "As seen in the flow chart of the study cohort (Figure 2), 16,061 (56.7%) prostate cancer cases were registered within the screening programme and 10,202 (38.2%) prostate cancers were observed among men who participated in the screening programme at least once, however, prostate cancer was not registered within the program.",
+        "note": "The two registration counts do not sum to the reported total among screened men. The paper does not reconcile them. The printed percentage among screened men also differs slightly from standard rounding of the reported fraction."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "3. Results",
+        "text": "Overall, 5.8% (=26,896 out of 459,667) of screened men were diagnosed with prostate cancer as compared to 0.7% (=1455 out of 195,820) among screening-naïve individuals."
+      }
+    },
+    {
+      "id": "p286-lt-registration",
+      "cohort": "p286-lt-screened",
+      "kind": "event-count",
+      "endpoint": "Prostate cancers by place of registration, 2006 to 2015",
+      "endpointType": "clinical",
+      "population": "Screened men aged 50 to 74 in Lithuania",
+      "groupBasis": "observed-outcome",
+      "groups": [
+        {
+          "group": "Registered within the programme",
+          "events": 16061
+        },
+        {
+          "group": "Registered outside the programme",
+          "events": 10202
+        }
+      ],
+      "sourceConflict": {
+        "location": "3. Results",
+        "text": "Overall, 5.8% (=26,896 out of 459,667) of screened men were diagnosed with prostate cancer as compared to 0.7% (=1455 out of 195,820) among screening-naïve individuals.",
+        "note": "The two registration counts do not sum to the reported total among screened men. The paper does not reconcile them. The bases of the printed registration percentages are unclear."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "3. Results",
+        "text": "As seen in the flow chart of the study cohort (Figure 2), 16,061 (56.7%) prostate cancer cases were registered within the screening programme and 10,202 (38.2%) prostate cancers were observed among men who participated in the screening programme at least once, however, prostate cancer was not registered within the program."
+      }
+    },
+    {
+      "id": "p286-lt-outside-positive",
+      "cohort": "p286-lt-outside",
+      "kind": "reported-percentage",
+      "endpoint": "Positive PSA test",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 with prostate cancer registered outside the programme after screening in Lithuania",
+      "groupBasis": "single-group",
+      "assessment": "Over the first seven rounds, 2006 to 2015",
+      "groups": [
+        {
+          "group": "Cancers registered outside screening",
+          "percent": 60
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "3. Results",
+        "text": "In the group of registered as non-screen detected cancers, 60% of cases were PSA test-positives and prostate cancer diagnosis was reported shortly after the last screening test (median 97 days)."
+      },
+      "context": {
+        "location": "3. Results",
+        "text": "As seen in the flow chart of the study cohort (Figure 2), 16,061 (56.7%) prostate cancer cases were registered within the screening programme and 10,202 (38.2%) prostate cancers were observed among men who participated in the screening programme at least once, however, prostate cancer was not registered within the program."
+      }
+    },
+    {
+      "id": "p286-lt-outside-days",
+      "cohort": "p286-lt-outside",
+      "kind": "continuous-summary",
+      "endpoint": "Time from last screening test to reported diagnosis",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 with prostate cancer registered outside the programme after screening in Lithuania (the exact subset used for the median is unclear)",
+      "groupBasis": "single-group",
+      "measure": "Time from last screening test to reported diagnosis",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Men aged 50 to 74 with prostate cancer registered outside the programme after screening in Lithuania",
+          "summary": {
+            "statistic": "median",
+            "value": 97
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "3. Results",
+        "text": "As seen in the flow chart of the study cohort (Figure 2), 16,061 (56.7%) prostate cancer cases were registered within the screening programme and 10,202 (38.2%) prostate cancers were observed among men who participated in the screening programme at least once, however, prostate cancer was not registered within the program."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "3. Results",
+        "text": "In the group of registered as non-screen detected cancers, 60% of cases were PSA test-positives and prostate cancer diagnosis was reported shortly after the last screening test (median 97 days)."
+      }
+    },
+    {
+      "id": "p286-lt-stage",
+      "cohort": "p286-lt-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Stage IV among diagnosed cases",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 diagnosed with prostate cancer in Lithuania",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At diagnosis, 2006 to 2015",
+      "groups": [
+        {
+          "group": "Never screened",
+          "percent": 12.4
+        },
+        {
+          "group": "Screened, registered in the programme",
+          "percent": 1.2
+        },
+        {
+          "group": "Screened, registered outside the programme",
+          "percent": 2.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "3. Results",
+        "text": "Among the unscreened men, 12.4% of cases were diagnosed with stage IV disease. In contrast, 1.2% and 2.6% were stage IV among prostate cancer registered in screened screen-detected and outside the screening programme in men who participated at least once."
+      }
+    },
+    {
+      "id": "p286-lt-repeat",
+      "cohort": "p286-lt",
+      "kind": "reported-percentage",
+      "endpoint": "More than one PSA test within a round",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Among screened men in the first and last rounds",
+      "groups": [
+        {
+          "group": "First round",
+          "percent": 3.6,
+          "numerator": 3339,
+          "denominator": 92896
+        },
+        {
+          "group": "Last round",
+          "percent": 0.7,
+          "numerator": 1511,
+          "denominator": 223958
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "3. Results",
+        "text": "Among the screened men between 50 and 74 years 3.6% received more than one PSA test in the first round (3339 out of 92,896 = 3.6%) and 0.7% in the seventh screening round (1511 out of 223,958 = 0.7%)."
+      }
+    },
+    {
+      "id": "p286-lt-biopsy-rounds",
+      "cohort": "p286-lt",
+      "kind": "event-count",
+      "endpoint": "Men with repeat biopsies within a screening round",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in the Lithuanian programme",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "First round",
+          "events": 236
+        },
+        {
+          "group": "Last round",
+          "events": 107
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "3. Results",
+        "text": "Between 236 (first round) and 107 (last round) men received more than one biopsy per screening round."
+      }
+    },
+    {
+      "id": "p286-lt-older-rounds",
+      "cohort": "p286-lt-older",
+      "kind": "event-count",
+      "endpoint": "Men screened above the target age",
+      "endpointType": "clinical",
+      "population": "Men older than 74 in the Lithuanian programme",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "First round",
+          "events": 1751
+        },
+        {
+          "group": "Last round",
+          "events": 307
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "3. Results",
+        "text": "Among older than 74-year-old men, a decline in screened individuals from 1751 to 307 was observed."
+      }
+    },
+    {
+      "id": "p286-lt-younger",
+      "cohort": "p286-lt-younger",
+      "kind": "event-count",
+      "endpoint": "Men screened below the programme age range",
+      "endpointType": "clinical",
+      "population": "Men younger than 45 in Lithuania",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Last round",
+          "events": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "3. Results",
+        "text": "Number of younger than 45-year-old men who were screened within the programme varied between 236 and 321 in first five rounds and dropped to 12 individuals in the last round."
+      }
+    },
+    {
+      "id": "p286-lt-coverage",
+      "cohort": "p286-lt",
+      "kind": "observed-proportion",
+      "endpoint": "Screened among men in the target age group",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "numerator": 92896,
+          "denominator": 413997
+        },
+        {
+          "group": "2007",
+          "numerator": 99556,
+          "denominator": 417832
+        },
+        {
+          "group": "2008",
+          "numerator": 121871,
+          "denominator": 422812
+        },
+        {
+          "group": "2009",
+          "numerator": 97407,
+          "denominator": 429535
+        },
+        {
+          "group": "2010 to 2011",
+          "numerator": 184213,
+          "denominator": 466557
+        },
+        {
+          "group": "2012 to 2013",
+          "numerator": 200079,
+          "denominator": 480194
+        },
+        {
+          "group": "2014 to 2015",
+          "numerator": 223958,
+          "denominator": 492291
+        }
+      ],
+      "context": {
+        "location": "Table 1, Target population",
+        "text": "Target population | 413,997 | 417,832 | 422,812 | 429,535 | 466,557 | 480,194 | 492,291"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Table 1, Individuals screened (50–74-year-old)",
+        "text": "Individuals screened (50–74-year-old) | 92,896 | 99,556 | 121,871 | 97,407 | 184,213 | 200,079 | 223,958",
+        "tableHeader": "2006 (R1) | 2007 (R2) | 2008 (R3) | 2009 (R4) | 2010–2011 (R5) | 2012–2013 (R6) | 2014–2015 (R7)"
+      }
+    },
+    {
+      "id": "p286-lt-participation",
+      "cohort": "p286-lt",
+      "kind": "reported-percentage",
+      "endpoint": "Reported participation in each round (%)",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 22.4
+        },
+        {
+          "group": "2007",
+          "percent": 23.8
+        },
+        {
+          "group": "2008",
+          "percent": 28.8
+        },
+        {
+          "group": "2009",
+          "percent": 22.7
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 39.5
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 41.7
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 45.5
+        }
+      ],
+      "context": {
+        "location": "Table 1, Target population",
+        "text": "Target population | 413,997 | 417,832 | 422,812 | 429,535 | 466,557 | 480,194 | 492,291"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Table 1, Coverage (participation rate, %)",
+        "text": "Coverage (participation rate, %) | 22.4 | 23.8 | 28.8 | 22.7 | 39.5 | 41.7 | 45.5",
+        "tableHeader": "2006 (R1) | 2007 (R2) | 2008 (R3) | 2009 (R4) | 2010–2011 (R5) | 2012–2013 (R6) | 2014–2015 (R7)"
+      }
+    },
+    {
+      "id": "p286-lt-negative",
+      "cohort": "p286-lt",
+      "kind": "reported-percentage",
+      "endpoint": "PSA below 3 ng/mL among screened men",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 83.1,
+          "numerator": 77188,
+          "denominator": 92896
+        },
+        {
+          "group": "2007",
+          "percent": 84.6,
+          "numerator": 84201,
+          "denominator": 99556
+        },
+        {
+          "group": "2008",
+          "percent": 86.4,
+          "numerator": 105303,
+          "denominator": 121871
+        },
+        {
+          "group": "2009",
+          "percent": 86.9,
+          "numerator": 84666,
+          "denominator": 97407
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 88.4,
+          "numerator": 162806,
+          "denominator": 184213
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 88.4,
+          "numerator": 176939,
+          "denominator": 200079
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 89.3,
+          "numerator": 199968,
+          "denominator": 223958
+        }
+      ],
+      "context": {
+        "location": "Table 1, Individuals screened (50–74-year-old)",
+        "text": "Individuals screened (50–74-year-old) | 92,896 | 99,556 | 121,871 | 97,407 | 184,213 | 200,079 | 223,958"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Table 1, PSA < 3 ng/mL (%)",
+        "text": "PSA < 3 ng/mL (%) | 77,188 (83.1) | 84,201 (84.6) | 105,303 (86.4) | 84,666 (86.9) | 162,806 (88.4) | 176,939 (88.4) | 199,968 (89.3)",
+        "tableHeader": "2006 (R1) | 2007 (R2) | 2008 (R3) | 2009 (R4) | 2010–2011 (R5) | 2012–2013 (R6) | 2014–2015 (R7)"
+      }
+    },
+    {
+      "id": "p286-lt-positive",
+      "cohort": "p286-lt",
+      "kind": "reported-percentage",
+      "endpoint": "PSA of at least 3 ng/mL among screened men",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 16.9,
+          "numerator": 15708,
+          "denominator": 92896
+        },
+        {
+          "group": "2007",
+          "percent": 15.4,
+          "numerator": 15355,
+          "denominator": 99556
+        },
+        {
+          "group": "2008",
+          "percent": 13.6,
+          "numerator": 16568,
+          "denominator": 121871
+        },
+        {
+          "group": "2009",
+          "percent": 13.1,
+          "numerator": 12741,
+          "denominator": 97407
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 11.6,
+          "numerator": 21407,
+          "denominator": 184213
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 11.6,
+          "numerator": 23140,
+          "denominator": 200079
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 10.7,
+          "numerator": 23990,
+          "denominator": 223958
+        }
+      ],
+      "context": {
+        "location": "Table 1, Individuals screened (50–74-year-old)",
+        "text": "Individuals screened (50–74-year-old) | 92,896 | 99,556 | 121,871 | 97,407 | 184,213 | 200,079 | 223,958"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Table 1, PSA ≥ 3 ng/mL (%)",
+        "text": "PSA ≥ 3 ng/mL (%) | 15,708 (16.9) | 15,355 (15.4) | 16,568 (13.6) | 12,741 (13.1) | 21,407 (11.6) | 23,140 (11.6) | 23,990 (10.7)",
+        "tableHeader": "2006 (R1) | 2007 (R2) | 2008 (R3) | 2009 (R4) | 2010–2011 (R5) | 2012–2013 (R6) | 2014–2015 (R7)"
+      }
+    },
+    {
+      "id": "p286-lt-biopsy",
+      "cohort": "p286-lt",
+      "kind": "reported-percentage",
+      "endpoint": "Biopsy among men with a positive PSA test",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 28.4,
+          "numerator": 4459,
+          "denominator": 15708
+        },
+        {
+          "group": "2007",
+          "percent": 36.3,
+          "numerator": 5574,
+          "denominator": 15355
+        },
+        {
+          "group": "2008",
+          "percent": 35.8,
+          "numerator": 5934,
+          "denominator": 16568
+        },
+        {
+          "group": "2009",
+          "percent": 40.0,
+          "numerator": 5092,
+          "denominator": 12741
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 39.2,
+          "numerator": 8386,
+          "denominator": 21407
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 37.8,
+          "numerator": 8750,
+          "denominator": 23140
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 33.3,
+          "numerator": 7985,
+          "denominator": 23990
+        }
+      ],
+      "context": {
+        "location": "Table 1, PSA ≥ 3 ng/mL (%)",
+        "text": "PSA ≥ 3 ng/mL (%) | 15,708 (16.9) | 15,355 (15.4) | 16,568 (13.6) | 12,741 (13.1) | 21,407 (11.6) | 23,140 (11.6) | 23,990 (10.7)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Table 1, Number of biopsies (% of PSA test-positive)",
+        "text": "Number of biopsies (% of PSA test-positive) | 4459 (28.4) | 5574 (36.3) | 5934 (35.8) | 5092 (40.0) | 8386 (39.2) | 8750 (37.8) | 7985 (33.3)",
+        "tableHeader": "2006 (R1) | 2007 (R2) | 2008 (R3) | 2009 (R4) | 2010–2011 (R5) | 2012–2013 (R6) | 2014–2015 (R7)"
+      },
+      "sourceConflict": {
+        "location": "3. Results",
+        "text": "Between 28.4% and 39.2% of PSA test-positive men received a biopsy of whom 35.9–42.0% were positive for prostate cancer.",
+        "note": "The Results give a lower maximum than the table. The Discussion agrees with the table."
+      }
+    },
+    {
+      "id": "p286-lt-yield",
+      "cohort": "p286-lt",
+      "kind": "reported-percentage",
+      "endpoint": "Reported prostate cancer percentage among biopsies",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 35.9,
+          "numerator": 1509
+        },
+        {
+          "group": "2007",
+          "percent": 36.1,
+          "numerator": 1873
+        },
+        {
+          "group": "2008",
+          "percent": 35.3,
+          "numerator": 1879
+        },
+        {
+          "group": "2009",
+          "percent": 35.9,
+          "numerator": 1647
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 37.6,
+          "numerator": 2836
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 40.2,
+          "numerator": 3210
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 42.0,
+          "numerator": 3107
+        }
+      ],
+      "sourceConflict": {
+        "location": "3. Results",
+        "text": "Between 28.4% and 39.2% of PSA test-positive men received a biopsy of whom 35.9–42.0% were positive for prostate cancer.",
+        "note": "The narrative range differs from the table. The listed counts of biopsies and cancers do not reproduce the percentages. The denominators remain unclear."
+      },
+      "context": {
+        "location": "Table 1, Number of biopsies (% of PSA test-positive)",
+        "text": "Number of biopsies (% of PSA test-positive) | 4459 (28.4) | 5574 (36.3) | 5934 (35.8) | 5092 (40.0) | 8386 (39.2) | 8750 (37.8) | 7985 (33.3)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Table 1, Prostate cancer (% of biopsy)",
+        "text": "Prostate cancer (% of biopsy) | 1509 (35.9) | 1873 (36.1) | 1879 (35.3) | 1647 (35.9) | 2836 (37.6) | 3210 (40.2) | 3107 (42.0)",
+        "tableHeader": "2006 (R1) | 2007 (R2) | 2008 (R3) | 2009 (R4) | 2010–2011 (R5) | 2012–2013 (R6) | 2014–2015 (R7)"
+      }
+    },
+    {
+      "id": "p286-lt-per-positive",
+      "cohort": "p286-lt",
+      "kind": "reported-percentage",
+      "endpoint": "Screen-detected prostate cancer among men with a positive PSA test",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 9.6,
+          "denominator": 15708
+        },
+        {
+          "group": "2007",
+          "percent": 12.2,
+          "denominator": 15355
+        },
+        {
+          "group": "2008",
+          "percent": 11.3,
+          "denominator": 16568
+        },
+        {
+          "group": "2009",
+          "percent": 12.9,
+          "denominator": 12741
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 13.2,
+          "denominator": 21407
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 13.9,
+          "denominator": 23140
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 13.0,
+          "denominator": 23990
+        }
+      ],
+      "sourceConflict": {
+        "location": "3. Results",
+        "text": "The prostate cancer detection rate among PSA test-positive individuals varied between 10.4% and 15.0%.",
+        "note": "The range in the Results differs from the seven percentages in the table."
+      },
+      "context": {
+        "location": "Table 1, PSA ≥ 3 ng/mL (%)",
+        "text": "PSA ≥ 3 ng/mL (%) | 15,708 (16.9) | 15,355 (15.4) | 16,568 (13.6) | 12,741 (13.1) | 21,407 (11.6) | 23,140 (11.6) | 23,990 (10.7)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Table 1, % prostate cancer of PSA test-positive",
+        "text": "% prostate cancer of PSA test-positive | 9.6 | 12.2 | 11.3 | 12.9 | 13.2 | 13.9 | 13.0",
+        "tableHeader": "2006 (R1) | 2007 (R2) | 2008 (R3) | 2009 (R4) | 2010–2011 (R5) | 2012–2013 (R6) | 2014–2015 (R7)"
+      }
+    },
+    {
+      "id": "p286-lt-per-screen",
+      "cohort": "p286-lt",
+      "kind": "reported-percentage",
+      "endpoint": "Screen-detected prostate cancer among screened men",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 1.6,
+          "denominator": 92896
+        },
+        {
+          "group": "2007",
+          "percent": 1.9,
+          "denominator": 99556
+        },
+        {
+          "group": "2008",
+          "percent": 1.5,
+          "denominator": 121871
+        },
+        {
+          "group": "2009",
+          "percent": 1.7,
+          "denominator": 97407
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 1.5,
+          "denominator": 184213
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 1.6,
+          "denominator": 200079
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 1.4,
+          "denominator": 223958
+        }
+      ],
+      "context": {
+        "location": "Table 1, Individuals screened (50–74-year-old)",
+        "text": "Individuals screened (50–74-year-old) | 92,896 | 99,556 | 121,871 | 97,407 | 184,213 | 200,079 | 223,958"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Table 1, % prostate cancer of screened persons",
+        "text": "% prostate cancer of screened persons | 1.6 | 1.9 | 1.5 | 1.7 | 1.5 | 1.6 | 1.4",
+        "tableHeader": "2006 (R1) | 2007 (R2) | 2008 (R3) | 2009 (R4) | 2010–2011 (R5) | 2012–2013 (R6) | 2014–2015 (R7)"
+      }
+    },
+    {
+      "id": "p286-lt-all-cancers",
+      "cohort": "p286-lt",
+      "kind": "event-count",
+      "endpoint": "All prostate cancers among screened men by screening round",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "2006",
+          "events": 2445
+        },
+        {
+          "group": "2007",
+          "events": 3320
+        },
+        {
+          "group": "2008",
+          "events": 3242
+        },
+        {
+          "group": "2009",
+          "events": 2912
+        },
+        {
+          "group": "2010 to 2011",
+          "events": 4796
+        },
+        {
+          "group": "2012 to 2013",
+          "events": 5143
+        },
+        {
+          "group": "2014 to 2015",
+          "events": 5038
+        }
+      ],
+      "context": {
+        "location": "Table 1, Individuals screened (50–74-year-old)",
+        "text": "Individuals screened (50–74-year-old) | 92,896 | 99,556 | 121,871 | 97,407 | 184,213 | 200,079 | 223,958"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Table 1, Prostate cancer (among screened)",
+        "text": "Prostate cancer (among screened) | 2445 | 3320 | 3242 | 2912 | 4796 | 5143 | 5038",
+        "tableHeader": "2006 (R1) | 2007 (R2) | 2008 (R3) | 2009 (R4) | 2010–2011 (R5) | 2012–2013 (R6) | 2014–2015 (R7)"
+      }
+    },
+    {
+      "id": "p286-lt-detection",
+      "cohort": "p286-lt",
+      "kind": "continuous-summary",
+      "endpoint": "Reported cancer detection rate among screened men, scale unclear",
+      "endpointType": "clinical",
+      "population": "Men aged 50 to 74 in Lithuania’s prostate screening programme population",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "2006",
+          "summary": {
+            "statistic": "observed",
+            "value": 2.5
+          }
+        },
+        {
+          "group": "2007",
+          "summary": {
+            "statistic": "observed",
+            "value": 3.2
+          }
+        },
+        {
+          "group": "2008",
+          "summary": {
+            "statistic": "observed",
+            "value": 2.69
+          }
+        },
+        {
+          "group": "2009",
+          "summary": {
+            "statistic": "observed",
+            "value": 2.9
+          }
+        },
+        {
+          "group": "2010 to 2011",
+          "summary": {
+            "statistic": "observed",
+            "value": 2.5
+          }
+        },
+        {
+          "group": "2012 to 2013",
+          "summary": {
+            "statistic": "observed",
+            "value": 2.5
+          }
+        },
+        {
+          "group": "2014 to 2015",
+          "summary": {
+            "statistic": "observed",
+            "value": 2.2
+          }
+        }
+      ],
+      "sourceConflict": {
+        "location": "Table 1, Individuals screened (50–74-year-old)",
+        "text": "Individuals screened (50–74-year-old) | 92,896 | 99,556 | 121,871 | 97,407 | 184,213 | 200,079 | 223,958",
+        "note": "The printed rates do not consistently match the counts of all cancers divided by screened men. They differ from the separate row for screen-detected cancers."
+      },
+      "context": {
+        "location": "Table 1, Prostate cancer (among screened)",
+        "text": "Prostate cancer (among screened) | 2445 | 3320 | 3242 | 2912 | 4796 | 5143 | 5038"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Table 1, Cancer detection rate",
+        "text": "Cancer detection rate | 2.5 | 3.2 | 2.69 | 2.9 | 2.5 | 2.5 | 2.2",
+        "tableHeader": "2006 (R1) | 2007 (R2) | 2008 (R3) | 2009 (R4) | 2010–2011 (R5) | 2012–2013 (R6) | 2014–2015 (R7)"
+      },
+      "measure": "Cancer detection rate",
+      "measureUnit": "Scale not specified in the table"
+    },
+    {
+      "id": "p286-lt-family-negative",
+      "cohort": "p286-lt-family",
+      "kind": "reported-percentage",
+      "endpoint": "PSA below 3 ng/mL among screened men",
+      "endpointType": "clinical",
+      "population": "Men aged 45 to 49 tested in Lithuania, family history unavailable for estimating coverage",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 92.7,
+          "numerator": 1735,
+          "denominator": 1872
+        },
+        {
+          "group": "2007",
+          "percent": 92.9,
+          "numerator": 1928,
+          "denominator": 2075
+        },
+        {
+          "group": "2008",
+          "percent": 93.4,
+          "numerator": 2255,
+          "denominator": 2415
+        },
+        {
+          "group": "2009",
+          "percent": 93.7,
+          "numerator": 1755,
+          "denominator": 1873
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 93.3,
+          "numerator": 2390,
+          "denominator": 2563
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 93.4,
+          "numerator": 1993,
+          "denominator": 2134
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 93.2,
+          "numerator": 1573,
+          "denominator": 1687
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S1 (PDF page 1), men aged 45 to 49",
+        "text": "Individuals screened (45–49- year old) 1872 2075 2415 1873 2563 2134 1687"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Supplementary Table S1 (PDF page 1), men aged 45 to 49",
+        "text": "1735 1928 2255 1755 2390 1993 1573 PSA <3 ng/mL (%) (92.7) (92.9) (93.4) (93.7) (93.3) (93.4) (93.2)"
+      }
+    },
+    {
+      "id": "p286-lt-family-positive",
+      "cohort": "p286-lt-family",
+      "kind": "reported-percentage",
+      "endpoint": "PSA of at least 3 ng/mL among screened men",
+      "endpointType": "clinical",
+      "population": "Men aged 45 to 49 tested in Lithuania, family history unavailable for estimating coverage",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 7.3,
+          "numerator": 137,
+          "denominator": 1872
+        },
+        {
+          "group": "2007",
+          "percent": 7.1,
+          "numerator": 147,
+          "denominator": 2075
+        },
+        {
+          "group": "2008",
+          "percent": 6.6,
+          "numerator": 160,
+          "denominator": 2415
+        },
+        {
+          "group": "2009",
+          "percent": 6.3,
+          "numerator": 118,
+          "denominator": 1873
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 6.7,
+          "numerator": 173,
+          "denominator": 2563
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 6.6,
+          "numerator": 141,
+          "denominator": 2134
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 6.8,
+          "numerator": 114,
+          "denominator": 1687
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S1 (PDF page 1), men aged 45 to 49",
+        "text": "Individuals screened (45–49- year old) 1872 2075 2415 1873 2563 2134 1687"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Supplementary Table S1 (PDF page 1), men aged 45 to 49",
+        "text": "PSA ≥3 ng/mL (%) 137 (7.3) 147 (7.1) 160 (6.6) 118 (6.3) 173 (6.7) 141 (6.6) 114 (6.8)"
+      }
+    },
+    {
+      "id": "p286-lt-family-biopsy",
+      "cohort": "p286-lt-family",
+      "kind": "reported-percentage",
+      "endpoint": "Biopsy among men with a positive PSA test",
+      "endpointType": "clinical",
+      "population": "Men aged 45 to 49 tested in Lithuania, family history unavailable for estimating coverage",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 16.8,
+          "numerator": 23,
+          "denominator": 137
+        },
+        {
+          "group": "2007",
+          "percent": 36.1,
+          "numerator": 53,
+          "denominator": 147
+        },
+        {
+          "group": "2008",
+          "percent": 26.9,
+          "numerator": 43,
+          "denominator": 160
+        },
+        {
+          "group": "2009",
+          "percent": 45.8,
+          "numerator": 54,
+          "denominator": 118
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 46.8,
+          "numerator": 81,
+          "denominator": 173
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 38.3,
+          "numerator": 54,
+          "denominator": 141
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 54.4,
+          "numerator": 62,
+          "denominator": 114
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S1 (PDF page 1), men aged 45 to 49",
+        "text": "PSA ≥3 ng/mL (%) 137 (7.3) 147 (7.1) 160 (6.6) 118 (6.3) 173 (6.7) 141 (6.6) 114 (6.8)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Supplementary Table S1 (PDF page 1), men aged 45 to 49",
+        "text": "Number of biopsies (% of PSA positive) 23 (16.8) 53 (36.1) 43 (26.9) 54 (45.8) 81 (46.8) 54 (38.3) 62 (54.4)"
+      }
+    },
+    {
+      "id": "p286-lt-family-yield",
+      "cohort": "p286-lt-family",
+      "kind": "reported-percentage",
+      "endpoint": "Prostate cancer among men who underwent biopsy",
+      "endpointType": "clinical",
+      "population": "Men aged 45 to 49 tested in Lithuania, family history unavailable for estimating coverage",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 21.7,
+          "numerator": 5,
+          "denominator": 23
+        },
+        {
+          "group": "2007",
+          "percent": 35.8,
+          "numerator": 19,
+          "denominator": 53
+        },
+        {
+          "group": "2008",
+          "percent": 39.5,
+          "numerator": 17,
+          "denominator": 43
+        },
+        {
+          "group": "2009",
+          "percent": 40.7,
+          "numerator": 22,
+          "denominator": 54
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 24.7,
+          "numerator": 20,
+          "denominator": 81
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 40.7,
+          "numerator": 22,
+          "denominator": 54
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 41.9,
+          "numerator": 26,
+          "denominator": 62
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S1 (PDF page 1), men aged 45 to 49",
+        "text": "Number of biopsies (% of PSA positive) 23 (16.8) 53 (36.1) 43 (26.9) 54 (45.8) 81 (46.8) 54 (38.3) 62 (54.4)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Supplementary Table S1 (PDF page 1), men aged 45 to 49",
+        "text": "Prostate cancer (% of biopsy) 5 (21.7) 19 (35.8) 17 (39.5) 22 (40.7) 20 (24.7) 22 (40.7) 26 (41.9)"
+      }
+    },
+    {
+      "id": "p286-lt-family-per-positive",
+      "cohort": "p286-lt-family",
+      "kind": "reported-percentage",
+      "endpoint": "Prostate cancer among men with a positive PSA test",
+      "endpointType": "clinical",
+      "population": "Men aged 45 to 49 tested in Lithuania, family history unavailable for estimating coverage",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 3.6,
+          "denominator": 137
+        },
+        {
+          "group": "2007",
+          "percent": 12.9,
+          "denominator": 147
+        },
+        {
+          "group": "2008",
+          "percent": 10.6,
+          "denominator": 160
+        },
+        {
+          "group": "2009",
+          "percent": 18.6,
+          "denominator": 118
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 11.6,
+          "denominator": 173
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 15.6,
+          "denominator": 141
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 22.8,
+          "denominator": 114
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S1 (PDF page 1), men aged 45 to 49",
+        "text": "PSA ≥3 ng/mL (%) 137 (7.3) 147 (7.1) 160 (6.6) 118 (6.3) 173 (6.7) 141 (6.6) 114 (6.8)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Supplementary Table S1 (PDF page 1), men aged 45 to 49",
+        "text": "% prostate cancer of test- positive 3.6 12.9 10.6 18.6 11.6 15.6 22.8"
+      }
+    },
+    {
+      "id": "p286-lt-family-per-screen",
+      "cohort": "p286-lt-family",
+      "kind": "reported-percentage",
+      "endpoint": "Prostate cancer among screened men",
+      "endpointType": "clinical",
+      "population": "Men aged 45 to 49 tested in Lithuania, family history unavailable for estimating coverage",
+      "groupBasis": "measured-characteristic",
+      "assessment": "One record per man per round, retaining the most advanced finding. Annual through 2009, then two-year rounds through 2015. Men could return across rounds.",
+      "groups": [
+        {
+          "group": "2006",
+          "percent": 0.3,
+          "denominator": 1872
+        },
+        {
+          "group": "2007",
+          "percent": 0.9,
+          "denominator": 2075
+        },
+        {
+          "group": "2008",
+          "percent": 0.7,
+          "denominator": 2415
+        },
+        {
+          "group": "2009",
+          "percent": 1.2,
+          "denominator": 1873
+        },
+        {
+          "group": "2010 to 2011",
+          "percent": 0.8,
+          "denominator": 2563
+        },
+        {
+          "group": "2012 to 2013",
+          "percent": 1.0,
+          "denominator": 2134
+        },
+        {
+          "group": "2014 to 2015",
+          "percent": 1.5,
+          "denominator": 1687
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S1 (PDF page 1), men aged 45 to 49",
+        "text": "Individuals screened (45–49- year old) 1872 2075 2415 1873 2563 2134 1687"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "Supplementary Table S1 (PDF page 1), men aged 45 to 49",
+        "text": "% prostate cancer of screened persons 0.3 0.9 0.7 1.2 0.8 1.0 1.5"
+      }
+    },
+    {
+      "id": "p286-lt-tests",
+      "cohort": "p286-lt-tests",
+      "kind": "continuous-summary",
+      "endpoint": "Tests performed during 2006 to 2015",
+      "endpointType": "clinical",
+      "population": "PSA tests in Lithuania’s screening programme across all ages, including repeat tests",
+      "groupBasis": "measured-characteristic",
+      "measure": "PSA tests performed",
+      "measureUnit": "tests",
+      "groups": [
+        {
+          "group": "All ages",
+          "summary": {
+            "statistic": "observed",
+            "value": 1179283
+          }
+        },
+        {
+          "group": "Target age group",
+          "summary": {
+            "statistic": "observed",
+            "value": 1044448
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760278/",
+        "location": "3. Results",
+        "text": "A total of 1,179,283 PSA tests were performed and 1,044,448 tests were performed within the target population."
+      }
+    }
+  ],
+  "30240661": [
+    {
+      "id": "p286-follow",
+      "cohort": "p286-pdac",
+      "kind": "continuous-summary",
+      "endpoint": "Follow-up across the full cohort",
+      "endpointType": "clinical",
+      "population": "People with pancreatic ductal adenocarcinoma at one centre",
+      "groupBasis": "single-group",
+      "measure": "Follow-up across the full cohort",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "People with pancreatic ductal adenocarcinoma at one centre",
+          "summary": {
+            "statistic": "median",
+            "value": 187
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "A total of 318 blood samples from 123 patients with metastatic disease and 107 blood samples from 71 patients with localized resectable tumors were profiled with ddPCR."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "Median follow-up time for all patients was 187 days."
+      }
+    },
+    {
+      "id": "p286-samples",
+      "cohort": "p286-pdac",
+      "kind": "event-count",
+      "endpoint": "Blood samples profiled by disease extent, including repeat draws",
+      "endpointType": "clinical",
+      "population": "People with pancreatic ductal adenocarcinoma at one centre",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Metastatic",
+          "events": 318
+        },
+        {
+          "group": "Localised",
+          "events": 107
+        }
+      ],
+      "analysisUnit": "specimens",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "A total of 318 blood samples from 123 patients with metastatic disease and 107 blood samples from 71 patients with localized resectable tumors were profiled with ddPCR."
+      }
+    },
+    {
+      "id": "p286-participants",
+      "cohort": "p286-pdac",
+      "kind": "event-count",
+      "endpoint": "Patients contributing samples by disease extent",
+      "endpointType": "clinical",
+      "population": "People with pancreatic ductal adenocarcinoma at one centre",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Metastatic",
+          "events": 123
+        },
+        {
+          "group": "Localised",
+          "events": 71
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "A total of 318 blood samples from 123 patients with metastatic disease and 107 blood samples from 71 patients with localized resectable tumors were profiled with ddPCR."
+      }
+    },
+    {
+      "id": "p286-met-baseline",
+      "cohort": "p286-met",
+      "kind": "reported-percentage",
+      "endpoint": "KRAS mutation detection at baseline",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy (assay-specific denominators unclear)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At presentation before treatment, by droplet digital PCR",
+      "groups": [
+        {
+          "group": "Exosome DNA",
+          "percent": 61
+        },
+        {
+          "group": "Circulating tumour DNA",
+          "percent": 53
+        }
+      ],
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "Although our detection rates of KRAS mutant molecules are relatively modest at 32%−41% in baseline treatment-naïve metastatic patients based on the liquid biopsy compartment, a fact that may limit the number of patients who may benefit from such an assay, when we look at general detection in both compartments at once, detection rates increase to 73.1%, which is near the theoretical limit of our assay.",
+        "note": "The Discussion gives a different range later on. Its opening paragraph agrees with the Results. The text does not give the denominators for each assay."
+      },
+      "context": {
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "A total of 318 blood samples from 123 patients with metastatic disease and 107 blood samples from 71 patients with localized resectable tumors were profiled with ddPCR."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "ExoDNA and ctDNA profiled at baseline treatment-naïve status showed KRAS mutation detection rates of 61% and 53%, respectively, in patients with metastatic disease and 38% and 34%, respectively, in patients with localized disease (Figure 1A and B)."
+      }
+    },
+    {
+      "id": "p286-local-baseline",
+      "cohort": "p286-local",
+      "kind": "reported-percentage",
+      "endpoint": "KRAS mutation detection at baseline",
+      "endpointType": "clinical",
+      "population": "People with localised pancreatic ductal adenocarcinoma before treatment (assay-specific denominators unclear)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At presentation before treatment, by droplet digital PCR",
+      "groups": [
+        {
+          "group": "Exosome DNA",
+          "percent": 38
+        },
+        {
+          "group": "Circulating tumour DNA",
+          "percent": 34
+        }
+      ],
+      "context": {
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "A total of 318 blood samples from 123 patients with metastatic disease and 107 blood samples from 71 patients with localized resectable tumors were profiled with ddPCR."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "ExoDNA and ctDNA profiled at baseline treatment-naïve status showed KRAS mutation detection rates of 61% and 53%, respectively, in patients with metastatic disease and 38% and 34%, respectively, in patients with localized disease (Figure 1A and B)."
+      }
+    },
+    {
+      "id": "p286-cysts",
+      "cohort": "p286-cysts",
+      "kind": "reported-percentage",
+      "endpoint": "KRAS mutation detection in disease controls",
+      "endpointType": "clinical",
+      "population": "People with pancreatic cysts",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Control plasma testing, timing relative to care unspecified",
+      "groups": [
+        {
+          "group": "Exosome DNA",
+          "percent": 12,
+          "numerator": 3,
+          "denominator": 25
+        },
+        {
+          "group": "Circulating tumour DNA",
+          "percent": 16,
+          "numerator": 4,
+          "denominator": 25
+        }
+      ],
+      "context": {
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "To determine the prevalence of circulating mutational events in other pancreatic diseases, an additional 37 patients with pancreatic lesions were evaluated for KRAS mutations in exoDNA and ctDNA (Supplementary Table 3)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "Mutation detection rates were 12% (3/25) and 16% (4/25) for pancreatic cysts and 25% (3/12) and 17% (2/12) for nonneoplastic pancreatic disease for exoDNA and ctDNA, respectively."
+      }
+    },
+    {
+      "id": "p286-benign",
+      "cohort": "p286-benign",
+      "kind": "reported-percentage",
+      "endpoint": "KRAS mutation detection in disease controls",
+      "endpointType": "clinical",
+      "population": "People with nonneoplastic pancreatic disease",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Control plasma testing, timing relative to care unspecified",
+      "groups": [
+        {
+          "group": "Exosome DNA",
+          "percent": 25,
+          "numerator": 3,
+          "denominator": 12
+        },
+        {
+          "group": "Circulating tumour DNA",
+          "percent": 17,
+          "numerator": 2,
+          "denominator": 12
+        }
+      ],
+      "context": {
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "To determine the prevalence of circulating mutational events in other pancreatic diseases, an additional 37 patients with pancreatic lesions were evaluated for KRAS mutations in exoDNA and ctDNA (Supplementary Table 3)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "Mutation detection rates were 12% (3/25) and 16% (4/25) for pancreatic cysts and 25% (3/12) and 17% (2/12) for nonneoplastic pancreatic disease for exoDNA and ctDNA, respectively."
+      }
+    },
+    {
+      "id": "p286-resected-agreement",
+      "cohort": "p286-resected",
+      "kind": "reported-percentage",
+      "endpoint": "Agreement with tissue on KRAS mutation detection",
+      "endpointType": "clinical",
+      "population": "Resected primary pancreatic tumours",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Matched blood and tissue testing, sampling interval unspecified",
+      "groups": [
+        {
+          "group": "Exosome DNA",
+          "percent": 95.5,
+          "denominator": 22
+        },
+        {
+          "group": "Circulating tumour DNA",
+          "percent": 68.2,
+          "denominator": 22
+        }
+      ],
+      "analysisUnit": "tumours",
+      "context": {
+        "location": "Discussion",
+        "text": "We thus selected a subset of 34 patients with localized disease with available matched tissues, where concordance rates ranged from 66.7% to 95.5% depending on the liquid biopsy platform and tissue source."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "Concordance among 22 surgically resected primary pancreatic tumors was 95.5% and 68.2% for exoDNA and ctDNA, respectively, whereas concordance from 12 samples derived by fine needle aspirates was 83.3% and 66.8% for exoDNA and ctDNA, respectively."
+      },
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "Concordance rates of KRAS mutations present in surgically resected tissue and detected in liquid biopsy samples were greater than 95%.",
+        "note": "The abstract summarises agreement as above 95%. The Results distinguish the two assays and tissue sources."
+      }
+    },
+    {
+      "id": "p286-fna-agreement",
+      "cohort": "p286-fna",
+      "kind": "reported-percentage",
+      "endpoint": "Agreement with tissue on KRAS mutation detection",
+      "endpointType": "clinical",
+      "population": "Pancreatic fine needle aspirates",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Matched blood and tissue testing, sampling interval unspecified",
+      "groups": [
+        {
+          "group": "Exosome DNA",
+          "percent": 83.3,
+          "denominator": 12
+        },
+        {
+          "group": "Circulating tumour DNA",
+          "percent": 66.8,
+          "denominator": 12
+        }
+      ],
+      "analysisUnit": "specimens",
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "We thus selected a subset of 34 patients with localized disease with available matched tissues, where concordance rates ranged from 66.7% to 95.5% depending on the liquid biopsy platform and tissue source.",
+        "note": "The Results give a slightly higher percentage for circulating tumour DNA than the lower limit in the Discussion. The printed percentage also does not follow from an integer count among the reported aspirates."
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "We thus selected a subset of 34 patients with localized disease with available matched tissues, where concordance rates ranged from 66.7% to 95.5% depending on the liquid biopsy platform and tissue source."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "Concordance among 22 surgically resected primary pancreatic tumors was 95.5% and 68.2% for exoDNA and ctDNA, respectively, whereas concordance from 12 samples derived by fine needle aspirates was 83.3% and 66.8% for exoDNA and ctDNA, respectively."
+      }
+    },
+    {
+      "id": "p286-met-local",
+      "cohort": "p286-met-local",
+      "kind": "stated-comparison",
+      "endpoint": "Circulating KRAS mutant allele fraction at presentation",
+      "endpointType": "clinical",
+      "population": "Metastatic cancer and localised cancer",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Metastatic cancer"
+        },
+        {
+          "group": "Localised cancer"
+        }
+      ],
+      "direction": "Higher in the group with metastatic cancer",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "When all patient populations were compared, those with metastatic disease had significantly greater circulating mutant allelic fractions (MAFs) of KRAS compared with patients with localized disease and pancreatic cysts (Figure 1C and Supplementary Table 2). Patients with localized disease had significantly greater MAF than patients with pancreatic cysts."
+      }
+    },
+    {
+      "id": "p286-met-cyst",
+      "cohort": "p286-met-cyst",
+      "kind": "stated-comparison",
+      "endpoint": "Circulating KRAS mutant allele fraction at presentation",
+      "endpointType": "clinical",
+      "population": "Metastatic cancer and pancreatic cysts",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Metastatic cancer"
+        },
+        {
+          "group": "Pancreatic cysts"
+        }
+      ],
+      "direction": "Higher in the group with metastatic cancer",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "When all patient populations were compared, those with metastatic disease had significantly greater circulating mutant allelic fractions (MAFs) of KRAS compared with patients with localized disease and pancreatic cysts (Figure 1C and Supplementary Table 2). Patients with localized disease had significantly greater MAF than patients with pancreatic cysts."
+      }
+    },
+    {
+      "id": "p286-local-cyst",
+      "cohort": "p286-local-cyst",
+      "kind": "stated-comparison",
+      "endpoint": "Circulating KRAS mutant allele fraction at presentation",
+      "endpointType": "clinical",
+      "population": "Localised cancer and pancreatic cysts",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Localised cancer"
+        },
+        {
+          "group": "Pancreatic cysts"
+        }
+      ],
+      "direction": "Higher in the group with localised cancer",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Characteristics of Patients Undergoing Liquid Biopsies",
+        "text": "When all patient populations were compared, those with metastatic disease had significantly greater circulating mutant allelic fractions (MAFs) of KRAS compared with patients with localized disease and pancreatic cysts (Figure 1C and Supplementary Table 2). Patients with localized disease had significantly greater MAF than patients with pancreatic cysts."
+      }
+    },
+    {
+      "id": "p286-neo-baseline",
+      "cohort": "p286-neo",
+      "kind": "reported-percentage",
+      "endpoint": "KRAS mutation detection before neoadjuvant therapy",
+      "endpointType": "clinical",
+      "population": "People with localised pancreatic cancer sampled before and at completion of neoadjuvant therapy",
+      "groupBasis": "measured-characteristic",
+      "assessment": "At presentation before treatment, by droplet digital PCR",
+      "groups": [
+        {
+          "group": "Exosome DNA",
+          "percent": 41,
+          "numerator": 14,
+          "denominator": 34
+        },
+        {
+          "group": "Circulating tumour DNA",
+          "percent": 32,
+          "numerator": 11,
+          "denominator": 34
+        }
+      ],
+      "context": {
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "A total of 34 PDAC patients with localized disease were serially monitored during neoadjuvant therapy, comprising 68 cumulative blood draws taken at baseline and after the completion of neoadjuvant therapy (Supplementary Table 5)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "Mutant KRAS was detected at baseline in 41% (14/34) and 32% (11/34) of patients in exoDNA and ctDNA, respectively."
+      }
+    },
+    {
+      "id": "p286-neo-resection",
+      "cohort": "p286-neo",
+      "kind": "reported-percentage",
+      "endpoint": "Surgical resection after neoadjuvant therapy",
+      "endpointType": "clinical",
+      "population": "People with localised pancreatic cancer sampled before and at completion of neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "assessment": "After completion of preoperative therapy",
+      "groups": [
+        {
+          "group": "Paired blood draws",
+          "percent": 50,
+          "numerator": 17,
+          "denominator": 34
+        }
+      ],
+      "context": {
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "A total of 34 PDAC patients with localized disease were serially monitored during neoadjuvant therapy, comprising 68 cumulative blood draws taken at baseline and after the completion of neoadjuvant therapy (Supplementary Table 5)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "Among the patients monitored, 50% (17/34) had subsequent surgical resection given an absence of disease progression, compared with 50% who experienced disease progression, primarily manifesting as the emergence of new metastatic lesions."
+      }
+    },
+    {
+      "id": "p286-neo-progress",
+      "cohort": "p286-neo",
+      "kind": "reported-percentage",
+      "endpoint": "Disease progression precluding surgery",
+      "endpointType": "clinical",
+      "population": "People with localised pancreatic cancer sampled before and at completion of neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "assessment": "At reassessment after preoperative therapy",
+      "groups": [
+        {
+          "group": "Paired blood draws",
+          "percent": 50,
+          "denominator": 34
+        }
+      ],
+      "context": {
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "A total of 34 PDAC patients with localized disease were serially monitored during neoadjuvant therapy, comprising 68 cumulative blood draws taken at baseline and after the completion of neoadjuvant therapy (Supplementary Table 5)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "Among the patients monitored, 50% (17/34) had subsequent surgical resection given an absence of disease progression, compared with 50% who experienced disease progression, primarily manifesting as the emergence of new metastatic lesions."
+      }
+    },
+    {
+      "id": "p286-neo-fall",
+      "cohort": "p286-neo-surgery",
+      "kind": "reported-percentage",
+      "endpoint": "Fall in exosome KRAS mutant allele fraction",
+      "endpointType": "clinical",
+      "population": "People with localised pancreatic cancer sampled before and at completion of neoadjuvant therapy who underwent surgery",
+      "groupBasis": "single-group",
+      "assessment": "From baseline to completion of preoperative therapy",
+      "groups": [
+        {
+          "group": "Resection",
+          "percent": 71,
+          "numerator": 12,
+          "denominator": 17
+        }
+      ],
+      "subgroup": {
+        "definition": "Subsequent resection",
+        "basis": "observed-outcome"
+      },
+      "context": {
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "A total of 34 PDAC patients with localized disease were serially monitored during neoadjuvant therapy, comprising 68 cumulative blood draws taken at baseline and after the completion of neoadjuvant therapy (Supplementary Table 5)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "Specifically, among patients who had resection, 71% (12/17) experienced a decrease in exoKRAS MAF from baseline treatment-naïve values, and in those patients who did not, 16 of 17 (94%) saw an increase or no change in KRAS MAF in exoDNA from baseline status."
+      }
+    },
+    {
+      "id": "p286-neo-no-fall",
+      "cohort": "p286-neo-nosurgery",
+      "kind": "reported-percentage",
+      "endpoint": "Stable or rising exosome KRAS mutant allele fraction",
+      "endpointType": "clinical",
+      "population": "People with localised pancreatic cancer sampled before and at completion of neoadjuvant therapy who did not undergo surgery",
+      "groupBasis": "single-group",
+      "assessment": "From baseline to completion of preoperative therapy",
+      "groups": [
+        {
+          "group": "No resection",
+          "percent": 94,
+          "numerator": 16,
+          "denominator": 17
+        }
+      ],
+      "subgroup": {
+        "definition": "No subsequent resection",
+        "basis": "observed-outcome"
+      },
+      "context": {
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "A total of 34 PDAC patients with localized disease were serially monitored during neoadjuvant therapy, comprising 68 cumulative blood draws taken at baseline and after the completion of neoadjuvant therapy (Supplementary Table 5)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "Specifically, among patients who had resection, 71% (12/17) experienced a decrease in exoKRAS MAF from baseline treatment-naïve values, and in those patients who did not, 16 of 17 (94%) saw an increase or no change in KRAS MAF in exoDNA from baseline status."
+      }
+    },
+    {
+      "id": "p286-neo-odds",
+      "cohort": "p286-neo",
+      "kind": "relative-effect",
+      "endpoint": "Surgical resection after neoadjuvant therapy",
+      "endpointType": "clinical",
+      "population": "People with localised pancreatic cancer sampled before and at completion of neoadjuvant therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "group": "Fall in exosome KRAS mutant allele fraction",
+      "referenceGroup": "Increase or no change in exosome KRAS mutant allele fraction in the reported counts",
+      "estimate": 38.4,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.95,
+        "upper": 373.3
+      },
+      "hypothesisTest": {
+        "pValue": 0.0002,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "Specifically, among patients who had resection, 71% (12/17) experienced a decrease in exoKRAS MAF from baseline treatment-naïve values, and in those patients who did not, 16 of 17 (94%) saw an increase or no change in KRAS MAF in exoDNA from baseline status."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "In this cohort, reduction in exoKRAS MAF from baseline at the completion of neoadjuvant therapy was significantly correlated with surgical resection, and the reverse was true for patients who did not emerge as surgical candidates (odds ratio [OR], 38.4; 95% confidence interval [CI], 3.95–373.3; P = .0002) (Figure 2A and B)."
+      },
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "In the 34 patients with potentially resectable tumors, an increase in exoDNA level after neoadjuvant therapy was significantly associated with disease progression (P = .003), whereas ctDNA did not show correlations with outcomes.",
+        "note": "The abstract describes rising levels and progression. The body reports a separate test for a decrease and resection. The tests cannot be interchanged."
+      }
+    },
+    {
+      "id": "p286-neo-ca",
+      "cohort": "p286-neo-ca",
+      "kind": "relative-effect",
+      "endpoint": "Surgical resection after neoadjuvant therapy",
+      "endpointType": "clinical",
+      "population": "People with localised pancreatic cancer sampled before and at completion of neoadjuvant therapy excluding CA 19-9 nonexpressors",
+      "groupBasis": "measured-characteristic",
+      "measure": "odds-ratio",
+      "group": "Change in CA 19-9 after excluding nonexpressors",
+      "referenceGroup": "Reference change not specified in the Results",
+      "estimate": 28,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.65,
+        "upper": 295.9
+      },
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "Excluded CA 19-9 below 37 U/mL. Analysed count unavailable",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "In fact, a decrease in exoDNA KRAS MAF (but not ctDNA) between the beginning and the end of neoadjuvant therapy was significantly correlated with eventual surgical resection, when compared with those patients experiencing a rise in exoDNA KRAS MAF (OR, 38.4; 95% CI, 3.95–373.3; P = .0002). Although this same correlation held true for CA19–9 (OR, 28.0; 95% CI, 2.65–295.9; P = .003)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "After eliminating those patients who were considered as nonexpressors of CA19–9 (values <37 U/mL), changes in CA19–9 were also significantly correlated with those patients likely to have surgery (OR, 28.0; CI, 2.65–295.9; P = .003)."
+      }
+    },
+    {
+      "id": "p286-neo-ct",
+      "cohort": "p286-neo",
+      "kind": "stated-comparison",
+      "endpoint": "Resectability after preoperative therapy",
+      "endpointType": "clinical",
+      "population": "People with localised pancreatic cancer sampled before and at completion of neoadjuvant therapy",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Fall in circulating tumour DNA"
+        },
+        {
+          "group": "No fall in circulating tumour DNA"
+        }
+      ],
+      "direction": "No association reported between change in circulating tumour DNA and resectability",
+      "statedSignificance": "not-significant",
+      "context": {
+        "location": "Discussion",
+        "text": "In fact, a decrease in exoDNA KRAS MAF (but not ctDNA) between the beginning and the end of neoadjuvant therapy was significantly correlated with eventual surgical resection, when compared with those patients experiencing a rise in exoDNA KRAS MAF (OR, 38.4; 95% CI, 3.95–373.3; P = .0002)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "This correlation between changes in KRAS MAF and resectability, however, was not seen with ctDNA."
+      }
+    },
+    {
+      "id": "p286-met-progressed",
+      "cohort": "p286-met",
+      "kind": "reported-percentage",
+      "endpoint": "Imaging progression",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma at presentation, analysis denominator unspecified",
+      "groupBasis": "single-group",
+      "assessment": "Through last follow-up, exact denominator unclear",
+      "groups": [
+        {
+          "group": "Metastatic disease",
+          "percent": 63,
+          "numerator": 66
+        }
+      ],
+      "context": {
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "Among patients with metastatic PDAC, clinical characteristics at the time of presentation were grouped according to exoDNA and ctDNA status (Supplementary Table 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "Overall, 66 (63%) had experienced radiologic progression, and 69 (67%) were still alive at last follow-up date."
+      }
+    },
+    {
+      "id": "p286-met-alive",
+      "cohort": "p286-met",
+      "kind": "reported-percentage",
+      "endpoint": "Alive at last follow-up",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma at presentation, analysis denominator unspecified",
+      "groupBasis": "single-group",
+      "assessment": "Through last follow-up, exact denominator unclear",
+      "groups": [
+        {
+          "group": "Metastatic disease",
+          "percent": 67,
+          "numerator": 69
+        }
+      ],
+      "context": {
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "Among patients with metastatic PDAC, clinical characteristics at the time of presentation were grouped according to exoDNA and ctDNA status (Supplementary Table 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "Overall, 66 (63%) had experienced radiologic progression, and 69 (67%) were still alive at last follow-up date."
+      }
+    },
+    {
+      "id": "p286-exo-progression",
+      "cohort": "p286-met",
+      "kind": "comparison-test",
+      "endpoint": "Baseline exosome KRAS mutant allele fraction",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma",
+      "groupBasis": "observed-outcome",
+      "groups": [
+        "Progression",
+        "No progression"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Wilcoxon signed-rank"
+      },
+      "context": {
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "Among patients with metastatic PDAC, clinical characteristics at the time of presentation were grouped according to exoDNA and ctDNA status (Supplementary Table 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "Patients who experienced progression during serial monitoring or succumbed to disease had higher KRAS MAF in exoDNA at presentation (Wil- coxon signed-rank tests, P = .03 and P = .01, respectively) compared with those whose disease had not progressed (Supplementary Figure 2A)."
+      }
+    },
+    {
+      "id": "p286-exo-death",
+      "cohort": "p286-met",
+      "kind": "comparison-test",
+      "endpoint": "Baseline exosome KRAS mutant allele fraction",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma",
+      "groupBasis": "observed-outcome",
+      "groups": [
+        "Died of disease",
+        "No progression as described by the authors"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "test": "Wilcoxon signed-rank"
+      },
+      "context": {
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "Among patients with metastatic PDAC, clinical characteristics at the time of presentation were grouped according to exoDNA and ctDNA status (Supplementary Table 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "Patients who experienced progression during serial monitoring or succumbed to disease had higher KRAS MAF in exoDNA at presentation (Wil- coxon signed-rank tests, P = .03 and P = .01, respectively) compared with those whose disease had not progressed (Supplementary Figure 2A)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma",
+      "variables": [
+        "Circulating tumour DNA KRAS mutant allele fraction at presentation",
+        "Survival"
+      ],
+      "coefficient": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "ctDNA tumor burden, as measured by KRAS MAF at presentation, was also significantly associated with survival (P = .03) (Supplementary Figure 2B)."
+      }
+    },
+    {
+      "id": "p286-site",
+      "cohort": "p286-met",
+      "kind": "comparison-test",
+      "endpoint": "KRAS mutant allele fraction at presentation in both DNA sources, shared test",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Liver metastases",
+        "Isolated lung and peritoneal lesions"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "This correlation was likely affected by the fact that patients with metastasis to the liver have larger volume of lesions than those with isolated lung and peritoneal metastases (Supplementary Figure 3C)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "Patients with liver metastatic lesions had a significantly greater KRAS MAF in exoDNA and ctDNA than patients with isolated lung and peritoneal lesions (P = .04) (Supplementary Figure 3A and B)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma",
+      "variables": [
+        "Exosome DNA KRAS mutant allele fraction at presentation",
+        "Sum of lesion diameters"
+      ],
+      "coefficient": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.035,
+        "relation": "equal",
+        "test": "Linear regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "In fact, on linear regression analysis, exoDNA and ctDNA KRAS MAFs at presentation were significantly correlated with tumor size as measured by total sum of lesion diameters (P = .035 and P = .0008, respectively) (Supplementary Figure 4)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma",
+      "variables": [
+        "Circulating tumour DNA KRAS mutant allele fraction at presentation",
+        "Sum of lesion diameters"
+      ],
+      "coefficient": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0008,
+        "relation": "equal",
+        "test": "Linear regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "In fact, on linear regression analysis, exoDNA and ctDNA KRAS MAFs at presentation were significantly correlated with tumor size as measured by total sum of lesion diameters (P = .035 and P = .0008, respectively) (Supplementary Figure 4)."
+      }
+    },
+    {
+      "id": "p286-performance",
+      "cohort": "p286-met",
+      "kind": "stated-comparison",
+      "endpoint": "KRAS mutant allele fraction at presentation",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Worse performance status"
+        },
+        {
+          "group": "Better performance status"
+        }
+      ],
+      "direction": "Higher with worse performance status",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Clinical Correlates of Liquid Biopsy Samples at Presentation in Patients With Metastatic PDAC",
+        "text": "Additionally, patients with progressively worse ECOG performance status harbored significantly greater KRAS MAF (Supplementary Figure 5)."
+      }
+    },
+    {
+      "id": "p286-ct-pfs-median",
+      "cohort": "p286-base",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "unit": "days",
+      "groups": [
+        {
+          "group": "Detectable circulating tumour DNA",
+          "median": 118
+        },
+        {
+          "group": "No detectable circulating tumour DNA",
+          "median": 321
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Materials and Methods, Study Design",
+        "text": "PFS was defined by the time from start of first-line therapy to progression based on CT restaging imaging."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "For example, any detectable ctDNA was associated with significantly shorter PFS (log-rank test: HR, 1.93; 95% CI, 1.15–3.22; P = .012) with a median PFS of 118 vs 321 days (for detection vs no detection, respectively) (Figure 3B)."
+      }
+    },
+    {
+      "id": "p286-ca-pfs",
+      "cohort": "p286-base",
+      "kind": "comparison-test",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "CA 19-9 at least 300 U/mL",
+        "CA 19-9 below 300 U/mL"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "Similarly, survival analyses of the standard clinical biomarker CA19–9 (Supplementary Figure 6) showed that patients with a CA19–9 ≥300 U/mL at treatment-naïve presentation had worse OS (P = .023), with PFS trending toward significance (P = .06)."
+      }
+    },
+    {
+      "id": "p286-ct-os-median",
+      "cohort": "p286-base",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "unit": "days",
+      "groups": [
+        {
+          "group": "Detectable circulating tumour DNA",
+          "median": 258
+        },
+        {
+          "group": "No detectable circulating tumour DNA",
+          "median": 440
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "Detectable ctDNA also showed shorter OS (HR, 2.36; 95% CI, 1.16–4.79; P = .018) with a median OS of 258 vs 440 days (detection vs no detection, respectively) (Figure 3B)."
+      }
+    },
+    {
+      "id": "p286-ca-os",
+      "cohort": "p286-base",
+      "kind": "comparison-test",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "CA 19-9 at least 300 U/mL",
+        "CA 19-9 below 300 U/mL"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.023,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "Similarly, survival analyses of the standard clinical biomarker CA19–9 (Supplementary Figure 6) showed that patients with a CA19–9 ≥300 U/mL at treatment-naïve presentation had worse OS (P = .023), with PFS trending toward significance (P = .06)."
+      }
+    },
+    {
+      "id": "p286-ct-km-pfs",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Detectable circulating tumour DNA",
+      "referenceGroup": "No detectable circulating tumour DNA",
+      "estimate": 1.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.15,
+        "upper": 3.22
+      },
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "unadjusted",
+      "context": {
+        "location": "Materials and Methods, Study Design",
+        "text": "PFS was defined by the time from start of first-line therapy to progression based on CT restaging imaging."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "For example, any detectable ctDNA was associated with significantly shorter PFS (log-rank test: HR, 1.93; 95% CI, 1.15–3.22; P = .012) with a median PFS of 118 vs 321 days (for detection vs no detection, respectively) (Figure 3B)."
+      }
+    },
+    {
+      "id": "p286-ct-km-os",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Detectable circulating tumour DNA",
+      "referenceGroup": "No detectable circulating tumour DNA",
+      "estimate": 2.36,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.16,
+        "upper": 4.79
+      },
+      "hypothesisTest": {
+        "pValue": 0.018,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "Detectable ctDNA also showed shorter OS (HR, 2.36; 95% CI, 1.16–4.79; P = .018) with a median OS of 258 vs 440 days (detection vs no detection, respectively) (Figure 3B)."
+      }
+    },
+    {
+      "id": "p286-exo-km-pfs",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Exosome KRAS mutant allele fraction above 5%",
+      "referenceGroup": "Lower fraction, boundary unclear",
+      "estimate": 4.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.47,
+        "upper": 9.26
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "unadjusted",
+      "sourceConflict": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "With a Cox regression model (Supplementary Table 6), univariate analysis showed that KRAS MAF ≥5% in exoDNA (HR, 3.5; 95% CI, 2.1–5.9; P < .0001) and any ctDNA detection (HR, 1.8; 95% CI, 1.1–3.0; P = .019) were significantly associated with shorter PFS.",
+        "note": "The Kaplan-Meier paragraph prints a strict inequality and the Cox model includes the boundary."
+      },
+      "context": {
+        "location": "Materials and Methods, Study Design",
+        "text": "PFS was defined by the time from start of first-line therapy to progression based on CT restaging imaging."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "In the context of exoDNA, an optimal exoKRAS MAF was determined to be 5%. Using this threshold of 5% KRAS MAF, 5% KRAS MAF >5% was significantly associated with reduced PFS (HR, 4.78; 95% CI, 2.47–9.26; P < .0001) and OS (HR, 7.31; 95% CI, 3.15–17.00; P < .0001) on Kaplan-Meier analysis (Figure 3A)."
+      }
+    },
+    {
+      "id": "p286-exo-km-os",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Exosome KRAS mutant allele fraction above 5%",
+      "referenceGroup": "Lower fraction, boundary unclear",
+      "estimate": 7.31,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.15,
+        "upper": 17
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "sourceConflict": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "For OS, KRAS MAF ≥5% in exoDNA (HR, 4.6; 95% CI, 2.2– 9.7; P < .0001), any ctDNA detection (HR, 2.8; 95% CI, 1.4–5.7; P = .0045), CA19–9 ≥300 U/mL (HR, 3.2; 95% CI, 1.3–7.7; P = .011), and an ECOG performance status score of 2 (HR, 3.56; 95% CI, 1.04–12.3; P = .044) were significant predictors of poorer outcomes on univariate analysis.",
+        "note": "The Kaplan-Meier paragraph prints a strict inequality and the Cox model includes the boundary."
+      },
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "In the context of exoDNA, an optimal exoKRAS MAF was determined to be 5%. Using this threshold of 5% KRAS MAF, 5% KRAS MAF >5% was significantly associated with reduced PFS (HR, 4.78; 95% CI, 2.47–9.26; P < .0001) and OS (HR, 7.31; 95% CI, 3.15–17.00; P < .0001) on Kaplan-Meier analysis (Figure 3A)."
+      }
+    },
+    {
+      "id": "p286-exo-cox-pfs",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Exosome KRAS mutant allele fraction at least 5%",
+      "referenceGroup": "Exosome KRAS mutant allele fraction below 5%",
+      "estimate": 3.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.1,
+        "upper": 5.9
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Materials and Methods, Study Design",
+        "text": "PFS was defined by the time from start of first-line therapy to progression based on CT restaging imaging."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "With a Cox regression model (Supplementary Table 6), univariate analysis showed that KRAS MAF ≥5% in exoDNA (HR, 3.5; 95% CI, 2.1–5.9; P < .0001) and any ctDNA detection (HR, 1.8; 95% CI, 1.1–3.0; P = .019) were significantly associated with shorter PFS."
+      }
+    },
+    {
+      "id": "p286-ct-cox-pfs",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Detectable circulating tumour DNA",
+      "referenceGroup": "No detectable circulating tumour DNA",
+      "estimate": 1.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.1,
+        "upper": 3
+      },
+      "hypothesisTest": {
+        "pValue": 0.019,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Materials and Methods, Study Design",
+        "text": "PFS was defined by the time from start of first-line therapy to progression based on CT restaging imaging."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "With a Cox regression model (Supplementary Table 6), univariate analysis showed that KRAS MAF ≥5% in exoDNA (HR, 3.5; 95% CI, 2.1–5.9; P < .0001) and any ctDNA detection (HR, 1.8; 95% CI, 1.1–3.0; P = .019) were significantly associated with shorter PFS."
+      }
+    },
+    {
+      "id": "p286-exo-cox-os",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Exosome KRAS mutant allele fraction at least 5%",
+      "referenceGroup": "Exosome KRAS mutant allele fraction below 5%",
+      "estimate": 4.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.2,
+        "upper": 9.7
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "For OS, KRAS MAF ≥5% in exoDNA (HR, 4.6; 95% CI, 2.2– 9.7; P < .0001), any ctDNA detection (HR, 2.8; 95% CI, 1.4–5.7; P = .0045), CA19–9 ≥300 U/mL (HR, 3.2; 95% CI, 1.3–7.7; P = .011), and an ECOG performance status score of 2 (HR, 3.56; 95% CI, 1.04–12.3; P = .044) were significant predictors of poorer outcomes on univariate analysis."
+      }
+    },
+    {
+      "id": "p286-ct-cox-os",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Detectable circulating tumour DNA",
+      "referenceGroup": "No detectable circulating tumour DNA",
+      "estimate": 2.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.4,
+        "upper": 5.7
+      },
+      "hypothesisTest": {
+        "pValue": 0.0045,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "For OS, KRAS MAF ≥5% in exoDNA (HR, 4.6; 95% CI, 2.2– 9.7; P < .0001), any ctDNA detection (HR, 2.8; 95% CI, 1.4–5.7; P = .0045), CA19–9 ≥300 U/mL (HR, 3.2; 95% CI, 1.3–7.7; P = .011), and an ECOG performance status score of 2 (HR, 3.56; 95% CI, 1.04–12.3; P = .044) were significant predictors of poorer outcomes on univariate analysis."
+      }
+    },
+    {
+      "id": "p286-ca-cox-os",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "CA 19-9 at least 300 U/mL",
+      "referenceGroup": "CA 19-9 below 300 U/mL",
+      "estimate": 3.2,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.3,
+        "upper": 7.7
+      },
+      "hypothesisTest": {
+        "pValue": 0.011,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "For OS, KRAS MAF ≥5% in exoDNA (HR, 4.6; 95% CI, 2.2– 9.7; P < .0001), any ctDNA detection (HR, 2.8; 95% CI, 1.4–5.7; P = .0045), CA19–9 ≥300 U/mL (HR, 3.2; 95% CI, 1.3–7.7; P = .011), and an ECOG performance status score of 2 (HR, 3.56; 95% CI, 1.04–12.3; P = .044) were significant predictors of poorer outcomes on univariate analysis."
+      }
+    },
+    {
+      "id": "p286-ecog-cox-os",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "ECOG performance status of 2",
+      "referenceGroup": "Reference performance status not specified in the text",
+      "estimate": 3.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.04,
+        "upper": 12.3
+      },
+      "hypothesisTest": {
+        "pValue": 0.044,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "For OS, KRAS MAF ≥5% in exoDNA (HR, 4.6; 95% CI, 2.2– 9.7; P < .0001), any ctDNA detection (HR, 2.8; 95% CI, 1.4–5.7; P = .0045), CA19–9 ≥300 U/mL (HR, 3.2; 95% CI, 1.3–7.7; P = .011), and an ECOG performance status score of 2 (HR, 3.56; 95% CI, 1.04–12.3; P = .044) were significant predictors of poorer outcomes on univariate analysis."
+      }
+    },
+    {
+      "id": "p286-exo-adjusted-pfs",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Exosome KRAS mutant allele fraction at least 5%",
+      "referenceGroup": "Exosome KRAS mutant allele fraction below 5%",
+      "estimate": 2.28,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.18,
+        "upper": 4.4
+      },
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Materials and Methods, Study Design",
+        "text": "PFS was defined by the time from start of first-line therapy to progression based on CT restaging imaging."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "On multivariate analysis, exoKRAS ≥5% remained the only significant predictor of PFS (HR, 2.28; 95% CI, 1.18–4.40; P = .014)."
+      }
+    },
+    {
+      "id": "p286-exo-adjusted-os",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Exosome KRAS mutant allele fraction at least 5%",
+      "referenceGroup": "Exosome KRAS mutant allele fraction below 5%",
+      "estimate": 3.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.4,
+        "upper": 8.5
+      },
+      "hypothesisTest": {
+        "pValue": 0.007,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "On multivariate analysis, exoKRAS ≥5% (HR, 3.46; 95% CI, 1.40–8.50; P = .007) remained as a significant predictor of poorer OS."
+      }
+    },
+    {
+      "id": "p286-exo-ca-os",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Exosome KRAS mutant allele fraction at least 5% with CA 19-9 at least 300 U/mL",
+      "referenceGroup": "Joint model reference group not specified in the text",
+      "estimate": 6.41,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.31,
+        "upper": 17.8
+      },
+      "hypothesisTest": {
+        "pValue": 0.0004,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "An exoKRAS MAF ≥5% together with a CA19–9 ≥300 U/mL (HR, 6.41; 95% CI, 2.31–17.80; P = .0004) at baseline treatment-naïve status was a significant predictor of poorer OS."
+      }
+    },
+    {
+      "id": "p286-ct-ca-os",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Detectable circulating tumour DNA with CA 19-9 at least 300 U/mL",
+      "referenceGroup": "Joint model reference group not specified in the text",
+      "estimate": 6.37,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.36,
+        "upper": 17.24
+      },
+      "hypothesisTest": {
+        "pValue": 0.0003,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "Although on its own ctDNA did not emerge as a significant predictor on multivariate analysis, detection of ctDNA emerged as a significant predictor of poorer OS when it occurred with a CA19–9 ≥300 U/mL at baseline treatment-naïve status (HR, 6.37; 95% CI, 2.36–17.24; P = .0003)."
+      }
+    },
+    {
+      "id": "p286-ct-adjusted",
+      "cohort": "p286-base",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival in multivariable analysis",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Detectable circulating tumour DNA"
+        },
+        {
+          "group": "No detectable circulating tumour DNA"
+        }
+      ],
+      "direction": "Circulating tumour DNA alone was not a significant predictor after adjustment",
+      "statedSignificance": "not-significant",
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "To avoid confounding effects of chemotherapy on exoDNA and ctDNA kinetics, we performed subset analysis on 104 metastatic patients who were treatment naïve at the time of presentation."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "Although on its own ctDNA did not emerge as a significant predictor on multivariate analysis, detection of ctDNA emerged as a significant predictor of poorer OS when it occurred with a CA19–9 ≥300 U/mL at baseline treatment-naïve status (HR, 6.37; 95% CI, 2.36–17.24; P = .0003)."
+      }
+    },
+    {
+      "id": "p286-ca-combination",
+      "cohort": "p286-base",
+      "kind": "stated-comparison",
+      "endpoint": "Progression-free survival prediction with CA 19-9 added to either DNA marker",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "DNA marker with elevated CA 19-9"
+        },
+        {
+          "group": "DNA marker alone"
+        }
+      ],
+      "direction": "No increase in predictive significance reported for either combination",
+      "statedSignificance": "not-significant",
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Materials and Methods, Study Design",
+        "text": "PFS was defined by the time from start of first-line therapy to progression based on CT restaging imaging."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "Combining KRAS MAF ≥5% in exoDNA or ctDNA detection with a CA19–9 ≥300 did not show an increase in predictive significance of these biomarkers for poorer PFS (Supplementary Table 7)."
+      }
+    },
+    {
+      "id": "p286-serial-progress",
+      "cohort": "p286-serial",
+      "kind": "reported-percentage",
+      "endpoint": "Imaging progression on therapy",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+      "groupBasis": "single-group",
+      "assessment": "Restaging every two to three months during treatment",
+      "groups": [
+        {
+          "group": "Monitored patients",
+          "percent": 59,
+          "numerator": 20,
+          "denominator": 34
+        }
+      ],
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "To fully evaluate the utility of liquid biopsies for monitoring the natural history of metastatic PDAC, we profiled exoDNA and ctDNA through 123 serial blood draws from 34 patients with a median follow-up time of 202 days (Supplementary Figure 1A). Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "Among the monitored patients, disease progressed in 20 of 34 (59%) while receiving therapy, with a median time to progression of 176 days."
+      }
+    },
+    {
+      "id": "p286-serial-follow",
+      "cohort": "p286-serial",
+      "kind": "continuous-summary",
+      "endpoint": "Follow-up on serial monitoring",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+      "groupBasis": "single-group",
+      "measure": "Follow-up on serial monitoring",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+          "summary": {
+            "statistic": "median",
+            "value": 202
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "To fully evaluate the utility of liquid biopsies for monitoring the natural history of metastatic PDAC, we profiled exoDNA and ctDNA through 123 serial blood draws from 34 patients with a median follow-up time of 202 days (Supplementary Figure 1A)."
+      }
+    },
+    {
+      "id": "p286-serial-time",
+      "cohort": "p286-serial",
+      "kind": "continuous-summary",
+      "endpoint": "Time to progression during serial monitoring",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen (the report does not specify how censoring was handled for this median)",
+      "groupBasis": "single-group",
+      "measure": "Time to progression during serial monitoring",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+          "summary": {
+            "statistic": "median",
+            "value": 176
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "Among the monitored patients, disease progressed in 20 of 34 (59%) while receiving therapy, with a median time to progression of 176 days."
+      }
+    },
+    {
+      "id": "p286-stable-follow",
+      "cohort": "p286-stable",
+      "kind": "continuous-summary",
+      "endpoint": "Follow-up without recorded progression",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen without recorded progression",
+      "groupBasis": "single-group",
+      "measure": "Follow-up without recorded progression",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen without recorded progression",
+          "summary": {
+            "statistic": "median",
+            "value": 300
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "No progression observed before censoring",
+        "basis": "observed-outcome"
+      },
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "Among the 20 patients whose disease progressed, 16 (80%) saw an exoDNA KRAS MAF peak of ≥1% compared with none of those patients without progression 14/14 (100%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "Patients whose disease did not progress had a median follow-up time of 300 days."
+      }
+    },
+    {
+      "id": "p286-serial-peak",
+      "cohort": "p286-serial",
+      "kind": "comparison-test",
+      "endpoint": "Radiologic progression with an exosome KRAS peak in any on-treatment sample",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Exosome KRAS peak at least 1%",
+        "All measurements below 1%"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "To fully evaluate the utility of liquid biopsies for monitoring the natural history of metastatic PDAC, we profiled exoDNA and ctDNA through 123 serial blood draws from 34 patients with a median follow-up time of 202 days (Supplementary Figure 1A). Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "Analysis of plasma samples showed that a KRAS MAF peak of ≥1% in any on- treatment serial exoDNA sample was significantly associated with eventual disease progression, as determined by RECIST 1.1 (P < .0001) (Figure 4A and B)."
+      },
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "In the longitudinal analysis, an MAF peak above 1% in exoDNA was significantly associated with radiologic progression (P = .0003).",
+        "note": "The abstract uses a strict threshold and reports a different test result. The full text includes the boundary."
+      }
+    },
+    {
+      "id": "p286-peak-progress",
+      "cohort": "p286-serial-progressed",
+      "kind": "reported-percentage",
+      "endpoint": "Exosome KRAS peak of at least 1%",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen with progression",
+      "groupBasis": "single-group",
+      "assessment": "Any on-treatment blood draw before or during imaging follow-up",
+      "groups": [
+        {
+          "group": "Progression",
+          "percent": 80,
+          "numerator": 16,
+          "denominator": 20
+        }
+      ],
+      "subgroup": {
+        "definition": "Progression on imaging",
+        "basis": "observed-outcome"
+      },
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "To fully evaluate the utility of liquid biopsies for monitoring the natural history of metastatic PDAC, we profiled exoDNA and ctDNA through 123 serial blood draws from 34 patients with a median follow-up time of 202 days (Supplementary Figure 1A). Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "Among the 20 patients whose disease progressed, 16 (80%) saw an exoDNA KRAS MAF peak of ≥1% compared with none of those patients without progression 14/14 (100%)."
+      }
+    },
+    {
+      "id": "p286-no-peak-stable",
+      "cohort": "p286-stable",
+      "kind": "reported-percentage",
+      "endpoint": "No exosome KRAS peak of at least 1%",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen without recorded progression",
+      "groupBasis": "single-group",
+      "assessment": "Across serial samples on therapy",
+      "groups": [
+        {
+          "group": "No progression",
+          "percent": 100,
+          "numerator": 14,
+          "denominator": 14
+        }
+      ],
+      "subgroup": {
+        "definition": "No progression on imaging",
+        "basis": "observed-outcome"
+      },
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "To fully evaluate the utility of liquid biopsies for monitoring the natural history of metastatic PDAC, we profiled exoDNA and ctDNA through 123 serial blood draws from 34 patients with a median follow-up time of 202 days (Supplementary Figure 1A). Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "Among the 20 patients whose disease progressed, 16 (80%) saw an exoDNA KRAS MAF peak of ≥1% compared with none of those patients without progression 14/14 (100%)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Serial exosome KRAS mutant allele fraction, ROC analysis during therapy",
+      "referenceStandard": "Radiologic progression on restaging scans every two to three months",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 79
+        },
+        {
+          "measure": "specificity",
+          "percent": 100
+        }
+      ],
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "To fully evaluate the utility of liquid biopsies for monitoring the natural history of metastatic PDAC, we profiled exoDNA and ctDNA through 123 serial blood draws from 34 patients with a median follow-up time of 202 days (Supplementary Figure 1A). Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "The optimal MAF of ctDNA KRAS and exoDNA KRAS in predicting progression was assessed by receiver operating curve analysis, with only exoKRAS achieving predictive significance, with sensitivity and specificity of 79% and 100%, respectively."
+      },
+      "sourceConflict": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "Among the 20 patients whose disease progressed, 16 (80%) saw an exoDNA KRAS MAF peak of ≥1% compared with none of those patients without progression 14/14 (100%).",
+        "note": "The ROC analysis reports a slightly different sensitivity from the observed fraction with a peak among those with progression. The two estimates are kept separate."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "CA 19-9 increase of at least 20% during therapy",
+      "referenceStandard": "Radiologic progression on restaging scans every two to three months",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 70
+        },
+        {
+          "measure": "specificity",
+          "percent": 89
+        }
+      ],
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "To fully evaluate the utility of liquid biopsies for monitoring the natural history of metastatic PDAC, we profiled exoDNA and ctDNA through 123 serial blood draws from 34 patients with a median follow-up time of 202 days (Supplementary Figure 1A). Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "With a threshold of 20% or greater increase of CA19–9 during therapy, the sensitivity and specificity of CA19–9 in predicting progression was 70% and 89%, respectively."
+      }
+    },
+    {
+      "id": "p286-serial-ct",
+      "cohort": "p286-serial",
+      "kind": "stated-comparison",
+      "endpoint": "Progression during serial monitoring",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Progression"
+        },
+        {
+          "group": "No progression"
+        }
+      ],
+      "direction": "No significant correlation with serial circulating tumour DNA mutant allele fraction",
+      "statedSignificance": "not-significant",
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "To fully evaluate the utility of liquid biopsies for monitoring the natural history of metastatic PDAC, we profiled exoDNA and ctDNA through 123 serial blood draws from 34 patients with a median follow-up time of 202 days (Supplementary Figure 1A). Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "In contrast, serial ctDNA MAF did not correlate significantly with presence or absence of progression."
+      }
+    },
+    {
+      "id": "p286-lead",
+      "cohort": "p286-serial",
+      "kind": "continuous-summary",
+      "endpoint": "Lead time from the first exosome KRAS sample at or above 1% to radiologic progression",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+      "groupBasis": "single-group",
+      "measure": "Lead time from the first exosome KRAS sample at or above 1% to radiologic progression",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+          "summary": {
+            "statistic": "median",
+            "value": 50
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Discussion",
+        "text": "Specifically, those patients with an exoDNA KRAS MAF ≥1% on any on-treatment serial biopsy have a 100% probability of disease progression, with a median lead time to radiologic progression of 50 days from the first sample with exoDNA KRAS MAF ≥1%."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "When we assessed for the length of time when KRAS MAF in serial exoDNA exceeded ≥1% and the subsequent onset of radiologic progression, we found that exoKRAS had a significantly longer lead time (median of 50 days, P = .03) compared with lead times obtained by using 20% or greater increase in serial CA19–9 (which essentially coincided with the onset of radiologic progression) (Figure 4C)."
+      }
+    },
+    {
+      "id": "p286-lead-test",
+      "cohort": "p286-serial",
+      "kind": "comparison-test",
+      "endpoint": "Lead time to radiologic progression",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Exosome KRAS at least 1%",
+        "CA 19-9 increase of at least 20%"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "To fully evaluate the utility of liquid biopsies for monitoring the natural history of metastatic PDAC, we profiled exoDNA and ctDNA through 123 serial blood draws from 34 patients with a median follow-up time of 202 days (Supplementary Figure 1A). Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "When we assessed for the length of time when KRAS MAF in serial exoDNA exceeded ≥1% and the subsequent onset of radiologic progression, we found that exoKRAS had a significantly longer lead time (median of 50 days, P = .03) compared with lead times obtained by using 20% or greater increase in serial CA19–9 (which essentially coincided with the onset of radiologic progression) (Figure 4C)."
+      }
+    },
+    {
+      "id": "p286-posterior-progress",
+      "cohort": "p286-serial",
+      "kind": "reported-percentage",
+      "endpoint": "Progression (Bayesian posterior probability)",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+      "groupBasis": "single-group",
+      "assessment": "Model estimate over serial follow-up, without independent validation",
+      "groups": [
+        {
+          "group": "Exosome KRAS peak at least 1%",
+          "percent": 100
+        }
+      ],
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "To fully evaluate the utility of liquid biopsies for monitoring the natural history of metastatic PDAC, we profiled exoDNA and ctDNA through 123 serial blood draws from 34 patients with a median follow-up time of 202 days (Supplementary Figure 1A). Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "a 100% chance of progression given an exoKRAS peak ≥1%"
+      }
+    },
+    {
+      "id": "p286-posterior-stable",
+      "cohort": "p286-serial",
+      "kind": "reported-percentage",
+      "endpoint": "No recorded progression before censoring (Bayesian posterior probability)",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+      "groupBasis": "single-group",
+      "assessment": "Model estimate over serial follow-up, without independent validation",
+      "groups": [
+        {
+          "group": "Exosome KRAS below 1% throughout",
+          "percent": 90
+        }
+      ],
+      "context": {
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "To fully evaluate the utility of liquid biopsies for monitoring the natural history of metastatic PDAC, we profiled exoDNA and ctDNA through 123 serial blood draws from 34 patients with a median follow-up time of 202 days (Supplementary Figure 1A). Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "90% chance of prolonged response to therapy (no progression recorded before censoring) given that exoKRAS remains <1%"
+      }
+    },
+    {
+      "id": "p286-joint-os",
+      "cohort": "p286-base",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma before first-line therapy",
+      "groupBasis": "measured-characteristic",
+      "measure": "hazard-ratio",
+      "group": "Exosome KRAS mutant allele fraction at least 5% with detectable circulating tumour DNA in the body text",
+      "referenceGroup": "Joint model reference category not stated in the text",
+      "estimate": 7.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.61,
+        "upper": 22.91
+      },
+      "hypothesisTest": {
+        "pValue": 2e-05,
+        "relation": "equal"
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "We also saw this same phenomenon when combining ctDNA detection and exoKRAS MAF ≥5% as a significant predictor of OS (HR, 7.73; 95% CI, 2.6122.91; P = .00002).",
+        "note": "The Results and Discussion refer to detectable circulating tumour DNA and run the interval bounds together. The abstract separates the bounds but applies the threshold to both markers. The exact definition is uncertain."
+      },
+      "context": {
+        "location": "Abstract, Results, confidence interval",
+        "text": "A multianalyte approach showed detection of both ctDNA and exoDNA MAFs ≥5% at baseline status to be a significant predictor of OS (HR, 7.73, 95% CI, 2.61–22.91, P = .00002) on multivariate analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Prognostic Impact of Liquid Biopsy Parameters at Presentation in Patients With Metastatic PDAC",
+        "text": "Additionally, exoKRAS MAF ≥5% and ctDNA detection were correlated to poorer OS (HR, 7.73; 95% CI, 2.6122.91; P = .00002) on multivariate analysis when both occurring at baseline treatment-naïve status in the same patient, underlining the potential complementary nature of these biomarkers."
+      }
+    },
+    {
+      "id": "p286-neo-draws",
+      "cohort": "p286-neo",
+      "kind": "event-count",
+      "endpoint": "Blood draws before and after preoperative therapy",
+      "endpointType": "clinical",
+      "population": "People with localised pancreatic cancer sampled before and at completion of neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Blood draws",
+          "events": 68
+        }
+      ],
+      "analysisUnit": "specimens",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Serial Liquid Biopsy Results in Patients With Localized PDAC Receiving Neoadjuvant Therapy Are Predictive of Eventual Surgical Resection",
+        "text": "A total of 34 PDAC patients with localized disease were serially monitored during neoadjuvant therapy, comprising 68 cumulative blood draws taken at baseline and after the completion of neoadjuvant therapy (Supplementary Table 5)."
+      }
+    },
+    {
+      "id": "p286-serial-draws",
+      "cohort": "p286-serial",
+      "kind": "event-count",
+      "endpoint": "Blood draws during serial monitoring",
+      "endpointType": "clinical",
+      "population": "People with metastatic pancreatic ductal adenocarcinoma with repeated blood draws and scans on the same regimen",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Blood draws",
+          "events": 123
+        }
+      ],
+      "analysisUnit": "specimens",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6434712/",
+        "location": "Results, Longitudinal Monitoring of Metastatic PDAC With Serial Liquid Biopsy Samples Anticipates On-Treatment Progression",
+        "text": "To fully evaluate the utility of liquid biopsies for monitoring the natural history of metastatic PDAC, we profiled exoDNA and ctDNA through 123 serial blood draws from 34 patients with a median follow-up time of 202 days (Supplementary Figure 1A). Specifically, we selected patients who had at least 2 blood draws taken during a concurrent therapeutic regimen, with 2 or more restaging imagings taken at standard 2–3-month intervals."
+      }
+    }
+  ]
+}

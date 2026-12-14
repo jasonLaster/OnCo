@@ -115,10 +115,10 @@ const papers: PaperInput[] = [
     findings: [
       "Overall high-risk HPV prevalence was 9.0% (109 of 1,213; 95% CI 7.5 to 10.7%).",
       "Prevalence was 9.8% in Sokuluk (56 of 570) and 7.8% in Bishkek (33 of 424); HPV16 was the commonest genotype at 2.5%.",
-      "Among women with HPV detected, 13.6% had a positive visual inspection result.",
+      "Visual inspection was positive in 14 of the 109 women with high-risk HPV (13%).",
     ],
     whatItMeans: "The authors argue for scaling up cervical screening based on HPV testing alongside vaccination. WHO's 2021 profile recorded no national cervical screening programme in Kyrgyzstan.",
-    caveats: ["One region and the capital, in three facilities; not a national sample.", "A single cross-sectional test cannot show which infections persist."],
+    caveats: ["One region and the capital, in three facilities; not a national sample. Women joined by answering a screening invitation.", "A single cross-sectional test cannot show which infections persist.", "The abstract says 13.6% of women with HPV had a positive visual inspection. That figure is 14 of the 103 women with a positive inspection; among the 109 women with HPV the text gives 13%.", "Several unadjusted odds ratios in the text differ from Table 1, and the text counts 124 women with two or more sexual partners where the table prints 23."],
     institutions: ["kg-ministry-of-health"], cancers: ["cervical"],
     links: [doi("10.1186/s13027-025-00727-2", "Infect Agent Cancer 2026"), pubmed("41484904")] }),
 

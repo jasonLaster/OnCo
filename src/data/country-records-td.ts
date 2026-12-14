@@ -154,7 +154,7 @@ const papers: PaperInput[] = [
       "Financial sustainability, including co-financing and the transition away from Gavi support, remained a core concern despite policy commitment.",
     ],
     whatItMeans: "It places Chad among the countries still preparing to introduce the HPV vaccine in 2024 and names why that is hard.",
-    caveats: ["Qualitative interviews; the abstract does not separate findings by country."],
+    caveats: ["Qualitative interviews with a small, purposively chosen group. They report what officials and partners said, not how often each barrier occurs.", "The text gives 8 interviews in countries yet to introduce the vaccine (of 32 people invited) and four at regional level. The participant table lists six national and six regional people for those groups, and no national participant from the Republic of Congo.", "The authors write that Chad's application to Gavi has been approved since the interviews, with introduction planned for late 2026."],
     institutions: ["chad-ministry-of-public-health"], cancers: ["cervical"],
     links: [doi("10.1016/j.vaccine.2025.128030", "Vaccine 2026"), pubmed("41313895")] }),
 ];

@@ -132,3 +132,4 @@ import { pool301 } from "./ingestion-backfill-pool301-gambia-dipg-2026-12"; inge
 import { pool302 } from "./ingestion-backfill-pool302-togo-malawi-2026-12"; ingestionPools.push(pool302);
 import { pool303 } from "./ingestion-backfill-pool303-ang-pecoma-2026-12"; ingestionPools.push(pool303);
 import { pool305 } from "./ingestion-backfill-pool305-bevacizumab-nf2-necrosis-2026-12"; ingestionPools.push(pool305);
+import { pool306 } from "./ingestion-backfill-pool306-hpv-2026-12"; ingestionPools.push(pool306);

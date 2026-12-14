@@ -112,3 +112,4 @@ import { pool281 } from "./ingestion-backfill-pool281-entrectinib-2026-12"; inge
 import { pool282 } from "./ingestion-backfill-pool282-golestan-2026-12"; ingestionPools.push(pool282);
 import { pool283 } from "./ingestion-backfill-pool283-screening-lung-2026-12"; ingestionPools.push(pool283);
 import { pool284 } from "./ingestion-backfill-pool284-uz-glioma-2026-12"; ingestionPools.push(pool284);
+import { pool285 } from "./ingestion-backfill-pool285-precision-2026-12"; ingestionPools.push(pool285);

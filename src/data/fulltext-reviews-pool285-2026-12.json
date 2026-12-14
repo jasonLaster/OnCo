@@ -1,0 +1,222 @@
+{
+  "paper-flaherty-j-clin-oncol": {
+    "pmid": "33048619",
+    "sourceTexts": [
+      "Adult patients (age ≥ 18 years) with any solid tumor, lymphoma, or myeloma that had progressed on standard treatment or without prior therapy if no curative treatment existed were eligible for screening. There was no limitation on the number of prior treatments (Data Supplement). The NCI-MATCH study (ClinicalTrials.gov identifier: NCT02465060) was approved by the NCI Central Institutional Review Board, the institutional review board of record for all participating institutions. All patients signed a written informed consent document.",
+      "Patients were required to have either a clinically indicated or low-risk core needle biopsy specimen (risk of severe adverse event, < 2%). Tumor that was removed for clinical indication within the prior 6 months, without a response to subsequent therapy, was permitted.",
+      "NCI-MATCH opened on August 12, 2015; 1,117 sites registered 6,391 patients until registration for centralized molecular screening closed on May 22, 2017 (Data Supplement).",
+      "Of 6,391 registered patients, 5,954 submitted a tumor specimen.",
+      "Of these, 4,629 patients had a biopsy performed specifically for NCI-MATCH screening, 1,211 had an archived specimen from prior tumor biopsy or excision, and source of tissue was unknown for 121 patients.",
+      "Adverse consequences of the screening biopsy were assessed within 30 days after the biopsy (Data Supplement). Of 4,627 patients with data, 26 (0.6%) and seven (0.2%) experienced grade 3 and 4 events, respectively. No deaths were related to the biopsy procedure.",
+      "Of the 5,954 samples submitted, 5,540 (93.0%) were sequenced successfully.",
+      "Molecular alterations for assignment to an NCI-MATCH subprotocol were present in 37.6% of patients (Data Supplement). When molecular, prior treatment, and specific cancer exclusions were accounted for, the match rate was 26.4%. Lack of subprotocol availability, because the subprotocol had reached accrual or because of the limit on certain histologic types was reached, led to a treatment assignment rate of 17.8% (n = 985 of 5,540; 95% CI, 16.8 to 18.8).",
+      "Seventy percent of assigned patients received treatment on a subprotocol. Eleven of 30 subprotocols reached the accrual goal of at least 31 eligible patients. No subprotocol whose targeted alteration had a prevalence of < 1.5% reached the accrual goal in this phase of the trial (18 subprotocols).",
+      "Of patients with the most commonly identified actionable alterations, 37.6% (n = 723 of 2,083) were excluded from treatment due to co-occurring mutations known to confer resistance.",
+      "A stringent definition of actionable molecular alterations for which promising investigational agents existed was developed and 37.8% of patients had an actionable alteration in their tumor, similar to an analysis of a large sample of patients from individual major academic medical centers.",
+      "Conversely, assignment rates were low in patients with pancreatic cancer (5.8%), small-cell lung cancer (5.1%), and lymphoma (5.0%; Table 2).",
+      "We noted the greatest difference between the frequency of actionable alterations in cholangiocarcinoma cases in TCGA and NCI-MATCH, likely a consequence of our much larger sample size in NCI-MATCH (n = 153) versus that of TCGA (n = 23)."
+    ],
+    "replace": {
+      "asOf": "2026-12-13",
+      "studyRole": "primary-report",
+      "paperType": "nonrandomized-trial",
+      "sampleFlow": [
+        {
+          "stage": "Registered for screening",
+          "n": 6391,
+          "unit": "patients"
+        },
+        {
+          "stage": "Submitted for testing",
+          "n": 5954,
+          "unit": "specimens"
+        },
+        {
+          "stage": "Successfully sequenced",
+          "n": 5540,
+          "unit": "specimens"
+        },
+        {
+          "stage": "Assigned to a treatment arm",
+          "n": 985,
+          "unit": "patients"
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "Patients with screening biopsy safety data",
+          "n": 4627,
+          "unit": "patients",
+          "role": "study-cohort"
+        },
+        {
+          "name": "Patients with the most commonly identified actionable alterations",
+          "n": 2083,
+          "unit": "patients",
+          "role": "study-cohort"
+        },
+        {
+          "name": "Patients with cholangiocarcinoma",
+          "n": 153,
+          "unit": "patients",
+          "role": "study-cohort"
+        }
+      ],
+      "registrations": [
+        {
+          "registry": "ClinicalTrials.gov",
+          "id": "NCT02465060",
+          "url": "https://clinicaltrials.gov/study/NCT02465060",
+          "relation": "primary-study",
+          "statedIn": "methods"
+        }
+      ],
+      "studyDesign": {
+        "allocation": {
+          "method": "non-randomized",
+          "sites": 1117,
+          "period": "August 2015 to May 2017",
+          "assignmentNote": "Assignment depended on molecular findings, prior treatment, tumour type and open subprotocols."
+        },
+        "eligibility": {
+          "scope": "multiple-tumor-types",
+          "ageRange": {
+            "min": 18
+          },
+          "diseaseDefinition": "Solid tumours, lymphoma or myeloma",
+          "inclusion": [
+            "Progression on standard treatment, or no previous treatment when no curative option existed.",
+            "A clinically indicated or low-risk core biopsy, or qualifying tissue removed in the previous six months."
+          ]
+        }
+      },
+      "tldr": "A tumour test could suggest a drug to study, but some trial groups were full or had other entry requirements. About one in six people with a successful test received an assignment.",
+      "summary": "Of 6,391 registered patients, 5,954 submitted a tumour sample. Sequencing worked for 5,540 samples. The researchers found a potentially actionable change in 37.6% of patients. After applying entry criteria, 26.4% could have matched if all arms had been open. In practice, the trial assigned 985 of the 5,540 patients with successful tests (17.8%) to a treatment arm. Of those assigned, 70% received treatment on that arm.\n\nAmong 4,627 people with biopsy safety data, 26 had a grade 3 event and seven had a grade 4 event within 30 days. The authors attributed no deaths to biopsy.",
+      "whatItMeans": "An assignment offered a chance to try treatment. This report cannot say how often that treatment helped. Eleven of 30 subprotocols met their recruitment goal. None of the 18 targeting changes found in fewer than 1.5% of patients met that goal during this phase.",
+      "caveats": [
+        "The Results give 37.6% for potentially actionable changes and the Discussion gives 37.8%. The report also gives 723 of 2,083 for exclusions due to resistance mutations, which disagrees with the percentage printed beside it.",
+        "The tissue source counts do not add up to the number of submissions. The tables are images and the data supplement was unavailable for verification. Disease-specific rates here come from the article text."
+      ],
+      "tags": []
+    }
+  },
+  "paper-burd-nat-med": {
+    "pmid": "33106665",
+    "sourceTexts": [
+      "From November 2016 through to January 2019, 487 patients with suspected AML across 14 clinical sites consented to the Beat AML trial.",
+      "Of the 487 patients, 395 (81.1%) were eligible and received a treatment assignment; 92 were ineligible (Fig. 1b), most commonly due to an alternative diagnosis (for example, MDS or other) or comorbidities (Supplementary Table 1).",
+      "Of the 395 eligible patients, 374 (94.7%, two-sided 95% confidence interval (CI): 92.0–96.7%) were assigned treatment within 7 d of sample receipt.",
+      "The feasibility of assigning treatment within 7 d of sample receipt was evaluated in the first 109 eligible patients enrolled. This provided a 90% power to rule out a treatment assignment success rate of ≤80% with 95% confidence.",
+      "Overall survival is reported for all 395 eligible patients. With a median follow-up of 7.1 months (range: 0–24.8 months), there have been 194 deaths. As shown in Fig. 3a, the estimated median overall survival is 10.0 months (95% CI 7.8–12.0).",
+      "During the 7-d period before treatment assignment, patients who did not proceed to the sub-study therapy for the following reasons were considered to have an adverse event of special interest (AESI): (1) death before assignment from AML progression; (2) life-threatening bleeding (central nervous system, acute hemorrhage requiring transfusion); (3) AML progression requiring therapy before assignment; (4) worsening of performance status by two levels or new requirement for intensive care unit care, intubation or surgery related to leukemia (Supplementary Table 2).",
+      "Multiple imputation estimated missing data and combined results for ten datasets30.",
+      "Patients aged ≥60 years with suspected AML were eligible (ClinicalTrials.gov NCT03013998). Patients with therapy for antecedent myeloid malignancies were permitted outside of hypomethylating agents, where the biology by both investigators and regulatory authorities was seen to be different. Patients with isolated myeloid sarcoma, acute promyelocytic leukemia, symptomatic AML from central nervous system involvement, leukostasis requiring urgent therapy or symptomatic disseminated intravascular coagulopathy were ineligible.",
+      "After assignment, 224 (56.7%) patients consented to their assigned Beat AML sub-study and received treatment.",
+      "Of the 171 patients not enrolling in the assigned sub-study, 103 elected SOC, 28 an alternative protocol with investigational therapy, 38 palliative care and 2 had unknown treatment and were grouped with patients electing palliative care.",
+      "Overall survival was defined from the date of consent until the date of death or last contact and estimated using the Kaplan–Meier method.",
+      "Nine (2.3%) patients died, 32 (8.1%) began therapy before treatment assignment and 38 (9.6%) elected palliative care.",
+      "From initial enrollment for screening, 30-d mortality was 3.7% (95% CI 1.9–7.2%) for patients electing to enroll on the Beat AML trial (224), whereas it was 20.4% (95% CI 13.0–31.2%) in (103) patients electing SOC.",
+      "Overall survival was significantly longer in the Beat AML group (median 12.8, 95% CI 10.3–14.8) compared to either SOC (median 3.9 months, 95% CI 2.1–8.8) or palliative care (median 0.6 months, 95% CI 0.4–0.8) groups, but not significantly different from the investigational therapy group (median not reached) (Fig. 3b).",
+      "Multivariable models that controlled for demographic, clinical and molecular variables (Supplementary Table 9) supported these results. Conclusions did not change when patients with AESIs (14 electing SOC, 11 palliative care and 1 investigational therapy) were excluded from the analysis or when the analysis was limited to patients with survival greater than 2 weeks, thus minimizing potential bias due to differential time to elective therapy (Supplementary Tables 10 and 11).",
+      "While our study demonstrates the feasibility of precise molecular treatment assignment in older adults with AML, it does not clearly differentiate the benefit of treatment assignment based on a molecular target from better outcome that occurs simply from enrolling on a clinical trial."
+    ],
+    "replace": {
+      "asOf": "2026-12-13",
+      "studyRole": "primary-report",
+      "paperType": "nonrandomized-trial",
+      "sampleFlow": [
+        {
+          "stage": "Consented to screening for suspected leukaemia",
+          "n": 487,
+          "unit": "patients"
+        },
+        {
+          "stage": "Eligible",
+          "n": 395,
+          "unit": "patients"
+        },
+        {
+          "stage": "Assigned within seven days of sample receipt",
+          "n": 374,
+          "unit": "patients"
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "Beat AML sub-study",
+          "n": 224,
+          "unit": "patients",
+          "role": "study-cohort"
+        },
+        {
+          "name": "Standard care",
+          "n": 103,
+          "unit": "patients",
+          "role": "study-cohort"
+        },
+        {
+          "name": "Other investigational therapy",
+          "n": 28,
+          "unit": "patients",
+          "role": "study-cohort"
+        },
+        {
+          "name": "Palliative care or unknown treatment",
+          "n": 40,
+          "unit": "patients",
+          "role": "study-cohort"
+        }
+      ],
+      "registrations": [
+        {
+          "registry": "ClinicalTrials.gov",
+          "id": "NCT03013998",
+          "url": "https://clinicaltrials.gov/study/NCT03013998",
+          "relation": "primary-study",
+          "statedIn": "multiple"
+        }
+      ],
+      "analysisTiming": {
+        "medianFollowUpMonths": 7.1,
+        "spread": {
+          "type": "range",
+          "lower": 0,
+          "upper": 24.8
+        },
+        "population": "All eligible patients"
+      },
+      "studyDesign": {
+        "allocation": {
+          "method": "non-randomized",
+          "sites": 14,
+          "period": "November 2016 to January 2019",
+          "assignmentNote": "Central assignment used cytogenetics and tumour mutations. Patients and their clinicians decided whether to proceed."
+        },
+        "sampleSize": {
+          "powerPercent": 90,
+          "assumption": "The first 109 eligible patients formed the feasibility analysis to rule out assignment within seven days in 80% or fewer."
+        },
+        "eligibility": {
+          "scope": "single-tumor-type",
+          "ageRange": {
+            "min": 60
+          },
+          "diseaseDefinition": "Suspected acute myeloid leukaemia",
+          "exclusion": [
+            "Isolated myeloid sarcoma or acute promyelocytic leukaemia",
+            "Symptomatic central nervous system involvement, leukostasis requiring urgent therapy or symptomatic disseminated intravascular coagulopathy"
+          ]
+        }
+      },
+      "tldr": "Most eligible older adults received a treatment assignment within a week of the laboratory receiving their sample. Patients chose whether to join the assigned study, so the survival comparison cannot show whether matching treatment helped.",
+      "summary": "Of 487 people aged 60 or older who consented to screening, 395 were eligible. The researchers first assessed feasibility in 109 eligible patients. Across the full eligible group, 374 received an assignment within seven days of sample receipt. Nine people died before assignment and 32 began treatment before assignment.\n\nOf the 395 eligible people, 224 received treatment on their assigned study. Another 103 chose standard care, 28 chose another research study and 38 chose palliative care. The authors grouped two people whose treatment was unknown with those who chose palliative care.",
+      "whatItMeans": "Survival was measured from consent to screening. Median survival was 12.8 months for people who received treatment on a Beat AML study and 3.9 months for those who chose standard care. The groups formed after the clock started. Differences in who could join a study may help explain the results.",
+      "caveats": [
+        "The study excluded some people who needed urgent treatment. It cannot establish that waiting for test results is safe for everyone.",
+        "The authors reported similar conclusions after excluding people with specified early complications and separately after limiting the analysis to people who survived longer than two weeks. The supplement with the adjusted and sensitivity estimates was unavailable for verification.",
+        "The abstract counts 40 people under palliative care. The Results distinguish 38 who chose it from two whose treatment was unknown. The screening table also prints conflicting blood blast ranges and ambiguous values in the sub-study column for the FLT3 kinase domain."
+      ],
+      "tags": []
+    }
+  }
+}

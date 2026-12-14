@@ -124,6 +124,11 @@ shows whether it helped. A worker writing a pool reads `scripts/reasoning/pool-k
 - The gate is `scripts/reasoning/check-results.ts`, not `scripts/check-results.ts`. Give it no argument to check the whole corpus.
 - Raise a thin legacy result in place (ids, cohort, `hypothesisTest`, `analysis`, `timeOrigin`) before adding a result for the
   same quantity: the audit picks an already wired result first, so a duplicate leaves the score where it was.
+- A hazard ratio printed for one time or one period of follow-up ("HR at 2 years" from a flexible parametric model, a
+  piecewise ratio for the first 28 months) carries `effectTime`: `{ at }`, or `{ from, until }` with either end open. The
+  number must be in the row's quotation. Type it only when the publication prints the ratio for that time. "5-year overall
+  survival" from one Cox model is not such a ratio, so leave it untyped and never fill a time from an endpoint string. Set
+  `hazards` only for the population and analysis the publication's test names. POSH (pool 288) is the worked example.
 - `timeOrigin: "not-stated"` counts as missing in the typing score. An abstract that gives no clock cannot earn that item; do
   not add many timed abstract-only results hoping to raise it, they can lower it.
 - An `adverse-event-table` takes no `id` and no `cohort`; Zod rejects both.

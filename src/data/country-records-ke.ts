@@ -166,16 +166,29 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-gakunga-nhif-oncology-package-time-to-treatment-2025", name: "NHIF oncology package, a health workers' strike and time to cancer treatment in Nairobi",
     journal: "PLoS One", year: 2025, doi: "10.1371/journal.pone.0324593", pmid: "40402995", authors: "Gakunga R, Korir A, Bouttell J", paperType: "observational", participants: 7584,
-    tldr: "An interrupted time series on Nairobi Cancer Registry data for 2010 to 2019 found that the National Hospital Insurance Fund's 2015 oncology package did not measurably shorten the wait to start cancer treatment, while a 2018 health workers' strike lengthened it by about 35 days.",
-    summary: "Kenya introduced the National Health Insurance Fund oncology benefits package in April 2015, covering consultation, investigations, drugs, radiology, surgery, chemotherapy and radiotherapy. The authors computed the monthly median time from diagnosis to treatment for Nairobi County residents in the Nairobi Cancer Registry from January 2010 to December 2019 and analysed it with ARIMA-based interrupted time series.",
-    findings: [
-      "After cleaning, 7,584 (35%) of 21,464 cases were analysed; 57.8% were women, and about 65% of cases with a known stage were stage III or IV.",
-      "The 2015 oncology package was associated with no significant change in median time to treatment (a step of 9.06 days, 95% CI -8.7 to 26.8).",
-      "A sudden increase of 34.6 days (95% CI 15.4 to 53.8) in June 2018 was associated with a health workers' strike.",
-      "10,329 (48.1%) registered patients had no treatment start date recorded.",
+    tldr: "Nairobi registry data showed no clear drop in the wait for cancer treatment after Kenya expanded insurance benefits. The median wait rose by about 35 days in June 2018, a change the researchers linked to a health workers' strike.",
+    summary: "Kenya introduced its National Health Insurance Fund oncology benefits package in April 2015. Researchers counted days from diagnosis to the first cancer treatment and compared monthly medians with the waits forecast from earlier months. The full series covered 120 months from January 2010 to December 2019.",
+    sampleFlow: [
+      { stage: "Nairobi Cancer Registry cases received", n: 21464, excluded: [{ reason: "No recorded treatment start date", n: 10329 }] },
+      { stage: "Cases with a recorded treatment date", n: 11135, excluded: [{ reason: "Treatment date earlier than diagnosis", n: 3551 }] },
+      { stage: "Cases included in the monthly medians", n: 7584 },
     ],
-    whatItMeans: "Insurance cover on paper did not by itself bring treatment sooner in Nairobi, and disruption to the health workforce did delay it; the Social Health Authority inherits the question.",
-    caveats: ["There was no control group, because the package applied nationally.", "The registry had not finished collating 2015 to 2019, so case trends could not be analysed.", "Time to treatment is a proxy; outcomes were not in the data."],
+    cohorts: [
+      { name: "Cases with usable dates", role: "study-cohort", from: "Nairobi Cancer Registry", n: 7584, period: "2010 to 2019", subgroups: [{ label: "Known stage at diagnosis", n: 2558 }, { label: "Unknown stage at diagnosis", n: 5026 }] },
+      { name: "Shorter time series", role: "reanalysis", period: "2013 to 2019", description: "The researchers excluded the earlier months when waiting times varied more." },
+    ],
+    findings: [
+      "The analysis included 7,584 of 21,464 cases (35%). The registry lacked a treatment date for 10,329 cases (48.1%). In another 3,551 cases, the recorded treatment date came before diagnosis.",
+      "Of the 2,558 cases with a known stage at diagnosis, 34% were stage III and 31% were stage IV. The stage was unknown for 5,026 cases.",
+      "The Results section gives an immediate increase of 7.97 days after the insurance change (95% confidence interval -9.92 to 25.86). The abstract and discussion give 9.06 days (-8.7 to 26.8). Both intervals include no change.",
+      "In June 2018 the median wait rose by 34.6 days (95% confidence interval 15.4 to 53.8). The researchers investigated this rise after seeing it in the data.",
+      "When the analysis started in 2013, the wait rose by 0.29 days per month after the insurance change and fell by 1.8 days per month after the June 2018 rise. Neither trend was clear in the full series.",
+    ],
+    whatItMeans: "The registry shows how long people with usable dates waited. It cannot tell us how the wait affected their health or how much of the rise in waiting times the strike caused.",
+    caveats: [
+      "The insurance change applied nationwide, leaving no comparison group. The registry was still collecting cases for 2015 to 2019.",
+      "The age counts fall short of the analysed total. The percentage printed for unknown stage disagrees with the count. One line in the cleaning supplement gives 7,548 cases, but its flow chart and the main report agree on 7,584.",
+    ],
     institutions: ["nairobi-cancer-registry", "social-health-authority-kenya"],
     links: [{ label: "PLoS One 2025", url: GAKUNGA_2025 }, { label: "Europe PMC full text", url: "https://europepmc.org/article/PMC/PMC12097610" }] }),
 

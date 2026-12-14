@@ -287,15 +287,28 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-pilz-quality-of-life-lubumbashi-bmjopen-2026", name: "Quality of life of people with cancer in Lubumbashi",
     journal: "BMJ Open", year: 2026, doi: "10.1136/bmjopen-2025-114083", pmid: "42716684", authors: "Pilz MJ, Giesinger JM, Mutoke S, et al.", paperType: "observational", participants: 103,
-    tldr: "Among 103 people with cancer in 12 Lubumbashi hospitals, 94% reported clinically important financial problems, and symptom problems were more widespread than in matched Spanish controls.",
-    summary: "Published as \"Health-related quality of life in patients with cancer in Lubumbashi/Democratic Republic of the Congo: a semi-structured qualitative and quantitative prospective cross-sectional study\". Patients were recruited in 12 hospitals in Lubumbashi, interviewed with healthcare professionals about what makes a health problem important, and assessed with the EORTC QLQ-C30 questionnaire against matched Spanish controls.",
-    findings: [
-      "103 patients with various cancers were assessed (mean age 54, 67% women).",
-      "Clinically important problems ranged from 26.2% for fatigue to 94.1% for financial problems.",
-      "Compared with 207 matched Spanish controls, the odds of a symptom problem ranged from 1.18 for insomnia to 28.0 for financial problems.",
+    tldr: "Among people surveyed at 12 hospitals in Lubumbashi, 94% reported financial problems serious enough to warrant clinical attention.",
+    summary: "From February 2023 to September 2024, 103 adults with cancer in Lubumbashi completed a quality of life questionnaire (EORTC QLQ-C30). Each scale had 101 to 103 responses. Between August and December 2023, researchers interviewed 20 of the patients and 10 healthcare professionals about what makes a problem worth discussing with a clinician.",
+    cohorts: [
+      { name: "Lubumbashi questionnaire", role: "study-cohort", n: 103, unit: "patients", period: "February 2023 to September 2024", description: "Each scale had 101 to 103 responses. Clinical information came from charts when available." },
+      { name: "Patient interviews", role: "study-cohort", n: 20, unit: "patients", from: "Lubumbashi questionnaire", period: "August to December 2023" },
+      { name: "Healthcare professional interviews", role: "study-cohort", n: 10, period: "August to December 2023" },
+      { name: "Spanish comparison sample", role: "comparison", n: 207, unit: "patients", from: "An earlier quality of life study" },
+      { name: "Matched patients in Lubumbashi", role: "reanalysis", n: 54, unit: "patients", from: "Lubumbashi questionnaire" },
+      { name: "Matched patients in Spain", role: "comparison", n: 54, unit: "patients", from: "Spanish comparison sample", description: "Matched on sex, age within five years and presence of other medical conditions." },
     ],
-    whatItMeans: "For people with cancer in Lubumbashi the cost of care is the most common serious problem, and better symptom management could ease much of the burden.",
-    caveats: ["A small sample from one city.", "The comparison with Spain is exploratory."],
+    findings: [
+      "In interviews, patients mentioned social isolation eight times and the need for help or care seven times.",
+      "The mean age was 54 years and 67% of respondents were women. The share reporting a clinically important problem ranged from 26.2% for fatigue to 94.1% for financial problems.",
+      "Among 54 matched pairs, the odds of clinically important financial problems were higher in Lubumbashi than in Spain (odds ratio 28.00, 95% confidence interval 9.29 to 84.39). The difference for insomnia was uncertain (1.18, 0.55 to 2.53).",
+      "A separate analysis used available scores from the full samples of 103 patients in Lubumbashi and 207 in Spain. Differences on 10 of 16 scales remained statistically significant after accounting for age, sex, other medical conditions and the aim of treatment.",
+    ],
+    whatItMeans: "Patients described how cancer affected their finances and relationships. Asking about both can help identify concerns they want to discuss.",
+    caveats: [
+      "The survey covered people who reached participating hospitals. Researchers did not record how many declined. Some records lacked clinical details, and the number of responses varied by question.",
+      "The comparisons were exploratory. Researchers could not account for cancer type or stage and did not adjust for multiple tests. The percentages for all respondents in Lubumbashi cannot be used to reconstruct the matched odds ratios.",
+      "Table 3 lists a higher frequency of cognitive than physical limitations, although the text puts physical limitations first. The living arrangements in Table 1 also leave some responses unaccounted for.",
+    ],
     institutions: ["cliniques-universitaires-de-lubumbashi"], cancers: ["breast-cancer", "cervical", "prostate"],
     links: [doi("10.1136/bmjopen-2025-114083", "BMJ Open 2026"), pubmed("42716684")] }),
 ];

@@ -171,7 +171,7 @@ const papers: PaperInput[] = [
       "Educational status, age over 40, missing or incorrect follow-up appointments, facility barriers and the use of reminders influenced follow-up.",
     ],
     whatItMeans: "Ethiopia's screen-and-treat approach reaches treatment well, but follow-up is where women are lost; appointment cards and phone calls can help.",
-    caveats: ["Two regions and logbook data; phone interviews reach only women who could be contacted."],
+    caveats: ["Two regions and logbook data; phone interviews reach only women who could be contacted.", "The article disagrees with itself on some figures: the share screening positive is printed as 5.4%, 5.9% and 6.9%, and the number not rescreened in one supplementary table does not add to the total.", "The strengths of the associations with follow-up are printed only in figures, which were not read."],
     institutions: ["ethiopia-ministry-of-health"], cancers: ["cervical"],
     links: [doi("10.1093/oncolo/oyae027", "Oncologist 2024"), pubmed("38394385")] }),
 ];

@@ -306,8 +306,14 @@ export const mcedPapers: PaperInput[] = [
     summary: "Shen and colleagues combined four new cohorts with the earlier training and validation sets: 15,122 participants (3,029 with cancer) from seven centres in three countries, on four platforms and two sample types. OncoSeek had an area under the curve of 0.829, 58.4% sensitivity, 92.0% specificity and 70.6% tissue-of-origin accuracy in true positives, across 14 cancer types with sensitivities of 38.9% to 83.3%. In a symptomatic cohort it had 73.1% sensitivity at 90.6% specificity.",
     journal: "npj Precision Oncology", year: 2025, doi: "10.1038/s41698-025-01105-2", pmid: "41062647", authors: "Shen Y, Xia Y, Chang Y, et al.", paperType: "observational", participants: 15122, changedPractice: false,
     findings: ["58.4% sensitivity, 92.0% specificity across 14 cancers.", "Symptomatic cohort: 73.1% sensitivity at 90.6% specificity."],
-    whatItMeans: "Consistent across sites and platforms, with the same limit as before: specificity too low for population screening without a second test.",
-    caveats: ["Mostly retrospective and case-control cohorts.", "Authors include SeekIn staff."],
+    whatItMeans: "The pooled results include people whose data helped train the test. They do not tell us how well it would find previously unknown cancers in people without symptoms.",
+    caveats: [
+      "Most groups were studied retrospectively. In Brazil, some of the 18 people with cancer had already been diagnosed when their blood was drawn.",
+      "In the Henan group, women made up 99.5% of people without cancer and 38.7% of people with cancer. That imbalance makes the accuracy results harder to interpret.",
+      "The Shenzhen hospital did not measure one marker, CA72-4. The researchers filled in the average for people without cancer in the training group.",
+      "The results and discussion assign the same four accuracy scores to different groups, so they cannot reliably rank the groups.",
+      "Authors include SeekIn staff.",
+    ],
     links: [DOI("npj Precision Oncology 2025", "10.1038/s41698-025-01105-2"), PUBMED("41062647")],
     drugs: ["oncoseek"], companies: ["seekin"], technologies: ["mced", "proteomics"] }),
 

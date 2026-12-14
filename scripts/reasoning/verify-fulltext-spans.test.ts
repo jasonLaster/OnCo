@@ -209,6 +209,41 @@ describe("screening alternatives", () => {
 });
 
 describe("versioned archive supplements", () => {
+  it("checks PDFs in publisher ZIPs from the versioned manifest and from cached Europe PMC bundles", async () => {
+    const { supplementFiles } = await import("./supplements");
+    const { findInSupplement } = await import("./verify-fulltext-spans");
+    const publisher = zip({
+      "tables/appendix.pdf": "%PDF-1.4 synthetic",
+      "../outside.pdf": "%PDF-1.4 unsafe",
+      "invalid.pdf": "no text",
+      "nested.zip": zip({ "hidden.pdf": "%PDF-1.4 nested" }),
+    }, true);
+    for (const versioned of [true, false]) {
+      const cacheDir = mkdtempSync(join(tmpdir(), "onco-publisher-"));
+      const archive = versioned ? { version: "PMC456.2", hrefs: ["data.zip"] } : undefined;
+      const body = versioned ? publisher : zip({ "data.zip": publisher });
+      const request = async () => new Response(new Uint8Array(body));
+      const supp = await supplementFiles("PMC456", { cacheDir, archive, request });
+      const file = "data.zip/tables/appendix.pdf";
+      expect(supp.files.map(f => f.name)).toEqual([file]);
+      expect(findInSupplement("Rash | 43 (14) | 4 (1)", supp, (_, mode) => pdfPages[mode]))
+        .toEqual({ file, page: 2, mode: "layout" });
+      const cached = await supplementFiles("PMC456", { cacheDir, archive, request: async () => { throw Error("unexpected fetch"); } });
+      expect(cached.files).toEqual(supp.files);
+    }
+  });
+
+  it("keeps corrupt archives and ambiguous paths out of quote matching", async () => {
+    const { supplementFiles } = await import("./supplements");
+    const bundle = zip({
+      "bad.zip": "invalid",
+      "duplicate.zip": zip({ "a.pdf": "%PDF-1.4 a", "./a.pdf": "%PDF-1.4 b" }),
+      "ok.pdf": "%PDF-1.4 sibling",
+    });
+    const supp = await supplementFiles("PMC456", { cacheDir: mkdtempSync(join(tmpdir(), "onco-bundle-")), request: served(bundle) });
+    expect(supp.files.filter(f => f.type === "pdf").map(f => f.name)).toEqual(["ok.pdf"]);
+  });
+
   it("inventories workbook structure without exposing cells or creating verifiable text", async () => {
     const { workbookInventory } = await import("./fulltext-digest");
     const { supplementFiles, pagesOf } = await import("./supplements");

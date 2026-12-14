@@ -11,6 +11,7 @@
  * is a lead for a person to compare with the image, never input to a check.
  */
 import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
@@ -137,7 +138,7 @@ function listFiles(dir: string, root = dir): SupplementFile[] {
 async function archiveFiles(pmcid: string, options: SupplementOptions): Promise<Supplements | undefined> {
   const archive = options.archive;
   if (!archive || !/^PMC[1-9]\d*\.[1-9]\d*$/.test(archive.version) || archive.version.split(".")[0] !== pmcid) return;
-  const names = [...new Set(archive.hrefs.filter(href => /^[a-z0-9][a-z0-9._-]*\.(pdf|docx|xlsx)$/i.test(href)
+  const names = [...new Set(archive.hrefs.filter(href => /^[a-z0-9][a-z0-9._-]*\.(pdf|docx|xlsx|zip)$/i.test(href)
     && (options.inventory || !/\.xlsx$/i.test(href))))];
   if (!names.length) return;
   const dir = join(options.cacheDir ?? SUPPLEMENT_CACHE, archive.version);
@@ -172,8 +173,7 @@ async function archiveFiles(pmcid: string, options: SupplementOptions): Promise<
   return { pmcid, dir, files, cached, missingWorkbooks };
 }
 
-/** The supplement files of one PMCID, fetched once and cached. Throws with a plain reason when there are none. */
-export async function supplementFiles(pmcid: string, options: SupplementOptions = {}): Promise<Supplements> {
+async function fetchSupplements(pmcid: string, options: SupplementOptions): Promise<Supplements> {
   if (!/^PMC\d+$/.test(pmcid)) throw new Error(`Expected a PMCID, got ${pmcid}`);
   if (!options.archive) return zipFiles(pmcid, options);
   try {
@@ -184,6 +184,44 @@ export async function supplementFiles(pmcid: string, options: SupplementOptions 
     catch (zipError) { throw new Error(`${error}. ZIP fallback: ${zipError}`); }
   }
   return zipFiles(pmcid, options);
+}
+
+/** A publisher may package appendices inside a ZIP, itself sometimes inside the Europe PMC bundle.
+ * Inspect one publisher layer only. Use content-addressed cache paths outside files/ so a later
+ * directory scan never mistakes extracted copies for additional independent source documents. */
+export async function supplementFiles(pmcid: string, options: SupplementOptions = {}): Promise<Supplements> {
+  const supp = await fetchSupplements(pmcid, options);
+  const root = join(supp.dir, "documents");
+  const files = supp.files.flatMap(file => {
+    if (!/\.zip$/i.test(file.name)) return [file];
+    const limit = 32 * 1024 * 1024;
+    if (statSync(file.path).size > limit) return [file];
+    let entries: ZipEntry[];
+    try { entries = readZip(readFileSync(file.path), limit); }
+    catch { return [file]; } // Keep unreadable archives visible alongside readable siblings.
+    const documents: SupplementFile[] = [];
+    const seen = new Set<string>();
+    for (const { name, data } of entries) {
+      const target = safeEntryPath(root, name);
+      if (!target) continue;
+      const type = typeOf(name);
+      if (type === "other" && !(options.inventory && /\.xlsx$/i.test(name))) continue;
+      if (seen.has(target)) return [file]; // Ambiguous member identity.
+      seen.add(target);
+      const magic = type === "pdf" ? "%PDF-" : "PK\u0003\u0004";
+      if (data.subarray(0, magic.length).toString("latin1") !== magic) continue;
+      const path = join(root, createHash("sha256").update(data).digest("hex") + extname(name).toLowerCase());
+      if (!existsSync(path)) {
+        mkdirSync(root, { recursive: true });
+        const tmp = path + "." + process.pid + ".partial";
+        writeFileSync(tmp, data, { mode: 0o600 });
+        renameSync(tmp, path);
+      }
+      documents.push({ name: file.name + "/" + relative(root, target).split(sep).join("/"), path, type });
+    }
+    return documents.length ? documents : [file];
+  });
+  return { ...supp, files };
 }
 
 async function zipFiles(pmcid: string, options: SupplementOptions): Promise<Supplements> {

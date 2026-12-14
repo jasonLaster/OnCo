@@ -102,6 +102,11 @@ PDF and DOCX files from that version of the PMC archive. It ignores external URL
 does not supply them, it tries the Europe PMC supplement ZIP. The cache under `~/.cache/onco-jats/supp/` keeps
 versioned copies separate from the ZIP. Nothing in a supplement is executed.
 
+The reader also opens one layer of publisher ZIPs from either source. It keeps the archive and member
+path together, for example `data.zip/tables/appendix.pdf`. Use this path with `--page`. The archive
+and its expanded contents must each fit within 32 MiB. Unreadable archives remain unverified.
+Leave the Europe PMC cache intact. Never substitute a publisher file for the Europe PMC bundle.
+
 ```
 npx tsx $D --pmid <pmid> --supplement                       # files, types, PDF pages; Table S4 / eFigure 2 lines per page
 npx tsx $D --pmid <pmid> --supplement --inventory           # hashes, page headings and XLSX structure

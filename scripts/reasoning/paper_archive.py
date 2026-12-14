@@ -197,8 +197,44 @@ def record(item):
     return key, result
 
 
+def verify_captions(review, xml):
+    article = ET.fromstring(xml)
+    checked = 0
+    for group in review.values():
+        if not isinstance(group, dict):
+            continue
+        for item in group.get("items", []):
+            if "captionSpan" not in item:
+                continue
+            span = item["captionSpan"]
+            figures = [fig for fig in article.iter("fig") if fig.get("id") == group["region"]]
+            caption = figures[0].find("caption") if len(figures) == 1 else None
+            if caption is None:
+                raise ValueError("missing or ambiguous reviewed caption")
+            text = " ".join("".join(caption.itertext()).split())
+            a, b = span["start"], span["end"]
+            if not 0 <= a < b <= len(text) or sha(text[a:b].encode()) != span["sha256"]:
+                raise ValueError("reviewed caption does not match the archived source")
+            checked += 1
+    if checked != review["captionSpanCount"]:
+        raise ValueError("incomplete caption review")
+
+
 def verify(entries, restore=False, complete=False, recover=False):
     checked = skipped = 0
+    reviews = {}
+    pmids = {entry["pmid"] for entry in entries.values()}
+    for path in (PUBLIC / "review").glob("*.json"):
+        if path.stem not in pmids:
+            continue
+        review = json.loads(path.read_bytes())
+        key = review["version"]
+        if review["pmid"] != path.stem or key not in entries or entries[key]["pmid"] != path.stem:
+            raise ValueError(f"wrong archive version for {path}")
+        for field, artifact in [("xmlSha256", "article.xml"), ("pdfSha256", "article.pdf")]:
+            if field in review and review[field] != entries[key]["files"][artifact]["sha256"]:
+                raise ValueError(f"wrong source hash for {path}")
+        reviews[key] = review
     for key, entry in entries.items():
         pmcid = entry["pmcid"]
         digest = entry["files"]["article.xml"]["sha256"]
@@ -225,6 +261,8 @@ def verify(entries, restore=False, complete=False, recover=False):
             data = source.read_bytes()
             if len(data) != details["bytes"] or sha(data) != details["sha256"]:
                 raise ValueError(f"corrupt {key}/{name}")
+            if name == "article.xml" and "captionSpanCount" in reviews.get(key, {}):
+                verify_captions(reviews[key], data)
             checked += 1
             if restore:
                 if name == "article.xml":

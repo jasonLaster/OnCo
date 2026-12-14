@@ -4,6 +4,10 @@ import { definePool } from "./ingestion-pool";
 
 // PMC5980902 JATS SHA-256 b11eedf3f2e7ed9ed937f4ce0f18a09ac80b2da8bc2db6f8ac3d779b0837baf5
 // PMC4927341 JATS SHA-256 c2b459c3561b3b57fc8d35bfebd3b37b037138c732b99bc7ffbe1487f90d02b1
+// PMC4927341 figure captions hold values printed nowhere in the prose: median progression-free survival and its
+// event count, tumour PD-L1 expression and its patterns, the test of response by tumour PD-L1 with its sample and
+// exclusions, and ongoing initial responses. A figure location is a lead to the span verifier, so they are not
+// typed. They were checked against the XML and saved in research/paper-archive/review/27093365.json.
 // The Lomé register counts cancers. It supplies no treatment comparison.
 // Keep baseline and laboratory findings at paper level. The early trial
 // cohort is nested in the later report, which retains the overall response claim.

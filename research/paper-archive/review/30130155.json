@@ -1,0 +1,563 @@
+{
+  "pmid": "30130155",
+  "version": "PMC6161833.1",
+  "pdfSha256": "25ba4a600206fb20b33451e72513ea1c36aaf8db182639fb53f0e37d6dd418d0",
+  "xmlSha256": "5fcd329a6aa3b897dcb75ba5e6bbe1be07d61bfb6c7696551f90d468e0796a75",
+  "checkedOn": "2026-12-13",
+  "status": "Tables 1 and 2 are images in the XML. Checked against the PDF text layer, the rendered pages and the provider's table images. Outside the XML span verifier and published graph.",
+  "population": "Nigerian Breast Cancer Study, Ibadan: women with invasive breast cancer and controls without cancer",
+  "tableImages": {
+    "JCO.2018.78.3977t1.jpg": "41c375e09f48463153507ddca9f26db87825e1bd6a304a6f645030f1796d06d3",
+    "JCO.2018.78.3977t2.jpg": "b48bebcc76bf3517dc231a2c9ffd0325d070f46547e8fae8b8995d184a365a5a"
+  },
+  "notes": "Text read with pdftotext in layout mode. The text layer prints the less-than sign as a comma and the at-least sign as a dollar sign. The rendered page and the table image show the signs recorded here. Percentages are printed to one decimal place.",
+  "table2": {
+    "page": 3,
+    "region": "t2",
+    "title": "Frequencies of Damaging Mutations in Known and Candidate Breast Cancer Genes in Nigerian Cases and Controls",
+    "columns": {
+      "cases": 1136,
+      "controls": 997
+    },
+    "notes": "Carriers of a damaging mutation in each gene. P values are printed for four genes only. The table prints no odds ratios. Each comparison is carriers among cases against carriers among controls. No interaction was tested.",
+    "rows": [
+      {
+        "gene": "BRCA1",
+        "cases": {
+          "count": 80,
+          "percent": 7.0
+        },
+        "controls": {
+          "count": 3,
+          "percent": 0.3
+        },
+        "p": "< .001"
+      },
+      {
+        "gene": "BRCA2",
+        "cases": {
+          "count": 47,
+          "percent": 4.1
+        },
+        "controls": {
+          "count": 4,
+          "percent": 0.3
+        },
+        "p": "< .001"
+      },
+      {
+        "gene": "PALB2",
+        "cases": {
+          "count": 11,
+          "percent": 1.0
+        },
+        "controls": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "p": "< .001"
+      },
+      {
+        "gene": "TP53",
+        "cases": {
+          "count": 5,
+          "percent": 0.4
+        },
+        "controls": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "p": ".036"
+      },
+      {
+        "gene": "ATM",
+        "cases": {
+          "count": 5,
+          "percent": 0.4
+        },
+        "controls": {
+          "count": 1,
+          "percent": 0.1
+        }
+      },
+      {
+        "gene": "BARD1",
+        "cases": {
+          "count": 3,
+          "percent": 0.3
+        },
+        "controls": {
+          "count": 1,
+          "percent": 0.1
+        }
+      },
+      {
+        "gene": "BRIP1",
+        "cases": {
+          "count": 4,
+          "percent": 0.4
+        },
+        "controls": {
+          "count": 1,
+          "percent": 0.1
+        }
+      },
+      {
+        "gene": "CHEK1",
+        "cases": {
+          "count": 2,
+          "percent": 0.2
+        },
+        "controls": {
+          "count": 1,
+          "percent": 0.1
+        }
+      },
+      {
+        "gene": "CHEK2",
+        "cases": {
+          "count": 2,
+          "percent": 0.2
+        },
+        "controls": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      {
+        "gene": "FAM175A",
+        "cases": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "controls": {
+          "count": 1,
+          "percent": 0.1
+        }
+      },
+      {
+        "gene": "GEN1",
+        "cases": {
+          "count": 2,
+          "percent": 0.2
+        },
+        "controls": {
+          "count": 1,
+          "percent": 0.1
+        }
+      },
+      {
+        "gene": "NBN",
+        "cases": {
+          "count": 1,
+          "percent": 0.1
+        },
+        "controls": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      {
+        "gene": "RAD51C",
+        "cases": {
+          "count": 3,
+          "percent": 0.3
+        },
+        "controls": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      {
+        "gene": "RAD51D",
+        "cases": {
+          "count": 1,
+          "percent": 0.1
+        },
+        "controls": {
+          "count": 0,
+          "percent": 0.0
+        }
+      },
+      {
+        "gene": "SLX4",
+        "cases": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "controls": {
+          "count": 5,
+          "percent": 0.5
+        }
+      },
+      {
+        "gene": "XRCC2",
+        "cases": {
+          "count": 1,
+          "percent": 0.1
+        },
+        "controls": {
+          "count": 0,
+          "percent": 0.0
+        }
+      }
+    ],
+    "total": {
+      "label": "Total with mutation",
+      "cases": {
+        "count": 167,
+        "percent": 14.7
+      },
+      "controls": {
+        "count": 18,
+        "percent": 1.8
+      }
+    },
+    "checks": [
+      "The gene rows sum to 167 cases and 18 controls, the printed totals.",
+      "Every printed percentage matches its count over the column size, except the BRCA2 control row.",
+      "The ten other genes named in the Results sum to 24 cases, which is 2.1% of 1,136, the figure in the abstract.",
+      "The totals match the typed result p290-ibadan-any."
+    ],
+    "conflicts": [
+      {
+        "subject": "TP53 carriers among cases",
+        "table": "5 cases (0.4%), 0 controls, P .036",
+        "witnesses": [
+          {
+            "location": "Table 2, PDF page 3",
+            "value": 5
+          },
+          {
+            "location": "Abstract, Results",
+            "value": 5,
+            "quote": "TP53 (five cases, zero controls; P = .036)"
+          },
+          {
+            "location": "Results",
+            "value": 4,
+            "quote": "four patients and zero controls carrying a damaging mutation in TP53 (P = .036)"
+          },
+          {
+            "location": "Results",
+            "value": 5,
+            "quote": "Of the TP53 mutations, one was a frameshift and four were missenses with evidence for partial loss of function (Data Supplement).",
+            "note": "Counts mutations, not patients."
+          }
+        ],
+        "resolution": "Unresolved. Three places print five and one prints four.",
+        "bearsOn": [
+          "p290-ibadan-tp53",
+          "p290-ibadan-tp53-abstract"
+        ]
+      },
+      {
+        "subject": "PALB2 test",
+        "table": "11 cases (1.0%), 0 controls, P < .001",
+        "witnesses": [
+          {
+            "location": "Table 2, PDF page 3",
+            "value": "< .001"
+          },
+          {
+            "location": "Results",
+            "value": "< .001",
+            "quote": "11 patients and zero controls carrying a damaging mutation in PALB2 (P < .001)"
+          },
+          {
+            "location": "Abstract, Results",
+            "value": ".002",
+            "quote": "PALB2 (11 cases, zero controls; P = .002)"
+          }
+        ],
+        "resolution": "Unresolved. The table agrees with the Results.",
+        "bearsOn": [
+          "p290-ibadan-palb2",
+          "p290-ibadan-palb2-abstract"
+        ]
+      },
+      {
+        "subject": "BRCA2 carriers among controls",
+        "table": "4 controls, 0.3%",
+        "note": "Four of 997 is 0.4%. The table prints 0.3%, the same as the three BRCA1 controls. The text gives no BRCA2 control count. Neither value is typed.",
+        "resolution": "Unresolved.",
+        "bearsOn": [
+          "p290-ibadan-brca2"
+        ]
+      },
+      {
+        "subject": "Patient with two mutations",
+        "note": "The gene rows sum to the 167 cases with a mutation, yet the Results report one patient with mutations in two genes. The table does not say how that patient was counted.",
+        "witnesses": [
+          {
+            "location": "Results",
+            "quote": "One patient carried damaging mutations in two genes, BRCA1 and BRIP1."
+          }
+        ],
+        "resolution": "Unresolved."
+      }
+    ],
+    "targets": [
+      {
+        "result": "p290-ibadan-brca1",
+        "adds": "3 of 997 controls"
+      },
+      {
+        "result": "p290-ibadan-brca2",
+        "adds": "47 of 1,136 cases; 4 of 997 controls, with the percentage conflict above"
+      },
+      {
+        "newResults": "Twelve genes with no typed row: ATM, BARD1, BRIP1, CHEK1, CHEK2, FAM175A, GEN1, NBN, RAD51C, RAD51D, SLX4 and XRCC2"
+      }
+    ]
+  },
+  "table1": {
+    "page": 2,
+    "region": "t1",
+    "title": "Characteristics of Nigerian Breast Cancer Cases and Controls",
+    "columns": {
+      "cases": 1136,
+      "controls": 997
+    },
+    "notes": "Stage and tumour hormone status are printed for cases only. Percentages use all 1,136 cases, including those with unknown values. The table prints no tests.",
+    "footnotes": [
+      "Abbreviation: TNBC, triple-negative breast cancer.",
+      "*Age at diagnosis for cases and at enrollment for controls."
+    ],
+    "characteristics": [
+      {
+        "characteristic": "Age, years",
+        "rows": [
+          {
+            "level": "< 30",
+            "cases": {
+              "count": 40,
+              "percent": 3.5
+            },
+            "controls": {
+              "count": 69,
+              "percent": 6.9
+            }
+          },
+          {
+            "level": "30-39",
+            "cases": {
+              "count": 251,
+              "percent": 22.1
+            },
+            "controls": {
+              "count": 217,
+              "percent": 21.8
+            }
+          },
+          {
+            "level": "40-49",
+            "cases": {
+              "count": 382,
+              "percent": 33.6
+            },
+            "controls": {
+              "count": 297,
+              "percent": 29.8
+            }
+          },
+          {
+            "level": "50-59",
+            "cases": {
+              "count": 268,
+              "percent": 23.6
+            },
+            "controls": {
+              "count": 225,
+              "percent": 22.6
+            }
+          },
+          {
+            "level": "60-69",
+            "cases": {
+              "count": 148,
+              "percent": 13.0
+            },
+            "controls": {
+              "count": 144,
+              "percent": 14.4
+            }
+          },
+          {
+            "level": "≥ 70",
+            "cases": {
+              "count": 47,
+              "percent": 4.1
+            },
+            "controls": {
+              "count": 44,
+              "percent": 4.4
+            }
+          },
+          {
+            "level": "Unknown",
+            "cases": {
+              "count": 0,
+              "percent": 0.0
+            },
+            "controls": {
+              "count": 1,
+              "percent": 0.1
+            }
+          },
+          {
+            "level": "Total",
+            "cases": {
+              "count": 1136,
+              "percent": 100.0
+            },
+            "controls": {
+              "count": 997,
+              "percent": 100.0
+            }
+          }
+        ]
+      },
+      {
+        "characteristic": "Family history of breast cancer",
+        "rows": [
+          {
+            "level": "Yes",
+            "cases": {
+              "count": 68,
+              "percent": 6.0
+            },
+            "controls": {
+              "count": 22,
+              "percent": 2.2
+            }
+          },
+          {
+            "level": "No or unknown",
+            "cases": {
+              "count": 1068,
+              "percent": 94.0
+            },
+            "controls": {
+              "count": 975,
+              "percent": 97.8
+            }
+          },
+          {
+            "level": "Total",
+            "cases": {
+              "count": 1136,
+              "percent": 100.0
+            },
+            "controls": {
+              "count": 997,
+              "percent": 100.0
+            }
+          }
+        ]
+      },
+      {
+        "characteristic": "Stage at diagnosis",
+        "rows": [
+          {
+            "level": "I",
+            "cases": {
+              "count": 6,
+              "percent": 0.5
+            }
+          },
+          {
+            "level": "II",
+            "cases": {
+              "count": 74,
+              "percent": 6.5
+            }
+          },
+          {
+            "level": "III",
+            "cases": {
+              "count": 241,
+              "percent": 21.2
+            }
+          },
+          {
+            "level": "IV",
+            "cases": {
+              "count": 256,
+              "percent": 22.5
+            }
+          },
+          {
+            "level": "Unknown",
+            "cases": {
+              "count": 559,
+              "percent": 49.2
+            }
+          }
+        ]
+      },
+      {
+        "characteristic": "Tumor hormone status",
+        "rows": [
+          {
+            "level": "TNBC",
+            "cases": {
+              "count": 133,
+              "percent": 11.7
+            }
+          },
+          {
+            "level": "Not TNBC",
+            "cases": {
+              "count": 157,
+              "percent": 13.8
+            }
+          },
+          {
+            "level": "Other or unknown",
+            "cases": {
+              "count": 846,
+              "percent": 74.5
+            }
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "Each block sums to its column size.",
+      "Every printed percentage matches its count over the column size.",
+      "Stages I to IV sum to 577 and the two known hormone groups to 290, the denominators in the Results."
+    ],
+    "conflicts": [
+      {
+        "subject": "Stage IV at diagnosis",
+        "table": "256 cases (22.5%)",
+        "witnesses": [
+          {
+            "location": "Table 1, PDF page 2",
+            "value": 256
+          },
+          {
+            "location": "Abstract, Results",
+            "value": 256,
+            "quote": "Of 577 patients with information on tumor stage, 86.1% (497) were diagnosed at stage III (241) or IV (256)."
+          },
+          {
+            "location": "Results",
+            "value": 246,
+            "quote": "Of patients with information on tumor stage, 86.1% (497 of 577) were diagnosed at stage III (241 of 577) or stage IV (246 of 577)."
+          }
+        ],
+        "resolution": "Unresolved. The table and abstract print 256, which also gives the combined 497. The Results print 246.",
+        "bearsOn": [
+          "p290-ibadan-stage-iv",
+          "p290-ibadan-stage-iv-abstract"
+        ]
+      }
+    ]
+  },
+  "gaps": [
+    "The Data Supplement, which lists each mutation, is not in the archive.",
+    "Figure 1 is an image. Its age-stratified BRCA1 and BRCA2 percentages were not read."
+  ]
+}

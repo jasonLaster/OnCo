@@ -1,0 +1,315 @@
+{
+  "pmid": "27093365",
+  "version": "PMC4927341.1",
+  "xmlSha256": "c2b459c3561b3b57fc8d35bfebd3b37b037138c732b99bc7ffbe1487f90d02b1",
+  "checkedOn": "2026-12-13",
+  "status": "Figure captions checked against the author manuscript XML and the provider's plain-text copy. Panel images were not read. Outside the XML span verifier and published graph.",
+  "population": "Advanced Merkel cell carcinoma, first systemic treatment for advanced disease, 26 patients given pembrolizumab, data to 12 February 2016",
+  "notes": "Every value here is printed only in a figure caption. The span verifier treats a figure location as a lead, so none is typed in the result batch. Single-arm study: a comparison by tumour marker among treated patients cannot show whether the marker changes the benefit of treatment.",
+  "figure1": {
+    "region": "F1",
+    "title": "Clinical Characteristics of Tumor Response to Pembrolizumab in Patients with Merkel-Cell Carcinoma",
+    "notes": "Panel C counts 16 initial responses, two of them unconfirmed. The typed result p295-mcc-ongoing counts the 14 confirmed responses. The two are different denominators, not a conflict.",
+    "items": [
+      {
+        "panel": "A",
+        "measure": "Patients with radiologic evaluation of target lesions after treatment initiation",
+        "numerator": 24,
+        "denominator": 26,
+        "exclusions": [
+          {
+            "count": 1,
+            "reason": "Progression with new lesions, no radiographic evaluation of target lesions"
+          },
+          {
+            "count": 1,
+            "reason": "No radiologic evaluation yet at the date of analysis"
+          }
+        ],
+        "exclusionsQuote": "Data from 2 of the 26 patients are not shown: one had radiographic evidence of disease progression with new lesions, without radiographic evaluation of target lesions, and thus discontinued therapy; the other had not yet undergone radiologic evaluation after initiating pembrolizumab therapy, as of the date of analysis.",
+        "target": {
+          "newResult": "observed-proportion",
+          "cohort": "csccm-p295-treated"
+        },
+        "captionSpan": {
+          "start": 98,
+          "end": 289,
+          "sha256": "065c63a212820cbc706090b10824a85955affec61b912ef8beb852788811ece2"
+        }
+      },
+      {
+        "panel": "B",
+        "measure": "Confirmed responders with later progression in nontarget lesions",
+        "count": 2,
+        "breakdown": [
+          {
+            "group": "Partial response",
+            "count": 1
+          },
+          {
+            "group": "Complete response",
+            "count": 1
+          }
+        ],
+        "relatesTo": [
+          "p295-mcc-relapse"
+        ],
+        "captionSpan": {
+          "start": 1242,
+          "end": 1421,
+          "sha256": "d07346521fc7ef71caf250b2ac5e42d25da63360e2a8e77531a920705d43106e"
+        }
+      },
+      {
+        "ref": "M6",
+        "panel": "C",
+        "measure": "Initial responses ongoing at the time of analysis",
+        "numerator": 13,
+        "denominator": 16,
+        "percent": 81,
+        "denominatorDefinition": "Patients who initially had evidence of response according to RECIST version 1.1, confirmed or not",
+        "denominatorQuote": "Panel C shows the characteristics of 16 patients who initially had evidence of response according to RECIST, version 1.1.",
+        "target": {
+          "newResult": "reported-percentage",
+          "distinctFrom": "p295-mcc-ongoing"
+        },
+        "captionSpan": {
+          "start": 1586,
+          "end": 1776,
+          "sha256": "a5a5a7161b3eee11e3bf10132a83f989d6a56699becf808d125024d55ca6da48"
+        }
+      },
+      {
+        "panel": "C",
+        "measure": "Composition of the 16 initial responses",
+        "denominator": 16,
+        "denominatorQuote": "Panel C shows the characteristics of 16 patients who initially had evidence of response according to RECIST, version 1.1.",
+        "breakdown": [
+          {
+            "group": "Confirmed response",
+            "count": 14,
+            "laterProgression": 2
+          },
+          {
+            "group": "Unconfirmed partial response, still on therapy",
+            "count": 1
+          },
+          {
+            "group": "Transient partial response not confirmed by follow-up scan, then progression",
+            "count": 1
+          }
+        ],
+        "relatesTo": [
+          "p295-mcc-orr",
+          "p295-mcc-unconfirmed",
+          "p295-mcc-relapse"
+        ],
+        "captionSpan": {
+          "start": 1777,
+          "end": 2144,
+          "sha256": "a697c259e826df0a5e0f1073346357e4f865a32309ca36aeab16e5d75e5da74a"
+        }
+      }
+    ]
+  },
+  "figure2": {
+    "region": "F2",
+    "title": "Kaplan–Meier Curve Showing Progression-free Survival among 26 Patients with Merkel-Cell Carcinoma Who Received Pembrolizumab",
+    "notes": "The caption repeats the 6-month rate in the typed result p295-mcc-pfs, 67% with a 95% interval of 49 to 86. The curve and numbers at risk were not read.",
+    "definitionQuote": "Progression-free survival was measured from treatment initiation to disease progression or death, whichever occurred first. Data from patients without an event were censored at the last date of disease assessment (tick marks).",
+    "items": [
+      {
+        "ref": "M2",
+        "measure": "Median progression-free survival",
+        "n": 26,
+        "value": 9,
+        "unit": "months",
+        "ci95": [
+          5,
+          null
+        ],
+        "upperBound": "not reached",
+        "timeOrigin": "start-of-treatment",
+        "target": {
+          "newResult": "median-time-to-event",
+          "cohort": "csccm-p295-treated"
+        },
+        "captionSpan": {
+          "start": 461,
+          "end": 545,
+          "sha256": "841623a8b86beaf7c3b44d06bb439b9acb0ea45d0d71e230c4eb30658f98923b"
+        }
+      },
+      {
+        "ref": "M3",
+        "measure": "Events of disease progression or death",
+        "count": 11,
+        "n": 26,
+        "dataCut": "2016-02-12",
+        "target": {
+          "result": "p295-mcc-pfs",
+          "field": "maturity.eventsObserved"
+        },
+        "captionSpan": {
+          "start": 546,
+          "end": 637,
+          "sha256": "03707cd9d082ee5be2901afffe6b614a6be560f24d8e883a2f83a93d5729327c"
+        }
+      }
+    ]
+  },
+  "figure4": {
+    "region": "F4",
+    "title": "Expression of PD-1 and PD-L1 in Pretreatment Tumor Specimens, Detected by Immunohistochemical Testing",
+    "notes": "Tumour PD-L1 expression is 56%, 14 of 25. The confirmed response rate in the typed result p295-mcc-orr is also 56%, 14 of 25. They are different measures. The caption gives no counts for the cells of Panel C or the virus groups of Panel D.",
+    "thresholdQuote": "Samples were considered to be PD-L1–positive if at least 1% of tumor cells expressed PD-L1.",
+    "items": [
+      {
+        "ref": "M4",
+        "measure": "Tumour-cell PD-L1 expression in at least 1% of tumour cells",
+        "unit": "tumours",
+        "numerator": 14,
+        "denominator": 25,
+        "percent": 56,
+        "target": {
+          "newResult": "reported-percentage",
+          "cohort": "csccm-p295-staining"
+        },
+        "captionSpan": {
+          "start": 101,
+          "end": 194,
+          "sha256": "948d2fb2ad17f4cc7c481f33b56fafbfed18d398f8dadf276adad7ae2cc510bf"
+        }
+      },
+      {
+        "ref": "M5",
+        "panel": "A",
+        "measure": "PD-L1 expression only beside PD-1 positive lymphoid infiltrates, the adaptive pattern",
+        "unit": "tumours",
+        "numerator": 11,
+        "denominator": 14,
+        "percent": 79,
+        "denominatorDefinition": "PD-L1 positive tumours",
+        "target": {
+          "newResult": "reported-percentage"
+        },
+        "captionSpan": {
+          "start": 357,
+          "end": 540,
+          "sha256": "34d76d1089580cf5e428c13f6c567535b62e075464aeb4d1f829d4a1bf60c7cc"
+        }
+      },
+      {
+        "panel": "B",
+        "measure": "Other patterns among the 14 PD-L1 positive tumours",
+        "unit": "tumours",
+        "denominator": 14,
+        "denominatorQuote": "In most PD-L1+ tumors (11 of 14; 79%), PD-L1 expression was observed only in association with PD-1+ lymphoid infiltrates, typical of an “adaptive immune resistance” pattern (Panel A).",
+        "breakdown": [
+          {
+            "group": "Broad constitutive expression with a small focal adaptive area",
+            "count": 1
+          },
+          {
+            "group": "Areas of both constitutive and adaptive expression",
+            "count": 2
+          }
+        ],
+        "captionSpan": {
+          "start": 541,
+          "end": 890,
+          "sha256": "ead49935cf0b0514e744da9545f1bf85714cdbd62f565abc9672ef1fc6e898c4"
+        }
+      },
+      {
+        "ref": "M1",
+        "panel": "C",
+        "measure": "Response according to RECIST version 1.1 by pretreatment tumour PD-L1 expression",
+        "n": 23,
+        "p": "0.61",
+        "test": "Unconditional exact test on a two-by-two contingency table",
+        "finding": "No significant association",
+        "interaction": "not estimable, single arm",
+        "target": {
+          "result": "p295-mcc-null-tumour",
+          "fields": [
+            "hypothesisTest",
+            "analysis sample"
+          ]
+        },
+        "captionSpan": {
+          "start": 891,
+          "end": 1181,
+          "sha256": "160ae29d86c2108c3b2fd0ccba5c3aee8a54f078fcbfa7684376043e623c01ef"
+        }
+      },
+      {
+        "ref": "M7",
+        "panel": "C",
+        "measure": "Patients left out of the Panel C analysis",
+        "count": 3,
+        "note": "With the 23 patients analysed, these account for all 26 treated.",
+        "exclusions": [
+          {
+            "count": 1,
+            "reason": "No response evaluation yet"
+          },
+          {
+            "count": 1,
+            "reason": "Unconfirmed response"
+          },
+          {
+            "count": 1,
+            "reason": "Stained tumour specimen technically inadequate"
+          }
+        ],
+        "target": {
+          "result": "p295-mcc-null-tumour",
+          "field": "missingData"
+        },
+        "captionSpan": {
+          "start": 1182,
+          "end": 1385,
+          "sha256": "6ae6e32e4a3759c3dc0e67f4749722d07c01453ae3041ef4c3b2232ea618af13"
+        }
+      },
+      {
+        "panel": "D",
+        "measure": "Tumour-cell PD-L1 expression by virus status",
+        "n": 25,
+        "groups": [
+          {
+            "group": "MCPyV positive",
+            "percent": 71
+          },
+          {
+            "group": "MCPyV negative",
+            "percent": 25
+          }
+        ],
+        "p": "0.049",
+        "test": "Unconditional exact test",
+        "agreesWith": "p295-mcc-expression",
+        "unprinted": "Counts in each virus group. Left untyped.",
+        "captionSpan": {
+          "start": 1553,
+          "end": 1888,
+          "sha256": "5e1f08da7c95a3b76d254531721eada4688779b285c681430b42f11102784701"
+        }
+      }
+    ]
+  },
+  "skipped": [
+    {
+      "region": "F3",
+      "reason": "One patient's clinical course and staining percentages in single microscopic fields. No cohort result."
+    }
+  ],
+  "gaps": [
+    "No article PDF is listed for this version, which is an author manuscript. The caption wording was not compared with the journal's published pages.",
+    "The supplementary appendix (adverse event table, Figures S1 and S2) is not in the archive.",
+    "Counts in the cells of Figure 4C and in the virus groups of Figure 4D exist only in the panel images, which were not read.",
+    "The paper reports no test of response by virus status."
+  ],
+  "captionSpanCount": 12
+}

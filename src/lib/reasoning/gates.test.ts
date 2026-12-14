@@ -680,6 +680,16 @@ describe("wave 2 engine", () => {
     expect(between(her2, post, "opt-her2-tdm1", "opt-her2-hp-continuation").relation).toBe("incomparable");
   });
 
+  it("gives each plan step the same evaluation as the full decision for that patient and history", () => {
+    const patient = extended(["trastuzumab-emtansine"]);
+    const context = { priorLines: [{ drug: "trastuzumab-emtansine", outcome: "ongoing" as const }] };
+    const full = evaluateDecision(g, her2, patient, context);
+    expect(full.length).toBeGreaterThan(1);
+    for (const [i, option] of her2.options.entries()) {
+      expect(evaluateDecision(g, her2, patient, context, [option])).toEqual([full[i]]);
+    }
+  });
+
   it("validates a sequenced plan step by step, satisfying a prerequisite by a drug that carries it", () => {
     const seq = g.validatePlan(her2, [post, extended(["trastuzumab-emtansine"])], ["opt-her2-tdm1", "opt-her2-neratinib"]);
     expect(seq.valid).toBe(true);

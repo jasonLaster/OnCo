@@ -773,13 +773,14 @@ export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Si
     const planned = selectedOptionIds.slice(0, i).flatMap(id => interventionDrugs(byId.get(id)?.intervention ?? []).map(drug => ({ drug, outcome: "ongoing" as const })));
     return context.priorLines || planned.length ? [...(context.priorLines ?? []), ...planned] : undefined;
   };
-  const evaluationAt = (i: number) => new Map(evaluateDecision(g, model, stepPatient(i), { ...context, priorLines: linesAt(i) }).map(o => [o.id, o]));
   const issues: PlanIssue[] = [];
   const given = new Set([...priorDrugs, ...(context.priorLines ?? []).flatMap(l => (l.drug ? [l.drug] : []))]);
   const conflict = (a: string, b: string) => Boolean(byId.get(a)?.conflictsWith.includes(b) || byId.get(b)?.conflictsWith.includes(a));
   selectedOptionIds.forEach((id, i) => {
     const opt = byId.get(id);
-    const ev = evaluationAt(i).get(id);
+    // The patient and prior lines can change at every step. Evaluate just the chosen
+    // option for this step, keeping the entire decision model available to safety rules.
+    const ev = opt && evaluateDecision(g, model, stepPatient(i), { ...context, priorLines: linesAt(i) }, [opt])[0];
     if (!opt || !ev) { issues.push({ option: id, kind: "unknown-option", severity: "error", detail: `${model.id} has no option ${JSON.stringify(id.slice(0, 80))}` }); return; }
     if (selectedOptionIds.indexOf(id) < i) issues.push({ option: id, kind: "duplicate-option", severity: "error", detail: `${id} is chosen twice in the plan; a step names an option once` });
     if (ev.situationEligibility === "ineligible") {
@@ -817,12 +818,24 @@ export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Si
   const combinationWarnings: CombinationWarning[] = [];
   const chosen = selectedOptionIds.filter((x, i) => byId.has(x) && selectedOptionIds.indexOf(x) === i);
   if (chosen.length >= 2) {
-    const universe = drugUniverse(g);
-    const claims = [...g.claims.values()].filter(c => (c.kind === "absence" || c.kind === "safety") && cancerRelation(model.situation.cancer, c.situation.cancer, g.cancerParents) !== "differs");
+    let claims: Claim[] | undefined;
     for (let i = 0; i < chosen.length; i++) {
       for (let j = i + 1; j < chosen.length; j++) {
         const [a, b] = [chosen[i], chosen[j]];
         if (conflict(a, b)) continue;
+        // Only undeclared pairs need this search. Many claims share a cancer, so
+        // resolve its relationship once per plan without caching across graph edits.
+        if (!claims) {
+          claims = [];
+          const related = new Map<string, boolean>();
+          for (const c of g.claims.values()) {
+            if (c.kind !== "absence" && c.kind !== "safety") continue;
+            const cancer = c.situation.cancer;
+            if (!related.has(cancer)) related.set(cancer, cancerRelation(model.situation.cancer, cancer, g.cancerParents) !== "differs");
+            if (related.get(cancer)) claims.push(c);
+          }
+        }
+        const universe = drugUniverse(g);
         // An absence claim is read for drugs, by name in its prose; a safety claim by what it gave, typed: a drug given
         // with radiotherapy is measured together as surely as two drugs are.
         const da = interventionDrugs(byId.get(a)!.intervention), db = interventionDrugs(byId.get(b)!.intervention);

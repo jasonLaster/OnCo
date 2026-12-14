@@ -396,7 +396,7 @@ export function evidenceEligibility(ev: Pick<OptionEvaluation, "eligibility"> & 
 }
 
 /**
- * Evaluate every option in a `DecisionModel` for a specific patient situation against the live `ArgumentGraph`.
+ * Evaluate every option in a `DecisionModel` by default. A plan may supply just the options for the current step.
  * An option applies when `patient` falls within at least one situation branch in `option.appliesTo` and meets its
  * atomic criteria and prior-line rules; it is undetermined when what would decide it is not yet known (`eligibilityOf`,
  * `optionCriteria`), and ineligible when anything known rules it out.
@@ -408,9 +408,12 @@ export function evidenceEligibility(ev: Pick<OptionEvaluation, "eligibility"> & 
  * intensive regimen for a person stated unfit, cisplatin for a person whose measured organ function meets the consensus
  * definition of cisplatin ineligibility.
  */
-export function evaluateDecision(graph: ArgumentGraph, model: DecisionModel, rawPatient: Situation, context: EvaluationContext = {}): OptionEvaluation[] {
+export function evaluateDecision(
+  graph: ArgumentGraph, model: DecisionModel, rawPatient: Situation, context: EvaluationContext = {},
+  options: readonly DecisionOption[] = model.options,
+): OptionEvaluation[] {
   const assays = resolveAssayMethods(rawPatient, context.atoms);
-  return model.options.map(opt => {
+  return options.map(opt => {
     const branches = optionSituations(opt);
     // Per option: an indeterminate assay stays for an option whose own trial enrolled the indeterminate group.
     const patient = assayResolvedPatient(assays.patient, assays.atoms, branches).patient;

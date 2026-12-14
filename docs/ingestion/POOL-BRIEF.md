@@ -27,8 +27,10 @@ were half of all context. Three rules decide most of the rest:
    (the kit prints the smallest) for the shape, once.
 3. Run `--check` on every span before writing it. A result quotes the paper it is keyed under.
 
-For cohort work, save `--pmid <id> --pmcid <id> --inventory` to a temporary file and read selected rows with
-`--region t1.r3` or tables with `--region t1`. Use `--supplement --inventory` for the page index. Keep arm counts,
+For cohort work, save `--pmid <id> --pmcid <id> --inventory` to a temporary file once. Select rows by ID from
+that file. Print each shared heading and note once per table, then only the cells needed for review. Read the
+owning record once by ID. Keep large gate logs on disk and inspect summaries and failure locations only.
+Use `--supplement --inventory` for the page index. Keep arm counts,
 measurement timing and missingness with the analysis that reports them. Read sibling levels, null tests, notes
 and sensitivity analyses before making claims. Record inaccessible regions and conflicts in the handoff.
 Separate coefficients, effect sizes and interaction tests when the source prints them separately.
@@ -48,7 +50,9 @@ Before the first Modal batch, run both checks locally on the new JSON. Resolve f
 - `npx tsx scripts/reasoning/fulltext-digest.ts --check-batch <file>` checks the final locations and table cells
   against cached XML. Check appendix spans separately. The independent strict gate below still applies.
 
-Run the following gates on Modal (onco-modal-runner skill), two batches at most. The coordinator runs
+Run the following gates on Modal (onco-modal-runner skill), two batches at most. Keep the four required
+test files in their own job. The coordinator checks identity, orphan records, tone and house style against
+the integrated wave and its base. Flag edits to IDs or prose in the handoff. The coordinator runs
 the corpus-wide `eval.ts` separately on the integrated wave. Leave `eval-v4-surfaces-stress.test.ts`
 to the coordinator too. Its setup repeats the entire benchmark, even for one named test. For a
 targeted numeric provenance check use `npx tsx scripts/reasoning/eval.ts --only v4-e2e-free-text-numbers --strict`

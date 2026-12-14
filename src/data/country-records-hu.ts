@@ -179,10 +179,10 @@ const papers: PaperInput[] = [
     findings: [
       "Reimbursed indications: 64% in Czechia, 40% in Hungary, 51% in Poland and 19% in Slovakia.",
       "In every country, indications with substantial clinical benefit were more likely to be reimbursed (P < 0.05).",
-      "Median waiting time to reimbursement ranged from 27 months in Poland to 37 months in Hungary, with no difference by clinical benefit (P = 0.25 to 0.84).",
+      "Median waiting time to reimbursement ranged from 27 months in Poland to 37 months in Hungary. It did not differ significantly by clinical benefit in any country (P = 0.248 to 0.840 across the four).",
     ],
-    whatItMeans: "Hungarian patients waited a median of just over three years for new cancer medicines to be reimbursed, and the wait was no shorter for the medicines that help most.",
-    caveats: ["Data end in 2022, before Hungary's 2024 inclusion of new oncology medicines in public financing.", "Four countries only, and reimbursement status is counted per indication, not per patient treated."],
+    whatItMeans: "For the medicines that were reimbursed, Hungary's median wait from EU approval was just over three years. The study found no significantly shorter wait for the medicines with substantial benefit.",
+    caveats: ["Data end in 2022, before Hungary's 2024 inclusion of new oncology medicines in public financing.", "Waiting time counts only indications that were reimbursed. Around half of Hungary's reimbursed indications carried limits beyond the EU label.", "Cancer medicines used only for blood cancers, and indications without an ESMO benefit score, were left out.", "Four countries only, and reimbursement status is counted per indication, not per patient treated."],
     institutions: ["neak-hungary"], cancers: ["lung-cancer", "breast-cancer"],
     links: [doi("10.1016/j.esmoop.2023.101593", "ESMO Open 2023"), pubmed("37413761")] }),
 

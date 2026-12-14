@@ -58,6 +58,14 @@ describe("single-arm certainty", () => {
     expect(mixed).toMatchObject({ basis: "randomized", tier: "moderate", primaryLines: ["s1706-grade-3-radiation-dermatitis"] });
   });
 
+  it("keeps within-arm response associations prognostic and subject to the design ceiling", () => {
+    const c = g.claims.get("p88-cnp-reactome")!;
+    expect(c.kind).toBe("prognosis");
+    expect(c.evidence[0].inference).toBe("single-arm");
+    expect(c.evidence[0].applicability.confounded).toBeTruthy();
+    expect(["low", "very-low"]).toContain(g.gradeClaim(c.id).tier);
+  });
+
   it("finds no above-low claim supported only by single-arm results or trials across the corpus", () => {
     const corpus = graph();
     const papers = new Map(corpus.kind("paper").map(p => [p.pmid, p.studyDesign]));

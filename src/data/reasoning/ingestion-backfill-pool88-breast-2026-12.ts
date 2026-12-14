@@ -251,7 +251,9 @@ export function appendPool88(name: string, slice: SliceAddition) {
         kind: safety ? "safety" : association ? "prognosis" : rate || single ? "rate" : "effect",
         evidence: [{
           result, direction: "supports", applicability,
-          inference: association ? "prognostic-association" : single ? "single-arm" : safety || rate ? "rate-description"
+          // Response groups within the CNP arm are prognostic strata. Retain the
+          // prognosis claim and its confounding note, and grade it as single-arm evidence.
+          inference: single ? "single-arm" : association ? "prognostic-association" : safety || rate ? "rate-description"
             : r.subgroup || r.kind === "interaction-test" ? "randomized-subgroup" : "randomized-comparison",
         }],
       });

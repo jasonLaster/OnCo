@@ -181,15 +181,16 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-mulla-radiotherapy-access-saudi-front-oncol-2026", name: "Radiotherapy capacity, staffing and waiting times in Saudi Arabia",
     journal: "Frontiers in Oncology", year: 2026, doi: "10.3389/fonc.2026.1802072", pmid: "42052455", authors: "Mulla Z, Ghandourh W, Almerdhemah H, et al.", paperType: "observational",
-    tldr: "A 2025 survey of 20 radiotherapy units found public centres treating the most patients with fewer machines per patient, radical treatment waits often over 14 days and sometimes over 42, and 65% of centres hampered by tendering delays.",
-    summary: "Published as \"Unlocking radiotherapy access: the critical role of structural quality and radiation therapists in Saudi Arabia\". A mixed-methods survey sent to the supervisors and managers of 20 radiotherapy units in Saudi Arabia between 24 September and 23 October 2025, covering staffing, equipment, patient volumes and waiting times for January to December 2024.",
+    tldr: "In a 2025 survey answered by 17 of 20 radiotherapy centres, public centres carried the most patients per radiation therapist and more often reported long waits for radical treatment; 8 of 17 rated procurement delays severe or critical.",
+    summary: "Published as \"Unlocking radiotherapy access: the critical role of structural quality and radiation therapists in Saudi Arabia\". A mixed-methods survey sent to the radiation therapist chiefs or supervisors of 20 radiotherapy units in Saudi Arabia between 24 September and 23 October 2025, covering staffing, equipment, patient volumes and waiting times for January to December 2024. Nine public, five private, two mixed public and private and one military centre answered.",
     findings: [
-      "Public facilities treated the highest caseloads but had fewer linear accelerators per patient, higher clinician workloads and longer waits.",
-      "Waits for radical treatment often exceeded 14 days and in some cases 42 days; mixed public and private centres had the most machine capacity.",
-      "65% of centres, most of them public, said tendering delays for equipment severely or critically affected care.",
+      "Linear accelerators per 1,000 patients were 4.72 in private centres, 2.86 in the military centre, 2.44 in public centres and 2.33 in mixed centres.",
+      "Mean patients a year per radiation therapist were 133 in public, 84 in private and 93 in mixed centres; per medical physicist they were 118, 135 and 214.",
+      "Private departments were more likely to start radical radiotherapy within 14 days; public departments more often reported waits beyond three weeks.",
+      "Five departments rated the impact of procurement delays severe and three critically severe.",
     ],
-    whatItMeans: "Even in a high-income country, radiotherapy access depends on which sector treats you; the authors call for a strategic framework to strengthen capacity and reduce the gaps between sectors.",
-    caveats: ["The abstract gives no national count of machines or centres.", "Self-reported by unit managers."],
+    whatItMeans: "Even in a high-income country, radiotherapy access may depend on which sector treats you; the authors call for a strategic framework to strengthen capacity and reduce the gaps between sectors.",
+    caveats: ["Self-reported by unit supervisors; three of 20 units did not answer and several could not give complete operating data.", "No test compared the sectors, and there are only two mixed centres and one military centre.", "The abstract says public centres had fewer linear accelerators per patient; the paper's own table puts mixed centres lower.", "The abstract says 65% of centres were severely or critically affected by tendering delays; the counts in the results give 8 of 17.", "The abstract says most departments rated operational efficiency inadequate; the results say none rated it critically low and ten rated it 4 out of 5.", "The paper gives waiting times as a figure and in words, without counts."],
     institutions: ["saudi-ministry-of-health"],
     links: [doi("10.3389/fonc.2026.1802072", "Front Oncol 2026"), pubmed("42052455")] }),
 

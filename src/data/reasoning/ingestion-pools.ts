@@ -137,3 +137,4 @@ import { pool306 } from "./ingestion-backfill-pool306-hpv-2026-12"; ingestionPoo
 import { pool308 } from "./ingestion-backfill-pool308-addis-promise-2026-12"; ingestionPools.push(pool308);
 import { pool309 } from "./ingestion-backfill-pool309-olomorasib-hpv-2026-12"; ingestionPools.push(pool309);
 import { pool311 } from "./ingestion-backfill-pool311-baltic-hpv-2026-12"; ingestionPools.push(pool311);
+import { pool312 } from "./ingestion-backfill-pool312-lk-sa-2026-12"; ingestionPools.push(pool312);

@@ -200,7 +200,7 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-nilaweera-economic-crisis-health-seeking-sri-lanka-bmchsr-2026", name: "Sri Lanka's 2022 economic crisis and chronic disease care in two provinces",
     journal: "BMC Health Services Research", year: 2026, doi: "10.1186/s12913-026-14599-8", pmid: "42050623", authors: "Nilaweera AI, Fernando DR, Adikaranayake PR, et al.", paperType: "observational", participants: 2059,
-    tldr: "In a 2022 survey in Western and Uva provinces, nearly a third of people with chronic disease reported fewer clinic visits, worse control and missed medicines during the economic crisis; use of private care fell and self-medication rose.",
+    tldr: "In a 2022 survey in Western and Uva provinces, about three in ten to over a third of people with chronic disease reported fewer clinic visits, and about a fifth to a third reported worse control or missed medicines, during the economic crisis; use of private care fell and self-medication rose.",
     summary: "Published as \"Impact of the economic crisis on general health-seeking behavior and chronic disease management: a comparative study of public perceptions in the Western and Uva Provinces of Sri Lanka\". A cross-sectional telephone survey in November and December 2022 compared adults' recall of January to May 2018 with January to May 2022; 1,043 people in Western and 1,016 in Uva province took part.",
     findings: [
       "Clinic visits declined for 29.6% of Western and 36.4% of Uva participants with chronic conditions.",
@@ -208,7 +208,7 @@ const papers: PaperInput[] = [
       "Use of private healthcare fell during the crisis (odds ratio 0.23), while Ayurveda (1.32) and self-medication (1.29) rose; use of government facilities was unchanged.",
     ],
     whatItMeans: "The public system held as the main source of care, but limited access to medicines and higher travel costs hurt people with long-term illness, more so in Uva than in Western province.",
-    caveats: ["Chronic disease in general, not cancer specifically.", "Self-reported recall by telephone."],
+    caveats: ["Chronic disease in general, not cancer specifically.", "Self-reported recall by telephone, months after the period asked about and four years or more after the comparison period.", "About two thirds of those invited took part, the age mix differed from the national population, and unreachable people were replaced without a count.", "The models adjusted for province and period only, not for age, sex, income, occupation or education.", "The change in use of government facilities differed between the provinces (interaction odds ratio 0.85), although the overall change was not significant.", "The abstract gives an odds ratio of 1.04 for government facilities where Table 3 gives 1.05."],
     institutions: ["sri-lanka-ministry-of-health"],
     links: [doi("10.1186/s12913-026-14599-8", "BMC Health Serv Res 2026"), pubmed("42050623")] }),
 

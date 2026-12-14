@@ -1,0 +1,5521 @@
+{
+ "42050623": [
+  {
+   "id": "p312-lk-response",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Survey participation",
+   "endpointType": "clinical",
+   "population": "Adults invited to the survey from electoral registries",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, Population characteristics",
+    "text": "Out of the 1568 recruited individuals from each province, 1043 (66.5%) of participants from the WP and 1016 (64.7%) from the UP participated in the study."
+   },
+   "assessment": "Telephone recruitment in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 1043,
+     "denominator": 1568
+    },
+    {
+     "group": "Uva province",
+     "numerator": 1016,
+     "denominator": 1568
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-age",
+   "cohort": "p312-lk",
+   "kind": "continuous-summary",
+   "endpoint": "Participant age",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, Population characteristics",
+    "text": "The mean age of participants in WP was 49.5 (±13.9) years and in UP was 47.2 (±13.8) years."
+   },
+   "measure": "Age",
+   "measureUnit": "years",
+   "timepoint": "At telephone interview between 1 November and 31 December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "n": 1043,
+     "summary": {
+      "statistic": "mean",
+      "value": 49.5,
+      "spread": {
+       "type": "sd",
+       "value": 13.9
+      }
+     }
+    },
+    {
+     "group": "Uva province",
+     "n": 1016,
+     "summary": {
+      "statistic": "mean",
+      "value": 47.2,
+      "spread": {
+       "type": "sd",
+       "value": 13.8
+      }
+     }
+    }
+   ],
+   "context": {
+    "location": "Results, Population characteristics",
+    "text": "Out of the 1568 recruited individuals from each province, 1043 (66.5%) of participants from the WP and 1016 (64.7%) from the UP participated in the study."
+   }
+  },
+  {
+   "id": "p312-lk-t1-female",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Female sex",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "Females | 532 (51.0%) | 504 (49.6%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 532,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 504,
+     "denominator": 1016
+    }
+   ],
+   "sourceConflict": {
+    "text": "females = 52.0%",
+    "location": "Abstract, Results",
+    "note": "The abstract prints 52.0% female in Western and 49.7% in Uva; Table 1 prints 51.0% and 49.6%."
+   }
+  },
+  {
+   "id": "p312-lk-t1-urban",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Urban sector",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Urban | 236 (22.7%) | 42 (4.1%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 236,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 42,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-rural",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Rural sector",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Rural | 741 (71.0%) | 706 (69.5%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 741,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 706,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-estate",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Estate sector",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Estate | 65 (6.2%) | 268 (26.4%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 65,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 268,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-edu-below-ol",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Education below ordinary level",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Below ordinary level | 195 (18.7%) | 260 (25.6%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 195,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 260,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-edu-ol",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Education to ordinary level",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Ordinary level | 449 (43.0%) | 425 (41.8%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 449,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 425,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-edu-al",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Education to advanced level",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Advanced level | 312 (29.9%) | 273 (26.9%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 312,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 273,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-edu-bachelor",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Bachelor's degree",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Bachelor’s degree | 64 (6.1%) | 49 (4.8%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 64,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 49,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-edu-postgrad",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Postgraduate degree",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Postgraduate degree | 23 (2.2%) | 9 (0.8%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 23,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 9,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-single",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Single",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Single | 82 (7.9%) | 80 (7.9%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 82,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 80,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-married",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Married",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Married | 889 (85.2%) | 841 (82.8%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 889,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 841,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-divorced",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Divorced",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Divorced | 3 (0.3%) | 7 (0.7%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 3,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 7,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-separated",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Separated",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Separated | 12 (1.2%) | 9 (0.9%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 12,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 9,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-widowed",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Widowed",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Widowed | 57 (5.5%) | 79 (7.8%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 57,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 79,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-income-under-100",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Monthly family income under 100 US dollars",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• <100 | 545 (52.2%) | 710 (69.8%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 545,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 710,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-income-100-200",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Monthly family income 100 to 200 US dollars",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• 100-200 | 378 (36.2%) | 254 (25.0%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 378,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 254,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-income-over-200",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Monthly family income over 200 US dollars",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• >200 | 120 (11.5%) | 52 (5.1%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 120,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 52,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-family-4-5",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Four to five family members",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "• Four to five members | 580 (55.6%) | 563 (55.4%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 580,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 563,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-occ-managers",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Managers and professionals",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "Managers & Professionals | 51(4.9%) | 40 (3.9%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 51,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 40,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-occ-technical",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Technical and clerical work",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "Technical and clerical | 46 (4.4%) | 31 (3.1%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 46,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 31,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-occ-business",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Businessman",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "Businessman | 85 (8.3%) | 33 (3.4%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 85,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 33,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-occ-self",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Self-employed",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "Self-employers | 209(20.0%) | 231 (19.5%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 209,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 231,
+     "denominator": 1016
+    }
+   ],
+   "sourceConflict": {
+    "text": "Self-employers | 209(20.0%) | 231 (19.5%)",
+    "location": "Table 1",
+    "note": "The printed Uva percentage does not match the printed count over the column total."
+   }
+  },
+  {
+   "id": "p312-lk-t1-occ-elementary",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Elementary workers",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "Elementary workers | 169 (16.2%) | 268 (26.4%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 169,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 268,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-occ-unemployed",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Unemployed or retired",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "Unemployed / Retired | 468 (44.9%) | 412 (40.6%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 468,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 412,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t1-occ-secondary",
+   "cohort": "p312-lk",
+   "kind": "observed-proportion",
+   "endpoint": "Secondary occupation",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 1",
+    "text": "Involved in secondary occupation | 42 (4.1%) | 80 (7.9%)",
+    "tableHeader": " | Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Western province(n = 1043) | Uva province(n = 1016)"
+   },
+   "assessment": "Reported for the economic crisis period at telephone interview in November and December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "numerator": 42,
+     "denominator": 1043
+    },
+    {
+     "group": "Uva province",
+     "numerator": 80,
+     "denominator": 1016
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-chronic",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "At least one chronic medical condition",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, chronic disease management",
+    "text": "Approximately 35.7% of participants in WP (95% CI: 32.8–38.6) and 28.6% (95% CI: 25.8–31.4) in UP reported having at least one chronic medical condition (p < 0.001)."
+   },
+   "assessment": "At telephone interview between 1 November and 31 December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 35.7,
+     "denominator": 1043,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32.8,
+      "upper": 38.6
+     }
+    },
+    {
+     "group": "Uva province",
+     "percent": 28.6,
+     "denominator": 1016,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 25.8,
+      "upper": 31.4
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "context": {
+    "location": "Results, Population characteristics",
+    "text": "1043 (66.5%) of participants from the WP and 1016 (64.7%) from the UP"
+   }
+  },
+  {
+   "id": "p312-lk-diabetes-wp",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Diabetes",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, chronic disease management",
+    "text": "In WP, diabetes was the most prevalent condition, affecting 14.9% of participants (95% CI: 12.8–17.1), while in UP, hypertension was most common, with a prevalence of 9.7% (95% CI: 7.9–11.6)."
+   },
+   "assessment": "At telephone interview between 1 November and 31 December 2022",
+   "subgroup": {
+    "definition": "Western province",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 14.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.8,
+      "upper": 17.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-hypertension-up",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Hypertension",
+   "endpointType": "clinical",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, chronic disease management",
+    "text": "In WP, diabetes was the most prevalent condition, affecting 14.9% of participants (95% CI: 12.8–17.1), while in UP, hypertension was most common, with a prevalence of 9.7% (95% CI: 7.9–11.6)."
+   },
+   "assessment": "At telephone interview between 1 November and 31 December 2022",
+   "subgroup": {
+    "definition": "Uva province",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Uva province",
+     "percent": 9.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.9,
+      "upper": 11.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-gov-care",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Mainly government health care for chronic disease",
+   "endpointType": "clinical",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, chronic disease management",
+    "text": "Out of the patients who were diagnosed with a chronic disease, 50.3% (95% CI:45.2–55.4) in WP and 78.7% (95% CI: 74.0–83.4) in UP (p < 0.001) reported receiving healthcare for their chronic disease predominantly through government health care services."
+   },
+   "assessment": "At telephone interview between 1 November and 31 December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 50.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 45.2,
+      "upper": 55.4
+     }
+    },
+    {
+     "group": "Uva province",
+     "percent": 78.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 74.0,
+      "upper": 83.4
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "p312-lk-private-care",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Mainly private health care for chronic disease",
+   "endpointType": "clinical",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, chronic disease management",
+    "text": "Those who primarily used private health care services accounted for 49.5% (95% CI: 44.4–54.6) in WP and 21.3% (95% CI: 16.6–26.0) in UP."
+   },
+   "assessment": "At telephone interview between 1 November and 31 December 2022",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 49.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 44.4,
+      "upper": 54.6
+     }
+    },
+    {
+     "group": "Uva province",
+     "percent": 21.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16.6,
+      "upper": 26.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-t2-visits",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Fewer clinic visits",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "Reduction in clinic visit attendance | 29.6 | 36.4 | 0.33",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 29.6,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 36.4,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.33,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-visits-cancel",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Fewer visits because of clinic cancellation",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Clinic cancellation | 3.8 | 2.7 | 0.59",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 3.8,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 2.7,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.59,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-visits-fuel",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Fewer visits because of fuel shortage",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Fuel shortage | 8.3 | 10.3 | 0.11",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 8.3,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 10.3,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.11,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-visits-cost",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Fewer visits because of high travel cost",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• High travelling cost | 23.4 | 32.6 | 0.01",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 23.4,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 32.6,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-visits-time",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Fewer visits because of lack of time",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Lack of time | 11.8 | 7.9 | 0.09",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 11.8,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 7.9,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.09,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-visits-meds",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Fewer visits because of medicine shortage",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Shortage of medications | 9.4 | 10.7 | 0.59",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 9.4,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 10.7,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.59,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-quality",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Reduced quality of service",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "Reduction in quality of service | 26.3 | 40.5 | <0.001",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 26.3,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 40.5,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "test": "Chi-square test",
+    "relation": "less-than"
+   },
+   "sourceConflict": {
+    "text": "while reductions in quality of care (WP: 26.3% vs. UP: 40.3%, p < 0.001)",
+    "location": "Results, chronic disease management",
+    "note": "The Results text prints 40.3% for Uva; Table 2 and the abstract print 40.5%."
+   }
+  },
+  {
+   "id": "p312-lk-t2-quality-meds",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Reduced issuing of medicines",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Reduced issuing of medications | 23.7 | 40.2 | <0.001",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 23.7,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 40.2,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "test": "Chi-square test",
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "p312-lk-t2-quality-tests",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Fewer investigations performed",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Performing less investigations | 8.3 | 10.7 | 0.98",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 8.3,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 10.7,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.98,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-quality-time",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Reduced consultation time",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Reduced consultation time | 2.4 | 2.7 | 0.01",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 2.4,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 2.7,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-quality-staff",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Under-staffed clinics or hospitals",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Under staffed clinics/hospitals | 5.4 | 6.9 | 0.55",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 5.4,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 6.9,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.55,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-control",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Worse chronic disease control",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "21.2 | 31.3 | 0.004",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 21.2,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 31.3,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-control-cost",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Worse control attributed to medicine cost",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Increasing cost of medication | 14.5 | 24.4 | 0.001",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 14.5,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 24.4,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-control-shortage",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Worse control attributed to medicine shortage",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Shortage of medications | 12.4 | 12.0 | 0.98",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 12.4,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 12.0,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.98,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-control-diet",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Worse control attributed to not following the diet plan",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Not followed the recommended diet plan | 11.6 | 12.0 | 0.94",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 11.6,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 12.0,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.94,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-control-clinic",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Worse control attributed to not attending clinic",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Inability to attend the clinic | 10.5 | 14.4 | 0.15",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 10.5,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 14.4,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.15,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-control-emotion",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Worse control attributed to emotional changes",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Emotional changes | 13.4 | 18.9 | 0.07",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 13.4,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 18.9,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.07,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-missed-tests",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Missed investigations",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Missed investigations | 14.0 | 16.8 | 0.36",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 14.0,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 16.8,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.36,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-t2-omitted-meds",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Omitted medicines",
+   "endpointType": "patient-reported",
+   "population": "Survey participants in Western and Uva provinces who reported a chronic disease",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 2",
+    "text": "• Omitted Medications | 22.0 | 32.9 | 0.002",
+    "tableHeader": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "context": {
+    "location": "Table 2, column headings",
+    "text": "Effect of EC | WP(n = 372) | UP(n = 291) | p-value"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 22.0,
+     "denominator": 372
+    },
+    {
+     "group": "Uva province",
+     "percent": 32.9,
+     "denominator": 291
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "test": "Chi-square test"
+   }
+  },
+  {
+   "id": "p312-lk-stopped-meds",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Stopped disease-specific medicines",
+   "endpointType": "patient-reported",
+   "population": "Respondents in the chronic disease analysis; the text does not state the denominator",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, chronic disease management",
+    "text": "Notably, 19.1% of respondents in WP and 30.6% in UP (p = 0.001) reported discontinuation of disease specific medications"
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 19.1
+    },
+    {
+     "group": "Uva province",
+     "percent": 30.6
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001
+   }
+  },
+  {
+   "id": "p312-lk-changed-behaviour",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Changed health-seeking behaviour",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, general health seeking behavior",
+    "text": "Among all study participants, 17.8% (95% CI: 15.5–20.1) in WP and 25.9% (95% CI: 23.3–28.6) in UP reported a change in their health-seeking behavior (p < 0.001)."
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 17.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.5,
+      "upper": 20.1
+     }
+    },
+    {
+     "group": "Uva province",
+     "percent": 25.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 23.3,
+      "upper": 28.6
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "p312-lk-private-wp",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Use of private health services",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "repeated-measurement",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, general health seeking behavior",
+    "text": "Among participants in both provinces, a reduction in the use of private sector health services declined (WP: pre-EC: 37.1% vs during-EC: 12.3%, p = <0.001; UP: pre-EC 33.7% vs during-EC 6.8%, p < 0.001) while use of alternative services (neither government nor private) increased (WP: pre-EC: 44.4% vs during-EC: 53.6%, p < 0.001; UP: pre-EC 33.1% vs during-EC 47.5%, p < 0.001)."
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "subgroup": {
+    "definition": "Western province",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "January to May 2018",
+     "percent": 37.1
+    },
+    {
+     "group": "January to May 2022",
+     "percent": 12.3
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "p312-lk-private-up",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Use of private health services",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "repeated-measurement",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, general health seeking behavior",
+    "text": "Among participants in both provinces, a reduction in the use of private sector health services declined (WP: pre-EC: 37.1% vs during-EC: 12.3%, p = <0.001; UP: pre-EC 33.7% vs during-EC 6.8%, p < 0.001) while use of alternative services (neither government nor private) increased (WP: pre-EC: 44.4% vs during-EC: 53.6%, p < 0.001; UP: pre-EC 33.1% vs during-EC 47.5%, p < 0.001)."
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "subgroup": {
+    "definition": "Uva province",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "January to May 2018",
+     "percent": 33.7
+    },
+    {
+     "group": "January to May 2022",
+     "percent": 6.8
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "p312-lk-alternative-wp",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Use of services that are neither government nor private",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "repeated-measurement",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, general health seeking behavior",
+    "text": "Among participants in both provinces, a reduction in the use of private sector health services declined (WP: pre-EC: 37.1% vs during-EC: 12.3%, p = <0.001; UP: pre-EC 33.7% vs during-EC 6.8%, p < 0.001) while use of alternative services (neither government nor private) increased (WP: pre-EC: 44.4% vs during-EC: 53.6%, p < 0.001; UP: pre-EC 33.1% vs during-EC 47.5%, p < 0.001)."
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "subgroup": {
+    "definition": "Western province",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "January to May 2018",
+     "percent": 44.4
+    },
+    {
+     "group": "January to May 2022",
+     "percent": 53.6
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "p312-lk-alternative-up",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Use of services that are neither government nor private",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "repeated-measurement",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, general health seeking behavior",
+    "text": "Among participants in both provinces, a reduction in the use of private sector health services declined (WP: pre-EC: 37.1% vs during-EC: 12.3%, p = <0.001; UP: pre-EC 33.7% vs during-EC 6.8%, p < 0.001) while use of alternative services (neither government nor private) increased (WP: pre-EC: 44.4% vs during-EC: 53.6%, p < 0.001; UP: pre-EC 33.1% vs during-EC 47.5%, p < 0.001)."
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "subgroup": {
+    "definition": "Uva province",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "January to May 2018",
+     "percent": 33.1
+    },
+    {
+     "group": "January to May 2022",
+     "percent": 47.5
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "p312-lk-reason-availability",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Changed behaviour because medicines and resources were poorly available",
+   "endpointType": "patient-reported",
+   "population": "Survey participants who reported a change in health-seeking behaviour",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, general health seeking behavior",
+    "text": "Among participants who reported a change in their health-seeking behavior, all individuals from both provinces cited the inflation of medication prices as a contributing factor. Additionally, 89.8% of respondents in WP and 70.8% in UP reported poor availability of medications and medical resources."
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 89.8
+    },
+    {
+     "group": "Uva province",
+     "percent": 70.8
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-reason-inflation",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Changed behaviour because of fuel and food prices",
+   "endpointType": "patient-reported",
+   "population": "Survey participants who reported a change in health-seeking behaviour",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, general health seeking behavior",
+    "text": "Inflation of fuel and food prices was identified as a contributing factor by 60.7% of participants in WP and 85.6% in UP (p < 0.001). Furthermore, 22.0% of respondents in WP and 14.1% in UP (p = 0.027) indicated a loss of trust in Western medicine as a reason for changing their health-seeking behavior."
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 60.7
+    },
+    {
+     "group": "Uva province",
+     "percent": 85.6
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "p312-lk-reason-trust",
+   "cohort": "p312-lk",
+   "kind": "reported-percentage",
+   "endpoint": "Changed behaviour because of loss of trust in Western medicine",
+   "endpointType": "patient-reported",
+   "population": "Survey participants who reported a change in health-seeking behaviour",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, general health seeking behavior",
+    "text": "Inflation of fuel and food prices was identified as a contributing factor by 60.7% of participants in WP and 85.6% in UP (p < 0.001). Furthermore, 22.0% of respondents in WP and 14.1% in UP (p = 0.027) indicated a loss of trust in Western medicine as a reason for changing their health-seeking behavior."
+   },
+   "assessment": "Recalled at telephone interview between 1 November and 31 December 2022, comparing January to May 2022 with January to May 2018",
+   "groups": [
+    {
+     "group": "Western province",
+     "percent": 22.0
+    },
+    {
+     "group": "Uva province",
+     "percent": 14.1
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.027
+   }
+  },
+  {
+   "id": "p312-lk-t3-gov-province",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Use of government health care services",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Government health care services | 2.50 (2.08-3.00)* | 1.05 (0.96-1.14) | 0.85 (0.7-0.96)*",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "Uva province",
+   "referenceGroup": "Western province",
+   "estimate": 2.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.08,
+    "upper": 3.0
+   },
+   "endpointDefinition": "Province term: Uva compared with Western",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "significant"
+  },
+  {
+   "id": "p312-lk-t3-gov-period",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Use of government health care services",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "repeated-measurement",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Government health care services | 2.50 (2.08-3.00)* | 1.05 (0.96-1.14) | 0.85 (0.7-0.96)*",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "January to May 2022",
+   "referenceGroup": "January to May 2018",
+   "estimate": 1.05,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.96,
+    "upper": 1.14
+   },
+   "endpointDefinition": "Period term: during the crisis compared with before it",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "not-significant",
+   "sourceConflict": {
+    "text": "government facilities remained unchanged (OR = 1.04,95%CI:0.96–1.14)",
+    "location": "Abstract, Results",
+    "note": "The abstract prints 1.04; Table 3 prints 1.05 with the same interval."
+   }
+  },
+  {
+   "id": "p312-lk-t3-gov-interaction",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Use of government health care services",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Government health care services | 2.50 (2.08-3.00)* | 1.05 (0.96-1.14) | 0.85 (0.7-0.96)*",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "Change between periods in Uva province",
+   "referenceGroup": "Change between periods in Western province",
+   "estimate": 0.85,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 0.96
+   },
+   "endpointDefinition": "Province by period interaction term, a ratio of odds ratios",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "significant"
+  },
+  {
+   "id": "p312-lk-t3-private-province",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Use of private health care services",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Private health care services | 0.86 (0.72-1.04) | 0.23 (0.19-0.28)* | 0.60 (0.44-0.82)*",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "Uva province",
+   "referenceGroup": "Western province",
+   "estimate": 0.86,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.72,
+    "upper": 1.04
+   },
+   "endpointDefinition": "Province term: Uva compared with Western",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "not-significant"
+  },
+  {
+   "id": "p312-lk-t3-private-period",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Use of private health care services",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "repeated-measurement",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Private health care services | 0.86 (0.72-1.04) | 0.23 (0.19-0.28)* | 0.60 (0.44-0.82)*",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "January to May 2022",
+   "referenceGroup": "January to May 2018",
+   "estimate": 0.23,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.19,
+    "upper": 0.28
+   },
+   "endpointDefinition": "Period term: during the crisis compared with before it",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "significant"
+  },
+  {
+   "id": "p312-lk-t3-private-interaction",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Use of private health care services",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Private health care services | 0.86 (0.72-1.04) | 0.23 (0.19-0.28)* | 0.60 (0.44-0.82)*",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "Change between periods in Uva province",
+   "referenceGroup": "Change between periods in Western province",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 0.82
+   },
+   "endpointDefinition": "Province by period interaction term, a ratio of odds ratios",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "significant"
+  },
+  {
+   "id": "p312-lk-t3-ayurveda-province",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Use of Ayurveda health care",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Ayurveda health care | 0.87 (0.69-1.08) | 1.32 (1.22-1.43)* | 1.25 (1.08-1.43)*",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "Uva province",
+   "referenceGroup": "Western province",
+   "estimate": 0.87,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.69,
+    "upper": 1.08
+   },
+   "endpointDefinition": "Province term: Uva compared with Western",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "not-significant"
+  },
+  {
+   "id": "p312-lk-t3-ayurveda-period",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Use of Ayurveda health care",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "repeated-measurement",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Ayurveda health care | 0.87 (0.69-1.08) | 1.32 (1.22-1.43)* | 1.25 (1.08-1.43)*",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "January to May 2022",
+   "referenceGroup": "January to May 2018",
+   "estimate": 1.32,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.22,
+    "upper": 1.43
+   },
+   "endpointDefinition": "Period term: during the crisis compared with before it",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "significant"
+  },
+  {
+   "id": "p312-lk-t3-ayurveda-interaction",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Use of Ayurveda health care",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Ayurveda health care | 0.87 (0.69-1.08) | 1.32 (1.22-1.43)* | 1.25 (1.08-1.43)*",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "Change between periods in Uva province",
+   "referenceGroup": "Change between periods in Western province",
+   "estimate": 1.25,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.08,
+    "upper": 1.43
+   },
+   "endpointDefinition": "Province by period interaction term, a ratio of odds ratios",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "significant"
+  },
+  {
+   "id": "p312-lk-t3-unlicensed-province",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Care from unlicensed prescribers",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Care from unlicensed prescribers | 0.33 (0.16-0.65)* | 1.00 (0.88-1.13) | 0.82 (0.54-1.24)",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "Uva province",
+   "referenceGroup": "Western province",
+   "estimate": 0.33,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.16,
+    "upper": 0.65
+   },
+   "endpointDefinition": "Province term: Uva compared with Western",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "significant"
+  },
+  {
+   "id": "p312-lk-t3-unlicensed-period",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Care from unlicensed prescribers",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "repeated-measurement",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Care from unlicensed prescribers | 0.33 (0.16-0.65)* | 1.00 (0.88-1.13) | 0.82 (0.54-1.24)",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "January to May 2022",
+   "referenceGroup": "January to May 2018",
+   "estimate": 1.0,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.88,
+    "upper": 1.13
+   },
+   "endpointDefinition": "Period term: during the crisis compared with before it",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "not-significant"
+  },
+  {
+   "id": "p312-lk-t3-unlicensed-interaction",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Care from unlicensed prescribers",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Care from unlicensed prescribers | 0.33 (0.16-0.65)* | 1.00 (0.88-1.13) | 0.82 (0.54-1.24)",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "Change between periods in Uva province",
+   "referenceGroup": "Change between periods in Western province",
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.54,
+    "upper": 1.24
+   },
+   "endpointDefinition": "Province by period interaction term, a ratio of odds ratios",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "not-significant"
+  },
+  {
+   "id": "p312-lk-t3-otc-province",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Over-the-counter self-medication",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Self-medications over the drug counters | 0.61 (0.479-0.77)* | 1.29 (1.19-1.39)* | 1.22 (1.05-1.42)*",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "Uva province",
+   "referenceGroup": "Western province",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.479,
+    "upper": 0.77
+   },
+   "endpointDefinition": "Province term: Uva compared with Western",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "significant"
+  },
+  {
+   "id": "p312-lk-t3-otc-period",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Over-the-counter self-medication",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "repeated-measurement",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Self-medications over the drug counters | 0.61 (0.479-0.77)* | 1.29 (1.19-1.39)* | 1.22 (1.05-1.42)*",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "January to May 2022",
+   "referenceGroup": "January to May 2018",
+   "estimate": 1.29,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.19,
+    "upper": 1.39
+   },
+   "endpointDefinition": "Period term: during the crisis compared with before it",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "significant"
+  },
+  {
+   "id": "p312-lk-t3-otc-interaction",
+   "cohort": "p312-lk",
+   "kind": "relative-effect",
+   "endpoint": "Over-the-counter self-medication",
+   "endpointType": "patient-reported",
+   "population": "Adults in Western and Uva provinces of Sri Lanka interviewed by telephone",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Table 3",
+    "text": "Self-medications over the drug counters | 0.61 (0.479-0.77)* | 1.29 (1.19-1.39)* | 1.22 (1.05-1.42)*",
+    "tableHeader": "Health care services | Changes in UP compared to WP(Province) | Effect of EC compared to pre-EC | Effects of pre-EC compare to during the EC in UP compare to WP(EC * Province)"
+   },
+   "measure": "odds-ratio",
+   "group": "Change between periods in Uva province",
+   "referenceGroup": "Change between periods in Western province",
+   "estimate": 1.22,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.05,
+    "upper": 1.42
+   },
+   "endpointDefinition": "Province by period interaction term, a ratio of odds ratios",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "name": "generalized estimating equations",
+    "covariates": [
+     "province",
+     "economic crisis period"
+    ]
+   },
+   "statedSignificance": "significant"
+  },
+  {
+   "id": "p312-lk-nhsl-mortality",
+   "cohort": "p312-lk-nhsl",
+   "kind": "observed-proportion",
+   "endpoint": "In-hospital death on medical wards",
+   "endpointType": "clinical",
+   "population": "Medical ward admissions at the National Hospital Colombo, January to May of 2018 and of 2022",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, healthcare delivery",
+    "text": "During January and May, there were 39,311 admissions to the medical wards at the National Hospital Colombo, with 1,067 in-hospital deaths. In comparison, during the corresponding period of the EC in 2022, there were 32,593 admissions to the medical wards, with 749 in-hospital deaths. The in-hospital mortality rates in the medical wards decreased from 2.71% in the first five months of 2018 to 2.30% in the first five months of 2022 (p < 0.001)."
+   },
+   "assessment": "During admission",
+   "groups": [
+    {
+     "group": "January to May 2018",
+     "numerator": 1067,
+     "denominator": 39311
+    },
+    {
+     "group": "January to May 2022",
+     "numerator": 749,
+     "denominator": 32593
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "p312-lk-nhsl-dialysis-counts",
+   "cohort": "p312-lk-nhsl",
+   "kind": "event-count",
+   "endpoint": "Haemodialysis sessions",
+   "endpointType": "clinical",
+   "population": "Medical ward admissions at the National Hospital Colombo, January to May of 2018 and of 2022",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, healthcare delivery",
+    "text": "Between 2018 and 2022, there was a significant reduction in several other healthcare procedures including haemodialysis sessions (6,912 vs 5,430, count ratio 0.79 [95% CI 0.76–0.81]), and coronary angiograms (4,538 in 2018 vs 3501 in 2022, count ratio 0.77 [95% CI 0.73–0.81])."
+   },
+   "groups": [
+    {
+     "group": "January to May 2018",
+     "events": 6912
+    },
+    {
+     "group": "January to May 2022",
+     "events": 5430
+    }
+   ]
+  },
+  {
+   "id": "p312-lk-nhsl-dialysis-ratio",
+   "cohort": "p312-lk-nhsl",
+   "kind": "relative-effect",
+   "endpoint": "Haemodialysis sessions",
+   "endpointType": "clinical",
+   "population": "Medical ward admissions at the National Hospital Colombo, January to May of 2018 and of 2022",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, healthcare delivery",
+    "text": "Between 2018 and 2022, there was a significant reduction in several other healthcare procedures including haemodialysis sessions (6,912 vs 5,430, count ratio 0.79 [95% CI 0.76–0.81]), and coronary angiograms (4,538 in 2018 vs 3501 in 2022, count ratio 0.77 [95% CI 0.73–0.81])."
+   },
+   "measure": "rate-ratio",
+   "group": "January to May 2022",
+   "referenceGroup": "January to May 2018",
+   "estimate": 0.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.76,
+    "upper": 0.81
+   },
+   "endpointDefinition": "Count ratio between two five-month periods, with no patient denominator"
+  },
+  {
+   "id": "p312-lk-nhsl-angiogram-counts",
+   "cohort": "p312-lk-nhsl",
+   "kind": "event-count",
+   "endpoint": "Coronary angiograms",
+   "endpointType": "clinical",
+   "population": "Medical ward admissions at the National Hospital Colombo, January to May of 2018 and of 2022",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, healthcare delivery",
+    "text": "Between 2018 and 2022, there was a significant reduction in several other healthcare procedures including haemodialysis sessions (6,912 vs 5,430, count ratio 0.79 [95% CI 0.76–0.81]), and coronary angiograms (4,538 in 2018 vs 3501 in 2022, count ratio 0.77 [95% CI 0.73–0.81])."
+   },
+   "groups": [
+    {
+     "group": "January to May 2018",
+     "events": 4538
+    },
+    {
+     "group": "January to May 2022",
+     "events": 3501
+    }
+   ],
+   "sourceConflict": {
+    "text": "with hemodialysis sessions decreasing by 21.5% and angiograms by 41.6%",
+    "location": "Discussion",
+    "note": "The Discussion prints a 41.6% fall in angiograms, which does not agree with the counts and count ratio in the Results."
+   }
+  },
+  {
+   "id": "p312-lk-nhsl-angiogram-ratio",
+   "cohort": "p312-lk-nhsl",
+   "kind": "relative-effect",
+   "endpoint": "Coronary angiograms",
+   "endpointType": "clinical",
+   "population": "Medical ward admissions at the National Hospital Colombo, January to May of 2018 and of 2022",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270623/",
+    "location": "Results, healthcare delivery",
+    "text": "Between 2018 and 2022, there was a significant reduction in several other healthcare procedures including haemodialysis sessions (6,912 vs 5,430, count ratio 0.79 [95% CI 0.76–0.81]), and coronary angiograms (4,538 in 2018 vs 3501 in 2022, count ratio 0.77 [95% CI 0.73–0.81])."
+   },
+   "measure": "rate-ratio",
+   "group": "January to May 2022",
+   "referenceGroup": "January to May 2018",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.73,
+    "upper": 0.81
+   },
+   "endpointDefinition": "Count ratio between two five-month periods, with no patient denominator",
+   "sourceConflict": {
+    "text": "with hemodialysis sessions decreasing by 21.5% and angiograms by 41.6%",
+    "location": "Discussion",
+    "note": "The Discussion prints a 41.6% fall in angiograms, which does not agree with the counts and count ratio in the Results."
+   }
+  }
+ ],
+ "42052455": [
+  {
+   "id": "p312-sa-sectors",
+   "cohort": "p312-sa",
+   "kind": "event-count",
+   "endpoint": "Responding centres by sector",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results",
+    "text": "Seventeen of 20 (85%) radiotherapy centers responded to the survey and were included in the final analysis, representing the majority of operational radiotherapy services nationwide. Of these 17 centers, there were nine public, five private, two mixed (treating both public and private patients) and one military center."
+   },
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Public",
+     "events": 9
+    },
+    {
+     "group": "Private",
+     "events": 5
+    },
+    {
+     "group": "Mixed public and private",
+     "events": 2
+    },
+    {
+     "group": "Military",
+     "events": 1
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-response",
+   "cohort": "p312-sa",
+   "kind": "observed-proportion",
+   "endpoint": "Centres responding to the survey",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia sent the survey",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results",
+    "text": "Seventeen of 20 (85%) radiotherapy centers responded to the survey and were included in the final analysis, representing the majority of operational radiotherapy services nationwide. Of these 17 centers, there were nine public, five private, two mixed (treating both public and private patients) and one military center."
+   },
+   "assessment": "Survey open from 24 September to 23 October 2025",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centres invited",
+     "numerator": 17,
+     "denominator": 20
+    }
+   ],
+   "sourceConflict": {
+    "text": "The survey response rate was 85% (n =20).",
+    "location": "Abstract, Results",
+    "note": "The abstract gives 20 as n beside the response rate; 20 is the number of centres sent the survey and 17 answered."
+   }
+  },
+  {
+   "id": "p312-sa-t1-patients",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 1",
+    "text": "Patients/Year | 911.11 | 1200 | 436.36 | 300-1500 | 254 | na | 143.34 | 70-450 | 2141.5 | na | 1212.17 | 1283-3000",
+    "tableHeader": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "measure": "Patients treated per year",
+   "measureUnit": "patients per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Public",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 911.11,
+      "spread": {
+       "type": "range",
+       "lower": 300,
+       "upper": 1500
+      }
+     }
+    },
+    {
+     "group": "Private",
+     "n": 5,
+     "summary": {
+      "statistic": "mean",
+      "value": 254,
+      "spread": {
+       "type": "range",
+       "lower": 70,
+       "upper": 450
+      }
+     }
+    },
+    {
+     "group": "Mixed public and private",
+     "n": 2,
+     "summary": {
+      "statistic": "mean",
+      "value": 2141.5,
+      "spread": {
+       "type": "range",
+       "lower": 1283,
+       "upper": 3000
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t1-linacs",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Linear accelerators per centre",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 1",
+    "text": "LINACs | 2.1 | 2 | 0.33 | 2-3 | 1.2 | 1 | 0.45 | 1-2 | 5 | na | 2.83 | 3-7",
+    "tableHeader": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "measure": "Linear accelerators per centre",
+   "measureUnit": "machines",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Public",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 2.1,
+      "spread": {
+       "type": "range",
+       "lower": 2,
+       "upper": 3
+      }
+     }
+    },
+    {
+     "group": "Private",
+     "n": 5,
+     "summary": {
+      "statistic": "mean",
+      "value": 1.2,
+      "spread": {
+       "type": "range",
+       "lower": 1,
+       "upper": 2
+      }
+     }
+    },
+    {
+     "group": "Mixed public and private",
+     "n": 2,
+     "summary": {
+      "statistic": "mean",
+      "value": 5,
+      "spread": {
+       "type": "range",
+       "lower": 3,
+       "upper": 7
+      }
+     }
+    }
+   ],
+   "sourceConflict": {
+    "text": "1 | Public | 2 (1)2 | 2 | 1 | 1 | ⊗ | 1 | 1",
+    "location": "Table 4",
+    "note": "One public centre has two machines of which one was in use. Table 1's public mean agrees with machines in use, while its printed spread and range do not include that centre's single machine."
+   }
+  },
+  {
+   "id": "p312-sa-t1-ct-sim",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "CT simulators per centre",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 1",
+    "text": "CT-Sim | 1 | 1 | 0.5 | 0-2 | 1 | 1 | 0 | 1 | 1.5 | na | .71 | 1-2",
+    "tableHeader": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "measure": "CT simulators per centre",
+   "measureUnit": "machines",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Public",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 1,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 2
+      }
+     }
+    },
+    {
+     "group": "Private",
+     "n": 5,
+     "summary": {
+      "statistic": "mean",
+      "value": 1
+     }
+    },
+    {
+     "group": "Mixed public and private",
+     "n": 2,
+     "summary": {
+      "statistic": "mean",
+      "value": 1.5,
+      "spread": {
+       "type": "range",
+       "lower": 1,
+       "upper": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t1-brachy",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Brachytherapy units per centre",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 1",
+    "text": "Brachytherapy | .67 | 1 | .5 | 0-1 | 0 | na | 0 | 0 | 1 | 1 | 0 | 1-1",
+    "tableHeader": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "measure": "Brachytherapy units per centre",
+   "measureUnit": "units",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Public",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 0.67,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 1
+      }
+     }
+    },
+    {
+     "group": "Private",
+     "n": 5,
+     "summary": {
+      "statistic": "mean",
+      "value": 0
+     }
+    },
+    {
+     "group": "Mixed public and private",
+     "n": 2,
+     "summary": {
+      "statistic": "mean",
+      "value": 1,
+      "spread": {
+       "type": "range",
+       "lower": 1,
+       "upper": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t1-mri-sim",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "MRI simulators per centre",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 1",
+    "text": "MRI-Sim | .33 | na | .5 | 0-1 | 0 | na | 0 | 0 | .5 | na | .71 | 0-1",
+    "tableHeader": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "measure": "MRI simulators per centre",
+   "measureUnit": "machines",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Public",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 0.33,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 1
+      }
+     }
+    },
+    {
+     "group": "Private",
+     "n": 5,
+     "summary": {
+      "statistic": "mean",
+      "value": 0
+     }
+    },
+    {
+     "group": "Mixed public and private",
+     "n": 2,
+     "summary": {
+      "statistic": "mean",
+      "value": 0.5,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t1-pet-ct",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "PET-CT scanners per centre",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 1",
+    "text": "PET-CT | 0.33 | na | .5 | 0-1 | .4 | na | .55 | 0-1 | .5 | na | .71 | 0-1",
+    "tableHeader": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "measure": "PET-CT scanners per centre",
+   "measureUnit": "machines",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Public",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 0.33,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 1
+      }
+     }
+    },
+    {
+     "group": "Private",
+     "n": 5,
+     "summary": {
+      "statistic": "mean",
+      "value": 0.4,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 1
+      }
+     }
+    },
+    {
+     "group": "Mixed public and private",
+     "n": 2,
+     "summary": {
+      "statistic": "mean",
+      "value": 0.5,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t1-rtt",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Radiation therapists per centre",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 1",
+    "text": "RTT | 8.78 | 9 | 4.53 | 3-17 | 3 | 3 | 0 | 3-3 | 22.5 | na | 10.61 | 15-30",
+    "tableHeader": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "measure": "Radiation therapists per centre",
+   "measureUnit": "staff",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Public",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 8.78,
+      "spread": {
+       "type": "range",
+       "lower": 3,
+       "upper": 17
+      }
+     }
+    },
+    {
+     "group": "Private",
+     "n": 5,
+     "summary": {
+      "statistic": "mean",
+      "value": 3,
+      "spread": {
+       "type": "range",
+       "lower": 3,
+       "upper": 3
+      }
+     }
+    },
+    {
+     "group": "Mixed public and private",
+     "n": 2,
+     "summary": {
+      "statistic": "mean",
+      "value": 22.5,
+      "spread": {
+       "type": "range",
+       "lower": 15,
+       "upper": 30
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t1-mp",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Medical physicists per centre",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 1",
+    "text": "MP | 8 | 10 | 3 | 4-13 | 2.6 | 2 | 1.52 | 1-5 | 10 | 10 | 0 | 10-10",
+    "tableHeader": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Variable | Public facilities (n = 9) | Private facilities (n = 5) | Mixed facilities (n = 2)"
+   },
+   "measure": "Medical physicists per centre",
+   "measureUnit": "staff",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Public",
+     "n": 9,
+     "summary": {
+      "statistic": "mean",
+      "value": 8,
+      "spread": {
+       "type": "range",
+       "lower": 4,
+       "upper": 13
+      }
+     }
+    },
+    {
+     "group": "Private",
+     "n": 5,
+     "summary": {
+      "statistic": "mean",
+      "value": 2.6,
+      "spread": {
+       "type": "range",
+       "lower": 1,
+       "upper": 5
+      }
+     }
+    },
+    {
+     "group": "Mixed public and private",
+     "n": 2,
+     "summary": {
+      "statistic": "mean",
+      "value": 10,
+      "spread": {
+       "type": "range",
+       "lower": 10,
+       "upper": 10
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-1",
+   "cohort": "p312-sa-centre-1",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 1 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "1 | Public | 850 | 2 (1)2 | 425 (850)",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 1, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 425
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-2",
+   "cohort": "p312-sa-centre-2",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 2 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "2 | Public | 1500 | 2 | 750",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 2, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 750
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-3",
+   "cohort": "p312-sa-centre-3",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 3 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "3 | Public | 450 | 2 | 225",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 3, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 225
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-4",
+   "cohort": "p312-sa-centre-4",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 4 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "4 | Public | 300 | 2 | 150",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 4, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 150
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-5",
+   "cohort": "p312-sa-centre-5",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 5 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "5 | Public | 1300 | 2 | 650",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 5, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 650
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-6",
+   "cohort": "p312-sa-centre-6",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 6 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "6 | Public | 1200 | 2 | 600",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 6, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 600
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-7",
+   "cohort": "p312-sa-centre-7",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 7 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "7 | Public | 400 | 2 | 200",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 7, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 200
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-8",
+   "cohort": "p312-sa-centre-8",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 8 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "8 | Public | 1000 | 3 | 333.3",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 8, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 333.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-9",
+   "cohort": "p312-sa-centre-9",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 9 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "9 | Public | 1200 | 3 | 400",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 9, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 400
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-10",
+   "cohort": "p312-sa-centre-10",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 10 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "10 | Private | 300 | 1 | 300",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 10, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 300
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-11",
+   "cohort": "p312-sa-centre-11",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 11 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "11 | Private | 70 | 1 | 70",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 11, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 70
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-12",
+   "cohort": "p312-sa-centre-12",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 12 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "12 | Private | 200 | 2 | 100",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 12, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-13",
+   "cohort": "p312-sa-centre-13",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 13 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "13 | Private | 450 | 1 | 450",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 13, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 450
+     }
+    }
+   ],
+   "sourceConflict": {
+    "text": "mixed centers and around 70-300/LINAC in private centers",
+    "location": "Results, Service volume and machine utilization",
+    "note": "The text gives 70 to 300 patients per machine for private centres; Table 2 prints 450 for this one."
+   }
+  },
+  {
+   "id": "p312-sa-t2-centre-14",
+   "cohort": "p312-sa-centre-14",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 14 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "14 | Private | 250 | 1 | 250",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 14, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 250
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-15",
+   "cohort": "p312-sa-centre-15",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 15 of the Saudi survey, mixed public and private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "15 | Mixed1 | 1283 | 3 | 427.7",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 15, mixed public and private",
+     "summary": {
+      "statistic": "observed",
+      "value": 427.7
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-16",
+   "cohort": "p312-sa-centre-16",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 16 of the Saudi survey, mixed public and private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "16 | Mixed1 | 3000 | 7 | 428.6",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 16, mixed public and private",
+     "summary": {
+      "statistic": "observed",
+      "value": 428.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t2-centre-17",
+   "cohort": "p312-sa-centre-17",
+   "kind": "continuous-summary",
+   "endpoint": "Patients treated per linear accelerator",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 17 of the Saudi survey, military",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 2",
+    "text": "17 | Military | 700 | 2 | 350",
+    "tableHeader": "Center ID | Center type | Patients/year | Number of LINACs | LINACs utilization rate (patients/LINAC)"
+   },
+   "measure": "Patients per linear accelerator per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 17, military",
+     "summary": {
+      "statistic": "observed",
+      "value": 350
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t3-public",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Linear accelerators per 1,000 patients",
+   "endpointType": "clinical",
+   "population": "Public radiotherapy centres in the Saudi survey",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 3",
+    "text": "Public | 20 (19)2 | 8200 | 2.44 (2.32)",
+    "tableHeader": "Sector | Number of LINACs | Patients/Year | LINACs/1,000 patients"
+   },
+   "measure": "Linear accelerators per 1,000 patients",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "subgroup": {
+    "definition": "Public",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Public",
+     "summary": {
+      "statistic": "observed",
+      "value": 2.44
+     }
+    }
+   ],
+   "sourceConflict": {
+    "text": "Public facilities treated the highest caseloads but had fewer linear accelerators per patient",
+    "location": "Abstract, Results",
+    "note": "Table 3 prints a lower ratio for mixed centres than for public centres. The public ratio is 2.32 counting machines in use."
+   }
+  },
+  {
+   "id": "p312-sa-t3-private",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Linear accelerators per 1,000 patients",
+   "endpointType": "clinical",
+   "population": "Private radiotherapy centres in the Saudi survey",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 3",
+    "text": "Private | 6 | 1270 | 4.72",
+    "tableHeader": "Sector | Number of LINACs | Patients/Year | LINACs/1,000 patients"
+   },
+   "measure": "Linear accelerators per 1,000 patients",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "subgroup": {
+    "definition": "Private",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Private",
+     "summary": {
+      "statistic": "observed",
+      "value": 4.72
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t3-mixed",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Linear accelerators per 1,000 patients",
+   "endpointType": "clinical",
+   "population": "Mixed public and private radiotherapy centres in the Saudi survey",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 3",
+    "text": "Mixed1 | 10 | 4283 | 2.33",
+    "tableHeader": "Sector | Number of LINACs | Patients/Year | LINACs/1,000 patients"
+   },
+   "measure": "Linear accelerators per 1,000 patients",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "subgroup": {
+    "definition": "Mixed public and private",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Mixed public and private",
+     "summary": {
+      "statistic": "observed",
+      "value": 2.33
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t3-military",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Linear accelerators per 1,000 patients",
+   "endpointType": "clinical",
+   "population": "Military radiotherapy centres in the Saudi survey",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 3",
+    "text": "Military | 2 | 700 | 2.86",
+    "tableHeader": "Sector | Number of LINACs | Patients/Year | LINACs/1,000 patients"
+   },
+   "measure": "Linear accelerators per 1,000 patients",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "subgroup": {
+    "definition": "Military",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Military",
+     "summary": {
+      "statistic": "observed",
+      "value": 2.86
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-1-rtt",
+   "cohort": "p312-sa-centre-1",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 1 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "1 | Public | 850 | 9 | 10 | 94.4 | 85",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 1, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 94.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-1-mp",
+   "cohort": "p312-sa-centre-1",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 1 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "1 | Public | 850 | 9 | 10 | 94.4 | 85",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 1, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 85
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-2-rtt",
+   "cohort": "p312-sa-centre-2",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 2 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "2 | Public | 1500 | 3 | 6 | 500 | 250",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 2, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 500
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-2-mp",
+   "cohort": "p312-sa-centre-2",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 2 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "2 | Public | 1500 | 3 | 6 | 500 | 250",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 2, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 250
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-3-rtt",
+   "cohort": "p312-sa-centre-3",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 3 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "3 | Public | 450 | 7 | 7 | 64.3 | 64.3",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 3, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 64.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-3-mp",
+   "cohort": "p312-sa-centre-3",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 3 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "3 | Public | 450 | 7 | 7 | 64.3 | 64.3",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 3, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 64.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-4-rtt",
+   "cohort": "p312-sa-centre-4",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 4 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "4 | Public | 300 | 5 | 5 | 60 | 60",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 4, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-4-mp",
+   "cohort": "p312-sa-centre-4",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 4 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "4 | Public | 300 | 5 | 5 | 60 | 60",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 4, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-5-rtt",
+   "cohort": "p312-sa-centre-5",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 5 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "5 | Public | 1300 | 14 | 7 | 92.9 | 185.7",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 5, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 92.9
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-5-mp",
+   "cohort": "p312-sa-centre-5",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 5 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "5 | Public | 1300 | 14 | 7 | 92.9 | 185.7",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 5, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 185.7
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-6-rtt",
+   "cohort": "p312-sa-centre-6",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 6 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "6 | Public | 1200 | 11 | 10 | 109.1 | 120",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 6, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 109.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-6-mp",
+   "cohort": "p312-sa-centre-6",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 6 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "6 | Public | 1200 | 11 | 10 | 109.1 | 120",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 6, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 120
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-7-rtt",
+   "cohort": "p312-sa-centre-7",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 7 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "7 | Public | 400 | 4 | 4 | 100 | 100",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 7, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-7-mp",
+   "cohort": "p312-sa-centre-7",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 7 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "7 | Public | 400 | 4 | 4 | 100 | 100",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 7, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-8-rtt",
+   "cohort": "p312-sa-centre-8",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 8 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "8 | Public | 1000 | 9 | 13 | 111.1 | 76.9",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 8, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 111.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-8-mp",
+   "cohort": "p312-sa-centre-8",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 8 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "8 | Public | 1000 | 9 | 13 | 111.1 | 76.9",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 8, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 76.9
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-9-rtt",
+   "cohort": "p312-sa-centre-9",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 9 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "9 | Public | 1200 | 17 | 10 | 70.6 | 120",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 9, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 70.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-9-mp",
+   "cohort": "p312-sa-centre-9",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 9 of the Saudi survey, public",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "9 | Public | 1200 | 17 | 10 | 70.6 | 120",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 9, public",
+     "summary": {
+      "statistic": "observed",
+      "value": 120
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-10-rtt",
+   "cohort": "p312-sa-centre-10",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 10 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "10 | Private | 300 | 3 | 1 | 100 | 300",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 10, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-10-mp",
+   "cohort": "p312-sa-centre-10",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 10 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "10 | Private | 300 | 3 | 1 | 100 | 300",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 10, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 300
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-11-rtt",
+   "cohort": "p312-sa-centre-11",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 11 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "11 | Private | 70 | 3 | 2 | 23.3 | 35",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 11, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 23.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-11-mp",
+   "cohort": "p312-sa-centre-11",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 11 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "11 | Private | 70 | 3 | 2 | 23.3 | 35",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 11, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 35
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-12-rtt",
+   "cohort": "p312-sa-centre-12",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 12 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "12 | Private | 200 | 3 | 3 | 66.7 | 66.7",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 12, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 66.7
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-12-mp",
+   "cohort": "p312-sa-centre-12",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 12 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "12 | Private | 200 | 3 | 3 | 66.7 | 66.7",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 12, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 66.7
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-13-rtt",
+   "cohort": "p312-sa-centre-13",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 13 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "13 | Private | 450 | 3 | 2 | 150 | 225",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 13, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 150
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-13-mp",
+   "cohort": "p312-sa-centre-13",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 13 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "13 | Private | 450 | 3 | 2 | 150 | 225",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 13, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 225
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-14-rtt",
+   "cohort": "p312-sa-centre-14",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 14 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "14 | Private | 250 | 3 | 5 | 83.3 | 50",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 14, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 83.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-14-mp",
+   "cohort": "p312-sa-centre-14",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 14 of the Saudi survey, private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "14 | Private | 250 | 3 | 5 | 83.3 | 50",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 14, private",
+     "summary": {
+      "statistic": "observed",
+      "value": 50
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-15-rtt",
+   "cohort": "p312-sa-centre-15",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 15 of the Saudi survey, mixed public and private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "15 | Mixed1 | 1283 | 15 | 10 | 85.5 | 128.3",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 15, mixed public and private",
+     "summary": {
+      "statistic": "observed",
+      "value": 85.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-15-mp",
+   "cohort": "p312-sa-centre-15",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 15 of the Saudi survey, mixed public and private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "15 | Mixed1 | 1283 | 15 | 10 | 85.5 | 128.3",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 15, mixed public and private",
+     "summary": {
+      "statistic": "observed",
+      "value": 128.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-16-rtt",
+   "cohort": "p312-sa-centre-16",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 16 of the Saudi survey, mixed public and private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "16 | Mixed1 | 3000 | 30 | 10 | 100 | 300",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 16, mixed public and private",
+     "summary": {
+      "statistic": "observed",
+      "value": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-16-mp",
+   "cohort": "p312-sa-centre-16",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 16 of the Saudi survey, mixed public and private",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "16 | Mixed1 | 3000 | 30 | 10 | 100 | 300",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 16, mixed public and private",
+     "summary": {
+      "statistic": "observed",
+      "value": 300
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-17-rtt",
+   "cohort": "p312-sa-centre-17",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 17 of the Saudi survey, military",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "17 | Military | 700 | 13 | 4 | 53.8 | 175",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 17, military",
+     "summary": {
+      "statistic": "observed",
+      "value": 53.8
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-t6-centre-17-mp",
+   "cohort": "p312-sa-centre-17",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centre 17 of the Saudi survey, military",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Table 6",
+    "text": "17 | Military | 700 | 13 | 4 | 53.8 | 175",
+    "tableHeader": "Center ID | Center type | Patients/year | Number RTTs | Number of MP | RTT workload(patients/year)2 | MP workload(patients/year)3"
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Centre 17, military",
+     "summary": {
+      "statistic": "observed",
+      "value": 175
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-workload-public-rtt",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Public radiotherapy centres in the Saudi survey",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Workforce capacity and workload",
+    "text": "In public centers, the number of radiation therapists varied between 3 and 17 while the number of medical physicists ranged between 4-13. As such, the workload (patients/year) ranged between 60–500 with a mean of 133 patients/year for radiation therapists and between 60–250 with a mean of 118 patients/year for medical physicists (Table 6)."
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "subgroup": {
+    "definition": "Public",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Public",
+     "summary": {
+      "statistic": "mean",
+      "value": 133,
+      "spread": {
+       "type": "range",
+       "lower": 60,
+       "upper": 500
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-workload-public-mp",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Public radiotherapy centres in the Saudi survey",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Workforce capacity and workload",
+    "text": "In public centers, the number of radiation therapists varied between 3 and 17 while the number of medical physicists ranged between 4-13. As such, the workload (patients/year) ranged between 60–500 with a mean of 133 patients/year for radiation therapists and between 60–250 with a mean of 118 patients/year for medical physicists (Table 6)."
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "subgroup": {
+    "definition": "Public",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Public",
+     "summary": {
+      "statistic": "mean",
+      "value": 118,
+      "spread": {
+       "type": "range",
+       "lower": 60,
+       "upper": 250
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-workload-private-rtt",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Private radiotherapy centres in the Saudi survey",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Workforce capacity and workload",
+    "text": "The workload ranged between 23-150 (mean = 84) for therapists and 35-300 (mean= 135) for medical physicists."
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "subgroup": {
+    "definition": "Private",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Private",
+     "summary": {
+      "statistic": "mean",
+      "value": 84,
+      "spread": {
+       "type": "range",
+       "lower": 23,
+       "upper": 150
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-workload-private-mp",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Private radiotherapy centres in the Saudi survey",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Workforce capacity and workload",
+    "text": "The workload ranged between 23-150 (mean = 84) for therapists and 35-300 (mean= 135) for medical physicists."
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "subgroup": {
+    "definition": "Private",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Private",
+     "summary": {
+      "statistic": "mean",
+      "value": 135,
+      "spread": {
+       "type": "range",
+       "lower": 35,
+       "upper": 300
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-workload-mixed-rtt",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per radiation therapist per year",
+   "endpointType": "clinical",
+   "population": "Mixed public and private radiotherapy centres in the Saudi survey",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Workforce capacity and workload",
+    "text": "In mixed centers, there were 22 radiation therapists and 10 medical physicists, with an average workload of 93 and 214 patient/year for therapists and medical physicists, respectively (Table 6)."
+   },
+   "measure": "Patients per radiation therapist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "subgroup": {
+    "definition": "Mixed public and private",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Mixed public and private",
+     "summary": {
+      "statistic": "mean",
+      "value": 93
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-workload-mixed-mp",
+   "cohort": "p312-sa",
+   "kind": "continuous-summary",
+   "endpoint": "Patients per medical physicist per year",
+   "endpointType": "clinical",
+   "population": "Mixed public and private radiotherapy centres in the Saudi survey",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Workforce capacity and workload",
+    "text": "In mixed centers, there were 22 radiation therapists and 10 medical physicists, with an average workload of 93 and 214 patient/year for therapists and medical physicists, respectively (Table 6)."
+   },
+   "measure": "Patients per medical physicist per year",
+   "timepoint": "January to December 2024",
+   "analysisUnit": "features",
+   "subgroup": {
+    "definition": "Mixed public and private",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Mixed public and private",
+     "summary": {
+      "statistic": "mean",
+      "value": 214
+     }
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-tbi",
+   "cohort": "p312-sa",
+   "kind": "observed-proportion",
+   "endpoint": "Centres offering total body irradiation",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, technologies",
+    "text": "TBI was available in seven of the 17 centers (41%), none of which were private facilities. Brachytherapy was available in only a subset of facilities (53%), predominantly in public and mixed settings"
+   },
+   "assessment": "At the 2025 survey",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "numerator": 7,
+     "denominator": 17
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-brachy-centres",
+   "cohort": "p312-sa",
+   "kind": "reported-percentage",
+   "endpoint": "Centres offering brachytherapy",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, technologies",
+    "text": "TBI was available in seven of the 17 centers (41%), none of which were private facilities. Brachytherapy was available in only a subset of facilities (53%), predominantly in public and mixed settings"
+   },
+   "assessment": "At the 2025 survey",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "percent": 53,
+     "denominator": 17
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-training-regular",
+   "cohort": "p312-sa",
+   "kind": "observed-proportion",
+   "endpoint": "Centres with regular technical training",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Training and professional development",
+    "text": "Regular technical training (structured training activities occurring at least quarterly or more frequently) occurred in 29.4% (5/17) of the centers, 58.8% (10/17) reported limited opportunities, and 11.8% (2/17) reported none. Soft-skill training was absent in 41.2% (7/17) of centers."
+   },
+   "assessment": "Survey open from 24 September to 23 October 2025",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "numerator": 5,
+     "denominator": 17
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-training-limited",
+   "cohort": "p312-sa",
+   "kind": "observed-proportion",
+   "endpoint": "Centres with limited technical training",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Training and professional development",
+    "text": "Regular technical training (structured training activities occurring at least quarterly or more frequently) occurred in 29.4% (5/17) of the centers, 58.8% (10/17) reported limited opportunities, and 11.8% (2/17) reported none. Soft-skill training was absent in 41.2% (7/17) of centers."
+   },
+   "assessment": "Survey open from 24 September to 23 October 2025",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "numerator": 10,
+     "denominator": 17
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-training-none",
+   "cohort": "p312-sa",
+   "kind": "observed-proportion",
+   "endpoint": "Centres with no technical training",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Training and professional development",
+    "text": "Regular technical training (structured training activities occurring at least quarterly or more frequently) occurred in 29.4% (5/17) of the centers, 58.8% (10/17) reported limited opportunities, and 11.8% (2/17) reported none. Soft-skill training was absent in 41.2% (7/17) of centers."
+   },
+   "assessment": "Survey open from 24 September to 23 October 2025",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "numerator": 2,
+     "denominator": 17
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-softskills-none",
+   "cohort": "p312-sa",
+   "kind": "observed-proportion",
+   "endpoint": "Centres with no soft-skills training",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Training and professional development",
+    "text": "Regular technical training (structured training activities occurring at least quarterly or more frequently) occurred in 29.4% (5/17) of the centers, 58.8% (10/17) reported limited opportunities, and 11.8% (2/17) reported none. Soft-skill training was absent in 41.2% (7/17) of centers."
+   },
+   "assessment": "Survey open from 24 September to 23 October 2025",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "numerator": 7,
+     "denominator": 17
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-collab-exchange",
+   "cohort": "p312-sa",
+   "kind": "reported-percentage",
+   "endpoint": "Preference for staff exchanges",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Training and professional development",
+    "text": "The preferred collaboration strategies included staff exchanges (47.1%), centralized online training (41.2%), and joint workshops (35.3%) (Figure 1)."
+   },
+   "assessment": "Survey open from 24 September to 23 October 2025",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "percent": 47.1
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-collab-online",
+   "cohort": "p312-sa",
+   "kind": "reported-percentage",
+   "endpoint": "Preference for centralised online training",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Training and professional development",
+    "text": "The preferred collaboration strategies included staff exchanges (47.1%), centralized online training (41.2%), and joint workshops (35.3%) (Figure 1)."
+   },
+   "assessment": "Survey open from 24 September to 23 October 2025",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "percent": 41.2
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-collab-workshops",
+   "cohort": "p312-sa",
+   "kind": "reported-percentage",
+   "endpoint": "Preference for joint workshops",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Training and professional development",
+    "text": "The preferred collaboration strategies included staff exchanges (47.1%), centralized online training (41.2%), and joint workshops (35.3%) (Figure 1)."
+   },
+   "assessment": "Survey open from 24 September to 23 October 2025",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "percent": 35.3
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-provider-vendor",
+   "cohort": "p312-sa",
+   "kind": "reported-percentage",
+   "endpoint": "Training provided by vendors",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Training and professional development",
+    "text": "The majority of the available training was provided by vendors (47%), followed by internal training (41%), while external courses/workshops were limited to only 12%."
+   },
+   "assessment": "Survey open from 24 September to 23 October 2025",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "percent": 47
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-provider-internal",
+   "cohort": "p312-sa",
+   "kind": "reported-percentage",
+   "endpoint": "Internal training",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Training and professional development",
+    "text": "The majority of the available training was provided by vendors (47%), followed by internal training (41%), while external courses/workshops were limited to only 12%."
+   },
+   "assessment": "Survey open from 24 September to 23 October 2025",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "percent": 41
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-provider-external",
+   "cohort": "p312-sa",
+   "kind": "reported-percentage",
+   "endpoint": "External courses or workshops",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Training and professional development",
+    "text": "The majority of the available training was provided by vendors (47%), followed by internal training (41%), while external courses/workshops were limited to only 12%."
+   },
+   "assessment": "Survey open from 24 September to 23 October 2025",
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "percent": 12
+    }
+   ]
+  },
+  {
+   "id": "p312-sa-wait-radical",
+   "cohort": "p312-sa",
+   "kind": "stated-comparison",
+   "endpoint": "Wait from referral to the start of radical radiotherapy",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Waiting times",
+    "text": "Most departments reported starting palliative radiotherapy within 0–7 days of referral, with only a small number of public and mixed centers treating palliative patients after more than 2 weeks. For radical radiotherapy, private departments were more likely to initiate treatment within 0–14 days, whereas public departments more often reported waits extending beyond three weeks, including almost all instances of delays longer than 28–42 days (Figure 2)."
+   },
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Public"
+    },
+    {
+     "group": "Private"
+    }
+   ],
+   "direction": "Public departments more often reported waits beyond three weeks; private departments were more likely to start within 0 to 14 days",
+   "numbersIn": "Figure 2"
+  },
+  {
+   "id": "p312-sa-efficiency-4",
+   "cohort": "p312-sa",
+   "kind": "event-count",
+   "endpoint": "Departments rating operational efficiency 4 on a 5-point scale",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Perceived resource adequacy",
+    "text": "Finally, operational efficiency ratings clustered around intermediate-to-high levels, with ten departments rating efficiency at Level 4. Notably, none of the departments reported critically low operational efficiency (ratings 1-2)"
+   },
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "events": 10
+    }
+   ],
+   "sourceConflict": {
+    "text": "where most departments rated staffing and operational efficiency inadequate",
+    "location": "Abstract, Results",
+    "note": "The abstract says efficiency was rated inadequate by most public departments; the Results say no department rated it critically low and ten rated it 4."
+   }
+  },
+  {
+   "id": "p312-sa-procurement-severe",
+   "cohort": "p312-sa",
+   "kind": "event-count",
+   "endpoint": "Departments rating the impact of procurement delays severe or critical",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "measured-characteristic",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Procurement and tendering",
+    "text": "Procurement and tendering delays were reported by five departments as having a severe impact (rating 4), representing the largest response category. An additional three departments reported critically severe impacts (rating 5)"
+   },
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "Severe (rating 4)",
+     "events": 5
+    },
+    {
+     "group": "Critically severe (rating 5)",
+     "events": 3
+    }
+   ],
+   "sourceConflict": {
+    "text": "Equipment procurement presented a challenge with 65% of centers (majority in the public sector)",
+    "location": "Abstract, Results",
+    "note": "The abstract prints 65%; the Results count five severe and three critically severe departments among 17, which does not reach that share."
+   }
+  },
+  {
+   "id": "p312-sa-procurement-minimal",
+   "cohort": "p312-sa",
+   "kind": "event-count",
+   "endpoint": "Departments rating the impact of procurement delays minimal",
+   "endpointType": "clinical",
+   "population": "Radiotherapy centres in Saudi Arabia that answered a survey of radiation therapist chiefs or supervisors",
+   "groupBasis": "single-group",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110966/",
+    "location": "Results, Procurement and tendering",
+    "text": "Only four departments indicated minimal impact from procurement delays (rating 1), three of which were private."
+   },
+   "analysisUnit": "features",
+   "groups": [
+    {
+     "group": "All responding centres",
+     "events": 4
+    }
+   ]
+  }
+ ]
+}

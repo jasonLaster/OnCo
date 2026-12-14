@@ -23,6 +23,12 @@
     "precision-medicine"
   ],
   "scripts": {
+    "mirror:local": "cd packages/convex-mirror && CONVEX_AGENT_MODE=anonymous ./node_modules/.bin/convex dev --typecheck disable --codegen disable --tail-logs disable",
+    "mirror:plan": "python3 packages/convex-mirror/mirror.py plan",
+    "mirror:sync": "python3 packages/convex-mirror/mirror.py sync",
+    "mirror:status": "python3 packages/convex-mirror/mirror.py status",
+    "mirror:drain": "python3 packages/convex-mirror/mirror.py drain",
+    "mirror:verify": "python3 packages/convex-mirror/mirror.py verify",
     "dev": "npm run build:api && next dev",
     "build": "npm run build:api && next build",
     "build:api": "tsx scripts/github-stars.ts && tsx scripts/changelog-sync.ts && tsx scripts/build-redirect-stubs.ts && tsx scripts/build-api.ts && tsx scripts/build-reasoning-api.ts && tsx scripts/build-lineage-api.ts && tsx scripts/build-openapi.ts && tsx scripts/embed.ts && tsx scripts/build-ask.ts && tsx scripts/build-ask-reasoning.ts && tsx scripts/build-similar.ts && tsx scripts/build-triples.ts && tsx scripts/build-context.ts && tsx scripts/freshness.ts && tsx scripts/newsletter.ts",

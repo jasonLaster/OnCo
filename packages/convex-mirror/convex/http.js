@@ -1,0 +1,25 @@
+import { anyApi, httpActionGeneric as httpAction, httpRouter } from "convex/server";
+
+const router = httpRouter();
+const hash = async text => {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf), n => n.toString(16).padStart(2, "0")).join("");
+};
+
+// Never expose generic Convex function dispatch, deployment credentials or download URLs.
+router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, request) => {
+  const token = process.env.ONCO_MIRROR_TOKEN;
+  if (!token || token.length < 32 || await hash(request.headers.get("authorization") ?? "") !== await hash("Bearer " + token)) {
+    return new Response(null, {status:401});
+  }
+  const {op, args} = await request.json();
+  if (["missing","read","status"].includes(op)) return Response.json(await ctx.runQuery(anyApi.mirror[op], args));
+  if (!["put","upload","attach","seal"].includes(op)) return new Response(null, {status:400});
+  if (op === "put") {
+    for (const {digest, body} of args.entries) {
+      if (await hash("onco-mirror-v1\n" + body) !== digest) return new Response(null, {status:422});
+    }
+  }
+  return Response.json(await ctx.runMutation(anyApi.mirror[op], args));
+})});
+export default router;

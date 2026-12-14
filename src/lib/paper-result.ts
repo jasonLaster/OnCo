@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { timeVaryingRatioModel } from "./effect-time";
+
+export { effectTimeText, timeVaryingRatioModel, type EffectTime } from "./effect-time";
 
 const label = z.string().min(1);
 const entityId = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "ids are kebab-case");
@@ -346,6 +349,14 @@ const clustering = z.strictObject({
 const validation = z.enum(["apparent", "cross-validated", "bootstrap", "held-out", "external"]);
 
 /** The regression or longitudinal model behind an estimate or test, and the covariates the publication lists for it. */
+const duration = z.strictObject({ value: z.number().positive(), unit: timeUnit });
+/** See `effectTime` on a relative effect. A moment, or a stretch of follow-up open at either end. */
+const effectTime = z.union([
+  z.strictObject({ at: duration }),
+  z.strictObject({ from: duration.optional(), until: duration.optional() })
+    .refine(p => p.from !== undefined || p.until !== undefined, "A period needs a start or an end")
+    .refine(p => !p.from || !p.until || p.from.unit !== p.until.unit || p.from.value < p.until.value, "A period ends after it starts"),
+]);
 const regressionModel = z.strictObject({
   /** Statistical model family. */
   type: z.enum(["cox", "logistic", "fine-gray", "linear", "longitudinal", "other"]),
@@ -650,8 +661,23 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
      * Whether a hazard ratio's proportional-hazards assumption held, as the publication reports it: "non-proportional"
      * when it says the assumption was violated or the curves crossed, so that one ratio averages an effect that changed
      * over time; "not-assessed" when it says it did not check. Omitted when the publication says nothing.
+     * Set for the population and analysis the publication names, never carried to a neighbouring one. Where the
+     * publication answers a failed test by printing ratios for separate times, each carries `effectTime` as well.
      */
     hazards: z.enum(["proportional", "non-proportional", "not-assessed"]).optional(),
+    /**
+     * The part of follow-up a ratio belongs to, when the publication prints it for one time or one period and not for
+     * the whole follow-up. Counted from `timeOrigin`. Absent means the ratio covers the follow-up analysed.
+     *
+     * `at`: the ratio of the hazards at that moment, as a flexible parametric model prints "HR at 2 years". It is not
+     * the effect accumulated up to that time and says nothing of another time: POSH prints 0.59 at 2 years and 2.12 at
+     * 10 for one comparison. `from` and `until`: a ratio fitted to one stretch of follow-up, as PARADIGM prints one
+     * for the first 28 months and another after.
+     *
+     * Not for a ratio whose endpoint is merely named with a horizon ("5-year overall survival" from one Cox model),
+     * nor for an odds or risk ratio of an outcome measured at a time. Those keep the time in `endpoint`.
+     */
+    effectTime: effectTime.optional(),
     /** Zero is a real estimate when a group had no events, as an odds ratio of 0.00 (0.00 to 1.04) shows. */
     estimate: z.number().nonnegative(),
     confidenceInterval: numericInterval.optional(),
@@ -673,7 +699,12 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     .refine(r => (r.perUnit === undefined) === (r.group !== undefined && r.referenceGroup !== undefined),
       "A ratio compares a group with a reference group, or is per unit of a continuous predictor, not both")
     .refine(r => r.model === undefined || r.adjustment !== "unadjusted" || !r.model.covariates, "An unadjusted ratio has no covariates")
-    .refine(r => r.hazards === undefined || r.measure === "hazard-ratio", "Proportional hazards is an assumption of a hazard ratio"),
+    .refine(r => r.hazards === undefined || r.measure === "hazard-ratio", "Proportional hazards is an assumption of a hazard ratio")
+    .refine(r => r.effectTime === undefined || r.measure === "hazard-ratio" || (r.measure === "rate-ratio" && !("at" in r.effectTime)),
+      "Only a hazard ratio is read at one time and only a hazard or rate ratio covers one period; an odds or risk ratio names the time in its endpoint")
+    .refine(r => r.effectTime === undefined || r.hazards !== "proportional", "Under proportional hazards one ratio holds throughout follow-up, so it has no time of its own")
+    .refine(r => r.effectTime !== undefined || r.measure !== "hazard-ratio" || !timeVaryingRatioModel(r.model?.name),
+      "A hazard ratio from a model whose ratio changes over time needs the time or period it belongs to (effectTime)"),
   /** A cohort's observed deaths or diagnoses divided by the expected count from a standard population. */
   z.strictObject({
     kind: z.literal("standardised-ratio"),

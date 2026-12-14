@@ -1,5 +1,6 @@
 import { compileDepth, type Publication } from "./cohort-depth";
 import { z } from "zod";
+import { effectTimeText } from "@/lib/effect-time";
 import { TIME_ORIGINS, numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionModel, EvaluationContext } from "./decision";
 import { InterventionSchema, interventionKey, interventionKind, type InterventionItem } from "./intervention";
@@ -701,7 +702,14 @@ export class ArgumentGraph {
       }
       // One hazard ratio averages an effect that the publication says changed over time; a landmark or restricted-mean
       // line from the same people and endpoint shows what the average hides.
-      if ((r as { hazards?: string }).hazards === "non-proportional" && !this.timeResolvedCompanion(claim, line.result)) {
+      // A ratio the publication prints for one time or one period is true of that part of follow-up only, and the same
+      // model gives other ratios elsewhere: POSH prints 0.59 at 2 years and 2.12 at 10 for one comparison. It averages
+      // nothing, so it is not the doubt below; what it needs is another time from the same people, to show the course.
+      const when = effectTimeText(r);
+      if (when && !this.otherEffectTimeCited(claim, line.result)) {
+        add("time-specific", "undermining", line, `ratio ${when} only: the publication reports this comparison separately by time, and no ratio for another time from the same people is cited`, note("time-specific"), true);
+      }
+      if (!when && (r as { hazards?: string }).hazards === "non-proportional" && !this.timeResolvedCompanion(claim, line.result)) {
         add("non-proportional", "undermining", line, "hazards not proportional: one hazard ratio averages an effect that changed over time, and no landmark or restricted-mean line from the same people is cited", note("non-proportional"), true);
       }
       if (claim.kind === "effect" && r.endpointType === "surrogate") {
@@ -868,6 +876,24 @@ export class ArgumentGraph {
       if (!l.result || l.result === resultId) return false;
       const k = (this.results.get(l.result)?.result as { kind?: string } | undefined)?.kind;
       return (k === "landmark-rate" || k === "restricted-mean-time") && this.shareCohort(l.result, resultId) && this.endpointOf(l.result) === endpoint;
+    });
+  }
+
+  /**
+   * Whether the claim cites a ratio for another time or period of the same comparison: the same cohort, endpoint and
+   * pair of groups. A wider cohort, or another contrast fitted in the same model, does not show how this ratio moves.
+   */
+  otherEffectTimeCited(claim: Claim, resultId: string): boolean {
+    type Contrast = { cohort?: string; group?: string; referenceGroup?: string };
+    const endpoint = this.endpointOf(resultId);
+    const mine = this.results.get(resultId)?.result as Contrast | undefined;
+    const own = effectTimeText(mine);
+    return claim.evidence.some(l => {
+      if (!l.result || l.result === resultId) return false;
+      const r = this.results.get(l.result)?.result as Contrast | undefined;
+      const other = effectTimeText(r);
+      return other !== "" && other !== own && r?.cohort !== undefined && r.cohort === mine?.cohort
+        && r.group === mine.group && r.referenceGroup === mine.referenceGroup && this.endpointOf(l.result) === endpoint;
     });
   }
 
@@ -1346,7 +1372,7 @@ export const doubtName = (d: Doubt) => d.key.split("/").slice(2).join("/");
  * contest a model input (`inputStanding`), which traces a number to a claim and is answered by the claim's grade.
  */
 export const REPORTED_ONLY_DOUBTS: ReadonlySet<string> = new Set([
-  "ni-margin", "level", "interaction", "interaction-untested", "immortal-time", "non-proportional", "model-based", "surrogate", "unblinded-assessment",
+  "ni-margin", "level", "interaction", "interaction-untested", "immortal-time", "non-proportional", "time-specific", "model-based", "surrogate", "unblinded-assessment",
 ]);
 
 /** Ways of estimating a comparison that model what crossover would have done, rather than compare people as randomized. */

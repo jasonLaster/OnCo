@@ -1,6 +1,7 @@
 import { argumentGraph } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import { routeFor, type Kind } from "@/lib/kinds";
+import { effectTimeText } from "@/lib/effect-time";
 import type { PaperResult } from "@/lib/paper-result";
 import { landmarkOf, type ArgumentGraph } from "./argument";
 import { extractStatementNumbers } from "./number-parser";
@@ -118,7 +119,9 @@ export function figureOf(r: PaperResult): string {
   switch (r.kind) {
     case "relative-effect": {
       const ci = r.confidenceInterval, bound = r.confidenceBound, cred = r.credibleInterval;
-      const head = `${MEASURE[r.measure] ?? r.measure} ${num(r.estimate)}`;
+      // A ratio with a time of its own never prints without it: "HR at 2 years 0.59", not "HR 0.59".
+      const when = effectTimeText(r);
+      const head = `${MEASURE[r.measure] ?? r.measure}${when ? ` ${when}` : ""} ${num(r.estimate)}`;
       if (ci) return `${head} (${level(ci)} ${num(ci.lower)} to ${num(ci.upper)})`;
       if (cred) return `${head} (credible interval ${num(cred.lower)} to ${num(cred.upper)})`;
       if (bound) return `${head} (one-sided ${bound.direction} bound ${num(bound.value)})`;

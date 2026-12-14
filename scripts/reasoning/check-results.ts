@@ -9,6 +9,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { untypedRatioTime } from "../../src/lib/effect-time";
 import { PaperResultSchema, unsourcedNumbers } from "../../src/lib/paper-result";
 
 const TIMED = new Set(["landmark-rate", "median-time-to-event", "restricted-mean-time"]);
@@ -46,6 +47,9 @@ for (const file of files) {
       if (!r.cohort) { problems++; console.log(`${where}: no cohort`); }
       const ratioOnTime = r.kind === "relative-effect" && r.measure === "hazard-ratio";
       if ((TIMED.has(r.kind as string) || ratioOnTime) && !r.timeOrigin) { problems++; console.log(`${where}: timed result without timeOrigin`); }
+      // 0.59 at 2 years and 2.12 at 10 are one comparison in POSH: a ratio printed for one time must say so in a field.
+      const untimed = untypedRatioTime(r);
+      if (untimed) { problems++; console.log(`${where}: hazard ratio "${untimed}" without effectTime; type the time if the ratio is printed for it, or drop it from the endpoint if the ratio covers follow-up`); }
     });
   }
 }

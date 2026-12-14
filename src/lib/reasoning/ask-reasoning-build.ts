@@ -3,6 +3,7 @@ import type { DecisionModel } from "./decision";
 import { interventionDrugs, interventionKey, interventionKind, type InterventionItem } from "./intervention";
 import { headlineFor, type OutcomeCorpus } from "./trial-outcomes";
 import { ASK_ALIASES } from "../ask-lexicon";
+import { effectTimeText } from "../effect-time";
 import {
   OTHER_CANCER, normalise, preparedTerms, scanTerms, tokensOf,
   type ReasoningAskIndex, type ReasoningAskManifest, type ReasoningAskShard, type ReasoningClaim, type ReasoningComparison, type ReasoningKind, type ReasoningSupersession, type ReasoningTerm, type ReasoningTrialOutcome,
@@ -239,7 +240,8 @@ function headline(g: ArgumentGraph, resultId: string): string {
   const parts = [String(r.endpoint ?? "Result")];
   if (r.kind === "relative-effect" && typeof r.estimate === "number") {
     const ci = r.confidenceInterval as { levelPercent?: number; lower?: number; upper?: number } | undefined;
-    parts.push(`${String(r.measure ?? "estimate").replace(/-/g, " ")} ${r.estimate}${ci && ci.lower !== undefined && ci.upper !== undefined ? ` (${ci.levelPercent ?? 95}% CI ${ci.lower} to ${ci.upper})` : ""}`);
+    const when = effectTimeText(r);
+    parts.push(`${String(r.measure ?? "estimate").replace(/-/g, " ")}${when ? ` ${when}` : ""} ${r.estimate}${ci && ci.lower !== undefined && ci.upper !== undefined ? ` (${ci.levelPercent ?? 95}% CI ${ci.lower} to ${ci.upper})` : ""}`);
   }
   const f = r.followUp as { statistic?: string; value?: number; unit?: string } | undefined;
   if (f && typeof f.value === "number") parts.push(`${f.statistic ?? "median"} follow-up ${f.value} ${f.unit ?? ""}`.trim());

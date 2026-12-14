@@ -66462,6 +66462,12 @@
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival, first 28 months",
+   "effectTime": {
+    "until": {
+     "value": 28,
+     "unit": "months"
+    }
+   },
    "population": "Left-sided primary tumour (604 patients)",
    "groupBasis": "assigned-treatment",
    "group": "Panitumumab plus mFOLFOX6",
@@ -66496,6 +66502,12 @@
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival, after 28 months",
+   "effectTime": {
+    "from": {
+     "value": 28,
+     "unit": "months"
+    }
+   },
    "population": "Left-sided primary tumour (604 patients)",
    "groupBasis": "assigned-treatment",
    "group": "Panitumumab plus mFOLFOX6",
@@ -66530,6 +66542,12 @@
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival, first 28 months",
+   "effectTime": {
+    "until": {
+     "value": 28,
+     "unit": "months"
+    }
+   },
    "population": "Overall population (802 patients)",
    "groupBasis": "assigned-treatment",
    "group": "Panitumumab plus mFOLFOX6",
@@ -66559,6 +66577,12 @@
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival, after 28 months",
+   "effectTime": {
+    "from": {
+     "value": 28,
+     "unit": "months"
+    }
+   },
    "population": "Overall population (802 patients)",
    "groupBasis": "assigned-treatment",
    "group": "Panitumumab plus mFOLFOX6",

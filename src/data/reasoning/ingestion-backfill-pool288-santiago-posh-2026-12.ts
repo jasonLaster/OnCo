@@ -4,6 +4,11 @@ import { definePool, type PoolDesign } from "./ingestion-pool";
 // PMC6974378 JATS SHA-256 cdc853b24e009f2e5ae31950bcedebe827a1d20cf5ee75c775d828be87f5c35c
 // PMC5805863 JATS SHA-256 430bd2288512fe1bdbe5d33b5aa8c98cc5e4a6a12aed272518e88b4024c7097a
 // mmc1.pdf SHA-256 4559eb7eb3b2baabc68804c35eade0c745938cfe3d03783bf7893d2a91d948b0
+// Appendix Figure 7 (mmc1.pdf, printed page 17) reports the proportional-hazards tests of the multivariable analyses
+// for BRCA status: met for the analysis population (panels A to D and G), not met for the triple-negative population
+// (E, F, H, I). The rows carry that as `hazards`, and every ratio printed for 2, 5 or 10 years carries `effectTime`.
+// Univariable rows and covariate rows are not named by the figure and carry no status. The appendix analysis plan
+// reports a failed test for oestrogen receptor status without naming a population, so those rows carry the time only.
 // Santiago counts registered tumours across sites. No treatment situation describes that denominator.
 // POSH baseline characteristics and individual adjustment terms stay at paper level. The principal
 // adjusted comparison is already wired as mst-posh. These readings describe prognosis in that cohort.
@@ -69,6 +74,7 @@ export const pool288 = definePool({
       const notes: Record<string, string> = {};
       if (row.analysis === "post-hoc") notes.analysis = limit;
       if (row.subgroup && !row.subgroup.prespecified) notes.subgroup = limit;
+      if (row.kind === "relative-effect" && row.effectTime) notes["time-specific"] = "POSH reported this comparison separately at two, five and ten years. This ratio describes one of those times.";
       return notes;
     },
   },

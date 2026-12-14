@@ -7665,6 +7665,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 2 years",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -7686,6 +7692,7 @@
     "type": "other",
     "name": "Flexible parametric survival model with time-varying hazards"
    },
+   "hazards": "non-proportional",
    "missingData": "The main models used multiple imputation assuming random missingness. Follow-up was at six and twelve months, then annually. Censoring was assumed non-informative.",
    "timeOrigin": "diagnosis",
    "analysis": "secondary",
@@ -7772,6 +7779,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 5 years",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -7793,6 +7806,7 @@
     "type": "other",
     "name": "Flexible parametric survival model with time-varying hazards"
    },
+   "hazards": "non-proportional",
    "missingData": "The main models used multiple imputation assuming random missingness. Follow-up was at six and twelve months, then annually. Censoring was assumed non-informative.",
    "timeOrigin": "diagnosis",
    "analysis": "secondary",
@@ -7879,6 +7893,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 10 years",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -7900,6 +7920,7 @@
     "type": "other",
     "name": "Flexible parametric survival model with time-varying hazards"
    },
+   "hazards": "non-proportional",
    "missingData": "The main models used multiple imputation assuming random missingness. Follow-up was at six and twelve months, then annually. Censoring was assumed non-informative.",
    "timeOrigin": "diagnosis",
    "analysis": "secondary",
@@ -7979,6 +8000,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding bilateral mastectomy in the first year after diagnosis",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 2 years",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -8007,6 +8034,7 @@
      "Taxane chemotherapy"
     ]
    },
+   "hazards": "non-proportional",
    "missingData": "The main models used multiple imputation assuming random missingness. Follow-up was at six and twelve months, then annually. Censoring was assumed non-informative.",
    "timeOrigin": "diagnosis",
    "analysis": "post-hoc",
@@ -8083,6 +8111,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding bilateral mastectomy in the first year after diagnosis",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 5 years",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -8111,6 +8145,7 @@
      "Taxane chemotherapy"
     ]
    },
+   "hazards": "non-proportional",
    "missingData": "The main models used multiple imputation assuming random missingness. Follow-up was at six and twelve months, then annually. Censoring was assumed non-informative.",
    "timeOrigin": "diagnosis",
    "analysis": "post-hoc",
@@ -8191,6 +8226,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding a new primary breast or ovarian cancer",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 10 years",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -8219,6 +8260,7 @@
      "Taxane chemotherapy"
     ]
    },
+   "hazards": "non-proportional",
    "missingData": "The main models used multiple imputation assuming random missingness. Follow-up was at six and twelve months, then annually. Censoring was assumed non-informative.",
    "timeOrigin": "diagnosis",
    "analysis": "post-hoc",
@@ -15905,6 +15947,7 @@
      "Oestrogen receptor status"
     ]
    },
+   "hazards": "proportional",
    "source": {
     "section": "full-text",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5805863/",
@@ -15958,6 +16001,7 @@
      "Oestrogen receptor status"
     ]
    },
+   "hazards": "proportional",
    "source": {
     "section": "full-text",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5805863/",
@@ -16010,6 +16054,7 @@
      "Oestrogen receptor status"
     ]
    },
+   "hazards": "proportional",
    "subgroup": {
     "definition": "BRCA1 carriers and BRCA-negative patients",
     "basis": "measured-characteristic",
@@ -16067,6 +16112,7 @@
      "Oestrogen receptor status"
     ]
    },
+   "hazards": "proportional",
    "subgroup": {
     "definition": "BRCA2 carriers and BRCA-negative patients",
     "basis": "measured-characteristic",
@@ -16125,6 +16171,7 @@
      "Time to blood draw"
     ]
    },
+   "hazards": "proportional",
    "source": {
     "section": "full-text",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5805863/",
@@ -18264,6 +18311,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 2 years (complete cases, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18316,6 +18369,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation",
    "kind": "relative-effect",
    "endpoint": "Distant disease-free survival at 2 years (complete cases, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18369,6 +18428,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, BRCA1 carriers and BRCA-negative patients",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 2 years (complete cases, BRCA1 model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18426,6 +18491,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, BRCA2 carriers and BRCA-negative patients",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 2 years (complete cases, BRCA2 model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18483,6 +18554,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 2 years (complete cases, BRCA with blood draw timing model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18536,6 +18613,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 5 years (complete cases, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18588,6 +18671,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation",
    "kind": "relative-effect",
    "endpoint": "Distant disease-free survival at 5 years (complete cases, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18641,6 +18730,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, BRCA1 carriers and BRCA-negative patients",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 5 years (complete cases, BRCA1 model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18698,6 +18793,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, BRCA2 carriers and BRCA-negative patients",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 5 years (complete cases, BRCA2 model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18755,6 +18856,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 5 years (complete cases, BRCA with blood draw timing model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18808,6 +18915,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 10 years (complete cases, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18860,6 +18973,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation",
    "kind": "relative-effect",
    "endpoint": "Distant disease-free survival at 10 years (complete cases, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18913,6 +19032,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, BRCA1 carriers and BRCA-negative patients",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 10 years (complete cases, BRCA1 model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -18970,6 +19095,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, BRCA2 carriers and BRCA-negative patients",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 10 years (complete cases, BRCA2 model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -19027,6 +19158,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 10 years (complete cases, BRCA with blood draw timing model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20164,6 +20301,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 2 years (univariable, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20211,6 +20354,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Distant disease-free survival at 2 years (univariable, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20259,6 +20408,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding bilateral mastectomy in the first year after diagnosis",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 2 years (univariable, BRCA excluding early bilateral mastectomy model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20307,6 +20462,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding a new primary breast or ovarian cancer",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 2 years (univariable, BRCA excluding new primary breast or ovarian cancers model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20355,6 +20516,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 5 years (univariable, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20402,6 +20569,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Distant disease-free survival at 5 years (univariable, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20450,6 +20623,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding bilateral mastectomy in the first year after diagnosis",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 5 years (univariable, BRCA excluding early bilateral mastectomy model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20498,6 +20677,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding a new primary breast or ovarian cancer",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 5 years (univariable, BRCA excluding new primary breast or ovarian cancers model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20546,6 +20731,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 10 years (univariable, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20593,6 +20784,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Distant disease-free survival at 10 years (univariable, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20641,6 +20838,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding bilateral mastectomy in the first year after diagnosis",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 10 years (univariable, BRCA excluding early bilateral mastectomy model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20689,6 +20892,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding a new primary breast or ovarian cancer",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 10 years (univariable, BRCA excluding new primary breast or ovarian cancers model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20737,6 +20946,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 2 years (complete cases, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20773,6 +20988,7 @@
      "Taxane use"
     ]
    },
+   "hazards": "non-proportional",
    "subgroup": {
     "definition": "Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
     "basis": "measured-characteristic",
@@ -20792,6 +21008,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Distant disease-free survival at 2 years (complete cases, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20829,6 +21051,7 @@
      "Taxane use"
     ]
    },
+   "hazards": "non-proportional",
    "subgroup": {
     "definition": "Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
     "basis": "measured-characteristic",
@@ -20848,6 +21071,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding bilateral mastectomy in the first year after diagnosis",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 2 years (complete cases, BRCA excluding early bilateral mastectomy model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20885,6 +21114,7 @@
      "Taxane use"
     ]
    },
+   "hazards": "non-proportional",
    "subgroup": {
     "definition": "Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding bilateral mastectomy in the first year after diagnosis",
     "basis": "measured-characteristic",
@@ -20904,6 +21134,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding a new primary breast or ovarian cancer",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 2 years (complete cases, BRCA excluding new primary breast or ovarian cancers model)",
+   "effectTime": {
+    "at": {
+     "value": 2,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20941,6 +21177,7 @@
      "Taxane use"
     ]
    },
+   "hazards": "non-proportional",
    "subgroup": {
     "definition": "Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding a new primary breast or ovarian cancer",
     "basis": "measured-characteristic",
@@ -20960,6 +21197,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 5 years (complete cases, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -20996,6 +21239,7 @@
      "Taxane use"
     ]
    },
+   "hazards": "non-proportional",
    "subgroup": {
     "definition": "Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
     "basis": "measured-characteristic",
@@ -21015,6 +21259,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Distant disease-free survival at 5 years (complete cases, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -21052,6 +21302,7 @@
      "Taxane use"
     ]
    },
+   "hazards": "non-proportional",
    "subgroup": {
     "definition": "Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
     "basis": "measured-characteristic",
@@ -21071,6 +21322,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding bilateral mastectomy in the first year after diagnosis",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 5 years (complete cases, BRCA excluding early bilateral mastectomy model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -21108,6 +21365,7 @@
      "Taxane use"
     ]
    },
+   "hazards": "non-proportional",
    "subgroup": {
     "definition": "Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding bilateral mastectomy in the first year after diagnosis",
     "basis": "measured-characteristic",
@@ -21127,6 +21385,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding a new primary breast or ovarian cancer",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 5 years (complete cases, BRCA excluding new primary breast or ovarian cancers model)",
+   "effectTime": {
+    "at": {
+     "value": 5,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -21164,6 +21428,7 @@
      "Taxane use"
     ]
    },
+   "hazards": "non-proportional",
    "subgroup": {
     "definition": "Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding a new primary breast or ovarian cancer",
     "basis": "measured-characteristic",
@@ -21183,6 +21448,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 10 years (complete cases, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -21219,6 +21490,7 @@
      "Taxane use"
     ]
    },
+   "hazards": "non-proportional",
    "subgroup": {
     "definition": "Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
     "basis": "measured-characteristic",
@@ -21238,6 +21510,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
    "kind": "relative-effect",
    "endpoint": "Distant disease-free survival at 10 years (complete cases, BRCA model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -21271,6 +21549,7 @@
      "Taxane use"
     ]
    },
+   "hazards": "non-proportional",
    "subgroup": {
     "definition": "Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown)",
     "basis": "measured-characteristic",
@@ -21290,6 +21569,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding bilateral mastectomy in the first year after diagnosis",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 10 years (complete cases, BRCA excluding early bilateral mastectomy model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -21327,6 +21612,7 @@
      "Taxane use"
     ]
    },
+   "hazards": "non-proportional",
    "subgroup": {
     "definition": "Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding bilateral mastectomy in the first year after diagnosis",
     "basis": "measured-characteristic",
@@ -21346,6 +21632,12 @@
    "population": "UK women with invasive breast cancer diagnosed by age 40, without distant metastases at presentation, Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding a new primary breast or ovarian cancer",
    "kind": "relative-effect",
    "endpoint": "Overall survival at 10 years (complete cases, BRCA excluding new primary breast or ovarian cancers model)",
+   "effectTime": {
+    "at": {
+     "value": 10,
+     "unit": "years"
+    }
+   },
    "endpointType": "clinical",
    "analysisUnit": "patients",
    "groupBasis": "measured-characteristic",
@@ -21383,6 +21675,7 @@
      "Taxane use"
     ]
    },
+   "hazards": "non-proportional",
    "subgroup": {
     "definition": "Triple-negative breast cancer (oestrogen receptor and HER2 negative, progesterone receptor negative or unknown), excluding a new primary breast or ovarian cancer",
     "basis": "measured-characteristic",

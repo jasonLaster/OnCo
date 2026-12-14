@@ -16,6 +16,7 @@
  *   npx tsx scripts/reasoning/report.ts --json          the same as data, for a modeller's own tools
  */
 import { argumentGraph, decisionModels } from "../../src/data/reasoning";
+import { effectTimeText } from "../../src/lib/effect-time";
 import { graph } from "../../src/lib/graph";
 import { cancerParentsFrom } from "../../src/lib/reasoning/argument";
 import { evaluateDecision } from "../../src/lib/reasoning/decision";
@@ -29,7 +30,8 @@ function estimateOf(resultId: string): string {
   if (!r) return "?";
   if (r.kind === "relative-effect") {
     const ci = r.confidenceInterval as { lower: number; upper: number; levelPercent?: number } | undefined;
-    return `${String(r.measure).replace("hazard-ratio", "HR")} ${r.estimate}${ci ? ` (${ci.levelPercent ?? "?"}% CI ${ci.lower}-${ci.upper})` : ""}`;
+    const when = effectTimeText(r);
+    return `${String(r.measure).replace("hazard-ratio", "HR")}${when ? ` ${when}` : ""} ${r.estimate}${ci ? ` (${ci.levelPercent ?? "?"}% CI ${ci.lower}-${ci.upper})` : ""}`;
   }
   if (r.kind === "landmark-rate") {
     const lm = r.landmark as { value: number; unit: string } | string;

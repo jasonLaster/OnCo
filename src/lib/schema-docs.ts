@@ -211,6 +211,7 @@ const KIND_FALLBACK: Record<string, string> = {
     "A landmark whose value is an age, not a time since entry, says timeScale attained-age.",
     "A continuous summary whose statistic is model-estimate was produced by a model, such as a standardised risk per 1,000 people or quality-adjusted life-years.",
     "A relative-effect can give a one-sided confidenceBound, as non-inferiority analyses print it.",
+    "A hazard ratio printed for one time or one period of follow-up says so in effectTime: at 2 years, up to 28 months, or from 28 months. It describes that part of follow-up only. hazards records whether the report found the hazards proportional.",
     "A landmark rate or continuous summary can record a non-inferiority margin and its scale without a p-value when the report gives a confidence interval or bound on the difference.",
     "An adverse-event table can record attribution (treatment-related or any cause) and leadingTo (dose reduction, interruption, discontinuation or death).",
   ].join(" "),

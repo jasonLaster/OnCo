@@ -106,7 +106,7 @@ const papers: PaperInput[] = [
       "The paper cites Kuwait Cancer Registry data: 2,710 colorectal cancers from January 2010 to December 2019, about 10.2% of all cancers, and a rate of 13.2 per 100,000.",
     ],
     whatItMeans: "It gives Kuwait's health planners a local estimate in favour of a stool-test-first screening programme, and records that the reach of the Ministry's 2015 early diagnosis programme is not known.",
-    caveats: ["A model, not a trial: it rests on several stated assumptions, such as an equal chance of each stage at diagnosis, and the cost of setting up a national programme was not included.", "Costs are from the provider's side only; costs to patients, such as travel and lost earnings, were left out."],
+    caveats: ["A model, not a trial: it rests on several stated assumptions, such as an equal chance of each stage at diagnosis, and the cost of setting up a national programme was not included.", "Costs are from the provider's side only; costs to patients, such as travel and lost earnings, were left out.", "The paper does not agree with itself throughout: its strategy table gives a lifetime horizon and two sigmoidoscopy intervals, while its results cover 10 years after diagnosis and one sigmoidoscopy strategy."],
     institutions: ["kuwait-cancer-registry", "kuwait-ministry-of-health"], cancers: ["colorectal"],
     links: [doi(SCIREP_2025, "Sci Rep 2025"), pubmed("40025065")] }),
 

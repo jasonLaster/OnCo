@@ -150,15 +150,22 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-eid-drug-shortage-lebanon-wjco-2024", name: "The economic crisis and drug shortages, as reported by cancer patients in Beirut",
     journal: "World Journal of Clinical Oncology", year: 2024, doi: "10.5306/wjco.v15.i5.644", pmid: "38835845", authors: "Eid D, Jabbour J, Moujaes E, et al.", paperType: "observational", participants: 182,
-    tldr: "In February 2022, about a third of outpatients receiving cancer treatment at a Beirut hospital had had their treatment interrupted, mainly by drug shortages, and most had paid for medicines themselves despite having insurance.",
+    tldr: "In February 2022, about a third of outpatients receiving cancer treatment at a Beirut hospital had had their treatment interrupted, mainly by drug shortages, and many had paid for medicines themselves although most had insurance.",
     summary: "Published as \"Impact of the economic crisis and drug shortage on Lebanese cancer patients' care\". A questionnaire given in February 2022 to patients in the outpatient oncology department of Hôtel-Dieu de France University Hospital, Beirut.",
     findings: [
       "Among 182 patients, 31.87% experienced treatment interruption, mainly because of acute drug shortages.",
-      "Although 87.91% had third-party coverage, 69.60% had to pay for their medications themselves.",
-      "One third showed symptoms of anxiety or depression; 89.66% of those who altered their treatment cited financial difficulties.",
+      "87.91% had third-party coverage. Among those with a recorded source of payment for medicines, 69.60% paid out of pocket.",
+      "79.12% reported financial difficulties from health care spending, and 69.78% said care had become harder to get after 2020.",
+      "Seven patients reported suicidal thoughts in the previous three months.",
     ],
     whatItMeans: "Describes, from patients, what the medicine shortage of 2021 and 2022 meant: interrupted treatment and insurance that no longer paid.",
-    caveats: ["One hospital, one month.", "Self-reported."],
+    caveats: [
+      "One university hospital in one month. Patients who had stopped coming to hospital were not included.",
+      "Answers were self-reported to interns who were also authors of the study. The article does not report cancer types or stages.",
+      "The article says one third had at least one symptom of anxiety or depression. Its own chart shows that most patients reported feeling nervous or anxious on at least several days, so the one third figure is not repeated here.",
+      "The article links other chronic disease with interrupted treatment, but its figures show such disease was less common among those who interrupted than among all patients.",
+      "The statistical comparisons are unadjusted and cannot show what caused treatment to be interrupted.",
+    ],
     institutions: ["lebanon-ministry-of-public-health"],
     links: [doi("10.5306/wjco.v15.i5.644", "World J Clin Oncol 2024"), pubmed("38835845")] }),
 

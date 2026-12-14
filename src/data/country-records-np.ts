@@ -161,15 +161,20 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-kafle-dahal-tobacco-cancers-nepal-plosone-2024", name: "Tobacco-related cancers in urban, semi-urban and rural Nepal, 2019",
     journal: "PLoS One", year: 2024, doi: "10.1371/journal.pone.0300271", pmid: "38805435", authors: "Kafle Dahal U, Dhimal M, Budukh A, et al.", paperType: "observational",
-    tldr: "In Nepal's population-based registries for 2019, tobacco-related cancers were 35.3% of cancers in men and 17.3% in women; one in 36 men and one in 65 women would develop one before 75.",
+    tldr: "In Nepal's population-based registries for 2019, tobacco-related cancers were 35.3% of cancers in men and 17.3% in women; the estimated risk of developing one before 75 was one in 36 for men and one in 65 for women.",
     summary: "Published as \"Burden of tobacco-related cancers in urban, semi-urban and rural setting of Nepal: Findings from population-based cancer registries 2019\". Data from the Nepal Health Research Council's registries in nine districts were grouped into urban, semi-urban and rural regions and analysed for tobacco-associated cancers.",
     findings: [
       "Tobacco-related cancers made up 35.3% of cancers in men and 17.3% in women.",
-      "One in 36 men and one in 65 women developed a tobacco-related cancer before age 75; lung, mouth, oesophagus and larynx were among the five commonest.",
+      "The estimated risk of a tobacco-related cancer before age 75 was one in 36 for men and one in 65 for women; lung, mouth, oesophagus and larynx were among the five commonest sites in both.",
       "Incidence was highest in the urban region, 33.6 per 100,000 men and 17.0 per 100,000 women.",
     ],
     whatItMeans: "A large share of cancer in Nepal is tied to tobacco despite its tobacco control law, which the authors say needs better monitoring.",
-    caveats: ["Registry coverage of nine districts.", "The abstract does not give the definition of tobacco-related sites used."],
+    caveats: [
+      "Cancers were counted as tobacco-related by body site: lip, tongue, mouth, throat, oesophagus, voice box, lung and bladder. The registries did not record tobacco use, so these figures do not show how many cancers tobacco caused.",
+      "The registries covered nine districts, about a fifth of the national population, for one year. The rural registries recorded few cases.",
+      "The abstract says tobacco-related cancer deaths were significantly higher than new cases. The age-adjusted death rates in the results are lower than the incidence rates, and no test is reported.",
+      "The article disagrees with itself in places. The methods and tables give different codes for the oesophagus. The text and tables differ on some lung and oesophagus risks, and on whether urban or rural women had the higher lung cancer risk.",
+    ],
     institutions: ["nepal-population-based-cancer-registry", "nhrc-nepal"], cancers: ["nsclc", "oral-cavity-cancer"],
     links: [doi("10.1371/journal.pone.0300271", "PLoS One 2024"), pubmed("38805435")] }),
 

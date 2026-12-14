@@ -148,7 +148,7 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-mengistu-oesophageal-cancer-eritrea-jce-2024", name: "Oesophageal cancer in Eritrea, 2011 to 2021: more women than men",
     journal: "Journal of Cancer Epidemiology", year: 2024, doi: OES, pmid: "38962101", authors: "Mengistu ST, Kesete Y, Achila OO, et al.", paperType: "observational", participants: 189,
-    tldr: "Among 189 people whose oesophageal samples reached Eritrea's National Health Laboratory from 2011 to 2021, 134 were women. The authors describe oesophageal cancer in Eritrea as in large part a women's disease.",
+    tldr: "Of 189 people whose samples reached Eritrea's National Health Laboratory from 2011 to 2021, 155 had confirmed oesophageal cancer. Of those 155, 113 were women.",
     summary: "Published as \"High Incidence of Esophageal Cancer in Women in Eritrea and Its Potential Link to Low Age at Menopause: Evidence from a 10-Year Retrospective Data Analysis\". A retrospective study of the logbook kept at the National Health Laboratory, which the full text says has the country's only histopathology laboratory and its only pathologists.",
     findings: [
       "189 patients' samples were evaluated: 134 (70.9%) from women and 55 (29.1%) from men.",

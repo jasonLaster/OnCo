@@ -252,15 +252,15 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-ifda-drug-lag-alipour-medicine-2024", name: "Assessing drug lag in new drug approvals by the Iran Food and Drug Administration compared to the U.S. FDA, EMA, and PMDA: a 20-year analysis (2001-2021)",
     journal: "Medicine", year: 2024, doi: "10.1097/MD.0000000000038142", pmid: "38905367", authors: "Alipour S, Nadimi Parashkouhi S, Mojahedian M, Abbasian H", paperType: "observational",
-    tldr: "New medicines approved in the United States from 2001 to 2021 reached approval in Iran, when they did at all, more than five years later on average, and cancer medicines were no faster.",
+    tldr: "For the 148 medicines approved in both countries in the study, Iran approved them just over five years later than the United States on average.",
     summary: "The authors compared new molecular entities approved by the US Food and Drug Administration, the European Medicines Agency, Japan's Pharmaceuticals and Medical Devices Agency and the Iran Food and Drug Administration between 2001 and 2021, using the Iranian government's official medicines list and the agencies' own records, and measured absolute and relative drug lag by therapeutic area of the Anatomical Therapeutic Chemical classification.",
     findings: [
       "Of 710 medicines approved by the US agency, 410 were approved by the European agency, 344 by the Japanese agency and 148 by the Iranian regulator.",
       "For the 148 approved by both, the mean relative lag behind the United States was 65.18 months (SD 61.56) and the maximum 237 months.",
       "For antineoplastic and immunomodulating agents (ATC group L) the mean relative lag was 77.2 months against the US agency, 63.96 against the European agency and 57.93 against the Japanese agency.",
     ],
-    whatItMeans: "It is the only published measure OnCo found of how long new cancer medicines take to be approved in Iran, and it puts the delay in years rather than months.",
-    caveats: ["Approval dates were taken as the start of the year when only the year was known.", "It measures registration, not when a medicine became available or reimbursed.", "Each lag counts only medicines approved by both the Iranian regulator and the agency it is compared with, and the study excludes vaccines, combinations and new versions of medicines already approved.", "The paper's yearly and category tables add to different totals from each other and from the figures above, and put the Iranian regulator at 737 approvals rather than 148, so the counts should be read with caution."],
+    whatItMeans: "The study groups cancer medicines with medicines that affect the immune system. It gives no separate average delay for cancer medicines alone.",
+    caveats: ["Approval dates were taken as the start of the year when only the year was known.", "It measures registration, not when a medicine became available or reimbursed.", "Each lag counts only medicines approved by both the Iranian regulator and the agency it is compared with, and the study excludes vaccines, combinations and new versions of medicines already approved.", "The yearly and category tables each total 737 Iranian approvals. The discussion calls 148 the total, although Table 3 uses 148 for medicines also approved in the United States. The tables disagree on the totals for the other regulators."],
     institutions: ["iran-fda"], bottlenecks: ["b-global-access", "b-regulatory-fragmentation"],
     links: [doi("10.1097/MD.0000000000038142", "Medicine 2024"), pubmed("38905367")] }),
 

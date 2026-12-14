@@ -96,6 +96,7 @@ export const decisions: DecisionModelInput[] = [{
         reason("eu-label-acalabrutinib", "The EU authorisation covers acalabrutinib with obinutuzumab for previously untreated disease."),
       ],
       argumentsAgainst: [
+        { claim: "p91-et-os-combo", summary: "It was unclear whether adding obinutuzumab to acalabrutinib helped people live longer." },
         reason("elevate-tn-safety", "Severe neutropenia affected 30% of patients."),
         reason("nice-ta689-obinutuzumab", "NICE made no recommendation on the combination with obinutuzumab, because the company did not submit data for it."),
       ],
@@ -242,7 +243,10 @@ export const decisions: DecisionModelInput[] = [{
         reason("bruin-322-pfs", "Longer progression-free survival than venetoclax with rituximab alone."),
         reason("bruin-322-prior-btk", "The benefit was consistent in patients previously treated with a covalent BTK inhibitor."),
       ],
-      argumentsAgainst: [reason("bruin-322-safety", "Adverse events of grade 3 or higher were somewhat more frequent than with venetoclax and rituximab.")],
+      argumentsAgainst: [
+        { claim: "p196-bruin-os-claim", summary: "It was too early to tell whether adding pirtobrutinib helped people live longer." },
+        reason("bruin-322-safety", "Adverse events of grade 3 or higher were somewhat more frequent than with venetoclax and rituximab."),
+      ],
       uncertainties: ["cll-no-venetoclax-rituximab-vs-btk-inhibitor", "cll-no-randomised-double-exposed"],
       conflictsWith: ["cll-zanubrutinib-relapsed", "cll-acalabrutinib-relapsed", "cll-ibrutinib-relapsed", "cll-venetoclax-rituximab"],
     },

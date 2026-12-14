@@ -67,6 +67,7 @@ export const decisions: DecisionModelInput[] = [{
       appliesTo: [{ ...local, contralateralRisk: ["germline-brca-or-high-risk"] }, { ...local, germlineBrca: ["pathogenic-variant"] }],
       intervention: cpm,
       argumentsFor: [
+        { claim: "p298-ca-os-bilateral-vs-unilateral-claim", summary: "In California, people who had both breasts removed had lower mortality from all causes than those who had one removed. Differences between the groups could explain the finding." },
         { claim: "mst-opposite", summary: "Fewer cancers arose in the other breast after bilateral surgery in the matched registry." },
         { claim: "mst-prevention", summary: "Preventive nipple preservation in carriers had limited follow-up and counts only the unaffected side." },
         { claim: "mst-carrier-cpm", summary: "Carrier cohorts show a breast cancer survival association that remains vulnerable to selection bias." },

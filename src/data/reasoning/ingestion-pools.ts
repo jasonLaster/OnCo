@@ -139,3 +139,4 @@ import { pool309 } from "./ingestion-backfill-pool309-olomorasib-hpv-2026-12"; i
 import { pool310 } from "./ingestion-backfill-pool310-cancer-statistics-2026-12"; ingestionPools.push(pool310);
 import { pool311 } from "./ingestion-backfill-pool311-baltic-hpv-2026-12"; ingestionPools.push(pool311);
 import { pool312 } from "./ingestion-backfill-pool312-lk-sa-2026-12"; ingestionPools.push(pool312);
+import { pool313 } from "./ingestion-backfill-pool313-kazakhstan-saudi-2026-12"; ingestionPools.push(pool313);

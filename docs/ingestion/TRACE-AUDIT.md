@@ -14,7 +14,7 @@ The [snapshot](trace-audit.json) covers the integrated checkout through `f357f9c
 
 ## What changed
 
-Run `npx tsx scripts/reasoning/audit-ingestion-traces.ts --raw --through 376` from a checkout with the original local evidence. Omit `--raw` for ledger-only reconciliation. A nonzero status is expected while gaps remain. The audit emits only aggregate counts, paper IDs and pool IDs. Retain the original event stream even when a later retry succeeds.
+Run `npx tsx scripts/reasoning/audit-ingestion-traces.ts --raw --through 376 --snapshot docs/ingestion/trace-audit.json` from a checkout with the original local evidence. All nine snapshot receipts match their local evidence, including the non-strict replay with 305 unresolved rows. A valid receipt can document a failed check. Omit both `--raw` and `--snapshot` for ledger-only reconciliation. A nonzero status is expected while gaps remain. The audit emits only aggregate counts, paper IDs and pool IDs. Retain the original event stream even when a later retry succeeds.
 
 Use `verify-fulltext-spans.ts --cloud-first --strict --json --trace --pmid <ids>` after the last result edit. The local receipt in `~/.onco-modal/span-traces` includes the checks and flags. Use the receipt as `--verification` when recording the worker. The public digest covers the serialized checks array. The audit verifies the digest, flags and counts for linked runs. An unknown strict flag on a historical receipt means the capture used the verifier directly. The six worker replays explicitly required every check to match.
 

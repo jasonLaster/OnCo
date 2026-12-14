@@ -3,6 +3,7 @@
  * npx tsx scripts/reasoning/audit-ingestion-traces.ts [--raw] [--through 370]
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -68,15 +69,15 @@ export function exits(names: string[], lines: string[], summaries: { job: string
     failed: names.filter(n => ended.get(n)?.some(code => code !== 0)).length };
 }
 
-// Read only receipts linked to these revisions. Never trust a digest in a filename alone.
-export function checkReceipts(events: LedgerEvent[], dir = join(homedir(), ".onco-modal", "span-traces")) {
+type Receipt = ReturnType<typeof spanReceipt> & { papers?: number };
+const receiptDir = join(homedir(), ".onco-modal", "span-traces");
+
+// Recompute each status count as well as the digest. A changed public breakdown
+// can otherwise give a body match credit for checking an appendix.
+export function verifyReceipts(entries: { key: string; expected: Receipt }[], dir = receiptDir) {
   const files = existsSync(dir) ? readdirSync(dir) : [];
   const missing: string[] = [];
-  let linked = 0;
-  for (const r of revisions(events).values()) {
-    const expected = r.verification?.receipt;
-    if (!expected) continue;
-    linked++;
+  for (const { key, expected } of entries) {
     if (!files.some(f => {
       if (!f.endsWith("-" + expected.digest + ".json")) return false;
       try {
@@ -84,11 +85,18 @@ export function checkReceipts(events: LedgerEvent[], dir = join(homedir(), ".onc
         const actual = spanReceipt(data.checks, data);
         return actual.digest === expected.digest && actual.spans === expected.spans &&
           actual.matched === expected.matched && actual.supplements === expected.supplements &&
-          actual.strict === expected.strict && actual.includeSupplements === expected.includeSupplements;
+          actual.strict === expected.strict && actual.includeSupplements === expected.includeSupplements &&
+          isDeepStrictEqual(actual.statuses, expected.statuses) &&
+          (expected.papers === undefined || expected.papers === new Set(data.checks.map((c: { pmid: string }) => c.pmid)).size);
       } catch { return false; }
-    })) missing.push(r.pool);
+    })) missing.push(key);
   }
-  return { linked, missing };
+  return { linked: entries.length, missing };
+}
+
+export function checkReceipts(events: LedgerEvent[], dir = receiptDir) {
+  return verifyReceipts([...revisions(events).values()].flatMap(r =>
+    r.verification?.receipt ? [{ key: r.pool, expected: r.verification.receipt }] : []), dir);
 }
 
 function rawAudit(events: LedgerEvent[]) {
@@ -140,13 +148,20 @@ function rawAudit(events: LedgerEvent[]) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { values } = parseArgs({options:{raw:{type:"boolean"},through:{type:"string"}}});
+  const { values } = parseArgs({options:{snapshot:{type:"string"},raw:{type:"boolean"},through:{type:"string"}}});
   if (values.through && !/^\d+$/.test(values.through)) throw Error("Expected a numeric pool");
   const events = readLedger().filter(e => e.event === "improve" || !values.through || Number(e.pool) <= Number(values.through));
   const summary = audit(events);
   const raw = values.raw ? rawAudit(events) : undefined;
-  console.log(JSON.stringify({ ...summary, raw },null,2));
-  if (summary.missingBrief || summary.missingRequest || summary.missingUsage.length || summary.noBoundary.length ||
+  // A snapshot can also cover independent replays that have no worker run.
+  let snapshot;
+  if (values.snapshot) {
+    const receipts: (Receipt & { revision: string })[] = JSON.parse(readFileSync(values.snapshot, "utf8")).receipts;
+    if (!Array.isArray(receipts) || !receipts.length) throw Error("Expected nonempty snapshot receipts");
+    snapshot = verifyReceipts(receipts.map(expected => ({ key: expected.revision, expected })));
+  }
+  console.log(JSON.stringify({ ...summary, raw, snapshot },null,2));
+  if (snapshot?.missing.length || summary.missingBrief || summary.missingRequest || summary.missingUsage.length || summary.noBoundary.length ||
     summary.missingVerification.length || raw?.receipts.missing.length || summary.byState.blocked || summary.byState.failed ||
     summary.byState.unexplained || summary.byState.pending || summary.byState.unmerged ||
     summary.unknownSettings.length || summary.requestMismatch.length || raw?.exceptions.length) process.exitCode = 1;

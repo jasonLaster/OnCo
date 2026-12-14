@@ -198,7 +198,7 @@ const papers: PaperInput[] = [
       "Food insecurity was 60.2%, more frequent in the low socioeconomic group (odds ratio 2.17).",
     ],
     whatItMeans: "Not a cancer study, but a population measure of how often Venezuelans could not obtain medicines during the years official health statistics were not being published.",
-    caveats: ["Follow-up reached 35% of the original sample, 71.8% of them women.", "Medications in general, not cancer medicines specifically."],
+    caveats: ["Follow-up reached 35% of the original sample by the abstract's count (37% in the methods), 71.8% of them women.", "The authors say the follow-up could not keep the national representativeness of the first survey.", "Medications in general, not cancer medicines specifically.", "In the paper's table of subgroup figures, the intervals printed for disrupted schooling repeat the upper bounds for transport, so those intervals are left out here."],
     institutions: ["venezuela-ministry-of-health"],
     links: [doi("10.1186/s12889-025-23125-0", "BMC Public Health 2025"), pubmed("40483436")] }),
 

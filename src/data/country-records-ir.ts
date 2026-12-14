@@ -24,7 +24,7 @@ const c = (x: C): CompanyInput => ({ kind: "company", asOf, ...x });
 type T = Omit<TrialInput, "kind" | "asOf">;
 const t = (x: T): TrialInput => ({ kind: "trial", asOf, ...x });
 type P = Omit<PaperInput, "kind" | "asOf">;
-const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
+const p = (x: P, checkedOn = asOf): PaperInput => ({ kind: "paper", asOf: checkedOn, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
 const ctgov = (nct: string) => ({ label: `ClinicalTrials.gov ${nct}`, url: `https://clinicaltrials.gov/study/${nct}` });
@@ -201,17 +201,17 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-sanctions-cancer-care-iran-haghjou-2024", name: "The impact of economic sanctions on cancer diagnosis and treatment in Iran: a qualitative study",
     journal: "International Journal for Equity in Health", year: 2024, doi: "10.1186/s12939-024-02335-9", pmid: "39616398", authors: "Haghjou L, Mounesan L, Shamsi A, et al.", paperType: "observational", participants: 53,
-    tldr: "Interviews with 53 Iranian cancer specialists describe how economic sanctions led to shortages, lower-quality imported materials, higher prices, lost staff and delays in cancer diagnosis and treatment.",
-    summary: "In-depth qualitative interviews with 53 experts, including clinical and basic science specialists chosen by purposeful sampling, analysed by content analysis in MAXQDA 2020. The 900 codes were grouped into input, process and output categories with 13 subcategories.",
+    tldr: "In interviews in Iran, 53 experts described how shortages they linked to sanctions delayed cancer tests and forced changes to treatment.",
+    summary: "In 2020 and 2021, researchers interviewed 53 experts from a range of specialties, 30 in person and 23 remotely. They chose people with relevant experience and continued until no new themes emerged. They grouped 900 codes from the interviews into 13 themes covering resources, care and outcomes.",
     findings: [
-      "Inputs: instability in financing and regulations, shortages of materials, low-quality imported materials, high material prices and loss of human resources.",
-      "Process: delayed and inadequate care, non-adherence to guidelines, limited international collaboration and reduced provider satisfaction.",
-      "Outputs: lower effectiveness, more adverse events and wider equity gaps.",
+      "Experts described problems paying suppliers, shortages, lower-quality imports, higher prices and loss of staff.",
+      "Some described biopsy machines sitting idle for lack of needles and doctors having to leave unavailable drugs out of chemotherapy. They also reported less international collaboration and lower staff satisfaction.",
+      "Experts worried that treatment was less effective and caused more harm. They described patients paying more out of pocket or missing follow-up care because of the cost.",
     ],
-    whatItMeans: "Sanctions on Iran exempt medicines and food in principle, but these clinicians report that cancer patients still meet shortages, substitutions and delays, which is the practical context for Iran's push to make cancer medicines itself.",
-    caveats: ["Qualitative expert views, not measured outcomes; no counts of patients affected.", "Experts were chosen by purposeful sampling."],
+    whatItMeans: "Even where medicines were formally exempt from sanctions, experts described problems getting the supplies needed to diagnose and treat cancer.",
+    caveats: ["The researchers chose experts for their experience. Their views may differ from those of other care teams.", "The study did not count how many patients experienced delays or harm, or measure the effect of sanctions on survival."],
     institutions: ["tehran-cancer-institute"], bottlenecks: ["b-global-access"], technologies: ["global-oncology-access"],
-    links: [doi("10.1186/s12939-024-02335-9", "Int J Equity Health 2024"), pubmed("39616398")] }),
+    links: [doi("10.1186/s12939-024-02335-9", "Int J Equity Health 2024"), pubmed("39616398")] }, "2026-12-13"),
 
   p({ id: "paper-ifda-drug-lag-alipour-medicine-2024", name: "Assessing drug lag in new drug approvals by the Iran Food and Drug Administration compared to the U.S. FDA, EMA, and PMDA: a 20-year analysis (2001-2021)",
     journal: "Medicine", year: 2024, doi: "10.1097/MD.0000000000038142", pmid: "38905367", authors: "Alipour S, Nadimi Parashkouhi S, Mojahedian M, Abbasian H", paperType: "observational",

@@ -11,7 +11,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * Federation's pages on itself and its Solidarity Fund, and the Fund's 2019 medicines list (PDF text); the Health
  * Insurance Fund of Republika Srpska's guide to the rights of people with cancer (PDF text); and the Clinical Centre
  * University of Sarajevo's oncology clinic page and its weekly cytostatics notice. DOIs were resolved through Europe
- * PMC and the figures in `findings` are taken from the indexed abstracts.
+ * PMC. The cervical cancer record also draws on the full article and its supplementary analysis.
  *
  * The country has two entities, the Federation of Bosnia and Herzegovina and Republika Srpska, plus Brčko District;
  * each runs its own public health institute and health insurance fund, and every record says which entity it covers.
@@ -26,7 +26,7 @@ const asOf = "2026-11-11";
 type I = Omit<InstitutionInput, "kind" | "asOf">;
 const i = (x: I): InstitutionInput => ({ kind: "institution", asOf, ...x });
 type P = Omit<PaperInput, "kind" | "asOf">;
-const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
+const p = (x: P, checkedOn = asOf): PaperInput => ({ kind: "paper", asOf: checkedOn, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
 
@@ -144,17 +144,19 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-vukovic-cervical-cancer-serbia-bih-medicina-2024", name: "Cervical cancer incidence and mortality by administrative unit in Serbia and Bosnia and Herzegovina, 2016 to 2020",
     journal: "Medicina (Kaunas)", year: 2024, doi: "10.3390/medicina60121987", pmid: "39768867", authors: "Vuković V, Štrbac M, Ristić M, et al.", paperType: "observational",
-    tldr: "From 2016 to 2020 the age-standardised rate of new cervical cancers was 12.48 per 100,000 women in the Federation of Bosnia and Herzegovina and 22.44 in Republika Srpska; areas where each gynaecologist covered a larger area had higher rates.",
-    summary: "Published as \"Relationship Between Population Density, Availability of Gynecological Services, and Cervical Cancer Incidence and Mortality Across Administrative Units in Serbia and Bosnia and Herzegovina During 2016-2020\". An ecological study using aggregated registry and mortality data from Serbia, the Federation of Bosnia and Herzegovina and Republika Srpska, with rates standardised to the world population.",
+    tldr: "From 2016 to 2020, the average rate of new cervical cancers per 100,000 women, adjusted for age, was 12.48 in the Federation of Bosnia and Herzegovina and 22.44 in Republika Srpska. The study could not tell whether access to screening explained the difference.",
+    summary: "The researchers compared cervical cancer rates across Serbia and Bosnia and Herzegovina, using the same world age distribution for each area. They could compare deaths across 36 areas but new diagnoses across only 26. The ten cantons of the Federation had no separate incidence figures. Brčko lacked standardised rates and was excluded from both analyses. Republika Srpska counted as one area.",
     findings: [
       "Average age-standardised incidence per 100,000 women was 19.28 in Serbia, 12.48 in the Federation of Bosnia and Herzegovina and 22.44 in Republika Srpska.",
-      "Mortality per 100,000 women was 6.67, 5.22 and 4.56 respectively.",
-      "Incidence was moderately negatively correlated with population density (rho -0.465) and positively with the area covered per gynaecologist (rho 0.534).",
+      "Average age-standardised mortality per 100,000 women was 6.67, 5.22 and 4.56 respectively.",
+      "More densely populated areas tended to have lower rates of new diagnoses. The relationship with deaths was much weaker.",
+      "The authors reported higher incidence and lower mortality at higher values of their staffing and area ratio in the regression models. The paper gives conflicting definitions of that ratio.",
+      "When the researchers gave more weight to areas with more women aged 15 or older, a higher percentage of planned gynaecology posts filled was associated with fewer new diagnoses per 100,000 women. The unweighted analysis was less conclusive.",
     ],
-    whatItMeans: "Cervical cancer rates differ between the two entities and between districts, and rates are higher where each gynaecologist covers a larger area.",
-    caveats: ["Ecological data: associations between areas, not causes for individual women.", "Only the abstract was read; how each registry's completeness was checked is not stated there."],
+    whatItMeans: "The researchers used staffing as a proxy for access. They could not compare how many women in each area actually attended screening.",
+    caveats: ["The study compared areas. It cannot establish what caused an individual woman’s cancer or death. Stage and treatment data were unavailable.", "The mortality model using incidence lists 36 areas, but incidence was missing for ten. The authors do not say how many areas contributed to that estimate.", "The results describe area per gynaecologist, but the methods describe the reverse calculation. The direction of the link with service coverage is unclear.", "The tables and methods count gynaecologists per 10,000 women aged 15 or older. The results text gives the same figures per 100,000."],
     institutions: ["zzjz-fbih", "phi-republika-srpska"], cancers: ["cervical"],
-    links: [doi("10.3390/medicina60121987", "Medicina (Kaunas) 2024"), pubmed("39768867")] }),
+    links: [doi("10.3390/medicina60121987", "Medicina (Kaunas) 2024"), pubmed("39768867")] }, "2026-12-13"),
 ];
 
 /** Records behind /countries/ba/ (wave 11). */

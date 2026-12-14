@@ -197,7 +197,7 @@ const papers: PaperInput[] = [
       "Adults without health coverage reported low screening for all three cancers in every jurisdiction.",
     ],
     whatItMeans: "Puerto Rico screens for breast cancer at least as well as the states, but colorectal screening lags, and people without insurance are screened least.",
-    caveats: ["Self-reported survey data.", "Screening ages follow the recommendations in force for 2016 to 2020."],
+    caveats: ["Self-reported survey data.", "Screening ages follow the recommendations in force for 2016 to 2020.", "US Virgin Islands figures come from 2016 only.", "The text says people who smoke were screened for bowel cancer more often than others in Puerto Rico and the US, but Table 4 shows they were screened less often.", "The appendix with estimates that are not age-standardised could not be retrieved."],
     institutions: ["puerto-rico-central-cancer-registry"], cancers: ["breast-cancer", "cervical", "colorectal"],
     links: [doi("10.1016/j.canep.2023.102371", "Cancer Epidemiol 2023"), pubmed("37105018")] }),
 ];

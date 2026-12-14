@@ -125,6 +125,10 @@ shows whether it helped. A worker writing a pool reads `scripts/reasoning/pool-k
 - `timeOrigin: "not-stated"` counts as missing in the typing score. An abstract that gives no clock cannot earn that item; do
   not add many timed abstract-only results hoping to raise it, they can lower it.
 - An `adverse-event-table` takes no `id` and no `cohort`; Zod rejects both.
+- `diagnostic-accuracy` and `correlation` take no `id` or `cohort` either. `hypothesisTest.pValue` is a number, with
+  `relation: "less-than"` for a printed bound, and a regression `model` is `{ type, covariates }`.
+- A supplement table can have columns swapped or shifted in some rows. Check that each row's counts add to the total
+  and match its percentages over the printed column sizes before quoting it (pool 341, PMID 41284371).
 - `supersedes` goes on the LATER result and names the earlier result's id. It is needed only when two papers of one trial
   report the same endpoint family; a subgroup paper reads as another data cut, a ceiling the audit cannot tell apart.
 - `interaction-untested` is not an applicability key. The lint may advise it; do not write it. A note for a gap the lint did

@@ -39,6 +39,8 @@ does not compare the first period with the rest. If the groups cannot be represe
 describe the test in the paper notes and flag it for backfill. Never borrow labels from a nearby test.
 Keep intervals with their estimates. Do not bury estimates in descriptions of the statistical model.
 Label counts by arm or subgroup. Leave the fitted sample size unknown unless the analysis supports it.
+Check eligibility criteria against baseline tables and the people included in each analysis.
+When those sources disagree, flag the conflict and keep pooled findings out of subgroup-specific claims.
 Keep a shared bound linked to the variables it covers. Never duplicate it as separate measured p-values.
 Check the observation window for each outcome, including activities that continue beyond the primary endpoint.
 Compare signed differences with arm order and rates. Check model coding against reported subgroup estimates.

@@ -17,7 +17,7 @@ const additions: Record<string, SliceAddition> = {
 };
 
 const designs = {
-  opevesostat: { slice: "metastatic-prostate", population: { ...AFTER_ARPI, priorTaxane: ["given"] }, comparatorKind: "none",
+  opevesostat: { slice: "metastatic-prostate", population: AFTER_ARPI, comparatorKind: "none",
     intervention: ["opevesostat"], regimen: "Dose escalation, with glucocorticoid and mineralocorticoid replacement" },
 } satisfies Record<string, PoolDesign>;
 
@@ -34,9 +34,9 @@ const readings: PoolReading<keyof typeof designs, keyof typeof limits>[] = [
   ["p1-partial-response", "opevesostat", "objective-response", "scan",
     "In the CYPIDES dose-finding part, tumours shrank partly in 3 of 18 men who could be assessed."],
   ["p1-psa-progression", "opevesostat", "progression-free-survival", "time",
-    "In the CYPIDES dose-finding part, the median time to PSA progression was 7 months."],
+    "In the CYPIDES dose-finding part, the median time to PSA progression or death was 7 months."],
   ["p1-imaging-pfs", "opevesostat", "radiographic-progression-free-survival", "time",
-    "In the CYPIDES dose-finding part, the median time to progression on imaging was 5 months."],
+    "In the CYPIDES dose-finding part, the median time to progression on imaging or death was 5 months."],
   ["p1-ai", "opevesostat", "adverse-event", "harm",
     "In the CYPIDES dose-finding part, adrenal insufficiency affected 17 of 47 men given opevesostat despite steroid replacement."],
   ["p1-g3-ae", "opevesostat", "adverse-event", "harm",
@@ -54,6 +54,6 @@ export const pool348 = definePool({
   rules: {
     kind: r => r.endpointType === "safety" ? "safety" : "rate",
     inference: () => "single-arm",
-    uncontrolled: { when: () => true, note: "There was no comparison group. " },
+    uncontrolled: { when: () => true, note: "There was no comparison group. The eligibility criteria required a prior taxane, but the baseline table includes men who had never received one. These results cannot isolate either group. " },
   },
 });

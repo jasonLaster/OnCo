@@ -207,11 +207,16 @@ const papers: PaperInput[] = [
     summary: "Published as \"National introduction of human papillomavirus (HPV) vaccine in Tanzania: Programmatic decision-making and implementation\". Key informant interviews in 2019 and a desk review of planning documents and administrative coverage data.",
     findings: [
       "The vaccine was introduced in April 2018 for a single age cohort of 14-year-old girls, through health facilities, outreach and schools.",
+      "Microplanning registered 734,859 girls aged 14, of whom 552,805 were in school and 182,054 were not.",
       "Over 6,000 health workers and 22,000 school staff were trained.",
-      "Administrative coverage at the end of 2019 was 78% for the first dose and 49% for the second; no adverse events following vaccination were reported to the national level.",
+      "Administrative coverage at the end of 2019 was 78% for the first dose and 49% for the second.",
     ],
-    whatItMeans: "Describes how the programme that now reaches nearly every eligible girl began, and why a second dose was the hard part, before Tanzania moved to a single dose in 2024.",
-    caveats: ["Administrative coverage depends on the accuracy of the target population estimate."],
+    whatItMeans: "Describes how Tanzania's national programme was decided and set up, and shows that fewer girls were recorded as receiving the second dose than the first.",
+    caveats: [
+      "Administrative coverage is doses given divided by an estimated number of eligible girls, so it depends on that estimate and does not follow individual girls.",
+      "The abstract says no adverse events after HPV vaccination were reported nationally. The results give 17 reports in 2019, one serious and unrelated to HPV vaccine, without saying which vaccines the others followed.",
+      "Interviews began about a year after the introduction, covered the national level only and missed some decision makers.",
+    ],
     cancers: ["cervical"], related: ["hpv-vaccine"],
     links: [doi("10.1016/j.vaccine.2021.04.025", "Vaccine 2022"), pubmed("33962839")] }),
 

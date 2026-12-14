@@ -128,15 +128,21 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-djordjevic-cervical-screening-serbia-fph-2023", name: "Cervical screening uptake in Serbia by demographic and socioeconomic group: the 2019 National Health Survey",
     journal: "Frontiers in Public Health", year: 2023, doi: "10.3389/fpubh.2023.1275354", pmid: "38249409", authors: "Djordjevic S, Boricic K, Radovanovic S, Simic Vukomanovic I, Mihaljevic O, Jovanovic V.", paperType: "observational", participants: 6747,
-    tldr: "In Serbia's 2019 National Health Survey, 67.2% of women aged 15 and over had ever had a Pap test and about a quarter (24.3%) never had; younger, unmarried and poorer women were more likely never to have been tested.",
+    tldr: "In Serbia's 2019 National Health Survey, 67.2% of women aged 15 and over had ever had a Pap test and 24.3% never had. Women who had never married, had less schooling or were poorer made up a larger share of those never tested than of all women surveyed.",
     summary: "Published as \"Demographic and socioeconomic factors associated with cervical cancer screening among women in Serbia\". A cross-sectional analysis of the 2019 National Health Survey, a representative sample of Serbia's population, looking at which demographic and socioeconomic factors go with having had cervical screening; the authors note that Serbia introduced organised cervical screening in 2012.",
     findings: [
-      "Of 6,747 women aged 15 and over, 67.2% had had a Pap test at some time in their lives, and 46.1% of those had been screened in the past three years.",
-      "24.3% of women had never had a Pap test.",
-      "Never having been tested was more likely in the youngest age group (15 to 24), in unmarried women, in women with basic education and in women of lower socioeconomic status.",
+      "Of 6,747 women aged 15 and over, 67.2% had had a Pap test at some time and 24.3% never had; the paper does not explain the remaining 8.5%.",
+      "46.1% had been screened within the past three years. The paper words this as a share of those ever tested, but it is unclear whether it is instead a share of all women surveyed.",
+      "Women with primary schooling or less were 47.8% of those never tested and 31.3% of all women surveyed. Women in the poorer group were 53.4% and 41.3%, and women who had never married were 35.9% and 17.2%.",
+      "Only 2.2% reported a test that followed a doctor's call within organised screening, against 22.5% on a doctor's advice and 21.3% on their own initiative.",
     ],
-    whatItMeans: "About a quarter of the women surveyed, who were aged 15 and over and so include women outside the screening ages, had never had a Pap test. The authors conclude that health education and a stronger screening programme are needed, with support for vulnerable groups of women.",
-    caveats: ["Self-reported in a survey; it does not distinguish tests in the organised programme from opportunistic ones.", "Several of the odds ratios in the abstract are below 1 while the text describes higher likelihood, so read the full paper before relying on a specific ratio."],
+    whatItMeans: "About a quarter of the women surveyed had never had a Pap test. The survey included women aged 15 and over, so some were outside screening ages. The authors conclude that health education and a stronger screening programme are needed.",
+    caveats: [
+      "Self-reported in a survey taken at one point in time.",
+      "The percentages by age, schooling and other factors describe who makes up each screening group. They are not the share of each group that was screened, although parts of the paper read them that way.",
+      "The two odds ratio tables do not make clear which outcome is modelled, the text reads several ratios below 1 as higher likelihood, and some p-values disagree with their intervals. No direction should be read from them.",
+      "Two percentages for self-rated health among all women, 8.3% and 27.1%, do not match their counts.",
+    ],
     institutions: ["batut-institute-of-public-health-serbia"], cancers: ["cervical"],
     links: [doi("10.3389/fpubh.2023.1275354", "Front Public Health 2023"), pubmed("38249409")] }),
 ];

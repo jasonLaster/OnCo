@@ -1,0 +1,1226 @@
+{
+ "37359996": [
+  {
+   "id": "p370-hpv1618",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "HPV 16 or 18 detection",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Unvaccinated",
+     "numerator": 50,
+     "denominator": 376
+    },
+    {
+     "group": "One dose",
+     "numerator": 4,
+     "denominator": 158
+    },
+    {
+     "group": "Two doses",
+     "numerator": 0,
+     "denominator": 99
+    },
+    {
+     "group": "Three doses",
+     "numerator": 3,
+     "denominator": 189
+    }
+   ],
+   "analysis": "primary",
+   "missingData": "One enrolled participant had an invalid result on all assays and is reported as excluded, although the dose group sizes still sum to everyone enrolled.",
+   "sourceConflict": {
+    "text": "High-risk 2vHPV vaccine genotypesc | 50 (13.3) | 4 (2.6) | 0 (0.0) | 3 (1.6)",
+    "location": "Table 1",
+    "note": "The paper prints 2.6 percent for the one-dose count and denominator, which round to a slightly lower figure. The counts are kept as printed."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Results, Prevalence of HPV 16/18 and vaccine effectiveness",
+    "text": "The crude prevalence of HPV 16/18 detection was higher in the unvaccinated group (13.3% (50/376)), compared to the one (2.6% (4/158)), two (0% (0/99)), and three (1.6% (3/189)) dose groups (Table 1)."
+   }
+  },
+  {
+   "id": "p370-hr-all",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "Any high-risk HPV genotype detection",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Unvaccinated",
+     "numerator": 148,
+     "denominator": 376
+    },
+    {
+     "group": "One dose",
+     "numerator": 59,
+     "denominator": 158
+    },
+    {
+     "group": "Two doses",
+     "numerator": 40,
+     "denominator": 99
+    },
+    {
+     "group": "Three doses",
+     "numerator": 78,
+     "denominator": 189
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 1",
+    "text": "All high-risk genotypesb | 148 (39.4) | 59 (37.8) | 40 (40.4) | 78 (41.3)",
+    "tableHeader": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   }
+  },
+  {
+   "id": "p370-hr-nonvac",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "High-risk non-vaccine HPV genotype detection (control outcome)",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Unvaccinated",
+     "numerator": 125,
+     "denominator": 376
+    },
+    {
+     "group": "One dose",
+     "numerator": 56,
+     "denominator": 158
+    },
+    {
+     "group": "Two doses",
+     "numerator": 40,
+     "denominator": 99
+    },
+    {
+     "group": "Three doses",
+     "numerator": 76,
+     "denominator": 189
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 1",
+    "text": "High-risk non-vaccine genotypesd | 125 (33.2) | 56 (35.9) | 40 (40.4) | 76 (40.2)",
+    "tableHeader": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   }
+  },
+  {
+   "id": "p370-warts",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "Genital warts on clinical examination",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Unvaccinated",
+     "numerator": 7,
+     "denominator": 376
+    },
+    {
+     "group": "One dose",
+     "numerator": 1,
+     "denominator": 158
+    },
+    {
+     "group": "Two doses",
+     "numerator": 1,
+     "denominator": 99
+    },
+    {
+     "group": "Three doses",
+     "numerator": 4,
+     "denominator": 189
+    }
+   ],
+   "sourceConflict": {
+    "text": "5\tReceived 3 doses\tLinear Array HPV assay testing\tHPV negative  (+β globin)",
+    "location": "Supplementary Table 1",
+    "note": "The supplement's genital wart genotype rows add to more three-dose participants, and to more cases overall, than Table 1 and the table's own stated total."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 1",
+    "text": "Genital warts | 7 (1.9) | 1 (0.63) | 1 (1.0) | 4 (2.1)",
+    "tableHeader": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   }
+  },
+  {
+   "id": "p370-9vhr",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "High-risk nine-valent vaccine genotype detection",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Unvaccinated",
+     "numerator": 85,
+     "denominator": 376
+    },
+    {
+     "group": "One dose",
+     "numerator": 17,
+     "denominator": 66
+    },
+    {
+     "group": "Two doses",
+     "numerator": 7,
+     "denominator": 77
+    },
+    {
+     "group": "Three doses",
+     "numerator": 23,
+     "denominator": 188
+    }
+   ],
+   "missingData": "Only participants tested before the Linear Array kit was discontinued.",
+   "sourceConflict": {
+    "text": "High-risk 9vHPV vaccine genotypese,f\t11 (1.6)\t0",
+    "location": "Supplementary Table 2",
+    "note": "The supplement's figures for the nine-valent high-risk and low-risk rows appear exchanged relative to Table 1."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 1",
+    "text": "High-risk 9vHPV vaccine genotypesef | 85 (22.6) | 17 (25.8) | 7 (9.1) | 23 (12.2)",
+    "tableHeader": " | n = 376 | n = 66 | n = 77 | n = 188"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": " | n = 376 | n = 66 | n = 77 | n = 188"
+   }
+  },
+  {
+   "id": "p370-lr611",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "Low-risk HPV 6 or 11 detection",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Unvaccinated",
+     "numerator": 9,
+     "denominator": 376
+    },
+    {
+     "group": "One dose",
+     "numerator": 0,
+     "denominator": 66
+    },
+    {
+     "group": "Two doses",
+     "numerator": 1,
+     "denominator": 77
+    },
+    {
+     "group": "Three doses",
+     "numerator": 1,
+     "denominator": 188
+    }
+   ],
+   "nAnalysed": 707,
+   "missingData": "Only participants tested with the Linear Array assay. Too few cases for a ratio.",
+   "sourceConflict": {
+    "text": "Low-risk genotypesf,g\t132 (18.7)\t0",
+    "location": "Supplementary Table 2",
+    "note": "The supplement's figure for low-risk genotypes is far larger than these counts and appears exchanged with the nine-valent high-risk row."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Results, Prevalence of 6/11 HPV",
+    "text": "For the 707 participants with full genotyping results; LR 6/11 HPV prevalence was low in all groups: 2.4% (9/376), 0% (0/66), 1.3% (1/77) and 0.53% (1/188) for the unvaccinated, one-dose, two-dose and three-dose groups, respectively (Supplementary Table S2)."
+   }
+  },
+  {
+   "id": "p370-seven",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "Detection of the seven additional genotypes",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Unvaccinated",
+     "numerator": 48,
+     "denominator": 376
+    },
+    {
+     "group": "One dose",
+     "numerator": 13,
+     "denominator": 66
+    },
+    {
+     "group": "Two doses",
+     "numerator": 7,
+     "denominator": 77
+    },
+    {
+     "group": "Three doses",
+     "numerator": 20,
+     "denominator": 188
+    }
+   ],
+   "missingData": "Only participants tested with the Linear Array assay.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 1",
+    "text": "Seven additional genotypesfh | 48 (12.8) | 13 (19.7) | 7 (9.1) | 20 (10.6)",
+    "tableHeader": " | n = 376 | n = 66 | n = 77 | n = 188"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": " | n = 376 | n = 66 | n = 77 | n = 188"
+   }
+  },
+  {
+   "id": "p370-ve1",
+   "cohort": "p370-fj-hpv",
+   "kind": "relative-effect",
+   "endpoint": "HPV 16 or 18 detection",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "risk-ratio",
+   "group": "One dose",
+   "referenceGroup": "Unvaccinated",
+   "estimate": 0.19,
+   "confidenceInterval": {
+    "lower": 0.07,
+    "upper": 0.52,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "covariates": [
+     "age",
+     "ethnicity",
+     "smoking"
+    ]
+   },
+   "endpointDefinition": "Adjusted prevalence ratio from log-binomial regression. The paper converts it to vaccine effectiveness as one minus the ratio.",
+   "analysis": "secondary",
+   "sourceConflict": {
+    "text": "HPV 16/18 detection was lower in both the one-dose group vs the unvaccinated group (aPRR = 0.19%, 95% CI; 0.07–0.52%)",
+    "location": "Results, Prevalence of HPV 16/18",
+    "note": "The text prints the ratio as a percentage. Table 2 prints a ratio."
+   },
+   "context": {
+    "location": "Table 2, section heading",
+    "text": "High-risk 16/18 HPV genotypes"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 2",
+    "text": "1 vs unvaccinated | 0.19 (0.07,0.52) | 0.19 (0.07,0.52) | 81% (48%, 93%)",
+    "tableHeader": " | Crude prevalence ratio (95% CI) | Adjusted prevalence ratio (95% CI) | Adjusted vaccine effectiveness (95% CIb)"
+   }
+  },
+  {
+   "id": "p370-ve2",
+   "cohort": "p370-fj-hpv",
+   "kind": "relative-effect",
+   "endpoint": "HPV 16 or 18 detection",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "risk-ratio",
+   "group": "Two doses",
+   "referenceGroup": "Unvaccinated",
+   "estimate": 6.2e-05,
+   "confidenceInterval": {
+    "lower": 4.6e-05,
+    "upper": 8.3e-05,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "covariates": [
+     "age",
+     "ethnicity",
+     "smoking"
+    ]
+   },
+   "endpointDefinition": "Adjusted prevalence ratio from log-binomial regression. The paper converts it to vaccine effectiveness as one minus the ratio. No participant in the two-dose group had the outcome, so the ratio and its narrow interval come from a zero cell and do not measure the size of protection reliably.",
+   "analysis": "primary",
+   "context": {
+    "location": "Table 2, section heading",
+    "text": "High-risk 16/18 HPV genotypes"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 2",
+    "text": "2 vs unvaccinatedc | 0.00018 (0.00013,0.00023) | 0.000062 (0.000046,0.000083) | 100% (100%, 100%)",
+    "tableHeader": " | Crude prevalence ratio (95% CI) | Adjusted prevalence ratio (95% CI) | Adjusted vaccine effectiveness (95% CIb)"
+   }
+  },
+  {
+   "id": "p370-ve3",
+   "cohort": "p370-fj-hpv",
+   "kind": "relative-effect",
+   "endpoint": "HPV 16 or 18 detection",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "risk-ratio",
+   "group": "Three doses",
+   "referenceGroup": "Unvaccinated",
+   "estimate": 0.11,
+   "confidenceInterval": {
+    "lower": 0.04,
+    "upper": 0.36,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "covariates": [
+     "age",
+     "ethnicity",
+     "smoking"
+    ]
+   },
+   "endpointDefinition": "Adjusted prevalence ratio from log-binomial regression. The paper converts it to vaccine effectiveness as one minus the ratio.",
+   "analysis": "secondary",
+   "context": {
+    "location": "Table 2, section heading",
+    "text": "High-risk 16/18 HPV genotypes"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 2",
+    "text": "3 vs unvaccinated | 0.12 (0.04,0.38) | 0.11 (0.04,0.36) | 89% (64%, 96%)",
+    "tableHeader": " | Crude prevalence ratio (95% CI) | Adjusted prevalence ratio (95% CI) | Adjusted vaccine effectiveness (95% CIb)"
+   }
+  },
+  {
+   "id": "p370-d2v1",
+   "cohort": "p370-fj-hpv",
+   "kind": "relative-effect",
+   "endpoint": "HPV 16 or 18 detection",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "risk-ratio",
+   "group": "Two doses",
+   "referenceGroup": "One dose",
+   "estimate": 0.0004,
+   "confidenceInterval": {
+    "lower": 0.00012,
+    "upper": 0.0013,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "covariates": [
+     "age",
+     "ethnicity",
+     "smoking"
+    ]
+   },
+   "endpointDefinition": "Adjusted prevalence ratio from log-binomial regression. The paper converts it to vaccine effectiveness as one minus the ratio. No participant in the two-dose group had the outcome, so the ratio and its narrow interval come from a zero cell and do not measure the size of protection reliably.",
+   "analysis": "secondary",
+   "context": {
+    "location": "Table 2, section heading",
+    "text": "High-risk 16/18 HPV genotypes"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 2",
+    "text": "2 vs 1 dosesc | 0.00090 (0.00034,0.0024) | 0.00040 (0.00012,0.0013) | 100% (100%, 100%)",
+    "tableHeader": " | Crude prevalence ratio (95% CI) | Adjusted prevalence ratio (95% CI) | Adjusted vaccine effectiveness (95% CIb)"
+   }
+  },
+  {
+   "id": "p370-nv1",
+   "cohort": "p370-fj-hpv",
+   "kind": "relative-effect",
+   "endpoint": "High-risk non-vaccine HPV genotype detection (control outcome)",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "risk-ratio",
+   "group": "One dose",
+   "referenceGroup": "Unvaccinated",
+   "estimate": 1.09,
+   "confidenceInterval": {
+    "lower": 0.85,
+    "upper": 1.4,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "covariates": [
+     "age",
+     "ethnicity",
+     "smoking"
+    ]
+   },
+   "context": {
+    "location": "Table 2, section heading",
+    "text": "High-risk non-vaccine genotypesd"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 2",
+    "text": "1 vs unvaccinated | 1.08 (0.84,1.39) | 1.09 (0.85,1.40) | -9% (-40%, 15%)",
+    "tableHeader": " | Crude prevalence ratio (95% CI) | Adjusted prevalence ratio (95% CI) | Adjusted vaccine effectiveness (95% CIb)"
+   }
+  },
+  {
+   "id": "p370-nv2",
+   "cohort": "p370-fj-hpv",
+   "kind": "relative-effect",
+   "endpoint": "High-risk non-vaccine HPV genotype detection (control outcome)",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "risk-ratio",
+   "group": "Two doses",
+   "referenceGroup": "Unvaccinated",
+   "estimate": 1.16,
+   "confidenceInterval": {
+    "lower": 0.88,
+    "upper": 1.52,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "covariates": [
+     "age",
+     "ethnicity",
+     "smoking"
+    ]
+   },
+   "context": {
+    "location": "Table 2, section heading",
+    "text": "High-risk non-vaccine genotypesd"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 2",
+    "text": "2 vs unvaccinated | 1.22 (0.92,1.61) | 1.16 (0.88,1.52) | -16% (-52%, 12%)",
+    "tableHeader": " | Crude prevalence ratio (95% CI) | Adjusted prevalence ratio (95% CI) | Adjusted vaccine effectiveness (95% CIb)"
+   }
+  },
+  {
+   "id": "p370-nv3",
+   "cohort": "p370-fj-hpv",
+   "kind": "relative-effect",
+   "endpoint": "High-risk non-vaccine HPV genotype detection (control outcome)",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "risk-ratio",
+   "group": "Three doses",
+   "referenceGroup": "Unvaccinated",
+   "estimate": 1.1,
+   "confidenceInterval": {
+    "lower": 0.88,
+    "upper": 1.38,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "covariates": [
+     "age",
+     "ethnicity",
+     "smoking"
+    ]
+   },
+   "context": {
+    "location": "Table 2, section heading",
+    "text": "High-risk non-vaccine genotypesd"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 2",
+    "text": "3 vs unvaccinated | 1.21 (0.97,1.52) | 1.10 (0.88,1.38) | -10% (-38%, 12%)",
+    "tableHeader": " | Crude prevalence ratio (95% CI) | Adjusted prevalence ratio (95% CI) | Adjusted vaccine effectiveness (95% CIb)"
+   }
+  },
+  {
+   "id": "p370-nv1v2",
+   "cohort": "p370-fj-hpv",
+   "kind": "relative-effect",
+   "endpoint": "High-risk non-vaccine HPV genotype detection (control outcome)",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "risk-ratio",
+   "group": "Printed contrast of one and two doses",
+   "referenceGroup": "not-stated",
+   "estimate": 1.06,
+   "confidenceInterval": {
+    "lower": 0.77,
+    "upper": 1.33,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "covariates": [
+     "age",
+     "ethnicity",
+     "smoking"
+    ]
+   },
+   "direction": "Not determinable: the printed label and the crude value disagree about which group is the reference",
+   "sourceConflict": {
+    "text": "High-risk non-vaccine genotypesd | 125 (33.2) | 56 (35.9) | 40 (40.4) | 76 (40.2)",
+    "location": "Table 1",
+    "note": "The crude ratio labelled one against two doses agrees with two doses divided by one dose in these percentages."
+   },
+   "context": {
+    "location": "Table 2, section heading",
+    "text": "High-risk non-vaccine genotypesd"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 2",
+    "text": "1 vs 2 doses | 1.12 (0.85,1.47) | 1.06 (0.77,1.33) | -6% (-33%, 23%)",
+    "tableHeader": " | Crude prevalence ratio (95% CI) | Adjusted prevalence ratio (95% CI) | Adjusted vaccine effectiveness (95% CIb)"
+   }
+  },
+  {
+   "id": "p370-w1",
+   "cohort": "p370-fj-hpv",
+   "kind": "relative-effect",
+   "endpoint": "Genital warts on clinical examination",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "risk-ratio",
+   "group": "One dose",
+   "referenceGroup": "Unvaccinated",
+   "estimate": 0.37,
+   "confidenceInterval": {
+    "lower": 0.05,
+    "upper": 2.95,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "covariates": [
+     "age",
+     "ethnicity",
+     "smoking"
+    ]
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Supplementary Table 3",
+    "text": "1 vs unvaccinated\t0.34 (0.04, 2.74)\t0.37 (0.05, 2.95)\t63% (-195%, 95%)"
+   }
+  },
+  {
+   "id": "p370-w2",
+   "cohort": "p370-fj-hpv",
+   "kind": "relative-effect",
+   "endpoint": "Genital warts on clinical examination",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "risk-ratio",
+   "group": "Two doses",
+   "referenceGroup": "Unvaccinated",
+   "estimate": 0.61,
+   "confidenceInterval": {
+    "lower": 0.08,
+    "upper": 4.95,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "covariates": [
+     "age",
+     "ethnicity",
+     "smoking"
+    ]
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Supplementary Table 3",
+    "text": "2 vs unvaccinated\t0.54 (0.07, 4.36)\t0.61 (0.08, 4.95)\t39% (-395%, 92%)"
+   }
+  },
+  {
+   "id": "p370-w3",
+   "cohort": "p370-fj-hpv",
+   "kind": "relative-effect",
+   "endpoint": "Genital warts on clinical examination",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "risk-ratio",
+   "group": "Three doses",
+   "referenceGroup": "Unvaccinated",
+   "estimate": 1.28,
+   "confidenceInterval": {
+    "lower": 0.37,
+    "upper": 4.48,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "covariates": [
+     "age",
+     "ethnicity",
+     "smoking"
+    ]
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Supplementary Table 3",
+    "text": "3 vs unvaccinated\t1.14 (0.34, 3.86)\t1.28 (0.37, 4.48)\t-28% (-348%, 63%)"
+   }
+  },
+  {
+   "id": "p370-w1v2",
+   "cohort": "p370-fj-hpv",
+   "kind": "relative-effect",
+   "endpoint": "Genital warts on clinical examination",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "risk-ratio",
+   "group": "Printed contrast of one and two doses",
+   "referenceGroup": "not-stated",
+   "estimate": 1.67,
+   "confidenceInterval": {
+    "lower": 0.1,
+    "upper": 26.66,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "other",
+    "covariates": [
+     "age",
+     "ethnicity",
+     "smoking"
+    ]
+   },
+   "direction": "Not determinable from the table",
+   "sourceConflict": {
+    "text": "1 vs 2 doses\t0.47 ( -2.31, 3.25)",
+    "location": "Supplementary Table 3",
+    "note": "The crude interval has a negative lower limit, which a prevalence ratio cannot have, and the crude and adjusted ratios point in opposite directions."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Supplementary Table 3",
+    "text": "1 vs 2 doses\t0.47 ( -2.31, 3.25)\t1.67 (0.10, 26.66)\t-67% (-2566%, 90%)"
+   }
+  },
+  {
+   "id": "p370-assay1618",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "HPV 16 or 18 detection by assay used",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Linear Array assay",
+     "numerator": 57,
+     "denominator": 707
+    },
+    {
+     "group": "Cobas assay only",
+     "numerator": 0,
+     "denominator": 115
+    }
+   ],
+   "context": {
+    "location": "Supplementary Table 2, column headings",
+    "text": "Linear array HPV assay test (n=707)\tCobas 4800 HPV assay test  (n=115)"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Supplementary Table 2",
+    "text": "High-risk 16/18 genotypesc\t57 (8.1)\t0",
+    "tableHeader": "\tLinear array HPV assay test (n=707)\tCobas 4800 HPV assay test  (n=115)"
+   }
+  },
+  {
+   "id": "p370-assaynon",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "Other high-risk genotype detection by assay used",
+   "endpointType": "surrogate",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Linear Array assay",
+     "numerator": 246,
+     "denominator": 707
+    },
+    {
+     "group": "Cobas assay only",
+     "numerator": 51,
+     "denominator": 115
+    }
+   ],
+   "context": {
+    "location": "Supplementary Table 2, column headings",
+    "text": "Linear array HPV assay test (n=707)\tCobas 4800 HPV assay test  (n=115)"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Supplementary Table 2",
+    "text": "High-risk non-16/18genotypesd\t246 (34.8)\t51 (45.1)",
+    "tableHeader": "\tLinear array HPV assay test (n=707)\tCobas 4800 HPV assay test  (n=115)"
+   }
+  },
+  {
+   "id": "p370-assayunvax",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "Unvaccinated participants by assay used",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Linear Array assay",
+     "numerator": 376,
+     "denominator": 707
+    },
+    {
+     "group": "Cobas assay only",
+     "numerator": 0,
+     "denominator": 115
+    }
+   ],
+   "context": {
+    "location": "Supplementary Table 2, column headings",
+    "text": "Linear array HPV assay test (n=707)\tCobas 4800 HPV assay test  (n=115)"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Supplementary Table 2",
+    "text": "Unvaccinated\t376 (53)\t0",
+    "tableHeader": "\tLinear array HPV assay test (n=707)\tCobas 4800 HPV assay test  (n=115)"
+   }
+  },
+  {
+   "id": "p370-assayd1",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "One-dose participants by assay used",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Linear Array assay",
+     "numerator": 66,
+     "denominator": 707
+    },
+    {
+     "group": "Cobas assay only",
+     "numerator": 92,
+     "denominator": 115
+    }
+   ],
+   "context": {
+    "location": "Supplementary Table 2, column headings",
+    "text": "Linear array HPV assay test (n=707)\tCobas 4800 HPV assay test  (n=115)"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Supplementary Table 2",
+    "text": "1-dose group\t66 (9)\t92 (80)",
+    "tableHeader": "\tLinear array HPV assay test (n=707)\tCobas 4800 HPV assay test  (n=115)"
+   }
+  },
+  {
+   "id": "p370-assayd2",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "Two-dose participants by assay used",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Linear Array assay",
+     "numerator": 77,
+     "denominator": 707
+    },
+    {
+     "group": "Cobas assay only",
+     "numerator": 22,
+     "denominator": 115
+    }
+   ],
+   "context": {
+    "location": "Supplementary Table 2, column headings",
+    "text": "Linear array HPV assay test (n=707)\tCobas 4800 HPV assay test  (n=115)"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Supplementary Table 2",
+    "text": "2-dose group\t77 (11)\t22 (19)",
+    "tableHeader": "\tLinear array HPV assay test (n=707)\tCobas 4800 HPV assay test  (n=115)"
+   }
+  },
+  {
+   "id": "p370-assayd3",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "Three-dose participants by assay used",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Single self-contained vaginal swab or examination at a first antenatal visit",
+   "groups": [
+    {
+     "group": "Linear Array assay",
+     "numerator": 188,
+     "denominator": 707
+    },
+    {
+     "group": "Cobas assay only",
+     "numerator": 1,
+     "denominator": 115
+    }
+   ],
+   "context": {
+    "location": "Supplementary Table 2, column headings",
+    "text": "Linear array HPV assay test (n=707)\tCobas 4800 HPV assay test  (n=115)"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Supplementary Table 2",
+    "text": "3-dose group\t188 (27)\t1 (1)",
+    "tableHeader": "\tLinear array HPV assay test (n=707)\tCobas 4800 HPV assay test  (n=115)"
+   }
+  },
+  {
+   "id": "p370-since-dose",
+   "cohort": "p370-fj-hpv",
+   "kind": "continuous-summary",
+   "endpoint": "Years since last vaccine dose",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "measure": "Time since last dose",
+   "measureUnit": "years",
+   "timepoint": "At enrolment",
+   "groups": [
+    {
+     "group": "One dose",
+     "summary": {
+      "statistic": "median",
+      "value": 8.8,
+      "spread": {
+       "type": "iqr",
+       "lower": 8.0,
+       "upper": 9.8
+      }
+     }
+    },
+    {
+     "group": "Two doses",
+     "summary": {
+      "statistic": "median",
+      "value": 8.3,
+      "spread": {
+       "type": "iqr",
+       "lower": 7.6,
+       "upper": 8.7
+      }
+     }
+    },
+    {
+     "group": "Three doses",
+     "summary": {
+      "statistic": "median",
+      "value": 7.9,
+      "spread": {
+       "type": "iqr",
+       "lower": 7.4,
+       "upper": 8.4
+      }
+     }
+    }
+   ],
+   "missingData": "The supplement gives this for slightly fewer people than were vaccinated.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 1",
+    "text": "Years since last 4vHPV dose, median (IQR) | NA | 8.8 (8.0,9.8) | 8.3 (7.6,8.7) | 7.9 (7.4,8.4)",
+    "tableHeader": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   }
+  },
+  {
+   "id": "p370-eligible-enrolled",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "Eligible women enrolled",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "single-group",
+   "assessment": "Recruitment at antenatal clinics",
+   "groups": [
+    {
+     "group": "All eligible",
+     "numerator": 822,
+     "denominator": 835
+    }
+   ],
+   "sourceConflict": {
+    "text": "Characteristics of study participants according to their respective dose (unvaccinated, one, two or three) of quadrivalent human papillomavirus (4vHPV) vaccine received (n = 822).",
+    "location": "Table 1 title",
+    "note": "The text says one participant was excluded from analysis, but Table 1 analyses everyone enrolled."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Results, Participant recruitment",
+    "text": "From 5674 pregnant women screened for eligibility, 835 women were eligible. Of 822 participants enrolled in the study (Fig. 1) only one (0.1%) had an invalid laboratory result for all three assays, and therefore excluded from the analysis."
+   }
+  },
+  {
+   "id": "p370-itaukei",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "iTaukei ethnicity",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Interview at enrolment",
+   "groups": [
+    {
+     "group": "Unvaccinated",
+     "numerator": 293,
+     "denominator": 376
+    },
+    {
+     "group": "One dose",
+     "numerator": 117,
+     "denominator": 158
+    },
+    {
+     "group": "Two doses",
+     "numerator": 76,
+     "denominator": 99
+    },
+    {
+     "group": "Three doses",
+     "numerator": 152,
+     "denominator": 189
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 1",
+    "text": "iTaukei | 293 (78) | 117 (74) | 76 (77) | 152 (80)",
+    "tableHeader": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   }
+  },
+  {
+   "id": "p370-one-boyfriend",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "One lifetime boyfriend",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Interview at enrolment",
+   "groups": [
+    {
+     "group": "Unvaccinated",
+     "numerator": 262,
+     "denominator": 376
+    },
+    {
+     "group": "One dose",
+     "numerator": 128,
+     "denominator": 158
+    },
+    {
+     "group": "Two doses",
+     "numerator": 79,
+     "denominator": 99
+    },
+    {
+     "group": "Three doses",
+     "numerator": 143,
+     "denominator": 189
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 1",
+    "text": "1 | 262 (70) | 128 (81) | 79 (80) | 143 (76)",
+    "tableHeader": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   }
+  },
+  {
+   "id": "p370-smoked",
+   "cohort": "p370-fj-hpv",
+   "kind": "observed-proportion",
+   "endpoint": "Ever smoked cigarettes",
+   "endpointType": "clinical",
+   "population": "Young pregnant Fijian women attending public antenatal clinics who had been eligible for the school quadrivalent HPV vaccine campaign, retrospective cohort, dose groups not randomised",
+   "analysisUnit": "patients",
+   "groupBasis": "received-treatment",
+   "assessment": "Interview at enrolment",
+   "groups": [
+    {
+     "group": "Unvaccinated",
+     "numerator": 116,
+     "denominator": 376
+    },
+    {
+     "group": "One dose",
+     "numerator": 39,
+     "denominator": 158
+    },
+    {
+     "group": "Two doses",
+     "numerator": 20,
+     "denominator": 99
+    },
+    {
+     "group": "Three doses",
+     "numerator": 56,
+     "denominator": 189
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10285272/",
+    "location": "Table 1",
+    "text": "Ever smoked cigarettes, n (%) | 116 (31) | 39 (25) | 20 (20) | 56 (30)",
+    "tableHeader": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Unvaccinated (n = 376) | 1 dose (n = 158) | 2 doses (n = 99) | 3 doses (n = 189)"
+   }
+  }
+ ]
+}

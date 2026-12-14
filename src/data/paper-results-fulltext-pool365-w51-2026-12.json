@@ -3031,6 +3031,182 @@
      }
     }
    ]
+  },
+  {
+   "id": "p365-kz-colon-onset-covid-early-by-sex",
+   "kind": "continuous-summary",
+   "endpoint": "Change in colon cancer detection during COVID-19 restrictions, early onset by sex",
+   "endpointType": "clinical",
+   "population": "Kazakhstan, colon cancer, oncology service reports, 2017 to 2022, ages 20 to 49 at diagnosis",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p365-kz-colon",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11822355/",
+    "location": "Discussion, changes by age and sex",
+    "text": "During the COVID-19 restrictions, for colon cancer, the detection rate of EOC increased by 14.4% (for men, it increased by 38.0%, and for women, it decreased by 3.1%) and that of LOC decreased by 5.8% (for men, it decreased by 4.5%, and for women, it decreased by 6.9%)"
+   },
+   "measure": "Change in detection during restrictions",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Men",
+     "summary": {
+      "statistic": "observed",
+      "value": 38,
+      "direction": "increase"
+     }
+    },
+    {
+     "group": "Women",
+     "summary": {
+      "statistic": "observed",
+      "value": 3.1,
+      "direction": "decrease"
+     }
+    }
+   ],
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Ages 20 to 49 at diagnosis"
+   },
+   "context": {
+    "text": "population comprised patients aged 20 to 49 years [early-onset cancer (EOC)] and 50 years and older [late-onset cancer (LOC)]",
+    "location": "Methods, age groups"
+   },
+   "missingData": "No sex-specific counts accompany these changes. The authors report no interaction test."
+  },
+  {
+   "id": "p365-kz-colon-onset-covid-late-by-sex",
+   "kind": "continuous-summary",
+   "endpoint": "Change in colon cancer detection during COVID-19 restrictions, late onset by sex",
+   "endpointType": "clinical",
+   "population": "Kazakhstan, colon cancer, oncology service reports, 2017 to 2022, age 50 or older at diagnosis",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p365-kz-colon",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11822355/",
+    "location": "Discussion, changes by age and sex",
+    "text": "During the COVID-19 restrictions, for colon cancer, the detection rate of EOC increased by 14.4% (for men, it increased by 38.0%, and for women, it decreased by 3.1%) and that of LOC decreased by 5.8% (for men, it decreased by 4.5%, and for women, it decreased by 6.9%)"
+   },
+   "measure": "Change in detection during restrictions",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Men",
+     "summary": {
+      "statistic": "observed",
+      "value": 4.5,
+      "direction": "decrease"
+     }
+    },
+    {
+     "group": "Women",
+     "summary": {
+      "statistic": "observed",
+      "value": 6.9,
+      "direction": "decrease"
+     }
+    }
+   ],
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Age 50 or older at diagnosis"
+   },
+   "context": {
+    "text": "population comprised patients aged 20 to 49 years [early-onset cancer (EOC)] and 50 years and older [late-onset cancer (LOC)]",
+    "location": "Methods, age groups"
+   },
+   "missingData": "No sex-specific counts accompany these changes. The authors report no interaction test."
+  },
+  {
+   "id": "p365-kz-rectum-onset-covid-early-by-sex",
+   "kind": "continuous-summary",
+   "endpoint": "Change in rectal cancer detection during COVID-19 restrictions, early onset by sex",
+   "endpointType": "clinical",
+   "population": "Kazakhstan, rectal cancer, oncology service reports, 2017 to 2022, ages 20 to 49 at diagnosis",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p365-kz-rectum",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11822355/",
+    "location": "Discussion, changes by age and sex",
+    "text": "for rectal cancer, the detection rate of EOC increased by 18.6% (for men, it increased by 8.0%, and for women, it increased by 31.1%) and that of LOC decreased by 12.0% (for men, it decreased by 14.7%, and for women, it decreased by 8.9%)"
+   },
+   "measure": "Change in detection during restrictions",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Men",
+     "summary": {
+      "statistic": "observed",
+      "value": 8,
+      "direction": "increase"
+     }
+    },
+    {
+     "group": "Women",
+     "summary": {
+      "statistic": "observed",
+      "value": 31.1,
+      "direction": "increase"
+     }
+    }
+   ],
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Ages 20 to 49 at diagnosis"
+   },
+   "context": {
+    "text": "population comprised patients aged 20 to 49 years [early-onset cancer (EOC)] and 50 years and older [late-onset cancer (LOC)]",
+    "location": "Methods, age groups"
+   },
+   "missingData": "No sex-specific counts accompany these changes. The authors report no interaction test."
+  },
+  {
+   "id": "p365-kz-rectum-onset-covid-late-by-sex",
+   "kind": "continuous-summary",
+   "endpoint": "Change in rectal cancer detection during COVID-19 restrictions, late onset by sex",
+   "endpointType": "clinical",
+   "population": "Kazakhstan, rectal cancer, oncology service reports, 2017 to 2022, age 50 or older at diagnosis",
+   "groupBasis": "measured-characteristic",
+   "cohort": "p365-kz-rectum",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11822355/",
+    "location": "Discussion, changes by age and sex",
+    "text": "for rectal cancer, the detection rate of EOC increased by 18.6% (for men, it increased by 8.0%, and for women, it increased by 31.1%) and that of LOC decreased by 12.0% (for men, it decreased by 14.7%, and for women, it decreased by 8.9%)"
+   },
+   "measure": "Change in detection during restrictions",
+   "measureUnit": "percent",
+   "groups": [
+    {
+     "group": "Men",
+     "summary": {
+      "statistic": "observed",
+      "value": 14.7,
+      "direction": "decrease"
+     }
+    },
+    {
+     "group": "Women",
+     "summary": {
+      "statistic": "observed",
+      "value": 8.9,
+      "direction": "decrease"
+     }
+    }
+   ],
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "Age 50 or older at diagnosis"
+   },
+   "context": {
+    "text": "population comprised patients aged 20 to 49 years [early-onset cancer (EOC)] and 50 years and older [late-onset cancer (LOC)]",
+    "location": "Methods, age groups"
+   },
+   "missingData": "No sex-specific counts accompany these changes. The authors report no interaction test."
   }
  ]
 }

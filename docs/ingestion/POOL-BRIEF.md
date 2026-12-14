@@ -43,6 +43,9 @@ When an important table is an image in XML, check the same article's PDF with `p
 Verify column headings, footnotes and row alignment. Give the PDF page and table number for any
 manually checked findings. Identify those numbers separately from automatically matched quotes.
 For example, Table 4 on PDF page 8 of PMID 36862976 separates new cases from chemotherapy sessions.
+Check the Discussion for additional breakdowns of the paper's own results. In PMID 39950102 the
+Results give changes by age, while the Discussion splits each age group by sex. Preserve the joint
+groups and directions when printed. A difference in direction alone cannot establish an interaction.
 For an omnibus test, name only the groups the paper says it tested. A test across all time periods
 does not compare the first period with the rest. If the groups cannot be represented faithfully,
 describe the test in the paper notes and flag it for backfill. Never borrow labels from a nearby test.

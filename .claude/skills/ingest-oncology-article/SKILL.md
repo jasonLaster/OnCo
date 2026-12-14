@@ -215,6 +215,13 @@ otherwise; read `~/.onco-modal/traces/<run>/jobs/<job>.log`.
   doubt on the claim (`src/lib/reasoning/argument.ts`), and `gates.test.ts` refuses a claim that rests only on
   superseded cuts.
 
+## Traps from registry and rate pools
+
+- `incidence-rate` needs its actual `perPersonYears` denominator (for example 100,000) in `source.text` or `context.text`. A table
+  row rarely carries it, so quote the rate footnote or the Methods sentence as `context` (pools 326, 359, 365).
+- A record written from an abstract can carry the abstract's mistake. On backfill, compare its findings with the Results
+  and the counts: in pool 365 (PMID 39950102) the abstract reversed the direction of one change.
+
 ## Pre-commit checklist
 
 - [ ] No orphan paper: every new paper record has an inbound link (the trial's or cancer's `keyPapers`, or a result

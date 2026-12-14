@@ -126,3 +126,4 @@ import { pool295 } from "./ingestion-backfill-pool295-togo-merkel-2026-12"; inge
 import { pool296 } from "./ingestion-backfill-pool296-crc-nairobi-2026-12"; ingestionPools.push(pool296);
 import { pool297 } from "./ingestion-backfill-pool297-apt-botswana-2026-12"; ingestionPools.push(pool297);
 import { pool298 } from "./ingestion-backfill-pool298-action-california-2026-12"; ingestionPools.push(pool298);
+import { pool299 } from "./ingestion-backfill-pool299-dipg-pmbcl-2026-12"; ingestionPools.push(pool299);

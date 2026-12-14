@@ -301,8 +301,9 @@ export const dipgTrialPapersA: PaperInput[] = [
     ],
     whatItMeans: "A drug intended to sensitise the tumour to radiation did not improve survival compared with historical controls in children with pontine glioma, so it did not become part of treatment.",
     caveats: [
-      "Single arm, compared with historical controls whose figures the abstract does not give.",
-      "The abstract reports no biopsy results or tumour biology.",
+      "Single arm, compared with an earlier trial. The planned test was on one-year event-free survival: 18 per cent against a historical 21.9 per cent (one-sided p=0.76).",
+      "The full text prints one-year overall survival of 53 per cent beside 32 per cent in the earlier CCG-9941 trial, and reports no test of that difference.",
+      "Biopsy was not required, so tumour type and biology were not confirmed.",
     ],
     links: [doi("10.1016/j.ijrobp.2012.09.004", "International Journal of Radiation Oncology, Biology, Physics 2013"), pubmed("23092726"), epmc("23092726")],
     cancers: [CX.dipg], terms: ["radiotherapy"],

@@ -1,0 +1,1942 @@
+{
+ "23092726": [
+  {
+   "id": "p299-mgd-efs-1y",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time from study enrolment to the first progression, relapse, second malignant neoplasm or death from any cause; Kaplan-Meier with Greenwood standard errors; reported as 18 with standard error 5",
+   "analysis": "primary",
+   "timeOrigin": "registration",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "percent": 18
+    }
+   ],
+   "missingData": "The report states there was no censoring before year 1.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "The Kaplan Meier estimate of one-year EFS was 18 ± 5% and the one-year OS was 53 ± 6.5% (Figure 1)."
+   },
+   "context": {
+    "location": "Patients and Methods, Statistical Analysis",
+    "text": "Event-free survival (EFS) was defined as the time from study enrollment to the first occurrence of disease progression, disease relapse, a second malignant neoplasm (SMN), or death from any cause."
+   }
+  },
+  {
+   "id": "p299-mgd-efs-1y-count",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Alive and event-free at one year",
+   "endpointType": "clinical",
+   "analysis": "primary",
+   "assessment": "At one year from enrolment",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 11,
+     "denominator": 60
+    }
+   ],
+   "timeOrigin": "registration",
+   "missingData": "No censoring before year 1.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "The estimated proportion of patients who were event-free at 1-year on ACNS0222 was 0.183 (11/60)."
+   }
+  },
+  {
+   "id": "p299-mgd-efs-1y-test",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival against the historical CCG-9941 rate",
+   "endpointType": "clinical",
+   "analysis": "primary",
+   "timeOrigin": "registration",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "percent": 18
+    }
+   ],
+   "endpointDefinition": "One-sided one-sample test of proportions against a fixed baseline of 21.9 percent from an exponential model of CCG-9941, tested at a 10 percent level",
+   "hypothesisTest": {
+    "pValue": 0.76,
+    "relation": "equal",
+    "sidedness": "one-sided",
+    "testType": "superiority"
+   },
+   "comparisonContext": {
+    "comparatorKind": "historical"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "The one-sided p-value of the test of comparison based on a one-sided, one-sample test of proportions was 0.76. We failed to reject the null hypothesis that the one-year EFS rate on the current treatment is the same or lower than the historical baseline of 21.9% at the 0.1 significance level."
+   },
+   "context": {
+    "location": "Results, Survival",
+    "text": "The Kaplan Meier estimate of one-year EFS was 18 ± 5% and the one-year OS was 53 ± 6.5% (Figure 1)."
+   }
+  },
+  {
+   "id": "p299-mgd-os-1y",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Time to death from any cause; reported as 53 with standard error 6.5",
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "percent": 53
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "The Kaplan Meier estimate of one-year EFS was 18 ± 5% and the one-year OS was 53 ± 6.5% (Figure 1)."
+   },
+   "sourceConflict": {
+    "text": "A later sentence in the same section gives the standard error as 7 rather than 6.5.",
+    "location": "Results, Survival",
+    "note": "Both print one-year overall survival of 53 percent."
+   }
+  },
+  {
+   "id": "p299-mgd-os-historical",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival compared with the earlier CCG-9941 trial",
+   "endpointType": "clinical",
+   "population": "ACNS0222 and, separately, the earlier CCG-9941 trial of chemotherapy and twice-daily radiotherapy",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "endpointDefinition": "Standard errors printed: 7 for ACNS0222 and 6 for CCG-9941. No statistical test is reported for overall survival.",
+   "comparisonContext": {
+    "comparatorKind": "historical"
+   },
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "percent": 53
+    },
+    {
+     "group": "CCG-9941 historical",
+     "percent": 32
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "The one-year OS for ACNS0222 was 53 ± 7% compared to 32 ± 6% for CCG-9941, and is demonstrated in Figure 3."
+   },
+   "cohort": "p299-dipg-ccg-comparison"
+  },
+  {
+   "id": "p299-mgd-progressed",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Progression or relapse",
+   "endpointType": "clinical",
+   "assessment": "Over the whole follow-up, data set of December 31, 2010",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 55,
+     "denominator": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "Of the 60 patients, 55 patients progressed/relapsed with a median time to relapse of 7.2 months (range of 1.9 to 21.7 months)."
+   }
+  },
+  {
+   "id": "p299-mgd-time-to-relapse",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222; the 55 who progressed or relapsed",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "continuous-summary",
+   "endpoint": "Time to relapse among children who progressed",
+   "endpointType": "clinical",
+   "measure": "Time to progression or relapse",
+   "measureUnit": "months",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "n": 55,
+     "summary": {
+      "statistic": "median",
+      "value": 7.2,
+      "spread": {
+       "type": "range",
+       "lower": 1.9,
+       "upper": 21.7
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "Of the 60 patients, 55 patients progressed/relapsed with a median time to relapse of 7.2 months (range of 1.9 to 21.7 months)."
+   }
+  },
+  {
+   "id": "p299-mgd-deaths",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Death",
+   "endpointType": "clinical",
+   "assessment": "Over the whole follow-up, data set of December 31, 2010",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 53,
+     "denominator": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "There were 53 deaths, including 50 patients who progressed and 3 patients died due to disease without documented radiological progression. The median time to death was 11.4 months (range of 3.7 to 28 months); 28 of the deaths occurred within the first year."
+   },
+   "context": {
+    "location": "Results, Survival",
+    "text": "Of the 60 patients, 55 patients progressed/relapsed"
+   }
+  },
+  {
+   "id": "p299-mgd-time-to-death",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222; the 53 who died",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "continuous-summary",
+   "endpoint": "Time to death among children who died",
+   "endpointType": "clinical",
+   "measure": "Time to death",
+   "measureUnit": "months",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "n": 53,
+     "summary": {
+      "statistic": "median",
+      "value": 11.4,
+      "spread": {
+       "type": "range",
+       "lower": 3.7,
+       "upper": 28
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "There were 53 deaths, including 50 patients who progressed and 3 patients died due to disease without documented radiological progression. The median time to death was 11.4 months (range of 3.7 to 28 months); 28 of the deaths occurred within the first year."
+   }
+  },
+  {
+   "id": "p299-mgd-alive-progression-free",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Alive without progression at last contact",
+   "endpointType": "clinical",
+   "assessment": "At last contact; the two had been on study for 18.1 and 21.7 months",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 2,
+     "denominator": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "Only two of the 60 patients were alive at last contact with no progression. The time on study for these two patients was 18.1 and 21.7 months."
+   }
+  },
+  {
+   "id": "p299-mgd-week12",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "categorical-distribution",
+   "endpoint": "Response at week 12 as judged by each institution",
+   "endpointType": "surrogate",
+   "timeOrigin": "not-stated",
+   "categories": [
+    "Partial response",
+    "Stable disease",
+    "Progressive disease",
+    "Not evaluated",
+    "Off protocol for toxicity",
+    "Withdrawn by parent or physician"
+   ],
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "denominator": 60,
+     "counts": [
+      {
+       "category": "Partial response",
+       "n": 18
+      },
+      {
+       "category": "Stable disease",
+       "n": 24
+      },
+      {
+       "category": "Progressive disease",
+       "n": 3
+      },
+      {
+       "category": "Not evaluated",
+       "n": 7
+      },
+      {
+       "category": "Off protocol for toxicity",
+       "n": 5
+      },
+      {
+       "category": "Withdrawn by parent or physician",
+       "n": 3
+      }
+     ]
+    }
+   ],
+   "missingData": "Response was not a study objective and was not reviewed centrally; 15 children were not evaluated, stopped for toxicity or were withdrawn.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Table 1",
+    "text": "Partial Response | 18 | 17 | 16"
+   },
+   "context": {
+    "location": "Table 1, other rows",
+    "text": "Stable Disease | 24 | 21 | 21; Progressive Disease | 3 | 3 | 3; Not Evaluated | 7 | 6 | 6; Off Protocol Due to Toxicity | 5 | 5 | 4; Withdrawal by Parent/Physician | 3 | 3 | 3; Total | 60 | 55 | 53"
+   }
+  },
+  {
+   "id": "p299-mgd-pr-progressed",
+   "population": "ACNS0222 children with partial response at week 12",
+   "cohort": "p299-dipg-pr",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Later progression after a partial response at week 12",
+   "endpointType": "clinical",
+   "assessment": "After week 12, to the data set of December 31, 2010",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 17,
+     "denominator": 18
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Response Assessment",
+    "text": "Seventeen of the 18 patients with partial response subsequently progressed and 16 died; 21 of the 24 patients with stable disease later progressed and 21 died."
+   }
+  },
+  {
+   "id": "p299-mgd-pr-died",
+   "population": "ACNS0222 children with partial response at week 12",
+   "cohort": "p299-dipg-pr",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Later death after a partial response at week 12",
+   "endpointType": "clinical",
+   "assessment": "After week 12, to the data set of December 31, 2010",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 16,
+     "denominator": 18
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Response Assessment",
+    "text": "Seventeen of the 18 patients with partial response subsequently progressed and 16 died; 21 of the 24 patients with stable disease later progressed and 21 died."
+   }
+  },
+  {
+   "id": "p299-mgd-sd-progressed",
+   "population": "ACNS0222 children with stable disease at week 12",
+   "cohort": "p299-dipg-sd",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Later progression after stable disease at week 12",
+   "endpointType": "clinical",
+   "assessment": "After week 12, to the data set of December 31, 2010",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 21,
+     "denominator": 24
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Response Assessment",
+    "text": "Seventeen of the 18 patients with partial response subsequently progressed and 16 died; 21 of the 24 patients with stable disease later progressed and 21 died."
+   }
+  },
+  {
+   "id": "p299-mgd-sd-died",
+   "population": "ACNS0222 children with stable disease at week 12",
+   "cohort": "p299-dipg-sd",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Later death after stable disease at week 12",
+   "endpointType": "clinical",
+   "assessment": "After week 12, to the data set of December 31, 2010",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 21,
+     "denominator": 24
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Response Assessment",
+    "text": "Seventeen of the 18 patients with partial response subsequently progressed and 16 died; 21 of the 24 patients with stable disease later progressed and 21 died."
+   }
+  },
+  {
+   "kind": "adverse-event-table",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222",
+   "analysisSet": "safety",
+   "groupBasis": "single-group",
+   "gradingSystem": "CTCAE version 3.0",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "denominator": 60
+    }
+   ],
+   "events": [
+    {
+     "term": "Lymphopenia",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Motexafin gadolinium and radiotherapy",
+       "percent": 16.7
+      }
+     ]
+    },
+    {
+     "term": "Elevated liver transaminases",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Motexafin gadolinium and radiotherapy",
+       "percent": 11.7
+      }
+     ]
+    },
+    {
+     "term": "Hypertension",
+     "adverseEventGrade": {
+      "minimum": 3,
+      "maximum": 4
+     },
+     "counts": [
+      {
+       "group": "Motexafin gadolinium and radiotherapy",
+       "percent": 8.3
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Toxicity",
+    "text": "The most common grade 3–4 toxicity was lymphopenia (16.7%), which is likely at least partially related to concomitant steroid treatment. The second and third most common grade 3–4 toxicities were transient elevation of liver transaminases (11.7%) and hypertension (8.3%), both known side effects of MGd."
+   },
+   "context": {
+    "location": "Results, Toxicity",
+    "text": "The reporting period form for radiation therapy with concurrent MGd was submitted for all 60 eligible patients who received treatment."
+   }
+  },
+  {
+   "id": "p299-mgd-off-for-toxicity",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "endpoint": "Stopped protocol therapy because of toxicity",
+   "endpointType": "safety",
+   "assessment": "During protocol therapy",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 5,
+     "denominator": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Table 1",
+    "text": "Off Protocol Due to Toxicity | 5 | 5 | 4"
+   },
+   "context": {
+    "location": "Table 1, total",
+    "text": "Total | 60 | 55 | 53"
+   }
+  },
+  {
+   "id": "p299-mgd-enrolled-male",
+   "population": "All children enrolled on ACNS0222, including four not analysed",
+   "cohort": "p299-dipg-enrolled",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Male sex among enrolled children",
+   "endpointType": "clinical",
+   "assessment": "At enrolment, June 2007 to November 2008",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 30,
+     "denominator": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results",
+    "text": "Of the 64 enrolled patients, 30 (47%) were male and 42 (66%) were Caucasian."
+   }
+  },
+  {
+   "id": "p299-mgd-enrolled-caucasian",
+   "population": "All children enrolled on ACNS0222, including four not analysed",
+   "cohort": "p299-dipg-enrolled",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Caucasian among enrolled children",
+   "endpointType": "clinical",
+   "assessment": "At enrolment, June 2007 to November 2008",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 42,
+     "denominator": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results",
+    "text": "Of the 64 enrolled patients, 30 (47%) were male and 42 (66%) were Caucasian."
+   }
+  },
+  {
+   "id": "p299-mgd-progressed-1y",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Progression within one year",
+   "endpointType": "clinical",
+   "timeOrigin": "registration",
+   "assessment": "Within one year",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 46,
+     "denominator": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "For ACNS0222, 46 patients progressed and 3 patients died without documented progression within 1 year. There was no censoring before year 1. The estimated proportion of patients who were event-free at 1-year on ACNS0222 was 0.183 (11/60)."
+   }
+  },
+  {
+   "id": "p299-mgd-died-unprogressed-1y",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Death without documented progression within one year",
+   "endpointType": "clinical",
+   "timeOrigin": "registration",
+   "assessment": "Within one year",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 3,
+     "denominator": 60
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "For ACNS0222, 46 patients progressed and 3 patients died without documented progression within 1 year. There was no censoring before year 1. The estimated proportion of patients who were event-free at 1-year on ACNS0222 was 0.183 (11/60)."
+   }
+  },
+  {
+   "id": "p299-mgd-deaths-year-one",
+   "population": "Eligible children with newly diagnosed diffuse intrinsic pontine glioma who received motexafin gadolinium with radiotherapy on ACNS0222; denominator is the 53 deaths",
+   "cohort": "p299-dipg-eligible",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "endpoint": "Share of deaths that fell within the first year",
+   "endpointType": "clinical",
+   "assessment": "Within the first year",
+   "groups": [
+    {
+     "group": "Motexafin gadolinium and radiotherapy",
+     "numerator": 28,
+     "denominator": 53
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529324/",
+    "location": "Results, Survival",
+    "text": "There were 53 deaths, including 50 patients who progressed and 3 patients died due to disease without documented radiological progression. The median time to death was 11.4 months (range of 3.7 to 28 months); 28 of the deaths occurred within the first year."
+   }
+  }
+ ],
+ "23574119": [
+  {
+   "id": "p299-pm-nci-efs",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy",
+   "cohort": "p299-pm-nci",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From enrolment to progression, radiotherapy, discovery of a second mass or last follow-up. The methods sentence does not list death.",
+   "timeOrigin": "registration",
+   "landmark": "time-not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 63,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "percent": 93,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 81,
+      "upper": 98
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Baseline characteristics and clinical outcomes",
+    "text": "At a median follow-up of 63 months (range, 3 to 156), the event-free survival rate in the prospective NCI study was 93% (95% confidence interval [CI], 81 to 98), and the overall survival rate was 97% (95% CI, 81 to 99) (Fig. 1A and 1B)."
+   },
+   "analysis": "primary",
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "The duration of event-free survival was calculated from the date of enrollment until the date of progression, radiotherapy, discovery of a second mass, or time of last follow-up."
+   }
+  },
+  {
+   "id": "p299-pm-nci-os",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy",
+   "cohort": "p299-pm-nci",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "From enrolment to death or last follow-up",
+   "timeOrigin": "registration",
+   "landmark": "time-not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 63,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "percent": 97,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 81,
+      "upper": 99
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Baseline characteristics and clinical outcomes",
+    "text": "At a median follow-up of 63 months (range, 3 to 156), the event-free survival rate in the prospective NCI study was 93% (95% confidence interval [CI], 81 to 98), and the overall survival rate was 97% (95% CI, 81 to 99) (Fig. 1A and 1B)."
+   }
+  },
+  {
+   "id": "p299-pm-stanford-efs",
+   "population": "Previously untreated patients with primary mediastinal B-cell lymphoma given DA-EPOCH-R at Stanford from 2007 through 2012, found by chart review",
+   "cohort": "p299-pm-stanford",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Alive and event-free at follow-up, as reported for the retrospective cohort",
+   "timeOrigin": "not-stated",
+   "landmark": "time-not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 37,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "percent": 100,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 79,
+      "upper": 100
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Baseline characteristics and clinical outcomes",
+    "text": "In the retrospective Stanford cohort, over a median follow-up of 37 months (range, 5 to 53), 100% of patients (95% CI, 79 to 100) were alive and event-free (Fig. 1C and 1D)."
+   }
+  },
+  {
+   "id": "p299-pm-stanford-os",
+   "population": "Previously untreated patients with primary mediastinal B-cell lymphoma given DA-EPOCH-R at Stanford from 2007 through 2012, found by chart review",
+   "cohort": "p299-pm-stanford",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Alive at follow-up",
+   "timeOrigin": "not-stated",
+   "landmark": "time-not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 37,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "percent": 100,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 79,
+      "upper": 100
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Baseline characteristics and clinical outcomes",
+    "text": "In the retrospective Stanford cohort, over a median follow-up of 37 months (range, 5 to 53), 100% of patients (95% CI, 79 to 100) were alive and event-free (Fig. 1C and 1D)."
+   }
+  },
+  {
+   "id": "p299-pm-epoch-efs",
+   "population": "Patients with primary mediastinal B-cell lymphoma in an earlier NCI phase 2 study of DA-EPOCH without rituximab or radiotherapy",
+   "cohort": "p299-pm-epoch",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "As reported for the earlier DA-EPOCH cohort",
+   "timeOrigin": "not-stated",
+   "landmark": "time-not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 16,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "DA-EPOCH",
+     "percent": 67,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 44,
+      "upper": 84
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Baseline characteristics and clinical outcomes",
+    "text": "Over a median follow-up of 16 years, the event-free and overall survival rates were 67% (95% CI, 44 to 84) and 78% (95% CI, 55 to 91), respectively."
+   },
+   "context": {
+    "location": "Methods, Other comparative data",
+    "text": "we reviewed the pathological data for all patients from our phase 2 study of DA-EPOCH in patients with diffuse large-B-cell lymphoma, which also did not permit radiotherapy, and identified 18 patients with primary mediastinal B-cell lymphoma."
+   }
+  },
+  {
+   "id": "p299-pm-epoch-os",
+   "population": "Patients with primary mediastinal B-cell lymphoma in an earlier NCI phase 2 study of DA-EPOCH without rituximab or radiotherapy",
+   "cohort": "p299-pm-epoch",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "As reported for the earlier DA-EPOCH cohort",
+   "timeOrigin": "not-stated",
+   "landmark": "time-not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 16,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "DA-EPOCH",
+     "percent": 78,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 55,
+      "upper": 91
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Baseline characteristics and clinical outcomes",
+    "text": "Over a median follow-up of 16 years, the event-free and overall survival rates were 67% (95% CI, 44 to 84) and 78% (95% CI, 55 to 91), respectively."
+   },
+   "context": {
+    "location": "Methods, Other comparative data",
+    "text": "we reviewed the pathological data for all patients from our phase 2 study of DA-EPOCH in patients with diffuse large-B-cell lymphoma, which also did not permit radiotherapy, and identified 18 patients with primary mediastinal B-cell lymphoma."
+   }
+  },
+  {
+   "id": "p299-pm-rituximab-efs",
+   "kind": "comparison-test",
+   "endpoint": "Event-free survival with and without rituximab, across two studies",
+   "endpointType": "clinical",
+   "population": "Primary mediastinal B-cell lymphoma in two successive single-group NCI studies",
+   "groupBasis": "received-treatment",
+   "groups": [
+    "DA-EPOCH-R",
+    "DA-EPOCH"
+   ],
+   "referenceGroup": "DA-EPOCH",
+   "direction": "Higher with rituximab",
+   "comparisonContext": {
+    "comparatorKind": "historical"
+   },
+   "hypothesisTest": {
+    "pValue": 0.007,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Baseline characteristics and clinical outcomes",
+    "text": "The event-free and overall survival rates were greater with the addition of rituximab in the NCI prospective cohort than in the cohort of 18 patients who received DA-EPOCH alone (P = 0.007 and P = 0.01, respectively)."
+   },
+   "cohort": "p299-pm-rituximab-comparison"
+  },
+  {
+   "id": "p299-pm-rituximab-os",
+   "kind": "comparison-test",
+   "endpoint": "Overall survival with and without rituximab, across two studies",
+   "endpointType": "clinical",
+   "population": "Primary mediastinal B-cell lymphoma in two successive single-group NCI studies",
+   "groupBasis": "received-treatment",
+   "groups": [
+    "DA-EPOCH-R",
+    "DA-EPOCH"
+   ],
+   "referenceGroup": "DA-EPOCH",
+   "direction": "Higher with rituximab",
+   "comparisonContext": {
+    "comparatorKind": "historical"
+   },
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Baseline characteristics and clinical outcomes",
+    "text": "The event-free and overall survival rates were greater with the addition of rituximab in the NCI prospective cohort than in the cohort of 18 patients who received DA-EPOCH alone (P = 0.007 and P = 0.01, respectively)."
+   },
+   "cohort": "p299-pm-rituximab-comparison"
+  },
+  {
+   "id": "p299-pm-radiotherapy",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy",
+   "cohort": "p299-pm-nci",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpoint": "Given radiotherapy after DA-EPOCH-R",
+   "endpointType": "clinical",
+   "assessment": "Follow-up of 10 months to 14 years",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "numerator": 2,
+     "denominator": 51
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Abstract, Results",
+    "text": "After follow-up ranging from 10 months to 14 years, all but 2 of the 51 patients (4%) who received DA-EPOCH-R alone were in complete remission. The 2 remaining patients received radiotherapy and were disease-free at follow-up."
+   },
+   "sourceConflict": {
+    "text": "The Results section says three patients had evidence of disease after treatment; two had radiotherapy and one was watched after excisional biopsy.",
+    "location": "Results, Baseline characteristics and clinical outcomes",
+    "note": "The abstract counts two patients."
+   }
+  },
+  {
+   "id": "p299-pm-residual-disease",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy",
+   "cohort": "p299-pm-nci",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpoint": "Evidence of lymphoma after DA-EPOCH-R",
+   "endpointType": "clinical",
+   "assessment": "After treatment",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "numerator": 3,
+     "denominator": 51
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Baseline characteristics and clinical outcomes",
+    "text": "Three patients had evidence of disease after DA-EPOCH-R treatment; two had persistent focal disease, as detected on FDG-PET-CT, and one had disease progression. Two of these patients underwent mediastinal radiotherapy, and one was observed after excisional biopsy. All three patients became disease-free. One later died from acute myeloid leukemia, while still in remission from his primary mediastinal B-cell lymphoma."
+   },
+   "context": {
+    "location": "Methods, Patients",
+    "text": "we prospectively enrolled 51 patients with untreated primary mediastinal B-cell lymphoma"
+   }
+  },
+  {
+   "id": "p299-pm-aml-death",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy",
+   "cohort": "p299-pm-nci",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpoint": "Death from acute myeloid leukaemia",
+   "endpointType": "safety",
+   "assessment": "49 months after treatment",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "numerator": 1,
+     "denominator": 51
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Dose and toxicity",
+    "text": "One patient died from acute myeloid leukemia while in remission from his primary mediastinal B-cell lymphoma, 49 months after treatment."
+   },
+   "context": {
+    "location": "Methods, Patients",
+    "text": "we prospectively enrolled 51 patients with untreated primary mediastinal B-cell lymphoma"
+   },
+   "sourceConflict": {
+    "text": "The abstract says no late morbidity or cardiac toxic effects were found in any patients.",
+    "location": "Abstract, Results",
+    "note": "The Results report one leukaemia death; the patient also had a telomerase gene mutation."
+   }
+  },
+  {
+   "id": "p299-pm-residual-mass",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy",
+   "cohort": "p299-pm-nci",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpoint": "Residual mediastinal mass after treatment",
+   "endpointType": "clinical",
+   "assessment": "After DA-EPOCH-R",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "numerator": 36,
+     "denominator": 51
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, FDG-PET-CT findings",
+    "text": "To identify DA-EPOCH-R treatment failures early, the 36 patients who were found to have residual mediastinal masses in the prospective study underwent FDG-PET-CT in order to optimize curative radiotherapy."
+   },
+   "context": {
+    "location": "Methods, Patients",
+    "text": "we prospectively enrolled 51 patients"
+   }
+  },
+  {
+   "population": "Patients in the NCI study with a residual mediastinal mass after DA-EPOCH-R",
+   "kind": "diagnostic-accuracy",
+   "test": "Post-treatment FDG-PET-CT, uptake above the mediastinal blood pool",
+   "referenceStandard": "Residual or recurrent lymphoma on biopsy or follow-up imaging",
+   "threshold": "Maximum standardised uptake value above that of the mediastinal blood pool",
+   "counts": {
+    "truePositive": 3,
+    "falsePositive": 15,
+    "falseNegative": 0,
+    "trueNegative": 18
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 100
+    },
+    {
+     "measure": "specificity",
+     "percent": 54
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 17
+    },
+    {
+     "measure": "negative-predictive-value",
+     "percent": 100
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 2",
+    "text": "Sensitivity |  |  |  |  | 100"
+   },
+   "context": {
+    "location": "Table 2 and Results",
+    "text": "No disease (no. of patients) | 18 | 15 | 12 | 3; Disease recurrence (no. of patients) | 0 | 3 | 0 | 3; Specificity 54; Positive predictive value 17; Negative predictive value 100"
+   }
+  },
+  {
+   "id": "p299-pm-pet-positive",
+   "population": "Patients in the NCI study with a residual mediastinal mass after DA-EPOCH-R",
+   "cohort": "p299-pm-mass",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpoint": "Uptake above the mediastinal blood pool on the post-treatment scan",
+   "endpointType": "biomarker",
+   "assessment": "After DA-EPOCH-R",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "numerator": 18,
+     "denominator": 36
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, FDG-PET-CT findings",
+    "text": "Half the patients had a maximum standardized uptake value that was no more than the value in the mediastinal blood pool, which represents the upper limit of the normal range of uptake (Table 2). The other half had a maximum standardized uptake value that was more than the value in the mediastinal blood pool."
+   },
+   "context": {
+    "location": "Table 2 heading and Results",
+    "text": "≤ Value in Mediastinal Blood Pool (N = 18) | >Value in Mediastinal Blood Pool (N = 18); 36 patients"
+   }
+  },
+  {
+   "id": "p299-pm-pet-repeat",
+   "population": "Patients in the NCI study with a residual mediastinal mass after DA-EPOCH-R; the 15 with raised uptake and no disease",
+   "cohort": "p299-pm-false-positive",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpoint": "Had repeat PET scanning",
+   "endpointType": "biomarker",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "numerator": 10,
+     "denominator": 15
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, FDG-PET-CT findings",
+    "text": "Among the 15 patients with a maximum standardized uptake value greater than that in the mediastinal blood pool who did not have disease, 10 underwent repeat FDG-PET-CT; the other 5 did not undergo additional screening, because their initial FDG-PET-CT scans were interpreted as unlikely to represent disease."
+   }
+  },
+  {
+   "id": "p299-pm-pet-repeat-recurrence",
+   "population": "Patients in the NCI study with a residual mediastinal mass after DA-EPOCH-R; the 10 with repeat scans",
+   "cohort": "p299-pm-repeat",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpoint": "Lymphoma recurrence after raised uptake judged a false positive",
+   "endpointType": "clinical",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "numerator": 0,
+     "denominator": 10
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, FDG-PET-CT findings",
+    "text": "The 10 patients underwent 1 to 6 additional FDG-PET-CT scans (total, 26); all the findings were interpreted as false positive results on the basis of stabilization or improvement of the maximum standardized uptake value. None of the 10 patients had a recurrence of lymphoma during follow-up."
+   }
+  },
+  {
+   "id": "p299-pm-neutropenia",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy; denominator is 294 treatment cycles, not patients",
+   "cohort": "p299-pm-nci",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "endpoint": "Neutrophil count below 500 per cubic millimetre, share of cycles",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Across all 294 cycles",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "percent": 50
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Dose and toxicity",
+    "text": "The targeted absolute neutrophil count of less than 500 cells per cubic milliliter occurred during 50% of cycles. Thrombocytopenia (<25,000 platelets per cubic millimeter) occurred during 6% of cycles, and hospitalization for fever and neutropenia occurred during 13% of cycles."
+   },
+   "context": {
+    "location": "Results, Dose and toxicity",
+    "text": "Toxicity was assessed during the administration of all 294 cycles of DA-EPOCH-R."
+   }
+  },
+  {
+   "id": "p299-pm-thrombocytopenia",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy; denominator is 294 treatment cycles, not patients",
+   "cohort": "p299-pm-nci",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "endpoint": "Platelet count below 25,000 per cubic millimetre, share of cycles",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Across all 294 cycles",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "percent": 6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Dose and toxicity",
+    "text": "The targeted absolute neutrophil count of less than 500 cells per cubic milliliter occurred during 50% of cycles. Thrombocytopenia (<25,000 platelets per cubic millimeter) occurred during 6% of cycles, and hospitalization for fever and neutropenia occurred during 13% of cycles."
+   },
+   "context": {
+    "location": "Results, Dose and toxicity",
+    "text": "Toxicity was assessed during the administration of all 294 cycles of DA-EPOCH-R."
+   }
+  },
+  {
+   "id": "p299-pm-febrile-neutropenia",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy; denominator is 294 treatment cycles, not patients",
+   "cohort": "p299-pm-nci",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "endpoint": "Hospital admission for fever with neutropenia, share of cycles",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Across all 294 cycles",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "percent": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Dose and toxicity",
+    "text": "The targeted absolute neutrophil count of less than 500 cells per cubic milliliter occurred during 50% of cycles. Thrombocytopenia (<25,000 platelets per cubic millimeter) occurred during 6% of cycles, and hospitalization for fever and neutropenia occurred during 13% of cycles."
+   },
+   "context": {
+    "location": "Results, Dose and toxicity",
+    "text": "Toxicity was assessed during the administration of all 294 cycles of DA-EPOCH-R."
+   }
+  },
+  {
+   "id": "p299-pm-cycles",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy",
+   "cohort": "p299-pm-nci",
+   "groupBasis": "single-group",
+   "kind": "categorical-distribution",
+   "endpoint": "Number of treatment cycles received",
+   "endpointType": "clinical",
+   "categories": [
+    "Six cycles",
+    "Eight cycles"
+   ],
+   "ordered": true,
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "denominator": 51,
+     "counts": [
+      {
+       "category": "Six cycles",
+       "percent": 90
+      },
+      {
+       "category": "Eight cycles",
+       "percent": 10
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Dose and toxicity",
+    "text": "In the NCI study, 90% of patients received six cycles, and 10% received eight cycles, of DA-EPOCH-R. More than half the 51 patients had an escalation to at least dose level 4, representing a 73% increase over dose level 1; 6% of patients did not have a dose escalation."
+   }
+  },
+  {
+   "id": "p299-pm-no-escalation",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy",
+   "cohort": "p299-pm-nci",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "endpoint": "No dose escalation",
+   "endpointType": "clinical",
+   "assessment": "Across the treatment course",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "percent": 6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Dose and toxicity",
+    "text": "In the NCI study, 90% of patients received six cycles, and 10% received eight cycles, of DA-EPOCH-R. More than half the 51 patients had an escalation to at least dose level 4, representing a 73% increase over dose level 1; 6% of patients did not have a dose escalation."
+   }
+  },
+  {
+   "id": "p299-pm-ejection-normal",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy; the 42 with echocardiograms",
+   "cohort": "p299-pm-echo",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpoint": "Normal cardiac ejection fraction",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "assessment": "Echocardiograms from 2009, up to 10 years after treatment",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "numerator": 42,
+     "denominator": 42
+    }
+   ],
+   "missingData": "Ejection fraction was measured in 42 of the 51 patients.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Dose and toxicity",
+    "text": "All had normal ejection fractions up to 10 years after treatment (Fig. 2). There was no significant relationship between the ejection fraction and the length of time since treatment (P = 0.30) or between the ejection fraction and the cumulative doxorubicin dose (P = 0.20), and no significant interaction between the dose and time interval (P = 0.40)."
+   },
+   "context": {
+    "location": "Results, Dose and toxicity",
+    "text": "To assess cardiac toxic effects, ejection fractions were measured in 42 patients."
+   }
+  },
+  {
+   "kind": "correlation",
+   "variables": [
+    "Cardiac ejection fraction",
+    "Time since treatment"
+   ],
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy; the 42 with echocardiograms",
+   "coefficient": "not-stated",
+   "direction": "none",
+   "n": 42,
+   "hypothesisTest": {
+    "pValue": 0.3,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Dose and toxicity",
+    "text": "All had normal ejection fractions up to 10 years after treatment (Fig. 2). There was no significant relationship between the ejection fraction and the length of time since treatment (P = 0.30) or between the ejection fraction and the cumulative doxorubicin dose (P = 0.20), and no significant interaction between the dose and time interval (P = 0.40)."
+   },
+   "context": {
+    "location": "Results, Dose and toxicity",
+    "text": "To assess cardiac toxic effects, ejection fractions were measured in 42 patients."
+   },
+   "sourceConflict": {
+    "text": "The Figure 2 legend gives only P = 0.30 and P = 0.20 and describes them as covering dose, time and their interaction.",
+    "location": "Figure 2 legend",
+    "note": "The Results text prints three values, including 0.40 for the interaction."
+   }
+  },
+  {
+   "kind": "correlation",
+   "variables": [
+    "Cardiac ejection fraction",
+    "Cumulative doxorubicin dose"
+   ],
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy; the 42 with echocardiograms",
+   "coefficient": "not-stated",
+   "direction": "none",
+   "n": 42,
+   "hypothesisTest": {
+    "pValue": 0.2,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Dose and toxicity",
+    "text": "All had normal ejection fractions up to 10 years after treatment (Fig. 2). There was no significant relationship between the ejection fraction and the length of time since treatment (P = 0.30) or between the ejection fraction and the cumulative doxorubicin dose (P = 0.20), and no significant interaction between the dose and time interval (P = 0.40)."
+   },
+   "context": {
+    "location": "Results, Dose and toxicity",
+    "text": "To assess cardiac toxic effects, ejection fractions were measured in 42 patients."
+   },
+   "sourceConflict": {
+    "text": "The Figure 2 legend gives only P = 0.30 and P = 0.20 and describes them as covering dose, time and their interaction.",
+    "location": "Figure 2 legend",
+    "note": "The Results text prints three values, including 0.40 for the interaction."
+   }
+  },
+  {
+   "id": "p299-pm-ejection-interaction",
+   "kind": "interaction-test",
+   "endpoint": "Cardiac ejection fraction",
+   "endpointType": "safety",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy; the 42 with echocardiograms",
+   "cohort": "p299-pm-echo",
+   "groupBasis": "measured-characteristic",
+   "contrast": "Cumulative doxorubicin dose",
+   "modifier": "Time since treatment",
+   "hypothesisTest": {
+    "pValue": 0.4,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Results, Dose and toxicity",
+    "text": "All had normal ejection fractions up to 10 years after treatment (Fig. 2). There was no significant relationship between the ejection fraction and the length of time since treatment (P = 0.30) or between the ejection fraction and the cumulative doxorubicin dose (P = 0.20), and no significant interaction between the dose and time interval (P = 0.40)."
+   },
+   "context": {
+    "location": "Results, Dose and toxicity",
+    "text": "To assess cardiac toxic effects, ejection fractions were measured in 42 patients."
+   },
+   "sourceConflict": {
+    "text": "The Figure 2 legend gives only P = 0.30 and P = 0.20 and describes them as covering dose, time and their interaction.",
+    "location": "Figure 2 legend",
+    "note": "The Results text prints three values, including 0.40 for the interaction."
+   }
+  },
+  {
+   "id": "p299-pm-baseline-female",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "kind": "observed-proportion",
+   "endpoint": "Female sex at baseline",
+   "endpointType": "clinical",
+   "assessment": "Before treatment",
+   "groups": [
+    {
+     "group": "NCI",
+     "numerator": 30,
+     "denominator": 51
+    },
+    {
+     "group": "Stanford",
+     "numerator": 9,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Female sex - no. (%) | 30 (59) | 9 (56) | 1.00"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Prospective NCI Cohort (N = 51) | Retrospective Stanford Cohort (N = 16) | P Value between Study Cohorts"
+   }
+  },
+  {
+   "id": "p299-pm-baseline-female-test",
+   "kind": "comparison-test",
+   "endpoint": "Female sex at baseline, between the two cohorts",
+   "endpointType": "clinical",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "groups": [
+    "NCI",
+    "Stanford"
+   ],
+   "hypothesisTest": {
+    "pValue": 1.0,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Female sex - no. (%) | 30 (59) | 9 (56) | 1.00"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Prospective NCI Cohort (N = 51) | Retrospective Stanford Cohort (N = 16) | P Value between Study Cohorts"
+   }
+  },
+  {
+   "id": "p299-pm-baseline-bulky",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "kind": "observed-proportion",
+   "endpoint": "Bulky tumour of 10 cm or more at baseline",
+   "endpointType": "clinical",
+   "assessment": "Before treatment",
+   "groups": [
+    {
+     "group": "NCI",
+     "numerator": 33,
+     "denominator": 51
+    },
+    {
+     "group": "Stanford",
+     "numerator": 9,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Patients - no. (%) | 33 (65) | 9 (56)"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Prospective NCI Cohort (N = 51) | Retrospective Stanford Cohort (N = 16) | P Value between Study Cohorts"
+   }
+  },
+  {
+   "id": "p299-pm-baseline-bulky-test",
+   "kind": "comparison-test",
+   "endpoint": "Bulky tumour of 10 cm or more at baseline, between the two cohorts",
+   "endpointType": "clinical",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "groups": [
+    "NCI",
+    "Stanford"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.57,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Bulky tumor, ≥10 cm |  |  | 0.57"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Prospective NCI Cohort (N = 51) | Retrospective Stanford Cohort (N = 16) | P Value between Study Cohorts"
+   }
+  },
+  {
+   "id": "p299-pm-baseline-stage-iv",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "kind": "observed-proportion",
+   "endpoint": "Stage IV disease at baseline",
+   "endpointType": "clinical",
+   "assessment": "Before treatment",
+   "groups": [
+    {
+     "group": "NCI",
+     "numerator": 15,
+     "denominator": 51
+    },
+    {
+     "group": "Stanford",
+     "numerator": 7,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Stage IV disease - no. (%) | 15 (29) | 7 (44) | 0.36"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Prospective NCI Cohort (N = 51) | Retrospective Stanford Cohort (N = 16) | P Value between Study Cohorts"
+   }
+  },
+  {
+   "id": "p299-pm-baseline-stage-iv-test",
+   "kind": "comparison-test",
+   "endpoint": "Stage IV disease at baseline, between the two cohorts",
+   "endpointType": "clinical",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "groups": [
+    "NCI",
+    "Stanford"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.36,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Stage IV disease - no. (%) | 15 (29) | 7 (44) | 0.36"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Prospective NCI Cohort (N = 51) | Retrospective Stanford Cohort (N = 16) | P Value between Study Cohorts"
+   }
+  },
+  {
+   "id": "p299-pm-baseline-ldh",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "kind": "observed-proportion",
+   "endpoint": "Elevated lactate dehydrogenase at baseline",
+   "endpointType": "clinical",
+   "assessment": "Before treatment",
+   "groups": [
+    {
+     "group": "NCI",
+     "numerator": 40,
+     "denominator": 51
+    },
+    {
+     "group": "Stanford",
+     "numerator": 11,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Elevated lactate dehydrogenase level - no. (%) | 40 (78) | 11 (69) | 0.51"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Prospective NCI Cohort (N = 51) | Retrospective Stanford Cohort (N = 16) | P Value between Study Cohorts"
+   }
+  },
+  {
+   "id": "p299-pm-baseline-ldh-test",
+   "kind": "comparison-test",
+   "endpoint": "Elevated lactate dehydrogenase at baseline, between the two cohorts",
+   "endpointType": "clinical",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "groups": [
+    "NCI",
+    "Stanford"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.51,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Elevated lactate dehydrogenase level - no. (%) | 40 (78) | 11 (69) | 0.51"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Prospective NCI Cohort (N = 51) | Retrospective Stanford Cohort (N = 16) | P Value between Study Cohorts"
+   }
+  },
+  {
+   "id": "p299-pm-baseline-extranodal",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "kind": "observed-proportion",
+   "endpoint": "Extranodal site at baseline",
+   "endpointType": "clinical",
+   "assessment": "Before treatment",
+   "groups": [
+    {
+     "group": "NCI",
+     "numerator": 27,
+     "denominator": 51
+    },
+    {
+     "group": "Stanford",
+     "numerator": 3,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Extranodal site - no. (%) | 27 (53) | 3 (19) | 0.02"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Prospective NCI Cohort (N = 51) | Retrospective Stanford Cohort (N = 16) | P Value between Study Cohorts"
+   }
+  },
+  {
+   "id": "p299-pm-baseline-extranodal-test",
+   "kind": "comparison-test",
+   "endpoint": "Extranodal site at baseline, between the two cohorts",
+   "endpointType": "clinical",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "groups": [
+    "NCI",
+    "Stanford"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Extranodal site - no. (%) | 27 (53) | 3 (19) | 0.02"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Prospective NCI Cohort (N = 51) | Retrospective Stanford Cohort (N = 16) | P Value between Study Cohorts"
+   }
+  },
+  {
+   "id": "p299-pm-baseline-pleural",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "kind": "observed-proportion",
+   "endpoint": "Pleural effusion at baseline",
+   "endpointType": "clinical",
+   "assessment": "Before treatment",
+   "groups": [
+    {
+     "group": "NCI",
+     "numerator": 24,
+     "denominator": 51
+    },
+    {
+     "group": "Stanford",
+     "numerator": 10,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Pleural effusion - no. (%) | 24 (47) | 10 (62) | 0.39"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Prospective NCI Cohort (N = 51) | Retrospective Stanford Cohort (N = 16) | P Value between Study Cohorts"
+   }
+  },
+  {
+   "id": "p299-pm-baseline-pleural-test",
+   "kind": "comparison-test",
+   "endpoint": "Pleural effusion at baseline, between the two cohorts",
+   "endpointType": "clinical",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "groups": [
+    "NCI",
+    "Stanford"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.39,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Pleural effusion - no. (%) | 24 (47) | 10 (62) | 0.39"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": "Prospective NCI Cohort (N = 51) | Retrospective Stanford Cohort (N = 16) | P Value between Study Cohorts"
+   }
+  },
+  {
+   "id": "p299-pm-baseline-age",
+   "kind": "continuous-summary",
+   "endpoint": "Age at baseline",
+   "endpointType": "clinical",
+   "population": "The NCI and Stanford DA-EPOCH-R cohorts with primary mediastinal B-cell lymphoma",
+   "cohort": "p299-pm-da-epoch-r",
+   "groupBasis": "received-treatment",
+   "measure": "Age",
+   "measureUnit": "years",
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "groups": [
+    {
+     "group": "NCI",
+     "n": 51,
+     "summary": {
+      "statistic": "median",
+      "value": 30,
+      "spread": {
+       "type": "range",
+       "lower": 19,
+       "upper": 52
+      }
+     }
+    },
+    {
+     "group": "Stanford",
+     "n": 16,
+     "summary": {
+      "statistic": "median",
+      "value": 33,
+      "spread": {
+       "type": "range",
+       "lower": 23,
+       "upper": 68
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "Median | 30 | 33"
+   },
+   "context": {
+    "location": "Table 1, rows and column headings",
+    "text": "Age - yr |  |  | 0.04; Range | 19-52 | 23-68; NCI Cohort (N = 51) | Stanford Cohort (N = 16)"
+   }
+  },
+  {
+   "id": "p299-pm-bcl6",
+   "population": "Adults with untreated primary mediastinal B-cell lymphoma in the single-group NCI phase 2 study, none given radiotherapy as part of study therapy; tumours tested for BCL6",
+   "cohort": "p299-pm-nci",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "endpoint": "BCL6-positive tumour cells",
+   "endpointType": "biomarker",
+   "assessment": "At diagnosis",
+   "missingData": "BCL6 was reported for 37 of 51 tumours.",
+   "groups": [
+    {
+     "group": "DA-EPOCH-R",
+     "numerator": 33,
+     "denominator": 37
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 1",
+    "text": "BCL6+ malignant cells - no. (%) | 33/37 (89) | ND | ND"
+   }
+  },
+  {
+   "id": "p299-pm-pet-suv-strata",
+   "kind": "categorical-distribution",
+   "endpoint": "Lymphoma status by uptake value among scans above the blood pool",
+   "endpointType": "clinical",
+   "population": "Patients in the NCI study with a residual mediastinal mass after DA-EPOCH-R and uptake above the mediastinal blood pool",
+   "cohort": "p299-pm-high",
+   "groupBasis": "measured-characteristic",
+   "categories": [
+    "No disease",
+    "Disease recurrence"
+   ],
+   "groups": [
+    {
+     "group": "Uptake value below 5",
+     "counts": [
+      {
+       "category": "No disease",
+       "n": 12
+      },
+      {
+       "category": "Disease recurrence",
+       "n": 0
+      }
+     ]
+    },
+    {
+     "group": "Uptake value 5 or more",
+     "counts": [
+      {
+       "category": "No disease",
+       "n": 3
+      },
+      {
+       "category": "Disease recurrence",
+       "n": 3
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4568999/",
+    "location": "Table 2",
+    "text": "No disease (no. of patients) | 18 | 15 | 12 | 3"
+   },
+   "context": {
+    "location": "Table 2 heading and recurrence row",
+    "text": "total | value <5 | value ≥5; Disease recurrence (no. of patients) | 0 | 3 | 0 | 3"
+   }
+  }
+ ]
+}

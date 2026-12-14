@@ -914,13 +914,13 @@ export const papersSubtypesWave: PaperInput[] = [
     cancers: ["msi-high-colorectal"], drugs: ["ipilimumab", "nivolumab"], trials: ["checkmate-8hw"], journals: ["lancet"] }),
 
   p({ id: "paper-dunleavy-da-epoch-r-pmbcl-nejm-2013", name: "Dose-adjusted EPOCH-rituximab therapy in primary mediastinal B-cell lymphoma",
-    tldr: "Infusional dose-adjusted EPOCH with rituximab cured almost every patient with primary mediastinal B-cell lymphoma without any radiotherapy, sparing young patients the heart and breast cancer risks of chest irradiation.",
+    tldr: "In a study of 51 patients with primary mediastinal B-cell lymphoma, almost all stayed free of the lymphoma after dose-adjusted EPOCH with rituximab, and very few needed radiotherapy to the chest.",
     summary: "Prospective single-centre phase 2 study of 51 patients with untreated primary mediastinal B-cell lymphoma treated with dose-adjusted EPOCH-rituximab for six to eight cycles without radiotherapy, with a retrospective validation cohort of 16 patients at Stanford.\n\nAt a median follow-up of 5 years, event-free survival was 93 percent and overall survival 97 percent; only two patients received radiotherapy, and PET scans after treatment had a low positive predictive value.",
     journal: "New England Journal of Medicine", year: 2013, doi: "10.1056/NEJMoa1214561", pmid: "23574119",
     authors: "Dunleavy K, Pittaluga S, Maeda LS, et al.", paperType: "observational", participants: 51, changedPractice: true,
-    findings: ["Five-year event-free survival 93 percent; overall survival 97 percent.", "Radiotherapy avoided in 96 percent of patients."],
+    findings: ["At a median follow-up of 63 months, event-free survival was 93 percent and overall survival 97 percent.", "Radiotherapy avoided in 96 percent of patients.", "One patient died of acute myeloid leukaemia 49 months after treatment."],
     whatItMeans: "Dose-adjusted EPOCH-R without radiotherapy became a standard for primary mediastinal B-cell lymphoma, particularly in the United States, and the IELSG37 trial later confirmed radiotherapy can be omitted after a negative PET.",
-    caveats: ["Single-arm study from one centre with a small validation cohort.", "Six-day infusional regimen is demanding; R-CHOP with PET-guided radiotherapy is an alternative."],
+    caveats: ["Single-arm study from one centre with a small validation cohort.", "Six-day infusional regimen is demanding; R-CHOP with PET-guided radiotherapy is an alternative.", "The abstract says two patients had radiotherapy and reports no late harms. The results section describes three patients with disease after treatment and one death from leukaemia.", "The stated definition of event-free survival does not list death."],
     links: [{ label: "N Engl J Med 2013", url: "https://doi.org/10.1056/NEJMoa1214561" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/23574119/" }],
     cancers: ["primary-mediastinal-b-cell-lymphoma"], drugs: ["rituximab"], journals: ["nejm"] }),
 

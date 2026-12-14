@@ -1,0 +1,251 @@
+{
+ "41500662": [
+  {
+   "id": "p307-gz-delayed",
+   "cohort": "p307-gz-moh",
+   "population": "Ministry of Health referral data: children under 18 with cancer from Gaza referred for care outside Gaza in 2021",
+   "endpoint": "Exit permit approval delayed by more than 1 month",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Referred children",
+     "numerator": 67,
+     "denominator": 271
+    }
+   ],
+   "assessment": "Referral records for 2021",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781985/",
+    "location": "Methods, Study findings, Outcomes of CLA permit requests",
+    "text": "According to MoH referral data, 271 children under 18 with cancer were referred outside Gaza in 2021. Of these, 67 experienced delayed approvals (over 1 month), one was denied, and 21 (7.8%) died while awaiting permits, 14 were male and 7 females, with a median age of 10 years. Among the deceased, 13 had delayed referrals."
+   },
+   "endpointDefinition": "The methods define delayed as more than 30 days before approval by Israeli authorities"
+  },
+  {
+   "id": "p307-gz-denied",
+   "cohort": "p307-gz-moh",
+   "population": "Ministry of Health referral data: children under 18 with cancer from Gaza referred for care outside Gaza in 2021",
+   "endpoint": "Exit permit request denied",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Referred children",
+     "numerator": 1,
+     "denominator": 271
+    }
+   ],
+   "assessment": "Referral records for 2021",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781985/",
+    "location": "Methods, Study findings, Outcomes of CLA permit requests",
+    "text": "According to MoH referral data, 271 children under 18 with cancer were referred outside Gaza in 2021. Of these, 67 experienced delayed approvals (over 1 month), one was denied, and 21 (7.8%) died while awaiting permits, 14 were male and 7 females, with a median age of 10 years. Among the deceased, 13 had delayed referrals."
+   }
+  },
+  {
+   "id": "p307-gz-died-waiting",
+   "cohort": "p307-gz-moh",
+   "population": "Ministry of Health referral data: children under 18 with cancer from Gaza referred for care outside Gaza in 2021",
+   "endpoint": "Death while awaiting an exit permit",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Referred children",
+     "numerator": 21,
+     "denominator": 271
+    }
+   ],
+   "assessment": "Referral records for 2021",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781985/",
+    "location": "Methods, Study findings, Outcomes of CLA permit requests",
+    "text": "According to MoH referral data, 271 children under 18 with cancer were referred outside Gaza in 2021. Of these, 67 experienced delayed approvals (over 1 month), one was denied, and 21 (7.8%) died while awaiting permits, 14 were male and 7 females, with a median age of 10 years. Among the deceased, 13 had delayed referrals."
+   }
+  },
+  {
+   "id": "p307-gz-died-delayed",
+   "cohort": "p307-gz-moh-died",
+   "population": "Ministry of Health referral data: children under 18 with cancer from Gaza referred for care outside Gaza in 2021, who died while awaiting permits",
+   "endpoint": "Delayed referral among children who died",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Children who died",
+     "numerator": 13,
+     "denominator": 21
+    }
+   ],
+   "assessment": "Referral records for 2021",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781985/",
+    "location": "Methods, Study findings, Outcomes of CLA permit requests",
+    "text": "According to MoH referral data, 271 children under 18 with cancer were referred outside Gaza in 2021. Of these, 67 experienced delayed approvals (over 1 month), one was denied, and 21 (7.8%) died while awaiting permits, 14 were male and 7 females, with a median age of 10 years. Among the deceased, 13 had delayed referrals."
+   }
+  },
+  {
+   "id": "p307-gz-died-male",
+   "cohort": "p307-gz-moh-died",
+   "population": "Ministry of Health referral data: children under 18 with cancer from Gaza referred for care outside Gaza in 2021, who died while awaiting permits",
+   "endpoint": "Male sex among children who died",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Children who died",
+     "numerator": 14,
+     "denominator": 21
+    }
+   ],
+   "assessment": "Referral records for 2021",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781985/",
+    "location": "Methods, Study findings, Outcomes of CLA permit requests",
+    "text": "According to MoH referral data, 271 children under 18 with cancer were referred outside Gaza in 2021. Of these, 67 experienced delayed approvals (over 1 month), one was denied, and 21 (7.8%) died while awaiting permits, 14 were male and 7 females, with a median age of 10 years. Among the deceased, 13 had delayed referrals."
+   }
+  },
+  {
+   "id": "p307-gz-died-age",
+   "cohort": "p307-gz-moh-died",
+   "population": "Ministry of Health referral data: children under 18 with cancer from Gaza referred for care outside Gaza in 2021, who died while awaiting permits",
+   "endpoint": "Age of children who died awaiting permits",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Age",
+   "measureUnit": "years",
+   "groups": [
+    {
+     "group": "Children who died",
+     "n": 21,
+     "summary": {
+      "statistic": "median",
+      "value": 10
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781985/",
+    "location": "Methods, Study findings, Outcomes of CLA permit requests",
+    "text": "According to MoH referral data, 271 children under 18 with cancer were referred outside Gaza in 2021. Of these, 67 experienced delayed approvals (over 1 month), one was denied, and 21 (7.8%) died while awaiting permits, 14 were male and 7 females, with a median age of 10 years. Among the deceased, 13 had delayed referrals."
+   }
+  },
+  {
+   "id": "p307-gz-requests",
+   "cohort": "p307-gz-hospital",
+   "population": "Rantisi hospital paediatric oncology referral data: children under 13 from Gaza with referral requests in 2021",
+   "endpoint": "Referral requests per child",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Referral requests per child",
+   "measureUnit": "requests",
+   "timepoint": "2021",
+   "groups": [
+    {
+     "group": "Referred children",
+     "n": 217,
+     "summary": {
+      "spread": {
+       "type": "range",
+       "lower": 1,
+       "upper": 16
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781985/",
+    "location": "Methods, Study findings, Outcomes of CLA permit requests",
+    "text": "Hospital data show 563 referral requests for 217 children under 13, half under 7 years old, in 2021. Many had multiple referrals (1–16 per child), with a median interval of 4 days between requests, ranging from simultaneous to over 9 months apart. Among these children, 11 (5.1%) died in 2021; 6 had referral delays exceeding 30 days."
+   }
+  },
+  {
+   "id": "p307-gz-interval",
+   "cohort": "p307-gz-hospital",
+   "population": "Rantisi hospital paediatric oncology referral data: children under 13 from Gaza with referral requests in 2021",
+   "endpoint": "Interval between referral requests",
+   "endpointType": "clinical",
+   "groupBasis": "repeated-measurement",
+   "kind": "continuous-summary",
+   "measure": "Interval between requests",
+   "measureUnit": "days",
+   "timepoint": "2021",
+   "groups": [
+    {
+     "group": "Referral requests",
+     "summary": {
+      "statistic": "median",
+      "value": 4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781985/",
+    "location": "Methods, Study findings, Outcomes of CLA permit requests",
+    "text": "Hospital data show 563 referral requests for 217 children under 13, half under 7 years old, in 2021. Many had multiple referrals (1–16 per child), with a median interval of 4 days between requests, ranging from simultaneous to over 9 months apart. Among these children, 11 (5.1%) died in 2021; 6 had referral delays exceeding 30 days."
+   }
+  },
+  {
+   "id": "p307-gz-hosp-died",
+   "cohort": "p307-gz-hospital",
+   "population": "Rantisi hospital paediatric oncology referral data: children under 13 from Gaza with referral requests in 2021",
+   "endpoint": "Death in 2021",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Referred children",
+     "numerator": 11,
+     "denominator": 217
+    }
+   ],
+   "assessment": "Deaths during 2021, hospital records",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781985/",
+    "location": "Methods, Study findings, Outcomes of CLA permit requests",
+    "text": "Hospital data show 563 referral requests for 217 children under 13, half under 7 years old, in 2021. Many had multiple referrals (1–16 per child), with a median interval of 4 days between requests, ranging from simultaneous to over 9 months apart. Among these children, 11 (5.1%) died in 2021; 6 had referral delays exceeding 30 days."
+   }
+  },
+  {
+   "id": "p307-gz-hosp-died-delayed",
+   "cohort": "p307-gz-hospital-died",
+   "population": "Rantisi hospital paediatric oncology referral data: children under 13 from Gaza with referral requests in 2021, who died in 2021",
+   "endpoint": "Referral delay of more than 30 days among children who died",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Children who died",
+     "numerator": 6,
+     "denominator": 11
+    }
+   ],
+   "assessment": "Deaths during 2021, hospital records",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12781985/",
+    "location": "Methods, Study findings, Outcomes of CLA permit requests",
+    "text": "Hospital data show 563 referral requests for 217 children under 13, half under 7 years old, in 2021. Many had multiple referrals (1–16 per child), with a median interval of 4 days between requests, ranging from simultaneous to over 9 months apart. Among these children, 11 (5.1%) died in 2021; 6 had referral delays exceeding 30 days."
+   }
+  }
+ ]
+}

@@ -86,10 +86,10 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-pena-galo-gastric-cancer-mortality-nicaragua-cebp-2024", name: "Gastric cancer mortality and years of life lost in Nicaragua, 1997 to 2012",
     journal: "Cancer Epidemiology, Biomarkers & Prevention", year: 2024, doi: "10.1158/1055-9965.epi-23-1392", pmid: "38884563", authors: "Peña-Galo EM, Palacios-Navarro G, Pastora-Membreño J, et al.", paperType: "observational",
-    tldr: "The Ministry of Health's death registry recorded 3,886 stomach cancer deaths in Nicaragua between 1997 and 2012, an age-standardised mortality of 13.1 per 100,000 in men and 8.7 in women, with no significant change over the period.",
+    tldr: "The authors report conflicting stomach cancer death totals for Nicaragua from 1997 to 2012. They give age-standardised death rates of 13.1 per 100,000 in men and 8.7 in women, with no significant change over the period.",
     summary: "Published as \"High Gastric Cancer Mortality and Years of Life Lost in Nicaragua: A Population-Based Study 1997 to 2012\". The authors note that reliable cancer data and population-based cancer registries are lacking in Nicaragua, El Salvador, Honduras and Guatemala, and used mortality data from the Ministry of Health death registry, which they describe as highly rated, analysed by sex, age, municipality, urban or rural residence, altitude and year.",
     findings: [
-      "3,886 stomach cancer deaths were reported between 1997 and 2012, 2,214 (56.9%) of them in men.",
+      "The text reports 3,886 stomach cancer deaths between 1997 and 2012, 2,214 (56.9%) of them in men.",
       "Age-standardised mortality was 13.1 per 100,000 in men and 8.7 in women, without significant change over the period (annual percentage change -0.7, P = 0.2).",
       "An average of 17.9 years of life were lost per death, 67,964 years in all.",
     ],

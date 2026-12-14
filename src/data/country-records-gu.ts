@@ -79,11 +79,10 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-badowski-early-onset-colorectal-guam-pmedr-2024", name: "Early-onset colorectal cancer incidence, screening and risk factors across Guam's ethnic groups",
     journal: "Preventive Medicine Reports", year: 2024, doi: "10.1016/j.pmedr.2024.102774", pmid: "38883927", authors: "Badowski G, Teria R, Nagata M, Legaspi J, Dulana LJB, Bordallo R, Hernandez BY.", paperType: "observational",
-    tldr: "Using Guam Cancer Registry data for 1998 to 2020, the authors found colorectal cancer incidence roughly doubling between the 35 to 39 and 40 to 44 age groups and again by 45 to 49, with CHamorus affected at younger ages than Filipinos.",
+    tldr: "Using Guam Cancer Registry data for 1998 to 2020, the authors found colorectal cancer incidence roughly doubling between the 35 to 39 and 40 to 44 age groups and again by 45 to 49.",
     summary: "Published as \"Ethnic disparities in early-onset colorectal cancer incidence, screening rates and risk factors prevalence in Guam\". The study used the Guam Cancer Registry (1998 to 2020) and the Guam Behavioral Risk Factor Surveillance System (2018 to 2019), and describes colorectal cancer as one of the four most common cancers and the third leading cause of cancer death in Guam.",
     findings: [
       "The steepest increases in incidence were between ages 35 to 39 and 40 to 44 (incidence rate ratio 2.01, 95% CI 1.14 to 3.53) and between 40 to 44 and 45 to 49 (1.99, 1.34 to 2.97).",
-      "CHamorus showed rate increases at younger ages than Filipinos.",
       "Screening prevalence and risk factors varied considerably among ethnic groups.",
     ],
     whatItMeans: "The authors say the findings support starting colorectal screening at 45 and efforts to raise screening in Guam.",

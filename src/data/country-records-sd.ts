@@ -254,14 +254,14 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-ahmed-breast-cancer-eastern-sudan-ecancer-2024", name: "Breast cancer in eastern Sudan: seven years at the East Oncology Centre",
     journal: "ecancermedicalscience", year: 2024, doi: "10.3332/ecancer.2024.1704", pmid: "39021556", authors: "Ahmed ABM, Alrawa S, Yeddi AA, et al.", paperType: "observational", participants: 394,
-    tldr: "Of 394 breast cancer patients treated at the East Oncology Centre in Gedaref from 2016 to 2022, 377 were women; 82% of the women were diagnosed at stage III or IV, and 43% of those with the result recorded had triple-negative disease.",
+    tldr: "Of 394 breast cancer patients treated at the East Oncology Centre in Gedaref from 2016 to 2022, 377 were women. Of those women, 307 had stage III or IV disease. Of the 268 with a recorded triple-negative status, 115 had triple-negative disease.",
     summary: "Published as \"Breast cancer burden in eastern Sudan: seven-year retrospective study\". A cross-sectional review of medical records of patients diagnosed with breast cancer and treated at the East Oncology Centre, Gedaref State, from 2016 to 2022.",
     findings: [
       "Median age at diagnosis was 48; 96% were women and 43% came from rural areas.",
       "Among the women, stages were I 1.6%, II 17%, III 50% and IV 32%. Among those with the result recorded, 25% were HER2-positive and 43% triple-negative.",
       "Among the women, 38% received radiotherapy, 84% chemotherapy and 46% hormone therapy; higher grade and lower education were associated with advanced stage.",
     ],
-    whatItMeans: "Shows how late breast cancer is found outside the capital, and that fewer than four in ten patients there received radiotherapy even before the war.",
+    whatItMeans: "At this centre, most women had advanced disease at diagnosis and fewer than four in ten received radiotherapy.",
     caveats: [
       "One centre; records-based, with missing data.",
       "The paper's receptor counts do not agree with each other: its triple-positive count is larger than its HER2-positive count, so it is not repeated here.",

@@ -100,7 +100,7 @@ const papers: PaperInput[] = [
     findings: [
       "Overall incidence rose 1.6% a year (95% CI -0.5% to 3.8%), from 12.5 to 15.3 per 100,000.",
       "Distant-stage disease rose 4.5% a year (95% CI 1.6% to 8.0%), and 5.8% a year (2.1% to 10.6%) among women aged 25 to 64, the screening ages.",
-      "Mortality in that age group stayed stable over the period.",
+      "Among women aged 25 to 64, the study found no statistically significant trend in cervical cancer mortality.",
     ],
     whatItMeans: "More cervical cancers are being found late in women who should have been screened, which the authors say may be a real increase; they call improved prevention an urgent priority.",
     caveats: [
@@ -108,7 +108,7 @@ const papers: PaperInput[] = [
       "The overall incidence trend's confidence interval includes no change.",
       "No statistical test compared the trends between stages or age groups.",
       "For regional-stage disease at ages 25 to 64 from 2001 to 2017, the printed interval does not contain the printed estimate.",
-      "Yearly death rates were higher in 2019 than in 2001 while the fitted trend was slightly downward and not significant.",
+      "Across all ages, death rates were higher in 2019 than in 2001 while the fitted trend was slightly downward and not significant.",
     ],
     institutions: ["puerto-rico-central-cancer-registry", "upr-comprehensive-cancer-center"], cancers: ["cervical"],
     links: [doi("10.1186/s12916-024-03535-4", "BMC Med 2024"), pubmed("39135060")] }),

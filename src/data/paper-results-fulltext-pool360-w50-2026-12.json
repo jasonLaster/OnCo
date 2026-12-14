@@ -1,0 +1,2019 @@
+{
+ "39209889": [
+  {
+   "kind": "categorical-distribution",
+   "id": "39209889-case-review",
+   "cohort": "p360-hu-filtered",
+   "endpoint": "Outcome of registry case review",
+   "endpointType": "clinical",
+   "population": "All patients filtered from the registry with a C34 diagnosis in 2018",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "categories": [
+    "Confirmed lung cancer",
+    "Falsely coded",
+    "Lesion of uncertain behaviour"
+   ],
+   "groups": [
+    {
+     "group": "All C34 records",
+     "denominator": 11746,
+     "counts": [
+      {
+       "category": "Confirmed lung cancer",
+       "n": 9519,
+       "percent": 81
+      },
+      {
+       "category": "Falsely coded",
+       "n": 2206
+      },
+      {
+       "category": "Lesion of uncertain behaviour",
+       "n": 21
+      }
+     ]
+    }
+   ],
+   "missingData": "The three printed counts sum to 11,746.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Results, Descriptive statistics",
+    "text": "Originally, 11,746 patients were filtered out from the HNCR database with ‘C34’ ICD10 coded diagnosis in 2018. During our campaign, 9,519 patients were confirmed as true cases by the reporting hospitals (81%), in 2,206 cases the code of ‘lung cancer’ was found to be falsely used, while in another 21 cases the lung lesions remained to be considered ‘uncertain behavior’."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "id": "39209889-sex",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Sex of confirmed cases",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "categories": [
+    "Male",
+    "Female"
+   ],
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "counts": [
+      {
+       "category": "Male",
+       "n": 5540,
+       "percent": 58.2
+      },
+      {
+       "category": "Female",
+       "n": 3979,
+       "percent": 41.8
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, sex",
+    "text": "male 5,540 (58.2%) female 3,979 (41.8%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-hist-sclc",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Small cell carcinoma among confirmed cases",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 10.3,
+     "numerator": 980
+    }
+   ],
+   "assessment": "At diagnosis, 2018 registry year",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, histology type",
+    "text": "small cell carcinoma | 980 (10.3%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-hist-adeno",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Adenocarcinoma among confirmed cases",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 41.9,
+     "numerator": 3991
+    }
+   ],
+   "assessment": "At diagnosis, 2018 registry year",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, histology type",
+    "text": "adenocarcinoma | 3,991 (41.9%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-hist-squamous",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Squamous cell carcinoma among confirmed cases",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 20.6,
+     "numerator": 1960
+    }
+   ],
+   "assessment": "At diagnosis, 2018 registry year",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, histology type",
+    "text": "squamous cell carcinoma | 1,960 (20.6%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-hist-misc",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Miscellaneous cell types among confirmed cases",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 7.3,
+     "numerator": 698
+    }
+   ],
+   "assessment": "At diagnosis, 2018 registry year",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, histology type",
+    "text": "miscellaneous cell types | 698 (7.3%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-hist-missing",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Histology not recorded among confirmed cases",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 19.9,
+     "numerator": 1890
+    }
+   ],
+   "assessment": "At diagnosis, 2018 registry year",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, histology type",
+    "text": "NA | 1,890 (19.9%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-stage-1",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Stage I at diagnosis among confirmed cases",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 4.2,
+     "numerator": 402
+    }
+   ],
+   "assessment": "At diagnosis; stage is missing for part of the cohort",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, stage",
+    "text": "I | 402 (4.2%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-stage-2",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Stage II at diagnosis among confirmed cases",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 10,
+     "numerator": 955
+    }
+   ],
+   "assessment": "At diagnosis; stage is missing for part of the cohort",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, stage",
+    "text": "II | 955 (10%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-stage-3",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Stage III at diagnosis among confirmed cases",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 13.2,
+     "numerator": 1252
+    }
+   ],
+   "assessment": "At diagnosis; stage is missing for part of the cohort",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, stage",
+    "text": "III | 1,252 (13.2%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-stage-4",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Stage IV at diagnosis among confirmed cases",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 35.1,
+     "numerator": 3343
+    }
+   ],
+   "assessment": "At diagnosis; stage is missing for part of the cohort",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, stage",
+    "text": "IV | 3,343 (35.1%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-stage-missing",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Stage not recorded at diagnosis among confirmed cases",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 37.5,
+     "numerator": 3567
+    }
+   ],
+   "assessment": "At diagnosis; stage is missing for part of the cohort",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, stage",
+    "text": "NA | 3,567 (37.5%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-tx-surgery",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Surgery recorded",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 35.0,
+     "numerator": 3327
+    }
+   ],
+   "assessment": "Treatment database record; timing and intent are not stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, applied oncology treatment",
+    "text": "surgery | 3,327 (35.0%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-tx-chemo",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Chemotherapy recorded",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 42.9,
+     "numerator": 4087
+    }
+   ],
+   "assessment": "Treatment database record; timing and intent are not stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, applied oncology treatment",
+    "text": "chemotherapy | 4,087 (42.9%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-tx-radio",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Radiotherapy recorded",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 28.4,
+     "numerator": 2704
+    }
+   ],
+   "assessment": "Treatment database record; timing and intent are not stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, applied oncology treatment",
+    "text": "irradiation | 2,704 (28.4%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-tx-ici",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Immune checkpoint inhibitor recorded",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 6.5,
+     "numerator": 614
+    }
+   ],
+   "assessment": "Treatment database record; timing and intent are not stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, applied oncology treatment",
+    "text": "immune checkpoint inhibitors | 614 (6.5%)"
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "39209889-tx-none",
+   "cohort": "p360-hu-2018",
+   "endpoint": "No oncology treatment recorded",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 35.4,
+     "numerator": 3366
+    }
+   ],
+   "assessment": "Treatment database record; timing and intent are not stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 1, applied oncology treatment",
+    "text": "none | 3,366 (35.4%)"
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "39209889-ici-stage4",
+   "cohort": "p360-hu-ici",
+   "endpoint": "Stage IV diagnosis among patients given an immune checkpoint inhibitor",
+   "endpointType": "clinical",
+   "population": "Confirmed cases who received at least one immune checkpoint inhibitor",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Received a checkpoint inhibitor",
+     "numerator": 248,
+     "denominator": 614
+    }
+   ],
+   "assessment": "Stage at diagnosis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Discussion",
+    "text": "Among our 9519 validated cases, 614 patients received at least one of the aforementioned agents, with 248 of these patients being diagnosed at Stage IV."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "id": "39209889-sex-histology",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Histology type by sex",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing, cases with histology recorded",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "categories": [
+    "Small cell carcinoma",
+    "Adenocarcinoma",
+    "Squamous cell carcinoma",
+    "Miscellaneous cell types"
+   ],
+   "groups": [
+    {
+     "group": "Male",
+     "counts": [
+      {
+       "category": "Small cell carcinoma",
+       "n": 537,
+       "percent": 12.1
+      },
+      {
+       "category": "Adenocarcinoma",
+       "n": 2110,
+       "percent": 47.5
+      },
+      {
+       "category": "Squamous cell carcinoma",
+       "n": 1407,
+       "percent": 31.7
+      },
+      {
+       "category": "Miscellaneous cell types",
+       "n": 387,
+       "percent": 8.7
+      }
+     ]
+    },
+    {
+     "group": "Female",
+     "counts": [
+      {
+       "category": "Small cell carcinoma",
+       "n": 443,
+       "percent": 13.9
+      },
+      {
+       "category": "Adenocarcinoma",
+       "n": 1881,
+       "percent": 59
+      },
+      {
+       "category": "Squamous cell carcinoma",
+       "n": 553,
+       "percent": 17.3
+      },
+      {
+       "category": "Miscellaneous cell types",
+       "n": 311,
+       "percent": 9.8
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 2, histology type",
+    "text": "small cell carcinoma 537 (12.1%) 443 (13.9%) adenocarcinoma 2,110 (47.5%) 1,881 (59%) squamous cell carcinoma 1,407 (31.7%) 553 (17.3%) miscellaneous cell types 387 (8.7%) 311 (9.8%)",
+    "tableHeader": "male | female"
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "id": "39209889-sex-stage",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Stage at diagnosis by sex",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing, cases with stage recorded",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "categories": [
+    "I",
+    "II",
+    "III",
+    "IV"
+   ],
+   "groups": [
+    {
+     "group": "Male",
+     "counts": [
+      {
+       "category": "I",
+       "n": 176,
+       "percent": 5.1
+      },
+      {
+       "category": "II",
+       "n": 564,
+       "percent": 16.3
+      },
+      {
+       "category": "III",
+       "n": 749,
+       "percent": 21.6
+      },
+      {
+       "category": "IV",
+       "n": 1971,
+       "percent": 57.0
+      }
+     ]
+    },
+    {
+     "group": "Female",
+     "counts": [
+      {
+       "category": "I",
+       "n": 226,
+       "percent": 9.1
+      },
+      {
+       "category": "II",
+       "n": 391,
+       "percent": 15.7
+      },
+      {
+       "category": "III",
+       "n": 503,
+       "percent": 20.2
+      },
+      {
+       "category": "IV",
+       "n": 1372,
+       "percent": 55.1
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 2, stage",
+    "text": "I 176 (5.1%) 226 (9.1%) II 564 (16.3%) 391 (15.7%) III 749 (21.6%) 503 (20.2%) IV 1,971 (57.0%) 1,372 (55.1%)",
+    "tableHeader": "male | female"
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "id": "39209889-sex-age-test",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Age at diagnosis, male versus female",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "groups": [
+    "Male",
+    "Female"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.006,
+    "relation": "equal",
+    "test": "Mann-Whitney"
+   },
+   "direction": "Median 66 years in males and 67 years in females",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 2, age",
+    "text": "Age—median (min; max) 66 (20; 96) 67 (27; 100) 0.006 (Mann–Whitney)",
+    "tableHeader": "male | female"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "id": "39209889-sex-age",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Median age at diagnosis by sex",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "measure": "Age at diagnosis",
+   "measureUnit": "years",
+   "groups": [
+    {
+     "group": "Male",
+     "summary": {
+      "statistic": "median",
+      "value": 66,
+      "spread": {
+       "type": "range",
+       "lower": 20,
+       "upper": 96
+      }
+     }
+    },
+    {
+     "group": "Female",
+     "summary": {
+      "statistic": "median",
+      "value": 67,
+      "spread": {
+       "type": "range",
+       "lower": 27,
+       "upper": 100
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 2, age",
+    "text": "Age-median (min; max) | 66 (20; 96) | 67 (27; 100)",
+    "tableHeader": "male | female"
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "id": "39209889-sex-adeno-test",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Adenocarcinoma share by sex",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing, cases with histology recorded",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "groups": [
+    "Male",
+    "Female"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Chi-square"
+   },
+   "direction": "Higher in females: 59% against 47.5%",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Results, Descriptive statistics",
+    "text": "Gender specific analyses revealed that adenocarcinoma was the most common tumor among both sexes, its frequency was significantly higher in females than in males (59% vs 47.5%, respectively, P < 0.001). Squamous cell carcinoma was relatively more common among males compared to females (31.7% vs. 17.3%, respectively, P < 0.001)."
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "id": "39209889-sex-squamous-test",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Squamous cell carcinoma share by sex",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing, cases with histology recorded",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "groups": [
+    "Male",
+    "Female"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Chi-square"
+   },
+   "direction": "Higher in males: 31.7% against 17.3%",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Results, Descriptive statistics",
+    "text": "Gender specific analyses revealed that adenocarcinoma was the most common tumor among both sexes, its frequency was significantly higher in females than in males (59% vs 47.5%, respectively, P < 0.001). Squamous cell carcinoma was relatively more common among males compared to females (31.7% vs. 17.3%, respectively, P < 0.001)."
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "id": "39209889-sex-histology-test",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Distribution of histology types by sex",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing, cases with histology recorded",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "groups": [
+    "Male",
+    "Female"
+   ],
+   "hypothesisTest": {
+    "pValue": 1.4e-43,
+    "relation": "equal",
+    "test": "Chi-square"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 2",
+    "text": "Histology type 1.4 × 10−43 (Chi-square)",
+    "tableHeader": "male | female"
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "id": "39209889-sex-stage-test",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Distribution of stage by sex",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing, cases with stage recorded",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "groups": [
+    "Male",
+    "Female"
+   ],
+   "hypothesisTest": {
+    "pValue": 2.1e-51,
+    "relation": "equal",
+    "test": "Chi-square"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 2",
+    "text": "Stage 2.1 × 10−51 (Chi-square)",
+    "tableHeader": "male | female"
+   }
+  },
+  {
+   "kind": "landmark-rate",
+   "id": "39209889-os-5y",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Five-year overall survival",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "timeOrigin": "diagnosis",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Overall survival was determined as the time period from the diagnosis to the date of the last visit or death."
+   },
+   "missingData": "Last follow-up was 28 February 2023, so people diagnosed during 2018 could not all have been followed for five years. The paper prints no number at risk or censoring account.",
+   "groups": [
+    {
+     "group": "All confirmed cases",
+     "percent": 14.8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Results, survival of patients diagnosed in 2018",
+    "text": "The 5 year overall survival of our lung cancer cohort was 14.8%."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "39209889-os-median-sex",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Median overall survival by sex",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "timeOrigin": "diagnosis",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Female",
+     "median": 9
+    },
+    {
+     "group": "Male",
+     "median": 6
+    }
+   ],
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Overall survival was determined as the time period from the diagnosis to the date of the last visit or death."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Results, survival of patients diagnosed in 2018",
+    "text": "Kaplan–Meier and log-rank analyses revealed that female patients had significantly better overall survival compared to males, with median survival times of 9 months and 6 months, respectively (Fig. 2A)."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "39209889-os-median-age",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Median overall survival by age quartile",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "timeOrigin": "diagnosis",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Age 20 to 61",
+     "median": 10
+    },
+    {
+     "group": "Age 62 to 66",
+     "median": 8
+    },
+    {
+     "group": "Age 67 to 72",
+     "median": 7
+    },
+    {
+     "group": "Age 73 to 100",
+     "median": 3
+    }
+   ],
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Overall survival was determined as the time period from the diagnosis to the date of the last visit or death."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Results, survival of patients diagnosed in 2018",
+    "text": "The median survival of 20–61 age group was 10 months, but this number in group 62–66 was 8 months, in group 67–72 it was 7 months, while in the oldest category, group 73–100 it proved to be only 3 months."
+   }
+  },
+  {
+   "kind": "median-time-to-event",
+   "id": "39209889-os-median-histology",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Median overall survival by histology type",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing, cases with histology recorded",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "timeOrigin": "diagnosis",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Adenocarcinoma",
+     "median": 11
+    },
+    {
+     "group": "Squamous cell carcinoma",
+     "median": 10
+    },
+    {
+     "group": "Small cell carcinoma",
+     "median": 7
+    },
+    {
+     "group": "Miscellaneous cell types",
+     "median": 4
+    }
+   ],
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Overall survival was determined as the time period from the diagnosis to the date of the last visit or death."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Results, survival of patients diagnosed in 2018",
+    "text": "In survival, significant difference was found among the different subtypes of lung cancers: adenocarcinoma cases were associated with the most favorable survival (median: 11 moths), followed by squamous cell carcinoma (median: 10 months), small cell carcinoma (median: 7 months), and miscellaneous cell types with a 4 month median (Fig. 2C)."
+   }
+  },
+  {
+   "kind": "stated-comparison",
+   "id": "39209889-os-curve-sex",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Overall survival curves by sex",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "timeOrigin": "diagnosis",
+   "groups": [
+    {
+     "group": "Female"
+    },
+    {
+     "group": "Male"
+    }
+   ],
+   "direction": "Females had significantly better overall survival than males",
+   "testNamed": "Log-rank test; no p-value is printed in the text",
+   "numbersIn": "Figure 2A",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Results, survival of patients diagnosed in 2018",
+    "text": "Kaplan–Meier and log-rank analyses revealed that female patients had significantly better overall survival compared to males, with median survival times of 9 months and 6 months, respectively (Fig. 2A)."
+   }
+  },
+  {
+   "kind": "stated-comparison",
+   "id": "39209889-os-curve-histology",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Overall survival curves across histology types",
+   "endpointType": "clinical",
+   "population": "Lung cancer (ICD-10 C34) cases discovered in 2018, confirmed in the Hungarian National Cancer Registry after data cleansing, cases with histology recorded",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "timeOrigin": "diagnosis",
+   "groups": [
+    {
+     "group": "Adenocarcinoma"
+    },
+    {
+     "group": "Squamous cell carcinoma"
+    },
+    {
+     "group": "Small cell carcinoma"
+    },
+    {
+     "group": "Miscellaneous cell types"
+    }
+   ],
+   "direction": "A significant difference across subtypes, with adenocarcinoma most favourable",
+   "numbersIn": "Figure 2C",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Results, survival of patients diagnosed in 2018",
+    "text": "In survival, significant difference was found among the different subtypes of lung cancers: adenocarcinoma cases were associated with the most favorable survival (median: 11 moths), followed by squamous cell carcinoma (median: 10 months), small cell carcinoma (median: 7 months), and miscellaneous cell types with a 4 month median (Fig. 2C)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "39209889-cox-age",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Death after diagnosis, Cox regression",
+   "endpointType": "clinical",
+   "population": "Confirmed cases in the multivariate model; the number fitted is not stated",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "measure": "hazard-ratio",
+   "estimate": 1.02,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.016,
+    "upper": 1.023
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Histology type",
+     "Stage"
+    ]
+   },
+   "adjustment": "adjusted",
+   "timeOrigin": "diagnosis",
+   "perUnit": "Age (the row is labelled age-median)",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Cox regression"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 3",
+    "text": "Age-median (min; max) | 1.02 (1.016-1.023) | < 0.001",
+    "tableHeader": "RR (95% CI) | P"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "39209889-cox-sclc",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Death after diagnosis, Cox regression",
+   "endpointType": "clinical",
+   "population": "Confirmed cases in the multivariate model; the number fitted is not stated",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "measure": "hazard-ratio",
+   "estimate": 1.342,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.231,
+    "upper": 1.463
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Histology type",
+     "Stage"
+    ]
+   },
+   "adjustment": "adjusted",
+   "timeOrigin": "diagnosis",
+   "group": "Small cell carcinoma",
+   "referenceGroup": "Adenocarcinoma",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal",
+    "test": "Cox regression"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 3",
+    "text": "Histology type (reference: adenocarcinoma) small cell carcinoma squamous cell carcinoma miscellaneous cell types 1.342 (1.231-1.463) 1.116 (1.039-1.200) 1.570 (1.405-1.754) 0.001 0.002 < 0.001",
+    "tableHeader": "RR (95% CI) | P"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "39209889-cox-squamous",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Death after diagnosis, Cox regression",
+   "endpointType": "clinical",
+   "population": "Confirmed cases in the multivariate model; the number fitted is not stated",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "measure": "hazard-ratio",
+   "estimate": 1.116,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.039,
+    "upper": 1.2
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Histology type",
+     "Stage"
+    ]
+   },
+   "adjustment": "adjusted",
+   "timeOrigin": "diagnosis",
+   "group": "Squamous cell carcinoma",
+   "referenceGroup": "Adenocarcinoma",
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal",
+    "test": "Cox regression"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 3",
+    "text": "Histology type (reference: adenocarcinoma) small cell carcinoma squamous cell carcinoma miscellaneous cell types 1.342 (1.231-1.463) 1.116 (1.039-1.200) 1.570 (1.405-1.754) 0.001 0.002 < 0.001",
+    "tableHeader": "RR (95% CI) | P"
+   },
+   "context": {
+    "location": "Results, survival of patients diagnosed in 2018",
+    "text": "Following the same logic, patients diagnosed with squamous cell carcinoma had a 11% (P = 0.002) higher likelihood of dying"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "39209889-cox-misc",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Death after diagnosis, Cox regression",
+   "endpointType": "clinical",
+   "population": "Confirmed cases in the multivariate model; the number fitted is not stated",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "measure": "hazard-ratio",
+   "estimate": 1.57,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.405,
+    "upper": 1.754
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Histology type",
+     "Stage"
+    ]
+   },
+   "adjustment": "adjusted",
+   "timeOrigin": "diagnosis",
+   "group": "Miscellaneous cell types",
+   "referenceGroup": "Adenocarcinoma",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Cox regression"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 3",
+    "text": "Histology type (reference: adenocarcinoma) small cell carcinoma squamous cell carcinoma miscellaneous cell types 1.342 (1.231-1.463) 1.116 (1.039-1.200) 1.570 (1.405-1.754) 0.001 0.002 < 0.001",
+    "tableHeader": "RR (95% CI) | P"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "39209889-cox-stage2",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Death after diagnosis, Cox regression",
+   "endpointType": "clinical",
+   "population": "Confirmed cases in the multivariate model; the number fitted is not stated",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "measure": "hazard-ratio",
+   "estimate": 2.151,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.786,
+    "upper": 2.592
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Histology type",
+     "Stage"
+    ]
+   },
+   "adjustment": "adjusted",
+   "timeOrigin": "diagnosis",
+   "group": "Stage II",
+   "referenceGroup": "Stage I",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Cox regression"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 3",
+    "text": "Stage (Reference: I) II III IV 2.151 (1.786-2.592) 4.121 (3.446-4.927) 4.784 (4.144-5.523) < 0.001 < 0.001 < 0.001",
+    "tableHeader": "RR (95% CI) | P"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "39209889-cox-stage3",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Death after diagnosis, Cox regression",
+   "endpointType": "clinical",
+   "population": "Confirmed cases in the multivariate model; the number fitted is not stated",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "measure": "hazard-ratio",
+   "estimate": 4.121,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 3.446,
+    "upper": 4.927
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Histology type",
+     "Stage"
+    ]
+   },
+   "adjustment": "adjusted",
+   "timeOrigin": "diagnosis",
+   "group": "Stage III",
+   "referenceGroup": "Stage I",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Cox regression"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 3",
+    "text": "Stage (Reference: I) II III IV 2.151 (1.786-2.592) 4.121 (3.446-4.927) 4.784 (4.144-5.523) < 0.001 < 0.001 < 0.001",
+    "tableHeader": "RR (95% CI) | P"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "id": "39209889-cox-stage4",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Death after diagnosis, Cox regression",
+   "endpointType": "clinical",
+   "population": "Confirmed cases in the multivariate model; the number fitted is not stated",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "measure": "hazard-ratio",
+   "estimate": 4.784,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 4.144,
+    "upper": 5.523
+   },
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age",
+     "Histology type",
+     "Stage"
+    ]
+   },
+   "adjustment": "adjusted",
+   "timeOrigin": "diagnosis",
+   "group": "Stage IV",
+   "referenceGroup": "Stage I",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Cox regression"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Table 3",
+    "text": "Stage (Reference: I) II III IV 2.151 (1.786-2.592) 4.121 (3.446-4.927) 4.784 (4.144-5.523) < 0.001 < 0.001 < 0.001",
+    "tableHeader": "RR (95% CI) | P"
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "id": "39209889-asr-all",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Standardised lung cancer incidence",
+   "endpointType": "clinical",
+   "population": "Hungary, both sexes, 2018 after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "measure": "Age-standardised incidence, European Standard Population 1976, lung and trachea",
+   "measureUnit": "per 100,000",
+   "timepoint": "2018",
+   "groups": [
+    {
+     "group": "Both sexes",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 68.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Results, correction of annual incidence",
+    "text": "In 2018, the standardized annual lung cancer incidence in Hungary was 68.4 per 100 thousand capita, with 92.9 per 100 thousand for males and 50.6 per 100 thousand for females."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "id": "39209889-asr-male",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Standardised lung cancer incidence",
+   "endpointType": "clinical",
+   "population": "Hungarian males, 2018 after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "measure": "Age-standardised incidence, European Standard Population 1976, lung and trachea",
+   "measureUnit": "per 100,000",
+   "timepoint": "2018",
+   "groups": [
+    {
+     "group": "Males",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 92.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Results, correction of annual incidence",
+    "text": "In 2018, the standardized annual lung cancer incidence in Hungary was 68.4 per 100 thousand capita, with 92.9 per 100 thousand for males and 50.6 per 100 thousand for females."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "id": "39209889-asr-female",
+   "cohort": "p360-hu-2018",
+   "endpoint": "Standardised lung cancer incidence",
+   "endpointType": "clinical",
+   "population": "Hungarian females, 2018 after data cleansing",
+   "groupBasis": "single-group",
+   "analysisUnit": "patients",
+   "measure": "Age-standardised incidence, European Standard Population 1976, lung and trachea",
+   "measureUnit": "per 100,000",
+   "timepoint": "2018",
+   "groups": [
+    {
+     "group": "Females",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 50.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11362303/",
+    "location": "Results, correction of annual incidence",
+    "text": "In 2018, the standardized annual lung cancer incidence in Hungary was 68.4 per 100 thousand capita, with 92.9 per 100 thousand for males and 50.6 per 100 thousand for females."
+   }
+  }
+ ],
+ "39232164": [
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "Cancer cell detection, macro average over 15 datasets",
+   "evaluationPopulation": "13,661 whole-slide images from 15 independent datasets covering 11 cancer sites",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.9397,
+   "validation": "external",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, cancer cell detection",
+    "text": "CHIEF achieved a macro-average AUROC of 0.9397 across 15 datasets representing 11 cancer types (Fig. 2a), which is approximately 10% higher than that attained by DSMIL, 12% higher than that of ABMIL, and 14% higher than that of CLAM."
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "id": "39232164-detect-cptac",
+   "cohort": "p360-chief-detection",
+   "endpoint": "Cancer detection AUROC in the CPTAC datasets",
+   "endpointType": "biomarker",
+   "population": "CPTAC datasets among the detection test sets",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "specimens",
+   "groups": [
+    "CHIEF",
+    "Other methods"
+   ],
+   "direction": "CHIEF higher",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "DeLong test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, cancer cell detection",
+    "text": "Both CHIEF and the set of baseline methods had lower performance in CPTAC. Nonetheless, CHIEF significantly outperformed all other methods in cancer cell identification in these datasets (DeLong test P-value < 0.001)."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "id": "39232164-origin-independent-mix",
+   "cohort": "p360-chief-origin-independent",
+   "endpoint": "Cancer types of the CPTAC tumour-origin test slides",
+   "endpointType": "biomarker",
+   "population": "CPTAC primary tumour slides with magnification information",
+   "groupBasis": "single-group",
+   "analysisUnit": "specimens",
+   "categories": [
+    "Lung",
+    "Endometrial",
+    "Breast",
+    "Head and neck",
+    "Colorectal",
+    "Ovarian",
+    "Glioma",
+    "Renal",
+    "Pancreatic"
+   ],
+   "groups": [
+    {
+     "group": "CPTAC slides",
+     "denominator": 3019,
+     "counts": [
+      {
+       "category": "Lung",
+       "n": 853
+      },
+      {
+       "category": "Endometrial",
+       "n": 277
+      },
+      {
+       "category": "Breast",
+       "n": 328
+      },
+      {
+       "category": "Head and neck",
+       "n": 287
+      },
+      {
+       "category": "Colorectal",
+       "n": 192
+      },
+      {
+       "category": "Ovarian",
+       "n": 116
+      },
+      {
+       "category": "Glioma",
+       "n": 239
+      },
+      {
+       "category": "Renal",
+       "n": 331
+      },
+      {
+       "category": "Pancreatic",
+       "n": 396
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Methods, Tumor Origin Identification Task",
+    "text": "After removing WSIs without magnification information, a total of 3,019 slides remained from CPTAC, which included 853 slides with lung cancers, 277 with endometrial cancers, 328 with breast cancers, 287 with head and neck cancers, 192 with colorectal cancers, 116 with ovarian cancers, 239 with gliomas, 331 with renal cancers, and 396 with pancreatic cancers."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "TP53 mutation, low-grade glioma",
+   "evaluationPopulation": "TCGA slides, cross-validated",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.8756,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.8624,
+    "upper": 0.8888
+   },
+   "validation": "cross-validated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, prevalent genetic mutations",
+    "text": "Consistent with prior studies18,36, pathology images contain strong signals related to TP53 mutation across 19 cancer types, with high AUROCs in low-grade glioma (LGG) (0.8756; 95% CI: 0.8624-0.8888), adrenal carcinoma (0.8119; 95% CI: 0.7488-0.8751), and uterine corpus endometrial carcinoma (UCEC) (0.8115; 95% CI: 0.7971-0.8259)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "TP53 mutation, adrenal carcinoma",
+   "evaluationPopulation": "TCGA slides, cross-validated",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.8119,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7488,
+    "upper": 0.8751
+   },
+   "validation": "cross-validated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, prevalent genetic mutations",
+    "text": "Consistent with prior studies18,36, pathology images contain strong signals related to TP53 mutation across 19 cancer types, with high AUROCs in low-grade glioma (LGG) (0.8756; 95% CI: 0.8624-0.8888), adrenal carcinoma (0.8119; 95% CI: 0.7488-0.8751), and uterine corpus endometrial carcinoma (UCEC) (0.8115; 95% CI: 0.7971-0.8259)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "TP53 mutation, endometrial carcinoma",
+   "evaluationPopulation": "TCGA slides, cross-validated",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.8115,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7971,
+    "upper": 0.8259
+   },
+   "validation": "cross-validated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, prevalent genetic mutations",
+    "text": "Consistent with prior studies18,36, pathology images contain strong signals related to TP53 mutation across 19 cancer types, with high AUROCs in low-grade glioma (LGG) (0.8756; 95% CI: 0.8624-0.8888), adrenal carcinoma (0.8119; 95% CI: 0.7488-0.8751), and uterine corpus endometrial carcinoma (UCEC) (0.8115; 95% CI: 0.7971-0.8259)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "GTF2I mutation, thymic epithelial tumours",
+   "evaluationPopulation": "TCGA slides, cross-validated",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.9111,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.8935,
+    "upper": 0.9287
+   },
+   "validation": "cross-validated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, prevalent genetic mutations",
+    "text": "CHIEF also identified mutations in GTF2I, which occur in 43.4% of patients with thymic epithelial tumors37, with an AUROC of 0.9111 (95% CI: 0.8935-0.9287). Furthermore, CHIEF predicted BAP1 mutation in uveal melanoma (AUROC=0.817; 95% CI: 0.7668-0.8672), which is observed in approximately 45% of uveal melanoma cases38."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "BAP1 mutation, uveal melanoma",
+   "evaluationPopulation": "TCGA slides, cross-validated",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.817,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7668,
+    "upper": 0.8672
+   },
+   "validation": "cross-validated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, prevalent genetic mutations",
+    "text": "CHIEF also identified mutations in GTF2I, which occur in 43.4% of patients with thymic epithelial tumors37, with an AUROC of 0.9111 (95% CI: 0.8935-0.9287). Furthermore, CHIEF predicted BAP1 mutation in uveal melanoma (AUROC=0.817; 95% CI: 0.7668-0.8672), which is observed in approximately 45% of uveal melanoma cases38."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "EZH2 mutation, diffuse large B-cell lymphoma",
+   "evaluationPopulation": "TCGA slides, cross-validated",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.9571,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.9321,
+    "upper": 0.9822
+   },
+   "validation": "cross-validated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, mutations related to targeted therapies",
+    "text": "Mutations with high prediction performance included EZH2 in diffuse large B-cell lymphoma (AUROC=0.9571; 95% CI: 0.9321-0.9822), NTRK1 in stomach adenocarcinoma (AUROC=0.8192; 95% CI: 0.7767-0.8618), BRCA2 in prostate adenocarcinoma (AUROC=0.8938; 95% CI: 0.8310-0.9567), BRAF in thyroid carcinoma (AUROC=0.8889; 95% CI: 0.87150.9064), ERBB2 in lung squamous cell carcinoma (LUSC) (AUROC=0.8211; 95% CI: 0.7597-0.8826), and FGFR3 in bladder urothelial carcinoma (AUROC=0.8161; 95% CI: 0.7921-0.8402)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "NTRK1 mutation, stomach adenocarcinoma",
+   "evaluationPopulation": "TCGA slides, cross-validated",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.8192,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7767,
+    "upper": 0.8618
+   },
+   "validation": "cross-validated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, mutations related to targeted therapies",
+    "text": "Mutations with high prediction performance included EZH2 in diffuse large B-cell lymphoma (AUROC=0.9571; 95% CI: 0.9321-0.9822), NTRK1 in stomach adenocarcinoma (AUROC=0.8192; 95% CI: 0.7767-0.8618), BRCA2 in prostate adenocarcinoma (AUROC=0.8938; 95% CI: 0.8310-0.9567), BRAF in thyroid carcinoma (AUROC=0.8889; 95% CI: 0.87150.9064), ERBB2 in lung squamous cell carcinoma (LUSC) (AUROC=0.8211; 95% CI: 0.7597-0.8826), and FGFR3 in bladder urothelial carcinoma (AUROC=0.8161; 95% CI: 0.7921-0.8402)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "BRCA2 mutation, prostate adenocarcinoma",
+   "evaluationPopulation": "TCGA slides, cross-validated",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.8938,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.831,
+    "upper": 0.9567
+   },
+   "validation": "cross-validated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, mutations related to targeted therapies",
+    "text": "Mutations with high prediction performance included EZH2 in diffuse large B-cell lymphoma (AUROC=0.9571; 95% CI: 0.9321-0.9822), NTRK1 in stomach adenocarcinoma (AUROC=0.8192; 95% CI: 0.7767-0.8618), BRCA2 in prostate adenocarcinoma (AUROC=0.8938; 95% CI: 0.8310-0.9567), BRAF in thyroid carcinoma (AUROC=0.8889; 95% CI: 0.87150.9064), ERBB2 in lung squamous cell carcinoma (LUSC) (AUROC=0.8211; 95% CI: 0.7597-0.8826), and FGFR3 in bladder urothelial carcinoma (AUROC=0.8161; 95% CI: 0.7921-0.8402)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "BRAF mutation, thyroid carcinoma",
+   "evaluationPopulation": "TCGA slides, cross-validated",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.8889,
+   "validation": "cross-validated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, mutations related to targeted therapies",
+    "text": "Mutations with high prediction performance included EZH2 in diffuse large B-cell lymphoma (AUROC=0.9571; 95% CI: 0.9321-0.9822), NTRK1 in stomach adenocarcinoma (AUROC=0.8192; 95% CI: 0.7767-0.8618), BRCA2 in prostate adenocarcinoma (AUROC=0.8938; 95% CI: 0.8310-0.9567), BRAF in thyroid carcinoma (AUROC=0.8889; 95% CI: 0.87150.9064), ERBB2 in lung squamous cell carcinoma (LUSC) (AUROC=0.8211; 95% CI: 0.7597-0.8826), and FGFR3 in bladder urothelial carcinoma (AUROC=0.8161; 95% CI: 0.7921-0.8402)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "ERBB2 mutation, lung squamous cell carcinoma",
+   "evaluationPopulation": "TCGA slides, cross-validated",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.8211,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7597,
+    "upper": 0.8826
+   },
+   "validation": "cross-validated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, mutations related to targeted therapies",
+    "text": "Mutations with high prediction performance included EZH2 in diffuse large B-cell lymphoma (AUROC=0.9571; 95% CI: 0.9321-0.9822), NTRK1 in stomach adenocarcinoma (AUROC=0.8192; 95% CI: 0.7767-0.8618), BRCA2 in prostate adenocarcinoma (AUROC=0.8938; 95% CI: 0.8310-0.9567), BRAF in thyroid carcinoma (AUROC=0.8889; 95% CI: 0.87150.9064), ERBB2 in lung squamous cell carcinoma (LUSC) (AUROC=0.8211; 95% CI: 0.7597-0.8826), and FGFR3 in bladder urothelial carcinoma (AUROC=0.8161; 95% CI: 0.7921-0.8402)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "FGFR3 mutation, bladder urothelial carcinoma",
+   "evaluationPopulation": "TCGA slides, cross-validated",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.8161,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7921,
+    "upper": 0.8402
+   },
+   "validation": "cross-validated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, mutations related to targeted therapies",
+    "text": "Mutations with high prediction performance included EZH2 in diffuse large B-cell lymphoma (AUROC=0.9571; 95% CI: 0.9321-0.9822), NTRK1 in stomach adenocarcinoma (AUROC=0.8192; 95% CI: 0.7767-0.8618), BRCA2 in prostate adenocarcinoma (AUROC=0.8938; 95% CI: 0.8310-0.9567), BRAF in thyroid carcinoma (AUROC=0.8889; 95% CI: 0.87150.9064), ERBB2 in lung squamous cell carcinoma (LUSC) (AUROC=0.8211; 95% CI: 0.7597-0.8826), and FGFR3 in bladder urothelial carcinoma (AUROC=0.8161; 95% CI: 0.7921-0.8402)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "Prevalent mutation prediction, macro average compared with PC-CHiP",
+   "evaluationPopulation": "TCGA slides",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.7043,
+   "validation": "cross-validated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, prevalent genetic mutations",
+    "text": "Compared with the state-of-the-art method for histopathology-based genomic mutation prediction (i.e., the PC-CHiP method36; Supplementary Fig. 2), CHIEF showed significantly higher performance (Wilcoxon signed-rank test P-value < 0.001), with a macro-average AUROC of 0.7043 (range: 0.51 to 0.89). In contrast, the PC-CHiP method attained a macro-average AUROC of 0.6523 (range: 0.39 to 0.92)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "PC-CHiP",
+   "predictionTask": "Prevalent mutation prediction, macro average",
+   "evaluationPopulation": "TCGA slides; reported comparator results",
+   "evaluationUnit": "whole-slide images",
+   "auroc": 0.6523,
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, prevalent genetic mutations",
+    "text": "Compared with the state-of-the-art method for histopathology-based genomic mutation prediction (i.e., the PC-CHiP method36; Supplementary Fig. 2), CHIEF showed significantly higher performance (Wilcoxon signed-rank test P-value < 0.001), with a macro-average AUROC of 0.7043 (range: 0.51 to 0.89). In contrast, the PC-CHiP method attained a macro-average AUROC of 0.6523 (range: 0.39 to 0.92)."
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "id": "39232164-mutation-wilcoxon",
+   "cohort": "p360-chief-mutation",
+   "endpoint": "Mutation prediction AUROC against PC-CHiP",
+   "endpointType": "biomarker",
+   "population": "TCGA mutation prediction tasks",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "features",
+   "groups": [
+    "CHIEF",
+    "PC-CHiP"
+   ],
+   "direction": "CHIEF higher",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "test": "Wilcoxon signed-rank test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, prevalent genetic mutations",
+    "text": "Compared with the state-of-the-art method for histopathology-based genomic mutation prediction (i.e., the PC-CHiP method36; Supplementary Fig. 2), CHIEF showed significantly higher performance (Wilcoxon signed-rank test P-value < 0.001), with a macro-average AUROC of 0.7043 (range: 0.51 to 0.89). In contrast, the PC-CHiP method attained a macro-average AUROC of 0.6523 (range: 0.39 to 0.92)."
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "id": "39232164-idh-test",
+   "cohort": "p360-chief-idh",
+   "endpoint": "IDH status prediction against baseline methods",
+   "endpointType": "biomarker",
+   "population": "Six glioma datasets stratified by histological grade, held-out and independent",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "specimens",
+   "groups": [
+    "CHIEF",
+    "Other baseline methods"
+   ],
+   "direction": "CHIEF higher",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "test": "Wilcoxon signed-rank test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, IDH status prediction",
+    "text": "The CHIEF model demonstrated superior performance compared to other baseline methods in both the held-out and independent test sets (Wilcoxon signed-rank test P-value < 0.01; Fig. 4a and Supplementary Fig. 3)."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "id": "39232164-msi-cohorts",
+   "cohort": "p360-chief-msi",
+   "endpoint": "Microsatellite status of the MSI prediction cohorts",
+   "endpointType": "biomarker",
+   "population": "Colorectal cancer whole-slide images with MSI labels",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "specimens",
+   "categories": [
+    "MSI-high",
+    "MSI-low"
+   ],
+   "groups": [
+    {
+     "group": "TCGA-COAD",
+     "denominator": 437,
+     "counts": [
+      {
+       "category": "MSI-high",
+       "n": 63
+      },
+      {
+       "category": "MSI-low",
+       "n": 374
+      }
+     ]
+    },
+    {
+     "group": "PAIP2020",
+     "denominator": 77,
+     "counts": [
+      {
+       "category": "MSI-high",
+       "n": 19
+      },
+      {
+       "category": "MSI-low",
+       "n": 58
+      }
+     ]
+    },
+    {
+     "group": "CPTAC-COAD",
+     "denominator": 221,
+     "counts": [
+      {
+       "category": "MSI-high",
+       "n": 53
+      },
+      {
+       "category": "MSI-low",
+       "n": 168
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Methods, genomic profile prediction",
+    "text": "We collected our training data from TCGA, which contained 437 WSIs (63 WSIs with MSI-high and 374 WSIs with MSI-low status), and we split this dataset into 4 folds for cross-validation. We further validated our models using independent patient cohorts from PAIP2020 42 and CPTAC-COAD, which contained 77 WSIs (19 WSIs with MSI-high and 58 WSIs with MSI-low) and 221 WSIs (53 WSIs with MSI-high and 168 WSIs with MSI-low), respectively."
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "id": "39232164-necrosis-idh",
+   "cohort": "p360-chief-attention",
+   "endpoint": "Necrotic regions' attention when identifying IDH-wildtype gliomas",
+   "endpointType": "biomarker",
+   "population": "Glioma whole-slide images; the sentence names no cohort",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "specimens",
+   "groups": [
+    "IDH wild-type",
+    "IDH-mutant"
+   ],
+   "direction": "Higher attention to necrotic regions in IDH wild-type",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "test": "Mann-Whitney U test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, IDH status prediction",
+    "text": "Results showed that necrotic regions received significantly higher attention when identifying gliomas with IDH-wildtype status (Mann-Whitney U test p<0.0001; Extended Data Fig. 9b)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "CHIEF",
+   "predictionTask": "Survival prediction, average over cancer types in the held-out test set",
+   "evaluationPopulation": "Held-out test set, stage-stratified models",
+   "evaluationUnit": "patients",
+   "metric": "c-index",
+   "auroc": 0.74,
+   "validation": "held-out",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, survival outcomes",
+    "text": "Overall, CHIEF attained an average c-index of 0.74 across cancer types in the held-out test set (Supplementary Table 3), which was 12% and 7% higher than those of PORPOISE and DSMIL (0.62 and 0.67, respectively)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "PORPOISE histopathology branch",
+   "predictionTask": "Survival prediction, average over cancer types in the held-out test set",
+   "evaluationPopulation": "Held-out test set, stage-stratified models",
+   "evaluationUnit": "patients",
+   "metric": "c-index",
+   "auroc": 0.62,
+   "validation": "held-out",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, survival outcomes",
+    "text": "Overall, CHIEF attained an average c-index of 0.74 across cancer types in the held-out test set (Supplementary Table 3), which was 12% and 7% higher than those of PORPOISE and DSMIL (0.62 and 0.67, respectively)."
+   }
+  },
+  {
+   "kind": "model-discrimination",
+   "model": "DSMIL",
+   "predictionTask": "Survival prediction, average over cancer types in the held-out test set",
+   "evaluationPopulation": "Held-out test set, stage-stratified models",
+   "evaluationUnit": "patients",
+   "metric": "c-index",
+   "auroc": 0.67,
+   "validation": "held-out",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, survival outcomes",
+    "text": "Overall, CHIEF attained an average c-index of 0.74 across cancer types in the held-out test set (Supplementary Table 3), which was 12% and 7% higher than those of PORPOISE and DSMIL (0.62 and 0.67, respectively)."
+   }
+  },
+  {
+   "kind": "comparison-test",
+   "id": "39232164-km-all-cohorts",
+   "cohort": "p360-chief-survival",
+   "endpoint": "Survival curves, longer-term against shorter-term survivors by CHIEF, all cancer types and cohorts",
+   "endpointType": "clinical",
+   "population": "Stage-stratified models across seven cancer types; the figure the sentence cites shows stage I and II",
+   "groupBasis": "measured-characteristic",
+   "analysisUnit": "patients",
+   "groups": [
+    "Longer-term survival",
+    "Shorter-term survival"
+   ],
+   "direction": "Curves differ in every cohort",
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "relation": "less-than",
+    "test": "log-rank test"
+   },
+   "context": {
+    "location": "Methods, survival prediction",
+    "text": "In this prediction task, we used all available overall survival data from CPTAC, PLCO-LUAD, and PLCO-COLON and disease-specific survival information from all other datasets."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, survival outcomes",
+    "text": "In all cancer types and all study cohorts, CHIEF successfully distinguished patients with longer-term survival from those with shorter-term survival (log-rank test p< 0.05; Fig. 5 shows the prediction results of stage I and stage II patients)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "39232164-km-comparators",
+   "cohort": "p360-chief-survival",
+   "endpoint": "Cohorts in which comparator methods did not separate survival (log-rank P above 0.05)",
+   "endpointType": "clinical",
+   "population": "Validation cohorts of the survival analysis, PORPOISE and DSMIL",
+   "groupBasis": "single-group",
+   "analysisUnit": "studies",
+   "groups": [
+    {
+     "group": "Comparator methods",
+     "numerator": 11,
+     "denominator": 15
+    }
+   ],
+   "assessment": "Log-rank test per cohort",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Results, survival outcomes",
+    "text": "In comparison, state-of-the-art deep learning methods (e.g., PORPOISE12 and DSMIL35) cannot reliably differentiate patients with different survival outcomes in the same settings (log-rank test p> 0.05 in 11 out of 15 cohorts; Supplementary Fig. 4)."
+   }
+  },
+  {
+   "kind": "categorical-distribution",
+   "id": "39232164-survival-training-split",
+   "cohort": "p360-chief-survival",
+   "endpoint": "Whole-slide images by role in the survival analysis",
+   "endpointType": "clinical",
+   "population": "17 survival datasets from 6,464 patients",
+   "groupBasis": "single-group",
+   "analysisUnit": "specimens",
+   "categories": [
+    "TCGA training",
+    "CPTAC validation",
+    "Other validation"
+   ],
+   "groups": [
+    {
+     "group": "All survival datasets",
+     "denominator": 9404,
+     "counts": [
+      {
+       "category": "TCGA training",
+       "n": 4749
+      },
+      {
+       "category": "CPTAC validation",
+       "n": 1541
+      },
+      {
+       "category": "Other validation",
+       "n": 3114
+      }
+     ]
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12186853/",
+    "location": "Methods, survival prediction",
+    "text": "We collected 17 datasets, consisting of 9,404 WSIs from 6,464 patients (Supplementary Table 21). We used seven publicly available TCGA cohorts with a total of 4,749 WSIs to train the model, and we employed four publicly available CPTAC datasets (1,541 WSIs) and six institutional datasets (3,114 WSIs) for independent validations."
+   }
+  }
+ ]
+}

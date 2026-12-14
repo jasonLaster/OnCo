@@ -96,3 +96,4 @@ import { pool265 } from "./ingestion-backfill-pool265-detection-prevention-2026-
 import { pool266 } from "./ingestion-backfill-pool266-detection-2026-12"; ingestionPools.push(pool266);
 import { pool267 } from "./ingestion-backfill-pool267-lesotho-her2-2026-12"; ingestionPools.push(pool267);
 import { pool268 } from "./ingestion-backfill-pool268-models-2026-12"; ingestionPools.push(pool268);
+import { pool269 } from "./ingestion-backfill-pool269-pathology-registry-2026-12"; ingestionPools.push(pool269);

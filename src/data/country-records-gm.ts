@@ -48,11 +48,17 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-adegoke-childhood-cancer-gambia-hsr-2024", name: "A prospective registry study of the epidemiology and management of childhood cancer in the Gambia-The first year experience",
     journal: "Health Science Reports", year: 2024, doi: "10.1002/hsr2.70084", pmid: "39319248", authors: "Adegoke S, Jallow C, Ogun O, et al.", paperType: "observational", participants: 44,
-    tldr: "In the first year of a new children's cancer service at The Gambia's teaching hospital, 44 children were seen; the families of 93.8% could not obtain chemotherapy medicines, and no child had radiotherapy.",
-    summary: "A prospective registry study of children with cancer who presented at the paediatric units of Edward Francis Small Teaching Hospital, Banjul, between November 2022 and October 2023, appraising newly established paediatric oncology services.",
-    findings: ["Of 44 children, 12 (27.3%) had Wilms tumour, 11 (25.0%) leukaemia, 8 (18.2%) a germ cell tumour, 6 (13.6%) lymphoma and 4 (9.1%) retinoblastoma.", "The median time from first symptom to diagnosis was 62.5 days.", "Treatment refusal and abandonment rates were 20.5% and 13.6%; families of 93.8% of children could not procure cytotoxic drugs because they were unavailable, too costly, or both.", "Adequate laboratory monitoring was available for 6.8%, and none had platelet transfusion or radiotherapy; 9 (20.5%) completed treatment and 8 (18.2%) died."],
+    tldr: "At a teaching hospital in The Gambia, 30 of the 32 children who needed chemotherapy had trouble getting the medicines on time. No child in the study received radiotherapy.",
+    summary: "The team at Edward Francis Small Teaching Hospital in Banjul recorded how children with cancer reached care, how long diagnosis took and what happened during treatment. Of 45 children seen from November 2022 to October 2023, one came only for follow-up after treatment abroad. The study included the other 44.",
+    sampleFlow: [
+      { stage: "Presented with cancer", n: 45, unit: "patients", excluded: [{ reason: "Seen only for follow-up after treatment abroad", n: 1 }] },
+      { stage: "Included in the analysis", n: 44, unit: "patients" },
+    ],
+    cohorts: [{ name: "First year of the Banjul childhood cancer registry", role: "study-cohort", n: 44, unit: "patients", period: "November 2022 to October 2023",
+      subgroups: [{ label: "Needed chemotherapy", n: 32 }, { label: "Had time to first treatment reported", n: 36 }, { label: "Survival status unknown", n: 17 }] }],
+    findings: ["Of 44 children, 12 had Wilms tumour, 11 leukaemia, 8 a germ cell tumour, 6 lymphoma, 4 retinoblastoma, 2 rhabdomyosarcoma and 1 a central nervous system tumour.", "The median time from first symptom to diagnosis was 62.5 days.", "Caregivers declined treatment for 9 children and stopped it for 6. Of the 32 who needed chemotherapy, 30 (93.8%) could not get the medicines when needed because of cost, lack of supply or both.", "Only 3 of 44 children had adequate laboratory monitoring. None of the 8 who needed platelet concentrate received it.", "By 30 October 2023, 9 children had completed treatment with signs of remission, 10 were still receiving chemotherapy and 8 had died. The team did not know whether the other 17 were alive."],
     whatItMeans: "A children's cancer service now exists in The Gambia, and the study finds it held back by the supply and cost of medicines, laboratory support and blood products.",
-    caveats: ["One hospital and its first year; 44 children.", "Outcomes were reported while 10 children were still receiving chemotherapy."],
+    caveats: ["The registry covers one hospital. Follow-up was incomplete after families declined or stopped treatment or children were referred elsewhere. The recorded deaths cannot establish a survival rate.", "The treatment timing table covers 36 children. The paper does not reconcile that count with its breakdown by treatment or explain why only 32 children appear in the comparison by referral route."],
     cancers: ["childhood-cancers", "wilms-tumor"], institutions: ["efsth-banjul"],
     links: [doi("10.1002/hsr2.70084", "DOI"), pubmed("39319248")] }),
 ];

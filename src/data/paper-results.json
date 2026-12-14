@@ -38182,13 +38182,21 @@
    "kind": "model-discrimination",
    "model": "Pan-cancer detector built on Virchow",
    "predictionTask": "Cancer detection on histopathology",
-   "evaluationPopulation": "Nine common and seven rare cancers",
+   "evaluationPopulation": "Held-out cancer detection specimens from the study centre and external consultations, nine common and seven rare cancer types",
    "evaluationUnit": "Specimen",
    "auroc": 0.95,
+   "n": 6142,
+   "context": {
+    "location": "Methods, Pan-cancer detection",
+    "text": "The pan-cancer detection models are evaluated on a combination of data sourced from MSKCC and external institutions. None of the patients in the evaluation set were seen during training. The dataset contains 22,932 slides from 6,142 specimens across 16 cancer types."
+   },
    "source": {
-    "section": "abstract",
-    "text": "achieving 0.95 specimen-level area under the (receiver operating characteristic) curve across nine common and seven rare cancers."
-   }
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485232/",
+    "location": "Results, Virchow enables pan-cancer detection",
+    "text": "Overall the pan-cancer model achieved an AUC of 0.950 with Virchow embeddings, 0.940 with UNI embeddings, 0.932 with Phikon embeddings and 0.907 with CTransPath embeddings (Fig. 2b; all significantly different with P < 0.0001)."
+   },
+   "validation": "held-out"
   }
  ],
  "39186778": [

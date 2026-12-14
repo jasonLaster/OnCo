@@ -32,16 +32,16 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-khiari-cervical-trends-northern-tunisia-bmc-cancer-2025", name: "Cervical cancer incidence in northern Tunisia, 1994 to 2018, and projections to 2040",
     journal: "BMC Cancer", year: 2025, doi: "10.1186/s12885-025-13626-x", pmid: "40259222", authors: "Khiari H, Abdelfatteh YB, Mahjoub N, Mekni K, Chadli A, Aissi W, Hsairi M.", paperType: "observational",
-    tldr: "Northern Tunisia recorded 3,092 cervical cancers in 1994 to 2018, about 129 a year, and the age-standardised rate fell from 6.6 to 4.7 per 100,000 women over the period.",
+    tldr: "Northern Tunisia recorded 3,092 cervical cancers in 1994 to 2018, and the age-standardised rate fell from 6.6 to 4.7 per 100,000 women over the period.",
     summary: "Published as \"Trends and projections in cervical cancer incidence in northern Tunisia (1994-2040)\". The authors analysed cervical cancers in the Northern Tunisia Cancer Registry with joinpoint regression and projected incidence with an age-period-cohort model.",
     findings: [
-      "3,092 cervical cancers were recorded in 1994 to 2018, an annual number of 129; mean age at diagnosis was 56.",
+      "3,092 cervical cancers were recorded in 1994 to 2018; mean age at diagnosis was 56.",
       "The age-standardised rate fell from 6.6 per 100,000 women in 1994 to 4.7 in 2018, an annual percentage change of -1.8% (95% CI -2.9 to -0.6).",
-      "Rates were stable from 1994 to 1998, fell significantly from 1998 to 2006 (annual change -7.2%, 95% CI -13.0 to -1.0), and did not change significantly from 2006 to 2014.",
+      "Rates were stable from 1994 to 1998, fell significantly from 1998 to 2006 (annual change -7.2%, 95% CI -13.0 to -1.0), and did not change significantly after 2006.",
       "The projected age-standardised rate in 2040 is between 3.8 and 5.8 per 100,000 women.",
     ],
     whatItMeans: "Cervical cancer incidence in northern Tunisia has fallen, and the authors call for a control programme with screening, HPV vaccination for females and timely treatment.",
-    caveats: ["Northern Tunisia only.", "Registry data end in 2018."],
+    caveats: ["Northern Tunisia only.", "Registry data end in 2018.", "The paper disagrees with itself in places: the yearly average it prints does not match its own total and period, its text ends the last trend period in 2014 while its table ends it in 2018, and its abstract attaches the whole-period rate to 2018."],
     institutions: ["institut-salah-azaiez"], cancers: ["cervical"],
     links: [doi("10.1186/s12885-025-13626-x", "BMC Cancer 2025"), pubmed("40259222")] }),
 ];

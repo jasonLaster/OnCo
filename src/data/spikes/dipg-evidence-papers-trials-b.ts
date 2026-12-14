@@ -768,6 +768,8 @@ export const dipgTrialPapersB: PaperInput[] = [
     caveats: [
       "A case series of four children with no comparison group.",
       "The authors themselves say more formal evaluation of bevacizumab in these children is needed.",
+      "The improvement was not always lasting: the case histories report that two of the children who improved later progressed.",
+      "One of the four children had a glioblastoma in the pons, not a typical diffuse pontine glioma. Side effects were not graded.",
     ],
     links: [doi("10.1016/j.ijrobp.2008.12.032", "International Journal of Radiation Oncology, Biology, Physics 2009"), pubmed("19857784"), epmc("19857784")],
     cancers: [CX.dipg], drugs: ["bevacizumab"], terms: ["radiotherapy"], journals: ["ijrobp"] }),

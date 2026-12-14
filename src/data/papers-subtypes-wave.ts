@@ -834,7 +834,7 @@ export const papersSubtypesWave: PaperInput[] = [
     authors: "Plotkin SR, Stemmer-Rachamimov AO, Barker FG, et al.", paperType: "observational", participants: 10, changedPractice: true,
     findings: ["Volumetric tumour response in six of ten patients.", "Hearing improvement in four of seven evaluable patients."],
     whatItMeans: "Bevacizumab is used off label for NF2-related schwannomatosis with growing tumours or declining hearing, supported by later phase 2 trials, and the study opened the search for medical therapy of schwannoma.",
-    caveats: ["Ten patients, retrospective, no control.", "Responses are not permanent and treatment must continue; hypertension and proteinuria limit long-term use."],
+    caveats: ["Ten patients, retrospective, no control. The response definitions were set after a benefit was seen in the first patient.", "The text reports six tumours with an imaging response; Table 1 labels five that way.", "No grade three or four adverse event and no stop for an adverse event were reported, over follow-up of up to sixteen months. The adverse events listed by type add to one more than the stated total.", "How long the benefit lasts, and what happens when treatment stops, were not known."],
     links: [{ label: "N Engl J Med 2009", url: "https://doi.org/10.1056/NEJMoa0902579" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/19587327/" }],
     cancers: ["vestibular-schwannoma"], drugs: ["bevacizumab"], journals: ["nejm"], people: ["scott-plotkin"] }),
 

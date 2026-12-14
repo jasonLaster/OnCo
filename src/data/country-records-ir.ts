@@ -187,17 +187,54 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-golestan-opium-cancer-lancet-glob-health-2020", name: "Opium use and subsequent incidence of cancer: results from the Golestan Cohort Study",
     journal: "The Lancet Global Health", year: 2020, doi: "10.1016/S2214-109X(20)30059-0", pmid: "32353313", authors: "Sheikh M, Shakeri R, Poustchi H, et al.", paperType: "observational", participants: 50045,
-    tldr: "In 50,045 adults followed for a median of ten years in north-east Iran, regular opium use was linked to more cancers of the gullet, stomach, lung, bladder and voice box, rising with dose.",
-    summary: "The Golestan Cohort Study enrolled 50,045 people aged 40 to 75 in north-east Iran and recorded opium use, diet, lifestyle and other exposures with validated questionnaires at enrolment. Over a median ten years of follow-up, 1,833 were diagnosed with cancer, and proportional hazards models estimated the association between opium use and each cancer. The study was funded by World Cancer Research Fund International, Cancer Research UK, Tehran University of Medical Sciences, the US National Cancer Institute and the International Agency for Research on Cancer.",
-    findings: [
-      "Opium use was associated with all cancers combined (hazard ratio 1.40, 95% CI 1.24 to 1.58), gastrointestinal cancers (1.31) and respiratory cancers (2.28), in a dose-dependent manner.",
-      "By site: oesophageal 1.38, gastric 1.36, lung 2.21, bladder 2.86 and laryngeal 2.53; only high-dose use was associated with pancreatic cancer (2.66).",
-      "Associations held among never and ever tobacco users, men and women, and lower and higher socioeconomic groups.",
+    tldr: "In northeast Iran, people who reported regular opium use were more likely to develop cancer during follow-up. The study followed participants for a median of ten years.",
+    summary: "The Golestan Cohort Study enrolled 50,045 adults aged 40 to 75. After excluding 11 people with a previous cancer, researchers followed 50,034 people. They asked about opium use at enrolment and defined regular use as at least once a week for at least six months. Over 531,789 person-years of follow-up, researchers confirmed 1,833 of 1,991 reported cancers. Fewer than 1% of participants were lost to follow-up.",
+    sampleFlow: [
+      { stage: "Enrolled", n: 50045, unit: "patients", excluded: [{ reason: "Cancer diagnosed before enrolment", n: 11 }] },
+      { stage: "Included in the main analysis", n: 50034, unit: "patients" },
+      { stage: "Cancer confirmed after review", n: 1833, unit: "patients" },
     ],
-    whatItMeans: "With the International Agency for Research on Cancer's 2020 classification of opium consumption as carcinogenic to humans, it makes opium a cancer-prevention target in Iran alongside tobacco.",
-    caveats: ["An observational cohort: opium use was self-reported at enrolment and residual confounding cannot be excluded.", "Results come from one region of Iran."],
+    cohorts: [
+      { name: "Golestan Cohort Study", role: "study-cohort", n: 50034, unit: "patients",
+        period: "Enrolled from January 2004 to June 2008",
+        description: "Adults without prior cancer. Follow-up began at enrolment. Researchers used age as the time scale and stopped counting at first cancer, death, last contact or the study cutoff.",
+        subgroups: [{ label: "Never used opium", n: 41548 }, { label: "Only smoked opium", n: 5810 }, { label: "Only ingested opium", n: 2156 }, { label: "Used both routes", n: 520 }] },
+      { name: "Ever used opium regularly", role: "study-cohort", n: 8486, unit: "patients",
+        description: "Part of the main cohort. In the dose analyses, people who used both routes contributed separately to smoking and ingestion.",
+        subgroups: [{ label: "Current use at enrolment", n: 7618 }, { label: "Former use at enrolment", n: 868 }] },
+    ],
+    studyDesign: {
+      allocation: { method: "non-randomized", designType: "cohort", sampling: "population-based", retrospective: false, country: "Iran" },
+      eligibility: { ageRange: { min: 40, max: 75 }, inclusion: ["Rural and urban residents of Golestan province"], exclusion: ["Temporary residents", "Previous upper gastrointestinal cancer", "People who declined participation"] },
+    },
+    endpoints: [{
+      name: "First primary cancer overall and by site", endpointType: "clinical", clockStart: "Age at enrolment",
+      definition: "Physicians reviewed reports independently and checked cases against the population cancer registry.",
+      assessmentWindow: "Annual telephone surveys and home visits until the first cancer diagnosis, death, last contact or 1 January 2019.",
+    }],
+    analysisTiming: {
+      dataCutoff: "2019-01-01",
+      additionalFollowUp: [{ statistic: "median", value: 10, unit: "years", population: "Golestan cohort",
+        source: { location: "Introduction", text: "After a median of 10 years' follow-up, we provide the first report from the GCS on the association between regular opium use and overall and site-specific cancer incidence" } }],
+    },
+    fundedBy: {
+      sources: ["World Cancer Research Fund International", "Cancer Research UK", "Tehran University of Medical Sciences", "US National Cancer Institute", "International Agency for Research on Cancer"],
+      industry: false, sponsorRole: { involved: false, note: "The authors report that the funders had no role in study design, data collection, analysis, interpretation or writing." },
+    },
+    findings: [
+      "Compared with people who never used opium, those who had used it regularly had a higher rate of cancer overall after adjustment for smoking and other factors (hazard ratio 1.40, 95% confidence interval 1.24 to 1.58). This ratio compares rates over time. It does not give the percentage of users who developed cancer.",
+      "The researchers found higher rates of cancer of the oesophagus, stomach, lung, bladder and voice box. For pancreatic cancer, only the highest quarter of cumulative use showed a clear increase.",
+      "For all cancers combined, the association persisted after excluding the first two years of follow-up and when counting only cancers confirmed by examining tissue.",
+      "Tests found no clear evidence that the overall association differed by tobacco use, sex or socioeconomic status. Some subgroups had very few cases.",
+    ],
+    whatItMeans: "This study links regular opium use to later cancer in one region of Iran. It cannot tell an individual their chance of developing cancer or estimate the risk from prescribed pain medicines.",
+    caveats: [
+      "Participants reported their previous use when they joined. Other differences between users and non-users may explain part of the association. The researchers did not test the opium for contaminants.",
+      "Of the confirmed cancers, 1,464 had tissue confirmation and 369 were identified from interviews after death and other medical records. Diet information was missing for 977 people and household fuel information for 544.",
+      "Some confidence limits differ slightly between the summary, main text and appendix. The main text and Table 4 swap the smoking and ingestion estimates for voice box cancer. The route counts for brain and pancreatic cancers also disagree with the totals. These discrepancies limit comparisons between routes.",
+    ],
     cancers: ["esophageal", "gastric", "lung-cancer", "urothelial"], institutions: ["iarc"], sections: ["prevention"],
-    links: [doi("10.1016/S2214-109X(20)30059-0", "Lancet Glob Health 2020"), pubmed("32353313"), doi("10.1016/S1470-2045(20)30611-2", "IARC Monographs Vol 126 group, Carcinogenicity of opium consumption (Lancet Oncol 2020)")] }),
+    links: [doi("10.1016/S2214-109X(20)30059-0", "Lancet Glob Health 2020"), pubmed("32353313"), { label: "Full text and appendix", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7196888/" }, doi("10.1016/S1470-2045(20)30611-2", "IARC Monographs Vol 126 group, Carcinogenicity of opium consumption (Lancet Oncol 2020)")] }, "2026-12-13"),
 
   p({ id: "paper-sanctions-cancer-care-iran-haghjou-2024", name: "The impact of economic sanctions on cancer diagnosis and treatment in Iran: a qualitative study",
     journal: "International Journal for Equity in Health", year: 2024, doi: "10.1186/s12939-024-02335-9", pmid: "39616398", authors: "Haghjou L, Mounesan L, Shamsi A, et al.", paperType: "observational", participants: 53,

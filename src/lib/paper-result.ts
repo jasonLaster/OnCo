@@ -69,7 +69,7 @@ export const analysisSet = z.enum(["intention-to-treat", "modified-intention-to-
  * What one observation is. Results default to patients; preclinical and molecular papers count other things, and a
  * proportion of mice, peptides or one-megabase segments is not a proportion of patients.
  */
-export const ANALYSIS_UNITS = ["patients", "tumours", "lesions", "specimens", "animals", "cell-lines", "cells", "clones", "variants", "peptides", "donors", "cell-products", "genomic-segments", "features", "regions", "spots", "tissue-area"] as const;
+export const ANALYSIS_UNITS = ["patients", "stakeholders", "tumours", "lesions", "specimens", "animals", "cell-lines", "cells", "clones", "variants", "peptides", "donors", "cell-products", "genomic-segments", "features", "regions", "spots", "tissue-area"] as const;
 const unit = z.enum(ANALYSIS_UNITS);
 
 /** Spatial tissue compartments when a pathology or spatial-omics marker is measured separately by region. */

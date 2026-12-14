@@ -526,13 +526,31 @@ export const mcedPapers: PaperInput[] = [
     links: [DOI("Stem Cell Reviews and Reports 2021", "10.1007/s12015-021-10167-1"), PUBMED("33954878")],
     drugs: ["hrc-test"], companies: ["epigeneres"], technologies: ["mced"] }),
 
-  p2({ id: "paper-onetest-algorithm-taiwan-cancers-2020", name: "Improving Multi-Tumor Biomarker Health Check-Up Tests with Machine Learning Algorithms",
-    tldr: "The Taiwanese study behind OneTest's algorithm: in 27,938 people having routine tumour-marker check-ups, a machine-learning score separated those later diagnosed with cancer only moderately well.",
-    summary: "Wang and colleagues (Chang Gung Memorial Hospital, Linkou, Taiwan, with 20/20 GeneSystems) developed sex-specific cancer screening algorithms and an organ-of-origin algorithm from tumour-marker values, age and sex of 27,938 asymptomatic people screened at a Taiwanese medical centre between May 2001 and April 2015, 342 of whom were later confirmed to have cancer, with external validation at a second centre. The area under the curve was 0.8736 for men and 0.6938 for women in external cross validation. The organ-system algorithm had 81.2% sensitivity and 64.9% specificity for men and 81.7% and 67.5% for women. The authors' disclosure states that 20/20 GeneSystems is commercialising the algorithms under the OneTest brand.",
+  fullText({ id: "paper-onetest-algorithm-taiwan-cancers-2020", name: "Improving Multi-Tumor Biomarker Health Check-Up Tests with Machine Learning Algorithms",
+    tldr: "In routine check-ups in Taiwan, the blood test score separated people later diagnosed with cancer from those who were not more accurately in men than in women. Most people in the highest risk group did not receive a cancer diagnosis during follow-up.",
+    summary: "Wang and colleagues studied 27,938 people without apparent symptoms who had blood tests at two centres in Taiwan. They checked the cancer registry for at least a year after testing and found 342 new diagnoses. The researchers used age and tumour marker levels to develop separate scores for men and women at Linkou. They tested the scores independently at Kaohsiung. A second algorithm suggested three organ systems to investigate. The authors disclosed that 20/20 GeneSystems was commercialising the algorithms under the OneTest brand.",
     journal: "Cancers", year: 2020, doi: "10.3390/cancers12061442", pmid: "32492934", authors: "Wang HY, Chen CH, Shi S, Chung CR, et al.", paperType: "observational", participants: 27938, changedPractice: false,
-    findings: ["Area under the curve in external validation: 0.87 for men, 0.69 for women.", "Organ-system algorithm: about 81% sensitivity at 65 to 68% specificity."],
-    whatItMeans: "An area under the curve of 0.69 for women is weak discrimination; the paper reports risk groups rather than a positive predictive value, so it does not show how many positive OneTest results are cancer.",
-    caveats: ["Retrospective real-world data from health check-ups, with only 342 cancers.", "Authors are affiliated with or own stock in 20/20 GeneSystems."],
+    sampleFlow: [
+      { stage: "People with complete tumour marker panels and registry follow-up", n: 27938, unit: "patients" },
+      { stage: "New cancer diagnoses after testing", n: 342, unit: "patients" },
+    ],
+    cohorts: [
+      { name: "Men at Linkou", role: "training", n: 8415, unit: "patients", description: "Repeated subsampling for internal validation. Table 1a describes one balanced sample of 248.", subgroups: [{ label: "Cancer cases", n: 124 }] },
+      { name: "Women at Linkou", role: "training", n: 10211, unit: "patients", description: "Table 1a describes one balanced sample of 208. The cancer count differs between the methods and Table 1c." },
+      { name: "Men at Kaohsiung", role: "external-validation", n: 4207, unit: "patients", subgroups: [{ label: "Cancer cases", n: 62 }] },
+      { name: "Women at Kaohsiung", role: "external-validation", n: 5105, unit: "patients", subgroups: [{ label: "Cancer cases", n: 52 }] },
+    ],
+    findings: [
+      "At the independent centre, the area under the receiver operating characteristic curve was 0.8736 for men using logistic regression and 0.6938 for women using a random forest.",
+      "Across both centres, the percentages diagnosed with cancer in the mild, moderate and high risk groups were 1.99%, 2.89% and 11.72% for men and 1.66%, 3.74% and 10.87% for women.",
+      "When the second algorithm listed three possible organ systems, sensitivity was 81.2% for men and 81.7% for women. Specificity was 64.9% and 67.5%, respectively.",
+    ],
+    whatItMeans: "The study gives the chance of a cancer diagnosis within each higher risk group. These estimates include people whose data helped develop the scores. The study did not test whether screening prevents cancer deaths.",
+    caveats: [
+      "The risk group percentages combine training and testing data. The organ system analysis used cross-validation among cancer cases.",
+      "The methods count 108 cancers in women at Linkou, while Table 1c counts 104. The paper does not explain the difference.",
+      "Some authors had financial ties to 20/20 GeneSystems.",
+    ],
     links: [DOI("Cancers 2020", "10.3390/cancers12061442"), PUBMED("32492934"), DOI("Wu et al., Computers in Biology and Medicine 2022 (LSTM model on 163,174 people)", "10.1016/j.compbiomed.2022.105362")],
     drugs: ["onetest"], companies: ["2020-biolabs"], institutions: ["chang-gung-memorial-hospital"], technologies: ["mced", "proteomics"], journals: ["cancers-mdpi"] }),
 

@@ -110,3 +110,4 @@ import { pool279 } from "./ingestion-backfill-pool279-population-2026-12"; inges
 import { pool280 } from "./ingestion-backfill-pool280-ampect-explorer-2026-12"; ingestionPools.push(pool280);
 import { pool281 } from "./ingestion-backfill-pool281-entrectinib-2026-12"; ingestionPools.push(pool281);
 import { pool282 } from "./ingestion-backfill-pool282-golestan-2026-12"; ingestionPools.push(pool282);
+import { pool283 } from "./ingestion-backfill-pool283-screening-lung-2026-12"; ingestionPools.push(pool283);

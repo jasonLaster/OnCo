@@ -62,6 +62,9 @@ function run(d: { orpha: string; name: string }): Promise<void> {
 }
 
 async function main() {
+  // First, so the list matches the files: with a held page moved out and the list unchanged, every disease that got as
+  // far as loading the corpus failed on the missing file, ADA-SCID among them (13 December 2026).
+  writeIndex();
   const running = new Set<Promise<void>>();
   for (const d of queue) {
     while (running.size >= parallel) await Promise.race(running);

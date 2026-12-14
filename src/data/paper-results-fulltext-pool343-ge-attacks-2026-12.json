@@ -1,0 +1,2847 @@
+{
+ "41390714": [
+  {
+   "id": "41390714-new-cases",
+   "cohort": "p343-ge-women",
+   "endpoint": "New cervical cancer cases, with 95% uncertainty interval",
+   "endpointType": "clinical",
+   "population": "Women in Georgia",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Estimated new cases",
+   "measureUnit": "cases",
+   "groups": [
+    {
+     "group": "Georgia",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 327,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 306,
+       "upper": 350
+      }
+     }
+    }
+   ],
+   "timepoint": "2022",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 1, cervical cancer in Georgia, 2022",
+    "text": "Annual Number of New Cancer Cases | 327 | 604,127"
+   },
+   "context": {
+    "location": "Table 1, uncertainty interval row",
+    "text": "Uncertainty Intervals of New Cancer Cases [95% UI] | [306-350] | [582,031-627,062]"
+   }
+  },
+  {
+   "id": "41390714-female-cancer-share",
+   "cohort": "p343-ge-women",
+   "endpoint": "Cervical cancer as a share of all female cancer cases",
+   "endpointType": "clinical",
+   "population": "Women in Georgia",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2022",
+   "groups": [
+    {
+     "group": "Georgia",
+     "percent": 5.8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Results",
+    "text": "In 2022, an estimated 327 new cases of cervical cancer were diagnosed in Georgia, representing 5.8% of all female cancer cases that year (Table 1)."
+   }
+  },
+  {
+   "id": "41390714-crude-incidence",
+   "cohort": "p343-ge-women",
+   "endpoint": "Crude cervical cancer incidence",
+   "endpointType": "clinical",
+   "population": "Women in Georgia",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Crude incidence rate",
+   "measureUnit": "per 100,000 women",
+   "groups": [
+    {
+     "group": "Georgia",
+     "summary": {
+      "statistic": "observed",
+      "value": 15.7
+     }
+    }
+   ],
+   "timepoint": "2022",
+   "context": {
+    "location": "Table 1 column headings",
+    "text": "Indicator | Georgia | World"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 1, cervical cancer in Georgia, 2022",
+    "text": "Crude Incidence Rate (per 100,000 women) | 15.7 | 15.6"
+   }
+  },
+  {
+   "id": "41390714-asr",
+   "cohort": "p343-ge-women",
+   "endpoint": "Age-standardised cervical cancer incidence",
+   "endpointType": "clinical",
+   "population": "Women in Georgia",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Age-standardised incidence rate, WHO standard population",
+   "measureUnit": "per 100,000 women",
+   "groups": [
+    {
+     "group": "Georgia",
+     "summary": {
+      "statistic": "model-estimate",
+      "value": 10.6
+     }
+    }
+   ],
+   "timepoint": "2022",
+   "context": {
+    "location": "Table 1 column headings",
+    "text": "Indicator | Georgia | World"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 1, cervical cancer in Georgia, 2022",
+    "text": "Age-Standardized Rate (per 100,000 women) | 10.6 | 13.3"
+   }
+  },
+  {
+   "id": "41390714-cumulative-risk",
+   "cohort": "p343-ge-women",
+   "endpoint": "Risk of developing cervical cancer before age 75",
+   "endpointType": "clinical",
+   "population": "Women in Georgia",
+   "groupBasis": "single-group",
+   "kind": "landmark-rate",
+   "estimand": "cumulative-incidence",
+   "timeOrigin": "birth",
+   "timeScale": "attained-age",
+   "landmark": {
+    "value": 75,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Georgia",
+     "percent": 1.1
+    }
+   ],
+   "context": {
+    "location": "Materials and methods, Statistical analysis",
+    "text": "This represents the probability (expressed as a percentage) that a woman would develop cervical cancer before the age of 75 in the absence of competing causes of death."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 1, cervical cancer in Georgia, 2022",
+    "text": "Cumulative Risk at 75 Years Old (%) | 1.10 | 1.39"
+   }
+  },
+  {
+   "id": "41390714-vax-2022-dose1",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "2022",
+   "groups": [
+    {
+     "group": "Georgia",
+     "numerator": 12464,
+     "denominator": 32800
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Results",
+    "text": "In 2022, 12,464 out of 32,800 eligible girls (38%) received the first dose of the HPV vaccine, and 8,528 (26%) received the second dose."
+   }
+  },
+  {
+   "id": "41390714-vax-2022-dose2",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "2022",
+   "groups": [
+    {
+     "group": "Georgia",
+     "numerator": 8528,
+     "denominator": 32800
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Results",
+    "text": "In 2022, 12,464 out of 32,800 eligible girls (38%) received the first dose of the HPV vaccine, and 8,528 (26%) received the second dose."
+   }
+  },
+  {
+   "id": "41390714-vax-2022-dose1-tbilisi",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Tbilisi",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Tbilisi",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "2022",
+   "groups": [
+    {
+     "group": "Tbilisi",
+     "numerator": 2604,
+     "denominator": 12400
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Results",
+    "text": "For example, in Tbilisi, 2,604 out of 12,400 eligible girls (21%) received the first dose, compared to 2,241 out of 2,700 (83%) in Adjara (Table 2)."
+   }
+  },
+  {
+   "id": "41390714-vax-2022-dose1-adjara",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Adjara",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Adjara",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "2022",
+   "groups": [
+    {
+     "group": "Adjara",
+     "numerator": 2241,
+     "denominator": 2700
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Results",
+    "text": "For example, in Tbilisi, 2,604 out of 12,400 eligible girls (21%) received the first dose, compared to 2,241 out of 2,700 (83%) in Adjara (Table 2)."
+   }
+  },
+  {
+   "id": "41390714-vax-2019-dose1-tbilisi",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Tbilisi, 2019",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Tbilisi",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2019",
+   "groups": [
+    {
+     "group": "Tbilisi",
+     "percent": 43,
+     "denominator": 12700
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Tbilisi, 2019",
+    "text": "Tbilisi | 12,700 | 43 | 27 | 18,600 | 8 | 7 | 15,800 | 16 | 12 | 12,400 | 21 | 12"
+   }
+  },
+  {
+   "id": "41390714-vax-2019-dose2-tbilisi",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Tbilisi, 2019",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Tbilisi",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2019",
+   "groups": [
+    {
+     "group": "Tbilisi",
+     "percent": 27,
+     "denominator": 12700
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Tbilisi, 2019",
+    "text": "Tbilisi | 12,700 | 43 | 27 | 18,600 | 8 | 7 | 15,800 | 16 | 12 | 12,400 | 21 | 12"
+   }
+  },
+  {
+   "id": "41390714-vax-2020-dose1-tbilisi",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Tbilisi, 2020",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Tbilisi",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2020",
+   "groups": [
+    {
+     "group": "Tbilisi",
+     "percent": 8,
+     "denominator": 18600
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Tbilisi, 2020",
+    "text": "Tbilisi | 12,700 | 43 | 27 | 18,600 | 8 | 7 | 15,800 | 16 | 12 | 12,400 | 21 | 12"
+   }
+  },
+  {
+   "id": "41390714-vax-2020-dose2-tbilisi",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Tbilisi, 2020",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Tbilisi",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2020",
+   "groups": [
+    {
+     "group": "Tbilisi",
+     "percent": 7,
+     "denominator": 18600
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Tbilisi, 2020",
+    "text": "Tbilisi | 12,700 | 43 | 27 | 18,600 | 8 | 7 | 15,800 | 16 | 12 | 12,400 | 21 | 12"
+   }
+  },
+  {
+   "id": "41390714-vax-2021-dose1-tbilisi",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Tbilisi, 2021",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Tbilisi",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2021",
+   "groups": [
+    {
+     "group": "Tbilisi",
+     "percent": 16,
+     "denominator": 15800
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Tbilisi, 2021",
+    "text": "Tbilisi | 12,700 | 43 | 27 | 18,600 | 8 | 7 | 15,800 | 16 | 12 | 12,400 | 21 | 12"
+   }
+  },
+  {
+   "id": "41390714-vax-2021-dose2-tbilisi",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Tbilisi, 2021",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Tbilisi",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2021",
+   "groups": [
+    {
+     "group": "Tbilisi",
+     "percent": 12,
+     "denominator": 15800
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Tbilisi, 2021",
+    "text": "Tbilisi | 12,700 | 43 | 27 | 18,600 | 8 | 7 | 15,800 | 16 | 12 | 12,400 | 21 | 12"
+   }
+  },
+  {
+   "id": "41390714-vax-2022-dose2-tbilisi",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Tbilisi, 2022",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Tbilisi",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2022",
+   "groups": [
+    {
+     "group": "Tbilisi",
+     "percent": 12,
+     "denominator": 12400
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Tbilisi, 2022",
+    "text": "Tbilisi | 12,700 | 43 | 27 | 18,600 | 8 | 7 | 15,800 | 16 | 12 | 12,400 | 21 | 12"
+   }
+  },
+  {
+   "id": "41390714-vax-2019-dose1-adjara",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Adjara, 2019",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Adjara",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2019",
+   "groups": [
+    {
+     "group": "Adjara",
+     "percent": 85,
+     "denominator": 6300
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Adjara, 2019",
+    "text": "Adjara | 6,300 | 85 | 56 | 2,050 | 56 | 36 | 1,800 | 72 | 66 | 2,700 | 83 | 72"
+   }
+  },
+  {
+   "id": "41390714-vax-2019-dose2-adjara",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Adjara, 2019",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Adjara",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2019",
+   "groups": [
+    {
+     "group": "Adjara",
+     "percent": 56,
+     "denominator": 6300
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Adjara, 2019",
+    "text": "Adjara | 6,300 | 85 | 56 | 2,050 | 56 | 36 | 1,800 | 72 | 66 | 2,700 | 83 | 72"
+   }
+  },
+  {
+   "id": "41390714-vax-2020-dose1-adjara",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Adjara, 2020",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Adjara",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2020",
+   "groups": [
+    {
+     "group": "Adjara",
+     "percent": 56,
+     "denominator": 2050
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Adjara, 2020",
+    "text": "Adjara | 6,300 | 85 | 56 | 2,050 | 56 | 36 | 1,800 | 72 | 66 | 2,700 | 83 | 72"
+   }
+  },
+  {
+   "id": "41390714-vax-2020-dose2-adjara",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Adjara, 2020",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Adjara",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2020",
+   "groups": [
+    {
+     "group": "Adjara",
+     "percent": 36,
+     "denominator": 2050
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Adjara, 2020",
+    "text": "Adjara | 6,300 | 85 | 56 | 2,050 | 56 | 36 | 1,800 | 72 | 66 | 2,700 | 83 | 72"
+   }
+  },
+  {
+   "id": "41390714-vax-2021-dose1-adjara",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Adjara, 2021",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Adjara",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2021",
+   "groups": [
+    {
+     "group": "Adjara",
+     "percent": 72,
+     "denominator": 1800
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Adjara, 2021",
+    "text": "Adjara | 6,300 | 85 | 56 | 2,050 | 56 | 36 | 1,800 | 72 | 66 | 2,700 | 83 | 72"
+   }
+  },
+  {
+   "id": "41390714-vax-2021-dose2-adjara",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Adjara, 2021",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Adjara",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2021",
+   "groups": [
+    {
+     "group": "Adjara",
+     "percent": 66,
+     "denominator": 1800
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Adjara, 2021",
+    "text": "Adjara | 6,300 | 85 | 56 | 2,050 | 56 | 36 | 1,800 | 72 | 66 | 2,700 | 83 | 72"
+   }
+  },
+  {
+   "id": "41390714-vax-2022-dose2-adjara",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Adjara, 2022",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Adjara",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2022",
+   "groups": [
+    {
+     "group": "Adjara",
+     "percent": 72,
+     "denominator": 2700
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Adjara, 2022",
+    "text": "Adjara | 6,300 | 85 | 56 | 2,050 | 56 | 36 | 1,800 | 72 | 66 | 2,700 | 83 | 72"
+   }
+  },
+  {
+   "id": "41390714-vax-2019-dose1-shida-kartli",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Shida-Kartli, 2019",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Shida-Kartli",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2019",
+   "groups": [
+    {
+     "group": "Shida-Kartli",
+     "percent": 27,
+     "denominator": 4100
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Shida-Kartli, 2019",
+    "text": "Shida-Kartli | 4,100 | 27 | N/A | 2,500 | 33 | 37 | 1,200 | 29 | 34 | 3,900 | 14 | 10"
+   }
+  },
+  {
+   "id": "41390714-vax-2020-dose1-shida-kartli",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Shida-Kartli, 2020",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Shida-Kartli",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2020",
+   "groups": [
+    {
+     "group": "Shida-Kartli",
+     "percent": 33,
+     "denominator": 2500
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Shida-Kartli, 2020",
+    "text": "Shida-Kartli | 4,100 | 27 | N/A | 2,500 | 33 | 37 | 1,200 | 29 | 34 | 3,900 | 14 | 10"
+   }
+  },
+  {
+   "id": "41390714-vax-2020-dose2-shida-kartli",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Shida-Kartli, 2020",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Shida-Kartli",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2020",
+   "groups": [
+    {
+     "group": "Shida-Kartli",
+     "percent": 37,
+     "denominator": 2500
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "missingData": "The table prints a higher second-dose than first-dose share for this year and does not explain why.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Shida-Kartli, 2020",
+    "text": "Shida-Kartli | 4,100 | 27 | N/A | 2,500 | 33 | 37 | 1,200 | 29 | 34 | 3,900 | 14 | 10"
+   }
+  },
+  {
+   "id": "41390714-vax-2021-dose1-shida-kartli",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Shida-Kartli, 2021",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Shida-Kartli",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2021",
+   "groups": [
+    {
+     "group": "Shida-Kartli",
+     "percent": 29,
+     "denominator": 1200
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Shida-Kartli, 2021",
+    "text": "Shida-Kartli | 4,100 | 27 | N/A | 2,500 | 33 | 37 | 1,200 | 29 | 34 | 3,900 | 14 | 10"
+   }
+  },
+  {
+   "id": "41390714-vax-2021-dose2-shida-kartli",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Shida-Kartli, 2021",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Shida-Kartli",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2021",
+   "groups": [
+    {
+     "group": "Shida-Kartli",
+     "percent": 34,
+     "denominator": 1200
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "missingData": "The table prints a higher second-dose than first-dose share for this year and does not explain why.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Shida-Kartli, 2021",
+    "text": "Shida-Kartli | 4,100 | 27 | N/A | 2,500 | 33 | 37 | 1,200 | 29 | 34 | 3,900 | 14 | 10"
+   }
+  },
+  {
+   "id": "41390714-vax-2022-dose1-shida-kartli",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Shida-Kartli, 2022",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Shida-Kartli",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2022",
+   "groups": [
+    {
+     "group": "Shida-Kartli",
+     "percent": 14,
+     "denominator": 3900
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Shida-Kartli, 2022",
+    "text": "Shida-Kartli | 4,100 | 27 | N/A | 2,500 | 33 | 37 | 1,200 | 29 | 34 | 3,900 | 14 | 10"
+   }
+  },
+  {
+   "id": "41390714-vax-2022-dose2-shida-kartli",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Shida-Kartli, 2022",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Shida-Kartli",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2022",
+   "groups": [
+    {
+     "group": "Shida-Kartli",
+     "percent": 10,
+     "denominator": 3900
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Shida-Kartli, 2022",
+    "text": "Shida-Kartli | 4,100 | 27 | N/A | 2,500 | 33 | 37 | 1,200 | 29 | 34 | 3,900 | 14 | 10"
+   }
+  },
+  {
+   "id": "41390714-vax-2019-dose1-georgia",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Georgia (Total), 2019",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Georgia (Total)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2019",
+   "groups": [
+    {
+     "group": "Georgia (Total)",
+     "percent": 48,
+     "denominator": 54700
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Georgia (Total), 2019",
+    "text": "Georgia (Total) | 54,700 | 48 | 36 | 50,400 | 23 | 23 | 37,000 | 24 | 24 | 32,800 | 38 | 26"
+   }
+  },
+  {
+   "id": "41390714-vax-2019-dose2-georgia",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Georgia (Total), 2019",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Georgia (Total)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2019",
+   "groups": [
+    {
+     "group": "Georgia (Total)",
+     "percent": 36,
+     "denominator": 54700
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Georgia (Total), 2019",
+    "text": "Georgia (Total) | 54,700 | 48 | 36 | 50,400 | 23 | 23 | 37,000 | 24 | 24 | 32,800 | 38 | 26"
+   }
+  },
+  {
+   "id": "41390714-vax-2020-dose1-georgia",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Georgia (Total), 2020",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Georgia (Total)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2020",
+   "groups": [
+    {
+     "group": "Georgia (Total)",
+     "percent": 23,
+     "denominator": 50400
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Georgia (Total), 2020",
+    "text": "Georgia (Total) | 54,700 | 48 | 36 | 50,400 | 23 | 23 | 37,000 | 24 | 24 | 32,800 | 38 | 26"
+   }
+  },
+  {
+   "id": "41390714-vax-2020-dose2-georgia",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Georgia (Total), 2020",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Georgia (Total)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2020",
+   "groups": [
+    {
+     "group": "Georgia (Total)",
+     "percent": 23,
+     "denominator": 50400
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Georgia (Total), 2020",
+    "text": "Georgia (Total) | 54,700 | 48 | 36 | 50,400 | 23 | 23 | 37,000 | 24 | 24 | 32,800 | 38 | 26"
+   }
+  },
+  {
+   "id": "41390714-vax-2021-dose1-georgia",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, first dose, Georgia (Total), 2021",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Georgia (Total)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2021",
+   "groups": [
+    {
+     "group": "Georgia (Total)",
+     "percent": 24,
+     "denominator": 37000
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Georgia (Total), 2021",
+    "text": "Georgia (Total) | 54,700 | 48 | 36 | 50,400 | 23 | 23 | 37,000 | 24 | 24 | 32,800 | 38 | 26"
+   }
+  },
+  {
+   "id": "41390714-vax-2021-dose2-georgia",
+   "cohort": "p343-ge-girls",
+   "endpoint": "HPV vaccination, second dose, Georgia (Total), 2021",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia, Georgia (Total)",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "2021",
+   "groups": [
+    {
+     "group": "Georgia (Total)",
+     "percent": 24,
+     "denominator": 37000
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": "Region | 2019 | 2020 | 2021 | 2022 / Target Population | 1st Dose % | 2nd Dose % for each year"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 2, Georgia (Total), 2021",
+    "text": "Georgia (Total) | 54,700 | 48 | 36 | 50,400 | 23 | 23 | 37,000 | 24 | 24 | 32,800 | 38 | 26"
+   }
+  },
+  {
+   "id": "41390714-screening-2016",
+   "cohort": "p343-ge-screening",
+   "endpoint": "Cervical screening participation (Pap test), 2016",
+   "endpointType": "clinical",
+   "population": "Women aged 25 to 60 in Georgia",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Women screened during 2016, against an eligible population of about 600,000",
+   "groups": [
+    {
+     "group": "Georgia",
+     "percent": 4.4,
+     "numerator": 26348
+    }
+   ],
+   "context": {
+    "location": "Table 3 heading and columns",
+    "text": "Participation of women in cervical cancer screening (PAP test, ages 25–60). Year | Participants | Coverage %"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 3, 2016",
+    "text": "2016 | 26,348 | 4.4"
+   }
+  },
+  {
+   "id": "41390714-screening-2017",
+   "cohort": "p343-ge-screening",
+   "endpoint": "Cervical screening participation (Pap test), 2017",
+   "endpointType": "clinical",
+   "population": "Women aged 25 to 60 in Georgia",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Women screened during 2017, against an eligible population of about 600,000",
+   "groups": [
+    {
+     "group": "Georgia",
+     "percent": 3.7,
+     "numerator": 22281
+    }
+   ],
+   "context": {
+    "location": "Table 3 heading and columns",
+    "text": "Participation of women in cervical cancer screening (PAP test, ages 25–60). Year | Participants | Coverage %"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 3, 2017",
+    "text": "2017 | 22,281 | 3.7"
+   }
+  },
+  {
+   "id": "41390714-screening-2018",
+   "cohort": "p343-ge-screening",
+   "endpoint": "Cervical screening participation (Pap test), 2018",
+   "endpointType": "clinical",
+   "population": "Women aged 25 to 60 in Georgia",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Women screened during 2018, against an eligible population of about 600,000",
+   "groups": [
+    {
+     "group": "Georgia",
+     "percent": 4.0,
+     "numerator": 23999
+    }
+   ],
+   "context": {
+    "location": "Table 3 heading and columns",
+    "text": "Participation of women in cervical cancer screening (PAP test, ages 25–60). Year | Participants | Coverage %"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 3, 2018",
+    "text": "2018 | 23,999 | 4.0"
+   }
+  },
+  {
+   "id": "41390714-screening-2019",
+   "cohort": "p343-ge-screening",
+   "endpoint": "Cervical screening participation (Pap test), 2019",
+   "endpointType": "clinical",
+   "population": "Women aged 25 to 60 in Georgia",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Women screened during 2019, against an eligible population of about 600,000",
+   "groups": [
+    {
+     "group": "Georgia",
+     "percent": 3.0,
+     "numerator": 18047
+    }
+   ],
+   "context": {
+    "location": "Table 3 heading and columns",
+    "text": "Participation of women in cervical cancer screening (PAP test, ages 25–60). Year | Participants | Coverage %"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 3, 2019",
+    "text": "2019 | 18,047 | 3.0"
+   }
+  },
+  {
+   "id": "41390714-screening-2020",
+   "cohort": "p343-ge-screening",
+   "endpoint": "Cervical screening participation (Pap test), 2020",
+   "endpointType": "clinical",
+   "population": "Women aged 25 to 60 in Georgia",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Women screened during 2020, against an eligible population of about 600,000",
+   "groups": [
+    {
+     "group": "Georgia",
+     "percent": 2.9,
+     "numerator": 17695
+    }
+   ],
+   "context": {
+    "location": "Table 3 heading and columns",
+    "text": "Participation of women in cervical cancer screening (PAP test, ages 25–60). Year | Participants | Coverage %"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 3, 2020",
+    "text": "2020 | 17,695 | 2.9"
+   }
+  },
+  {
+   "id": "41390714-screening-2021",
+   "cohort": "p343-ge-screening",
+   "endpoint": "Cervical screening participation (Pap test), 2021",
+   "endpointType": "clinical",
+   "population": "Women aged 25 to 60 in Georgia",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Women screened during 2021, against an eligible population of about 600,000",
+   "groups": [
+    {
+     "group": "Georgia",
+     "percent": 2.6,
+     "numerator": 15712
+    }
+   ],
+   "context": {
+    "location": "Table 3 heading and columns",
+    "text": "Participation of women in cervical cancer screening (PAP test, ages 25–60). Year | Participants | Coverage %"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 3, 2021",
+    "text": "2021 | 15,712 | 2.6"
+   }
+  },
+  {
+   "id": "41390714-screening-2022",
+   "cohort": "p343-ge-screening",
+   "endpoint": "Cervical screening participation (Pap test), 2022",
+   "endpointType": "clinical",
+   "population": "Women aged 25 to 60 in Georgia",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Women screened during 2022, against an eligible population of about 600,000",
+   "groups": [
+    {
+     "group": "Georgia",
+     "percent": 2.3,
+     "numerator": 13890
+    }
+   ],
+   "context": {
+    "location": "Table 3 heading and columns",
+    "text": "Participation of women in cervical cancer screening (PAP test, ages 25–60). Year | Participants | Coverage %"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Table 3, 2022",
+    "text": "2022 | 13,890 | 2.3"
+   }
+  },
+  {
+   "id": "41390714-vax-region-test",
+   "cohort": "p343-ge-girls",
+   "endpoint": "Difference in HPV vaccination coverage between regions",
+   "endpointType": "clinical",
+   "population": "Girls eligible for HPV vaccination in Georgia",
+   "groupBasis": "measured-characteristic",
+   "kind": "comparison-test",
+   "groups": [
+    "Adjara",
+    "Tbilisi",
+    "Shida-Kartli"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than"
+   },
+   "direction": "Higher coverage in Adjara than in Tbilisi and Shida-Kartli",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Results",
+    "text": "Chi-square analysis confirmed significant regional differences in vaccination coverage across Georgia (p < 0.01), with higher coverage in Adjara compared to Tbilisi and Shida-Kartli. Similarly, participation in cervical cancer screening varied significantly by region (p < 0.05)."
+   }
+  },
+  {
+   "id": "41390714-screening-region-test",
+   "cohort": "p343-ge-screening",
+   "endpoint": "Difference in cervical screening participation between regions",
+   "endpointType": "clinical",
+   "population": "Women aged 25 to 60 in Georgia",
+   "groupBasis": "measured-characteristic",
+   "kind": "comparison-test",
+   "groups": [
+    "Adjara",
+    "Tbilisi",
+    "Shida-Kartli"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "relation": "less-than"
+   },
+   "missingData": "The paper gives no regional screening figures behind this test.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Results",
+    "text": "Chi-square analysis confirmed significant regional differences in vaccination coverage across Georgia (p < 0.01), with higher coverage in Adjara compared to Tbilisi and Shida-Kartli. Similarly, participation in cervical cancer screening varied significantly by region (p < 0.05)."
+   }
+  },
+  {
+   "id": "41390714-regression-first-dose",
+   "cohort": "p343-ge-years",
+   "endpoint": "Cervical cancer incidence rate per 1% higher first-dose coverage",
+   "endpointType": "clinical",
+   "population": "Annual national observations of vaccination coverage and cervical cancer incidence in Georgia",
+   "groupBasis": "measured-characteristic",
+   "kind": "continuous-summary",
+   "measure": "Linear regression coefficient (β)",
+   "model": {
+    "type": "linear"
+   },
+   "difference": {
+    "value": -0.12,
+    "comparison": "per 1% increase in first-dose coverage",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -0.32,
+     "upper": 0.08
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.18,
+    "relation": "equal"
+   },
+   "missingData": "Unadjusted regression of national yearly totals, with no individual-level data; it cannot show that vaccination changed any person's risk. The paper dates this regression from 2015, a year before the study period it states.",
+   "sourceConflict": {
+    "text": "Linear regression analysis demonstrated an inverse association between vaccination coverage and annual incidence of cervical cancer (β = − 0.32, 95% CI: − 0.58 to − 0.07, p = 0.02), indicating that higher vaccination uptake was associated with lower incidence trends during the study period.",
+    "location": "Results, the other regression paragraph",
+    "note": "The paper also prints a second, statistically significant coefficient for coverage and incidence without saying how the two models differ."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Results",
+    "text": "For each 1% increase in first-dose vaccination coverage, the incidence rate decreased by approximately 0.12 cases per 100,000 women (β = − 0.12, 95% CI: − 0.32 to 0.08). The model explained 46% of the variance in incidence (R² = 0.46), although the association did not reach statistical significance (p = 0.18), likely reflecting the short observation period and limited number of data points."
+   }
+  },
+  {
+   "id": "41390714-regression-annual-cases",
+   "cohort": "p343-ge-years",
+   "endpoint": "Vaccination coverage and annual cervical cancer incidence, second reported regression",
+   "endpointType": "clinical",
+   "population": "Annual national observations of vaccination coverage and cervical cancer incidence in Georgia",
+   "groupBasis": "measured-characteristic",
+   "kind": "continuous-summary",
+   "measure": "Linear regression coefficient (β)",
+   "model": {
+    "type": "linear"
+   },
+   "difference": {
+    "value": -0.32,
+    "comparison": "per higher vaccination coverage",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -0.58,
+     "upper": -0.07
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "missingData": "Unadjusted regression of national yearly totals, with no individual-level data; it cannot show that vaccination changed any person's risk.",
+   "sourceConflict": {
+    "text": "For each 1% increase in first-dose vaccination coverage, the incidence rate decreased by approximately 0.12 cases per 100,000 women (β = − 0.12, 95% CI: − 0.32 to 0.08).",
+    "location": "Results, the other regression paragraph",
+    "note": "The paper also prints a smaller coefficient that is not statistically significant; its abstract and discussion report only the non-significant one."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Results",
+    "text": "Linear regression analysis demonstrated an inverse association between vaccination coverage and annual incidence of cervical cancer (β = − 0.32, 95% CI: − 0.58 to − 0.07, p = 0.02), indicating that higher vaccination uptake was associated with lower incidence trends during the study period."
+   }
+  },
+  {
+   "kind": "correlation",
+   "variables": [
+    "First-dose HPV vaccination coverage",
+    "Cervical cancer incidence rate"
+   ],
+   "population": "Annual national observations of vaccination coverage and cervical cancer incidence in Georgia",
+   "coefficient": "r-squared",
+   "value": 0.46,
+   "hypothesisTest": {
+    "pValue": 0.18,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822295/",
+    "location": "Results",
+    "text": "For each 1% increase in first-dose vaccination coverage, the incidence rate decreased by approximately 0.12 cases per 100,000 women (β = − 0.12, 95% CI: − 0.32 to 0.08). The model explained 46% of the variance in incidence (R² = 0.46), although the association did not reach statistical significance (p = 0.18), likely reflecting the short observation period and limited number of data points."
+   }
+  }
+ ],
+ "41392142": [
+  {
+   "id": "41392142-who-attacks-country",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks on healthcare recorded by WHO SSA, by country",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Lebanon",
+     "events": 160
+    },
+    {
+     "group": "Myanmar",
+     "events": 443
+    },
+    {
+     "group": "Occupied Palestinian territory",
+     "events": 1338
+    },
+    {
+     "group": "Sudan",
+     "events": 136
+    },
+    {
+     "group": "Ukraine",
+     "events": 2212
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": " | Lebanon | Myanmar | Occupied Palestinian territory | Sudan | Ukraine | Total numbers"
+   },
+   "missingData": "Each country's count runs from its own start date to 31 December 2024, so the periods differ in length.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Table 2, WHO SSA total number of attacks",
+    "text": "Total number of attacks | 160 | 443 | 1,338 | 136 | 2,212 | 4,289"
+   }
+  },
+  {
+   "id": "41392142-shcc-attacks-country",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Attacks on healthcare recorded by SHCC, by country",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Lebanon",
+     "events": 153
+    },
+    {
+     "group": "Myanmar",
+     "events": 1492
+    },
+    {
+     "group": "Occupied Palestinian territory",
+     "events": 1678
+    },
+    {
+     "group": "Sudan",
+     "events": 461
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": " | Lebanon | Myanmar | Occupied Palestinian territory | Sudan | Ukraine | Total numbers"
+   },
+   "missingData": "Each country's count runs from its own start date to 31 December 2024, so the periods differ in length. Ukraine is left out here: its cell is printed with a full stop where the other counts use a comma.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Table 2, SHCC total number of attacks",
+    "text": "Total number of attacks | 153 | 1,492 | 1,678 | 461 | 1.670 | 5,454"
+   }
+  },
+  {
+   "id": "41392142-who-killed-country",
+   "cohort": "p343-attacks-who",
+   "endpoint": "People killed in attacks recorded by WHO SSA, by country",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Lebanon",
+     "events": 241
+    },
+    {
+     "group": "Myanmar",
+     "events": 108
+    },
+    {
+     "group": "Occupied Palestinian territory",
+     "events": 903
+    },
+    {
+     "group": "Sudan",
+     "events": 238
+    },
+    {
+     "group": "Ukraine",
+     "events": 205
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": " | Lebanon | Myanmar | Occupied Palestinian territory | Sudan | Ukraine | Total numbers"
+   },
+   "missingData": "Each country's count runs from its own start date to 31 December 2024, so the periods differ in length.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Table 2, WHO SSA killed",
+    "text": "Killed | 241 | 108 | 903 | 238 | 205 | 1,695"
+   }
+  },
+  {
+   "id": "41392142-who-injured-country",
+   "cohort": "p343-attacks-who",
+   "endpoint": "People injured in attacks recorded by WHO SSA, by country",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Lebanon",
+     "events": 295
+    },
+    {
+     "group": "Myanmar",
+     "events": 289
+    },
+    {
+     "group": "Occupied Palestinian territory",
+     "events": 1472
+    },
+    {
+     "group": "Sudan",
+     "events": 214
+    },
+    {
+     "group": "Ukraine",
+     "events": 698
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": " | Lebanon | Myanmar | Occupied Palestinian territory | Sudan | Ukraine | Total numbers"
+   },
+   "missingData": "Each country's count runs from its own start date to 31 December 2024, so the periods differ in length.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Table 2, WHO SSA injured",
+    "text": "Injured | 295 | 289 | 1,472 | 214 | 698 | 2,968"
+   }
+  },
+  {
+   "id": "41392142-shcc-denied-country",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Reports of denied or obstructed access to healthcare in SHCC, by country",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Lebanon",
+     "events": 3
+    },
+    {
+     "group": "Myanmar",
+     "events": 145
+    },
+    {
+     "group": "Occupied Palestinian territory",
+     "events": 388
+    },
+    {
+     "group": "Sudan",
+     "events": 18
+    },
+    {
+     "group": "Ukraine",
+     "events": 53
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": " | Lebanon | Myanmar | Occupied Palestinian territory | Sudan | Ukraine | Total numbers"
+   },
+   "missingData": "Each country's count runs from its own start date to 31 December 2024, so the periods differ in length.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Table 2, SHCC denied or obstructed access",
+    "text": "Denied or obstructed access to healthcare | 3 | 145 | 388 | 18 | 53 | 607"
+   }
+  },
+  {
+   "id": "41392142-shcc-looting-country",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Reports of looting, theft, robbery or burglary of health supplies in SHCC, by country",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Lebanon",
+     "events": 0
+    },
+    {
+     "group": "Myanmar",
+     "events": 58
+    },
+    {
+     "group": "Occupied Palestinian territory",
+     "events": 5
+    },
+    {
+     "group": "Sudan",
+     "events": 74
+    },
+    {
+     "group": "Ukraine",
+     "events": 123
+    }
+   ],
+   "context": {
+    "location": "Table 2 column headings",
+    "text": " | Lebanon | Myanmar | Occupied Palestinian territory | Sudan | Ukraine | Total numbers"
+   },
+   "missingData": "Each country's count runs from its own start date to 31 December 2024, so the periods differ in length.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Table 2, SHCC looting, theft, robbery or burglary",
+    "text": "Looting/theft/robbery/burglary of health supplies | 0 | 58 | 5 | 74 | 123 | 260"
+   }
+  },
+  {
+   "id": "41392142-who-total",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks on healthcare, five countries combined",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 4289
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results",
+    "text": "For all the studied conflict-affected countries in the investigated time periods, the WHO SSA and SHCC databases included a total of 4,289 and 5,454 attacks, respectively."
+   }
+  },
+  {
+   "id": "41392142-shcc-total",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Attacks on healthcare, five countries combined",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 5454
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results",
+    "text": "For all the studied conflict-affected countries in the investigated time periods, the WHO SSA and SHCC databases included a total of 4,289 and 5,454 attacks, respectively."
+   }
+  },
+  {
+   "id": "41392142-who-involving-facilities",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks involving healthcare facilities",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 2882
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "Among the total 4,289 attacks, healthcare facilities were involved in 2,882 cases, transport in 1,135 cases, personnel in 1,838 cases, supplies and assets in 713 cases, warehouse storage in 122 cases and patients in 1,236 cases."
+   }
+  },
+  {
+   "id": "41392142-who-involving-transport",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks involving transport",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 1135
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "Among the total 4,289 attacks, healthcare facilities were involved in 2,882 cases, transport in 1,135 cases, personnel in 1,838 cases, supplies and assets in 713 cases, warehouse storage in 122 cases and patients in 1,236 cases."
+   }
+  },
+  {
+   "id": "41392142-who-involving-personnel",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks involving personnel",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 1838
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "Among the total 4,289 attacks, healthcare facilities were involved in 2,882 cases, transport in 1,135 cases, personnel in 1,838 cases, supplies and assets in 713 cases, warehouse storage in 122 cases and patients in 1,236 cases."
+   }
+  },
+  {
+   "id": "41392142-who-involving-supplies",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks involving supplies and assets",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 713
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "Among the total 4,289 attacks, healthcare facilities were involved in 2,882 cases, transport in 1,135 cases, personnel in 1,838 cases, supplies and assets in 713 cases, warehouse storage in 122 cases and patients in 1,236 cases."
+   }
+  },
+  {
+   "id": "41392142-who-involving-warehouse",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks involving warehouse storage",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 122
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "Among the total 4,289 attacks, healthcare facilities were involved in 2,882 cases, transport in 1,135 cases, personnel in 1,838 cases, supplies and assets in 713 cases, warehouse storage in 122 cases and patients in 1,236 cases."
+   }
+  },
+  {
+   "id": "41392142-who-involving-patients",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks involving patients",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 1236
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "Among the total 4,289 attacks, healthcare facilities were involved in 2,882 cases, transport in 1,135 cases, personnel in 1,838 cases, supplies and assets in 713 cases, warehouse storage in 122 cases and patients in 1,236 cases."
+   }
+  },
+  {
+   "id": "41392142-who-facility-unknown",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks with an unknown facility type",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 1797
+    }
+   ],
+   "sourceConflict": {
+    "text": "1,020 | 728 | 165 | 585 | 1,797",
+    "location": "Table 2, WHO SSA facility types",
+    "note": "The facility-type figures as printed do not add up exactly to the stated number of known and unknown attacks."
+   },
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "The exact facility type was unknown in 1,797 attacks. For the remaining 2,499 attacks, 1,020 attacks affected primary healthcare facilities, 728 affected secondary healthcare facilities, 165 affected tertiary healthcare facilities and 585 affected other healthcare facilities, such as pharmacies, mobile clinics and unspecified facilities."
+   }
+  },
+  {
+   "id": "41392142-who-facility-primary",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks affecting primary healthcare facilities",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 1020
+    }
+   ],
+   "sourceConflict": {
+    "text": "1,020 | 728 | 165 | 585 | 1,797",
+    "location": "Table 2, WHO SSA facility types",
+    "note": "The facility-type figures as printed do not add up exactly to the stated number of known and unknown attacks."
+   },
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "The exact facility type was unknown in 1,797 attacks. For the remaining 2,499 attacks, 1,020 attacks affected primary healthcare facilities, 728 affected secondary healthcare facilities, 165 affected tertiary healthcare facilities and 585 affected other healthcare facilities, such as pharmacies, mobile clinics and unspecified facilities."
+   }
+  },
+  {
+   "id": "41392142-who-facility-secondary",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks affecting secondary healthcare facilities",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 728
+    }
+   ],
+   "sourceConflict": {
+    "text": "1,020 | 728 | 165 | 585 | 1,797",
+    "location": "Table 2, WHO SSA facility types",
+    "note": "The facility-type figures as printed do not add up exactly to the stated number of known and unknown attacks."
+   },
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "The exact facility type was unknown in 1,797 attacks. For the remaining 2,499 attacks, 1,020 attacks affected primary healthcare facilities, 728 affected secondary healthcare facilities, 165 affected tertiary healthcare facilities and 585 affected other healthcare facilities, such as pharmacies, mobile clinics and unspecified facilities."
+   }
+  },
+  {
+   "id": "41392142-who-facility-tertiary",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks affecting tertiary healthcare facilities",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 165
+    }
+   ],
+   "sourceConflict": {
+    "text": "1,020 | 728 | 165 | 585 | 1,797",
+    "location": "Table 2, WHO SSA facility types",
+    "note": "The facility-type figures as printed do not add up exactly to the stated number of known and unknown attacks."
+   },
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "The exact facility type was unknown in 1,797 attacks. For the remaining 2,499 attacks, 1,020 attacks affected primary healthcare facilities, 728 affected secondary healthcare facilities, 165 affected tertiary healthcare facilities and 585 affected other healthcare facilities, such as pharmacies, mobile clinics and unspecified facilities."
+   }
+  },
+  {
+   "id": "41392142-who-facility-other",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Attacks affecting other healthcare facilities",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 585
+    }
+   ],
+   "sourceConflict": {
+    "text": "1,020 | 728 | 165 | 585 | 1,797",
+    "location": "Table 2, WHO SSA facility types",
+    "note": "The facility-type figures as printed do not add up exactly to the stated number of known and unknown attacks."
+   },
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "The exact facility type was unknown in 1,797 attacks. For the remaining 2,499 attacks, 1,020 attacks affected primary healthcare facilities, 728 affected secondary healthcare facilities, 165 affected tertiary healthcare facilities and 585 affected other healthcare facilities, such as pharmacies, mobile clinics and unspecified facilities."
+   }
+  },
+  {
+   "id": "41392142-who-worker-abductions",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Abductions of healthcare workers",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 172
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "Healthcare workers were further affected by 172 abductions, 525 arrests and 331 detainments. Furthermore, 35 patients were abducted, 60 were arrested, and 40 were detained."
+   }
+  },
+  {
+   "id": "41392142-who-worker-arrests",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Arrests of healthcare workers",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 525
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "Healthcare workers were further affected by 172 abductions, 525 arrests and 331 detainments. Furthermore, 35 patients were abducted, 60 were arrested, and 40 were detained."
+   }
+  },
+  {
+   "id": "41392142-who-worker-detentions",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Detentions of healthcare workers",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 331
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "Healthcare workers were further affected by 172 abductions, 525 arrests and 331 detainments. Furthermore, 35 patients were abducted, 60 were arrested, and 40 were detained."
+   }
+  },
+  {
+   "id": "41392142-who-patient-abductions",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Patients abducted",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 35
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "Healthcare workers were further affected by 172 abductions, 525 arrests and 331 detainments. Furthermore, 35 patients were abducted, 60 were arrested, and 40 were detained."
+   }
+  },
+  {
+   "id": "41392142-who-patient-arrests",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Patients arrested",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 60
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "Healthcare workers were further affected by 172 abductions, 525 arrests and 331 detainments. Furthermore, 35 patients were abducted, 60 were arrested, and 40 were detained."
+   }
+  },
+  {
+   "id": "41392142-who-patient-detentions",
+   "cohort": "p343-attacks-who",
+   "endpoint": "Patients detained",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 40
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, WHO SSA database",
+    "text": "Healthcare workers were further affected by 172 abductions, 525 arrests and 331 detainments. Furthermore, 35 patients were abducted, 60 were arrested, and 40 were detained."
+   }
+  },
+  {
+   "id": "41392142-shcc-facility-destroyed",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Healthcare facilities destroyed",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 174
+    }
+   ],
+   "sourceConflict": {
+    "text": "1570017 | 7224937119051 | 282257313283 | 22100595025 | 1019001109148 | 1741,531613344424",
+    "location": "Table 2, SHCC healthcare facilities (multi-line cells printed together)",
+    "note": "The destroyed-facility figures for the five countries add to more than the total the paper states."
+   },
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among the 5,454 attacks in the SHCC database, there were 174 cases in which the healthcare facility was destroyed, 1,531 cases of damage, 613 forceful entries, 344 occupations of healthcare facilities and 424 cases in which the vicinity of the healthcare facility was affected. Among the attacks involving healthcare transportation, 90 involved destroyed transportation, 431 involved damaged transportation, and 199 involved stolen or hijacked transportation."
+   }
+  },
+  {
+   "id": "41392142-shcc-facility-damaged",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Healthcare facilities damaged",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 1531
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among the 5,454 attacks in the SHCC database, there were 174 cases in which the healthcare facility was destroyed, 1,531 cases of damage, 613 forceful entries, 344 occupations of healthcare facilities and 424 cases in which the vicinity of the healthcare facility was affected. Among the attacks involving healthcare transportation, 90 involved destroyed transportation, 431 involved damaged transportation, and 199 involved stolen or hijacked transportation."
+   }
+  },
+  {
+   "id": "41392142-shcc-forceful-entry",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Forceful entries into healthcare facilities",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 613
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among the 5,454 attacks in the SHCC database, there were 174 cases in which the healthcare facility was destroyed, 1,531 cases of damage, 613 forceful entries, 344 occupations of healthcare facilities and 424 cases in which the vicinity of the healthcare facility was affected. Among the attacks involving healthcare transportation, 90 involved destroyed transportation, 431 involved damaged transportation, and 199 involved stolen or hijacked transportation."
+   }
+  },
+  {
+   "id": "41392142-shcc-occupation",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Occupations of healthcare facilities",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 344
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among the 5,454 attacks in the SHCC database, there were 174 cases in which the healthcare facility was destroyed, 1,531 cases of damage, 613 forceful entries, 344 occupations of healthcare facilities and 424 cases in which the vicinity of the healthcare facility was affected. Among the attacks involving healthcare transportation, 90 involved destroyed transportation, 431 involved damaged transportation, and 199 involved stolen or hijacked transportation."
+   }
+  },
+  {
+   "id": "41392142-shcc-vicinity",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Attacks affecting the vicinity of a healthcare facility",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 424
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among the 5,454 attacks in the SHCC database, there were 174 cases in which the healthcare facility was destroyed, 1,531 cases of damage, 613 forceful entries, 344 occupations of healthcare facilities and 424 cases in which the vicinity of the healthcare facility was affected. Among the attacks involving healthcare transportation, 90 involved destroyed transportation, 431 involved damaged transportation, and 199 involved stolen or hijacked transportation."
+   }
+  },
+  {
+   "id": "41392142-shcc-transport-destroyed",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Healthcare transport destroyed",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 90
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among the 5,454 attacks in the SHCC database, there were 174 cases in which the healthcare facility was destroyed, 1,531 cases of damage, 613 forceful entries, 344 occupations of healthcare facilities and 424 cases in which the vicinity of the healthcare facility was affected. Among the attacks involving healthcare transportation, 90 involved destroyed transportation, 431 involved damaged transportation, and 199 involved stolen or hijacked transportation."
+   }
+  },
+  {
+   "id": "41392142-shcc-transport-damaged",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Healthcare transport damaged",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 431
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among the 5,454 attacks in the SHCC database, there were 174 cases in which the healthcare facility was destroyed, 1,531 cases of damage, 613 forceful entries, 344 occupations of healthcare facilities and 424 cases in which the vicinity of the healthcare facility was affected. Among the attacks involving healthcare transportation, 90 involved destroyed transportation, 431 involved damaged transportation, and 199 involved stolen or hijacked transportation."
+   }
+  },
+  {
+   "id": "41392142-shcc-transport-stolen",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Healthcare transport stolen or hijacked",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 199
+    }
+   ],
+   "sourceConflict": {
+    "text": "4260 | 386072 | 151021 | 2350 | 3124065 | 90431188",
+    "location": "Table 2, SHCC transportation (multi-line cells printed together)",
+    "note": "Table 2 prints a total of 188 for stolen or hijacked transport, not the 199 in the text."
+   },
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among the 5,454 attacks in the SHCC database, there were 174 cases in which the healthcare facility was destroyed, 1,531 cases of damage, 613 forceful entries, 344 occupations of healthcare facilities and 424 cases in which the vicinity of the healthcare facility was affected. Among the attacks involving healthcare transportation, 90 involved destroyed transportation, 431 involved damaged transportation, and 199 involved stolen or hijacked transportation."
+   }
+  },
+  {
+   "id": "41392142-shcc-workers-killed",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Healthcare workers killed",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 1107
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among healthcare workers, 1,107 were killed, 651 were injured, 886 were threatened, 87 were kidnapped, 1,333 were arrested, 136 were assaulted, and 30 were sexually assaulted. There were 607 reports of healthcare access denial or obstruction and 260 instances of looting, theft, robbery or burglary of health supplies."
+   }
+  },
+  {
+   "id": "41392142-shcc-workers-injured",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Healthcare workers injured",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 651
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among healthcare workers, 1,107 were killed, 651 were injured, 886 were threatened, 87 were kidnapped, 1,333 were arrested, 136 were assaulted, and 30 were sexually assaulted. There were 607 reports of healthcare access denial or obstruction and 260 instances of looting, theft, robbery or burglary of health supplies."
+   }
+  },
+  {
+   "id": "41392142-shcc-workers-threatened",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Healthcare workers threatened",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 886
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among healthcare workers, 1,107 were killed, 651 were injured, 886 were threatened, 87 were kidnapped, 1,333 were arrested, 136 were assaulted, and 30 were sexually assaulted. There were 607 reports of healthcare access denial or obstruction and 260 instances of looting, theft, robbery or burglary of health supplies."
+   }
+  },
+  {
+   "id": "41392142-shcc-workers-kidnapped",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Healthcare workers kidnapped",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 87
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among healthcare workers, 1,107 were killed, 651 were injured, 886 were threatened, 87 were kidnapped, 1,333 were arrested, 136 were assaulted, and 30 were sexually assaulted. There were 607 reports of healthcare access denial or obstruction and 260 instances of looting, theft, robbery or burglary of health supplies."
+   }
+  },
+  {
+   "id": "41392142-shcc-workers-arrested",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Healthcare workers arrested",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 1333
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among healthcare workers, 1,107 were killed, 651 were injured, 886 were threatened, 87 were kidnapped, 1,333 were arrested, 136 were assaulted, and 30 were sexually assaulted. There were 607 reports of healthcare access denial or obstruction and 260 instances of looting, theft, robbery or burglary of health supplies."
+   }
+  },
+  {
+   "id": "41392142-shcc-workers-assaulted",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Healthcare workers assaulted",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 136
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among healthcare workers, 1,107 were killed, 651 were injured, 886 were threatened, 87 were kidnapped, 1,333 were arrested, 136 were assaulted, and 30 were sexually assaulted. There were 607 reports of healthcare access denial or obstruction and 260 instances of looting, theft, robbery or burglary of health supplies."
+   }
+  },
+  {
+   "id": "41392142-shcc-workers-sexually-assaulted",
+   "cohort": "p343-attacks-shcc",
+   "endpoint": "Healthcare workers sexually assaulted",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon, Myanmar, the occupied Palestinian territory, Sudan and Ukraine",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "SHCC",
+     "events": 30
+    }
+   ],
+   "missingData": "The authors say both databases probably undercount attacks, and the two could not be matched event by event.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Results, SHCC database",
+    "text": "Among healthcare workers, 1,107 were killed, 651 were injured, 886 were threatened, 87 were kidnapped, 1,333 were arrested, 136 were assaulted, and 30 were sexually assaulted. There were 607 reports of healthcare access denial or obstruction and 260 instances of looting, theft, robbery or burglary of health supplies."
+   }
+  },
+  {
+   "id": "41392142-myanmar-peak",
+   "cohort": "p343-attacks-myanmar",
+   "endpoint": "Attacks in the three-month period with the highest count, Myanmar (months 0–2 in both databases after the start date)",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Myanmar from 1 February 2021 to 31 December 2024",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 183
+    },
+    {
+     "group": "SHCC",
+     "events": 212
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Myanmar",
+    "text": "The highest number of attacks in this conflict-affected country occurred in the 0–2 month period of both databases (WHO SSA: 183 reported attacks; SHCC 212). The lowest number of attacks was observed in the 42–44 month period of both databases (WHO SSA: 1 reported attack, SHCC 43)."
+   }
+  },
+  {
+   "id": "41392142-myanmar-low",
+   "cohort": "p343-attacks-myanmar",
+   "endpoint": "Attacks in the three-month period with the lowest count, Myanmar (months 42–44 in both databases after the start date)",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Myanmar from 1 February 2021 to 31 December 2024",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 1
+    },
+    {
+     "group": "SHCC",
+     "events": 43
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Myanmar",
+    "text": "The highest number of attacks in this conflict-affected country occurred in the 0–2 month period of both databases (WHO SSA: 183 reported attacks; SHCC 212). The lowest number of attacks was observed in the 42–44 month period of both databases (WHO SSA: 1 reported attack, SHCC 43)."
+   }
+  },
+  {
+   "id": "41392142-myanmar-trend-who",
+   "cohort": "p343-attacks-myanmar",
+   "endpoint": "Change in attack counts across three-month periods, Myanmar, WHO SSA",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Myanmar from 1 February 2021 to 31 December 2024",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "First three months",
+    "Later three-month periods"
+   ],
+   "direction": "The paper reports that counts differ between three-month periods",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "missingData": "One test across all the three-month periods, not a test between two of them.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Myanmar",
+    "text": "The temporal trends were analyzed with the chi-square test, resulting in a p value of <0.001 for the WHO SSA database and <0.001 for the SHCC database, indicating a difference in the number of events between 3-month periods."
+   }
+  },
+  {
+   "id": "41392142-myanmar-trend-shcc",
+   "cohort": "p343-attacks-myanmar",
+   "endpoint": "Change in attack counts across three-month periods, Myanmar, SHCC",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Myanmar from 1 February 2021 to 31 December 2024",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "First three months",
+    "Later three-month periods"
+   ],
+   "direction": "The paper reports that counts differ between three-month periods",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "missingData": "One test across all the three-month periods, not a test between two of them.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Myanmar",
+    "text": "The temporal trends were analyzed with the chi-square test, resulting in a p value of <0.001 for the WHO SSA database and <0.001 for the SHCC database, indicating a difference in the number of events between 3-month periods."
+   }
+  },
+  {
+   "id": "41392142-ukraine-peak",
+   "cohort": "p343-attacks-ukraine",
+   "endpoint": "Attacks in the three-month period with the highest count, Ukraine (months 0–2 in both databases after the start date)",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Ukraine from 24 February 2022 to 31 December 2024",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 89
+    },
+    {
+     "group": "SHCC",
+     "events": 150
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Ukraine",
+    "text": "The highest number of attacks was reported in the 0–2 month period for both databases (WHO SSA: 89 reported attacks; SHCC: 150). The lowest number of attacks was observed in the 33–35-month period for the WHO SSA database (n = 18) and in the 30–32-month period in the SHCC database (n = 13)."
+   }
+  },
+  {
+   "id": "41392142-ukraine-low",
+   "cohort": "p343-attacks-ukraine",
+   "endpoint": "Attacks in the three-month period with the lowest count, Ukraine (WHO SSA months 33–35 and SHCC months 30–32 after the start date)",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Ukraine from 24 February 2022 to 31 December 2024",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 18
+    },
+    {
+     "group": "SHCC",
+     "events": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Ukraine",
+    "text": "The highest number of attacks was reported in the 0–2 month period for both databases (WHO SSA: 89 reported attacks; SHCC: 150). The lowest number of attacks was observed in the 33–35-month period for the WHO SSA database (n = 18) and in the 30–32-month period in the SHCC database (n = 13)."
+   }
+  },
+  {
+   "id": "41392142-ukraine-trend-who",
+   "cohort": "p343-attacks-ukraine",
+   "endpoint": "Change in attack counts across three-month periods, Ukraine, WHO SSA",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Ukraine from 24 February 2022 to 31 December 2024",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "First three months",
+    "Later three-month periods"
+   ],
+   "direction": "The paper reports that counts differ between three-month periods",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "missingData": "One test across all the three-month periods, not a test between two of them.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Ukraine",
+    "text": "Temporal trends in both databases were analyzed with the chi-square test, resulting in p values of < 0.0001 for the WHO SSA database and < 0.001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
+   }
+  },
+  {
+   "id": "41392142-ukraine-trend-shcc",
+   "cohort": "p343-attacks-ukraine",
+   "endpoint": "Change in attack counts across three-month periods, Ukraine, SHCC",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Ukraine from 24 February 2022 to 31 December 2024",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "First three months",
+    "Later three-month periods"
+   ],
+   "direction": "The paper reports that counts differ between three-month periods",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "missingData": "One test across all the three-month periods, not a test between two of them.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Ukraine",
+    "text": "Temporal trends in both databases were analyzed with the chi-square test, resulting in p values of < 0.0001 for the WHO SSA database and < 0.001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
+   }
+  },
+  {
+   "id": "41392142-sudan-peak",
+   "cohort": "p343-attacks-sudan",
+   "endpoint": "Attacks in the three-month period with the highest count, Sudan (months 0–2 in both databases after the start date)",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Sudan from 15 April 2023 to 31 December 2024",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 50
+    },
+    {
+     "group": "SHCC",
+     "events": 172
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Sudan",
+    "text": "The highest number of attacks was observed in the 0–2 month period of both databases (WHO SSA: 50 reported attacks; SHCC: 172). The lowest number of attacks occurred in the 9–11 month period of both databases (WHO SSA: 1; SHCC 44)."
+   }
+  },
+  {
+   "id": "41392142-sudan-low",
+   "cohort": "p343-attacks-sudan",
+   "endpoint": "Attacks in the three-month period with the lowest count, Sudan (months 9–11 in both databases after the start date)",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Sudan from 15 April 2023 to 31 December 2024",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 1
+    },
+    {
+     "group": "SHCC",
+     "events": 44
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Sudan",
+    "text": "The highest number of attacks was observed in the 0–2 month period of both databases (WHO SSA: 50 reported attacks; SHCC: 172). The lowest number of attacks occurred in the 9–11 month period of both databases (WHO SSA: 1; SHCC 44)."
+   }
+  },
+  {
+   "id": "41392142-sudan-trend-who",
+   "cohort": "p343-attacks-sudan",
+   "endpoint": "Change in attack counts across three-month periods, Sudan, WHO SSA",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Sudan from 15 April 2023 to 31 December 2024",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "First three months",
+    "Later three-month periods"
+   ],
+   "direction": "The paper reports that counts differ between three-month periods",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "missingData": "One test across all the three-month periods, not a test between two of them.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Sudan",
+    "text": "Temporal trends were analyzed with the chi-square test, resulting in a p value of < 0.001 for the WHO SSA database and < 0.001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
+   }
+  },
+  {
+   "id": "41392142-sudan-trend-shcc",
+   "cohort": "p343-attacks-sudan",
+   "endpoint": "Change in attack counts across three-month periods, Sudan, SHCC",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Sudan from 15 April 2023 to 31 December 2024",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "First three months",
+    "Later three-month periods"
+   ],
+   "direction": "The paper reports that counts differ between three-month periods",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "missingData": "One test across all the three-month periods, not a test between two of them.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Sudan",
+    "text": "Temporal trends were analyzed with the chi-square test, resulting in a p value of < 0.001 for the WHO SSA database and < 0.001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
+   }
+  },
+  {
+   "id": "41392142-opt-peak",
+   "cohort": "p343-attacks-opt",
+   "endpoint": "Attacks in the three-month period with the highest count, Occupied Palestinian territory (months 0–2 in both databases after the start date)",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Occupied Palestinian territory from 7 October 2023 to 31 December 2024",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 653
+    },
+    {
+     "group": "SHCC",
+     "events": 918
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, occupied Palestinian territory",
+    "text": "The highest number of attacks occurred in the 0–2 month period of both databases (WHO SSA: 653 reported attacks; SHCC: 918). The lowest number of attacks was reported in the 6–8 month period of the WHO SSA database (136) and in the 9–11 month period of the SHCC database (130)."
+   }
+  },
+  {
+   "id": "41392142-opt-low",
+   "cohort": "p343-attacks-opt",
+   "endpoint": "Attacks in the three-month period with the lowest count, Occupied Palestinian territory (WHO SSA months 6–8 and SHCC months 9–11 after the start date)",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Occupied Palestinian territory from 7 October 2023 to 31 December 2024",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 136
+    },
+    {
+     "group": "SHCC",
+     "events": 130
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, occupied Palestinian territory",
+    "text": "The highest number of attacks occurred in the 0–2 month period of both databases (WHO SSA: 653 reported attacks; SHCC: 918). The lowest number of attacks was reported in the 6–8 month period of the WHO SSA database (136) and in the 9–11 month period of the SHCC database (130)."
+   }
+  },
+  {
+   "id": "41392142-opt-trend-who",
+   "cohort": "p343-attacks-opt",
+   "endpoint": "Change in attack counts across three-month periods, Occupied Palestinian territory, WHO SSA",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Occupied Palestinian territory from 7 October 2023 to 31 December 2024",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "First three months",
+    "Later three-month periods"
+   ],
+   "direction": "The paper reports that counts differ between three-month periods",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "missingData": "One test across all the three-month periods, not a test between two of them.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, occupied Palestinian territory",
+    "text": "Temporal trend analyses via the chi-square test revealed a p value of < 0.001 for the WHO SSA database and < 0.001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
+   }
+  },
+  {
+   "id": "41392142-opt-trend-shcc",
+   "cohort": "p343-attacks-opt",
+   "endpoint": "Change in attack counts across three-month periods, Occupied Palestinian territory, SHCC",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Occupied Palestinian territory from 7 October 2023 to 31 December 2024",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "First three months",
+    "Later three-month periods"
+   ],
+   "direction": "The paper reports that counts differ between three-month periods",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "missingData": "One test across all the three-month periods, not a test between two of them.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, occupied Palestinian territory",
+    "text": "Temporal trend analyses via the chi-square test revealed a p value of < 0.001 for the WHO SSA database and < 0.001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
+   }
+  },
+  {
+   "id": "41392142-lebanon-peak",
+   "cohort": "p343-attacks-lebanon",
+   "endpoint": "Attacks in the three-month period with the highest count, Lebanon (months 9–11 in both databases after the start date)",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon from 8 October 2023 to 31 December 2024",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 63
+    },
+    {
+     "group": "SHCC",
+     "events": 86
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Lebanon",
+    "text": "The highest number of attacks occurred in the 9–11 month period of both databases (WHO SSA: 63 reported attacks; SHCC 86). The lowest number of attacks was documented in the 0–2 month period of both databases (WHO SSA: 4; SHCC: 11)."
+   }
+  },
+  {
+   "id": "41392142-lebanon-low",
+   "cohort": "p343-attacks-lebanon",
+   "endpoint": "Attacks in the three-month period with the lowest count, Lebanon (months 0–2 in both databases after the start date)",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon from 8 October 2023 to 31 December 2024",
+   "groupBasis": "measured-characteristic",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "WHO SSA",
+     "events": 4
+    },
+    {
+     "group": "SHCC",
+     "events": 11
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Lebanon",
+    "text": "The highest number of attacks occurred in the 9–11 month period of both databases (WHO SSA: 63 reported attacks; SHCC 86). The lowest number of attacks was documented in the 0–2 month period of both databases (WHO SSA: 4; SHCC: 11)."
+   }
+  },
+  {
+   "id": "41392142-lebanon-trend-who",
+   "cohort": "p343-attacks-lebanon",
+   "endpoint": "Change in attack counts across three-month periods, Lebanon, WHO SSA",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon from 8 October 2023 to 31 December 2024",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "First three months",
+    "Later three-month periods"
+   ],
+   "direction": "The paper reports that counts differ between three-month periods",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "missingData": "One test across all the three-month periods, not a test between two of them.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Lebanon",
+    "text": "Temporal trends were analyzed with the chi-square test, resulting in a p value of < 0.0001 for the WHO SSA database and < 0.0001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
+   }
+  },
+  {
+   "id": "41392142-lebanon-trend-shcc",
+   "cohort": "p343-attacks-lebanon",
+   "endpoint": "Change in attack counts across three-month periods, Lebanon, SHCC",
+   "endpointType": "clinical",
+   "population": "Attacks on healthcare recorded in Lebanon from 8 October 2023 to 31 December 2024",
+   "groupBasis": "repeated-measurement",
+   "kind": "comparison-test",
+   "groups": [
+    "First three months",
+    "Later three-month periods"
+   ],
+   "direction": "The paper reports that counts differ between three-month periods",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "missingData": "One test across all the three-month periods, not a test between two of them.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12822187/",
+    "location": "Temporal trends, Lebanon",
+    "text": "Temporal trends were analyzed with the chi-square test, resulting in a p value of < 0.0001 for the WHO SSA database and < 0.0001 for the SHCC database, indicating a difference in the number of events between the 3-month periods."
+   }
+  }
+ ]
+}

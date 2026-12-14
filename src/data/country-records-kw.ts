@@ -120,7 +120,7 @@ const papers: PaperInput[] = [
       "Women living outside the Capital governorate had 60% lower odds of screening (odds ratio 0.4, 0.3 to 0.6).",
     ],
     whatItMeans: "Kuwait has no organised cervical screening programme, and this is the measure of what testing on request reaches. The authors call for an organised, physician-endorsed programme that fits Kuwait's cultural norms.",
-    caveats: ["Kuwaiti citizens only.", "The survey data were collected in 2014, eleven years before the paper was published."],
+    caveats: ["Kuwaiti citizens only.", "The survey data were collected in 2014, eleven years before the paper was published.", "Some figures in the abstract and running text differ from the paper's own tables; the results recorded here keep both."],
     institutions: ["kuwait-ministry-of-health"], cancers: ["cervical"],
     links: [doi(APJCP_2025, "Asian Pac J Cancer Prev 2025"), pubmed("40156402")] }),
 ];

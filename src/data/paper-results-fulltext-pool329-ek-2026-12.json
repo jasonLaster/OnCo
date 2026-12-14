@@ -1,0 +1,4590 @@
+{
+ "40115017": [
+  {
+   "kind": "diagnostic-accuracy",
+   "test": "Carcimun plasma protein extinction test",
+   "referenceStandard": "Cancer confirmed by imaging and/or histopathology; other participants not followed up",
+   "population": "172 participants recruited on clinical availability: 80 healthy volunteers, 64 people with cancer of stages I to III, and 28 with inflammatory conditions or benign tumours",
+   "analysisUnit": "patients",
+   "threshold": "Extinction value of 120, defined in an earlier independent cohort",
+   "validation": "external",
+   "development": {
+    "selection": "prespecified",
+    "chosenOnEvaluationData": false
+   },
+   "counts": {
+    "falseNegative": 6
+   },
+   "measures": [
+    {
+     "measure": "sensitivity",
+     "percent": 90.6
+    },
+    {
+     "measure": "specificity",
+     "percent": 98.2
+    },
+    {
+     "measure": "accuracy",
+     "percent": 95.4
+    },
+    {
+     "measure": "positive-predictive-value",
+     "percent": 96.7
+    },
+    {
+     "measure": "negative-predictive-value",
+     "percent": 94.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "Applying this cut-off, the Carcimun® test achieved high levels of accuracy (95.4%), sensitivity (90.6%), and specificity (98.2%) in this cohort. The positive and negative predictive values resulted in 96.7% and 94.6%, respectively"
+   },
+   "context": {
+    "location": "Discussion, false negatives",
+    "text": "In this study, false negatives were observed in six cases, where the test failed to detect lung cancer (3/19), stomach cancer (2/5), and GIST (1/5)."
+   }
+  },
+  {
+   "id": "40115017-mix-pancreatic-cancer",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Cancer type among cancer cases: Pancreatic cancer",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Diagnosis",
+   "analysisUnit": "patients",
+   "population": "Cancer cases in the Carcimun study, stages I to III; no stage-by-stage counts are printed",
+   "groups": [
+    {
+     "group": "Cancer cases",
+     "numerator": 5,
+     "denominator": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "Group two consisted of patients with pancreatic cancer n=5, bile duct cancer n=5, liver metastasis n=5, esophageal cancer n=5, stomach cancer n=5, gastrointestinal stromal tumor (GIST) n=5, peritoneal cancer n=5, colorectal cancer n=10, and lung cancer n=19 in the stages I-III."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Cancer diagnoses were confirmed in n=64 cases using imaging techniques and/or histopathological evaluation ensuring accurate classification."
+   }
+  },
+  {
+   "id": "40115017-mix-bile-duct-cancer",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Cancer type among cancer cases: Bile duct cancer",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Diagnosis",
+   "analysisUnit": "patients",
+   "population": "Cancer cases in the Carcimun study, stages I to III; no stage-by-stage counts are printed",
+   "groups": [
+    {
+     "group": "Cancer cases",
+     "numerator": 5,
+     "denominator": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "Group two consisted of patients with pancreatic cancer n=5, bile duct cancer n=5, liver metastasis n=5, esophageal cancer n=5, stomach cancer n=5, gastrointestinal stromal tumor (GIST) n=5, peritoneal cancer n=5, colorectal cancer n=10, and lung cancer n=19 in the stages I-III."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Cancer diagnoses were confirmed in n=64 cases using imaging techniques and/or histopathological evaluation ensuring accurate classification."
+   }
+  },
+  {
+   "id": "40115017-mix-liver-metastasis",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Cancer type among cancer cases: Liver metastasis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Diagnosis",
+   "analysisUnit": "patients",
+   "population": "Cancer cases in the Carcimun study, stages I to III; no stage-by-stage counts are printed",
+   "groups": [
+    {
+     "group": "Cancer cases",
+     "numerator": 5,
+     "denominator": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "Group two consisted of patients with pancreatic cancer n=5, bile duct cancer n=5, liver metastasis n=5, esophageal cancer n=5, stomach cancer n=5, gastrointestinal stromal tumor (GIST) n=5, peritoneal cancer n=5, colorectal cancer n=10, and lung cancer n=19 in the stages I-III."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Cancer diagnoses were confirmed in n=64 cases using imaging techniques and/or histopathological evaluation ensuring accurate classification."
+   }
+  },
+  {
+   "id": "40115017-mix-oesophageal-cancer",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Cancer type among cancer cases: Oesophageal cancer",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Diagnosis",
+   "analysisUnit": "patients",
+   "population": "Cancer cases in the Carcimun study, stages I to III; no stage-by-stage counts are printed",
+   "groups": [
+    {
+     "group": "Cancer cases",
+     "numerator": 5,
+     "denominator": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "Group two consisted of patients with pancreatic cancer n=5, bile duct cancer n=5, liver metastasis n=5, esophageal cancer n=5, stomach cancer n=5, gastrointestinal stromal tumor (GIST) n=5, peritoneal cancer n=5, colorectal cancer n=10, and lung cancer n=19 in the stages I-III."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Cancer diagnoses were confirmed in n=64 cases using imaging techniques and/or histopathological evaluation ensuring accurate classification."
+   }
+  },
+  {
+   "id": "40115017-mix-stomach-cancer",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Cancer type among cancer cases: Stomach cancer",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Diagnosis",
+   "analysisUnit": "patients",
+   "population": "Cancer cases in the Carcimun study, stages I to III; no stage-by-stage counts are printed",
+   "groups": [
+    {
+     "group": "Cancer cases",
+     "numerator": 5,
+     "denominator": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "Group two consisted of patients with pancreatic cancer n=5, bile duct cancer n=5, liver metastasis n=5, esophageal cancer n=5, stomach cancer n=5, gastrointestinal stromal tumor (GIST) n=5, peritoneal cancer n=5, colorectal cancer n=10, and lung cancer n=19 in the stages I-III."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Cancer diagnoses were confirmed in n=64 cases using imaging techniques and/or histopathological evaluation ensuring accurate classification."
+   }
+  },
+  {
+   "id": "40115017-mix-gastrointestinal-stromal-tumour",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Cancer type among cancer cases: Gastrointestinal stromal tumour",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Diagnosis",
+   "analysisUnit": "patients",
+   "population": "Cancer cases in the Carcimun study, stages I to III; no stage-by-stage counts are printed",
+   "groups": [
+    {
+     "group": "Cancer cases",
+     "numerator": 5,
+     "denominator": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "Group two consisted of patients with pancreatic cancer n=5, bile duct cancer n=5, liver metastasis n=5, esophageal cancer n=5, stomach cancer n=5, gastrointestinal stromal tumor (GIST) n=5, peritoneal cancer n=5, colorectal cancer n=10, and lung cancer n=19 in the stages I-III."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Cancer diagnoses were confirmed in n=64 cases using imaging techniques and/or histopathological evaluation ensuring accurate classification."
+   }
+  },
+  {
+   "id": "40115017-mix-peritoneal-cancer",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Cancer type among cancer cases: Peritoneal cancer",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Diagnosis",
+   "analysisUnit": "patients",
+   "population": "Cancer cases in the Carcimun study, stages I to III; no stage-by-stage counts are printed",
+   "groups": [
+    {
+     "group": "Cancer cases",
+     "numerator": 5,
+     "denominator": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "Group two consisted of patients with pancreatic cancer n=5, bile duct cancer n=5, liver metastasis n=5, esophageal cancer n=5, stomach cancer n=5, gastrointestinal stromal tumor (GIST) n=5, peritoneal cancer n=5, colorectal cancer n=10, and lung cancer n=19 in the stages I-III."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Cancer diagnoses were confirmed in n=64 cases using imaging techniques and/or histopathological evaluation ensuring accurate classification."
+   }
+  },
+  {
+   "id": "40115017-mix-colorectal-cancer",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Cancer type among cancer cases: Colorectal cancer",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Diagnosis",
+   "analysisUnit": "patients",
+   "population": "Cancer cases in the Carcimun study, stages I to III; no stage-by-stage counts are printed",
+   "groups": [
+    {
+     "group": "Cancer cases",
+     "numerator": 10,
+     "denominator": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "Group two consisted of patients with pancreatic cancer n=5, bile duct cancer n=5, liver metastasis n=5, esophageal cancer n=5, stomach cancer n=5, gastrointestinal stromal tumor (GIST) n=5, peritoneal cancer n=5, colorectal cancer n=10, and lung cancer n=19 in the stages I-III."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Cancer diagnoses were confirmed in n=64 cases using imaging techniques and/or histopathological evaluation ensuring accurate classification."
+   }
+  },
+  {
+   "id": "40115017-mix-lung-cancer",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Cancer type among cancer cases: Lung cancer",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Diagnosis",
+   "analysisUnit": "patients",
+   "population": "Cancer cases in the Carcimun study, stages I to III; no stage-by-stage counts are printed",
+   "groups": [
+    {
+     "group": "Cancer cases",
+     "numerator": 19,
+     "denominator": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "Group two consisted of patients with pancreatic cancer n=5, bile duct cancer n=5, liver metastasis n=5, esophageal cancer n=5, stomach cancer n=5, gastrointestinal stromal tumor (GIST) n=5, peritoneal cancer n=5, colorectal cancer n=10, and lung cancer n=19 in the stages I-III."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Cancer diagnoses were confirmed in n=64 cases using imaging techniques and/or histopathological evaluation ensuring accurate classification."
+   }
+  },
+  {
+   "id": "40115017-mix-fibrosis",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Diagnosis among participants with inflammatory conditions: Fibrosis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Diagnosis",
+   "analysisUnit": "patients",
+   "population": "Participants with inflammatory conditions",
+   "groups": [
+    {
+     "group": "Inflammatory conditions",
+     "numerator": 9,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Methods",
+    "text": "From these, n=26 participants were ultimately diagnosed with fibrosis (n=9), sarcoidosis (n=9), or pneumonia (n=8) following diagnostic evaluations."
+   }
+  },
+  {
+   "id": "40115017-mix-sarcoidosis",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Diagnosis among participants with inflammatory conditions: Sarcoidosis",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Diagnosis",
+   "analysisUnit": "patients",
+   "population": "Participants with inflammatory conditions",
+   "groups": [
+    {
+     "group": "Inflammatory conditions",
+     "numerator": 9,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Methods",
+    "text": "From these, n=26 participants were ultimately diagnosed with fibrosis (n=9), sarcoidosis (n=9), or pneumonia (n=8) following diagnostic evaluations."
+   }
+  },
+  {
+   "id": "40115017-mix-pneumonia",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Diagnosis among participants with inflammatory conditions: Pneumonia",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Diagnosis",
+   "analysisUnit": "patients",
+   "population": "Participants with inflammatory conditions",
+   "groups": [
+    {
+     "group": "Inflammatory conditions",
+     "numerator": 8,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Methods",
+    "text": "From these, n=26 participants were ultimately diagnosed with fibrosis (n=9), sarcoidosis (n=9), or pneumonia (n=8) following diagnostic evaluations."
+   }
+  },
+  {
+   "id": "40115017-false-positive",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "False-positive results among participants with inflammatory conditions or benign tumours",
+   "endpointType": "biomarker",
+   "groupBasis": "single-group",
+   "assessment": "Single blood sample at enrolment; no follow-up",
+   "analysisUnit": "patients",
+   "population": "Participants with inflammatory conditions or benign tumours; the two positives had acute pneumonia and severe sarcoidosis",
+   "groups": [
+    {
+     "group": "Inflammatory conditions or benign tumour",
+     "numerator": 2,
+     "denominator": 28
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "False positive results were observed in two cases, one patient diagnosed with an acute pneumonia and one with severe sarcoidosis."
+   },
+   "context": {
+    "location": "Table 1, column header",
+    "text": "patients diagnosed with inflammatory conditions and benign tumorn=28"
+   }
+  },
+  {
+   "id": "40115017-healthy-negative",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Healthy volunteers correctly classed as not having cancer",
+   "endpointType": "biomarker",
+   "groupBasis": "single-group",
+   "assessment": "Single blood sample at enrolment; no follow-up",
+   "analysisUnit": "patients",
+   "population": "Healthy volunteers; none was followed up afterwards",
+   "groups": [
+    {
+     "group": "Healthy volunteers",
+     "numerator": 80,
+     "denominator": 80
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "All participants in the study group one were correctly identified as healthy."
+   },
+   "context": {
+    "location": "Table 1, column header",
+    "text": "Healthy subjectsn= 80"
+   }
+  },
+  {
+   "id": "40115017-missed-lung-cancer",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "False-negative results: Lung cancer",
+   "endpointType": "biomarker",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Single blood sample at enrolment",
+   "analysisUnit": "patients",
+   "population": "Lung cancer cases, stages I to III; descriptive counts with no interval or test",
+   "groups": [
+    {
+     "group": "Lung cancer",
+     "numerator": 3,
+     "denominator": 19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "False negative results occurred in patients with lung cancer (3/19), stomach cancer (2/5) and GIST (1/5)."
+   }
+  },
+  {
+   "id": "40115017-missed-stomach-cancer",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "False-negative results: Stomach cancer",
+   "endpointType": "biomarker",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Single blood sample at enrolment",
+   "analysisUnit": "patients",
+   "population": "Stomach cancer cases, stages I to III; descriptive counts with no interval or test",
+   "groups": [
+    {
+     "group": "Stomach cancer",
+     "numerator": 2,
+     "denominator": 5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "False negative results occurred in patients with lung cancer (3/19), stomach cancer (2/5) and GIST (1/5)."
+   }
+  },
+  {
+   "id": "40115017-missed-gastrointestinal-stromal-tumour",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "False-negative results: Gastrointestinal stromal tumour",
+   "endpointType": "biomarker",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Single blood sample at enrolment",
+   "analysisUnit": "patients",
+   "population": "Gastrointestinal stromal tumour cases, stages I to III; descriptive counts with no interval or test",
+   "groups": [
+    {
+     "group": "Gastrointestinal stromal tumour",
+     "numerator": 1,
+     "denominator": 5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "False negative results occurred in patients with lung cancer (3/19), stomach cancer (2/5) and GIST (1/5)."
+   }
+  },
+  {
+   "id": "40115017-extinction-text",
+   "cohort": "p329-carcimun-all",
+   "kind": "continuous-summary",
+   "endpoint": "Extinction value by group, as printed in the text",
+   "endpointType": "biomarker",
+   "groupBasis": "measured-characteristic",
+   "measure": "Carcimun extinction value",
+   "timepoint": "Single blood sample at enrolment",
+   "groups": [
+    {
+     "group": "Healthy",
+     "summary": {
+      "statistic": "mean",
+      "value": 23.9,
+      "spread": {
+       "type": "range",
+       "lower": 1,
+       "upper": 110
+      }
+     }
+    },
+    {
+     "group": "Cancer",
+     "summary": {
+      "statistic": "mean",
+      "value": 315.1,
+      "spread": {
+       "type": "range",
+       "lower": 34,
+       "upper": 795
+      }
+     }
+    },
+    {
+     "group": "Inflammatory conditions or benign tumour",
+     "summary": {
+      "statistic": "mean",
+      "value": 62.7,
+      "spread": {
+       "type": "range",
+       "lower": 12,
+       "upper": 351
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "The extinction values ranged from 1-110 (mean 23.9) in group 1 (healthy), from 12-351 (mean 62.7) in group 3 (other), and from 34-795 (mean 315.1) in group 2 (malignancy)"
+   },
+   "sourceConflict": {
+    "text": "Mean extinction Carcimun-test | 24.3± 23.9 | 218.0 ± 188.9 | 46.7 ± 22.7 | p< 0.001",
+    "location": "Table 1",
+    "note": "Table 1 prints different means for all three groups. The paper does not explain the difference."
+   },
+   "population": "172 participants recruited on clinical availability: 80 healthy volunteers, 64 people with cancer of stages I to III, and 28 with inflammatory conditions or benign tumours"
+  },
+  {
+   "id": "40115017-extinction-table",
+   "cohort": "p329-carcimun-all",
+   "kind": "continuous-summary",
+   "endpoint": "Extinction value by group, as printed in Table 1",
+   "endpointType": "biomarker",
+   "groupBasis": "measured-characteristic",
+   "measure": "Carcimun extinction value",
+   "timepoint": "Single blood sample at enrolment",
+   "groups": [
+    {
+     "group": "Healthy",
+     "summary": {
+      "statistic": "mean",
+      "value": 24.3,
+      "spread": {
+       "type": "sd",
+       "value": 23.9
+      }
+     }
+    },
+    {
+     "group": "Cancer",
+     "summary": {
+      "statistic": "mean",
+      "value": 218.0,
+      "spread": {
+       "type": "sd",
+       "value": 188.9
+      }
+     }
+    },
+    {
+     "group": "Inflammatory conditions or benign tumour",
+     "summary": {
+      "statistic": "mean",
+      "value": 46.7,
+      "spread": {
+       "type": "sd",
+       "value": 22.7
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Table 1",
+    "text": "Mean extinction Carcimun-test | 24.3± 23.9 | 218.0 ± 188.9 | 46.7 ± 22.7 | p< 0.001",
+    "tableHeader": " | Healthy subjectsn= 80 | Patients diagnosed with cancern=64 | Patients diagnosed with inflammatory conditions and benign tumorn=28 | Statistical significance"
+   },
+   "sourceConflict": {
+    "text": "The extinction values ranged from 1-110 (mean 23.9) in group 1 (healthy), from 12-351 (mean 62.7) in group 3 (other), and from 34-795 (mean 315.1) in group 2 (malignancy)",
+    "location": "Results",
+    "note": "The running text prints means of 23.9, 315.1 and 62.7, which the post-hoc differences agree with."
+   },
+   "population": "172 participants recruited on clinical availability: 80 healthy volunteers, 64 people with cancer of stages I to III, and 28 with inflammatory conditions or benign tumours"
+  },
+  {
+   "id": "40115017-age",
+   "cohort": "p329-carcimun-all",
+   "kind": "continuous-summary",
+   "endpoint": "Age by group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "Age",
+   "measureUnit": "years",
+   "timepoint": "Enrolment",
+   "groups": [
+    {
+     "group": "Healthy",
+     "summary": {
+      "statistic": "mean",
+      "value": 49.1,
+      "spread": {
+       "type": "sd",
+       "value": 5.8
+      }
+     }
+    },
+    {
+     "group": "Cancer",
+     "summary": {
+      "statistic": "mean",
+      "value": 54.8,
+      "spread": {
+       "type": "sd",
+       "value": 6.3
+      }
+     }
+    },
+    {
+     "group": "Inflammatory conditions or benign tumour",
+     "summary": {
+      "statistic": "mean",
+      "value": 51.3,
+      "spread": {
+       "type": "sd",
+       "value": 7.4
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.807
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Table 1",
+    "text": "Age (years) | 49.1 ± 5.8 | 54.8 ± 6.3 | 51.3 ± 7.4 | p= 0.807",
+    "tableHeader": " | Healthy subjectsn= 80 | Patients diagnosed with cancern=64 | Patients diagnosed with inflammatory conditions and benign tumorn=28 | Statistical significance"
+   },
+   "population": "172 participants recruited on clinical availability: 80 healthy volunteers, 64 people with cancer of stages I to III, and 28 with inflammatory conditions or benign tumours"
+  },
+  {
+   "id": "40115017-sex",
+   "cohort": "p329-carcimun-all",
+   "kind": "observed-proportion",
+   "endpoint": "Female participants by group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Enrolment",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Healthy",
+     "numerator": 37,
+     "denominator": 80
+    },
+    {
+     "group": "Cancer",
+     "numerator": 28,
+     "denominator": 64
+    },
+    {
+     "group": "Inflammatory conditions or benign tumour",
+     "numerator": 12,
+     "denominator": 28
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Table 1",
+    "text": "Sex (female/male) | 37/43 | 28/36 | 12/16 | p= 0.768",
+    "tableHeader": " | Healthy subjectsn= 80 | Patients diagnosed with cancern=64 | Patients diagnosed with inflammatory conditions and benign tumorn=28 | Statistical significance"
+   },
+   "context": {
+    "location": "Table 1, column headings",
+    "text": " | Healthy subjectsn= 80 | Patients diagnosed with cancern=64 | Patients diagnosed with inflammatory conditions and benign tumorn=28 | Statistical significance"
+   },
+   "population": "172 participants recruited on clinical availability: 80 healthy volunteers, 64 people with cancer of stages I to III, and 28 with inflammatory conditions or benign tumours"
+  },
+  {
+   "id": "40115017-diff-healthy-cancer",
+   "cohort": "p329-carcimun-all",
+   "kind": "continuous-summary",
+   "endpoint": "Difference in mean extinction value: Cancer versus healthy",
+   "endpointType": "biomarker",
+   "groupBasis": "measured-characteristic",
+   "measure": "Tukey post-hoc difference in mean extinction value",
+   "analysis": "post-hoc",
+   "difference": {
+    "value": 291.13,
+    "comparison": "Cancer versus healthy (magnitude as printed)",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 246.86,
+     "upper": 335.39
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "Tukey post-hoc analysis revealed a significant difference between healthy patients and patients diagnosed with cancer (291.13, 95%-CI: 246.86 to 335.39, p<0.001])"
+   },
+   "population": "172 participants recruited on clinical availability: 80 healthy volunteers, 64 people with cancer of stages I to III, and 28 with inflammatory conditions or benign tumours"
+  },
+  {
+   "id": "40115017-diff-inflammatory-cancer",
+   "cohort": "p329-carcimun-all",
+   "kind": "continuous-summary",
+   "endpoint": "Difference in mean extinction value: Cancer versus inflammatory conditions",
+   "endpointType": "biomarker",
+   "groupBasis": "measured-characteristic",
+   "measure": "Tukey post-hoc difference in mean extinction value",
+   "analysis": "post-hoc",
+   "difference": {
+    "value": 252.39,
+    "comparison": "Cancer versus inflammatory conditions (magnitude as printed)",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 192.58,
+     "upper": 312.19
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "as well as between patients diagnosed with cancer and patients with inflammatory processes (252.39, 95%-CI: 192.58 to 312.19, p<0.001])"
+   },
+   "population": "172 participants recruited on clinical availability: 80 healthy volunteers, 64 people with cancer of stages I to III, and 28 with inflammatory conditions or benign tumours"
+  },
+  {
+   "id": "40115017-diff-healthy-inflammatory",
+   "cohort": "p329-carcimun-all",
+   "kind": "continuous-summary",
+   "endpoint": "Difference in mean extinction value: Healthy versus inflammatory conditions",
+   "endpointType": "biomarker",
+   "groupBasis": "measured-characteristic",
+   "measure": "Tukey post-hoc difference in mean extinction value",
+   "analysis": "post-hoc",
+   "difference": {
+    "value": 38.74,
+    "comparison": "Healthy versus inflammatory conditions (magnitude as printed)",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -19.21,
+     "upper": 96.7
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.257,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922694/",
+    "location": "Results",
+    "text": "There was no statistically significant difference when comparing healthy patients and patients with inflammation (38.74, 95%-CI: -19.21 to 96.70, p=0.257)."
+   },
+   "population": "172 participants recruited on clinical availability: 80 healthy volunteers, 64 people with cancer of stages I to III, and 28 with inflammatory conditions or benign tumours"
+  }
+ ],
+ "40156402": [
+  {
+   "id": "40156402-prev-overall",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever had cervical cancer screening",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "All women, age weighted",
+     "numerator": 353,
+     "percent": 15.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.7,
+      "upper": 16.7
+     }
+    }
+   ],
+   "nAnalysed": 2292,
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Overall | 353 | 15.2 | [ 13.7,16.7 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "sourceConflict": {
+    "text": "A total of 353 (15.4%) women were screened for cervical cancer during the study period.",
+    "location": "Results, participant characteristics",
+    "note": "The text prints 15.4% beside the same count, apparently unweighted, and calls it screening during the study period; the survey question asked about ever having been screened."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-age-18-29",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by age: 18-29",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "18-29",
+     "numerator": 45,
+     "percent": 6.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.6,
+      "upper": 8.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "18-29 | 45 | 6.1 | [ 4.6 , 8.1 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "sourceConflict": {
+    "text": "21-29 | 736 | 32.1 | 781 | 31.8 |  | 42.2 | [ 40.0,44.5 ] |  | 15.4 | [ 11.7,19.9 ] | <0.001",
+    "location": "Table 1",
+    "note": "Table 1 labels the youngest group 21-29; Tables 2 and 3 and the methods label it 18-29."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-age-30-44",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by age: 30-44",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "30-44",
+     "numerator": 138,
+     "percent": 14.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.3,
+      "upper": 16.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "30-44 | 138 | 14.4 | [ 12.3 , 16.8 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-age-45-59",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by age: 45-59",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "45-59",
+     "numerator": 135,
+     "percent": 27.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 23.7,
+      "upper": 31.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "45-59 | 135 | 27.5 | [ 23.7 , 31.6 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-age-60-69",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by age: 60-69",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "60-69",
+     "numerator": 35,
+     "percent": 32.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 24.5,
+      "upper": 42.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "60-69 | 35 | 32.7 | [ 24.5,42.1 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-governorate-capital",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by governorate: Capital",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Capital",
+     "numerator": 135,
+     "percent": 23.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20.1,
+      "upper": 27.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Capital | 135 | 23.4 | [ 20.1,27.1 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "sourceConflict": {
+    "text": "Governate |  |  |  |  | 1,939 |  |  | 352 |  |  | ",
+    "location": "Table 1",
+    "note": "Table 1 gives 352 screened women with a governorate; the Table 2 governorate counts add to 353."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-governorate-hawalli-mubarak",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by governorate: Hawalli & Mubarak",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Hawalli & Mubarak",
+     "numerator": 84,
+     "percent": 13.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.7,
+      "upper": 16.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Hawalli & Mubarak | 84 | 13.1 | [ 10.7 , 16.0 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "sourceConflict": {
+    "text": "Governate |  |  |  |  | 1,939 |  |  | 352 |  |  | ",
+    "location": "Table 1",
+    "note": "Table 1 gives 352 screened women with a governorate; the Table 2 governorate counts add to 353."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-governorate-ahmadi-farwaniya-jahra",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by governorate: Ahmadi, Farwaniya, Jahra",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Ahmadi, Farwaniya, Jahra",
+     "numerator": 134,
+     "percent": 12.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.2,
+      "upper": 14.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Ahmadi, Farwaniya, Jahra | 134 | 12 | [ 10.2,14.1 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "sourceConflict": {
+    "text": "Governate |  |  |  |  | 1,939 |  |  | 352 |  |  | ",
+    "location": "Table 1",
+    "note": "Table 1 gives 352 screened women with a governorate; the Table 2 governorate counts add to 353."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-marital-status-single",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by marital status: Single",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Single",
+     "numerator": 15,
+     "percent": 2.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.7,
+      "upper": 4.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Single | 15 | 2.8 | [ 1.7,4.6 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-marital-status-married",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by marital status: Married",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Married",
+     "numerator": 283,
+     "percent": 18.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16.5,
+      "upper": 20.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Married | 283 | 18.4 | [ 16.5,20.4 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-marital-status-divorced-widowed",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by marital status: Divorced/Widowed",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Divorced/Widowed",
+     "numerator": 54,
+     "percent": 24.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 19.2,
+      "upper": 30.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Divorced/Widowed | 54 | 24.5 | [ 19.2,30.7 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-education-no-formal-education",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by education: No formal education",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "No formal education",
+     "numerator": 12,
+     "percent": 16.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.5,
+      "upper": 27.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "No formal education | 12 | 16.5 | [ 9.5 , 27.0 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-education-intermediate-of-less",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by education: Intermediate of less",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Intermediate of less",
+     "numerator": 56,
+     "percent": 20.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16.1,
+      "upper": 25.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Intermediate of less | 56 | 20.5 | [ 16.1,25.8 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-education-high-school",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by education: High School",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "High School",
+     "numerator": 59,
+     "percent": 15.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.2,
+      "upper": 19.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "High School | 59 | 15.5 | [12.2 , 19.6 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-education-university",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by education: University",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "University",
+     "numerator": 121,
+     "percent": 12.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.8,
+      "upper": 15.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "University | 121 | 12.9 | [ 10.8 , 15.2 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-education-post-graduate",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by education: Post-graduate",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Post-graduate",
+     "numerator": 85,
+     "percent": 14.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.1,
+      "upper": 18.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Post-graduate | 85 | 14.9 | [ 12.1,18.1 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-work-status-worker",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by work status: Worker",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Worker",
+     "numerator": 227,
+     "percent": 13.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.6,
+      "upper": 14.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Worker | 227 | 13.1 | [11.6,14.8 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-work-status-student",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by work status: Student",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Student",
+     "numerator": 3,
+     "percent": 2.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.7,
+      "upper": 6.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Student | 3 | 2.1 | [ 0.7 , 6.3 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-work-status-homemaker",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by work status: Homemaker",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Homemaker",
+     "numerator": 71,
+     "percent": 22.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.5,
+      "upper": 28.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Homemaker | 71 | 22.9 | [18.5,28.0 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-work-status-retired",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by work status: Retired",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Retired",
+     "numerator": 51,
+     "percent": 39.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 31.7,
+      "upper": 48.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Retired | 51 | 39.9 | [ 31.7,48.6 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-work-status-unemployed",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by work status: Unemployed",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Unemployed",
+     "numerator": 1,
+     "percent": 3.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.6,
+      "upper": 23.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Unemployed | 1 | 3.9 | [ 0.6 , 23.2 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-smoking-status-never-smoked",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by smoking status: Never smoked",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Never smoked",
+     "numerator": 336,
+     "percent": 15.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.7,
+      "upper": 16.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Never smoked | 336 | 15.2 | [ 13.7,16.7 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-smoking-status-past-smoker",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by smoking status: Past smoker",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Past smoker",
+     "numerator": 3,
+     "percent": 10.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.2,
+      "upper": 27.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Past smoker | 3 | 10 | [ 3.2 , 27.2 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-smoking-status-current-smoker",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by smoking status: Current Smoker",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Current Smoker",
+     "numerator": 14,
+     "percent": 17.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.3,
+      "upper": 27.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Current Smoker | 14 | 17.1 | [10.3 , 27.0 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-body-mass-index-bmiunder-25",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by body mass index: BMI<25",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "BMI<25",
+     "numerator": 56,
+     "percent": 11.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.6,
+      "upper": 14.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "BMI<25 | 56 | 11.1 | [ 8.6 , 14.2 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-body-mass-index-overweight",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by body mass index: Overweight",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Overweight",
+     "numerator": 78,
+     "percent": 11.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.9,
+      "upper": 13.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Overweight | 78 | 11.1 | [ 8.9 , 13.6 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-body-mass-index-obese",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by body mass index: Obese",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Obese",
+     "numerator": 188,
+     "percent": 21.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.7,
+      "upper": 24.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Obese | 188 | 21.3 | [ 18.7 , 24.2 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-history-of-cardiovascular-disease-no",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by history of cardiovascular disease: No",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "No",
+     "numerator": 316,
+     "percent": 14.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.9,
+      "upper": 15.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "No | 316 | 14.3 | [ 12.9,15.8 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-history-of-cardiovascular-disease-yes",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by history of cardiovascular disease: Yes",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Yes",
+     "numerator": 37,
+     "percent": 30.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 22.9,
+      "upper": 39.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Yes | 37 | 30.5 | [ 22.9 , 39.4]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-history-of-diabetes-no",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by history of diabetes: No",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "No",
+     "numerator": 301,
+     "percent": 14.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.8,
+      "upper": 15.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "No | 301 | 14.2 | [ 12.8 , 15.8 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-history-of-diabetes-yes",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by history of diabetes: Yes",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Yes",
+     "numerator": 52,
+     "percent": 23.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.0,
+      "upper": 29.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Yes | 52 | 23.1 | [ 18.0 , 29.1 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-history-of-hypertension-no",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by history of hypertension: No",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "No",
+     "numerator": 253,
+     "percent": 12.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.2,
+      "upper": 14.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "No | 253 | 12.6 | [ 11.2 , 14.2 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-prev-history-of-hypertension-yes",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Ever screened, by history of hypertension: Yes",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Ever screened, self-reported at interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Yes",
+     "numerator": 100,
+     "percent": 29.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 24.7,
+      "upper": 34.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 2",
+    "text": "Yes | 100 | 29.3 | [ 24.7 , 34.4 ]",
+    "tableHeader": "Characteristic | Subgroup Weighted Prevelance of Screening"
+   },
+   "context": {
+    "location": "Table 2, title",
+    "text": "Table 2 Prevalence of Cervical Cancer Screening (weighted for age distribution of the Kuwaiti female population, n=2,292)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-age-30-44",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by age: 30-44",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Age: 30-44",
+   "referenceGroup": "Age: 18-29",
+   "estimate": 1.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.0,
+    "upper": 2.3
+   },
+   "hypothesisTest": {
+    "pValue": 0.049,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "30-44 | 1.5 | [ 1.0 , 2.3 ] | 0.049 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-age-45-59",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by age: 45-59",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Age: 45-59",
+   "referenceGroup": "Age: 18-29",
+   "estimate": 2.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.5,
+    "upper": 4.0
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "45-59 | 2.5 | [ 1.5 , 4.0 ] | <0.001 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-age-60-69",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by age: 60-69",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Age: 60-69",
+   "referenceGroup": "Age: 18-29",
+   "estimate": 4.0,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.0,
+    "upper": 8.0
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "60-69 | 4 | [ 2.0 , 8.0 ] | <0.001 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "sourceConflict": {
+    "text": "Older women had higher odds of CCS; 60-69 age group was four times more likely to be screened than the 18-29 group (OR 4.0 [2.6-9.4]).",
+    "location": "Abstract",
+    "note": "The abstract prints a 2.6 to 9.4 interval, which is the married row; Table 3 and the results text give 2.0 to 8.0."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-governorate-hawalli-mubarak",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by governorate: Hawalli & Mubarak",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Governorate: Hawalli & Mubarak",
+   "referenceGroup": "Governorate: Capital",
+   "estimate": 0.4,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.6
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Hawalli & Mubarak | 0.4 | [ 0.3 , 0.6 ] | <0.001 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-governorate-ahmadi-farwaniya-jahra",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by governorate: Ahmadi, Farwaniya, Jahra",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Governorate: Ahmadi, Farwaniya, Jahra",
+   "referenceGroup": "Governorate: Capital",
+   "estimate": 0.4,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.6
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Ahmadi, Farwaniya, Jahra | 0.4 | [ 0.3 , 0.6 ] | <0.001 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-marital-status-married",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by marital status: Married",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Marital status: Married",
+   "referenceGroup": "Marital status: Single",
+   "estimate": 5.0,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.6,
+    "upper": 9.4
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Married | 5 | [2.6 , 9.4 ] | <0.001 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-marital-status-divorced-widowed",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by marital status: Divorced/Widowed",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Marital status: Divorced/Widowed",
+   "referenceGroup": "Marital status: Single",
+   "estimate": 5.4,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.6,
+    "upper": 11.3
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Divorced/Widowed | 5.4 | [ 2.6 , 11.3 ] | <0.001 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "sourceConflict": {
+    "text": "divorced/widowed (OR 5.2 [2.6-11.3]) women",
+    "location": "Abstract",
+    "note": "The abstract prints 5.2; Table 3 and the results text give 5.4."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-education-intermediate-or-less",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by education: Intermediate or less",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Education: Intermediate or less",
+   "referenceGroup": "Education: No formal education",
+   "estimate": 1.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.8,
+    "upper": 3.8
+   },
+   "hypothesisTest": {
+    "pValue": 0.173,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Intermediate or less | 1.7 | [ 0.8 , 3.8 ] | 0.173",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-education-high-school",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by education: High School",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Education: High School",
+   "referenceGroup": "Education: No formal education",
+   "estimate": 2.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.2,
+    "upper": 6.5
+   },
+   "hypothesisTest": {
+    "pValue": 0.022,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "High School | 2.8 | [ 1.2 , 6.5 ] | 0.022 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "sourceConflict": {
+    "text": "about 2.8 times the odds of getting screening (95% CI: 1.2-6.7, 1.1-7.0, and 1.1-7.1, respectively)",
+    "location": "Results text",
+    "note": "The text upper bound is 6.7 for high school; Table 3 gives 6.5. The abstract prints one interval of 1.1 to 7.0 for the education groups."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-education-university",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by education: University",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Education: University",
+   "referenceGroup": "Education: No formal education",
+   "estimate": 2.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.1,
+    "upper": 6.8
+   },
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "University | 2.7 | [ 1.1 , 6.8 ] | 0.030 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "sourceConflict": {
+    "text": "about 2.8 times the odds of getting screening (95% CI: 1.2-6.7, 1.1-7.0, and 1.1-7.1, respectively)",
+    "location": "Results text",
+    "note": "The text says about 2.8 and prints an upper bound of 7.0 for college; Table 3 gives 2.7 and 6.8."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-education-post-graduate",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by education: Post-graduate",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Education: Post-graduate",
+   "referenceGroup": "Education: No formal education",
+   "estimate": 2.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.1,
+    "upper": 7.0
+   },
+   "hypothesisTest": {
+    "pValue": 0.034,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Post-graduate | 2.7 | [ 1.1 , 7.0 ] | 0.034 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "sourceConflict": {
+    "text": "about 2.8 times the odds of getting screening (95% CI: 1.2-6.7, 1.1-7.0, and 1.1-7.1, respectively)",
+    "location": "Results text",
+    "note": "The text says about 2.8 and prints an upper bound of 7.1; Table 3 gives 2.7 and 7.0."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-work-status-student",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by work status: Student",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Work status: Student",
+   "referenceGroup": "Work status: Worker",
+   "estimate": 0.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.1,
+    "upper": 2.2
+   },
+   "hypothesisTest": {
+    "pValue": 0.324,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Student | 0.5 | [ 0.1 , 2.2 ] | 0.324",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-work-status-homemaker",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by work status: Homemaker",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Work status: Homemaker",
+   "referenceGroup": "Work status: Worker",
+   "estimate": 1.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.0,
+    "upper": 2.8
+   },
+   "hypothesisTest": {
+    "pValue": 0.06,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Homemaker | 1.6 | [ 1.0 , 2.8 ] | 0.06",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-work-status-retired",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by work status: Retired",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Work status: Retired",
+   "referenceGroup": "Work status: Worker",
+   "estimate": 2.1,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.3,
+    "upper": 3.5
+   },
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Retired | 2.1 | [ 1.3 , 3.5 ] | 0.002 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-work-status-unemployed",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by work status: Unemployed",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Work status: Unemployed",
+   "referenceGroup": "Work status: Worker",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.1,
+    "upper": 6.0
+   },
+   "hypothesisTest": {
+    "pValue": 0.746,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Unemployed | 0.7 | [ 0.1 , 6.0 ] | 0.746",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-smoking-status-past-smoker",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by smoking status: Past smoker",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Smoking status: Past smoker",
+   "referenceGroup": "Smoking status: Never smoked",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.2,
+    "upper": 1.9
+   },
+   "hypothesisTest": {
+    "pValue": 0.359,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Past smoker | 0.6 | [ 0.2 , 1.9 ] | 0.359",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-smoking-status-current-smoker",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by smoking status: Current Smoker",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Smoking status: Current Smoker",
+   "referenceGroup": "Smoking status: Never smoked",
+   "estimate": 1.4,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 3.1
+   },
+   "hypothesisTest": {
+    "pValue": 0.358,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Current Smoker | 1.4 | [ 0.7,3.1 ] | 0.358",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-body-mass-index-overweight",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by body mass index: Overweight",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Body mass index: Overweight",
+   "referenceGroup": "Body mass index: BMI<25",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.4,
+    "upper": 0.9
+   },
+   "hypothesisTest": {
+    "pValue": 0.017,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Overweight | 0.6 | [ 0.4 , 0.9 ] | 0.017 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "sourceConflict": {
+    "text": "Overweight/diabetic women had 40% lower odds of CCS (OR 0.6 [0.4-0.9])",
+    "location": "Abstract",
+    "note": "The abstract gives one interval for overweight and diabetes together; Table 3 gives diabetes its own interval of 0.4 to 1.0."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-body-mass-index-obese",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by body mass index: Obese",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "Body mass index: Obese",
+   "referenceGroup": "Body mass index: BMI<25",
+   "estimate": 1.0,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 1.5
+   },
+   "hypothesisTest": {
+    "pValue": 0.897,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Obese | 1 | [ 0.7 , 1.5 ] | 0.897",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-history-of-cardiovascular-disease-yes",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by history of cardiovascular disease: Yes",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "History of cardiovascular disease: Yes",
+   "referenceGroup": "History of cardiovascular disease: No",
+   "estimate": 1.4,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.9,
+    "upper": 2.4
+   },
+   "hypothesisTest": {
+    "pValue": 0.163,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Yes | 1.4 | [ 0.9 , 2.4 ] | 0.163",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-history-of-diabetes-yes",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by history of diabetes: Yes",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "History of diabetes: Yes",
+   "referenceGroup": "History of diabetes: No",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.4,
+    "upper": 1.0
+   },
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Yes | 0.6 | [ 0.4 , 1.0 ] | 0.040 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "sourceConflict": {
+    "text": "Overweight/diabetic women had 40% lower odds of CCS (OR 0.6 [0.4-0.9])",
+    "location": "Abstract",
+    "note": "The abstract upper bound of 0.9 belongs to the overweight row; Table 3 gives 0.4 to 1.0 for diabetes."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-or-history-of-hypertension-yes",
+   "cohort": "p329-kuwait-women",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "endpoint": "Adjusted odds of ever being screened, by history of hypertension: Yes",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "group": "History of hypertension: Yes",
+   "referenceGroup": "History of hypertension: No",
+   "estimate": 1.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.1,
+    "upper": 2.4
+   },
+   "hypothesisTest": {
+    "pValue": 0.008,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "selection": "stepwise"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 3",
+    "text": "Yes | 1.7 | [ 1.1 , 2.4 ] | 0.008 *",
+    "tableHeader": "Characteristic | Adjusted OR of cervical screening"
+   },
+   "context": {
+    "location": "Table 3, title",
+    "text": "Table 3 Adjusted Odds Ratio (OR) of Cervical Cancer Screening (weighted for the age distribution of the female Kuwaiti population) in association with population characteristics."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-age-21-29",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Age 21-29: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 42.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 40.0,
+      "upper": 44.5
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 15.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.7,
+      "upper": 19.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "21-29 | 736 | 32.1 | 781 | 31.8 |  | 42.2 | [ 40.0,44.5 ] |  | 15.4 | [ 11.7,19.9 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-test-age",
+   "cohort": "p329-kuwait-women",
+   "kind": "comparison-test",
+   "endpoint": "Distribution of age between screened and unscreened women",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Screened",
+    "Not screened"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "21-29 | 736 | 32.1 | 781 | 31.8 |  | 42.2 | [ 40.0,44.5 ] |  | 15.4 | [ 11.7,19.9 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "context": {
+    "location": "Table 1, footnote",
+    "text": "P-value for trend between patients screened versus unscreened (weighted)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-age-30-44",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Age 30-44: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 34.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32.6,
+      "upper": 36.7
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 32.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 28.0,
+      "upper": 37.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "30-44 | 958 | 41.8 | 1,014 | 41.2 |  | 34.6 | [ 32.6,36.7 ] |  | 32.6 | [ 28.0,37.4 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-age-45-59",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Age 45-59: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 18.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 16.7,
+      "upper": 20.1
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 38.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33.9,
+      "upper": 44.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "45-59 | 491 | 21.4 | 531 | 21.6 |  | 18.3 | [ 16.7 , 20.1 ] |  | 38.9 | [ 33.9,44.1 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-age-60-69",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Age 60-69: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 4.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.9,
+      "upper": 6.1
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 13.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.7,
+      "upper": 17.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "60-69 | 107 | 4.7 | 134 | 5.5 |  | 4.9 | [ 3.9 , 6.1 ] |  | 13.2 | [ 9.7 , 17.7 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-recorded-governorate",
+   "cohort": "p329-kuwait-women",
+   "kind": "continuous-summary",
+   "endpoint": "Women with governorate recorded, by screening status",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "Women with a recorded value",
+   "timepoint": "Survey interview",
+   "groups": [
+    {
+     "group": "Not screened",
+     "summary": {
+      "statistic": "observed",
+      "value": 1939
+     }
+    },
+    {
+     "group": "Screened",
+     "summary": {
+      "statistic": "observed",
+      "value": 352
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Governate |  |  |  |  | 1,939 |  |  | 352 |  |  | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-governorate-capital",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Governorate Capital: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 22.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20.7,
+      "upper": 24.5
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 38.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33.6,
+      "upper": 43.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Capital | 564 | 24.6 | 591 | 24.0 |  | 22.5 | [ 20.7 , 24.5 ] |  | 38.6 | [ 33.6,43.8 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-test-governorate",
+   "cohort": "p329-kuwait-women",
+   "kind": "comparison-test",
+   "endpoint": "Distribution of governorate between screened and unscreened women",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Screened",
+    "Not screened"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Capital | 564 | 24.6 | 591 | 24.0 |  | 22.5 | [ 20.7 , 24.5 ] |  | 38.6 | [ 33.6,43.8 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "context": {
+    "location": "Table 1, footnote",
+    "text": "P-value for trend between patients screened versus unscreened (weighted)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-governorate-hawalli-mubarak",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Governorate Hawalli & Mubarak: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 28.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 26.5,
+      "upper": 30.6
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 24.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 19.9,
+      "upper": 28.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Hawalli & Mubarak | 641 | 28.0 | 699 | 28.4 |  | 28.5 | [ 26.5,30.6 ] |  | 24.1 | [ 19.9,28.9 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-governorate-ahmadi-farwaniya-jahra",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Governorate Ahmadi, Farwaniya, Jahra: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 49.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46.7,
+      "upper": 51.2
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 37.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32.4,
+      "upper": 42.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Ahmadi, Farwaniya, Jahra | 1,087 | 47.4 | 1,170 | 47.6 |  | 49.0 | [ 46.7 , 51.2 ] |  | 37.3 | [ 32.4,42.5 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-recorded-marital-status",
+   "cohort": "p329-kuwait-women",
+   "kind": "continuous-summary",
+   "endpoint": "Women with marital status recorded, by screening status",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "Women with a recorded value",
+   "timepoint": "Survey interview",
+   "groups": [
+    {
+     "group": "Not screened",
+     "summary": {
+      "statistic": "observed",
+      "value": 1939
+     }
+    },
+    {
+     "group": "Screened",
+     "summary": {
+      "statistic": "observed",
+      "value": 352
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Marital Status |  |  |  |  | 1,939 |  |  | 352 |  |  | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-marital-status-single",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Marital status Single: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 28.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 26.2,
+      "upper": 30.4
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 4.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.7,
+      "upper": 7.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Single | 517 | 22.6 | 542 | 22.1 |  | 28.3 | [ 26.2,30.4 ] |  | 4.5 | [ 2.7,7.4 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-test-marital-status",
+   "cohort": "p329-kuwait-women",
+   "kind": "comparison-test",
+   "endpoint": "Distribution of marital status between screened and unscreened women",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Screened",
+    "Not screened"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Single | 517 | 22.6 | 542 | 22.1 |  | 28.3 | [ 26.2,30.4 ] |  | 4.5 | [ 2.7,7.4 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "context": {
+    "location": "Table 1, footnote",
+    "text": "P-value for trend between patients screened versus unscreened (weighted)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-marital-status-married",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Marital status Married: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 62.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 60.4,
+      "upper": 64.8
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 78.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 74.1,
+      "upper": 83.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Married | 1,545 | 67.4 | 1,654 | 67.3 |  | 62.6 | [ 60.4 , 64.8 ] |  | 78.9 | [ 74.1,83.0 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-marital-status-divorced-widowed",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Marital status Divorced/Widowed: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 9.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.9,
+      "upper": 10.5
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 16.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.9,
+      "upper": 21.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Divorced/Widowed | 229 | 10.0 | 262 | 10.7 |  | 9.1 | [ 7.9 , 10.5 ] |  | 16.5 | [ 12.9,21.0 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-recorded-education",
+   "cohort": "p329-kuwait-women",
+   "kind": "continuous-summary",
+   "endpoint": "Women with education recorded, by screening status",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "Women with a recorded value",
+   "timepoint": "Survey interview",
+   "groups": [
+    {
+     "group": "Not screened",
+     "summary": {
+      "statistic": "observed",
+      "value": 1868
+     }
+    },
+    {
+     "group": "Screened",
+     "summary": {
+      "statistic": "observed",
+      "value": 333
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Level of Education |  |  |  |  | 1,868 |  |  | 333 |  |  | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-education-no-formal-education",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Education No formal education: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 3.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.8,
+      "upper": 4.6
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 4.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.3,
+      "upper": 7.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "No formal education | 72 | 3.3 | 85 | 3.6 |  | 3.6 | [ 2.8 , 4.6 ] |  | 4 | [ 2.3,7.0 ] | 0.043",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-test-education",
+   "cohort": "p329-kuwait-women",
+   "kind": "comparison-test",
+   "endpoint": "Distribution of education between screened and unscreened women",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Screened",
+    "Not screened"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.043,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "No formal education | 72 | 3.3 | 85 | 3.6 |  | 3.6 | [ 2.8 , 4.6 ] |  | 4 | [ 2.3,7.0 ] | 0.043",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "context": {
+    "location": "Table 1, footnote",
+    "text": "P-value for trend between patients screened versus unscreened (weighted)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-education-intermediate-or-less",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Education Intermediate or less: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 12.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.7,
+      "upper": 13.8
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 17.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.0,
+      "upper": 22.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Intermediate or less | 284 | 12.9 | 326 | 13.8 |  | 12.2 | [ 10.7 , 13.8 ] |  | 17.9 | [ 14.0,22.6 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-education-high-school",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Education High School: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 16.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.2,
+      "upper": 18.7
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 17.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.9,
+      "upper": 22.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "High School | 362 | 16.5 | 380 | 16.1 |  | 16.9 | [ 15.2,18.7 ] |  | 17.6 | [ 13.9,22.2 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-education-university",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Education University: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 42.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 40.1,
+      "upper": 44.6
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 35.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 30.6,
+      "upper": 40.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "University | 929 | 42.4 | 978 | 41.4 |  | 42.3 | [ 40.1,44.6 ] |  | 35.6 | [ 30.6,40.9 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-education-post-graduate",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Education Post-graduate: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 25.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 23.1,
+      "upper": 27.1
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 24.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20.5,
+      "upper": 29.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Post-graduate | 554 | 25.2 | 596 | 25.2 |  | 25.0 | [ 23.1,27.1 ] |  | 24.9 | [ 20.5,29.9 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-work-status-worker",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Work status Worker: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 72.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 70.7,
+      "upper": 74.8
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 61.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 56.1,
+      "upper": 66.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Worker | 1,676 | 73.1 | 1,777 | 72.3 |  | 72.8 | [ 70.7 , 74.8 ] |  | 61.4 | [ 56.1,66.5 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-test-work-status",
+   "cohort": "p329-kuwait-women",
+   "kind": "comparison-test",
+   "endpoint": "Distribution of work status between screened and unscreened women",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Screened",
+    "Not screened"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Worker | 1,676 | 73.1 | 1,777 | 72.3 |  | 72.8 | [ 70.7 , 74.8 ] |  | 61.4 | [ 56.1,66.5 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "context": {
+    "location": "Table 1, footnote",
+    "text": "P-value for trend between patients screened versus unscreened (weighted)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-work-status-student",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Work status Student: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 8.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.3,
+      "upper": 10.0
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 1.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.3,
+      "upper": 3.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Student | 145 | 6.3 | 152 | 6.2 |  | 8.6 | [ 7.3,10.0 ] |  | 1 | [ 0.3,3.1 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-work-status-homemaker",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Work status Homemaker: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 12.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.4,
+      "upper": 14.5
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 21.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17.3,
+      "upper": 26.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Homemaker | 313 | 13.7 | 367 | 14.9 |  | 12.9 | [ 11.4,14.5 ] |  | 21.4 | [ 17.3,26.2 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-work-status-retired",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Work status Retired: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 4.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.4,
+      "upper": 5.3
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 15.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.2,
+      "upper": 20.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Retired | 131 | 5.7 | 134 | 5.5 |  | 4.3 | [ 3.4,5.3 ] |  | 15.8 | [ 12.2,20.2 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-work-status-unemployed",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Work status Unemployed: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 1.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.0,
+      "upper": 2.2
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 0.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.1,
+      "upper": 2.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Unemployed | 27 | 1.2 | 29 | 1.2 |  | 1.5 | [ 1.0,2.2 ] |  | 0.3 | [ 0.1,2.4 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-smoking-status-never-smoked",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Smoking status Never smoked: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 95.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 94.3,
+      "upper": 96.2
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 95.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 92.6,
+      "upper": 97.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Never smoked | 2,185 | 95.3 | 2,349 | 95.5 |  | 95.3 | [ 94.3,96.2 ] |  | 95.3 | [ 92.6,97.1 ] | 0.659",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-test-smoking-status",
+   "cohort": "p329-kuwait-women",
+   "kind": "comparison-test",
+   "endpoint": "Distribution of smoking status between screened and unscreened women",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Screened",
+    "Not screened"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.659,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Never smoked | 2,185 | 95.3 | 2,349 | 95.5 |  | 95.3 | [ 94.3,96.2 ] |  | 95.3 | [ 92.6,97.1 ] | 0.659",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "context": {
+    "location": "Table 1, footnote",
+    "text": "P-value for trend between patients screened versus unscreened (weighted)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-smoking-status-past-smoker",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Smoking status Past smoker: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 1.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.9,
+      "upper": 2.0
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 0.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.3,
+      "upper": 2.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Past smoker | 27 | 1.2 | 27 | 1.1 |  | 1.3 | [ 0.9 , 2.0 ] |  | 0.8 | [ 0.3,2.5 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-smoking-status-current-smoker",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Smoking status Current Smoker: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 3.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.6,
+      "upper": 4.3
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 3.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.3,
+      "upper": 6.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Current Smoker | 80 | 3.5 | 83 | 3.4 |  | 3.4 | [ 2.6,4.3 ] |  | 3.9 | [ 2.3 , 6.5 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-recorded-body-mass-index",
+   "cohort": "p329-kuwait-women",
+   "kind": "continuous-summary",
+   "endpoint": "Women with body mass index recorded, by screening status",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "measure": "Women with a recorded value",
+   "timepoint": "Survey interview",
+   "groups": [
+    {
+     "group": "Not screened",
+     "summary": {
+      "statistic": "observed",
+      "value": 1733
+     }
+    },
+    {
+     "group": "Screened",
+     "summary": {
+      "statistic": "observed",
+      "value": 322
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "BMI |  |  |  |  | 1,733 |  |  | 322 |  |  | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-body-mass-index-bmiunder-25",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Body mass index BMI<25: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 25.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 23.5,
+      "upper": 27.8
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 17.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.6,
+      "upper": 22.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "BMI<25 | 480 | 23.4 | 507 | 23.0 |  | 25.6 | [ 23.5,27.8 ] |  | 17.5 | [ 13.6,22.1 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-test-body-mass-index",
+   "cohort": "p329-kuwait-women",
+   "kind": "comparison-test",
+   "endpoint": "Distribution of body mass index between screened and unscreened women",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Screened",
+    "Not screened"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "BMI<25 | 480 | 23.4 | 507 | 23.0 |  | 25.6 | [ 23.5,27.8 ] |  | 17.5 | [ 13.6,22.1 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "context": {
+    "location": "Table 1, footnote",
+    "text": "P-value for trend between patients screened versus unscreened (weighted)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-body-mass-index-overweight",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Body mass index Overweight: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 34.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32.1,
+      "upper": 36.7
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 23.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 19.0,
+      "upper": 28.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Overweight | 680 | 33.1 | 719 | 32.6 |  | 34.4 | [ 32.1,36.7 ] |  | 23.3 | [ 19.0,28.2 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-body-mass-index-obese",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "Body mass index Obese: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 40.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37.8,
+      "upper": 42.4
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 59.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 53.7,
+      "upper": 64.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Obese | 894 | 43.6 | 982 | 44.5 |  | 40.1 | [ 37.8,42.4 ] |  | 59.3 | [ 53.7 , 64.6 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-history-of-cardiovascular-disease-no",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "History of cardiovascular disease No: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 95.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 94.5,
+      "upper": 96.4
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 89.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 85.2,
+      "upper": 92.0
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "No | 2,169 | 94.6 | 2,323 | 94.5 |  | 95.5 | [ 94.5,96.4 ] |  | 89 | [ 85.2,92.0 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-test-history-of-cardiovascular-disease",
+   "cohort": "p329-kuwait-women",
+   "kind": "comparison-test",
+   "endpoint": "Distribution of history of cardiovascular disease between screened and unscreened women",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Screened",
+    "Not screened"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "No | 2,169 | 94.6 | 2,323 | 94.5 |  | 95.5 | [ 94.5,96.4 ] |  | 89 | [ 85.2,92.0 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "context": {
+    "location": "Table 1, footnote",
+    "text": "P-value for trend between patients screened versus unscreened (weighted)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-history-of-cardiovascular-disease-yes",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "History of cardiovascular disease Yes: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 4.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.6,
+      "upper": 5.5
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 11.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.0,
+      "upper": 14.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Yes | 123 | 5.4 | 135 | 5.5 |  | 4.5 | [ 3.6,5.5 ] |  | 11 | [ 8.0,14.8 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "sourceConflict": {
+    "text": "More screened women were also obese (59.3% vs. 40.1%), had a history of CV disease (11.0% vs. 4.1%), hypertension (16.1% vs. 9.6%), and diabetes (29.3 % vs. 12.7%).",
+    "location": "Results, participant characteristics",
+    "note": "The text swaps the hypertension and diabetes figures shown in Table 1, and prints 4.1% for cardiovascular disease where Table 1 has 4.5%."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-history-of-diabetes-no",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "History of diabetes No: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 90.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 89.0,
+      "upper": 91.7
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 83.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 79.4,
+      "upper": 87.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "No | 2,060 | 89.9 | 2,202 | 89.6 |  | 90.4 | [ 89.0,91.7 ] |  | 83.9 | [ 79.4,87.5 ] | 0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-test-history-of-diabetes",
+   "cohort": "p329-kuwait-women",
+   "kind": "comparison-test",
+   "endpoint": "Distribution of history of diabetes between screened and unscreened women",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Screened",
+    "Not screened"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "No | 2,060 | 89.9 | 2,202 | 89.6 |  | 90.4 | [ 89.0,91.7 ] |  | 83.9 | [ 79.4,87.5 ] | 0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "context": {
+    "location": "Table 1, footnote",
+    "text": "P-value for trend between patients screened versus unscreened (weighted)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-history-of-diabetes-yes",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "History of diabetes Yes: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 9.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.3,
+      "upper": 11.0
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 16.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.5,
+      "upper": 20.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Yes | 232 | 10.1 | 257 | 10.5 |  | 9.6 | [ 8.3 , 11.0 ] |  | 16.1 | [ 12.5,20.6 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "sourceConflict": {
+    "text": "More screened women were also obese (59.3% vs. 40.1%), had a history of CV disease (11.0% vs. 4.1%), hypertension (16.1% vs. 9.6%), and diabetes (29.3 % vs. 12.7%).",
+    "location": "Results, participant characteristics",
+    "note": "The text swaps the hypertension and diabetes figures shown in Table 1, and prints 4.1% for cardiovascular disease where Table 1 has 4.5%."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-history-of-hypertension-no",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "History of hypertension No: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 87.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 85.8,
+      "upper": 88.8
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 70.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 65.6,
+      "upper": 75.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "No | 1,948 | 84.9 | 2,071 | 84.2 |  | 87.4 | [ 85.8 , 88.8 ] |  | 70.7 | [ 65.6,75.3 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-test-history-of-hypertension",
+   "cohort": "p329-kuwait-women",
+   "kind": "comparison-test",
+   "endpoint": "Distribution of history of hypertension between screened and unscreened women",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "groups": [
+    "Screened",
+    "Not screened"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "No | 1,948 | 84.9 | 2,071 | 84.2 |  | 87.4 | [ 85.8 , 88.8 ] |  | 70.7 | [ 65.6,75.3 ] | <0.001",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "context": {
+    "location": "Table 1, footnote",
+    "text": "P-value for trend between patients screened versus unscreened (weighted)"
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-profile-history-of-hypertension-yes",
+   "cohort": "p329-kuwait-women",
+   "kind": "reported-percentage",
+   "endpoint": "History of hypertension Yes: share of each screening-status group",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "assessment": "Survey interview, March to September 2014",
+   "analysisUnit": "patients",
+   "groups": [
+    {
+     "group": "Not screened",
+     "percent": 12.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.2,
+      "upper": 14.2
+     }
+    },
+    {
+     "group": "Screened",
+     "percent": 29.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 24.7,
+      "upper": 34.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Table 1",
+    "text": "Yes | 344 | 15.1 | 388 | 15.8 |  | 12.7 | [ 11.2,14.2 ] |  | 29.3 | [ 24.7,34.4 ] | ",
+    "tableHeader": "Characteristic | Total (n=2,292) unweighted n, %, weighted n, % | Not screened n, %, [95% C.I.] | Screened n, %, [95% C.I.] | P-value"
+   },
+   "sourceConflict": {
+    "text": "More screened women were also obese (59.3% vs. 40.1%), had a history of CV disease (11.0% vs. 4.1%), hypertension (16.1% vs. 9.6%), and diabetes (29.3 % vs. 12.7%).",
+    "location": "Results, participant characteristics",
+    "note": "The text swaps the hypertension and diabetes figures shown in Table 1, and prints 4.1% for cardiovascular disease where Table 1 has 4.5%."
+   },
+   "population": "Kuwaiti women aged 18 to 69 in the 2014 STEPS survey"
+  },
+  {
+   "id": "40156402-response-all",
+   "cohort": "p329-kuwait-sample",
+   "kind": "reported-percentage",
+   "endpoint": "Survey response rate: All invited",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Data collection, March to September 2014",
+   "population": "Kuwaiti adults of both sexes aged 18 to 69 invited to the survey",
+   "groups": [
+    {
+     "group": "All invited",
+     "percent": 89.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Materials and Methods, Data Collection",
+    "text": "A response rate of 89.2% was attained, and women were more likely to participate than men (95.8% and 80%, respectively)."
+   }
+  },
+  {
+   "id": "40156402-response-women",
+   "cohort": "p329-kuwait-sample",
+   "kind": "reported-percentage",
+   "endpoint": "Survey response rate: Women",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Data collection, March to September 2014",
+   "population": "Kuwaiti adults of both sexes aged 18 to 69 invited to the survey",
+   "groups": [
+    {
+     "group": "Women",
+     "percent": 95.8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Materials and Methods, Data Collection",
+    "text": "A response rate of 89.2% was attained, and women were more likely to participate than men (95.8% and 80%, respectively)."
+   }
+  },
+  {
+   "id": "40156402-response-men",
+   "cohort": "p329-kuwait-sample",
+   "kind": "reported-percentage",
+   "endpoint": "Survey response rate: Men",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Data collection, March to September 2014",
+   "population": "Kuwaiti adults of both sexes aged 18 to 69 invited to the survey",
+   "groups": [
+    {
+     "group": "Men",
+     "percent": 80
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Materials and Methods, Data Collection",
+    "text": "A response rate of 89.2% was attained, and women were more likely to participate than men (95.8% and 80%, respectively)."
+   }
+  },
+  {
+   "id": "40156402-response-18-29",
+   "cohort": "p329-kuwait-sample",
+   "kind": "reported-percentage",
+   "endpoint": "Survey response rate: Aged 18 to 29",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Data collection, March to September 2014",
+   "population": "Kuwaiti adults of both sexes aged 18 to 69 invited to the survey",
+   "groups": [
+    {
+     "group": "Aged 18 to 29",
+     "percent": 79
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Materials and Methods, Data Collection",
+    "text": "As for age, younger participants in the 18-29 years group had a lower response rate (79%) than the older age group of 45-69 years (98.4%)."
+   }
+  },
+  {
+   "id": "40156402-response-45-69",
+   "cohort": "p329-kuwait-sample",
+   "kind": "reported-percentage",
+   "endpoint": "Survey response rate: Aged 45 to 69",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "assessment": "Data collection, March to September 2014",
+   "population": "Kuwaiti adults of both sexes aged 18 to 69 invited to the survey",
+   "groups": [
+    {
+     "group": "Aged 45 to 69",
+     "percent": 98.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12174525/",
+    "location": "Materials and Methods, Data Collection",
+    "text": "As for age, younger participants in the 18-29 years group had a lower response rate (79%) than the older age group of 45-69 years (98.4%)."
+   }
+  }
+ ]
+}

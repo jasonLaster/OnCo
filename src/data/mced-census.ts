@@ -216,7 +216,7 @@ export const mcedPapers: PaperInput[] = [
     journal: "Frontiers in Oncology", year: 2025, doi: "10.3389/fonc.2025.1520869", pmid: "40115017", authors: "Walter N, Groth J, Zu Zwerger BVU", paperType: "observational", participants: 172, changedPractice: false,
     findings: ["Sensitivity 90.6%, specificity 98.2% in 172 participants.", "Mean extinction 315.1 in cancer, 23.9 in healthy people, 62.7 with inflammation."],
     whatItMeans: "Small, with known cancers and no stage breakdown, and not independent of the inventor; it cannot say how the test would perform in people without symptoms.",
-    caveats: ["64 cancer patients; no stage-by-stage figures.", "Co-authored by the test's inventor.", "Case-control design."],
+    caveats: ["64 cancer patients; no stage-by-stage figures.", "Co-authored by the test's inventor.", "Case-control design.", "Table 1 prints different average test readings from the running text, and the paper does not explain why."],
     links: [DOI("Frontiers in Oncology 2025", "10.3389/fonc.2025.1520869"), PUBMED("40115017")],
     drugs: ["carcimun-test"], technologies: ["mced"] }),
 

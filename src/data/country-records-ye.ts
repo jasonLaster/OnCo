@@ -189,7 +189,7 @@ const papers: PaperInput[] = [
       "Children were 69.8% of the lymphoblastic group, and 81.3% of the myeloid cases were adults.",
     ],
     whatItMeans: "Flow cytometry, available at the centre, corrects a minority of leukaemia diagnoses made by microscope alone; the authors call for wider access to it in Yemen.",
-    caveats: ["75 patients over two months at one centre."],
+    caveats: ["75 patients over two months at one centre.", "Agreement was measured on the broad type (lymphoblastic, myeloid or unclassified), not on subtypes.", "Flow cytometry was the comparator, not a reference standard: the paper had no cytogenetic or molecular testing."],
     institutions: ["national-oncology-centre-sanaa"], cancers: ["aml", "all-leukemia"],
     links: [doi("10.1080/19932820.2026.2735579", "Libyan J Med 2026"), pubmed("42762201")] }),
 ];

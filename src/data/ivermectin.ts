@@ -346,7 +346,7 @@ export const ivermectinPapers: PaperInput[] = [
     journal: "Frontiers in Oncology", year: 2026, doi: "10.3389/fonc.2026.1907192", pmid: "42745863", authors: "Cheng R, Araujo DV.", paperType: "observational", participants: 1, changedPractice: false,
     findings: ["Transient ctDNA and imaging improvement followed by progression during self-directed ivermectin and fenbendazole.", "Very high tumour mutational burden made spontaneous immune regression a plausible explanation."],
     whatItMeans: "Shows why single stories cannot settle the question: a melanoma this immunogenic can wax and wane on its own, and the improvement did not last.",
-    caveats: ["Single case; the patient declined immunotherapy, which such a tumour would be expected to respond to."],
+    caveats: ["Single case; the patient declined immunotherapy, which such a tumour would be expected to respond to.", "The first ctDNA sample was taken after the self-directed regimen had begun, so there is no earlier value to compare it with.", "The lowest ctDNA value is below the limit of detection that the Figure 2 legend states for the assay.", "The Figure 1 legend says the scan uptake value was unavailable both at baseline and for the final scan that showed growth."],
     links: [L.cheng, pubmed("42745863")], drugs: ["ivermectin", "fenbendazole"], cancers: ["melanoma"], technologies: ["fenbendazole-ivermectin-repurposing-claims"] }),
 
   p({ id: "paper-ishiguro-dichloroacetate-ivermectin-cureus-2022", name: "Synergistic anti-tumor effect of dichloroacetate and ivermectin",

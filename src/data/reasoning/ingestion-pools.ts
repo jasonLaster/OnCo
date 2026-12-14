@@ -148,3 +148,4 @@ import { pool317 } from "./ingestion-backfill-pool317-exvivo-cervix-2026-12"; in
 import { pool318 } from "./ingestion-backfill-pool318-bf-bt-2026-12"; ingestionPools.push(pool318);
 import { pool319 } from "./ingestion-backfill-pool319-lb-2026-12"; ingestionPools.push(pool319);
 import { pool320 } from "./ingestion-backfill-pool320-mongolia-saudi-2026-12"; ingestionPools.push(pool320);
+import { pool321 } from "./ingestion-backfill-pool321-ye-melanoma-2026-12"; ingestionPools.push(pool321);

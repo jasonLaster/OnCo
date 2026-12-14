@@ -118,7 +118,9 @@ Nothing here has been tested. Each line names the figure that should move.
    the task, and the `harness:` lines under `contextGainedBeforeSourceReadMean` fall to zero.
 2. **Make the pool kit answer the schema lookups.** Find which parts of the result schema workers open and
    print those from the kit, generated from the code.
-   Check: `result-schema` calls per worker fall from 4.7 towards zero.
+   The kit now supports `npx tsx scripts/reasoning/pool-kit.ts --kind relative-effect --field effectTime`.
+   Omit the field to see all fields for a result kind. Savings have not been measured.
+   Check whether `result-schema` calls per worker fall from 4.7 towards zero.
 3. **Print dedupe status and one wiring example from the kit.** Corpus records, earlier pools' files and pool
    wiring are 20.2% of the read-file sink. For each assigned paper the kit can state whether a record exists
    and where, and show one migrated pool. Check: those three targets fall.

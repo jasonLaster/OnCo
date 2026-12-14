@@ -134,16 +134,17 @@ const institutions: InstitutionInput[] = [
 const papers: PaperInput[] = [
   p({ id: "paper-mirzaev-tashkent-cervical-registry-2014-2024-jncics-2026", name: "Cervical cancer trends in Tashkent, 2014 to 2024, from the city oncology register",
     journal: "JNCI Cancer Spectrum", year: 2026, doi: "10.1093/jncics/pkag107", pmid: "42853092", authors: "Mirzaev UK, Juraev JR, Sharipova IP, et al.", paperType: "observational", participants: 2140,
-    tldr: "In Tashkent's cancer register, 2,140 women had cervical cancer or carcinoma in situ in 2014 to 2024. After screening projects began, in situ diagnoses rose and advanced-stage disease fell, but three quarters of staged invasive cancers were still stage II to IV.",
+    tldr: "In Tashkent's cancer register, 2,140 women had cervical cancer or carcinoma in situ in 2014 to 2024. In situ diagnoses rose after screening projects began, but most invasive cancers of known stage were still stage II or later.",
     summary: "Published as \"Population-based registry analysis of cervical cancer trends in Tashkent, Uzbekistan 2014-2024\". The authors analysed Tashkent City Oncoregister data for women diagnosed with invasive cervical cancer or carcinoma in situ, calculating age-standardised incidence and mortality and survival, to look at the effect of a Korea Foundation for International Healthcare (KOFIH) screening project and UNFPA and UNDP HPV testing initiatives.",
     findings: [
       "The age-standardised incidence of invasive cervical cancer was 14.9 per 100,000.",
-      "After the screening projects began, carcinoma in situ diagnoses rose 3.4-fold and the share of stage III to IV disease fell by 43%.",
-      "Five-year survival ranged from 91.5% for carcinoma in situ to 27.8% for stage IV; crude mortality fell from 10.2 to 1.1 per 100,000 between 2014 and 2024.",
-      "76.6% of staged invasive cases were stage II to IV, and more than 80% of women had never been screened.",
+      "Carcinoma in situ diagnoses rose. The paper gives the size of the rise as 3.4-fold in one place and about 13-fold in another.",
+      "The abstract says the share of stage III to IV disease fell by 43%; the discussion puts the fall in the stage III to IV rate at about 15%, less than first estimated.",
+      "Five-year survival ranged from 91.5% for carcinoma in situ to 27.8% for stage IV; crude mortality fell from 10.2 per 100,000 in 2014 to about 1 per 100,000 in 2024, when follow-up was 10 months or less.",
+      "The paper reports that 76.6% of invasive cases of known stage were stage II to IV. It also cites a national survey in which more than 80% of women said they had never been screened.",
     ],
     whatItMeans: "One of the few published analyses of an Uzbek population register, it shows organised screening finding cervical cancer earlier in the capital, and how far coverage still has to go.",
-    caveats: ["One city.", "Before and after comparison, not a trial; other changes over the period may contribute."],
+    caveats: ["One city.", "Before and after comparison, not a trial; other changes over the period may contribute.", "Some figures disagree within the paper: its printed stage counts put about 85% of invasive cases of known stage at stage II to IV, not 76.6%, and it gives 62 and 71 as the number of unknown stage."],
     institutions: ["uzbekistan-cancer-registry"], cancers: ["cervical"],
     links: [doi("10.1093/jncics/pkag107", "JNCI Cancer Spectr 2026"), pubmed("42853092")] }),
 

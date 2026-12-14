@@ -9,7 +9,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * Sources, read raw on 16 November 2026: the Ministry of Health's National Cancer Control Strategic Plan 2025 to 2029,
  * its cervical cancer elimination acceleration plan and a Ministry presentation of 17 July 2024 (PDF text on the ICCP
  * portal), the IAEA's country fact sheet, and Applied Radiation Oncology's report of 2 January 2025. DOIs were resolved
- * through Europe PMC. The cervical cancer cost study was checked against the full paper on 13 December 2026.
+ * through Europe PMC. Both cost studies were checked against the full papers on 13 December 2026.
  *
  * Inbound links: the oncology unit lists the papers in keyPapers and the survival paper lists the unit in `related`.
  * The existing records `eswatini-ministry-of-health`, `eswatini-national-cancer-registry` and
@@ -120,17 +120,28 @@ const papers: PaperInput[] = [
     institutions: ["eswatini-ministry-of-health"], cancers: ["cervical"], related: [P_PR_COST, P_HPV],
     links: [doi("10.1371/journal.pone.0250113", "PLoS One 2021"), pubmed("33857233")] }),
 
-  p({ id: P_PR_COST, name: "The economic burden of prostate cancer in Eswatini, 2018",
+  p({ id: P_PR_COST, asOf: "2026-12-13", name: "The economic burden of prostate cancer in Eswatini, 2018",
     journal: "BMC Health Services Research", year: 2022, doi: "10.1186/s12913-022-07817-6", pmid: "35410213", authors: "Ngcamphalala C, Östensson E, Ginindza TG.", paperType: "observational",
-    tldr: "Prostate cancer cost Eswatini's society an estimated 6.2 million US dollars in 2018. Radiotherapy was the largest cost per patient, followed by chemotherapy and then transport and lodging.",
-    summary: "Published as \"The economic burden of prostate cancer in Eswatini\". A prevalence-based cost-of-illness study from a societal perspective, using diagnosis-specific data from national registries for 2018 and counting health care use, transport, sick leave and early death.",
-    findings: [
-      "Total annual cost was $6.2 million (range $4.7 million to $7.8 million).",
-      "Average cost per patient was $16,648 for radiotherapy, $7,498 for chemotherapy and $5,959 for transport and lodging.",
-      "Costs rose with stage: $1.1 million for stage III and $1.9 million for stage IV.",
+    cohorts: [
+      { name: "Prostate cancer cases", role: "study-cohort", from: "Eswatini National Cancer Registry", period: "2018", n: 90, unit: "patients",
+        subgroups: [{ label: "Stage I", n: 10 }, { label: "Stage II", n: 17 }, { label: "Stage III", n: 23 }, { label: "Stage IV", n: 40 }] },
+      { name: "Deaths attributed to prostate cancer", role: "study-cohort", from: "Eswatini National Cancer Registry", period: "2018", n: 31, unit: "patients",
+        description: "The mortality calculation used the four deaths before age 60. The paper does not link deaths to individual cases." },
     ],
-    whatItMeans: "Radiotherapy, which is not available in Eswatini, is the largest cost per patient, and travel and lodging are a cost in their own right.",
-    caveats: ["A model built from 2018 data.", "The abstract does not say where the radiotherapy was given."],
+    tldr: "The authors estimated that prostate cancer cost Eswatini about 6.2 million US dollars in 2018. Radiotherapy was the largest single cost per patient. People travelled to South Africa for it.",
+    summary: "The authors used national registry counts and the prices of tests and treatments to estimate the cost to society. The model included travel, a year of follow-up care, time away from work and lost earnings from early deaths.",
+    findings: [
+      "Table 6 gives a total of $6,181,497. Varying costs by 25% in either direction gave a range of $4,636,123 to $7,726,871.",
+      "Of 90 cases, 10 were stage I, 17 stage II, 23 stage III and 40 stage IV. Table 6 gives treatment costs of $454,861, $772,278, $1,220,659 and $2,122,886 respectively.",
+      "The model allowed $16,648 per patient for radiotherapy, $7,498 for chemotherapy and $5,959 for travel and lodging in South Africa.",
+      "Of 31 deaths attributed to prostate cancer, four were in men younger than 60. The model counted lost earnings only up to that age.",
+    ],
+    whatItMeans: "The model puts a price on travel as well as care. The two latest stages had the same treatment cost per case. Stage IV cost more in total because more men had that diagnosis.",
+    caveats: [
+      "The model assumes care followed national guidelines and uses private prices. It draws on a breast cancer survey for travel to follow-up visits and earnings. The range reflects changes to assumptions about follow-up and missed cases.",
+      "The abstract gives lower totals for stages III and IV than Table 6. The heading in Table 3 says 91 patients, but the stage counts add up to 90.",
+      "The paper gives conflicting figures for sick leave, lost earnings from early deaths and years of work lost. It also uses different counts for follow-up care and travel without explaining the difference.",
+    ],
     institutions: ["eswatini-ministry-of-health"], cancers: ["prostate"], related: [P_CX_COST],
     links: [doi("10.1186/s12913-022-07817-6", "BMC Health Serv Res 2022"), pubmed("35410213")] }),
 ];

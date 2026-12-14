@@ -1,0 +1,199 @@
+{
+  "paper-hur-sugar-sweetened-beverages-early-onset-colorectal-gut-2021": {
+    "pmid": "33958435",
+    "sourceTexts": [
+      "We set the analytic baseline to 1991 when beverage intake was first reported. We excluded women who had died or had CRC or inflammatory bowel disease prior to baseline, who reported implausible energy intake (<600 or >3,500 kcal/d), and who had missing information on beverage intake. A total of 95,464 women were included in the final analysis.",
+      "Person-years of follow-up accrued from the date of the 1991 questionnaire return to the diagnosis of EO-CRC, 50th birthday, death, or the end of follow-up (June 2015), whichever came first.",
+      "For adolescent SSBs (<1 serving/wk, 1 serving/wk to <2 servings/d, ≥2 servings/d), we restricted the analyses to 41,272 participants who completed and returned the HS-FFQ in 1998.",
+      "In the current analysis, we converted the portion size of any beverages into 8 oz for consistency.",
+      "Further, we performed stratified analyses for the association of SSB intake (per each serving/d increment) with risk of EO-CRC, according to family history of CRC (yes, no), BMI (<25, ≥25 kg/m2), alcohol use (never, ever), cigarette use (never, ever), and adolescent SSB intake (<1, ≥1 serving/d). Test for interaction was performed using the Wald test with a cross-product term of SSB intake, modeled as a continuous variable, and each potential effect modifier.",
+      "Additional adjustment for adulthood intake of ASBs and fruit juice slightly attenuated the magnitude of this association (Supplementary Table 3).",
+      "Further adjustment for adulthood intake of SSBs and total calories slightly attenuated the effect estimates (data not shown).",
+      "Substituting water or tea for SSBs appeared to be associated with a lower EO-CRC risk but did not reach statistical significance. Fruit juice substitution did not appear to reduce risk of EO-CRC. In a stratified analysis for adulthood SSB intake and risk of EO-CRC, the positive association did not substantially vary by family history of CRC, BMI, alcohol use, cigarette use, and adolescent SSB intake (all Pinteraction ≥0.23) (Supplementary Figure 1)."
+    ],
+    "replace": {
+      "asOf": "2026-12-13",
+      "tldr": "Women who reported at least two sugary drinks a day had about twice the risk of bowel cancer before age 50 as those who drank less than one a week. The study cannot establish cause and effect.",
+      "summary": "In the Nurses’ Health Study II, 95,464 US women reported what they drank about every four years. The researchers averaged the reports available at each assessment and used an 8 ounce serving for every drink. They recorded 109 cases of colorectal cancer in 1,358,142 person-years of follow-up. Follow-up began when women returned the 1991 questionnaire and ended at diagnosis, age 50, death or June 2015, whichever came first.\n\nIn 1998, 41,272 women also recalled what they drank from ages 13 to 18. Only six cases occurred in the highest intake group in this analysis. The estimate for that group has a wide confidence interval.",
+      "findings": [
+        "For at least two sugary drinks a day in adulthood compared with less than one a week, the adjusted relative risk was 2.18 (95% confidence interval 1.10 to 4.35). The test for a trend across all four intake groups gave p = 0.02.",
+        "Per additional daily serving, the adjusted relative risk was 1.16 (1.00 to 1.36) for adult intake and 1.32 (1.00 to 1.75) for recalled adolescent intake.",
+        "For artificially sweetened drinks and fruit juice in adulthood, the intervals per additional daily serving included no difference.",
+        "The model estimated lower risk when an artificially sweetened drink, coffee, reduced fat milk or total milk replaced a daily sugary drink. The estimates for water and tea were uncertain. The authors found no apparent reduction with juice.",
+        "The authors tested whether the adult association differed by family history of colorectal cancer, body mass index, alcohol use, smoking or adolescent intake. They reported one bound across these tests. All interaction p-values were at least 0.23.",
+        "The estimates weakened slightly after accounting for other drinks in adulthood or, for the adolescent analysis, adult sugary drinks and calories. The paper gives no figures for the latter adjustment."
+      ],
+      "whatItMeans": "The study compared women with different diets. It cannot tell us how much an individual’s risk would change if she switched drinks.",
+      "caveats": [
+        "Women recalled their teenage diets as adults. Other differences in diet and lifestyle could explain part of the association.",
+        "The supplementary tables and figure were unavailable for review. The individual interaction tests and estimates after mutual adjustment could not be checked.",
+        "The fruit juice categories in Table 2 add to one more person-year than the overall total. The recorded categories retain the published values."
+      ],
+      "sampleFlow": [
+        {
+          "stage": "Nurses enrolled in 1989",
+          "n": 116429,
+          "unit": "patients",
+          "excluded": [
+            {
+              "reason": "Death, colorectal cancer or inflammatory bowel disease before baseline, implausible energy intake or missing beverage intake"
+            }
+          ]
+        },
+        {
+          "stage": "Adult beverage analysis from 1991",
+          "n": 95464,
+          "unit": "patients"
+        },
+        {
+          "stage": "Subset returning the high school questionnaire in 1998",
+          "n": 41272,
+          "unit": "patients"
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "Adult beverage intake",
+          "n": 95464,
+          "role": "study-cohort",
+          "unit": "patients",
+          "description": "Repeated assessments of intake over the previous year."
+        },
+        {
+          "name": "Adolescent intake",
+          "n": 41272,
+          "role": "study-cohort",
+          "unit": "patients",
+          "description": "Subset of the adult cohort recalling diet at ages 13 to 18."
+        }
+      ]
+    }
+  },
+  "paper-kras-nsclc-n-engl-j-med-2021": {
+    "pmid": "34096690",
+    "sourceTexts": [
+      "We conducted a multicenter, single-group, open-label, phase 2 trial to evaluate the efficacy and safety of sotorasib as monotherapy in patients with locally advanced or metastatic KRAS p.G12C–mutated NSCLC.",
+      "Key exclusion criteria were active untreated brain metastases, the receipt of more than three previous lines of therapy, the receipt of systemic anticancer therapy within 28 days before the initiation of sotorasib therapy, the receipt of therapeutic or palliative radiation therapy within 2 weeks before the initiation of sotorasib therapy, and previous treatment with a direct KRASG12C inhibitor.",
+      "Sotorasib was administered at a dose of 960 mg orally once daily. Treatment with sotorasib continued until the occurrence of progressive disease, the development of unacceptable side effects, or withdrawal of consent.",
+      "Key secondary end points were duration of response, disease control (defined as complete response, partial response, or stable disease, according to RECIST, version 1.1; minimum time interval for the determination of stable disease, 5 weeks), time to response, progression-free survival, overall survival, and safety.",
+      "A total of 126 patients with previously treated KRAS p.G12C–mutated NSCLC were enrolled from August 13, 2019, to February 5, 2020, and received at least one dose of sotorasib. According to independent central review, 2 patients did not have measurable lesions at baseline and were ineligible for response assessment. Among the remaining 124 patients, 1 did not have centrally confirmed KRAS p.G12C mutation; this patient had stable disease and was included in the response assessments as prespecified in the protocol.",
+      "The data-cutoff date was March 15, 2021. The median follow-up was 15.3 months (range, 1.1 to 18.4+; the plus sign indicates that the value includes data that were censored at data cutoff).",
+      "A total of 102 patients (81.0%) had received both platinum-based chemotherapy and a PD-1 or PD-L1 inhibitor.",
+      "Percentages of patients with an objective response were consistent across prespecified subgroups defined according to the number of previous lines of therapy and according to previous receipt of anti–PD-1 or anti–PD-L1 therapy (Table S2).",
+      "The worst grade of treatment-related adverse event was grade 3 in 25 patients (19.8%) and grade 4 in 1 patient (0.8%; pneumonitis and dyspnea); no treatment-related adverse events of grade 5 were reported."
+    ],
+    "add": {
+      "cancers": [
+        "lung-cancer",
+        "nsclc"
+      ],
+      "drugs": [
+        "sotorasib"
+      ]
+    },
+    "replace": {
+      "asOf": "2026-12-13",
+      "tags": [],
+      "paperType": "nonrandomized-trial",
+      "studyRole": "primary-report",
+      "participants": 126,
+      "registrations": [
+        {
+          "registry": "ClinicalTrials.gov",
+          "id": "NCT03600883",
+          "url": "https://clinicaltrials.gov/study/NCT03600883",
+          "relation": "parent-trial",
+          "statedIn": "abstract",
+          "note": "Phase 2 lung cancer cohort of CodeBreaK 100."
+        }
+      ],
+      "analysisTiming": {
+        "dataCutoff": "2021-03-15",
+        "medianFollowUpMonths": 15.3
+      },
+      "tldr": "In a study of previously treated lung cancer with a KRAS G12C mutation, 46 of 124 people had a complete or partial response to sotorasib. Everyone received the drug.",
+      "summary": "In this phase 2 part of CodeBreaK 100, 126 people with previously treated, locally advanced or metastatic non-small-cell lung cancer took 960 mg of sotorasib daily. Of these, 102 had received both platinum chemotherapy and an immune checkpoint inhibitor. Independent reviewers found measurable disease in 124 people at the start. They used this group for the main response analysis and for time without progression.\n\nThe study team followed participants for a median of 15.3 months up to 15 March 2021. The first tumour assessment was at about six weeks. Of the 46 people whose cancer responded, 33 had a response at that first assessment.",
+      "findings": [
+        "Independent review found 4 complete and 42 partial responses. The overall response rate was 37.1% (95% confidence interval 28.6% to 46.2%). Two people had missing scans and two could not be assessed. All four stayed in the denominator.",
+        "Among responders, the median duration of response was 11.1 months. The lower confidence limit was 6.9 months and the upper limit could not be estimated.",
+        "Median progression-free survival was 6.8 months in the 124 people with measurable disease. Median overall survival was 12.5 months in all 126.",
+        "Investigators attributed adverse events to sotorasib in 88 people. The worst related event was grade 3 in 25 people and grade 4 in one. Nine stopped treatment because of related events.",
+        "Local investigators assessed all 126 participants. They recorded 2 complete and 37 partial responses. The paper describes similar response rates across prior treatment groups but does not give their individual rates in the text."
+      ],
+      "whatItMeans": "Some tumours shrank and responses sometimes lasted many months. Without a comparison group the study cannot tell us whether people lived longer than they would have on another treatment.",
+      "caveats": [
+        "The trial excluded people with active untreated brain metastases. One person whose KRAS mutation lacked central confirmation stayed in the response analysis as planned.",
+        "The biomarker analyses involved overlapping subsets with available samples. They cannot establish which patients benefit more from this drug than from another treatment.",
+        "The supplementary appendix was unavailable for review. Some subgroup sizes, response rates, details of scan timing and the safety follow-up window could not be verified.",
+        "For responders still taking the drug without progression, the paper gives 16 of 46 and 34.7%. The percentage differs slightly from the rounded fraction."
+      ],
+      "sampleFlow": [
+        {
+          "stage": "Treated and assessed for safety and overall survival",
+          "n": 126,
+          "unit": "patients",
+          "excluded": [
+            {
+              "reason": "No measurable lesion at baseline on central review for the response analysis",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "stage": "Central response and progression-free survival analysis",
+          "n": 124,
+          "unit": "patients"
+        },
+        {
+          "stage": "Duration of response analysis",
+          "n": 46,
+          "unit": "patients"
+        }
+      ],
+      "cohorts": [
+        {
+          "name": "All treated",
+          "n": 126,
+          "role": "study-cohort",
+          "unit": "patients",
+          "description": "Includes 122 people with metastatic disease and four without metastases."
+        },
+        {
+          "name": "Central response review",
+          "n": 124,
+          "role": "study-cohort",
+          "unit": "patients",
+          "description": "Measurable disease at baseline."
+        },
+        {
+          "name": "Responders",
+          "n": 46,
+          "role": "study-cohort",
+          "unit": "patients",
+          "description": "Complete or partial response by independent review."
+        },
+        {
+          "name": "PD-L1",
+          "n": 86,
+          "role": "study-cohort",
+          "unit": "patients",
+          "description": "Baseline tumour expression available."
+        },
+        {
+          "name": "Tumour mutational burden",
+          "n": 84,
+          "role": "study-cohort",
+          "unit": "patients",
+          "description": "Evaluable for mutations per megabase."
+        },
+        {
+          "name": "Co-occurring alterations",
+          "n": 104,
+          "role": "study-cohort",
+          "unit": "patients",
+          "description": "Tissue or plasma results available."
+        }
+      ]
+    }
+  }
+}

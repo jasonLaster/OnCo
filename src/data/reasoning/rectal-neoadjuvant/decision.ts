@@ -18,6 +18,7 @@ const strategies: DecisionOptionInput[] = [
     intervention: [{ kind: "radiotherapy", id: "pelvic-radiotherapy" }, "capox", "folfox"],
     argumentsFor: [argument("rectal-rapido-failure", "Fewer disease-related failures with this sequence in RAPIDO.")],
     argumentsAgainst: [
+      argument("ossafe-rapido-regimen-os", "RAPIDO found no clear difference in overall survival between the two treatment sequences."),
       argument("rectal-rapido-safety", "Severe diarrhoea was more frequent before surgery."),
       argument("rectal-rapido-lrf", "Overall locoregional failure was numerically higher."),
       argument("rectal-rapido-recurrence", "Pelvic recurrence was more frequent in the restricted analysis."),

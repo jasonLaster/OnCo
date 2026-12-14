@@ -23,6 +23,7 @@ export const decisions: DecisionModelInput[] = [{
       appliesTo: s.poor, intervention: arms.poor.comparator,
       argumentsFor: [arg("map-choice", "Discuss continuing MAP after surgery."),
         arg("mapie-efs", "Adding ifosfamide and etoposide did not improve event-free survival."),
+        { claim: "ossafe-euramos-mapie-os-hr", summary: "Early survival results left it unclear whether adding the two drugs helped people live longer." },
         arg("mapie-toxicity", "Severe side effects outside the blood were less common with MAP.")],
     },
     {

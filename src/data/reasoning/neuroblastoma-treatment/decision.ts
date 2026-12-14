@@ -47,6 +47,7 @@ export const decisions: DecisionModelInput[] = [{
       id: nbl("immunotherapy"), label: "Dinutuximab with GM-CSF and isotretinoin after transplant", appliesTo: s.immunotherapy, intervention: arms.current,
       argumentsFor: [
         reason("antibody", "After transplant, ANBL0032 found better event-free survival when the team added anti-GD2 immunotherapy to isotretinoin."),
+        { claim: "ossafe-anbl0032-os-test", summary: "More children in the immunotherapy group were alive at two years. The trial stopped early and the survival test did not account for interim analyses." },
         reason("current", "The trial included interleukin-2. The Children's Oncology Group has since removed it from standard treatment. Ask which protocol your centre follows."),
       ],
       argumentsAgainst: [reason("pain", "Severe pain was common in the original study."), nerve,

@@ -2799,12 +2799,12 @@
    "cohort": "p332-tz",
    "kind": "relative-effect",
    "measure": "odds-ratio",
-   "endpoint": "Ever screened for cervical cancer, smoking status: Smokers versus Non-smokers",
+   "endpoint": "Ever screened for cervical cancer by smoking status, disputed Table 2 labels",
    "endpointType": "clinical",
    "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
    "groupBasis": "measured-characteristic",
-   "group": "Smokers",
-   "referenceGroup": "Non-smokers",
+   "group": "No (Table 2 label, direction uncertain)",
+   "referenceGroup": "Yes (Table 2 label, direction uncertain)",
    "adjustment": "unadjusted",
    "estimate": 14.85,
    "confidenceInterval": {
@@ -2824,9 +2824,9 @@
     "relation": "less-than"
    },
    "sourceConflict": {
-    "text": "Smoking status | Yes | 1 | No | 14.85",
-    "location": "Table 2, Smoking status",
-    "note": "Table 2 labels smoking Yes as the reference and prints this ratio on the No row. The abstract and Results give the adjusted ratio for smokers, and Table 1 shows more screening among smokers. Read here as smokers versus non-smokers."
+    "text": "Yes | 11 | 0.1 | 46.5 | 53.5",
+    "location": "Table 1, Smoking status, Yes",
+    "note": "Table 1 shows a higher screening percentage among smokers. Table 2 places the ratio on the No row with Yes as the reference. The direction is uncertain."
    }
   },
   {
@@ -2834,7 +2834,7 @@
    "cohort": "p332-tz",
    "kind": "relative-effect",
    "measure": "odds-ratio",
-   "endpoint": "Ever screened for cervical cancer, smoking status: Smokers versus Non-smokers",
+   "endpoint": "Ever screened for cervical cancer, smoking status: Smokers versus Non-smokers (results text, disputed by Table 2)",
    "endpointType": "clinical",
    "population": "Women aged 15 to 49 in the 2022 Tanzania Demographic and Health Survey",
    "groupBasis": "measured-characteristic",
@@ -2850,9 +2850,8 @@
    "source": {
     "section": "full-text",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12100887/",
-    "location": "Table 2, Smoking status, No",
-    "text": "No | 14.85 | 3.00-73.62 | < 0.001 | 11.75 | 1.93–71.60",
-    "tableHeader": "Variable | OR | 95% CI | P value | aOR | 95%CI"
+    "location": "Results",
+    "text": "women who were smoking (aOR = 11.75, 95% CI = 1.93, 71.60)"
    },
    "model": {
     "type": "logistic",
@@ -2876,9 +2875,9 @@
     ]
    },
    "sourceConflict": {
-    "text": "Smoking status | Yes | 1 | No | 11.75",
-    "location": "Table 2, Smoking status",
-    "note": "Table 2 labels smoking Yes as the reference and prints this ratio on the No row. The abstract and Results give the adjusted ratio for smokers, and Table 1 shows more screening among smokers. Read here as smokers versus non-smokers."
+    "text": "No | 14.85 | 3.00-73.62 | < 0.001 | 11.75 | 1.93–71.60",
+    "location": "Table 2, Smoking status, No",
+    "note": "The results text assigns this estimate to smokers. Table 2 prints it on the No row with Yes as the reference. The direction is uncertain."
    }
   },
   {

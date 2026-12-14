@@ -214,15 +214,15 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-perera-hpv-prevalence-kalutara-bmcmed-2025", name: "HPV infection among 35-year-old women in Kalutara district, Sri Lanka",
     journal: "BMC Medicine", year: 2025, doi: "10.1186/s12916-025-04246-0", pmid: "40598371", authors: "Perera KCM, Mapitigama N, Abeysena HTCS.", paperType: "observational", participants: 822,
-    tldr: "Among ever-married 35-year-old women in Kalutara district tested in 2018, 6.2% had a cervicovaginal HPV infection and 1.94% had the high-risk types 16 or 18.",
+    tldr: "Among ever-married 35-year-old women in Kalutara district tested in 2018, 6.2% had a cervicovaginal infection with a high-risk HPV type; the authors report 1.94% for types 16 and 18.",
     summary: "Published as \"Prevalence and attributes of cervicovaginal human papillomavirus infection among a 35-year- age- cohort of ever-married women in a district of Sri Lanka: a cross-sectional study\". A community-based study from July to November 2018 tested cervical specimens with the cobas 4800 HPV DNA assay in the age cohort Sri Lanka's cervical screening programme targets.",
     findings: [
       "HPV prevalence was 6.2%; types 16 and 18 together 1.94%; 12 pooled high-risk types 4.14%.",
       "Marriage at 24 or younger, any abortion, hormonal contraception for 3 months or more and more than two vaginal deliveries were associated with infection.",
-      "Higher income and ever use of condoms by a spouse were protective.",
+      "Higher income and ever use of condoms by a spouse were associated with less infection.",
     ],
     whatItMeans: "Baseline data for the planned move of Sri Lanka's cervical screening programme from cytology to HPV DNA testing at age 35.",
-    caveats: ["One district; the abstract's very narrow confidence intervals are reproduced as published."],
+    caveats: ["One district, measured once, so the associations cannot show cause.", "The printed confidence intervals for prevalence are far narrower than this sample could support and are not recorded with the results.", "The adjusted estimates come from stepwise selection over 17 candidate variables with 51 infections, and several are much larger than the unadjusted ones, with wide intervals.", "Table 2 lists 15 women with three or more pregnancies but 54 with more than two vaginal deliveries, and its odds ratio for pregnancy history runs against its own counts."],
     institutions: ["sri-lanka-ministry-of-health"], cancers: ["cervical"],
     links: [doi("10.1186/s12916-025-04246-0", "BMC Med 2025"), pubmed("40598371")] }),
 ];

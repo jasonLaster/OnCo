@@ -267,15 +267,15 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-smith-out-of-pocket-childhood-cancer-kcmc-plosone-2025", name: "Out-of-pocket costs for families of children with cancer at KCMC, Tanzania",
     journal: "PLoS One", year: 2025, doi: "10.1371/journal.pone.0326755", pmid: "40569998", authors: "Smith ER, Espinoza P, Kajoka HD, et al.", paperType: "observational", participants: 13,
-    tldr: "Among 13 families of children treated for cancer at Kilimanjaro Christian Medical Centre, median out-of-pocket health spending was about 53 US dollars, every family was pushed further into poverty, and caregivers described the hardest costs as those before definitive care.",
+    tldr: "Among 13 families of children treated for cancer at Kilimanjaro Christian Medical Centre, the reported median out-of-pocket spending before reaching the centre was about 53 US dollars adjusted for purchasing power, and caregivers described the hardest costs as those before definitive care.",
     summary: "Published as \"Impact of out-of-pocket expenses on children with cancer in Tanzania: A mixed-methods economic study\". The authors measured out-of-pocket spending and interviewed caregivers of children receiving cancer care at KCMC, using the Three Delays Framework.",
     findings: [
-      "92% of the 13 families lived in rural areas and 68% were farmers or livestock keepers.",
-      "Median out-of-pocket health spending was 53.01 US dollars (IQR 26.50 to 106.01).",
-      "All families were pushed further into poverty; caregivers described selling assets to reach care.",
+      "92% of the 13 families lived in rural areas and 69% were farmers or livestock keepers.",
+      "Median out-of-pocket spending before reaching the centre was 53.01 US dollars adjusted to 2017 purchasing power (interquartile range 26.50 to 106.01).",
+      "Median daily income per person was 0.74 US dollars before this spending and 0.55 after it; caregivers described selling assets to reach care.",
     ],
     whatItMeans: "Even modest costs before a child reaches treatment can impoverish rural families, which delays diagnosis.",
-    caveats: ["Thirteen families at one hospital.", "Families reported higher costs in interviews than in the quantitative data."],
+    caveats: ["Thirteen families at one hospital, recalling costs and income at interview.", "Spending counts only the period before arrival; the centre covered treatment costs.", "The abstract says all families were pushed further into poverty, but Table 2 lists twelve families and one of them with no spending and no change. The medians printed for medical and total costs also differ from those of the twelve listed rows.", "No count of families with catastrophic health spending is printed in the text or tables."],
     institutions: ["kilimanjaro-christian-medical-centre"], cancers: ["childhood-cancers"],
     links: [doi("10.1371/journal.pone.0326755", "PLoS One 2025"), pubmed("40569998")] }),
 

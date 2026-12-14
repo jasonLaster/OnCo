@@ -1,0 +1,2324 @@
+{
+ "40569998": [
+  {
+   "id": "p336-tz-medical",
+   "cohort": "p336-tz-kcmc",
+   "endpoint": "Direct medical out-of-pocket spending before reaching cancer care",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023",
+   "kind": "continuous-summary",
+   "groupBasis": "single-group",
+   "measure": "Direct medical out-of-pocket spending",
+   "measureUnit": "US dollars adjusted to 2017 purchasing power parity",
+   "timepoint": "Recalled by caregivers at interview; covers first symptom recognition to arrival at KCMC, not treatment there",
+   "groups": [
+    {
+     "group": "Families at Kilimanjaro Christian Medical Centre",
+     "summary": {
+      "statistic": "median",
+      "value": 26.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.0,
+       "upper": 79.51
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Results, Quantitative results",
+    "text": "During that time, they spent 26.50 USD (IQR: 0.00–79.51) on direct medical expenses and 26.50 USD (IQR: 13.25–46.38) on non-medical expenses such as food, lodging, and transportation, for a total of 53.01 USD (IQR: 26.50–106.01) (Table 2)."
+   },
+   "sourceConflict": {
+    "text": "Family 12 was excluded due to missing income data.",
+    "location": "Table 2 footnote",
+    "note": "The text reports this median for thirteen families, but Table 2 lists twelve family rows, whose own median differs. The paper does not say which families the printed median covers."
+   }
+  },
+  {
+   "id": "p336-tz-total",
+   "cohort": "p336-tz-kcmc",
+   "endpoint": "Total out-of-pocket spending before reaching cancer care",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023",
+   "kind": "continuous-summary",
+   "groupBasis": "single-group",
+   "measure": "Total out-of-pocket spending",
+   "measureUnit": "US dollars adjusted to 2017 purchasing power parity",
+   "timepoint": "Recalled by caregivers at interview; covers first symptom recognition to arrival at KCMC, not treatment there",
+   "groups": [
+    {
+     "group": "Families at Kilimanjaro Christian Medical Centre",
+     "summary": {
+      "statistic": "median",
+      "value": 53.01,
+      "spread": {
+       "type": "iqr",
+       "lower": 26.5,
+       "upper": 106.01
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Results, Quantitative results",
+    "text": "During that time, they spent 26.50 USD (IQR: 0.00–79.51) on direct medical expenses and 26.50 USD (IQR: 13.25–46.38) on non-medical expenses such as food, lodging, and transportation, for a total of 53.01 USD (IQR: 26.50–106.01) (Table 2)."
+   },
+   "sourceConflict": {
+    "text": "Family 12 was excluded due to missing income data.",
+    "location": "Table 2 footnote",
+    "note": "The text reports this median for thirteen families, but Table 2 lists twelve family rows, whose own median differs. The paper does not say which families the printed median covers."
+   }
+  },
+  {
+   "id": "p336-tz-nonmedical",
+   "cohort": "p336-tz-kcmc",
+   "endpoint": "Non-medical out-of-pocket spending before reaching cancer care",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023",
+   "kind": "continuous-summary",
+   "groupBasis": "single-group",
+   "measure": "Non-medical spending",
+   "measureUnit": "US dollars adjusted to 2017 purchasing power parity",
+   "timepoint": "Recalled by caregivers at interview; covers first symptom recognition to arrival at KCMC, not treatment there",
+   "groups": [
+    {
+     "group": "Families at Kilimanjaro Christian Medical Centre",
+     "summary": {
+      "statistic": "median",
+      "value": 26.5,
+      "spread": {
+       "type": "iqr",
+       "lower": 13.25,
+       "upper": 46.38
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Results, Quantitative results",
+    "text": "During that time, they spent 26.50 USD (IQR: 0.00–79.51) on direct medical expenses and 26.50 USD (IQR: 13.25–46.38) on non-medical expenses such as food, lodging, and transportation, for a total of 53.01 USD (IQR: 26.50–106.01) (Table 2)."
+   }
+  },
+  {
+   "id": "p336-tz-daily-income",
+   "cohort": "p336-tz-finance",
+   "endpoint": "Daily income per person before and after out-of-pocket spending",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023, with income data (one of 13 families excluded)",
+   "kind": "continuous-summary",
+   "groupBasis": "repeated-measurement",
+   "measure": "Daily income per person",
+   "measureUnit": "US dollars adjusted to 2017 purchasing power parity",
+   "timepoint": "Recalled by caregivers at interview; covers first symptom recognition to arrival at KCMC, not treatment there",
+   "groups": [
+    {
+     "group": "Before out-of-pocket spending",
+     "summary": {
+      "statistic": "median",
+      "value": 0.74,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.61,
+       "upper": 0.9
+      }
+     }
+    },
+    {
+     "group": "After out-of-pocket spending",
+     "summary": {
+      "statistic": "median",
+      "value": 0.55,
+      "spread": {
+       "type": "iqr",
+       "lower": 0.34,
+       "upper": 0.81
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Results, Quantitative results",
+    "text": "Daily income at baseline was 0.74 USD (IQR: 0.61–0.90) and was reduced to 0.55 USD (IQR: 0.34–0.81) after taking into account OOP expenses (Table 2)."
+   }
+  },
+  {
+   "id": "p336-tz-gap215",
+   "cohort": "p336-tz-finance",
+   "endpoint": "Poverty gap at the $2.15 a day line, before and after out-of-pocket spending",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023, with income data (one of 13 families excluded)",
+   "kind": "continuous-summary",
+   "groupBasis": "repeated-measurement",
+   "measure": "Shortfall from the extreme poverty line",
+   "measureUnit": "percent",
+   "timepoint": "Recalled by caregivers at interview; covers first symptom recognition to arrival at KCMC, not treatment there",
+   "groups": [
+    {
+     "group": "Before out-of-pocket spending",
+     "summary": {
+      "statistic": "median",
+      "value": 65.76,
+      "spread": {
+       "type": "iqr",
+       "lower": 58.17,
+       "upper": 71.8
+      }
+     }
+    },
+    {
+     "group": "After out-of-pocket spending",
+     "summary": {
+      "statistic": "median",
+      "value": 74.63,
+      "spread": {
+       "type": "iqr",
+       "lower": 62.14,
+       "upper": 84.02
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Table 2, median row",
+    "text": "Median (IQR) | 26.50 (0.00-79.51) | 26.50 (13.25-46.38) | 53.01 (26.5-106.0) | 0.74 (0.61-0.90) | 0.55 (0.34-0.81) | 65.76 (58.17-71.80)/ 74.63 (62.14-84.02) | 5.28 (2.19–17.64) | 79.83 (75.36-83.39)/ 85.06 (77.70-90.59) | 2.60 (1.04–8.60)"
+   },
+   "context": {
+    "location": "Methods, quantitative analysis",
+    "text": "the mean shortfall income from the World Bank’s established extreme and standard poverty lines for low-income countries ($2.15 and $3.65, respectively)"
+   }
+  },
+  {
+   "id": "p336-tz-gapchange215",
+   "cohort": "p336-tz-finance",
+   "endpoint": "Change in each family's poverty gap at the $2.15 a day line after out-of-pocket spending",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023, with income data (one of 13 families excluded)",
+   "kind": "continuous-summary",
+   "groupBasis": "single-group",
+   "measure": "Median per-family increase in poverty gap, extreme line",
+   "measureUnit": "percentage points",
+   "timepoint": "Recalled by caregivers at interview; covers first symptom recognition to arrival at KCMC, not treatment there",
+   "groups": [
+    {
+     "group": "Families at Kilimanjaro Christian Medical Centre",
+     "summary": {
+      "statistic": "median",
+      "value": 5.28,
+      "spread": {
+       "type": "iqr",
+       "lower": 2.19,
+       "upper": 17.64
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Table 2, median row",
+    "text": "Median (IQR) | 26.50 (0.00-79.51) | 26.50 (13.25-46.38) | 53.01 (26.5-106.0) | 0.74 (0.61-0.90) | 0.55 (0.34-0.81) | 65.76 (58.17-71.80)/ 74.63 (62.14-84.02) | 5.28 (2.19–17.64) | 79.83 (75.36-83.39)/ 85.06 (77.70-90.59) | 2.60 (1.04–8.60)"
+   },
+   "context": {
+    "location": "Methods, quantitative analysis",
+    "text": "the mean shortfall income from the World Bank’s established extreme and standard poverty lines for low-income countries ($2.15 and $3.65, respectively)"
+   },
+   "sourceConflict": {
+    "text": "13 | 0.00 | 0.00 | 0.00 | 0.31 | 0.31 | 85.62/85.62 | 0.00 | 91.53/91.53 | 0.00",
+    "location": "Table 2, family 13",
+    "note": "The abstract says all families were pushed further into poverty. This row shows one family with no recorded spending and no change."
+   }
+  },
+  {
+   "id": "p336-tz-gap365",
+   "cohort": "p336-tz-finance",
+   "endpoint": "Poverty gap at the $3.65 a day line, before and after out-of-pocket spending",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023, with income data (one of 13 families excluded)",
+   "kind": "continuous-summary",
+   "groupBasis": "repeated-measurement",
+   "measure": "Shortfall from the standard poverty line",
+   "measureUnit": "percent",
+   "timepoint": "Recalled by caregivers at interview; covers first symptom recognition to arrival at KCMC, not treatment there",
+   "groups": [
+    {
+     "group": "Before out-of-pocket spending",
+     "summary": {
+      "statistic": "median",
+      "value": 79.83,
+      "spread": {
+       "type": "iqr",
+       "lower": 75.36,
+       "upper": 83.39
+      }
+     }
+    },
+    {
+     "group": "After out-of-pocket spending",
+     "summary": {
+      "statistic": "median",
+      "value": 85.06,
+      "spread": {
+       "type": "iqr",
+       "lower": 77.7,
+       "upper": 90.59
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Table 2, median row",
+    "text": "Median (IQR) | 26.50 (0.00-79.51) | 26.50 (13.25-46.38) | 53.01 (26.5-106.0) | 0.74 (0.61-0.90) | 0.55 (0.34-0.81) | 65.76 (58.17-71.80)/ 74.63 (62.14-84.02) | 5.28 (2.19–17.64) | 79.83 (75.36-83.39)/ 85.06 (77.70-90.59) | 2.60 (1.04–8.60)"
+   },
+   "context": {
+    "location": "Methods, quantitative analysis",
+    "text": "the mean shortfall income from the World Bank’s established extreme and standard poverty lines for low-income countries ($2.15 and $3.65, respectively)"
+   }
+  },
+  {
+   "id": "p336-tz-gapchange365",
+   "cohort": "p336-tz-finance",
+   "endpoint": "Change in each family's poverty gap at the $3.65 a day line after out-of-pocket spending",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023, with income data (one of 13 families excluded)",
+   "kind": "continuous-summary",
+   "groupBasis": "single-group",
+   "measure": "Median per-family increase in poverty gap, standard line",
+   "measureUnit": "percentage points",
+   "timepoint": "Recalled by caregivers at interview; covers first symptom recognition to arrival at KCMC, not treatment there",
+   "groups": [
+    {
+     "group": "Families at Kilimanjaro Christian Medical Centre",
+     "summary": {
+      "statistic": "median",
+      "value": 2.6,
+      "spread": {
+       "type": "iqr",
+       "lower": 1.04,
+       "upper": 8.6
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Table 2, median row",
+    "text": "Median (IQR) | 26.50 (0.00-79.51) | 26.50 (13.25-46.38) | 53.01 (26.5-106.0) | 0.74 (0.61-0.90) | 0.55 (0.34-0.81) | 65.76 (58.17-71.80)/ 74.63 (62.14-84.02) | 5.28 (2.19–17.64) | 79.83 (75.36-83.39)/ 85.06 (77.70-90.59) | 2.60 (1.04–8.60)"
+   },
+   "context": {
+    "location": "Methods, quantitative analysis",
+    "text": "the mean shortfall income from the World Bank’s established extreme and standard poverty lines for low-income countries ($2.15 and $3.65, respectively)"
+   },
+   "sourceConflict": {
+    "text": "13 | 0.00 | 0.00 | 0.00 | 0.31 | 0.31 | 85.62/85.62 | 0.00 | 91.53/91.53 | 0.00",
+    "location": "Table 2, family 13",
+    "note": "The abstract says all families were pushed further into poverty. This row shows one family with no recorded spending and no change."
+   }
+  },
+  {
+   "id": "p336-tz-income",
+   "cohort": "p336-tz-kcmc",
+   "endpoint": "Monthly household income",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023",
+   "kind": "continuous-summary",
+   "groupBasis": "single-group",
+   "measure": "Monthly household income",
+   "measureUnit": "US dollars adjusted to 2017 purchasing power parity",
+   "timepoint": "Recalled by caregivers at interview; covers first symptom recognition to arrival at KCMC, not treatment there",
+   "groups": [
+    {
+     "group": "Families at Kilimanjaro Christian Medical Centre",
+     "summary": {
+      "statistic": "median",
+      "value": 132.52,
+      "spread": {
+       "type": "iqr",
+       "lower": 92.76,
+       "upper": 168.96
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Results",
+    "text": "The median monthly income for the families corrected to international dollars was 132.52 USD (IQR: 92.76–168.96), meaning all families were under the poverty line."
+   }
+  },
+  {
+   "id": "p336-tz-months",
+   "cohort": "p336-tz-kcmc",
+   "endpoint": "Time spent seeking care before reaching KCMC",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023",
+   "kind": "continuous-summary",
+   "groupBasis": "single-group",
+   "measure": "Months seeking care",
+   "measureUnit": "months",
+   "timepoint": "Recalled by caregivers at interview; covers first symptom recognition to arrival at KCMC, not treatment there",
+   "groups": [
+    {
+     "group": "Families at Kilimanjaro Christian Medical Centre",
+     "n": 13,
+     "summary": {
+      "statistic": "mean",
+      "value": 6.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Results, Quantitative results",
+    "text": "On average, the thirteen families spent 6.7 months seeking cancer care at an average of 3 other health facilities for their child during the Delay 2 period before reaching KCMC (Fig 1)."
+   }
+  },
+  {
+   "id": "p336-tz-facilities",
+   "cohort": "p336-tz-kcmc",
+   "endpoint": "Other health facilities visited before reaching KCMC",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023",
+   "kind": "continuous-summary",
+   "groupBasis": "single-group",
+   "measure": "Health facilities visited",
+   "measureUnit": "facilities",
+   "timepoint": "Recalled by caregivers at interview; covers first symptom recognition to arrival at KCMC, not treatment there",
+   "groups": [
+    {
+     "group": "Families at Kilimanjaro Christian Medical Centre",
+     "n": 13,
+     "summary": {
+      "statistic": "mean",
+      "value": 3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Results, Quantitative results",
+    "text": "On average, the thirteen families spent 6.7 months seeking cancer care at an average of 3 other health facilities for their child during the Delay 2 period before reaching KCMC (Fig 1)."
+   }
+  },
+  {
+   "id": "p336-tz-uninsured",
+   "cohort": "p336-tz-kcmc",
+   "endpoint": "Families without health insurance",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "At interview",
+   "groups": [
+    {
+     "group": "Families at Kilimanjaro Christian Medical Centre",
+     "numerator": 12,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Table 1, Insurance",
+    "text": "No | 12 (92.0)"
+   },
+   "context": {
+    "location": "Table 1, column heading",
+    "text": "TotalN (%)13 (100.0)"
+   }
+  },
+  {
+   "id": "p336-tz-rural",
+   "cohort": "p336-tz-kcmc",
+   "endpoint": "Families living in a rural area",
+   "endpointType": "clinical",
+   "population": "Families of children aged 0 to 14 with cancer, cared for at Kilimanjaro Christian Medical Centre, June to August 2023",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "At interview",
+   "groups": [
+    {
+     "group": "Families at Kilimanjaro Christian Medical Centre",
+     "numerator": 12,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12200705/",
+    "location": "Table 1, Rural/urban",
+    "text": "Rural | 12 (92.3)"
+   },
+   "context": {
+    "location": "Table 1, column heading",
+    "text": "TotalN (%)13 (100.0)"
+   }
+  }
+ ],
+ "40598371": [
+  {
+   "id": "p336-lk-hpv",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "Cervicovaginal high-risk HPV infection",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Women tested",
+     "numerator": 51,
+     "denominator": 822
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Results",
+    "text": "The prevalence of cervicovaginal HPV infection among ever-married women of the 35-year-old age cohort was 6.2% (95% CI: 6.18%−6.22%), as 51, had tested positive for HPV infection out of 822 participants."
+   },
+   "sourceConflict": {
+    "text": "The prevalence of cervicovaginal HPV infection among ever-married women of the 35-year-old age cohort was 6.2% (95% CI: 6.18%−6.22%), as 51, had tested positive for HPV infection out of 822 participants.",
+    "location": "Results",
+    "note": "The printed interval is far narrower than 822 tests could support, so it is not recorded."
+   }
+  },
+  {
+   "id": "p336-lk-pooled12",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "Twelve pooled high-risk HPV types only",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Women tested",
+     "numerator": 34,
+     "denominator": 822
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 1, 12 pooled positive",
+    "text": "12 pooled positive | 34 | 4.14 | 4.13-4.15",
+    "tableHeader": "Cervical HPV/DNA specimen results for HR-HPV genotypes | Number of women | Prevalence % | 95% CI for the prevalence %"
+   },
+   "context": {
+    "location": "Table 1, total row",
+    "text": "Total | 822 | 100.0"
+   }
+  },
+  {
+   "id": "p336-lk-hpv16",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV type 16 only",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Women tested",
+     "numerator": 14,
+     "denominator": 822
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 1, 16 positive",
+    "text": "16 positive | 14 | 1.7 | 1.69-1.71",
+    "tableHeader": "Cervical HPV/DNA specimen results for HR-HPV genotypes | Number of women | Prevalence % | 95% CI for the prevalence %"
+   },
+   "context": {
+    "location": "Table 1, total row",
+    "text": "Total | 822 | 100.0"
+   }
+  },
+  {
+   "id": "p336-lk-hpv18",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV type 18 only",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Women tested",
+     "numerator": 2,
+     "denominator": 822
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 1, 18 positive",
+    "text": "18 positive | 2 | 0.24 | 0.23-0.25",
+    "tableHeader": "Cervical HPV/DNA specimen results for HR-HPV genotypes | Number of women | Prevalence % | 95% CI for the prevalence %"
+   },
+   "context": {
+    "location": "Table 1, total row",
+    "text": "Total | 822 | 100.0"
+   }
+  },
+  {
+   "id": "p336-lk-coinfect",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV type 16 with the pooled high-risk types",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Women tested",
+     "numerator": 1,
+     "denominator": 822
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 1, 16 & 12 pooled positive",
+    "text": "16 & 12 pooled positive | 01 | 0.12 | 0.1-0.13",
+    "tableHeader": "Cervical HPV/DNA specimen results for HR-HPV genotypes | Number of women | Prevalence % | 95% CI for the prevalence %"
+   },
+   "context": {
+    "location": "Table 1, total row",
+    "text": "Total | 822 | 100.0"
+   }
+  },
+  {
+   "id": "p336-lk-coverage",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV test completed among women recruited",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 recruited in Kalutara district, Sri Lanka, 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "single-group",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Women recruited",
+     "numerator": 822,
+     "denominator": 918
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Results",
+    "text": "HPV/DNA coverage was 89.5% (n = 822)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "A total number of 918 women were recruited to the study after applying exclusion criteria in a field setting."
+   },
+   "missingData": "836 of 918 responded; 14 of them were excluded at the clinic for pregnancy, discharge, cervicitis, fungal infection or cervical erosion"
+  },
+  {
+   "id": "p336-lk-prev-race",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by sinhala ethnicity",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Sinhala",
+     "numerator": 47,
+     "denominator": 800
+    },
+    {
+     "group": "Non-Sinhala",
+     "numerator": 4,
+     "denominator": 22
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Sinhala ethnicity",
+    "text": "Sinhala | 47 | 5.9 | 753 | 94.1 | 800 | 0.28 | 0.09-0.86 | 0.018",
+    "tableHeader": "Socio demographic factors | HPV + N = 51 | % 6.2 | HPV- 771 | % 93.8 | Total 822 | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Non-Sinhalaa | 04 | 18.2 | 18 | 81.8 | 22"
+   }
+  },
+  {
+   "id": "p336-lk-or-race",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by sinhala ethnicity, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Sinhala",
+   "referenceGroup": "Non-Sinhala",
+   "adjustment": "unadjusted",
+   "estimate": 0.28,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.09,
+    "upper": 0.86
+   },
+   "hypothesisTest": {
+    "pValue": 0.018,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Sinhala ethnicity",
+    "text": "Sinhala | 47 | 5.9 | 753 | 94.1 | 800 | 0.28 | 0.09-0.86 | 0.018",
+    "tableHeader": "Socio demographic factors | HPV + N = 51 | % 6.2 | HPV- 771 | % 93.8 | Total 822 | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-religion",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by buddhist religion",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Buddhist",
+     "numerator": 46,
+     "denominator": 799
+    },
+    {
+     "group": "Not Buddhist",
+     "numerator": 5,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Buddhist religion",
+    "text": "Buddhist | 46 | 5.8 | 753 | 94.2 | 799 | 0.22 | 0.08-0.62 | 0.002",
+    "tableHeader": "Socio demographic factors | HPV + N = 51 | % 6.2 | HPV- 771 | % 93.8 | Total 822 | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Non-Buddhista | 05 | 21.7 | 18 | 78.3 | 23"
+   }
+  },
+  {
+   "id": "p336-lk-or-religion",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by buddhist religion, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Buddhist",
+   "referenceGroup": "Not Buddhist",
+   "adjustment": "unadjusted",
+   "estimate": 0.22,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.08,
+    "upper": 0.62
+   },
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Buddhist religion",
+    "text": "Buddhist | 46 | 5.8 | 753 | 94.2 | 799 | 0.22 | 0.08-0.62 | 0.002",
+    "tableHeader": "Socio demographic factors | HPV + N = 51 | % 6.2 | HPV- 771 | % 93.8 | Total 822 | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-education",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by schooling beyond grade 5",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Schooled beyond grade 5",
+     "numerator": 42,
+     "denominator": 748
+    },
+    {
+     "group": "Grade 5 or below",
+     "numerator": 9,
+     "denominator": 74
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Schooling beyond grade 5",
+    "text": "> grade 5 | 42 | 5.6 | 706 | 94.4 | 748 | 0.43 | 0.20-0.92 | 0.026",
+    "tableHeader": "Socio demographic factors | HPV + N = 51 | % 6.2 | HPV- 771 | % 93.8 | Total 822 | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "≤ grade 5a | 09 | 12.2 | 65 | 87.8 | 74"
+   }
+  },
+  {
+   "id": "p336-lk-or-education",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by schooling beyond grade 5, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Schooled beyond grade 5",
+   "referenceGroup": "Grade 5 or below",
+   "adjustment": "unadjusted",
+   "estimate": 0.43,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.2,
+    "upper": 0.92
+   },
+   "hypothesisTest": {
+    "pValue": 0.026,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Schooling beyond grade 5",
+    "text": "> grade 5 | 42 | 5.6 | 706 | 94.4 | 748 | 0.43 | 0.20-0.92 | 0.026",
+    "tableHeader": "Socio demographic factors | HPV + N = 51 | % 6.2 | HPV- 771 | % 93.8 | Total 822 | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-income",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by average monthly income above rs 15,000",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Monthly income above Rs 15,000",
+     "numerator": 38,
+     "denominator": 760
+    },
+    {
+     "group": "Rs 15,000 or less",
+     "numerator": 13,
+     "denominator": 62
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Average monthly income above Rs 15,000",
+    "text": "> 15,000 | 38 | 5.0 | 722 | 95.0 | 760 | 0.2 | 0.08-0.62 | < 0.001",
+    "tableHeader": "Socio demographic factors | HPV + N = 51 | % 6.2 | HPV- 771 | % 93.8 | Total 822 | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "≤ 15, 000a | 13 | 21.0 | 49 | 79.0 | 62"
+   }
+  },
+  {
+   "id": "p336-lk-or-income",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by average monthly income above rs 15,000, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Monthly income above Rs 15,000",
+   "referenceGroup": "Rs 15,000 or less",
+   "adjustment": "unadjusted",
+   "estimate": 0.2,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.08,
+    "upper": 0.62
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Average monthly income above Rs 15,000",
+    "text": "> 15,000 | 38 | 5.0 | 722 | 95.0 | 760 | 0.2 | 0.08-0.62 | < 0.001",
+    "tableHeader": "Socio demographic factors | HPV + N = 51 | % 6.2 | HPV- 771 | % 93.8 | Total 822 | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-working",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by being in work",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Working",
+     "numerator": 9,
+     "denominator": 218
+    },
+    {
+     "group": "Not working",
+     "numerator": 42,
+     "denominator": 604
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Being in work",
+    "text": "Working | 09 | 4.1 | 209 | 95.9 | 218 | 0.58 | 0.28-1.2 | 0.14",
+    "tableHeader": "Socio demographic factors | HPV + N = 51 | % 6.2 | HPV- 771 | % 93.8 | Total 822 | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Non-workinga | 42 | 7.0 | 562 | 93.0 | 604"
+   }
+  },
+  {
+   "id": "p336-lk-or-working",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by being in work, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Working",
+   "referenceGroup": "Not working",
+   "adjustment": "unadjusted",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.28,
+    "upper": 1.2
+   },
+   "hypothesisTest": {
+    "pValue": 0.14,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Being in work",
+    "text": "Working | 09 | 4.1 | 209 | 95.9 | 218 | 0.58 | 0.28-1.2 | 0.14",
+    "tableHeader": "Socio demographic factors | HPV + N = 51 | % 6.2 | HPV- 771 | % 93.8 | Total 822 | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-abroad",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by spouse ever employed abroad",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Spouse had worked abroad",
+     "numerator": 2,
+     "denominator": 18
+    },
+    {
+     "group": "Spouse had not",
+     "numerator": 49,
+     "denominator": 804
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Spouse ever employed abroad",
+    "text": "Yes | 02 | 11.1 | 16 | 88.9 | 18 | 1.93 | 0.43-8.62 | 0.38",
+    "tableHeader": "Socio demographic factors | HPV + N = 51 | % 6.2 | HPV- 771 | % 93.8 | Total 822 | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Noa | 49 | 6.1 | 755 | 93.9 | 804"
+   }
+  },
+  {
+   "id": "p336-lk-or-abroad",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by spouse ever employed abroad, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Spouse had worked abroad",
+   "referenceGroup": "Spouse had not",
+   "adjustment": "unadjusted",
+   "estimate": 1.93,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 8.62
+   },
+   "hypothesisTest": {
+    "pValue": 0.38,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Spouse ever employed abroad",
+    "text": "Yes | 02 | 11.1 | 16 | 88.9 | 18 | 1.93 | 0.43-8.62 | 0.38",
+    "tableHeader": "Socio demographic factors | HPV + N = 51 | % 6.2 | HPV- 771 | % 93.8 | Total 822 | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-marriage",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by marriage at 24 or younger",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Married at 24 or younger",
+     "numerator": 39,
+     "denominator": 380
+    },
+    {
+     "group": "Married after 24",
+     "numerator": 12,
+     "denominator": 442
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Marriage at 24 or younger",
+    "text": "≤ 24 years | 39 | 10.3 | 341 | 89.7 | 380 | 4.1 | 2.11-7.95 | < 0.001",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "> 24 yearsa | 12 | 2.7 | 430 | 97.3 | 442"
+   }
+  },
+  {
+   "id": "p336-lk-or-marriage",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by marriage at 24 or younger, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Married at 24 or younger",
+   "referenceGroup": "Married after 24",
+   "adjustment": "unadjusted",
+   "estimate": 4.1,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.11,
+    "upper": 7.95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Marriage at 24 or younger",
+    "text": "≤ 24 years | 39 | 10.3 | 341 | 89.7 | 380 | 4.1 | 2.11-7.95 | < 0.001",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-everpregnant",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by pregnancy history",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Never pregnant",
+     "numerator": 1,
+     "denominator": 53
+    },
+    {
+     "group": "Ever pregnant",
+     "numerator": 50,
+     "denominator": 769
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Pregnancy history",
+    "text": "No | 01 | 1.9 | 52 | 98.1 | 53 | 3.62 | 0.49-26.7 | 0.18",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Yesa | 50 | 6.5 | 719 | 93.5 | 769"
+   },
+   "sourceConflict": {
+    "text": "Yesa | 50 | 6.5 | 719 | 93.5 | 769",
+    "location": "Table 2, ever pregnant, reference row",
+    "note": "The counts give higher prevalence in the reference group (ever pregnant), so the printed odds ratio above 1 appears to compare in the other direction. No direction is claimed."
+   }
+  },
+  {
+   "id": "p336-lk-or-everpregnant",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by pregnancy history, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Never pregnant",
+   "referenceGroup": "Ever pregnant",
+   "adjustment": "unadjusted",
+   "estimate": 3.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 26.7
+   },
+   "hypothesisTest": {
+    "pValue": 0.18,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Pregnancy history",
+    "text": "No | 01 | 1.9 | 52 | 98.1 | 53 | 3.62 | 0.49-26.7 | 0.18",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "sourceConflict": {
+    "text": "Yesa | 50 | 6.5 | 719 | 93.5 | 769",
+    "location": "Table 2, ever pregnant, reference row",
+    "note": "The counts give higher prevalence in the reference group (ever pregnant), so the printed odds ratio above 1 appears to compare in the other direction. No direction is claimed."
+   },
+   "direction": "Not stated reliably: the printed ratio conflicts with the counts"
+  },
+  {
+   "id": "p336-lk-prev-interval",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by time from marriage to first pregnancy",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "First pregnancy more than 5 years after marriage",
+     "numerator": 11,
+     "denominator": 104
+    },
+    {
+     "group": "Within 5 years",
+     "numerator": 40,
+     "denominator": 718
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Time from marriage to first pregnancy",
+    "text": "> 5 years | 11 | 10.6 | 93 | 89.4 | 104 | 2.0 | 0.99-4.04 | 0.07",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "≤ 5 yearsa | 40 | 5.6 | 678 | 94.4 | 718"
+   }
+  },
+  {
+   "id": "p336-lk-or-interval",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by time from marriage to first pregnancy, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "First pregnancy more than 5 years after marriage",
+   "referenceGroup": "Within 5 years",
+   "adjustment": "unadjusted",
+   "estimate": 2.0,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.99,
+    "upper": 4.04
+   },
+   "hypothesisTest": {
+    "pValue": 0.07,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Time from marriage to first pregnancy",
+    "text": "> 5 years | 11 | 10.6 | 93 | 89.4 | 104 | 2.0 | 0.99-4.04 | 0.07",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-pregnancies",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by number of pregnancies",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Three or more pregnancies",
+     "numerator": 3,
+     "denominator": 15
+    },
+    {
+     "group": "Fewer than three",
+     "numerator": 48,
+     "denominator": 807
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Number of pregnancies",
+    "text": "≥ 3 | 03 | 20.0 | 12 | 80.0 | 15 | 3.95 | 1.08-14.48 | 0.04",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "< 3a | 48 | 5.9 | 759 | 94.1 | 807"
+   },
+   "sourceConflict": {
+    "text": "> 2 | 14 | 25.9 | 40 | 74.1 | 54 | 6.91 | 3.42-13.8 | < 0.001",
+    "location": "Table 2, number of vaginal delivery",
+    "note": "Only 15 women are listed with three or more pregnancies while 54 are listed with more than two vaginal deliveries. Both cannot be right."
+   }
+  },
+  {
+   "id": "p336-lk-or-pregnancies",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by number of pregnancies, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Three or more pregnancies",
+   "referenceGroup": "Fewer than three",
+   "adjustment": "unadjusted",
+   "estimate": 3.95,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.08,
+    "upper": 14.48
+   },
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Number of pregnancies",
+    "text": "≥ 3 | 03 | 20.0 | 12 | 80.0 | 15 | 3.95 | 1.08-14.48 | 0.04",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "sourceConflict": {
+    "text": "> 2 | 14 | 25.9 | 40 | 74.1 | 54 | 6.91 | 3.42-13.8 | < 0.001",
+    "location": "Table 2, number of vaginal delivery",
+    "note": "Only 15 women are listed with three or more pregnancies while 54 are listed with more than two vaginal deliveries. Both cannot be right."
+   }
+  },
+  {
+   "id": "p336-lk-prev-mode",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by mode of delivery",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Vaginal delivery",
+     "numerator": 47,
+     "denominator": 723
+    },
+    {
+     "group": "Non-vaginal delivery",
+     "numerator": 4,
+     "denominator": 99
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Mode of delivery",
+    "text": "Vaginal | 47 | 6.5 | 676 | 93.5 | 723 | 1.65 | 0.58-4.69 | 0.34",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Non-vaginala | 04 | 4.0 | 95 | 96.0 | 99"
+   }
+  },
+  {
+   "id": "p336-lk-or-mode",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by mode of delivery, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Vaginal delivery",
+   "referenceGroup": "Non-vaginal delivery",
+   "adjustment": "unadjusted",
+   "estimate": 1.65,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.58,
+    "upper": 4.69
+   },
+   "hypothesisTest": {
+    "pValue": 0.34,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Mode of delivery",
+    "text": "Vaginal | 47 | 6.5 | 676 | 93.5 | 723 | 1.65 | 0.58-4.69 | 0.34",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-births",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by more than two vaginal deliveries",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "More than two vaginal deliveries",
+     "numerator": 14,
+     "denominator": 54
+    },
+    {
+     "group": "Two or fewer",
+     "numerator": 37,
+     "denominator": 768
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, More than two vaginal deliveries",
+    "text": "> 2 | 14 | 25.9 | 40 | 74.1 | 54 | 6.91 | 3.42-13.8 | < 0.001",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "≤ 2a | 37 | 4.8 | 731 | 95.2 | 768"
+   },
+   "sourceConflict": {
+    "text": "≥ 3 | 03 | 20.0 | 12 | 80.0 | 15 | 3.95 | 1.08-14.48 | 0.04",
+    "location": "Table 2, number of pregnancies",
+    "note": "Only 15 women are listed with three or more pregnancies while 54 are listed with more than two vaginal deliveries. Both cannot be right."
+   }
+  },
+  {
+   "id": "p336-lk-or-births",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by more than two vaginal deliveries, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "More than two vaginal deliveries",
+   "referenceGroup": "Two or fewer",
+   "adjustment": "unadjusted",
+   "estimate": 6.91,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 3.42,
+    "upper": 13.8
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, More than two vaginal deliveries",
+    "text": "> 2 | 14 | 25.9 | 40 | 74.1 | 54 | 6.91 | 3.42-13.8 | < 0.001",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "sourceConflict": {
+    "text": "≥ 3 | 03 | 20.0 | 12 | 80.0 | 15 | 3.95 | 1.08-14.48 | 0.04",
+    "location": "Table 2, number of pregnancies",
+    "note": "Only 15 women are listed with three or more pregnancies while 54 are listed with more than two vaginal deliveries. Both cannot be right."
+   }
+  },
+  {
+   "id": "p336-lk-prev-abortion",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by any abortion, induced or miscarriage",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Any abortion or miscarriage",
+     "numerator": 9,
+     "denominator": 38
+    },
+    {
+     "group": "None",
+     "numerator": 42,
+     "denominator": 784
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Any abortion, induced or miscarriage",
+    "text": "Yes | 09 | 23.7 | 29 | 76.3 | 38 | 5.48 | 2.44-12.32 | < 0.001",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Noa | 42 | 5.4 | 742 | 94.6 | 784"
+   }
+  },
+  {
+   "id": "p336-lk-or-abortion",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by any abortion, induced or miscarriage, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Any abortion or miscarriage",
+   "referenceGroup": "None",
+   "adjustment": "unadjusted",
+   "estimate": 5.48,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.44,
+    "upper": 12.32
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Any abortion, induced or miscarriage",
+    "text": "Yes | 09 | 23.7 | 29 | 76.3 | 38 | 5.48 | 2.44-12.32 | < 0.001",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-abortions2",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by more than two abortions",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "More than two abortions",
+     "numerator": 2,
+     "denominator": 3
+    },
+    {
+     "group": "Two or fewer",
+     "numerator": 49,
+     "denominator": 819
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, More than two abortions",
+    "text": "> 2 | 02 | 66.7 | 01 | 33.3 | 03 | 31.4 | 2.8-352.7 | 0.001",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "≤ 2a | 49 | 6.0 | 770 | 94.0 | 819"
+   }
+  },
+  {
+   "id": "p336-lk-or-abortions2",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by more than two abortions, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "More than two abortions",
+   "referenceGroup": "Two or fewer",
+   "adjustment": "unadjusted",
+   "estimate": 31.4,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.8,
+    "upper": 352.7
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, More than two abortions",
+    "text": "> 2 | 02 | 66.7 | 01 | 33.3 | 03 | 31.4 | 2.8-352.7 | 0.001",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-surgery",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by surgery after abortion, among women with one",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Surgical treatment after abortion",
+     "numerator": 3,
+     "denominator": 5
+    },
+    {
+     "group": "No surgical treatment",
+     "numerator": 6,
+     "denominator": 33
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Surgery after abortion, among women with one",
+    "text": "Yes | 03 | 60.0 | 02 | 40.0 | 05 | 6.75 | 0.92-49.67 | 0.058",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Noa | 06 | 18.2 | 27 | 81.8 | 33"
+   }
+  },
+  {
+   "id": "p336-lk-or-surgery",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by surgery after abortion, among women with one, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Surgical treatment after abortion",
+   "referenceGroup": "No surgical treatment",
+   "adjustment": "unadjusted",
+   "estimate": 6.75,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.92,
+    "upper": 49.67
+   },
+   "hypothesisTest": {
+    "pValue": 0.058,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Surgery after abortion, among women with one",
+    "text": "Yes | 03 | 60.0 | 02 | 40.0 | 05 | 6.75 | 0.92-49.67 | 0.058",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-contraception",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by ever use of contraception",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Ever used contraception",
+     "numerator": 48,
+     "denominator": 654
+    },
+    {
+     "group": "Never used",
+     "numerator": 3,
+     "denominator": 168
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Ever use of contraception",
+    "text": "Yes | 48 | 7.3 | 606 | 92.7 | 654 | 4.36 | 1.34-14.16 | 0.008",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Noa | 03 | 1.8 | 165 | 98.2 | 168"
+   }
+  },
+  {
+   "id": "p336-lk-or-contraception",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by ever use of contraception, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Ever used contraception",
+   "referenceGroup": "Never used",
+   "adjustment": "unadjusted",
+   "estimate": 4.36,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.34,
+    "upper": 14.16
+   },
+   "hypothesisTest": {
+    "pValue": 0.008,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Ever use of contraception",
+    "text": "Yes | 48 | 7.3 | 606 | 92.7 | 654 | 4.36 | 1.34-14.16 | 0.008",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-hormonal",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by hormonal contraception for 3 months or more",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Hormonal contraception 3 months or more",
+     "numerator": 34,
+     "denominator": 168
+    },
+    {
+     "group": "Not",
+     "numerator": 17,
+     "denominator": 654
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Hormonal contraception for 3 months or more",
+    "text": "Yes | 34 | 20.2 | 134 | 79.8 | 168 | 9.5 | 5.16-17.52 | 0.001",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Noa | 17 | 2.6 | 637 | 97.4 | 654"
+   }
+  },
+  {
+   "id": "p336-lk-or-hormonal",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by hormonal contraception for 3 months or more, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Hormonal contraception 3 months or more",
+   "referenceGroup": "Not",
+   "adjustment": "unadjusted",
+   "estimate": 9.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 5.16,
+    "upper": 17.52
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Hormonal contraception for 3 months or more",
+    "text": "Yes | 34 | 20.2 | 134 | 79.8 | 168 | 9.5 | 5.16-17.52 | 0.001",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-condom",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by condom ever used at sex",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Condom ever used",
+     "numerator": 3,
+     "denominator": 158
+    },
+    {
+     "group": "Never used",
+     "numerator": 48,
+     "denominator": 664
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Condom ever used at sex",
+    "text": "Yes | 03 | 1.9 | 155 | 98.1 | 158 | 0.25 | (0.08-0.81) | 0.01",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Noa | 48 | 7.2 | 616 | 92.8 | 664"
+   }
+  },
+  {
+   "id": "p336-lk-or-condom",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by condom ever used at sex, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Condom ever used",
+   "referenceGroup": "Never used",
+   "adjustment": "unadjusted",
+   "estimate": 0.25,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.08,
+    "upper": 0.81
+   },
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Condom ever used at sex",
+    "text": "Yes | 03 | 1.9 | 155 | 98.1 | 158 | 0.25 | (0.08-0.81) | 0.01",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-coitus",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by frequency of sex in the last 3 months",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Sex twice a month or more",
+     "numerator": 50,
+     "denominator": 732
+    },
+    {
+     "group": "Less often",
+     "numerator": 1,
+     "denominator": 90
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Frequency of sex in the last 3 months",
+    "text": "≥ 2/monthly | 50 | 6.8 | 682 | 93.2 | 732 | 6.53 | 0.89-47.82 | p = 0.059",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Othera | 01 | 1.1 | 89 | 98.9 | 90"
+   }
+  },
+  {
+   "id": "p336-lk-or-coitus",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by frequency of sex in the last 3 months, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Sex twice a month or more",
+   "referenceGroup": "Less often",
+   "adjustment": "unadjusted",
+   "estimate": 6.53,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.89,
+    "upper": 47.82
+   },
+   "hypothesisTest": {
+    "pValue": 0.059,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Frequency of sex in the last 3 months",
+    "text": "≥ 2/monthly | 50 | 6.8 | 682 | 93.2 | 732 | 6.53 | 0.89-47.82 | p = 0.059",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-prev-sextype",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by main type of sex in the last year",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "observed-proportion",
+   "groupBasis": "measured-characteristic",
+   "assessment": "One cervical specimen per woman, July to November 2018, cobas 4800 HPV DNA test",
+   "groups": [
+    {
+     "group": "Mainly vaginal sex",
+     "numerator": 45,
+     "denominator": 760
+    },
+    {
+     "group": "Other",
+     "numerator": 6,
+     "denominator": 62
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Main type of sex in the last year",
+    "text": "Per vaginal | 45 | 5.9 | 715 | 94.1 | 760 | 0.59 | 0.24-1.44 | 0.24",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   },
+   "context": {
+    "location": "Table 2, reference row",
+    "text": "Othera | 06 | 9.7 | 56 | 90.3 | 62"
+   }
+  },
+  {
+   "id": "p336-lk-or-sextype",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by main type of sex in the last year, unadjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Mainly vaginal sex",
+   "referenceGroup": "Other",
+   "adjustment": "unadjusted",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.24,
+    "upper": 1.44
+   },
+   "hypothesisTest": {
+    "pValue": 0.24,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 2, Main type of sex in the last year",
+    "text": "Per vaginal | 45 | 5.9 | 715 | 94.1 | 760 | 0.59 | 0.24-1.44 | 0.24",
+    "tableHeader": "Maternal factors | HPV + | % | HPV- | % | Total | OR | 95% CI | p value"
+   }
+  },
+  {
+   "id": "p336-lk-adj-income",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by average monthly income above Rs 15,000, adjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Monthly income above Rs 15,000",
+   "referenceGroup": "Rs 15,000 or less",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Backward stepwise multivariable logistic regression of 17 candidate variables with p below 0.25",
+    "selection": "stepwise",
+    "covariates": [
+     "monthly income",
+     "age at marriage",
+     "condom use",
+     "any abortion",
+     "contraceptive ever use",
+     "hormonal contraceptives for 3 months or more",
+     "number of vaginal deliveries"
+    ]
+   },
+   "estimate": 0.12,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.04,
+    "upper": 0.32
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 3, average monthly income above Rs 15,000",
+    "text": "Average monthly income >15,000 ≤15,000a | -2.15 | 0.51 | 0.12(0.04-0.32) | <0.001",
+    "tableHeader": "Variable | B | SE | OR, (95%CI) | p-value"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Seventeen independent variables/covariates (sample size = 822) with p < 0.25 were tested in the multivariate analysis."
+   }
+  },
+  {
+   "id": "p336-lk-adj-marriage",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by marriage at 24 or younger, adjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Married at 24 or younger",
+   "referenceGroup": "Married after 24",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Backward stepwise multivariable logistic regression of 17 candidate variables with p below 0.25",
+    "selection": "stepwise",
+    "covariates": [
+     "monthly income",
+     "age at marriage",
+     "condom use",
+     "any abortion",
+     "contraceptive ever use",
+     "hormonal contraceptives for 3 months or more",
+     "number of vaginal deliveries"
+    ]
+   },
+   "estimate": 4.04,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.75,
+    "upper": 9.34
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 3, marriage at 24 or younger",
+    "text": "Age at Marriage ≤24 years >24 yearsa | 1.4 | 0.43 | 4.04(1.75-9.34) | 0.001",
+    "tableHeader": "Variable | B | SE | OR, (95%CI) | p-value"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Seventeen independent variables/covariates (sample size = 822) with p < 0.25 were tested in the multivariate analysis."
+   }
+  },
+  {
+   "id": "p336-lk-adj-condom",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by condom ever used at sex, adjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Condom ever used",
+   "referenceGroup": "Never used",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Backward stepwise multivariable logistic regression of 17 candidate variables with p below 0.25",
+    "selection": "stepwise",
+    "covariates": [
+     "monthly income",
+     "age at marriage",
+     "condom use",
+     "any abortion",
+     "contraceptive ever use",
+     "hormonal contraceptives for 3 months or more",
+     "number of vaginal deliveries"
+    ]
+   },
+   "estimate": 0.04,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.01,
+    "upper": 0.16
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 3, condom ever used at sex",
+    "text": "Condom ever user at coitus Yes Noa | -3.15 | 0.69 | 0.04(0.01-0.16) | <0.001",
+    "tableHeader": "Variable | B | SE | OR, (95%CI) | p-value"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Seventeen independent variables/covariates (sample size = 822) with p < 0.25 were tested in the multivariate analysis."
+   }
+  },
+  {
+   "id": "p336-lk-adj-abortion",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by any abortion, induced or miscarriage, adjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Any abortion or miscarriage",
+   "referenceGroup": "None",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Backward stepwise multivariable logistic regression of 17 candidate variables with p below 0.25",
+    "selection": "stepwise",
+    "covariates": [
+     "monthly income",
+     "age at marriage",
+     "condom use",
+     "any abortion",
+     "contraceptive ever use",
+     "hormonal contraceptives for 3 months or more",
+     "number of vaginal deliveries"
+    ]
+   },
+   "estimate": 10.1,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 3.07,
+    "upper": 33.7
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 3, any abortion, induced or miscarriage",
+    "text": "Any abortions Yes Noa | 2.32 | 0.61 | 10.1(3.07-33.7) | <0.001",
+    "tableHeader": "Variable | B | SE | OR, (95%CI) | p-value"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Seventeen independent variables/covariates (sample size = 822) with p < 0.25 were tested in the multivariate analysis."
+   }
+  },
+  {
+   "id": "p336-lk-adj-contraception",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by ever use of contraception, adjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Ever used contraception",
+   "referenceGroup": "Never used",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Backward stepwise multivariable logistic regression of 17 candidate variables with p below 0.25",
+    "selection": "stepwise",
+    "covariates": [
+     "monthly income",
+     "age at marriage",
+     "condom use",
+     "any abortion",
+     "contraceptive ever use",
+     "hormonal contraceptives for 3 months or more",
+     "number of vaginal deliveries"
+    ]
+   },
+   "estimate": 3.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.87,
+    "upper": 15.3
+   },
+   "hypothesisTest": {
+    "pValue": 0.08,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 3, ever use of contraception",
+    "text": "Contraceptive ever user Yes Noa | 1.3 | 0.73 | 3.66(0.87-15.3) | 0.08",
+    "tableHeader": "Variable | B | SE | OR, (95%CI) | p-value"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Seventeen independent variables/covariates (sample size = 822) with p < 0.25 were tested in the multivariate analysis."
+   }
+  },
+  {
+   "id": "p336-lk-adj-hormonal",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by hormonal contraception for 3 months or more, adjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "Hormonal contraception 3 months or more",
+   "referenceGroup": "Not",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Backward stepwise multivariable logistic regression of 17 candidate variables with p below 0.25",
+    "selection": "stepwise",
+    "covariates": [
+     "monthly income",
+     "age at marriage",
+     "condom use",
+     "any abortion",
+     "contraceptive ever use",
+     "hormonal contraceptives for 3 months or more",
+     "number of vaginal deliveries"
+    ]
+   },
+   "estimate": 45.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 18.71,
+    "upper": 110.5
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 3, hormonal contraception for 3 months or more",
+    "text": "Hormonal contraceptives≥ 3months Yes Noa | 3.82 | 0.45 | 45.5(18.71-110.5) | <0.001",
+    "tableHeader": "Variable | B | SE | OR, (95%CI) | p-value"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Seventeen independent variables/covariates (sample size = 822) with p < 0.25 were tested in the multivariate analysis."
+   }
+  },
+  {
+   "id": "p336-lk-adj-births",
+   "cohort": "p336-lk-kalutara",
+   "endpoint": "HPV infection by more than two vaginal deliveries, adjusted",
+   "endpointType": "clinical",
+   "population": "Ever-married women aged 35 in Kalutara district, Sri Lanka, tested for cervicovaginal HPV, July to November 2018",
+   "analysisUnit": "patients",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "groupBasis": "measured-characteristic",
+   "group": "More than two vaginal deliveries",
+   "referenceGroup": "Two or fewer",
+   "adjustment": "adjusted",
+   "model": {
+    "type": "logistic",
+    "name": "Backward stepwise multivariable logistic regression of 17 candidate variables with p below 0.25",
+    "selection": "stepwise",
+    "covariates": [
+     "monthly income",
+     "age at marriage",
+     "condom use",
+     "any abortion",
+     "contraceptive ever use",
+     "hormonal contraceptives for 3 months or more",
+     "number of vaginal deliveries"
+    ]
+   },
+   "estimate": 9.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 3.71,
+    "upper": 25.2
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12211446/",
+    "location": "Table 3, more than two vaginal deliveries",
+    "text": "Number of vaginal delivery >2 ≤2a | 2.27 | 0.49 | 9.70(3.71-25.2) | <0.001",
+    "tableHeader": "Variable | B | SE | OR, (95%CI) | p-value"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Seventeen independent variables/covariates (sample size = 822) with p < 0.25 were tested in the multivariate analysis."
+   }
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 # Argument Graph Strategy Review (Five-Run Evidence)
 
+> Historical record, 11 December 2026. Current reference: [The argument graph](REASONING.md).
+
 This review evaluates the 12 structural strategies proposed for OnCo after running five independent slices spanning three cancers and five evidence shapes:
 
 | Slice | Cancer & Evidence Shape | Papers added | Bound results | Claims | Defeaters | Inputs (scorecard before engine fixes) |

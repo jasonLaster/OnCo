@@ -1,0 +1,159 @@
+# Convex storage
+
+Git supplies the corpus. Convex stores several views of it with different keys. To reproduce an evidence
+export, start with the recorded sequence and manifest hash. To inspect the latest version of a record,
+start with its kind and key. To reproduce the original object mirror, use the Git commit and format.
+
+The inventory below follows [schema.js](../../packages/convex-mirror/convex/schema.js) and its imports.
+Each index lists its fields in order. For a search index, the searchable field comes first, followed by
+the allowed filters.
+
+## Evidence and revisions
+
+[The evidence schema](../../packages/convex-mirror/convex/evidenceSchema.js) changes two names from
+[the proposal](../CONVEX-DATA-PROPOSAL.md). The object mirror already uses `editions`, so evidence uses
+`dataEditions`. The sequence store uses `sequences`, leaving `counters` available.
+
+| Table | What a row means | Indexes |
+| --- | --- | --- |
+| `bodies` | Immutable canonical JSON, its byte length and its SHA-256 digest (`rev`). | `by_rev(rev)` |
+| `heads` | Current revision, sequence and status (`live` or `retired`) for a record. | `by_kind_key(kind, key)`, `by_kind_group(kind, group, ordinal)` |
+| `revisions` | A put or retirement, who made it, the changeset and the sequences that created and superseded it. | `by_kind_key_seq(kind, key, createdSeq)`, `by_kind_seq(kind, createdSeq)` |
+| `changesets` | Author, schema commit, optional base edition, state, counts, progress and conflicts. | `by_key(key)` |
+| `staged` | Proposed operation with the expected head revision and optional expected last position. | `by_changeset(changeset, kind, key)` |
+| `sequences` | The promotion counter with its optional in-flight changeset, or the published pointer. | `by_name(name)` |
+| `dataEditions` | A recorded export with sequence, manifest and content hashes, row and byte counts and optional parent sequence. | `by_seq(seq)` |
+
+### What identifies a record
+
+A record keeps its `(kind, key)` when the body changes. The same body can occur in several records.
+[Canonical encoding](../../packages/convex-mirror/convex/lib/canonical.js) sorts object keys recursively,
+keeps array order and leaves Unicode text unnormalised. The server hashes the encoded text. Placement
+lives separately in `group`, `ordinal` and `graphId`, so a move can create a revision with the same digest.
+
+The [Explorer sync](../../packages/convex-mirror/src/explorer-sync.ts) groups paper results by PubMed
+identifier (PMID) and uses `PMID/id` or `PMID/@ordinal` for a result without an id. A slice records its
+position in the registry and its ordered collection names. Each member has a key prefixed by the slice id
+and a position in its collection. Bindings use the result id, consumers use `tool#card` and other members
+use their own id. A cohort protocol uses the trial id and the first cohort id.
+
+[collections.js](../../packages/convex-mirror/convex/lib/collections.js) maps each collection to its stored
+kind. [graphSchema.js](../../packages/convex-mirror/convex/graphSchema.js) imports the shared
+[reasoning validators](../../src/lib/reasoning/schemas.ts) and defines the slice and cohort protocol
+wrappers. [kinds.js](../../packages/convex-mirror/convex/kinds.js) imports the [result schema](../../src/lib/paper-result.ts)
+directly. A failed check on a `paper-result` or graph body refuses the staging batch. The separate
+`raw-result` kind records validation failures because assembly can complete a raw row.
+
+### Changesets
+
+The exact `state` union is `"open" | "sealed" | "checking" | "applying" | "promoted" | "conflicted"`.
+[changesets.js](../../packages/convex-mirror/convex/changesets.js) takes different paths according to batch size.
+
+- An `open` changeset takes new rows. A `put` carries a body. A `retire` carries none. Retrying the
+  same row with the same contents and expectations leaves it alone. Sealing requires the expected
+  non-empty row count. A `sealed` changeset takes no new rows.
+- Promotion checks each `expectedHeadRev` against the live head. A missing or retired head counts as
+  `null`. An append with `expectedTail` also checks that the group still ends where the author saw it.
+  A mismatch leaves the changeset `conflicted` and records what differed.
+- A changeset that fits one transaction goes directly from `sealed` to `promoted` or `conflicted`.
+  A larger one reserves a sequence and blocks other promotions. It finishes `checking` every page
+  before `applying` any. The cursor lets the caller resume. Only the final successful page commits the
+  sequence. A promotion with no changes keeps the previous sequence.
+- A `promoted` changeset can still be reviewed against the versions it replaced. Review uses revision
+  history so later changes to the heads do not rewrite that comparison.
+
+### Editions and publication
+
+[editions.js](../../packages/convex-mirror/convex/editions.js) pins each export page to a committed
+sequence. A row belongs to that edition when it is a `put` created by that sequence and superseded later
+or never. This matters during a large promotion, when some heads can already reflect the next sequence.
+
+Recording an edition again with a different manifest hash fails. Publication checks the recorded sequence
+and manifest hash. The optional `expected` value guards against a pointer that moved in the meantime.
+Publishing the current edition again changes nothing. Moving backwards requires `rollback`, a matching
+`expected` value and administrator access. The pointer has no effect on the static site.
+
+## Explorer read model
+
+[explorerSchema.js](../../packages/convex-mirror/convex/explorerSchema.js) defines the catalogue and
+indexes. [The queries](../../packages/convex-mirror/convex/explorer.js) can look up the underlying evidence
+bodies on demand. A count of search entries would miss evidence kinds the sync does not index.
+
+| Table | What a row means | Indexes |
+| --- | --- | --- |
+| `explorerEntities` | Entity payload without `reportedResults`, with lookup fields, search text, flags, counts and a digest. | `by_entity_id(entityId)`, `by_kind_name(kind, name)`, `by_kind_results(kind, resultCount)`, `by_kind_conflicts(kind, conflictCount)`, `by_pmid(pmid)`, `by_nct(nctId)`, `search_entities(searchText)` filtered by `kind`, `hasFullText` |
+| `explorerEdges` | Neighbour shown from an entity, with direction, relation and display text. | `by_from(fromId, toKind, toName)`, `by_from_only(fromId)` |
+| `explorerEvidenceIndex` | Search text, kind, key, revision and conflict flag for a result, slice, claim, defeater, cohort or decision model. | `by_kind_key(kind, key)`, `by_kind_group(kind, group)`, `by_conflict(hasConflict, kind, group)`, `search_evidence(searchText)` filtered by `kind`, `group`, `hasConflict` |
+| `explorerStats` | Sync commit and time, optional edition identifiers, totals including optional `totalOpenDefeaters`, counts by kind and slice summaries. | `by_key(key)` |
+
+`explorer:overview` reads the `latest` stats row. A missing `totalOpenDefeaters` comes back as `null`.
+The sync counts defeaters whose status is `open` across the registered slices before any display limit.
+See the [dated counts](../ARCHITECTURE.md#measured-scale).
+
+## Object mirror
+
+[mirror.js](../../packages/convex-mirror/convex/mirror.js) checks that a page's children exist before
+storing the page. Sealing binds a complete root page to a commit and format. That pair cannot later point
+to a different root.
+
+| Table | What a row means | Indexes |
+| --- | --- | --- |
+| `objects` | Presence of a digest, its kind and an optional file reference. | `digest(digest)` |
+| `chunks` | Raw or page body addressed by digest. | `digest(digest)` |
+| `rows` | One payload at a position in a chunk, with collection, PMID and ordinal. | `chunk(digest, position)`, `paper(pmid, digest)` |
+| `editions` | Sealed root for a Git commit and format. | `revision(commit, format)` |
+
+## Ingestion ledger and checks
+
+[ledgerFormat.js](../../packages/convex-mirror/convex/ledgerFormat.js) uses canonical form for identity
+and preserves the original JSON line for export. [ledger.js](../../packages/convex-mirror/convex/ledger.js)
+pins the last sequence on the first page so new events cannot extend an export in progress.
+
+| Table | What a row means | Indexes |
+| --- | --- | --- |
+| `ledgerEvents` | Ordered copy of an ingestion event with its digest and original line. | `by_digest(digest)`, `by_seq(seq)`, `by_pool(pool, seq)`, `by_event(event, seq)`, `by_wave(wave, seq)` |
+| `ledgerAssignments` | Open hold on a PMID for a pool. A pending line lets the caller recover an interrupted file append. | `by_pmid(pmid, pool)`, `by_pool(pool)` |
+| `spanChecks` | Result revision and quote digest checked by a verifier, with status and optional source artefact digest and location. | `by_run(runKey, ordinal)`, `by_rid_rev(rid, rev)`, `by_artifact(artifactSha256)` |
+
+## Operations
+
+[opsFields.js](../../packages/convex-mirror/convex/opsFields.js) defines the submitted fields.
+[ops.js](../../packages/convex-mirror/convex/ops.js) reverses a replaced measurement's contribution
+before updating the daily totals. The public dashboard reads daily aggregates, status counts and a
+filtered selection of feedback fields. [opsPrivacy.json](../../packages/convex-mirror/convex/opsPrivacy.json)
+supplies the privacy patterns and allowed categories.
+
+| Table | What a row means | Indexes |
+| --- | --- | --- |
+| `feedback` | Current submission, status and resolution. | `stable(id)`, `status(status, updatedAt)`, `updated(updatedAt)` |
+| `feedbackEvents` | Status and resolution history for a submission. | `history(id, at)`, `event(id, eventId)` |
+| `opsFeedbackCounts` | Number of submissions in a status. | `status(status)` |
+| `opsModalJobs` | Resource use, outcome and estimated cost for a job within a run. | `identity(runId, job)` |
+| `opsModalRuns` | Run day and interruption flag. | `identity(runId)` |
+| `opsModalBilling` | Billed amount for an app and resource on a day. | `identity(day, app, resource)` |
+| `opsTokenUsage` | Requests, tokens and result counts attributed to a revision. | `identity(revision)` |
+| `opsDaily` | Daily compute, billing, interruption and token aggregates. | `day(day)` |
+
+## Access scopes
+
+[http.js](../../packages/convex-mirror/convex/http.js) routes named operations. The authenticated
+`/mirror` route covers the object mirror, ledger, operations and Explorer maintenance. Public Explorer
+queries and `ops:dashboard` are separate from those writes.
+
+For `/evidence`, [evidenceHttp.js](../../packages/convex-mirror/convex/evidenceHttp.js) checks
+[the scope map](../../packages/convex-mirror/convex/lib/auth.js) before dispatch. A caller can hold
+several scopes. With scoped access configured, the mirror credential alone grants no evidence access.
+Without that configuration the mirror credential acts as administrator.
+
+| Scope | Operations |
+| --- | --- |
+| Any granted scope | `tip`, `changeset`, `history`, `review`, `published`, `edition` |
+| `stage` or `export` | `heads`, `live` |
+| `stage` | `tail`, `group`, `revs`, `open`, `stage`, `seal` |
+| `promote` | `promote`, forward `publish` |
+| `export` | `kinds`, `page`, `bodies`, `record` |
+| `admin` | All operations, including rollback and the [validation benchmark](../../packages/convex-mirror/convex/validate.js), which writes no rows. |
+
+The [scope tests](../../packages/convex-mirror/test/auth.test.mjs),
+[revision tests](../../packages/convex-mirror/test/canonical.test.mjs) and
+[schema tests](../../packages/convex-mirror/test/graph-schema.test.mjs) check these rules without a deployment.

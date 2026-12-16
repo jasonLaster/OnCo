@@ -1,5 +1,7 @@
 # Reimagining OnCo around the argument graph
 
+> Historical record, 11 December 2026. Current reference: [OnCo architecture](ARCHITECTURE.md).
+
 A reader should be able to trace a card back to the rule that displayed it, the claim behind it and the exact report or source wording. A new report should identify every affected card. This is the migration contract. The four index pages already read the graph at build time. The projections, source registry and complete Eval v4 checks below are migration targets.
 
 ## Four authored layers

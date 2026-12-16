@@ -13,7 +13,8 @@
 import type { PaperResult } from "./paper-result";
 import { asksForSafety, safetyConflict, stopped, adverse } from "./ask-safety";
 import { trialFigures, trialConflict, asksForTrialFigure, matchingOutcomes } from "./ask-trial-results";
-import { composeAnswer, recordFromEntity, sentences, type Answer, type AskRecord, type Cited, type EntityLike, type Source } from "./ask";
+import { populationLabel } from "./ask-paper-results";
+import { composeAnswer, supplementResults, recordFromEntity, sentences, type Answer, type AskRecord, type Cited, type EntityLike, type Source } from "./ask";
 import { regionCode, regionFromQuestion, shortName, type AskIndexEntry } from "./ask-index";
 import { INTENT_LABEL, type Intent } from "./ask-intent";
 import { GRADE_META, gradeFromTags, type EvidenceGrade } from "./complementary";
@@ -538,37 +539,51 @@ function safetyNotes(question: string, rows: { row: { source: { text: string } }
 function tResults(c: Ctx, r: AskEntityRecord): boolean {
   const s = toSource(r), e = r.entity;
   const reports = e.kind === "paper" ? [r] : c.related.filter(x => x.entity.kind === "paper");
+  if (e.kind === "trial" && e.reportedResults?.length) reports.push(r);
   if ((e.kind === "trial" || e.kind === "paper") && asksForTrialFigure(c.question)) {
     const rows = trialFigures(c.question, reports, e.kind === "trial" ? e.name : "");
+    const addEfficacyOutcomes = () => {
+      for (const outcome of matchingOutcomes(c.question, r)) {
+        if (outcome.hits.some(w => /^(?:survival|response|preservation)$/.test(w))) c.b.add(s, outcome.text, "outcome");
+      }
+    };
     if (rows.length) {
-      const report = rows[0].report;
-      const src = toSource(report);
-      const label = e.kind === "trial" ? short(r) : report.entity.authors?.split(",")[0];
-      const followUp = report.entity.name.match(/\b\d+[- ](?:year|month)s? (?:of )?follow[- ]?up\b/i)?.[0];
-      const title = [label, report.entity.year, followUp].filter(Boolean).join(", ");
-      let population = "";
-      for (const { row, text } of rows) {
-        if (population !== row.population) {
-          const analysis = row.analysisSet === "intention-to-treat" ? " (intention-to-treat analysis)" : "";
-          c.b.add(src, (population ? "" : title + ". ") + row.population + analysis, "reported result");
-          population = row.population;
+      // Each selected report owns its population, notes and citation, even
+      // when the safety figures came from a different cut than efficacy.
+      for (const report of new Set(rows.map(x => x.report))) {
+        const selected = rows.filter(x => x.report === report);
+        const src = toSource(report);
+        const label = e.kind === "trial" ? short(r) : report.entity.authors?.split(",")[0];
+        const followUp = report.entity.name.match(/\b\d+[- ](?:year|month)s? (?:of )?follow[- ]?up\b/i)?.[0];
+        const title = [label, report.entity.year, followUp].filter(Boolean).join(", ");
+        let population = "";
+        for (const { row, text } of selected) {
+          const group = populationLabel(row);
+          if (population !== group) {
+            const analysis = row.analysisSet === "intention-to-treat" ? " (intention-to-treat analysis)" : "";
+            c.b.add(src, (population || !title ? "" : title + ". ") + group + analysis, "reported result");
+            population = group;
+          }
+          c.b.add(src, text, "reported result");
+          c.b.add(src, row.sourceConflict?.note, "source conflict");
         }
-        c.b.add(src, text, "reported result");
-        c.b.add(src, row.sourceConflict?.note, "source conflict");
+        if (selected.some(x => "coverage" in x) || asksForSafety(c.question)) {
+          for (const record of [report, r]) {
+            if (c.b.add(toSource(record), record.entity.caveats?.find(note => safetyConflict(note, c.question)), "source conflict")) break;
+          }
+          for (const note of safetyNotes(c.question, selected.filter(x => "coverage" in x))) c.b.add(src, note, "reported result");
+        }
+        if (selected.some(x => !("coverage" in x)) && !selected.some(x => x.row.sourceConflict)) {
+          for (const record of [report, r]) {
+            if (c.b.add(toSource(record), trialConflict(record, selected.map(x => x.text).join(" "), false), "source conflict")) break;
+          }
+        }
       }
-      if (asksForSafety(c.question)) {
-        for (const record of [report, r]) {
-          if (c.b.add(toSource(record), record.entity.caveats?.find(note => safetyConflict(note, c.question)), "source conflict")) break;
-        }
-        for (const note of safetyNotes(c.question, rows)) c.b.add(src, note, "reported result");
-      } else if (!rows.some(x => x.row.sourceConflict)) {
-        for (const record of [report, r]) {
-          if (c.b.add(toSource(record), trialConflict(record, rows.map(x => x.text).join(" "), false), "source conflict")) break;
-        }
-      }
+      if (rows.every(x => "coverage" in x)) addEfficacyOutcomes();
       return true;
     }
     if (asksForSafety(c.question)) {
+      addEfficacyOutcomes();
       c.b.add(s, "OnCo could not match this safety question to a reviewed result in the reports checked.", "reported result");
       return true;
     }
@@ -1040,7 +1055,7 @@ function addDetails(c: Ctx, records: AskEntityRecord[], max: number) {
   // With no template to lean on (general questions), every retrieved record may contribute, as the extractive path always did.
   const pool = c.intent === "general" ? records : records.filter((r) => named.has(r.entity.id) || (DETAIL_KINDS.has(r.entity.kind) && (!c.primary || linked.has(r.entity.id))));
   const recs: AskRecord[] = pool.map((r) => recordFromEntity(r.entity, r.route));
-  const a = composeAnswer(c.question, recs, { maxSentences: max + 4, perRecord: 2 });
+  const a = composeAnswer(c.question, recs, { maxSentences: max + 4, perRecord: 2, deferResults: true });
   let added = 0;
   for (const s of a.sentences) {
     if (added >= max) break;
@@ -1108,6 +1123,16 @@ export function composeTemplated(input: ComposeInput): AskAnswer {
     if (!answer.sentences.length && !recs.length) answer.note = "OnCo has no record close to this question. Try naming a cancer, product, target, trial or term.";
   }
 
+  // A general prognosis page must not acquire a survival estimate from a
+  // loosely related cohort. Only study-specific questions can cross that boundary.
+  const study = /\b(?:registry|registries|cohort|study|paper|survey|series|analysis|screening|screened|reported|diagnosed|observed|genomic|sequencing|access|prevalence|incidence)\b/i.test(input.question);
+  const allowFigures = applied && !scoped && (primary?.entity.kind !== "trial" || template === "orientation" || study) &&
+    !["evidence", "approval", "regional-approvals"].includes(template) &&
+    (!["side-effects", "treatments", "mechanism", "prognosis"].includes(template) || study || primary?.entity.kind === "paper");
+  supplementResults(input.question, answer, all.map(r => ({
+    ...toSource(r), rows: r.entity.reportedResults, reports: r.neighbours.paper?.map(p => p.id),
+  })), allowFigures);
+
   // Read more: named records first, then the pages the template pointed at.
   const readMore: ReadMore[] = [];
   const seenHref = new Set<string>();
@@ -1123,7 +1148,8 @@ export function composeTemplated(input: ComposeInput): AskAnswer {
   const method = [
     `Rules, not a model: the wording was read as “${INTENT_LABEL[intent]}”`,
     named.length ? `${named.length} record${named.length === 1 ? "" : "s"} resolved by name${input.resolvedNotes.length ? ` (${input.resolvedNotes.slice(0, 3).join("; ")})` : ""}` : "no record was named, so the closest records from word and concept search were used",
-    applied ? `the “${template}” template filled sentences from record fields` : "sentences were copied verbatim from the closest records",
+    answer.sentences.some(s => s.field === "reported result") ? "figures are drawn from reviewed results" :
+      applied ? `the “${template}” template filled sentences from record fields` : "sentences were copied verbatim from the closest records",
     input.pair ? `matched the curated question “${input.pair.question}” (${input.pair.source})` : "",
     "every sentence cites the record it came from; nothing is generated",
   ].filter(Boolean).join("; ") + ".";

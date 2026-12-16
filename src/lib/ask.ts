@@ -1,16 +1,17 @@
 /**
- * Ask OnCo: grounded, cited answers assembled from record text only.
+ * Ask OnCo: grounded, cited answers assembled from record text and reviewed rows.
  *
  * There is no language model. The pipeline is: retrieve records (lexical and concept search, fused),
  * split their text into sentences, score each sentence against the question, and return the best few,
- * each carrying a citation to the record it was copied from. Nothing is paraphrased or generated, so
- * nothing can be invented; a reader can check every sentence on the cited page.
+ * each carrying a citation. Quantitative answers may also format structured values from the same record.
  *
  * Pure and browser-safe. The retrieval step lives in the client component (it needs the search
  * indexes); this module turns retrieved records into an answer.
  */
 import type { Kind } from "./kinds";
-import { asksForSafety } from "./ask-safety";
+import type { PaperResult } from "./paper-result";
+import { asksForPaperResult, paperFigures, populationLabel, resultConflicts, resultWords } from "./ask-paper-results";
+import { asksForSafety, safetyFigures } from "./ask-safety";
 import { normaliseName } from "./search-rank";
 import { regionFromQuestion } from "./ask-index";
 import { fuseRanks, GENERIC_WORDS, tokenize } from "./semantic";
@@ -30,7 +31,7 @@ export type Conflict = { text: string; field: string; figures: string[]; scope: 
  * states the paper's own figure for a measure from one that rounds it or happens to share a number.
  */
 export type VerifiedResult = { kind: string; figures: string[]; measures: string[] };
-export type AskRecord = { id: string; kind: Kind; name: string; route: string; tldr: string; passages: Passage[]; conflicts?: Conflict[]; results?: VerifiedResult[] };
+export type AskRecord = { id: string; kind: Kind; name: string; route: string; tldr: string; passages: Passage[]; conflicts?: Conflict[]; results?: VerifiedResult[]; rows?: readonly PaperResult[] };
 export type Cited = { text: string; cite: number; field: string; score: number };
 export type Source = { id: string; kind: Kind; name: string; route: string };
 export type Answer = { sentences: Cited[]; sources: Source[]; confidence: "high" | "medium" | "low"; note?: string };
@@ -47,7 +48,7 @@ export type EntityLike = ScopedFields & {
   approvals?: Array<{ region: string; year: number; indication: string }>;
   dosing?: { route: string; schedule: string };
   /** A paper's reviewed result rows (src/data/paper-results.ts); Ask reads their kind, endpoint, quoted source and any recorded conflict. */
-  reportedResults?: ReadonlyArray<{ kind?: string; endpoint?: string; source?: { text: string }; sourceConflict?: { text: string; location: string; note: string } }>;
+  reportedResults?: ReadonlyArray<PaperResult | { kind?: string; endpoint?: string; source?: { text: string }; sourceConflict?: { text: string; location: string; note: string } }>;
 };
 
 /** Split prose into sentences; keeps abbreviations like "vs." and decimals intact well enough for display. */
@@ -102,9 +103,11 @@ export function recordFromEntity(e: EntityLike, route: string): AskRecord {
   // hypothesis or local recruitment claim from the subject, model, facility or date that qualifies it.
   p.push(...scopedEvidencePassages(e));
   const conflicts = sourceConflicts(e, p);
+  // Older records may carry just an endpoint and a quote, usable only for prose verification.
+  const rows = e.reportedResults?.filter((r): r is PaperResult => "population" in r);
   const results: VerifiedResult[] = (e.reportedResults ?? []).map((r) => ({ kind: r.kind ?? "", figures: figuresOf(r.source?.text ?? ""),
-    measures: measureWords(r.endpoint ?? "") })).filter((r) => r.figures.length && r.measures.length);
-  return { id: e.id, kind: e.kind, name: e.name, route, tldr: e.tldr, passages: p, ...(conflicts.length ? { conflicts } : {}), ...(results.length ? { results } : {}) };
+    measures: measureWords("endpoint" in r ? r.endpoint ?? "" : "") })).filter((r) => r.figures.length && r.measures.length);
+  return { id: e.id, kind: e.kind, name: e.name, route, tldr: e.tldr, passages: p, ...(rows?.length ? { rows } : {}), ...(conflicts.length ? { conflicts } : {}), ...(results.length ? { results } : {}) };
 }
 
 /**
@@ -155,7 +158,7 @@ const FINDING_FIELDS = new Set(["TL;DR", "summary", "result", "outcome", "findin
  * a figure from any conflict restates the disagreement for the paper as a whole. Notes repeated across rows are kept once.
  */
 function sourceConflicts(e: EntityLike, passages: Passage[]): Conflict[] {
-  const rows = (e.reportedResults ?? []).filter((r) => r.sourceConflict?.note);
+  const rows = (e.reportedResults ?? []).flatMap(r => "sourceConflict" in r && r.sourceConflict?.note ? [{ source: r.source, sourceConflict: r.sourceConflict }] : []);
   if (!rows.length) return [];
   const out: Conflict[] = [], seen = new Set<string>(), conflictFigures = new Set<string>();
   for (const r of rows) {
@@ -180,7 +183,7 @@ function sourceConflicts(e: EntityLike, passages: Passage[]): Conflict[] {
 /** Generic words that should not count as evidence that a sentence answers the question (semantic.ts GENERIC_WORDS). */
 const GENERIC = GENERIC_WORDS;
 
-export type ComposeOptions = { maxSentences?: number; perRecord?: number };
+export type ComposeOptions = { maxSentences?: number; perRecord?: number; deferResults?: boolean };
 
 /**
  * Pick the sentences that best answer the question. Scoring per sentence:
@@ -237,6 +240,11 @@ export function composeAnswer(question: string, records: AskRecord[], opts: Comp
     chosen.push(c);
     perRec.set(c.r, (perRec.get(c.r) ?? 0) + 1);
   }
+  if (!chosen.length && !opts.deferResults) {
+    const answer: Answer = { sentences: [], sources: [], confidence: "medium" };
+    supplementResults(question, answer, records);
+    if (answer.sentences.length) return answer;
+  }
   // Fall back to the top record's TL;DR so the reader always gets an orientation sentence.
   if (!chosen.length) { const t = cands.find((c) => c.r === 0 && c.field === "TL;DR"); if (t) chosen.push(t); }
   if (quantity) chosen.push(...verifiedFigures(question, records, cands, chosen));
@@ -254,7 +262,98 @@ export function composeAnswer(question: string, records: AskRecord[], opts: Comp
   const best = chosen[0] ? Math.max(...chosen.map((c) => c.score)) : 0;
   const confidence: Answer["confidence"] = best >= 0.55 && used.length >= 2 ? "high" : best >= 0.35 ? "medium" : "low";
   const note = confidence === "low" ? "No record answers this directly. The sentences below are the closest OnCo has; check the linked pages." : undefined;
-  return { sentences: out, sources: used, confidence, note };
+  const answer = { sentences: out, sources: used, confidence, note };
+  if (!opts.deferResults) supplementResults(question, answer, records);
+  return answer;
+}
+
+type ResultSource = Source & { rows?: readonly PaperResult[]; reports?: string[] };
+
+/** Run after prose limits and template filters. A paper can be among the records read
+ * without contributing a single snippet. Never use another paper's prose as evidence
+ * that the figures or disclosures for this one are already present. */
+export function supplementResults(question: string, answer: Answer, records: ResultSource[], allowFigures = true) {
+  const lines = (id: string) => answer.sentences.filter(s => answer.sources[s.cite - 1].id === id);
+  const add = (record: Source, text: string, field: string) => {
+    let index = answer.sources.findIndex(s => s.id === record.id);
+    if (index < 0) {
+      const { id, kind, name, route } = record;
+      index = answer.sources.push({ id, kind, name, route }) - 1;
+    }
+    answer.sentences.push({ cite: index + 1, field, text, score: 0.5 });
+  };
+  const selected = new Map<string, string[]>();
+  const papers = records.filter(r => r.kind === "paper" && r.rows?.length);
+  if (allowFigures && (asksForFigure(question) || asksForPaperResult(question))) {
+    const asked = new Set(resultWords(question));
+    const reports = papers.flatMap(record => {
+      const rows = paperFigures(question, record.rows!);
+      const events = safetyFigures(question, record.rows!).map(item => ({
+        ...item, hits: resultWords(item.endpoint).filter(t => asked.has(t)),
+        context: resultWords(item.row.population).filter(t => asked.has(t)),
+      }));
+      const matches = [...events, ...rows];
+      if (!matches.length) return [];
+      const title = resultWords(record.name).filter(t => asked.has(t)).length;
+      const cited = lines(record.id).length > 0;
+      const first = matches[0];
+      if (!title && !cited && !first.context.length && first.hits.length < (papers.length === 1 ? 1 : 2)) return [];
+      return [{ record, rows: matches, score: first.score + title * 3 + Number(cited) * 2 }];
+    }).sort((a, b) => b.score - a.score);
+    // A second cited paper can answer a distinct measure. Do not repeat a
+    // lower-ranked estimate of the same thing from a different cohort.
+    const covered = new Set<string>();
+    for (const best of reports) {
+      if (selected.size && (!lines(best.record.id).length || !best.rows[0].hits.some(w => !covered.has(w)))) continue;
+      for (const item of best.rows) for (const hit of item.hits) covered.add(hit);
+      selected.set(best.record.id, best.rows.flatMap(({ row }) =>
+        "sourceConflict" in row && row.sourceConflict ? [row.sourceConflict.note] : []));
+      let previous = "";
+      for (const { row, text } of best.rows) {
+        const endpoint = "endpoint" in row ? resultWords(row.endpoint) : [];
+        if (lines(best.record.id).some(s => s.field !== "source conflict" && alreadyReported(text, s.text) &&
+            (!endpoint.length || endpoint.some(w => resultWords(s.text).includes(w))))) continue;
+        const population = populationLabel(row);
+        add(best.record, (population === previous ? "" : population + ". ") + text, "reported result");
+        previous = population;
+      }
+      if (selected.size === 2) break;
+    }
+  }
+
+  // A trial card can carry a finding from a linked paper. Attribute the disclosure
+  // to the publication, even when only the trial supplied the original sentence.
+  for (const record of records) {
+    if (record.kind !== "paper" && record.kind !== "trial") continue;
+    const spoken = lines(record.id).filter(s => s.field !== "source conflict").map(s => s.text).join(" ");
+    if (!spoken) continue;
+    const linked = papers.filter(p => record.reports?.includes(p.id));
+    for (const source of [record, ...linked]) {
+      const direct = selected.get(source.id) ?? [];
+      const targeted = !allowFigures && lines(record.id).some(s => s.field === "reported result");
+      const disclosures = new Set([...direct, ...resultConflicts(source.rows ?? [], spoken,
+        source === record || linked.length === 1, targeted)]);
+      for (const disclosure of disclosures) {
+        const existing = lines(source.id);
+        if (existing.some(s => s.text.includes(disclosure) || disclosure.startsWith(s.text))) continue;
+        // Prose may already give both readings even when it phrases the note differently.
+        const figures = distinctiveFigures(disclosure);
+        if (figures.length >= 2 && existing.some(s => /\b(?:abstract|table|disagree\w*|conflict\w*)\b/i.test(s.text)
+          && figures.every(f => distinctiveFigures(s.text).includes(f)))) continue;
+        add(source, disclosure, "source conflict");
+      }
+    }
+  }
+}
+
+// Include small counts and integer percentages here. figuresOf deliberately omits
+// small numbers when ranking snippets, which could hide a missing numerator.
+function alreadyReported(text: string, prose: string) {
+  const values = (s: string) => [...s.replace(/(?<=\d),(?=\d{3}\b)/g, "").matchAll(/\d+(?:\.\d+)?\s*%?/g)]
+    .map(m => m[0].trim().replace(/\s/g, ""));
+  const said = new Set(values(prose));
+  const figures = values(text);
+  return figures.length > 0 && figures.every(f => said.has(f));
 }
 
 /** Score added to a sentence that states a figure, when the question asks for one. */

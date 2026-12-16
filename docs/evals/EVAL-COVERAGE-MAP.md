@@ -26,7 +26,7 @@ measurements retain their original dates and wave numbers. Rerun each command wh
 | 1 | Arm assignment and direction | A swapped arm reverses a comparison even when the quote is correct | Iran Table 2 has one flagged transposition. Zero silent swaps across 64 endpoints | `eval-extraction-gold.ts` |
 | 2 | Primary-endpoint recall | A paper page omits the result the trial was designed to test | 28/28 primary endpoints matched, including the previously missing OAK results | `eval-extraction-gold.ts` |
 | 3 | Contradictions within a paper | A reader quotes a figure the paper reports differently elsewhere | 12/12 required conflicts present, including Guam Attitude 28 and the Paraguay interval | `eval-extraction-gold.ts` |
-| 4 | Observational and registry Ask synthesis | Waves 53–56 added registry, screening, workforce and access papers that no Ask benchmark asks about | 3/15 probes passed on `33e80e436`; 13/15 on 15 December 2026 after Ask began reading result rows (below). Retrieved 14/15, every figure stated 13/15, recorded caveats 3/3 | `eval-observational-ask.ts` |
+| 4 | Observational and registry Ask synthesis | Waves 53–56 added registry, screening, workforce and access papers that no Ask benchmark asks about | 3/15 probes passed on `33e80e436`; 14/15 on 16 December 2026 with reviewed figures. Retrieved 14/15, every figure stated 14/15, recorded caveats 3/3 | `eval-observational-ask.ts` |
 | 5 | Token and compute regressions per wave | Spend rises unnoticed; the ledger only reports medians | Wave 56 (gemini-4-neon/high) against waves 53–55: output per verified result 910 vs 655 (limit 819) and `read file` residency 46.4% vs 30.9% (limit 45.9%) both regressed | `eval-efficiency.ts --check` |
 | 6 | Reasoning-effort calibration (`medium` vs `high`) | Paying for `high` without a measured gain, or losing accuracy at `medium` | Not measurable yet: the ledger holds `claude-sonnet-5-5/medium` (82 pools), `gemini-4-neon/high` (13) and `gpt-6.3-astra/high` (115) / `medium` (1), and no `gemini-4-neon/medium` run. No pair of settings has extracted the same paper, so cost differences confound model, effort and paper | Partly: `eval-efficiency.ts` separates settings; an accuracy comparison needs the same gold papers run at both efforts and scored by `eval-extraction-gold.ts` |
 | 7 | Messy tables and supplements | Values in image-only or floating tables, or in supplement PDFs, are either missed or quoted unverified | 2,029 spans in 29 recorded receipts: 119 are `in-supplementary-appendix` leads never matched (all in one run), 9 matched in a supplement. Assignments record 16 unparsed of 1,053 tables and 577 supplements. Image-only tables and supplement-only results remain gaps | Gold includes inline Extended Data Tables in Diamond and Middleton |
@@ -138,6 +138,27 @@ It cannot estimate accuracy across all reader questions.
 | Safety and toxicity | 4/7 | 6/7 | 4/7 | 7/7 | 0/3 |
 | Observational, registry, screening and access | 1/6 | 6/6 | 1/6 | 6/6 | 1/1 |
 | **All** | **8/20** | **19/20** | **8/20** | **20/20** | **1/5** |
+
+**16 December 2026, General Ask Synthesis v3.** The implementation based on `452b6f8d9` passed
+**11 of 20** after the development gates cleared. The local evaluation ran once with the implementation
+frozen and the probe file unopened during development. V2 had already been evaluated on this set.
+These results measure the change on the same questions. A repeat on Modal checks reproducibility.
+
+| Questions | Passed | Target found | All figures stated | No specified error | Required caveat stated |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Clinical efficacy | 6/7 | 7/7 | 7/7 | 7/7 | 0/1 |
+| Safety and toxicity | 4/7 | 6/7 | 4/7 | 7/7 | 0/3 |
+| Observational, registry, screening and access | 1/6 | 6/6 | 1/6 | 6/6 | 1/1 |
+| **All** | **11/20** | **19/20** | **12/20** | **20/20** | **1/5** |
+
+All three additional passes came from clinical efficacy. Safety recovered from 2/7 in v2 to the
+original 4/7. Synthetic tests show that a matching safety endpoint can survive an unrecognised
+event name alongside an efficacy question. Aggregate results cannot identify which cases took that path.
+The overall pass and figure floors rose to 11 and 12, and the clinical floors to 6 and 7.
+
+Observational figures and required caveats remain gaps. All six observational targets were found.
+Three answers omitted figures available in the passages and two lacked figures in the passages.
+A source conflict notice alone cannot supply every required qualification. Only one of five was stated.
 
 Keep `ask-holdout-probes.json` separate from development. Its test pins the questions and gold, rejects duplicate
 questions, PMIDs and trial IDs, and checks all three development files. The scorer also checks graph-linked
@@ -299,7 +320,7 @@ question losing a record or a rubric point. That was still under the 0.4293 floo
 from 0.4294 on 12 December: two of the three records lost since then were ties at the concept search's reported
 precision decided by record id, so the company Arvinas took the place of vepdegestrant. Concept-search ties now fall
 to the kind tier before the id (`semantic.ts semanticSearch`), which measured 0.4310 and 0.6840, back above the
-floor, with the probes unchanged at 13/15. Two honest gaps remain:
+floor, with the probes unchanged at 13/15. Two gaps remained at that point.
 
 - retrieval, China's drug price negotiation: the paper is fourth in the word search and absent from the concept search,
   so fusion leaves it seventh or lower; the policy and Medicare negotiation records hold the six. Placing records whose
@@ -308,10 +329,16 @@ floor, with the probes unchanged at 13/15. Two honest gaps remain:
   (breast 20.2%) that answer "which cancers are diagnosed most"; the sentence that has them shares no word with the
   question.
 
+**16 December 2026, General Ask Synthesis v3.** Observational development reached 14/15, now the
+floor. The target was retrieved and all figures were stated for 14/15, with all three caveats.
+The northwest Syria answer now includes the registry shares. The China paper remains outside the
+top six. Clinical and safety development each passed 15/15. Extractive recall was 0.4310 and the
+rubric was 0.6890 on 100 questions. Ask passed 50/50 tests and the figure suite passed 53/53.
+
 ## Next
 
-1. Done for Ask's extractive composer (15 December 2026, above); the templated answers in `ask-compose.ts` reach it only
-   through their extractive detail sentences.
+1. Use development examples to investigate missing observational figures and qualifications.
+   Reserve fresh questions for independent evaluation.
 2. Run the twelve gold papers at `medium` and `high` on one model and score both with the gold eval before choosing a
    default effort.
 3. Add a supplement-only gold case once a supplement-matching image is available on Modal.

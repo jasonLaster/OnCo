@@ -1,0 +1,364 @@
+{
+ "fixture": true,
+ "generatedAt": "2026-12-16T03:47:25.000Z",
+ "budget": {
+  "modalDailyUsd": 10
+ },
+ "modal": {
+  "days": [
+   {
+    "day": "2026-12-11",
+    "estUsd": 86.74,
+    "billedUsd": 19.16,
+    "jobs": 1681,
+    "failedJobs": 326,
+    "failedUsd": 23.63,
+    "cpuUtilPct": 33,
+    "memUtilPct": 15,
+    "interruptedRuns": 20
+   },
+   {
+    "day": "2026-12-12",
+    "estUsd": 185.57,
+    "billedUsd": 186.83,
+    "jobs": 5132,
+    "failedJobs": 876,
+    "failedUsd": 45.79,
+    "cpuUtilPct": 23,
+    "memUtilPct": 17,
+    "interruptedRuns": 17
+   },
+   {
+    "day": "2026-12-13",
+    "estUsd": 133.46,
+    "billedUsd": 187.91,
+    "jobs": 3125,
+    "failedJobs": 355,
+    "failedUsd": 33.09,
+    "cpuUtilPct": 18,
+    "memUtilPct": 15,
+    "interruptedRuns": 7
+   },
+   {
+    "day": "2026-12-14",
+    "estUsd": 0,
+    "billedUsd": 75.84,
+    "jobs": 0,
+    "failedJobs": 0,
+    "failedUsd": 0,
+    "cpuUtilPct": 0,
+    "memUtilPct": 0,
+    "interruptedRuns": 0
+   },
+   {
+    "day": "2026-12-15",
+    "estUsd": 0.01,
+    "billedUsd": null,
+    "jobs": 2,
+    "failedJobs": 0,
+    "failedUsd": 0.0,
+    "cpuUtilPct": 101,
+    "memUtilPct": 50,
+    "interruptedRuns": 0
+   }
+  ],
+  "byKind": [
+   {
+    "kind": "vitest run",
+    "jobs": 1512,
+    "estUsd": 94.79,
+    "failedUsd": 41.15,
+    "cpuUtilPct": 26,
+    "memUtilPct": 17
+   },
+   {
+    "kind": "eval.ts",
+    "jobs": 200,
+    "estUsd": 39.17,
+    "failedUsd": 12.86,
+    "cpuUtilPct": 13,
+    "memUtilPct": 14
+   },
+   {
+    "kind": "vitest shard",
+    "jobs": 269,
+    "estUsd": 33.61,
+    "failedUsd": 18.0,
+    "cpuUtilPct": 56,
+    "memUtilPct": 20
+   },
+   {
+    "kind": "validate",
+    "jobs": 394,
+    "estUsd": 26.39,
+    "failedUsd": 1.12,
+    "cpuUtilPct": 15,
+    "memUtilPct": 24
+   },
+   {
+    "kind": "typecheck",
+    "jobs": 651,
+    "estUsd": 24.51,
+    "failedUsd": 3.62,
+    "cpuUtilPct": 31,
+    "memUtilPct": 24
+   },
+   {
+    "kind": "lint",
+    "jobs": 518,
+    "estUsd": 18.63,
+    "failedUsd": 0.35,
+    "cpuUtilPct": 38,
+    "memUtilPct": 16
+   },
+   {
+    "kind": "lint.ts",
+    "jobs": 686,
+    "estUsd": 18.38,
+    "failedUsd": 2.05,
+    "cpuUtilPct": 14,
+    "memUtilPct": 7
+   },
+   {
+    "kind": "ingestion-audit.ts",
+    "jobs": 678,
+    "estUsd": 15.27,
+    "failedUsd": 0.51,
+    "cpuUtilPct": 13,
+    "memUtilPct": 5
+   },
+   {
+    "kind": "trace-lineage.ts",
+    "jobs": 476,
+    "estUsd": 12.5,
+    "failedUsd": 0.75,
+    "cpuUtilPct": 13,
+    "memUtilPct": 7
+   },
+   {
+    "kind": "render",
+    "jobs": 156,
+    "estUsd": 8.06,
+    "failedUsd": 0.31,
+    "cpuUtilPct": 17,
+    "memUtilPct": 13
+   },
+   {
+    "kind": "check-freshness-ratchet.ts",
+    "jobs": 480,
+    "estUsd": 7.89,
+    "failedUsd": 0.23,
+    "cpuUtilPct": 12,
+    "memUtilPct": 5
+   },
+   {
+    "kind": "tests",
+    "jobs": 79,
+    "estUsd": 7.63,
+    "failedUsd": 1.63,
+    "cpuUtilPct": 30,
+    "memUtilPct": 14
+   }
+  ],
+  "byBranchClass": [
+   {
+    "class": "feature",
+    "jobs": 3788,
+    "estUsd": 181.68
+   },
+   {
+    "class": "ingestion pool",
+    "jobs": 5072,
+    "estUsd": 167.37
+   },
+   {
+    "class": "wave",
+    "jobs": 967,
+    "estUsd": 47.23
+   },
+   {
+    "class": "detached",
+    "jobs": 113,
+    "estUsd": 9.5
+   }
+  ]
+ },
+ "tokens": {
+  "days": [
+   {
+    "day": "2026-12-13",
+    "provider": "claude",
+    "model": "claude-opus-5-5",
+    "requests": 0,
+    "uncached": 1045758,
+    "cacheRead": 66729512,
+    "output": 314843
+   },
+   {
+    "day": "2026-12-13",
+    "provider": "codex",
+    "model": "not recorded",
+    "requests": 0,
+    "uncached": 7226159,
+    "cacheRead": 447414272,
+    "output": 1362330
+   },
+   {
+    "day": "2026-12-13",
+    "provider": "not recorded",
+    "model": "not recorded",
+    "requests": 0,
+    "uncached": 2011939,
+    "cacheRead": 143558272,
+    "output": 283925
+   },
+   {
+    "day": "2026-12-14",
+    "provider": "claude",
+    "model": "claude-sonnet-5-5",
+    "requests": 2122,
+    "uncached": 12674415,
+    "cacheRead": 333310615,
+    "output": 2857522
+   },
+   {
+    "day": "2026-12-14",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "requests": 0,
+    "uncached": 432466,
+    "cacheRead": 28114304,
+    "output": 90378
+   },
+   {
+    "day": "2026-12-14",
+    "provider": "codex",
+    "model": "not recorded",
+    "requests": 0,
+    "uncached": 3882898,
+    "cacheRead": 258128256,
+    "output": 755691
+   }
+  ],
+  "byTaskKind": [
+   {
+    "kind": "ingestion pool",
+    "tasks": 201,
+    "uncached": 27273635,
+    "cacheRead": 1277255231,
+    "output": 5664689,
+    "resultsAdded": 29248,
+    "verifiedResults": 28851
+   },
+   {
+    "kind": "coordinator turns",
+    "tasks": 3127,
+    "uncached": 19600000,
+    "cacheRead": 872500000,
+    "output": 3500000,
+    "resultsAdded": 0,
+    "verifiedResults": 0
+   }
+  ]
+ },
+ "yield": {
+  "costPerVerifiedResultUsd": 0.0058,
+  "tokensPerVerifiedResult": 945
+ },
+ "feedback": {
+  "open": 0,
+  "byStatus": {
+   "open": 0,
+   "triaged": 0,
+   "in_progress": 0,
+   "done": 7,
+   "rejected": 0
+  },
+  "items": [
+   {
+    "id": "improve-1",
+    "createdAt": "2026-12-13T07:24:26.299Z",
+    "area": "ingestion",
+    "severity": "unrated",
+    "title": "Pool kit replaces source-file reads (half of residency in pool 180 and the generator task)",
+    "status": "done",
+    "expectedSaving": "Fewer input tokens per result",
+    "evidenceRef": "ingestion ledger",
+    "resolvedBy": "commit 5e69d96f1",
+    "measuredEffect": "Not measurable yet: no comparable groups of pools before and after (10 pools before, 186 after)."
+   },
+   {
+    "id": "improve-2",
+    "createdAt": "2026-12-13T08:53:51.007Z",
+    "area": "ingestion",
+    "severity": "unrated",
+    "title": "Local check-results before the first Modal batch (pools 188-190 each failed batch 1 on schema; 190 took five)",
+    "status": "done",
+    "expectedSaving": "Fewer Modal runs per pool",
+    "evidenceRef": "ingestion ledger",
+    "resolvedBy": "commit e4a11b56d",
+    "measuredEffect": "Not measurable yet: no comparable groups of pools before and after (13 pools before, 183 after)."
+   },
+   {
+    "id": "improve-3",
+    "createdAt": "2026-12-13T21:06:47.283Z",
+    "area": "ingestion",
+    "severity": "unrated",
+    "title": "Checking article bodies before assignment and admitting verified PMC archive copies should increase the share of assigned papers yielding a verified result.",
+    "status": "done",
+    "expectedSaving": "More assigned papers yielding a verified result",
+    "evidenceRef": "ingestion ledger",
+    "resolvedBy": "commit 3ca4b8cb8",
+    "measuredEffect": "Not measurable yet: no comparable groups of pools before and after (19 pools before, 177 after)."
+   },
+   {
+    "id": "improve-4",
+    "createdAt": "2026-12-13T21:11:38.730Z",
+    "area": "ingestion",
+    "severity": "unrated",
+    "title": "Excluding full-text rows registered in code before assignment should reduce first-batch overlap failures and repeat checks.",
+    "status": "done",
+    "expectedSaving": "Fewer Modal runs per pool",
+    "evidenceRef": "ingestion ledger",
+    "resolvedBy": "commit 867134c04",
+    "measuredEffect": "No change: a median of 2 Modal runs per pool before and after, in the one comparable group (1 pool before, 3 after)."
+   },
+   {
+    "id": "improve-5",
+    "createdAt": "2026-12-13T21:16:34.228Z",
+    "area": "ingestion",
+    "severity": "unrated",
+    "title": "Checking final table locations against cached XML before a remote batch should reduce repeat verification runs.",
+    "status": "done",
+    "expectedSaving": "Fewer Modal runs per pool",
+    "evidenceRef": "ingestion ledger",
+    "resolvedBy": "commit a228fc71d",
+    "measuredEffect": "Not measurable yet: no comparable groups of pools before and after (23 pools before, 173 after)."
+   },
+   {
+    "id": "improve-6",
+    "createdAt": "2026-12-13T21:28:10.455Z",
+    "area": "ingestion",
+    "severity": "unrated",
+    "title": "Pointing workers to the relevant workflow sections and a single pool gate list should lower uncached input per verified result.",
+    "status": "done",
+    "expectedSaving": "Less uncached input per verified result",
+    "evidenceRef": "ingestion ledger",
+    "resolvedBy": "commit bb963612d",
+    "measuredEffect": "Not measurable yet: no comparable groups of pools before and after (27 pools before, 169 after)."
+   },
+   {
+    "id": "improve-7",
+    "createdAt": "2026-12-14T01:23:50.119Z",
+    "area": "ingestion",
+    "severity": "unrated",
+    "title": "Reuse the local inventory and check corpus editorial regressions on the wave to reduce repeated tool output and uncached input per verified result.",
+    "status": "done",
+    "expectedSaving": "Less uncached input per verified result",
+    "evidenceRef": "ingestion ledger",
+    "resolvedBy": "commit 7c3825865",
+    "measuredEffect": "Not measurable yet: no comparable groups of pools before and after (122 pools before, 74 after)."
+   }
+  ]
+ }
+}

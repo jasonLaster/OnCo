@@ -9,12 +9,14 @@ import json
 import os
 from pathlib import Path
 import random
+import re
 import secrets
 import tempfile
 import unittest
 
-from evidence import (Client, Refused, changeset, compare, cut, edition_rows, export, groups, line, materialise, order,
-                      pool_rows, promote, raw_rows, read_manifest, result_key, sha, stage, with_heads)
+from evidence import (COLLECTIONS, DUMP, Client, Refused, body_lines, changeset, compare, compare_dump, cut, dump_rows, edition_rows,
+                      export, focus, groups, line, materialise, materialise_graph, order, plan_shadow, pool_rows, promote,
+                      publish, raw_rows, read_manifest, render, result_key, review, sha, stage, with_heads)
 
 HERE = Path(__file__).resolve().parent
 POOL = HERE.parent.parent / "src/data/paper-results-fulltext-pool373-w52-2026-12.json"
@@ -28,11 +30,12 @@ class Fake:
 
     def __call__(self, op, **args):
         if op == "kinds":
-            return ["paper-result"]
+            return sorted({row.get("kind", "paper-result") for row in self.rows})
         if op == "page":
             start = int(args["paginationOpts"]["cursor"] or 0)
-            return dict(rows=[{k: v for k, v in row.items() if k != "body"} for row in self.rows[start:start + 2]],
-                        isDone=start + 2 >= len(self.rows), continueCursor=str(start + 2))
+            rows = [row for row in self.rows if row.get("kind", "paper-result") == args["kind"]]
+            return dict(rows=[{k: v for k, v in row.items() if k not in ("body", "kind")} for row in rows[start:start + 2]],
+                        isDone=start + 2 >= len(rows), continueCursor=str(start + 2))
         if op == "bodies":
             return [next(row["body"] for row in self.rows if row["rev"] == rev) for rev in args["revs"]]
         raise AssertionError(op)
@@ -41,6 +44,32 @@ class Fake:
 def row(group, ordinal, body, key=None, **extra):
     return dict(key=key or f"{group}/@{ordinal}", group=group, ordinal=ordinal, seq=1, body=body, bytes=len(body.encode()),
                 rev=sha(body.encode()), **extra)
+
+
+class Deployment:
+    """The reads a plan makes, answered from a dictionary of live heads: {key: (rev, group, ordinal)}."""
+
+    def __init__(self, heads):
+        self.heads, self.asked = heads, []
+
+    def __call__(self, op, **args):
+        if op == "heads":
+            self.asked.extend(args["keys"])
+            found = [self.heads.get(key) for key in args["keys"]]
+            return [head and dict(rev=head[0], seq=1, ordinal=head[2]) for head in found]
+        if op == "group":
+            held = [dict(key=key, rev=rev, ordinal=ordinal) for key, (rev, group, ordinal) in self.heads.items()
+                    if group == args["group"]]
+            return sorted(held, key=lambda head: head["ordinal"])
+        if op == "revs":
+            return [sha(text.encode()) for text in args["rows"]]
+        if op == "live":
+            keys = sorted(self.heads)
+            start = int(args["paginationOpts"]["cursor"] or 0)
+            rows = [dict(key=key, rev=self.heads[key][0], group=self.heads[key][1], ordinal=self.heads[key][2])
+                    for key in keys[start:start + 2]]
+            return dict(rows=rows, isDone=start + 2 >= len(keys), continueCursor=str(start + 2))
+        raise AssertionError(op)
 
 
 class Format(unittest.TestCase):
@@ -115,26 +144,169 @@ class Format(unittest.TestCase):
         self.assertEqual(pool[0]["key"], "37544479/37544479-countries-replied")
         self.assertTrue(raw_rows(POOL)[8]["key"].endswith(".json#37544479#8"))
 
-    def test_an_id_less_pool_row_appends_instead_of_taking_a_record_at_its_file_position(self):
-        # Paper 7 holds rows up to ordinal 5, one of them at 7/@0, and a record 7/g at ordinal 2.
-        heads = {"7/@0": dict(rev="r0", seq=1, ordinal=0), "7/g": dict(rev="rg", seq=1, ordinal=2)}
-        asked = []
-
-        def client(op, **args):
-            if op == "heads":
-                asked.extend(args["keys"])
-                return [heads.get(key) for key in args["keys"]]
-            if op == "tail":
-                return {"7": 5}.get(args["group"])
-            raise AssertionError(op)
+    def plan_pool(self, client, pool):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "pool.json"
-            path.write_text(json.dumps({"7": [{"a": 1}, {"id": "g", "a": 2}, {"a": 3}], "8": [{"a": 4}]}))
-            rows = with_heads(client, "paper-result", pool_rows(path))
-        found = [(r["key"], r["ordinal"], r["expectedHeadRev"]) for r in rows]
-        self.assertEqual(found, [("7/@6", 6, None), ("7/g", 2, "rg"), ("7/@7", 7, None), ("8/@0", 0, None)])
-        self.assertEqual(asked, ["7/g"])
+            path.write_text(json.dumps(pool))
+            return with_heads(client, "paper-result", pool_rows(path))
+
+    def test_an_id_less_pool_row_appends_instead_of_taking_a_record_at_its_file_position(self):
+        # Paper 7 holds rows up to ordinal 5, one of them at 7/@0, and a record 7/g at ordinal 2.
+        client = Deployment({"7/@0": ("r0", "7", 0), "7/g": ("rg", "7", 2), "7/@5": ("r5", "7", 5)})
+        rows = self.plan_pool(client, {"7": [{"a": 1}, {"id": "g", "a": 2}, {"a": 3}], "8": [{"a": 4}]})
+        found = [(r["key"], r["ordinal"], r["expectedHeadRev"], r.get("expectedTail", "-")) for r in rows]
+        # A row that appends names the last place it saw in its paper; a row that keeps its record's place does not.
+        self.assertEqual(found, [("7/@6", 6, None, 5), ("7/g", 2, "rg", "-"), ("7/@7", 7, None, 5), ("8/@0", 0, None, None)])
+        self.assertEqual(client.asked, ["7/g"])
         self.assertFalse(any("append" in r for r in rows))
+
+    def test_planning_a_landed_pool_again_names_the_records_the_paper_already_holds(self):
+        def rev(body):
+            return sha(json.dumps(body, separators=(",", ":")).encode())
+        # The paper holds the body {"a":1} twice and {"a":3} once, all without ids.
+        client = Deployment({"7/@0": (rev({"a": 1}), "7", 0), "7/@1": (rev({"a": 1}), "7", 1), "7/@2": (rev({"a": 3}), "7", 2)})
+        rows = self.plan_pool(client, {"7": [{"a": 1}, {"a": 1}, {"a": 1}, {"a": 3}, {"a": 9}]})
+        found = [(r["key"], r["ordinal"], r["expectedHeadRev"] is not None, r.get("expectedTail", "-")) for r in rows]
+        # Each body the paper holds is matched once, in order. The third {"a":1} and the new body are appended.
+        self.assertEqual(found, [("7/@0", 0, True, "-"), ("7/@1", 1, True, "-"), ("7/@3", 3, False, 2), ("7/@2", 2, True, "-"),
+                                 ("7/@4", 4, False, 2)])
+        self.assertEqual([r["expectedHeadRev"] for r in rows[:2]], [rev({"a": 1})] * 2)
+
+    def test_a_shadow_plan_stages_what_changed_and_retires_what_the_dump_no_longer_holds(self):
+        def put(key, group, ordinal, body):
+            return dict(kind="claim", key=key, op="put", group=group, ordinal=ordinal, rev=sha(body.encode()), json=body)
+        live = {"s/kept": (sha(b'{"a":1}'), "s", 0), "s/edited": (sha(b'{"a":2}'), "s", 1), "s/moved": (sha(b'{"a":3}'), "s", 2),
+                "s/gone": (sha(b'{"a":4}'), "s", 3), "t/other": (sha(b'{"a":5}'), "t", 0)}
+        dump = [put("s/kept", "s", 0, '{"a":1}'), put("s/edited", "s", 1, '{"a":22}'), put("s/moved", "s", 5, '{"a":3}'),
+                put("s/new", "s", 6, '{"a":6}'), put("t/other", "t", 0, '{"a":5}')]
+        rows, counts = plan_shadow(Deployment(live), ["claim"], dump)
+        self.assertEqual([(r["key"], r["op"], r["expectedHeadRev"]) for r in rows],
+                         [("s/edited", "put", live["s/edited"][0]), ("s/moved", "put", live["s/moved"][0]), ("s/new", "put", None),
+                          ("s/gone", "retire", live["s/gone"][0])])
+        self.assertEqual(counts, dict(claim=dict(dump=5, live=5, put=3, retire=1, unchanged=2)))
+        self.assertNotIn("json", rows[3])
+        # A dump of one group retires nothing outside it, and a dump is refused if it names a record twice.
+        partial, _ = plan_shadow(Deployment(live), ["claim"], dump[4:], groups={"t"})
+        self.assertEqual(partial, [])
+        with self.assertRaisesRegex(ValueError, "twice"):
+            plan_shadow(Deployment(live), ["claim"], dump + dump[:1])
+        with self.assertRaisesRegex(ValueError, "does not declare"):
+            plan_shadow(Deployment(live), ["cohort"], dump)
+
+    def test_a_dump_is_read_with_its_kinds_and_an_edition_is_compared_with_it(self):
+        rows = [dict(row("s", 1, '{"id":"b"}', "s/b", graphId="b"), kind="claim"), dict(row("s", 0, '{"n":1e-7}', "s/a"), kind="claim"),
+                dict(row("", 0, '{"collections":["claims"]}', "s"), kind="slice")]
+        with tempfile.TemporaryDirectory() as directory:
+            def write(lines):
+                with gzip.open(Path(directory) / "dump.tsv.gz", "wt", encoding="utf-8", newline="\n") as f:
+                    f.write(DUMP + "\tclaim,slice,cohort\n")
+                    f.writelines("\t".join(map(str, line)) + "\n" for line in lines)
+                return Path(directory) / "dump.tsv.gz"
+            lines = [[r["kind"], r["group"], r["ordinal"], r["key"], r.get("graphId", ""), r["rev"], r["body"]] for r in rows]
+            kinds, read = dump_rows(write(lines))
+            self.assertEqual(kinds, ["claim", "slice", "cohort"])
+            self.assertEqual(read[0], dict(kind="claim", key="s/b", op="put", group="s", ordinal=1, graphId="b",
+                                           rev=rows[0]["rev"], json='{"id":"b"}'))
+            self.assertNotIn("group", read[2])
+            export(Fake([dict(r, group=r["group"] or None) for r in rows]), 1, Path(directory) / "edition")
+            self.assertTrue(compare_dump(Path(directory) / "edition", write(lines))["match"])
+            lines[1][2] = 7
+            result = compare_dump(Path(directory) / "edition", write(lines))
+            self.assertEqual((result["match"], result["differing"], result["first"]), (False, 1, ["claim s/a"]))
+            result = compare_dump(Path(directory) / "edition", write(lines[1:]))
+            self.assertEqual((result["match"], result["extra"]), (False, 1))
+
+    def test_the_graph_is_materialised_slice_by_slice_in_registry_order(self):
+        def member(kind, group, ordinal, body):
+            return dict(row(group, ordinal, body, f"{group}/{ordinal}"), kind=kind)
+        rows = [dict(row(None, 1, '{"collections":["claims","defeaters"]}', "alpha"), kind="slice"),
+                dict(row(None, 0, '{"collections":["defeaters","claims"]}', "zeta"), kind="slice"),
+                member("claim", "alpha", 1, '{"id":"a2"}'), member("claim", "alpha", 0, '{"id":"a1","n":1e-7}'),
+                member("claim", "zeta", 0, '{"id":"z1"}'), member("defeater", "zeta", 0, '{"id":"d1"}'),
+                dict(row(None, 0, '{"trial":"t"}', "t/c"), kind="cohort-protocol")]
+        with tempfile.TemporaryDirectory() as directory:
+            export(Fake(rows), 1, Path(directory) / "e")
+            result = materialise_graph(Path(directory) / "e", Path(directory) / "graph.json")
+            text = (Path(directory) / "graph.json").read_text()
+            self.assertEqual(text, '{"cohortProtocols":[{"trial":"t"}],"slices":[["zeta",{"defeaters":[{"id":"d1"}],"claims":[{"id":"z1"}]}],'
+                                   '["alpha",{"claims":[{"id":"a1","n":1e-7},{"id":"a2"}],"defeaters":[]}]]}')
+            self.assertEqual((result["slices"], result["members"], result["cohortProtocols"]), (2, 4, 1))
+            export(Fake(rows + [member("claim", "unlisted", 0, '{"id":"u"}')]), 1, Path(directory) / "orphan")
+            with self.assertRaisesRegex(ValueError, "claim unlisted"):
+                materialise_graph(Path(directory) / "orphan", Path(directory) / "graph.json")
+
+    def test_staging_sends_no_revision_and_checks_the_one_a_plan_names(self):
+        sent = []
+
+        def client(op, **args):
+            sent.append((op, args))
+            if op == "stage":
+                return dict(ok=True, inserted=1, existing=0, bodies=1, reported=0, checkMs=0, cpuMs=0, revs=["server"])
+            return dict(state="sealed")
+        plan = changeset("cs-x", [dict(kind="claim", key="k", op="put", json="{}", expectedHeadRev=None, rev="server")], "0" * 40)
+        self.assertTrue(stage(client, plan)["ok"])
+        self.assertNotIn("rev", sent[1][1]["rows"][0])
+        plan["rows"][0]["rev"] = "other"
+        with self.assertRaisesRegex(ValueError, "the server"):
+            stage(client, plan)
+        # A plan that changes nothing opens no changeset.
+        sent.clear()
+        self.assertEqual(stage(client, changeset("cs-y", [], "0" * 40))["state"], "empty")
+        self.assertEqual(sent, [])
+
+    def test_a_changeset_reads_as_a_receipt_and_a_diff_for_each_record(self):
+        old, new = '{"hr":0.71,"n":1e-7,"population":"All randomised","tags":["a"]}', '{"hr":0.68,"n":1e-7,"population":"All randomised","tags":["a","b"]}'
+        bodies = {sha(text.encode()): text for text in (old, new, '{"id":"x"}')}
+        o, n, x = bodies
+        def staged(key, op, rev=None, before=None, landed=None, **place):
+            return dict(kind="paper-result", key=key, op=op, rev=rev, bytes=1, expectedHeadRev=before and before["rev"],
+                        landedSeq=landed, before=before, **place)
+        was = dict(op="put", rev=o, group="7", ordinal=0, changeset="cs-first", author="pool", seq=3)
+        rows = [staged("7/a", "put", n, was, 9, group="7", ordinal=0), staged("7/b", "put", x, None, 9, group="7", ordinal=1),
+                staged("7/c", "retire", None, dict(was, rev=x), 9), staged("7/d", "put", o, dict(was, ordinal=4), 9, group="7", ordinal=5),
+                staged("7/e", "put", o, was, None, group="7", ordinal=0)]
+        receipt = dict(key="cs-second", author="reviewer", schemaGitSha="f" * 40, state="promoted", rows=5, invalid=0,
+                       promotedSeq=9, written=4)
+        text = render(receipt, rows, bodies)
+        self.assertIn("state      promoted at sequence 9 (4 of 5 rows written)", text)
+        self.assertIn("rows       5: 1 added, 1 changed, 1 moved, 1 retired, 1 unchanged", text)
+        self.assertIn(f"change paper-result 7/a  [{o[:12]} -> {n[:12]}]  landed at sequence 9", text)
+        self.assertIn("  replaces the revision of cs-first by pool at sequence 3", text)
+        # Only what differs is marked, and a number is printed as the body holds it.
+        self.assertIn('  - "hr": 0.71,\n  + "hr": 0.68,\n    "n": 1e-7,', text)
+        self.assertIn('  +  "b"', text)
+        self.assertNotIn('- "population"', text)
+        self.assertIn(f"add paper-result 7/b  [nothing -> {x[:12]}]", text)
+        self.assertIn('  +{\n  + "id": "x"\n  +}', text)
+        self.assertIn(f"retire paper-result 7/c  [{x[:12]} -> nothing]", text)
+        self.assertIn("move paper-result 7/d", text)
+        self.assertIn("  @ ordinal: 4 -> 5", text)
+        self.assertNotIn("7/e", text)
+        self.assertEqual(body_lines('{"a":[1.50,{"b":null}],"c":{}}'), ["{", ' "a": [', "  1.50,", "  {", '   "b": null', "  }", " ],", ' "c": {}', "}"])
+        brief = render(dict(receipt, state="conflicted", conflictCount=1, conflicts=[
+            dict(kind="paper-result", key="7/z", expected=None, actual=None, expectedTail=4, actualTail=5)]), rows, bodies, stat=True)
+        self.assertIn("state      conflicted (1 conflicts, nothing landed)", brief)
+        self.assertIn("conflict   paper-result 7/z: expected nothing, found nothing; expected the group to end at 4, found 5", brief)
+        self.assertNotIn("7/a", brief)
+        self.assertIn("... and 3 more records", render(receipt, rows, bodies, limit=1))
+
+    def test_a_long_changed_line_is_cut_down_to_what_changed(self):
+        shared, end = "word " * 80, " and a long tail that both share" * 5
+        lines = ["@@ -1,3 +1,3 @@", " {", f'- "statement": "{shared}ratio 0.44{end}",', f'+ "statement": "{shared}ratio 0.47{end}",', " }"]
+        cut = focus(lines)
+        self.assertEqual((cut[0], cut[1], cut[4]), (lines[0], lines[1], lines[4]))
+        self.assertTrue(cut[2].startswith('- "statement": …') and cut[2].endswith("…") and "ratio 0.44 and a long tail" in cut[2])
+        self.assertTrue(cut[3].startswith('+ "statement": …') and "ratio 0.47 and a long tail" in cut[3])
+        self.assertLess(len(cut[2]), 160)
+        # Short lines, and a removal that is not paired with one addition, are left whole.
+        short = ["- a", "+ b"]
+        self.assertEqual(focus(short), short)
+        block = ["-" + "x" * 300, "-" + "y" * 300, "+" + "x" * 299 + "z"]
+        self.assertEqual(focus(block), block)
+
+    def test_the_driver_and_the_deployment_name_a_slices_collections_alike(self):
+        text = (HERE / "convex/lib/collections.js").read_text()
+        self.assertEqual(dict(re.findall(r'(\w+): "([\w-]+)"', text)), COLLECTIONS)
 
     def test_order_is_total_and_keeps_plain_paper_numbers_in_numeric_order(self):
         def keyed(group, ordinal):
@@ -164,6 +336,7 @@ class Live(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         saved = json.loads((HERE / ".convex/onco-evidence.json").read_bytes())
+        cls.site, cls.tokens = saved["site"], saved.get("tokens")
         cls.client = Client(saved["site"], saved["token"])
         cls.results = [r for group in json.loads(POOL.read_bytes()).values() for r in group]
 
@@ -335,9 +508,241 @@ class Live(unittest.TestCase):
         self.assertNotEqual(self.export(seq + 1), during)
         with self.assertRaisesRegex(Refused, "another hash"):
             self.client("record", seq=seq, manifestSha256="0" * 64, contentSha256="0" * 64, rows=1, bytes=1)
-        # Rolling back is publishing the earlier edition again.
-        self.client("publish", seq=seq, manifestSha256=during)
-        self.assertEqual(self.client("published")["manifestSha256"], during)
+
+    def test_publication_moves_forward_and_a_late_retry_cannot_take_it_back(self):
+        self.land("base", self.rows(range(3)))
+        older = cut(self.client, Path(self.directory.name) / "older", publish=True)
+        self.assertEqual(older["publication"]["published"], older["seq"])
+        self.land("revise", self.rows([0], self.heads([0]), "newer"))
+        newer = cut(self.client, Path(self.directory.name) / "newer", publish=True)
+        self.assertEqual(newer["publication"], dict(ok=True, moved=True, previous=older["seq"], published=newer["seq"]))
+        # The first `publish`, arriving again after the second: refused, and the pointer stays.
+        retry = self.client("publish", seq=older["seq"], manifestSha256=older["manifestSha256"])
+        self.assertEqual(retry, dict(ok=False, moved=False, reason="older", published=newer["seq"], requested=older["seq"]))
+        self.assertEqual(self.client("published")["seq"], newer["seq"])
+        # So is the same call made as a compare-and-set on the pointer its caller saw.
+        stale = self.client("publish", seq=older["seq"], manifestSha256=older["manifestSha256"], expected=None)
+        self.assertEqual((stale["ok"], stale["reason"], self.client("published")["seq"]), (False, "moved", newer["seq"]))
+        self.assertFalse(publish(self.client, older["seq"])["ok"])
+        # Publishing what is already published is a no-op, and a forward move from a stale view is refused too.
+        self.assertEqual(self.client("publish", seq=newer["seq"], manifestSha256=newer["manifestSha256"]),
+                         dict(ok=True, moved=False, previous=newer["seq"], published=newer["seq"]))
+        self.land("again", self.rows([1], self.heads([1]), "newest"))
+        newest = cut(self.client, Path(self.directory.name) / "newest")
+        raced = self.client("publish", seq=newest["seq"], manifestSha256=newest["manifestSha256"], expected=older["seq"])
+        self.assertEqual((raced["ok"], raced["reason"], self.client("published")["seq"]), (False, "moved", newer["seq"]))
+        # Rolling back is deliberate: it names the pointer it replaces, and says that it is a rollback.
+        self.assertEqual(self.client("publish", seq=older["seq"], manifestSha256=older["manifestSha256"], rollback=True)["reason"],
+                         "rollback-needs-expected")
+        back = publish(self.client, older["seq"], rollback=True)
+        self.assertEqual(back, dict(ok=True, moved=True, previous=newer["seq"], published=older["seq"]))
+        self.assertEqual(self.client("published")["manifestSha256"], older["manifestSha256"])
+
+    def pool(self, paper, results):
+        path = Path(self.directory.name) / f"pool-{secrets.token_hex(4)}.json"
+        path.write_text(json.dumps({paper: results}))
+        return with_heads(self.client, "paper-result", pool_rows(path))
+
+    def held(self, paper):
+        return self.client("group", kind="paper-result", group=paper)
+
+    def test_two_changesets_appending_to_one_paper_cannot_take_the_same_position(self):
+        paper = "t" + self.nonce
+        result = lambda i: dict(self.results[i], id=f"{paper}-r{i}")
+        self.land("base", self.pool(paper, [result(0), result(1)]))
+        # Two pools planned from the same tail, each adding one row with an id of its own.
+        plans = []
+        for name, i in (("a", 2), ("b", 3)):
+            rows = self.pool(paper, [result(i)])
+            self.assertEqual([(r["ordinal"], r["expectedTail"], r["expectedHeadRev"]) for r in rows], [(2, 1, None)])
+            plans.append(self.plan(name, rows))
+            self.assertTrue(stage(self.client, plans[-1])["ok"])
+        self.assertTrue(promote(self.client, plans[0]["key"])["ok"])
+        lost = promote(self.client, plans[1]["key"])
+        self.assertFalse(lost["ok"])
+        self.assertEqual(lost["conflicts"], [dict(kind="paper-result", key=f"{paper}/{paper}-r3", expected=None, actual=None,
+                                                  expectedTail=1, actualTail=2)])
+        self.assertEqual([(h["key"], h["ordinal"]) for h in self.held(paper)],
+                         [(f"{paper}/{paper}-r{i}", i) for i in range(3)])
+        self.assertIn("expected the group to end at 1, found 2", render(*review(self.client, plans[1]["key"]), stat=True))
+        # Planned again, the loser takes the next place.
+        rows = self.pool(paper, [result(3)])
+        self.assertEqual([(r["ordinal"], r["expectedTail"]) for r in rows], [(3, 2)])
+        self.assertTrue(self.land("b-again", rows)[1]["ok"])
+        self.assertEqual([h["ordinal"] for h in self.held(paper)], [0, 1, 2, 3])
+        # Staging refuses a row that names a tail it does not come after.
+        bad = stage(self.client, self.plan("bad", [dict(self.pool(paper, [result(4)])[0], ordinal=2)]))
+        self.assertEqual((bad["ok"], bad["refused"][0]["issues"][0][:12]), (False, "expectedTail"))
+
+    def test_eight_racing_appends_to_one_paper_leave_one_row_at_each_position(self):
+        paper = "t" + self.nonce
+        result = lambda i: dict(self.results[i % 9], id=f"{paper}-r{i}")
+        self.land("base", self.pool(paper, [result(0)]))
+        plans = [self.plan(f"racer{i}", self.pool(paper, [result(i), result(i + 10)])) for i in range(1, 9)]
+        for plan in plans:
+            self.assertEqual([(r["ordinal"], r["expectedTail"]) for r in plan["rows"]], [(1, 0), (2, 0)])
+            self.assertTrue(stage(self.client, plan)["ok"])
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(lambda plan: promote(self.client, plan["key"]), plans))
+        self.assertEqual(sum(1 for r in results if r["ok"]), 1)
+        for lost in (r for r in results if not r["ok"]):
+            self.assertEqual({(c["expectedTail"], c["actualTail"]) for c in lost["conflicts"]}, {(0, 2)})
+        self.assertEqual([h["ordinal"] for h in self.held(paper)], [0, 1, 2])
+
+    def test_planning_a_landed_pool_without_ids_again_under_a_new_key_adds_nothing(self):
+        paper = "t" + self.nonce
+        bare = [{k: v for k, v in self.results[i].items() if k != "id"} for i in (0, 1, 0, 2)]
+        first = self.pool(paper, bare[:3])
+        self.assertEqual([r["key"] for r in first], [f"{paper}/@{i}" for i in range(3)])
+        self.assertEqual(self.land("first", first)[1]["written"], 3)
+        seq, held = self.client("tip")["seq"], self.held(paper)
+        # The same file planned again: every row names the record that already holds its body, the two equal ones too.
+        again = self.pool(paper, bare[:3])
+        self.assertEqual([(r["key"], r["ordinal"], r["expectedHeadRev"], "expectedTail" in r) for r in again],
+                         [(h["key"], h["ordinal"], h["rev"], False) for h in held])
+        _, landed = self.land("again", again)
+        self.assertEqual((landed["ok"], landed["written"], self.client("tip")["seq"]), (True, 0, seq))
+        self.assertEqual(self.held(paper), held)
+        # A file that holds one row more appends that row and nothing else.
+        more = self.pool(paper, bare)
+        self.assertEqual([(r["key"], r.get("expectedTail", "-")) for r in more[3:]], [(f"{paper}/@3", 2)])
+        self.assertEqual(self.land("more", more)[1]["written"], 1)
+        self.assertEqual([h["ordinal"] for h in self.held(paper)], [0, 1, 2, 3])
+
+    def dump(self, indexes, edit=None):
+        """Rows as a dump holds them: each with the revision the dump says its body has."""
+        rows = [{k: v for k, v in row.items() if k != "expectedHeadRev"} for row in self.rows(indexes, edit=edit)]
+        for row, rev in zip(rows, self.client("revs", rows=[row["json"] for row in rows])):
+            row["rev"] = rev
+        return rows
+
+    def test_a_record_the_dump_no_longer_holds_is_retired_and_leaves_the_next_edition(self):
+        group = {"t" + self.nonce}
+        first, counts = plan_shadow(self.client, ["paper-result"], self.dump(range(4)), group)
+        self.assertEqual((len(first), counts["paper-result"]["put"], counts["paper-result"]["retire"]), (4, 4, 0))
+        self.land("first", first)
+        before = self.client("tip")["seq"]
+        # The same dump again changes nothing, so there is nothing to stage.
+        self.assertEqual(plan_shadow(self.client, ["paper-result"], self.dump(range(4)), group)[0], [])
+        # The next dump has lost record 2 and changed record 3.
+        dump = self.dump([0, 1]) + self.dump([3], edit="second dump")
+        rows, counts = plan_shadow(self.client, ["paper-result"], dump, group)
+        self.assertEqual([(r["key"], r["op"]) for r in rows], [(self.key(3), "put"), (self.key(2), "retire")])
+        self.assertEqual(rows[1]["expectedHeadRev"], self.heads([2])[2])
+        _, landed = self.land("second", rows)
+        self.assertEqual((landed["ok"], landed["written"], landed["seq"]), (True, 2, before + 1))
+        self.assertEqual(self.heads([2]), {2: None})
+
+        def keys(seq):
+            directory = Path(self.directory.name) / secrets.token_hex(4)
+            export(self.client, seq, directory)
+            return {r["key"] for r, _ in edition_rows(directory, "paper-result")} & {self.key(i) for i in range(4)}
+        self.assertEqual(keys(before + 1), {self.key(0), self.key(1), self.key(3)})
+        # The edition cut before the retirement still holds the record, and its history says who retired it.
+        self.assertEqual(keys(before), {self.key(i) for i in range(4)})
+        history = self.client("history", kind="paper-result", key=self.key(2))
+        self.assertEqual([(r["op"], r["changeset"]) for r in history], [("put", self.plan("first", [])["key"]), ("retire", self.plan("second", [])["key"])])
+        # A dump that holds the record again brings it back under the same key.
+        back, _ = plan_shadow(self.client, ["paper-result"], self.dump(range(3)) + self.dump([3], edit="second dump"), group)
+        self.assertEqual([(r["key"], r["op"], r["expectedHeadRev"]) for r in back], [(self.key(2), "put", None)])
+        self.assertTrue(self.land("third", back)[1]["ok"])
+        self.assertEqual(keys(before + 2), {self.key(i) for i in range(4)})
+
+    def test_a_changeset_is_reviewed_as_a_diff_beside_its_receipt(self):
+        self.land("base", self.rows(range(3)))
+        base = self.heads(range(3))
+        rows = self.rows([0], base, "reviewed") + self.rows([1], base) + self.rows([3]) + [
+            dict(kind="paper-result", key=self.key(2), op="retire", expectedHeadRev=base[2])]
+        plan = self.plan("review", rows)
+        self.assertTrue(stage(self.client, plan)["ok"])
+        staged = render(*review(self.client, plan["key"]))
+        population = json.dumps(self.results[0]["population"], ensure_ascii=False)
+        self.assertIn("state      sealed", staged)
+        self.assertIn("rows       4: 1 added, 1 changed, 1 retired, 1 unchanged", staged)
+        self.assertIn(f"change paper-result {self.key(0)}  [{base[0][:12]} -> ", staged)
+        self.assertIn(f'  - "population": {population}', staged)
+        self.assertIn(f'  + "population": {population[:-1]} [test revision reviewed]"', staged)
+        self.assertIn(f"  replaces the revision of {self.plan('base', [])['key']} by test at sequence", staged)
+        self.assertIn(f"add paper-result {self.key(3)}  [nothing -> ", staged)
+        self.assertIn(f"retire paper-result {self.key(2)}  [{base[2][:12]} -> nothing]  staged", staged)
+        self.assertNotIn(self.key(1), staged)
+        landed = promote(self.client, plan["key"])
+        after = render(*review(self.client, plan["key"]))
+        self.assertIn(f"state      promoted at sequence {landed['seq']} (3 of 4 rows written)", after)
+        self.assertEqual(after.count(f"landed at sequence {landed['seq']}"), 3)
+        # A later changeset on the same record does not move the diff of this one.
+        self.land("later", self.rows([0], self.heads([0]), "later still"))
+        self.assertEqual(render(*review(self.client, plan["key"])), after)
+        self.assertEqual(after.split("\n", 4)[4], staged.replace("  staged", f"  landed at sequence {landed['seq']}").split("\n", 4)[4])
+
+    def test_the_argument_graph_kinds_are_checked_by_their_own_schemas(self):
+        slice_ = "t" + self.nonce
+        defeater = dict(id="d-" + self.nonce, target=dict(claim="some-claim"), kind="undercutting", statement="The trial was open label.",
+                        basis=dict(claim="another-claim"), status="residual")
+
+        def member(kind, name, body, ordinal=0, **place):
+            return dict(kind=kind, key=f"{slice_}/{name}", op="put", ordinal=ordinal, json=json.dumps(body), expectedHeadRev=None, **place)
+        good = [member("defeater", "d", defeater, group=slice_), member("consumer", "c", dict(tool="a-tool", card="a-card", claims=["some-claim"]), group=slice_),
+                member("slice", "s", dict(collections=["claims", "defeaters", "consumers"]))]
+        self.assertEqual(self.land("graph", good)[1]["written"], 3)
+        for bad, issue in ((member("defeater", "x", dict(defeater, status="resolved"), group=slice_), "A resolved defeater says what resolved it"),
+                           (member("consumer", "x", dict(tool="a-tool", card="a-card", claims=[]), group=slice_), "claims"),
+                           (member("claim", "x", dict(id="x", statement="No situation."), group=slice_), "kind"),
+                           (member("slice", "x", dict(collections=["claims", "claims"])), "named once"),
+                           (member("cohort-protocol", "x", dict(trial="t", cohorts=["c"], envelope=dict(ageMin=80, ageMax=70, sources=[]))), "envelope")):
+            result = stage(self.client, self.plan("bad-" + secrets.token_hex(3), [bad]))
+            self.assertFalse(result["ok"], bad)
+            self.assertIn(issue, " ".join(result["refused"][0]["issues"]))
+        with self.assertRaisesRegex(Refused, "Unknown kind"):
+            stage(self.client, self.plan("unknown", [member("theorem", "x", {})]))
+
+    def test_a_token_opens_only_the_operations_of_its_scope(self):
+        if not self.tokens:
+            self.skipTest("the deployment has no scoped tokens: evidence.py tokens, then set ONCO_EVIDENCE_TOKENS")
+        author, promoter, exporter = (Client(self.site, self.tokens[scope]) for scope in ("stage", "promote", "export"))
+        for client in (author, promoter, exporter):
+            self.addCleanup(client.close)
+        page = dict(kind="paper-result", seq=0, paginationOpts=dict(numItems=1, cursor=None))
+        plan = self.plan("scoped", self.rows([0]))
+
+        def refused(client, scope, op, **args):
+            with self.assertRaisesRegex(Refused, f'{op}: HTTP 403 .*"needs":\\[[^\\]]*"{scope}"'):
+                client(op, **args)
+        # An author plans, stages and seals, and can neither promote nor read the corpus.
+        self.assertTrue(stage(author, plan)["ok"])
+        self.assertEqual(author("heads", kind="paper-result", keys=[self.key(0)]), [None])
+        refused(author, "promote", "promote", changeset=plan["key"])
+        refused(author, "export", "page", **page)
+        refused(author, "export", "kinds")
+        refused(author, "export", "bodies", revs=[])
+        refused(author, "export", "record", seq=0, manifestSha256="0" * 64, contentSha256="0" * 64, rows=0, bytes=0)
+        self.assertEqual(self.client("changeset", key=plan["key"])["state"], "sealed")
+        # An exporter reads everything and can change no record.
+        self.assertEqual(exporter("page", **page)["rows"], [])
+        self.assertEqual(exporter("changeset", key=plan["key"])["rows"], 1)
+        refused(exporter, "stage", "open", key=plan["key"] + "-x", author="test", schemaGitSha="0" * 40)
+        refused(exporter, "stage", "stage", changeset=plan["key"], rows=[])
+        refused(exporter, "stage", "seal", changeset=plan["key"], rows=1)
+        refused(exporter, "promote", "promote", changeset=plan["key"])
+        self.assertEqual(self.heads([0]), {0: None})
+        # A promoter promotes what an author sealed, and can neither stage nor export nor roll publication back.
+        refused(promoter, "stage", "stage", changeset=plan["key"], rows=[])
+        refused(promoter, "export", "page", **page)
+        self.assertTrue(promote(promoter, plan["key"])["ok"])
+        edition = cut(exporter, Path(self.directory.name) / "scoped")
+        moved = promoter("publish", seq=edition["seq"], manifestSha256=edition["manifestSha256"])
+        self.assertTrue(moved["ok"])
+        for client in (author, promoter, exporter):
+            refused(client, "admin", "publish", seq=edition["seq"], manifestSha256=edition["manifestSha256"], rollback=True,
+                    expected=edition["seq"])
+            refused(client, "admin", "validate", rows=[])
+        refused(author, "promote", "publish", seq=edition["seq"], manifestSha256=edition["manifestSha256"])
+        # A token the deployment does not know opens nothing, whatever it asks for, and neither does no token.
+        for token in ("0" * 64, self.tokens["stage"][:-1] + "0"):
+            with self.assertRaisesRegex(Refused, "HTTP 401"):
+                Client(self.site, token)("tip")
+        with self.assertRaisesRegex(Refused, "HTTP 400"):
+            self.client("everything")
 
 
 if __name__ == "__main__":

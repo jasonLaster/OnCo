@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { structureIssues } from "@/test-utils/html-structure";
+import { poolHistory, rankedGaps, scoreboard } from "../../scripts/ops-snapshot";
+import type { LedgerEvent } from "../../scripts/reasoning/ingestion-ledger";
+import policy from "../../packages/convex-mirror/convex/opsPrivacy.json";
 import { OpsDashboardView } from "@/components/OpsDashboard";
 import { headline, isDashboard, loadOps, sortFeedback, tokensByModel, type FeedbackItem, type Loaded, type OpsDashboard } from "./ops-dashboard";
 
@@ -95,7 +99,7 @@ describe("the snapshot in public/ops-dashboard.json", () => {
   it("has the shape the page reads and is a real ops.py snapshot", () => {
     expect(isDashboard(SNAPSHOT)).toBe(true);
     expect(SNAPSHOT.budget.modalDailyUsd).toBe(10);
-    expect(SNAPSHOT.fixture).toBeUndefined();
+    expect(SNAPSHOT.fixture).toBe(false);
     expect(SNAPSHOT.modal.days.length).toBeGreaterThan(0);
     expect(SNAPSHOT.feedback.items.length).toBeGreaterThan(0);
   });
@@ -134,6 +138,115 @@ describe("the snapshot in public/ops-dashboard.json", () => {
   });
 });
 
+describe("continual improvement", () => {
+  it("exports only public strings and allowlisted models", () => {
+    const privateText = new RegExp(policy.private.join("|"), "i");
+    const check = (value: unknown) => {
+      if (typeof value === "string") expect(value).not.toMatch(privateText);
+      else if (value && typeof value === "object") Object.values(value).forEach(check);
+    };
+    check([SNAPSHOT.effortBreakdown, SNAPSHOT.sinkTrends, SNAPSHOT.evalScoreboard]);
+    for (const row of SNAPSHOT.effortBreakdown!) expect(policy.model).toContain(row.model);
+  });
+
+  it("preserves denominators, pass rates, coverage and missing prices in the real snapshot", () => {
+    const settings = SNAPSHOT.effortBreakdown!;
+    expect(settings.length).toBeGreaterThan(0);
+    for (const r of settings) {
+      expect(r.pools).toBeGreaterThan(0);
+      expect(r.verifiedPools).toBeLessThanOrEqual(r.pools);
+      expect(r.assessed).toBeLessThanOrEqual(r.pools);
+      expect(r.passed).toBeLessThanOrEqual(r.assessed);
+      expect(r.firstBatchPct).toEqual(r.assessed ? Number((100 * r.passed / r.assessed).toFixed(1)) : null);
+      if (r.verifiedPools === r.pools) expect(r.verifiedPerPool).toBeCloseTo(r.verifiedResults! / r.pools, 2);
+      else expect(r.verifiedPerPool).toBeNull();
+      for (const value of [r.outputPerVerified, r.cachedPerVerified, r.uncachedPerVerified]) {
+        if (!r.verifiedResults || r.verifiedPools < r.pools) expect(value).toBeNull();
+        if (value !== null) expect(value).toBeGreaterThanOrEqual(0);
+      }
+    }
+    const waves = SNAPSHOT.sinkTrends!;
+    expect(waves.length).toBeGreaterThan(0);
+    expect(new Set(waves.map(r => r.wave)).size).toBe(waves.length);
+    for (const r of waves) {
+      expect(r.sinkPools).toBeLessThanOrEqual(r.pools);
+      if (!r.sinkPools) expect(r.shares).toBeNull();
+      if (r.shares) {
+        const shares = Object.values(r.shares);
+        expect(shares.every(n => n >= 0 && n <= 100)).toBe(true);
+        expect(shares.reduce((a, b) => a + b, 0)).toBeCloseTo(100);
+      }
+    }
+    for (const r of [...settings, ...waves]) {
+      expect(r.pricedPools).toBeLessThanOrEqual(r.pools);
+      if (r.pricedPools < r.pools || !r.verifiedResults) expect(r.modalUsdPerVerified).toBeNull();
+      if (r.modalUsdPerVerified !== null) expect(r.modalUsdPerVerified).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it("uses the ledger even without local traces and never infers a profile or private setting", () => {
+    expect(poolHistory([], [])).toEqual({ effortBreakdown: [], sinkTrends: [] });
+    const events: LedgerEvent[] = [
+      { event: "assign", at: "", pool: "1", wave: "w1", pmids: ["1"] },
+      { event: "run", at: "", pool: "1", branch: "private", commit: "abc", base: "", pmids: ["1"],
+        resultsAdded: 4, resultsChanged: 0, filesChanged: 1, modalRuns: 1, modalSeconds: 1,
+        verification: { byPmid: { "1": 4 }, checked: 4 },
+        usage: { input: 120, cached: 80, output: 16, peakContext: 120, toolCalls: 1, commands: 1, failedCommands: 0, minutes: 1, sessions: 1 },
+        trajectory: { complete: true, settings: ["private/--flag"], afterGate: null,
+          total: { requests: 1, uncached: 40, read: 80, output: 16, reasoning: null } } },
+    ];
+    const history = poolHistory(events, []);
+    expect(history.effortBreakdown[0]).toMatchObject({ model: "unknown", reasoningEffort: "unknown",
+      uncachedPerVerified: 10, cachedPerVerified: 20, outputPerVerified: 4, firstBatchPct: null, modalUsdPerVerified: null });
+    expect(history.sinkTrends[0]).toMatchObject({ shares: null, sinkPools: 0 });
+    expect(JSON.stringify(history)).not.toMatch(/private|--flag/);
+    expect(poolHistory(events, [{ branch: "private", est_usd: 0.04 }]).effortBreakdown[0].modalUsdPerVerified).toBe(0.01);
+    const rendered = text(html({ source: "live", data: { ...FIXTURE, ...history } }));
+    expect(rendered).toContain("unavailable");
+    expect(rendered).not.toMatch(/NaN|undefined|Infinity/);
+  });
+
+  it("counts ranked rows only, distinguishes pinned floors from scores and never passes missing evals", () => {
+    const board = SNAPSHOT.evalScoreboard!;
+    expect(board.gapCount).toBeGreaterThan(0);
+    expect(board.gapCount).toBe(rankedGaps(readFileSync("docs/evals/EVAL-COVERAGE-MAP.md", "utf8")));
+    expect(rankedGaps("## Unrelated table\n| 1 | row |")).toBeNull();
+    const gold = JSON.parse(readFileSync("scripts/reasoning/gold-extraction-cases.json", "utf8"));
+    const ask = JSON.parse(readFileSync("scripts/reasoning/observational-ask-probes.json", "utf8"));
+    expect(board.suites.find(s => s.suite === "Extraction gold")?.floor).toContain(String(gold.floors.composite));
+    expect(board.suites.find(s => s.suite === "Observational Ask")?.floor).toBe(`${ask.floors.passed} of ${ask.probes.length} questions`);
+    expect(board.suites.filter(s => s.status === "ratcheted").length).toBeGreaterThan(0);
+    for (const s of board.suites) {
+      if (s.status === "ratcheted") expect(s.measured).toBeNull();
+      if (s.status === "passing") expect(s.measured).toBeTruthy();
+    }
+    const missing = scoreboard([], null, null);
+    expect(missing.suites.some(s => s.status === "passing")).toBe(false);
+    expect(missing.suites.filter(s => s.status === "unavailable")).toHaveLength(3);
+    const failing = scoreboard([], null, { floors: { passed: 1 }, summary: {
+      probes: 1, passed: 0, retrieved: 1, figuresStated: 0, caveatsRequired: 0, caveatsStated: 0,
+      figuresInRecord: 1, figuresInRows: 1, gaps: { "composition-gap": 1 },
+    } });
+    expect(failing.suites.find(s => s.suite === "Observational Ask")?.status).toBe("baseline gap");
+  });
+
+  it("renders each bar with an accessible description and matching table cells", () => {
+    const markup = html({ source: "snapshot", data: SNAPSHOT });
+    expect(structureIssues(markup)).toEqual([]);
+    expect(markup).toContain('aria-labelledby="ops-evals"');
+    expect(markup).toContain('aria-labelledby="ops-effort"');
+    for (const row of SNAPSHOT.sinkTrends!) {
+      if (!row.shares) continue;
+      expect(markup).toContain(`role="img" aria-label="${row.wave} context residency. Read file ${row.shares.readFile}%`);
+      for (const value of Object.values(row.shares)) expect(markup).toContain(`>${value}%</td>`);
+    }
+    const empty = text(html({ source: "live", data: FIXTURE }));
+    expect(empty).toContain("No pool measurements are available");
+    expect(empty).toContain("No wave measurements are available");
+    expect(empty).toContain("No eval results are available");
+  });
+});
+
 describe("loading", () => {
   it("reads the snapshot and says the live source is not connected when no Convex URL is set", async () => {
     const { f, calls } = fakeFetch("throw", json(SNAPSHOT));
@@ -152,6 +265,28 @@ describe("loading", () => {
     expect(calls[0].url).toBe("https://example.convex.cloud/api/query");
     expect(calls[0].init?.method).toBe("POST");
     expect(JSON.parse(String(calls[0].init?.body))).toEqual({ path: "ops:dashboard", args: { days: 14 }, format: "json" });
+  });
+
+  it("fills missing sections without overwriting live feedback, time or an empty live table", async () => {
+    const live = { ...FIXTURE, fixture: false, effortBreakdown: [] };
+    const { f, calls } = fakeFetch(json({ status: "success", value: live }), json(SNAPSHOT));
+    const state = await loadOps("https://example.convex.cloud", f);
+    expect(calls).toHaveLength(2);
+    expect(state.source).toBe("live");
+    expect(state.data).toEqual({ ...live, sinkTrends: SNAPSHOT.sinkTrends, evalScoreboard: SNAPSHOT.evalScoreboard });
+    expect(state.supplement).toEqual({ generatedAt: SNAPSHOT.generatedAt, sections: ["sinkTrends", "evalScoreboard"] });
+    expect(text(html(state))).toContain("supplies worker context, eval coverage");
+  });
+
+  it("keeps live figures if a supplement fails or is illustrative and skips it when live is complete", async () => {
+    const live = { ...FIXTURE, fixture: false };
+    for (const snapshot of ["throw" as const, json({ ...SNAPSHOT, fixture: true })]) {
+      const { f } = fakeFetch(json({ status: "success", value: live }), snapshot);
+      expect(await loadOps("https://example.convex.cloud", f)).toEqual({ source: "live", data: live });
+    }
+    const { f, calls } = fakeFetch(json({ status: "success", value: SNAPSHOT }), "throw");
+    expect((await loadOps("https://example.convex.cloud", f)).data).toEqual(SNAPSHOT);
+    expect(calls).toHaveLength(1);
   });
 
   it("falls back to the snapshot when the query errors, the network fails or the value is the wrong shape", async () => {

@@ -14,8 +14,9 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.request
 
-from mirror import Client, LEDGER, batches, encode, sha
+from mirror import Client, LEDGER, NoRedirect, batches, encode, sha
 
 HERE = Path(__file__).resolve().parent
 STATE = HERE / ".convex"
@@ -236,6 +237,43 @@ def feedback_list(client, status):
         cursor = result["continueCursor"]
 
 
+def local_dashboard(op):
+    """Read the public query without mirror credentials in an isolated worktree."""
+    if op != "opsDashboard":
+        raise ValueError("Only the dashboard query is public")
+    request = urllib.request.Request("http://127.0.0.1:3210/api/query",
+        data=encode(dict(path="ops:dashboard", args={}, format="json")),
+        headers={"Content-Type": "application/json"})
+    opener = urllib.request.build_opener(NoRedirect, urllib.request.ProxyHandler({}))
+    with opener.open(request, timeout=10) as response:
+        body = json.load(response)
+    if body.get("status") != "success":
+        raise ValueError("Dashboard query failed")
+    return body["value"]
+
+
+def learning():
+    root = HERE.parents[1]
+    if not (root / "node_modules/tsx").exists():
+        print("No tsx installation. Wave and eval data unavailable.", file=sys.stderr)
+        return {}
+    result = subprocess.run(["node", "--import", "tsx", "scripts/ops-snapshot.ts"],
+                            cwd=root, stdout=subprocess.PIPE, check=True)
+    return json.loads(result.stdout)
+
+
+def check_public(value):
+    if isinstance(value, dict):
+        for key, field in value.items():
+            check_public(key)
+            check_public(field)
+    elif isinstance(value, list):
+        for field in value:
+            check_public(field)
+    elif isinstance(value, str) and clean(value) != value:
+        raise ValueError("Unexpected private telemetry")
+
+
 def snapshot(client, out):
     result = client("opsDashboard")
     if set(result) != {"generatedAt", "budget", "modal", "tokens", "yield", "feedback"}:
@@ -247,6 +285,11 @@ def snapshot(client, out):
         if set(item) != allowed or any(item[k] and clean(item[k]) != item[k] for k in
                                       ("title", "expectedSaving", "evidenceRef", "measuredEffect")):
             raise ValueError("Unexpected public feedback")
+    extra = learning()
+    if extra and set(extra) != {"effortBreakdown", "sinkTrends", "evalScoreboard"}:
+        raise ValueError("Unexpected telemetry")
+    check_public(extra)
+    result.update(extra, fixture=False)
     atomic_json(out, result)
     out.chmod(0o644)
     return dict(generatedAt=result["generatedAt"])
@@ -272,7 +315,9 @@ def main():
     update.add_argument("--owner")
     update.add_argument("--resolved-by")
     update.add_argument("--effect")
-    commands.add_parser("snapshot").add_argument("--out", type=Path, required=True)
+    export = commands.add_parser("snapshot")
+    export.add_argument("--out", type=Path, required=True)
+    export.add_argument("--local", action="store_true", help="Read the public query on loopback port 3210")
     commands.add_parser("drain")
     sources = {"sync-modal": modal_rows, "sync-tokens": token_rows, "sync-billing": billing_rows}
     for name in [*sources, "sync"]:
@@ -280,7 +325,7 @@ def main():
             default=datetime.now(timezone.utc).date() - timedelta(days=13))
     args = vars(parser.parse_args())
     command, action = args.pop("command"), args.pop("action", None)
-    client = connect()
+    client = local_dashboard if args.pop("local", False) else connect()
     if command == "snapshot" or action == "list":
         if not client:
             parser.error("Configure the mirror before reading")

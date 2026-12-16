@@ -1,4 +1,5 @@
 """Network-free ops tests. The committed dashboard is the real query's contract fixture."""
+from copy import deepcopy
 from datetime import date
 import json
 from pathlib import Path
@@ -8,6 +9,9 @@ import unittest
 from unittest.mock import patch
 
 import ops
+
+SNAPSHOT = json.loads((ops.HERE.parents[1] / "public/ops-dashboard.json").read_bytes())
+EXTRA = {k: SNAPSHOT[k] for k in ("effortBreakdown", "sinkTrends", "evalScoreboard")}
 
 
 class Fake:
@@ -33,7 +37,7 @@ class Fake:
                 self.records[key] = row
             return changed
         if op == "opsDashboard":
-            return json.loads((ops.HERE.parents[1] / "public/ops-dashboard.json").read_bytes())
+            return {k: deepcopy(v) for k, v in SNAPSHOT.items() if k not in EXTRA and k != "fixture"}
         if op == "submit":
             self.records.setdefault(args["id"], args)
         elif op == "setStatus":
@@ -150,11 +154,14 @@ class Tests(unittest.TestCase):
         self.assertNotIn("private", str([pool, fix]))
         self.assertEqual(ops.token_rows(date(2026, 12, 13), ledger)["usage"], [])
 
-    def test_snapshot_exact_public_contract_and_offline_preservation(self):
+    @patch("ops.learning", return_value=EXTRA)
+    def test_snapshot_exact_public_contract_and_offline_preservation(self, learning):
         path = self.root / "snapshot"
         ops.snapshot(self.client, path)
         result = json.loads(path.read_bytes())
-        self.assertEqual(set(result), {"generatedAt", "budget", "modal", "tokens", "yield", "feedback"})
+        self.assertEqual(set(result), {"generatedAt", "budget", "modal", "tokens", "yield", "feedback", "fixture", *EXTRA})
+        self.assertIs(result["fixture"], False)
+        self.assertEqual(result, SNAPSHOT)
         self.assertEqual(set(result["budget"]), {"modalDailyUsd"})
         self.assertEqual(set(result["yield"]), {"costPerVerifiedResultUsd", "tokensPerVerifiedResult"})
         self.assertEqual(set(result["feedback"]), {"open", "byStatus", "items"})
@@ -175,6 +182,14 @@ class Tests(unittest.TestCase):
             for key in ["title", "expectedSaving", "evidenceRef", "measuredEffect"]:
                 if item[key]:
                     self.assertEqual(ops.clean(item[key]), item[key])
+        for value in ["/tmp/test", "a@b.org", "tool --flag", "npm run validate", "sk-testsecret"]:
+            learning.return_value = dict(EXTRA, effortBreakdown=[{"model": value}])
+            with self.assertRaisesRegex(ValueError, "private telemetry"):
+                ops.snapshot(self.client, path)
+        learning.return_value = dict(EXTRA, feedback={})
+        with self.assertRaisesRegex(ValueError, "Unexpected telemetry"):
+            ops.snapshot(self.client, path)
+        learning.return_value = EXTRA
         unsafe = self.client("opsDashboard")
         unsafe["feedback"]["items"] = [{"observation": "private"}]
         with self.assertRaises(ValueError):
@@ -183,6 +198,24 @@ class Tests(unittest.TestCase):
         with self.assertRaises(OSError):
             ops.snapshot(self.client, path)
         self.assertEqual(json.loads(path.read_bytes()), result)
+
+    def test_snapshot_without_node_still_keeps_the_live_data(self):
+        path = self.root / "snapshot"
+        with patch("ops.learning", return_value={}):
+            ops.snapshot(self.client, path)
+        self.assertEqual(json.loads(path.read_bytes()), dict(self.client("opsDashboard"), fixture=False))
+
+    def test_local_snapshot_only_queries_the_public_dashboard(self):
+        with patch("ops.urllib.request.build_opener") as make:
+            with self.assertRaises(ValueError):
+                ops.local_dashboard("ingest")
+            response = make.return_value.open.return_value.__enter__.return_value
+            response.read.return_value = json.dumps(dict(status="success", value=self.client("opsDashboard")))
+            self.assertEqual(ops.local_dashboard("opsDashboard"), self.client("opsDashboard"))
+            request = make.return_value.open.call_args.args[0]
+            self.assertEqual(request.full_url, "http://127.0.0.1:3210/api/query")
+            self.assertEqual(json.loads(request.data), dict(path="ops:dashboard", args={}, format="json"))
+            self.assertFalse(request.has_header("Authorization"))
 
 
 if __name__ == "__main__":

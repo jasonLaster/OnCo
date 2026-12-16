@@ -16,7 +16,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "What building OnCo costs",
-  description: "Compute and model spend behind OnCo, against its daily budget, with the improvements filed to bring it down.",
+  description: "Track Modal spend, worker efficiency, evaluation scores and proposed improvements to OnCo.",
   path: "/admin/ops/",
   noindex: true,
 });
@@ -27,7 +27,7 @@ export default function OpsPage() {
       <PageHeader
         kicker={<Link href="/admin/" className="underline">Admin</Link>}
         title="What building OnCo costs"
-        lede="Compute and model spend behind the site, against a $10 a day budget for Modal, with what it bought and the changes filed to bring it down."
+        lede="Track spend against the Modal budget, compare the cost of verified results across models and see how the latest checks scored."
       />
       <Container className="pb-16">
         <OpsDashboard />

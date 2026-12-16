@@ -1,8 +1,12 @@
 # Convex storage
 
-Git supplies the corpus. Convex stores several views of it with different keys. To reproduce an evidence
-export, start with the recorded sequence and manifest hash. To inspect the latest version of a record,
-start with its kind and key. To reproduce the original object mirror, use the Git commit and format.
+Convex is the source of truth for content, by the owner's decision of 16 December 2026. Git holds the
+software and `convex-edition.lock.json`, which pins the edition a build reads. The switchover is not finished:
+the public site builds from the content modules under `src/data/` unless `ONCO_CONTENT_SOURCE=convex-edition`
+is set. [Cutover status](CUTOVER.md) lists what has landed and what still waits.
+
+To reproduce a content export, start with its sequence and manifest hash. To inspect the current
+revision of a record, use its kind and key. The separate Git object mirror uses a commit and format.
 
 The inventory below follows [schema.js](../../packages/convex-mirror/convex/schema.js) and its imports.
 Each index lists its fields in order. For a search index, the searchable field comes first, followed by
@@ -10,7 +14,7 @@ the allowed filters.
 
 ## Evidence and revisions
 
-[The evidence schema](../../packages/convex-mirror/convex/evidenceSchema.js) changes two names from
+[The evidence schema](../../packages/convex-mirror/convex/evidenceSchema.js#L12) changes two names from
 [the proposal](../CONVEX-DATA-PROPOSAL.md). The object mirror already uses `editions`, so evidence uses
 `dataEditions`. The sequence store uses `sequences`, leaving `counters` available.
 
@@ -31,8 +35,11 @@ A record keeps its `(kind, key)` when the body changes. The same body can occur 
 keeps array order and leaves Unicode text unnormalised. The server hashes the encoded text. Placement
 lives separately in `group`, `ordinal` and `graphId`, so a move can create a revision with the same digest.
 
-The [Explorer sync](../../packages/convex-mirror/src/explorer-sync.ts) groups paper results by PubMed
-identifier (PMID) and uses `PMID/id` or `PMID/@ordinal` for a result without an id. A slice records its
+The [edition writer](../../packages/convex-mirror/src/edition-cutover.ts#L84) stores each catalogue
+entity under its id, grouped by entity kind. The ordinal preserves its position in the catalogue.
+The writer detaches `reportedResults` from papers and stores the results as separate rows.
+The [result keys](../../packages/convex-mirror/src/edition-cutover.ts#L99) group rows by PubMed
+identifier (PMID) and use `PMID/id` when a result has an id, otherwise `PMID/@ordinal`. A slice records its
 position in the registry and its ordered collection names. Each member has a key prefixed by the slice id
 and a position in its collection. Bindings use the result id, consumers use `tool#card` and other members
 use their own id. A cohort protocol uses the trial id and the first cohort id.
@@ -40,9 +47,12 @@ use their own id. A cohort protocol uses the trial id and the first cohort id.
 [collections.js](../../packages/convex-mirror/convex/lib/collections.js) maps each collection to its stored
 kind. [graphSchema.js](../../packages/convex-mirror/convex/graphSchema.js) imports the shared
 [reasoning validators](../../src/lib/reasoning/schemas.ts) and defines the slice and cohort protocol
-wrappers. [kinds.js](../../packages/convex-mirror/convex/kinds.js) imports the [result schema](../../src/lib/paper-result.ts)
-directly. A failed check on a `paper-result` or graph body refuses the staging batch. The separate
-`raw-result` kind records validation failures because assembly can complete a raw row.
+wrappers. The [kind registry](../../packages/convex-mirror/convex/kinds.js#L33) checks `entity` with
+[EntitySchema](../../src/lib/schema.ts#L1266) and `paper-result` with
+[PaperResultSchema](../../src/lib/paper-result.ts#L530). Edition slices can also carry
+[`_editionOrder`](../../packages/convex-mirror/convex/kinds.js#L27) to restore field order.
+[Staging](../../packages/convex-mirror/convex/changesets.js#L85) refuses the batch if an entity, result
+or graph body fails validation. For `raw-result` it records failures because assembly can complete a raw row.
 
 ### Changesets
 
@@ -64,20 +74,30 @@ The exact `state` union is `"open" | "sealed" | "checking" | "applying" | "promo
 
 ### Editions and publication
 
-[editions.js](../../packages/convex-mirror/convex/editions.js) pins each export page to a committed
-sequence. A row belongs to that edition when it is a `put` created by that sequence and superseded later
+[editions.js](../../packages/convex-mirror/convex/editions.js#L32) pins each export page to a committed
+sequence. A row belongs to that edition when it is a `put` created at or before that sequence and superseded later
 or never. This matters during a large promotion, when some heads can already reflect the next sequence.
 
 Recording an edition again with a different manifest hash fails. Publication checks the recorded sequence
 and manifest hash. The optional `expected` value guards against a pointer that moved in the meantime.
 Publishing the current edition again changes nothing. Moving backwards requires `rollback`, a matching
-`expected` value and administrator access. The pointer has no effect on the static site.
+`expected` value and administrator access. The [published pointer](../../packages/convex-mirror/convex/editions.js#L79)
+selects an edition in Convex. Moving it leaves the [repository lockfile](../../convex-edition.lock.json)
+unchanged.
+
+[Materialisation](../../packages/convex-mirror/src/edition-cutover.ts#L315) uses the repository pin when
+present, unless given `--seq N` or `--write-lock`. An explicit sequence selects that recorded edition.
+Without a sequence, `--write-lock` selects the published edition and updates the repository pin after
+verification. The [opt-in loader](../../src/lib/convex-edition.ts#L106) reads the pinned directory under
+`.convex-edition/` locally. It [checks the manifest and file hashes](../../src/lib/convex-edition.ts#L74)
+before returning the catalogue, paper results and graph. See [edition commands](OPERATIONS.md#build-from-an-edition).
 
 ## Explorer read model
 
 [explorerSchema.js](../../packages/convex-mirror/convex/explorerSchema.js) defines the catalogue and
-indexes. [The queries](../../packages/convex-mirror/convex/explorer.js) can look up the underlying evidence
-bodies on demand. A count of search entries would miss evidence kinds the sync does not index.
+indexes. The Explorer reads `explorerEntities` for its catalogue. Edition records of kind `entity`
+have their own revision history in `heads` and `revisions`.
+[The queries](../../packages/convex-mirror/convex/explorer.js) can look up evidence bodies on demand. A count of search entries would miss evidence kinds the sync does not index.
 
 | Table | What a row means | Indexes |
 | --- | --- | --- |
@@ -104,6 +124,10 @@ to a different root.
 | `editions` | Sealed root for a Git commit and format. | `revision(commit, format)` |
 
 ## Ingestion ledger and checks
+
+The [ledger command](../../scripts/reasoning/ingestion-ledger.ts#L719) defaults to
+`docs/ingestion/ledger.jsonl`. Set `ONCO_LEDGER_SOURCE=convex` to select Convex. For reports,
+`--source` takes precedence.
 
 [ledgerFormat.js](../../packages/convex-mirror/convex/ledgerFormat.js) uses canonical form for identity
 and preserves the original JSON line for export. [ledger.js](../../packages/convex-mirror/convex/ledger.js)
@@ -141,18 +165,18 @@ supplies the privacy patterns and allowed categories.
 queries and `ops:dashboard` are separate from those writes.
 
 For `/evidence`, [evidenceHttp.js](../../packages/convex-mirror/convex/evidenceHttp.js) checks
-[the scope map](../../packages/convex-mirror/convex/lib/auth.js) before dispatch. A caller can hold
+[the scope map](../../packages/convex-mirror/convex/lib/auth.js#L11) before dispatch. A caller can hold
 several scopes. With scoped access configured, the mirror credential alone grants no evidence access.
 Without that configuration the mirror credential acts as administrator.
 
 | Scope | Operations |
 | --- | --- |
-| Any granted scope | `tip`, `changeset`, `history`, `review`, `published`, `edition` |
+| Any recognised scope | `tip`, `changeset`, `history`, `review`, `published`, `edition` |
 | `stage` or `export` | `heads`, `live` |
 | `stage` | `tail`, `group`, `revs`, `open`, `stage`, `seal` |
 | `promote` | `promote`, forward `publish` |
 | `export` | `kinds`, `page`, `bodies`, `record` |
-| `admin` | All operations, including rollback and the [validation benchmark](../../packages/convex-mirror/convex/validate.js), which writes no rows. |
+| `admin` | All operations, including [rollback](../../packages/convex-mirror/convex/lib/auth.js#L60) and the [`validate` benchmark](../../packages/convex-mirror/convex/validate.js), which writes no rows. |
 
 The [scope tests](../../packages/convex-mirror/test/auth.test.mjs),
 [revision tests](../../packages/convex-mirror/test/canonical.test.mjs) and

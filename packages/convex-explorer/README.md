@@ -6,11 +6,17 @@ A standalone, read-only React + Vite client for the public Convex explorer queri
 
 ## Quick start (Bun)
 
-1. Populate Convex from the repository root (single-process in-memory Bun sync):
+1. Choose the [public query endpoint](../../docs/convex/OPERATIONS.md#choose-the-endpoint).
+   The default is `http://127.0.0.1:3210`. To use another deployment, set `VITE_CONVEX_URL` to
+   its public client origin before starting Vite or building. Keep credentials out of this value.
+2. If the deployment already has Explorer data, skip to step 3. Otherwise, check the
+   [sync settings and destination](../../docs/convex/OPERATIONS.md#sync-the-explorer) first.
+   The following command runs from the repository root. It can retire missing evidence, publish
+   an edition and prune the catalogue. **Write operation, not run here.**
    ```bash
    bun run packages/convex-mirror/src/explorer-sync.ts sync
    ```
-2. Start the explorer:
+3. From the repository root, start the client.
    ```bash
    cd packages/convex-explorer
    bun install
@@ -18,19 +24,21 @@ A standalone, read-only React + Vite client for the public Convex explorer queri
    ```
    Open [http://127.0.0.1:4173/#/](http://127.0.0.1:4173/#/).
 
-The default backend is `http://127.0.0.1:3210`. Set `VITE_CONVEX_URL` before starting Vite or building to point at a hosted Convex Cloud deployment. Never put a secret or admin token in `VITE_CONVEX_URL`.
-
 ## Navigating
 
-Press `/` to focus the active search box or jump to the catalog. Every view (entity, catalog filters, slice tab, evidence search, revision inspector) is encoded in the hash URL so links and browser history work directly. Click **Revision History** on any result or graph record to inspect its live head and up to 25 immutable revisions from Convex.
+Press `/` to focus the search box or jump to Catalog. The hash URL preserves the view, catalogue filters,
+slice tab, evidence search and revision inspector. Paper selection and filters within an entity stay in
+the current view. Click **Revision History** to inspect the current head and up to 25 revisions.
 
 ## Query limits & totals
 
-- Overview totals (`totalOpenDefeaters`, per-slice `openDefeaters`, `totalConflicts`, `fullTextPapers`, entity & evidence breakdowns) are exact corpus totals computed during sync.
+- Overview totals (`totalOpenDefeaters`, per-slice `openDefeaters`, `totalConflicts`, `fullTextPapers`, entity & evidence breakdowns) describe the corpus at the last sync, before display limits or filters.
 - Search indexes include entity names, `aka` aliases, PMIDs, DOIs, and `Trial.nct` identifiers (with exact ID/PMID/NCT direct lookups pinned first).
 - Per-request display bounds: up to 100 catalog hits, 80 evidence matches, 350 edges per entity, 300 results per PMID, 150 rows per slice kind, and 50 latest immutable editions.
 
 ## Verify
+
+From the repository root, run the package checks. The typecheck, tests and build passed on a temporary copy of the package at `8b7cedb4f`.
 
 ```bash
 cd packages/convex-explorer

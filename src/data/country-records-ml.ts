@@ -130,7 +130,11 @@ const papers: PaperInput[] = [
     summary: "An analysis of 28 years of data from the Bamako cancer registry, split into 1987 to 1996, 1997 to 2006 and 2007 to 2015, with world age-standardised rates, incidence rate ratios and joinpoint regression for annual percentage change.",
     findings: ["In men, age-standardised incidence fell from 19.41 to 13.12 to 8.15 per 100,000 person-years across the three periods (rate ratio 0.42, annual change -4.59%).", "In women it fell from 7.02 in 1987 to 1996 to 2.57 per 100,000 in 2007 to 2015 (rate ratio 0.37, annual change -5.63%).", "The authors judged that the trend did not appear to result from biases or changes in registration practice."],
     whatItMeans: "Liver cancer, long one of the commonest cancers in West Africa, has become less common in Bamako; the authors suggest a more varied diet with less aflatoxin exposure may explain part of it.",
-    caveats: ["The dietary explanation is the authors' hypothesis, not tested in the study.", "Bamako only; the study does not cover the rest of Mali."],
+    caveats: [
+      "The dietary explanation is the authors' hypothesis, not tested in the study.",
+      "Bamako only; the study does not cover the rest of Mali, and excludes year 2005 for an unexplained registration bias and liver cancer cases diagnosed by endoscopy.",
+      "The paper disagrees with itself in places: the results text prints 8,553 male cases and 634 primary liver cancer cases (11.2% of total), whereas Tables 1 and 2 give 8,603 male cases and 1,633 liver cancer cases (8.4% of 19,553); the text also swaps the 2007 to 2015 fold increases for prostate (2.99 in Table 2) and breast cancer (2.57 in Table 2), and Table 2 prints a negative lower 95% confidence limit (-0.23 to 1.48) for female stomach cancer.",
+    ],
     cancers: ["hcc"], institutions: ["bamako-cancer-registry"], links: [doi("10.4254/wjh.v14.i9.1767", "DOI"), pubmed("36185725")] }),
 
   p({ id: "paper-joko-fru-survcan3-lancet-gh-2024", name: "Cancer survival in sub-Saharan Africa (SURVCAN-3): a population-based study",

@@ -100,13 +100,16 @@ const papers: PaperInput[] = [
     tldr: "In a telephone survey of 152 adults in Guam, about half had heard the term clinical trial, and 73.7% said they would take part in one if they had cancer.",
     summary: "Published as \"Knowledge and Attitudes of Guam Residents towards Cancer Clinical Trial Participation\". A telephone survey of Guam residents aged 18 and over was carried out before cancer clinical trials were implemented on the island; 47.0% of the 152 participants were CHamoru.",
     findings: [
-      "53% had heard the term clinical trial; 73.7% would take part in a trial if they had cancer.",
-      "59.9% believed they would receive good quality treatment from a trial offered in Guam.",
+      "58.6% (89 of 152) had heard the term clinical trial in Table 2 and the results text (the abstract prints 53%); 73.7% (112 of 152) would take part in a trial if they had cancer.",
+      "59.9% (91 of 152) believed they would receive good quality treatment from a trial offered in Guam.",
       "CHamoru respondents were more likely than White respondents to associate out-of-pocket expenses with trial participation (adjusted odds ratio 5.34, 95% CI 1.68 to 17.00).",
-      "65.0% did not believe trial participants were 'guinea pigs'.",
+      "65.1% (99 of 152) in Table 2 did not believe trial participants were 'guinea pigs' (the abstract prints 65.0%).",
     ],
     whatItMeans: "Knowledge of trials was limited but attitudes were mostly positive. The authors say future trials in Guam will benefit from identifying potential barriers to recruitment; in the survey, CHamoru respondents were more likely than White respondents to expect out-of-pocket costs.",
-    caveats: ["152 respondents reached by telephone.", "Stated intentions, not actual enrolment."],
+    caveats: [
+      "152 respondents reached by telephone (11.4% response rate) using an unvalidated survey; stated intentions, not actual enrolment.",
+      "The paper disagrees with itself in places: the abstract prints 53% for having heard the term clinical trial against 58.6% in the results and Table 2; Knowledge 4 cost-coverage regression direction contradicts itself between the results sentences and discussion; Table 3 misprints the higher income row as at or below $50,000, reports an adjusted odds ratio of 3.20 for college graduates on Attitude 22 where the text cites 3.42 (the some-college row), and leaves non-significant estimates blank; and Table 2 Attitude 28 counts (129 and 12) sum to 141 rather than 152.",
+    ],
     institutions: ["fhp-health-center-guam", "hawaii-cancer-center"], cancers: [],
     links: [doi("10.3390/ijerph192315917", "Int J Environ Res Public Health 2022"), pubmed("36497991")] }),
 ];

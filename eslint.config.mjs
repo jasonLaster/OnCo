@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     ".claude/**",
     "public/**",
     "packages/*/dist/**",
+    "packages/convex-explorer/**",
+    "packages/convex-mirror/node_modules/**",
   ]),
 ]);
 

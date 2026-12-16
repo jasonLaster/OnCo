@@ -11,7 +11,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 # Working in this repository
 
 OnCo is a public, cited knowledge graph of oncology: records in `src/data` (`npm run validate`, `docs/ARCHITECTURE.md`), rendered as a static
-Next.js export. Readers are patients and the people caring for them. Every claim carries a source, and a page
+Next.js export. Convex is the source of truth for content by the owner's decision of 16 December 2026, and the
+switchover is not finished: until it is, records are still edited in `src/data` (`docs/convex/CUTOVER.md`).
+Readers are patients and the people caring for them. Every claim carries a source, and a page
 that is confidently wrong is the worst thing this project can ship.
 
 This file is short on purpose: it is read at the start of every session, so it holds only what is costly to

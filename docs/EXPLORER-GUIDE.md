@@ -4,10 +4,19 @@ OnCo Explorer (`packages/convex-explorer/`) is a standalone, read-only React and
 
 ## Where Explorer fits
 
-1. **The public site** is a static Next.js export (`next.config.ts`: `output: "export"`) built from `src/data` in Git. Content pages read no database.
-2. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only public Convex queries.
-3. **Git is authoritative.** Convex holds a shadow edition of the evidence graph, the Explorer's read model, the ingestion ledger mirror and ops telemetry.
-4. **One page crosses the line:** `/admin/ops/` reads a public aggregate query in the browser when `NEXT_PUBLIC_OPS_CONVEX_URL` is set, falling back to `public/ops-dashboard.json`.
+Convex is the source of truth for content, by the owner's decision of 16 December 2026. Git holds the
+software and `convex-edition.lock.json`, which pins the edition a build reads. The switchover is not finished:
+the public site builds from the content modules under `src/data/` unless `ONCO_CONTENT_SOURCE=convex-edition`
+is set. [Cutover status](convex/CUTOVER.md) lists what has landed and what still waits.
+
+1. **The public site** is a static Next.js export (`next.config.ts`: `output: "export"`). Content pages make
+   no database call in the browser. With `ONCO_CONTENT_SOURCE=convex-edition` the build reads the pinned
+   edition. Without it the build reads the content modules under `src/data/`, and until the default changes
+   that is how the live site is built.
+2. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only the public
+   `explorer:*` Convex queries. It ships no corpus.
+3. **One page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
+   `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
 
 Explorer has zero `src/data` imports, holds no static corpus snapshot, carries no credentials and does not depend on the Next.js static export (`packages/convex-explorer/src/isolation.test.ts`). This guide carries no corpus counts; for the dated scale table see [System architecture](ARCHITECTURE.md), and for the Convex read model and sync details see [Convex Explorer architecture](convex/EXPLORER.md) and [Convex operations](convex/OPERATIONS.md).
 

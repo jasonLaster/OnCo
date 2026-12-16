@@ -13,6 +13,11 @@ router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, requ
     return new Response(null, {status:401});
   }
   const {op, args} = await request.json();
+  if (op === "ledgerPage") return Response.json(await ctx.runQuery(anyApi.ledger.page, args));
+  if (op === "ledgerPending") return Response.json(await ctx.runQuery(anyApi.ledger.pending, args));
+  if (op === "ledgerAppend") return Response.json(await ctx.runMutation(anyApi.ledger.append, args));
+  if (op === "ledgerClaim") return Response.json(await ctx.runMutation(anyApi.ledger.claim, args));
+  if (op === "ledgerChecks") return Response.json(await ctx.runMutation(anyApi.ledger.checks, args));
   if (["missing","read","status"].includes(op)) return Response.json(await ctx.runQuery(anyApi.mirror[op], args));
   if (!["put","upload","attach","seal"].includes(op)) return new Response(null, {status:400});
   if (op === "put") {

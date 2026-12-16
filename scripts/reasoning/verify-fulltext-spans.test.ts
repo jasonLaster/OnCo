@@ -375,6 +375,56 @@ it("checks pipe and space joined table spans against the same JATS breaks in sin
   }
 });
 
+function strictRun(dir: string, xml: string, rows: unknown[]) {
+  // Run the actual strict CLI on an isolated batch. Supply JATS over the fetch boundary, without network access.
+  mkdirSync(join(dir, "src/data"), { recursive: true });
+  const preload = join(dir, "fixture.mjs");
+  writeFileSync(preload, `process.chdir(${JSON.stringify(dir)}); globalThis.fetch = async () => new Response(${JSON.stringify(xml)});`);
+  writeFileSync(join(dir, "src/data/paper-results-test.json"), JSON.stringify({ "123": rows }));
+  return spawnSync(process.execPath, ["--import", "tsx", "--import", preload,
+    join(process.cwd(), "scripts/reasoning/verify-fulltext-spans.ts"), "--pmid", "123", "--strict", "--json", "--no-supplement"],
+  { encoding: "utf8" });
+}
+
+it("verifies only the named XML caption in the cached batch and independent strict CLI", async () => {
+  const { checkBatch } = await import("./fulltext-digest");
+  const dir = mkdtempSync(join(tmpdir(), "onco-figure-"));
+  try {
+    const xml = article.replace("</body>", `
+      <fig><label>Figure 2.</label><caption><title>Survival estimates.</title>
+        <p>The median <italic>overall</italic> survival has not been reached.</p><p>At 6 months, 64.2% (95% CI, 53.0 to 73.4).</p>
+      </caption><alt-text>At 12 months, 42%.</alt-text></fig>
+      <fig><label>Extended Data Fig. 2</label><caption><p>Separate estimate: 83%.</p></caption></fig></body>`);
+    writeFileSync(join(dir, "PMC456.xml"), xml);
+    const { figureCaptions, body } = checkedArticle(xml, { pmid: "123", pmcid: "PMC456" }, "cache").article;
+    expect(figureCaptions.map(f => f.label)).toContain("Figure 2.");
+    expect(body).not.toContain("Survival estimates.");
+    const verified = spans([
+      ["Fig. 2", "Survival estimates. The median overall survival has not been reached."],
+      ["Figure 2, panel A", "64.2% (95% CI, 53.0 to 73.4)"],
+      ["Extended Data Figure 2", "Separate estimate: 83%."],
+    ]);
+    const leads = spans([
+      ["Figure 2", "At 12 months, 42%."],
+      ["Figure 1", "The median overall survival has not been reached."],
+      ["Figure 2", "Separate estimate: 83%."],
+      ["Extended Data Fig. 2", "Survival estimates."],
+      ["Figure 2", "12 vs 21"],
+      ["Figure 2", "64.2% (95% CI, 53.0 to 73)"],
+    ]);
+    expect(checkBatch({ "123": verified }, dir)).toEqual({ matched: 3, appendices: 0, problems: [] });
+    expect(checkBatch({ "123": leads }, dir).problems).toHaveLength(leads.length);
+    const pass = strictRun(dir, xml, verified);
+    expect(pass.status, pass.stderr).toBe(0);
+    expect(JSON.parse(pass.stdout).totals).toMatchObject({ "matched-figure-caption": 3, matched: 3 });
+    const fail = strictRun(dir, xml, leads);
+    expect(fail.status, fail.stderr).toBe(1);
+    expect(JSON.parse(fail.stdout).totals).toMatchObject({ "in-figure": leads.length, matched: 0 });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 it("checks header cells separately against the named table in cached XML and a strict independent fetch", async () => {
   const { checkBatch } = await import("./fulltext-digest");
   const dir = mkdtempSync(join(tmpdir(), "onco-header-"));
@@ -395,15 +445,8 @@ it("checks header cells separately against the named table in cached XML and a s
       expect(checks.map(c => c.status)).toEqual(["matched-body", "mismatch"]);
     }
 
-    // Run the actual strict CLI on an isolated batch. Supply JATS over the fetch boundary, without network access.
-    mkdirSync(join(dir, "src/data"), { recursive: true });
-    const preload = join(dir, "fixture.mjs");
-    writeFileSync(preload, `process.chdir(${JSON.stringify(dir)}); globalThis.fetch = async () => new Response(${JSON.stringify(xml)});`);
     for (const example of [good, fabricated]) {
-      writeFileSync(join(dir, "src/data/paper-results-test.json"), JSON.stringify({ "123": [example] }));
-      const result = spawnSync(process.execPath, ["--import", "tsx", "--import", preload,
-        join(process.cwd(), "scripts/reasoning/verify-fulltext-spans.ts"), "--pmid", "123", "--strict", "--json", "--no-supplement"],
-      { encoding: "utf8" });
+      const result = strictRun(dir, xml, [example]);
       expect(result.status, result.stderr).toBe(example === good ? 0 : 1);
       expect(JSON.parse(result.stdout).totals).toMatchObject({ spans: 2, matched: example === good ? 2 : 1 });
     }

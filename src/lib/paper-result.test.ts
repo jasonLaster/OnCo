@@ -49,6 +49,47 @@ describe("publication results", () => {
     expect(PaperResultSchema.safeParse({ ...row, contextHeader, source: { ...row.source, section: "abstract" } }).success).toBe(false);
   });
 
+  it("accepts explicit zero counts in prose without inventing a denominator or an estimate", () => {
+    const check = (text: string) => unsourcedNumbers(PaperResultSchema.parse({
+      kind: "observed-proportion", groupBasis: "single-group", population: "Study", endpoint: "Events",
+      assessment: "At follow-up", groups: [{ group: "All", numerator: 0, denominator: 55 }],
+      source: { section: "full-text", text },
+    }));
+    for (const text of [
+      "We recorded no cases of pseudoprogression",
+      "no patients discontinued owing to drug-related adverse events",
+      "No patient discontinued treatment.",
+      "No grade 4 or 5 events",
+      "No grade 3 toxicity was observed.",
+      "No serious adverse events occurred.",
+      "No treatment-related adverse events were reported.",
+    ]) expect(check(text), text).toEqual([55]);
+    for (const text of [
+      "No patient-reported data were available.", "No casework was available.", "No grade 4 toxicity data.",
+      "No treatment-related grade 3 adverse events occurred in more than 5% of patients.",
+    ]) expect(check(text), text).toContain(0);
+  });
+
+  it("recognises grouped JATS feature counts without joining cells, dates, lists or decimal fragments", () => {
+    const check = (text: string, featuresTested = 13811) => unsourcedNumbers(PaperResultSchema.parse({
+      kind: "differential-expression", assay: "rna-seq", comparison: "A versus B", population: "Study",
+      groupBasis: "assigned-treatment", featuresTested, highlightedFeatures: [{ feature: "A", direction: "up" }],
+      source: { section: "full-text", text },
+    }));
+    for (const n of ["13 811", "13\u2009811", "13\u00a0811"]) expect(check("We tested " + n + " probes.")).toEqual([]);
+    expect(check("1 013 811 probes", 1013811)).toEqual([]);
+    for (const text of ["13 | 811", "13 81", "13 8110", "0.13 811", "13 811.5", "13 811 42", "2019 13 811"])
+      expect(check(text), text).toEqual([13811]);
+    expect(numericText("10 200")).toBe("10 200");
+    const events = (text: string) => unsourcedNumbers(PaperResultSchema.parse({
+      kind: "observed-proportion", groupBasis: "single-group", population: "Study", endpoint: "Events",
+      assessment: "At follow-up", groups: [{ group: "All", numerator: 10, denominator: 13811 }],
+      source: { section: "full-text", text },
+    }));
+    expect(events("10 events among 13 811 patients")).toEqual([]);
+    expect(events("10 | 13 811")).toEqual([13811]);
+  });
+
   it("rejects impossible counts, count fields on estimates and repeated group labels", () => {
     const pcr = pick("32966830", "observed-proportion");
     expect(PaperResultSchema.safeParse({ ...pcr, groups: [{ group: "Arm", numerator: 3, denominator: 2 }] }).success).toBe(false);

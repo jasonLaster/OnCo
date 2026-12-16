@@ -6,7 +6,24 @@ import { EvidenceLineSchema } from "../../src/lib/reasoning/argument";
 import { DefeaterSchema, GAP_KEYS } from "../../src/lib/reasoning/argument-schema";
 import { SituationSchema } from "../../src/lib/reasoning/situation";
 import { resultProblems } from "./result-problems";
-import { describeKind, describeSlice, kit } from "./pool-kit";
+import { describeKind, describeSlice, kit, sliceGuide } from "./pool-kit";
+
+it("includes all exported presets and the allowed values used by presets and later pools", async () => {
+  const sheet = (name: string) => sliceGuide(name, namedSlices.find(([key]) => key === name)![1] as Parameters<typeof sliceGuide>[1]);
+  const anal = await sheet("anal-scc");
+  expect(anal).toContain("local: localised-anal-cancer; clinicalStage=I|II|III");
+  expect(anal).toContain("metastatic: metastatic-anal-cancer; phase=metastatic-later-line");
+  for (const name of ["first", "combination", "refractory", "precursor"]) expect(anal).toContain("\n" + name + ": ");
+  expect(anal).toContain("analExtent: inoperable-local-recurrence|metastatic|operable-local-recurrence");
+  expect(anal).toContain("analPriorPd1: none|given");
+  expect(anal).toMatch(/^phase: .*metastatic-first-line\|metastatic-later-line/m);
+  const melanoma = await sheet("melanoma-io");
+  expect(melanoma).toContain("cnsMetastasisStatus: none|stable-treated|active-untreated|active-progressing|leptomeningeal");
+  const salivary = await sheet("salivary-gland");
+  expect(salivary).toContain("salivaryNtrk: fusion|absent");
+  expect(salivary).toContain("disease: breast-cancer|melanoma|solid-tumours");
+  for (const output of [anal, melanoma, salivary]) expect(Buffer.byteLength(output)).toBeLessThan(6000);
+});
 
 it("prints the same usage for --help and -h", () => {
   const help = (flag: string) => execFileSync(process.execPath,

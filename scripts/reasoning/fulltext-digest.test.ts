@@ -104,15 +104,15 @@ it("keeps thousands in copied prose and cells through the result checker and ind
   expect(JSON.parse(digest("--region", "t1.r1")).regions[0].cells[1].text).toBe("55\u2009930");
 });
 
-it("warns on figure captions excluded from body matching without changing the source text", () => {
+it("distinguishes verifiable captions from plot-only leads without changing inventory text", () => {
   const { regions } = JSON.parse(digest("--inventory"));
-  const warning = "not in --no-supplement body matcher";
+  const warning = "Verbatim <fig><caption> text can be matched-figure-caption. Plot-only values remain in-figure.";
   expect(regions.filter((r: { warning?: string }) => r.warning)).toEqual([
     expect.objectContaining({ id: "f1", text: "Fig. 1Distribution by age.", warning }),
     expect.objectContaining({ id: "f2", text: "Extended Data Fig. 1Histogram of counts.", warning }),
   ]);
   expect(JSON.parse(digest("--region", "f2")).regions[0].warning).toBe(warning);
-  expect(digest("--check", "Histogram of counts.")).toContain("NO MATCH");
+  expect(digest("--check", "Histogram of counts.")).toContain("match\tHistogram of counts.");
 });
 
 it("prints the same dashes as the inventory and verifies verbatim and ASCII table quotes", async () => {
@@ -147,6 +147,24 @@ it("accepts printed table labels in selection order and delegates cached grids",
   expect(grid.tables[0].leads[0].text).toBe("Cases | 55 930 | 1 600 000");
 });
 
+it("limits complete rows per table in both views, preserving notes and the untruncated total", () => {
+  const source = xml.replace("</table>", `
+    <tr><td>Second</td><td>2</td></tr><tr><td>Third</td><td>3</td></tr></table>
+    <table-wrap-foot><fn><p>Keep this note.</p></fn></table-wrap-foot>`);
+  for (const args of [["--table", "1"], ["--grid", "--table", "Table 1"]]) {
+    const result = cachedRun(source, ...args, "--max-rows", "2");
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toContain("Second | 2");
+    expect(result.stdout).not.toContain("Third");
+    expect(result.stdout).toContain("Keep this note.");
+    expect(result.stdout).toMatch(/\(showing 2 of 3 rows\)\n$/);
+  }
+  const json = cachedRun(source, "--grid", "--json", "--table", "1", "--max-rows", "1");
+  expect(JSON.parse(json.stdout).tables[0]).toMatchObject({ totalRows: 3, leads: [{ row: 1 }] });
+  expect(digest("--table", "1", "--max-rows", "1")).not.toContain("showing");
+  expect(cachedRun(source, "--grid", "--max-rows", "0").status).toBe(1);
+});
+
 it("ignores trailing separators when selecting tables and keeps the printed labels", () => {
   const source = xml.replace("Table 1", "Table 1 |").replace("Table 2", "Table 2 :").replace("Table 3", "Table 3 .");
   const grid = cachedRun(source, "--table", "Table 1", "--grid", "--json");
@@ -162,6 +180,6 @@ it("shows both help forms without a PMID or cache", () => {
     ["--import", "tsx", "scripts/reasoning/fulltext-digest.ts", flag], { encoding: "utf8" });
   const usage = help("--help");
   expect(help("-h")).toBe(usage);
-  for (const option of ["Usage:", "--pmid", "--pmcid", "--abstract", "--grid", "--json", "--check-batch", "--supplement", "--force-supplement"])
+  for (const option of ["Usage:", "--pmid", "--pmcid", "--abstract", "--grid", "--max-rows", "--json", "--check-batch", "--supplement", "--force-supplement"])
     expect(usage).toContain(option);
 });

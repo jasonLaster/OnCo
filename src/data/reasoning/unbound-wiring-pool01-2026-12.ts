@@ -1220,7 +1220,7 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
     "In the randomized residual disease study, two-year disease-free survival was numerically lower with genomically directed treatment than with physician choice.",
     "Landmark rates alone cannot establish whether the treatment strategies differ.");
   add("bre-residual-os", "overall-survival", "observed",
-    "Receipt of capecitabine was associated with a numerically lower hazard of death than no therapy across the study arms.",
+    "In the BRE residual triple-negative breast cancer trial, non-randomised receipt of capecitabine versus no therapy had an inconclusive overall survival hazard ratio of 0.59 (95% CI 0.29 to 1.23; P = 0.16).",
     "The comparison was by treatment received and the interval includes no difference.", { ...uncertain, ...confounded, ...exploratory }, { intervention: ["capecitabine"], comparator: [], comparatorKind: "observation" });
   add("bre-residual-stop", "treatment-discontinuation", "single",
     "In the genomically directed arm, some patients discontinued treatment because of treatment-related events.",

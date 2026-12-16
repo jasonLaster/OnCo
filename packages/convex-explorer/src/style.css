@@ -942,6 +942,95 @@ dialog::backdrop {
   color: var(--muted);
   border: 1px dashed var(--border);
 }
+.signal-pill.decision {
+  background: var(--wash);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  text-decoration: none;
+}
+.signal-pill.decision:hover {
+  text-decoration: underline;
+}
+.claim-assumption {
+  margin: 8px 0;
+  padding: 8px 11px;
+  font-size: 13px;
+  background: var(--tint);
+  border-left: 3px solid var(--blue);
+  border-radius: 6px;
+}
+.evidence-chain {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.evidence-item + .evidence-item {
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+.claim-applicability {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.applicability-row {
+  font-size: 12.5px;
+  color: var(--muted);
+  padding: 5px 9px;
+  background: var(--bg);
+  border-radius: 5px;
+}
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+.claim-premises,
+.claim-searches {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.premise-row,
+.search-row {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.premise-row:first-of-type,
+.search-row:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+.premise-row p,
+.search-row p {
+  margin: 5px 0 0;
+}
+.premise-caveats {
+  margin-top: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.search-query {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--muted);
+}
 .claim-study {
   display: flex;
   flex-wrap: wrap;

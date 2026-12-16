@@ -100,6 +100,10 @@ export const explorerTables = {
     paperYear: v.optional(v.number()),
     openDefeatersCount: v.optional(v.number()),
     defeatersJson: v.optional(v.string()),
+    evidenceRefsJson: v.optional(v.string()),
+    premisesJson: v.optional(v.string()),
+    decisionsJson: v.optional(v.string()),
+    inDecision: v.optional(v.boolean()),
     searchText: v.string(),
   })
     .index("by_claim_key", ["claimKey"])
@@ -109,7 +113,7 @@ export const explorerTables = {
     .index("by_endpoint", ["endpoint"])
     .searchIndex("search_claims", {
       searchField: "searchText",
-      filterFields: ["cancer", "claimKind", "endpoint", "sliceId", "signal", "hasConflict"],
+      filterFields: ["cancer", "claimKind", "endpoint", "sliceId", "signal", "hasConflict", "inDecision"],
     }),
 
   explorerStats: defineTable({

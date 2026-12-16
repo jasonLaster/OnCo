@@ -1,7 +1,28 @@
 import { useState } from "react";
 import { useQuery } from "convex/react";
-import { ChevronDown, ChevronRight, FileText, Layers, List, ShieldAlert, TriangleAlert, X } from "lucide-react";
-import { api, type ClaimFacets, type ClaimRow, type FacetOption, type Fields, type Stats } from "./api";
+import {
+  ChevronDown,
+  ChevronRight,
+  FileText,
+  GitBranch,
+  Layers,
+  List,
+  Scale,
+  SearchCheck,
+  ShieldAlert,
+  TriangleAlert,
+  X,
+} from "lucide-react";
+import {
+  api,
+  type ClaimEvidenceItem,
+  type ClaimFacets,
+  type ClaimRow,
+  type ClaimSort,
+  type FacetOption,
+  type Fields,
+  type Stats,
+} from "./api";
 import { count, formatPaperResultEstimate, label, object, text } from "./format";
 import { buildHash, setParams } from "./router";
 import { Empty, Heading, HistoryButton, Raw, SearchBox, Skeleton, Tag } from "./ui";
@@ -24,12 +45,15 @@ type FilterKey = (typeof FILTER_KEYS)[number];
 const SIGNALS = [
   ["", "All claims"],
   ["clinical", "Clinical (hide conduct)"],
-  ["efficacy", "Efficacy & prognosis"],
+  ["efficacy", "Efficacy & synthesis"],
   ["safety", "Safety"],
   ["conduct", "Trial conduct"],
 ] as const;
 
-const PRESETS: ReadonlyArray<{ title: string; params: Partial<Record<FilterKey | "q" | "signal", string>> }> = [
+const PRESETS: ReadonlyArray<{
+  title: string;
+  params: Partial<Record<FilterKey | "q" | "signal" | "inDecision", string>>;
+}> = [
   { title: "Breast · TNBC", params: { cancer: "breast-cancer", subtype: "triple-negative" } },
   {
     title: "Breast · TNBC · Adjuvant",
@@ -101,6 +125,95 @@ function ClaimPassage({ source, title }: { source: Fields; title: string }) {
   );
 }
 
+function EvidenceBlock({
+  item,
+  showStudyHeader,
+}: {
+  item: ClaimEvidenceItem;
+  showStudyHeader: boolean;
+}) {
+  const ev = item.body;
+  const estimate = ev ? formatPaperResultEstimate(ev) : "";
+  const evSource = ev ? object(ev.source) : {};
+  const evConflict = ev ? object(ev.sourceConflict) : {};
+  const hasQuote = Boolean(text(evSource.text));
+  const hasConflict = Boolean(item.hasConflict || text(evConflict.note) || text(evConflict.text));
+  const sourceUrl = text(evSource.url);
+  const appEntries = item.applicability ? Object.entries(item.applicability) : [];
+
+  return (
+    <div className="evidence-item">
+      {showStudyHeader && (item.paperTitle || item.pmid) && (
+        <div className="claim-study">
+          <FileText size={14} />
+          {item.paperId ? (
+            <a href={buildHash("entity", item.paperId)}>
+              {item.paperTitle || `PMID ${item.pmid}`}
+              {item.paperYear ? ` (${item.paperYear})` : ""}
+            </a>
+          ) : (
+            <span>
+              {item.paperTitle || `PMID ${item.pmid}`}
+              {item.paperYear ? ` (${item.paperYear})` : ""}
+            </span>
+          )}
+          {item.pmid && <span className="meta">PMID {item.pmid}</span>}
+          {item.inference && <span className="meta">· {label(item.inference)}</span>}
+          {/^https?:\/\//i.test(sourceUrl) && (
+            <a className="meta" target="_blank" rel="noreferrer" href={sourceUrl}>
+              PMC / Source ↗
+            </a>
+          )}
+        </div>
+      )}
+
+      {estimate && (
+        <div className="estimate claim-estimate">
+          {estimate}
+          {ev && text(ev.population) && <span className="meta"> · {text(ev.population)}</span>}
+        </div>
+      )}
+
+      {appEntries.length > 0 && (
+        <div className="claim-applicability">
+          {appEntries.map(([k, v]) => (
+            <div key={k} className="applicability-row">
+              <strong>Applicability ({label(k)}):</strong> {v}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {item.overlapNote && (
+        <div className="applicability-row">
+          <strong>Overlap note:</strong> {item.overlapNote}
+        </div>
+      )}
+
+      {hasConflict && (
+        <div className="warn claim-conflict">
+          <strong className="line">
+            <TriangleAlert size={15} />
+            Source conflict
+          </strong>
+          {text(evConflict.note) && <p>{text(evConflict.note)}</p>}
+          {hasQuote && <ClaimPassage source={evSource} title="Kept source" />}
+          {text(evConflict.text) && <ClaimPassage source={evConflict} title="Conflicting source" />}
+        </div>
+      )}
+
+      {hasQuote && !hasConflict && (
+        <details className="claim-quote">
+          <summary>
+            Verbatim source quote {[text(evSource.section), text(evSource.location)].filter(Boolean).join(" · ")}
+          </summary>
+          <ClaimPassage source={evSource} title="Source" />
+        </details>
+      )}
+    </div>
+  );
+}
+
 export function ClaimCard({
   row,
   facets,
@@ -113,13 +226,28 @@ export function ClaimCard({
   compactStudy?: boolean;
 }) {
   const b = row.body;
-  const ev = row.evidenceBody;
-  const estimate = ev ? formatPaperResultEstimate(ev) : "";
-  const evSource = ev ? object(ev.source) : {};
-  const evConflict = ev ? object(ev.sourceConflict) : {};
-  const hasQuote = Boolean(text(evSource.text));
-  const hasConflict = Boolean(row.hasConflict || text(evConflict.note) || text(evConflict.text));
-  const sourceUrl = text(evSource.url);
+  const evItems: ClaimEvidenceItem[] =
+    row.evidenceItems && row.evidenceItems.length > 0
+      ? row.evidenceItems
+      : row.evidenceBody
+        ? [
+            {
+              resultId: row.evidenceKey ?? "",
+              key: row.evidenceKey ?? "",
+              rev: row.rev,
+              pmid: row.pmid,
+              paperId: row.paperId,
+              paperTitle: row.paperTitle,
+              paperYear: row.paperYear,
+              hasConflict: row.hasConflict,
+              body: row.evidenceBody,
+            },
+          ]
+        : [];
+  const primaryItem = evItems[0];
+  const hasConflict = Boolean(row.hasConflict || evItems.some(i => i.hasConflict));
+  const assumption = text(b?.assumption);
+  const rawSearches = Array.isArray(b?.searches) ? b.searches.map(s => object(s)) : [];
 
   const visibleSettings = row.settings.filter(
     s => !(s === "adjuvant" && row.settings.some(other => other !== "adjuvant" && other.includes("adjuvant"))),
@@ -132,6 +260,16 @@ export function ClaimCard({
       <div className="spread">
         <div className="line">
           <Tag>{label(row.claimKind)}</Tag>
+          {row.inDecision && row.decisions[0] && (
+            <a
+              className="signal-pill decision"
+              href={buildHash("slices", row.decisions[0].sliceId, { kind: "decision-model" })}
+              title={"Used in decision model: " + row.decisions.map(d => d.title).join("; ")}
+            >
+              <Scale size={13} /> Decision model
+              {row.decisions.length > 1 ? ` (${row.decisions.length})` : `: ${row.decisions[0].title}`} →
+            </a>
+          )}
           {row.signal === "conduct" && <span className="signal-pill conduct">Trial conduct</span>}
           {row.endpoint && (
             <button
@@ -158,23 +296,24 @@ export function ClaimCard({
         <HistoryButton row={row} />
       </div>
 
-      {!compactStudy && (row.paperTitle || row.pmid) && (
+      {!compactStudy && evItems.length === 1 && primaryItem && (primaryItem.paperTitle || primaryItem.pmid) && (
         <div className="claim-study">
           <FileText size={14} />
-          {row.paperId ? (
-            <a href={buildHash("entity", row.paperId)}>
-              {row.paperTitle || `PMID ${row.pmid}`}
-              {row.paperYear ? ` (${row.paperYear})` : ""}
+          {primaryItem.paperId ? (
+            <a href={buildHash("entity", primaryItem.paperId)}>
+              {primaryItem.paperTitle || `PMID ${primaryItem.pmid}`}
+              {primaryItem.paperYear ? ` (${primaryItem.paperYear})` : ""}
             </a>
           ) : (
             <span>
-              {row.paperTitle || `PMID ${row.pmid}`}
-              {row.paperYear ? ` (${row.paperYear})` : ""}
+              {primaryItem.paperTitle || `PMID ${primaryItem.pmid}`}
+              {primaryItem.paperYear ? ` (${primaryItem.paperYear})` : ""}
             </span>
           )}
-          {row.pmid && <span className="meta">PMID {row.pmid}</span>}
-          {/^https?:\/\//i.test(sourceUrl) && (
-            <a className="meta" target="_blank" rel="noreferrer" href={sourceUrl}>
+          {primaryItem.pmid && <span className="meta">PMID {primaryItem.pmid}</span>}
+          {primaryItem.inference && <span className="meta">· {label(primaryItem.inference)}</span>}
+          {primaryItem.body && /^https?:\/\//i.test(text(object(primaryItem.body.source).url)) && (
+            <a className="meta" target="_blank" rel="noreferrer" href={text(object(primaryItem.body.source).url)}>
               PMC / Source ↗
             </a>
           )}
@@ -183,10 +322,9 @@ export function ClaimCard({
 
       <h3>{row.statement}</h3>
 
-      {estimate && (
-        <div className="estimate claim-estimate">
-          {estimate}
-          {ev && text(ev.population) && <span className="meta"> · {text(ev.population)}</span>}
+      {assumption && (
+        <div className="claim-assumption">
+          <strong>Key assumption:</strong> {assumption}
         </div>
       )}
 
@@ -243,15 +381,82 @@ export function ClaimCard({
         ))}
       </div>
 
-      {hasConflict && (
-        <div className="warn claim-conflict">
-          <strong className="line">
-            <TriangleAlert size={15} />
-            Source conflict
-          </strong>
-          {text(evConflict.note) && <p>{text(evConflict.note)}</p>}
-          {hasQuote && <ClaimPassage source={evSource} title="Kept source" />}
-          {text(evConflict.text) && <ClaimPassage source={evConflict} title="Conflicting source" />}
+      {evItems.length > 0 && (
+        <div className="evidence-chain">
+          {evItems.map((item, idx) => (
+            <EvidenceBlock
+              key={item.key || item.resultId || idx}
+              item={item}
+              showStudyHeader={evItems.length > 1}
+            />
+          ))}
+        </div>
+      )}
+
+      {row.premises && row.premises.length > 0 && (
+        <div className="claim-premises" aria-label="Supporting premises">
+          <div className="section-kicker">
+            <GitBranch size={14} /> Built from {row.premises.length} {row.premises.length === 1 ? "premise" : "premises"}
+          </div>
+          {row.premises.map(p => (
+            <div key={p.id} className="premise-row">
+              <div className="spread">
+                <div className="line">
+                  <Tag>{label(p.kind)}</Tag>
+                  <a href={buildHash("claims", "", { q: p.id })}>{p.id}</a>
+                  {p.sliceId !== row.sliceId && <span className="meta">cross-slice · {p.sliceId}</span>}
+                </div>
+                <span className="meta">
+                  {[
+                    p.evidenceCount > 0 && `${p.evidenceCount} ${p.evidenceCount === 1 ? "result" : "results"}`,
+                    p.searchesCount > 0 && `${p.searchesCount} ${p.searchesCount === 1 ? "search" : "searches"}`,
+                    p.openDefeatersCount > 0 && `${p.openDefeatersCount} open defeater`,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
+              </div>
+              <p>{p.statement}</p>
+              {p.applicabilityNotes.length > 0 && (
+                <div className="premise-caveats">
+                  {p.applicabilityNotes.map((n, i) => (
+                    <div key={i} className="meta">
+                      ↳ {n}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {rawSearches.length > 0 && (
+        <div className="claim-searches" aria-label="Registry searches">
+          <div className="section-kicker">
+            <SearchCheck size={14} /> Verified registry {rawSearches.length === 1 ? "search" : "searches"} ({rawSearches.length})
+          </div>
+          {rawSearches.map((s, idx) => {
+            const url = text(s.url);
+            return (
+              <div key={idx} className="search-row">
+                <div className="spread">
+                  <div className="line">
+                    <Tag>{text(s.registry) || "Registry"}</Tag>
+                    {s.on && <span className="meta">Checked {text(s.on)}</span>}
+                    {s.found !== undefined && <span className="meta">· {String(s.found)} hits</span>}
+                  </div>
+                  {/^https?:\/\//i.test(url) && (
+                    <a target="_blank" rel="noreferrer" href={url}>
+                      Open query ↗
+                    </a>
+                  )}
+                </div>
+                {text(s.reading) && <p>{text(s.reading)}</p>}
+                {text(s.query) && <code className="search-query">{text(s.query)}</code>}
+              </div>
+            );
+          })}
         </div>
       )}
 
@@ -259,20 +464,13 @@ export function ClaimCard({
         <div className="claim-defeaters">
           {row.defeaters.map(d => (
             <div key={d.id} className={"defeater-row " + d.status}>
-              <span className="defeater-status">{label(d.status)} · {label(d.kind)}</span>
+              <span className="defeater-status">
+                {label(d.status)} · {label(d.kind)}
+              </span>
               <span>{d.statement}</span>
             </div>
           ))}
         </div>
-      )}
-
-      {hasQuote && !hasConflict && (
-        <details className="claim-quote">
-          <summary>
-            Verbatim source quote {[text(evSource.section), text(evSource.location)].filter(Boolean).join(" · ")}
-          </summary>
-          <ClaimPassage source={evSource} title="Source" />
-        </details>
       )}
 
       <div className="line foot">
@@ -280,9 +478,7 @@ export function ClaimCard({
         {row.drugs[0] && (
           <a href={buildHash("entity", row.drugs[0])}>Inspect {optionLabel(facets?.drugs, row.drugs[0])} →</a>
         )}
-        {row.evidenceKey && (
-          <HistoryButton row={{ kind: "paper-result", key: row.evidenceKey }} />
-        )}
+        {row.evidenceKey && <HistoryButton row={{ kind: "paper-result", key: row.evidenceKey }} />}
       </div>
       {b && <Raw value={b} />}
     </article>
@@ -298,6 +494,7 @@ type StudyGroup = {
   claims: ClaimRow[];
   conflicts: number;
   openDefeaters: number;
+  decisionCount: number;
 };
 
 function StudyAccordion({
@@ -316,12 +513,7 @@ function StudyAccordion({
   return (
     <section className="panel study-group">
       <div className="study-header">
-        <button
-          type="button"
-          className="study-toggle"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
+        <button type="button" className="study-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
           <div className="study-meta">
             <strong>
@@ -329,10 +521,15 @@ function StudyAccordion({
               {group.year ? ` (${group.year})` : ""}
             </strong>
             <div className="line meta">
-              <span>{group.claims.length} {group.claims.length === 1 ? "claim" : "claims"}</span>
+              <span>
+                {group.claims.length} {group.claims.length === 1 ? "claim" : "claims"}
+              </span>
+              {group.decisionCount > 0 && <span>· {group.decisionCount} in decision models</span>}
               {group.pmid && <span>· PMID {group.pmid}</span>}
               {group.conflicts > 0 && (
-                <span className="amber">· {group.conflicts} source {group.conflicts === 1 ? "conflict" : "conflicts"}</span>
+                <span className="amber">
+                  · {group.conflicts} source {group.conflicts === 1 ? "conflict" : "conflicts"}
+                </span>
               )}
               {group.openDefeaters > 0 && <span>· {group.openDefeaters} with open defeaters</span>}
             </div>
@@ -376,7 +573,11 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
   const signal = params.get("signal") ?? "";
   const hasConflict = params.get("conflict") === "1";
   const hideZero = params.get("hideZero") === "1";
+  const inDecision = params.get("inDecision") === "1";
   const groupByStudy = params.get("view") === "study";
+  const sortParam = params.get("sort");
+  const sort: ClaimSort | undefined =
+    sortParam === "priority" || sortParam === "relevance" || sortParam === "newest" ? sortParam : undefined;
 
   const active: Record<FilterKey, string> = {
     cancer: params.get("cancer") ?? "",
@@ -408,17 +609,32 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     signal: signal || undefined,
     hasConflict: hasConflict || undefined,
     hideZero: hideZero || undefined,
+    inDecision: inDecision || undefined,
+    sort,
     limit: 60,
   });
 
   const applyFilter = (key: FilterKey, value: string) => setParams({ [key]: value || undefined });
   const clearAll = () => {
-    const reset: Record<string, undefined> = { q: undefined, signal: undefined, conflict: undefined, hideZero: undefined };
+    const reset: Record<string, undefined> = {
+      q: undefined,
+      signal: undefined,
+      conflict: undefined,
+      hideZero: undefined,
+      inDecision: undefined,
+      sort: undefined,
+    };
     for (const k of FILTER_KEYS) reset[k] = undefined;
     setParams(reset);
   };
-  const applyPreset = (preset: Partial<Record<FilterKey | "q" | "signal", string>>) => {
-    const next: Record<string, string | undefined> = { q: undefined, signal: undefined, conflict: undefined, hideZero: undefined };
+  const applyPreset = (preset: Partial<Record<FilterKey | "q" | "signal" | "inDecision", string>>) => {
+    const next: Record<string, string | undefined> = {
+      q: undefined,
+      signal: undefined,
+      conflict: undefined,
+      hideZero: undefined,
+      inDecision: undefined,
+    };
     for (const k of FILTER_KEYS) next[k] = undefined;
     for (const [k, v] of Object.entries(preset)) next[k] = v;
     setParams(next);
@@ -443,24 +659,30 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     return { key: k, dimLabel, text: optionLabel(opts, val) };
   });
 
-  const hasAnyFilter = Boolean(q.trim()) || activeEntries.length > 0 || Boolean(signal) || hasConflict || hideZero;
+  const hasAnyFilter =
+    Boolean(q.trim()) || activeEntries.length > 0 || Boolean(signal) || hasConflict || hideZero || inDecision;
 
   const items = data?.items ?? [];
   const groups: StudyGroup[] = [];
   const groupMap = new Map<string, StudyGroup>();
   for (const item of items) {
-    const gid = item.pmid || item.paperId || `slice:${item.sliceId}`;
+    const gid = item.pmid || item.paperId || `slice:${item.sliceId}:${item.claimKind}`;
     let g = groupMap.get(gid);
     if (!g) {
       g = {
         id: gid,
-        title: item.paperTitle || (item.pmid ? `PMID ${item.pmid}` : `Slice · ${item.sliceId}`),
+        title:
+          item.paperTitle ||
+          (item.pmid
+            ? `PMID ${item.pmid}`
+            : `${label(item.claimKind)} syntheses · ${item.sliceId}`),
         year: item.paperYear,
         pmid: item.pmid,
         paperId: item.paperId,
         claims: [],
         conflicts: 0,
         openDefeaters: 0,
+        decisionCount: 0,
       };
       groupMap.set(gid, g);
       groups.push(g);
@@ -468,9 +690,11 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     g.claims.push(item);
     if (item.hasConflict) g.conflicts++;
     if (item.openDefeatersCount > 0) g.openDefeaters++;
+    if (item.inDecision) g.decisionCount++;
   }
   const conflictCount = items.filter(i => i.hasConflict).length;
   const openDefeaterClaims = items.filter(i => i.openDefeatersCount > 0).length;
+  const decisionClaimCount = items.filter(i => i.inDecision).length;
 
   return (
     <>
@@ -482,6 +706,15 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
             value={q}
             onChange={next => setParams({ q: next })}
           />
+          <select
+            aria-label="Sort claims"
+            value={sort ?? (q.trim() ? "relevance" : "priority")}
+            onChange={e => setParams({ sort: e.target.value })}
+          >
+            <option value="priority">Sort: Decision-cited first</option>
+            <option value="relevance">Sort: Search relevance</option>
+            <option value="newest">Sort: Newest study</option>
+          </select>
           {hasAnyFilter && (
             <button type="button" className="subtle" onClick={clearAll}>
               <X size={14} /> Clear all
@@ -493,12 +726,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
           {PRESETS.map(p => {
             const isPressed = Object.entries(p.params).every(([k, v]) => params.get(k) === v);
             return (
-              <button
-                key={p.title}
-                type="button"
-                aria-pressed={isPressed}
-                onClick={() => applyPreset(p.params)}
-              >
+              <button key={p.title} type="button" aria-pressed={isPressed} onClick={() => applyPreset(p.params)}>
                 {p.title}
               </button>
             );
@@ -595,6 +823,14 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
             <label>
               <input
                 type="checkbox"
+                checked={inDecision}
+                onChange={e => setParams({ inDecision: e.target.checked ? "1" : undefined })}
+              />
+              In decision models only
+            </label>
+            <label>
+              <input
+                type="checkbox"
                 checked={hasConflict}
                 onChange={e => setParams({ conflict: e.target.checked ? "1" : undefined })}
               />
@@ -643,24 +879,17 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
         <>
           <div className="spread results-bar">
             <p className="meta">
-              {items.length} shown across {groups.length} {groups.length === 1 ? "study" : "studies"}
+              {items.length} shown across {groups.length} {groups.length === 1 ? "group" : "groups"}
+              {decisionClaimCount > 0 && ` · ${decisionClaimCount} in decision models`}
               {conflictCount > 0 && ` · ${conflictCount} source ${conflictCount === 1 ? "conflict" : "conflicts"}`}
               {openDefeaterClaims > 0 && ` · ${openDefeaterClaims} with open defeaters`}
               {data.hasMore ? " · More matches available" : ""}
             </p>
             <div className="view-switch" role="group" aria-label="Display mode">
-              <button
-                type="button"
-                aria-pressed={!groupByStudy}
-                onClick={() => setParams({ view: undefined })}
-              >
+              <button type="button" aria-pressed={!groupByStudy} onClick={() => setParams({ view: undefined })}>
                 <List size={14} /> Flat list
               </button>
-              <button
-                type="button"
-                aria-pressed={groupByStudy}
-                onClick={() => setParams({ view: "study" })}
-              >
+              <button type="button" aria-pressed={groupByStudy} onClick={() => setParams({ view: "study" })}>
                 <Layers size={14} /> Group by study ({groups.length})
               </button>
             </div>

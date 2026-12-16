@@ -104,6 +104,38 @@ export type ClaimDefeaterSummary = {
   statement: string;
 };
 
+export type ClaimPremiseSummary = {
+  id: string;
+  sliceId: string;
+  kind: string;
+  statement: string;
+  evidenceCount: number;
+  searchesCount: number;
+  openDefeatersCount: number;
+  applicabilityNotes: string[];
+};
+
+export type ClaimDecisionRef = {
+  sliceId: string;
+  id: string;
+  title: string;
+};
+
+export type ClaimEvidenceRef = {
+  resultId: string;
+  key: string;
+  rev: string;
+  pmid?: string;
+  paperId?: string;
+  paperTitle?: string;
+  paperYear?: number;
+  hasConflict: boolean;
+  direction?: string;
+  inference?: string;
+  applicability?: Record<string, string>;
+  overlapNote?: string;
+};
+
 export type ExplorerClaimDoc = {
   claimKey: string;
   sliceId: string;
@@ -133,6 +165,10 @@ export type ExplorerClaimDoc = {
   paperYear?: number;
   openDefeatersCount: number;
   defeatersJson?: string;
+  evidenceRefsJson?: string;
+  premisesJson?: string;
+  decisionsJson?: string;
+  inDecision: boolean;
   searchText: string;
 };
 
@@ -305,6 +341,8 @@ export function buildClaimFacetDoc(
     entityName: (id: string) => string | undefined;
     evidenceMeta?: (resultId: string) => ClaimEvidenceMeta | undefined;
     defeatersForClaim?: (claimId: string) => ClaimDefeaterSummary[];
+    premiseSummary?: (premiseId: string) => ClaimPremiseSummary | undefined;
+    decisionsForClaim?: (claimId: string) => ClaimDecisionRef[];
   },
 ): ExplorerClaimDoc {
   const sit = (claim.situation && typeof claim.situation === "object" ? claim.situation : {}) as Record<string, unknown>;
@@ -401,6 +439,7 @@ export function buildClaimFacetDoc(
   const evList = Array.isArray(claim.evidence) ? (claim.evidence as Array<Record<string, unknown>>) : [];
   let primaryEv: ClaimEvidenceMeta | undefined;
   let anyConflict = false;
+  const evidenceRefs: ClaimEvidenceRef[] = [];
   for (const ev of evList) {
     const rid = typeof ev?.result === "string" ? ev.result : undefined;
     if (!rid) continue;
@@ -408,8 +447,40 @@ export function buildClaimFacetDoc(
     if (meta) {
       if (!primaryEv) primaryEv = meta;
       if (meta.hasConflict) anyConflict = true;
+      if (evidenceRefs.length < 6) {
+        const appRaw = ev.applicability && typeof ev.applicability === "object" ? (ev.applicability as Record<string, unknown>) : undefined;
+        const appEntries = appRaw
+          ? Object.entries(appRaw).filter(([, v]) => typeof v === "string" && v.trim())
+          : [];
+        evidenceRefs.push({
+          resultId: rid,
+          key: meta.key,
+          rev: meta.rev,
+          pmid: meta.pmid,
+          ...(meta.paperId ? { paperId: meta.paperId } : {}),
+          ...(meta.paperTitle ? { paperTitle: meta.paperTitle } : {}),
+          ...(meta.paperYear ? { paperYear: meta.paperYear } : {}),
+          hasConflict: meta.hasConflict,
+          ...(typeof ev.direction === "string" ? { direction: ev.direction } : {}),
+          ...(typeof ev.inference === "string" ? { inference: ev.inference } : {}),
+          ...(appEntries.length > 0 ? { applicability: Object.fromEntries(appEntries) as Record<string, string> } : {}),
+          ...(typeof ev.overlapNote === "string" && ev.overlapNote.trim() ? { overlapNote: clip(ev.overlapNote, 280) } : {}),
+        });
+      }
     }
   }
+
+  const premiseIds = Array.isArray(claim.premises)
+    ? claim.premises.filter((p): p is string => typeof p === "string")
+    : [];
+  const premises: ClaimPremiseSummary[] = [];
+  for (const pid of premiseIds) {
+    const sum = lookups.premiseSummary?.(pid);
+    if (sum) premises.push(sum);
+  }
+
+  const decisions = lookups.decisionsForClaim?.(claimId) ?? [];
+  const inDecision = decisions.length > 0;
 
   const defeaters = lookups.defeatersForClaim?.(claimId) ?? [];
   const openDefeatersCount = defeaters.filter(d => d.status === "open").length;
@@ -431,6 +502,7 @@ export function buildClaimFacetDoc(
     ...payloads.map(v => facetToken("payload", v)),
     ...(signal !== "conduct" ? [facetToken("sig", "clinical")] : []),
     ...(!isZeroCount ? [facetToken("nz", "1")] : []),
+    ...(inDecision ? [facetToken("dec", "1")] : []),
   ];
 
   // Put facet tokens FIRST so clipping never drops a structured filter token
@@ -445,6 +517,8 @@ export function buildClaimFacetDoc(
       endpoint,
       primaryEv?.pmid,
       primaryEv?.paperTitle,
+      ...decisions.map(d => d.title),
+      ...premises.map(p => p.id),
       ...subtypes,
       ...settings,
       ...drugs,
@@ -489,6 +563,10 @@ export function buildClaimFacetDoc(
       : {}),
     openDefeatersCount,
     ...(defeaters.length > 0 ? { defeatersJson: JSON.stringify(defeaters.slice(0, 6)) } : {}),
+    ...(evidenceRefs.length > 0 ? { evidenceRefsJson: JSON.stringify(evidenceRefs) } : {}),
+    ...(premises.length > 0 ? { premisesJson: JSON.stringify(premises.slice(0, 8)) } : {}),
+    ...(decisions.length > 0 ? { decisionsJson: JSON.stringify(decisions.slice(0, 6)) } : {}),
+    inDecision,
     searchText,
   };
   return { ...base, sha256: sha256Hex(canonical(base)) };
@@ -843,6 +921,80 @@ async function buildCorpusInMemory() {
     map.set(val, (map.get(val) ?? 0) + 1);
   };
 
+  // Pre-index all claims and decision-model references across all slices so cross-slice premises & decision links resolve in O(1).
+  const globalPremiseIndex = new Map<string, ClaimPremiseSummary>();
+  const globalDecisionsByClaim = new Map<string, ClaimDecisionRef[]>();
+  const collectClaimIds = (obj: unknown, out: Set<string>) => {
+    if (!obj || typeof obj !== "object") return;
+    if (Array.isArray(obj)) {
+      for (const x of obj) collectClaimIds(x, out);
+      return;
+    }
+    const rec = obj as Record<string, unknown>;
+    if (typeof rec.claim === "string") out.add(rec.claim);
+    for (const [k, v] of Object.entries(rec)) {
+      if (k === "claims" && Array.isArray(v)) {
+        for (const id of v) if (typeof id === "string") out.add(id);
+      } else {
+        collectClaimIds(v, out);
+      }
+    }
+  };
+  for (const [sid, cols] of slices) {
+    const openByClaim = new Map<string, number>();
+    if (Array.isArray(cols.defeaters)) {
+      for (const rawDef of cols.defeaters) {
+        const d = rawDef as Record<string, unknown>;
+        const target = (d.target as { claim?: string } | undefined)?.claim;
+        if (target && d.status === "open") openByClaim.set(target, (openByClaim.get(target) ?? 0) + 1);
+      }
+    }
+    if (Array.isArray(cols.claims)) {
+      for (const rawC of cols.claims) {
+        const c = rawC as Record<string, unknown>;
+        const cid = typeof c.id === "string" ? c.id : "";
+        if (!cid) continue;
+        const evArr = Array.isArray(c.evidence) ? (c.evidence as Array<Record<string, unknown>>) : [];
+        const notes: string[] = [];
+        for (const ev of evArr) {
+          const app = ev.applicability && typeof ev.applicability === "object" ? (ev.applicability as Record<string, unknown>) : null;
+          if (!app) continue;
+          for (const [ak, av] of Object.entries(app)) {
+            if (typeof av === "string" && av.trim() && notes.length < 4) {
+              notes.push(`${humanizeSlug(ak)}: ${clip(av.trim(), 180)}`);
+            }
+          }
+        }
+        globalPremiseIndex.set(cid, {
+          id: cid,
+          sliceId: sid,
+          kind: typeof c.kind === "string" ? c.kind : "claim",
+          statement: clip(String(c.statement ?? cid), 340),
+          evidenceCount: evArr.length,
+          searchesCount: Array.isArray(c.searches) ? c.searches.length : 0,
+          openDefeatersCount: openByClaim.get(cid) ?? 0,
+          applicabilityNotes: notes,
+        });
+      }
+    }
+    if (Array.isArray(cols.decisions)) {
+      for (const rawDec of cols.decisions) {
+        const dec = rawDec as Record<string, unknown>;
+        const did = typeof dec.id === "string" ? dec.id : "";
+        const dtitle = typeof dec.title === "string" ? dec.title : did;
+        const refs = new Set<string>();
+        collectClaimIds(dec, refs);
+        for (const cid of refs) {
+          const list = globalDecisionsByClaim.get(cid) ?? [];
+          if (!list.some(x => x.sliceId === sid && x.id === did)) {
+            list.push({ sliceId: sid, id: did, title: clip(dtitle, 120) });
+            globalDecisionsByClaim.set(cid, list);
+          }
+        }
+      }
+    }
+  }
+
   slices.forEach(([sliceId, collections], sliceOrdinal) => {
     incEvidence("slice");
     const sliceValue = { collections: Object.keys(collections) };
@@ -877,6 +1029,8 @@ async function buildCorpusInMemory() {
       ...claimLookups,
       evidenceMeta: (resultId: string) => resultMetaById.get(resultId),
       defeatersForClaim: (claimId: string) => defeatersByClaim.get(claimId) ?? [],
+      premiseSummary: (premiseId: string) => globalPremiseIndex.get(premiseId),
+      decisionsForClaim: (claimId: string) => globalDecisionsByClaim.get(claimId) ?? [],
     };
 
     const counts: Record<string, number> = {};

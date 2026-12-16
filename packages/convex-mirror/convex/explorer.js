@@ -81,6 +81,10 @@ const claimFields = {
   paperYear: v.optional(v.number()),
   openDefeatersCount: v.optional(v.number()),
   defeatersJson: v.optional(v.string()),
+  evidenceRefsJson: v.optional(v.string()),
+  premisesJson: v.optional(v.string()),
+  decisionsJson: v.optional(v.string()),
+  inDecision: v.optional(v.boolean()),
   searchText: v.string(),
 };
 
@@ -440,6 +444,8 @@ export const searchClaims = query({
     signal: v.optional(v.string()),
     hasConflict: v.optional(v.boolean()),
     hideZero: v.optional(v.boolean()),
+    inDecision: v.optional(v.boolean()),
+    sort: v.optional(v.union(v.literal("priority"), v.literal("relevance"), v.literal("newest"))),
     limit: v.optional(v.number()),
   },
   handler: async (
@@ -460,6 +466,8 @@ export const searchClaims = query({
       signal,
       hasConflict,
       hideZero,
+      inDecision,
+      sort,
       limit,
     },
   ) => {
@@ -475,9 +483,12 @@ export const searchClaims = query({
     if (payload) tokens.push(facetToken("payload", payload));
     if (signal === "clinical") tokens.push(facetToken("sig", "clinical"));
     if (hideZero) tokens.push(facetToken("nz", "1"));
+    if (inDecision) tokens.push(facetToken("dec", "1"));
     const exactSignal = signal && signal !== "clinical" ? signal : undefined;
+    const activeSort = sort ?? (text ? "relevance" : "priority");
 
     const searchQuery = [text, ...tokens].filter(Boolean).join(" ");
+    const candidateLimit = activeSort === "relevance" ? Math.min(take * 4, 300) : 450;
     let docs;
     if (searchQuery) {
       docs = await ctx.db
@@ -490,35 +501,36 @@ export const searchClaims = query({
           if (sliceId) builder = builder.eq("sliceId", sliceId);
           if (exactSignal) builder = builder.eq("signal", exactSignal);
           if (hasConflict !== undefined) builder = builder.eq("hasConflict", hasConflict);
+          if (inDecision !== undefined) builder = builder.eq("inDecision", inDecision);
           return builder;
         })
-        .take(Math.min(take * 4, 300));
+        .take(candidateLimit);
     } else if (sliceId) {
       docs = await ctx.db
         .query("explorerClaims")
         .withIndex("by_slice_kind", idx =>
           claimKind ? idx.eq("sliceId", sliceId).eq("claimKind", claimKind) : idx.eq("sliceId", sliceId),
         )
-        .take(Math.min(take * 4, 300));
+        .take(candidateLimit);
     } else if (cancer) {
       docs = await ctx.db
         .query("explorerClaims")
         .withIndex("by_cancer_kind", idx =>
           claimKind ? idx.eq("cancer", cancer).eq("claimKind", claimKind) : idx.eq("cancer", cancer),
         )
-        .take(Math.min(take * 4, 300));
+        .take(candidateLimit);
     } else if (endpoint) {
       docs = await ctx.db
         .query("explorerClaims")
         .withIndex("by_endpoint", idx => idx.eq("endpoint", endpoint))
-        .take(Math.min(take * 4, 300));
+        .take(candidateLimit);
     } else if (claimKind) {
       docs = await ctx.db
         .query("explorerClaims")
         .withIndex("by_kind", idx => idx.eq("claimKind", claimKind))
-        .take(Math.min(take * 4, 300));
+        .take(candidateLimit);
     } else {
-      docs = await ctx.db.query("explorerClaims").withIndex("by_cancer_kind").take(Math.min(take * 4, 300));
+      docs = await ctx.db.query("explorerClaims").withIndex("by_cancer_kind").take(candidateLimit);
     }
 
     const filtered = docs.filter(d => {
@@ -530,6 +542,7 @@ export const searchClaims = query({
       if (signal === "clinical" && d.signal === "conduct") return false;
       if (hasConflict === true && !d.hasConflict) return false;
       if (hideZero && d.isZeroCount) return false;
+      if (inDecision === true && !d.inDecision) return false;
       if (subtype && !d.subtypes.includes(subtype)) return false;
       if (setting && !d.settings.includes(setting)) return false;
       if (stage && !d.stages.includes(stage)) return false;
@@ -540,17 +553,54 @@ export const searchClaims = query({
       return true;
     });
 
+    if (activeSort === "priority") {
+      const score = d =>
+        (d.inDecision ? 1000 : 0) +
+        (d.claimKind === "effect" || d.claimKind === "translation" || d.claimKind === "absence" ? 200 : 0) +
+        (d.hasConflict ? 100 : 0) +
+        (d.signal === "efficacy" ? 50 : 0) -
+        (d.signal === "conduct" ? 100 : 0) -
+        (d.isZeroCount ? 150 : 0);
+      filtered.sort((a, b) => score(b) - score(a) || (b.paperYear ?? 0) - (a.paperYear ?? 0));
+    } else if (activeSort === "newest") {
+      filtered.sort((a, b) => (b.paperYear ?? 0) - (a.paperYear ?? 0) || (b.inDecision ? 1 : 0) - (a.inDecision ? 1 : 0));
+    }
+
     const hasMore = filtered.length > take;
     const page = filtered.slice(0, take);
 
     const hydrated = await Promise.all(
       page.map(async d => {
-        const [body, evBody] = await Promise.all([
-          ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", d.rev)).unique(),
-          d.evidenceRev
-            ? ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", d.evidenceRev)).unique()
-            : Promise.resolve(null),
-        ]);
+        const evRefs = d.evidenceRefsJson ? JSON.parse(d.evidenceRefsJson) : [];
+        const bodyPromise = ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", d.rev)).unique();
+        const evPromises =
+          evRefs.length > 0
+            ? evRefs.map(async ref => {
+                const evBody = ref.rev
+                  ? await ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", ref.rev)).unique()
+                  : null;
+                return { ...ref, body: evBody ? JSON.parse(evBody.json) : null };
+              })
+            : d.evidenceRev
+              ? [
+                  ctx.db
+                    .query("bodies")
+                    .withIndex("by_rev", bq => bq.eq("rev", d.evidenceRev))
+                    .unique()
+                    .then(evBody => ({
+                      resultId: d.evidenceKey ?? "",
+                      key: d.evidenceKey ?? "",
+                      rev: d.evidenceRev,
+                      pmid: d.pmid ?? null,
+                      paperId: d.paperId ?? null,
+                      paperTitle: d.paperTitle ?? null,
+                      paperYear: d.paperYear ?? null,
+                      hasConflict: Boolean(d.hasConflict),
+                      body: evBody ? JSON.parse(evBody.json) : null,
+                    })),
+                ]
+              : [];
+        const [body, evidenceItems] = await Promise.all([bodyPromise, Promise.all(evPromises)]);
         return {
           kind: "claim",
           key: d.claimKey,
@@ -573,6 +623,9 @@ export const searchClaims = query({
           signal: d.signal ?? "efficacy",
           isZeroCount: Boolean(d.isZeroCount),
           hasConflict: Boolean(d.hasConflict),
+          inDecision: Boolean(d.inDecision),
+          decisions: d.decisionsJson ? JSON.parse(d.decisionsJson) : [],
+          premises: d.premisesJson ? JSON.parse(d.premisesJson) : [],
           evidenceKey: d.evidenceKey ?? null,
           pmid: d.pmid ?? null,
           paperId: d.paperId ?? null,
@@ -580,7 +633,8 @@ export const searchClaims = query({
           paperYear: d.paperYear ?? null,
           openDefeatersCount: d.openDefeatersCount ?? 0,
           defeaters: d.defeatersJson ? JSON.parse(d.defeatersJson) : [],
-          evidenceBody: evBody ? JSON.parse(evBody.json) : null,
+          evidenceItems,
+          evidenceBody: evidenceItems[0]?.body ?? null,
           body: body ? JSON.parse(body.json) : null,
         };
       }),

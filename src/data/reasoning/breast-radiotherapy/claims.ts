@@ -31,20 +31,20 @@ function withInitialReport(update: ClaimInput, initial: string, overlapNote: str
 }
 
 export const claims: ClaimInput[] = [
-  withInitialReport(report("boost-20y", "effect", "After conventional whole-breast irradiation, a 16 Gy boost reduced recurrence in the treated breast at 20 years from 16.4% to 12.0%."),
+  withInitialReport(report("boost-20y", "effect", "In the EORTC breast-conserving boost trial, adding a 16 Gy boost after conventional whole-breast irradiation reduced recurrence in the treated breast at 20 years from 16.4% to 12.0%."),
     "brt-boost-5y", "The original analysis documents the conventional whole-breast dose before boost allocation."),
-  report("boost-os", "effect", "The boost trial found no significant overall survival benefit at 20 years (59.7% with a boost versus 61.1% without)."),
-  report("fibrosis", "safety", "Severe fibrosis at 20 years rose from 1.8% without a boost to 5.2% with one."),
+  report("boost-os", "effect", "In the EORTC breast-conserving boost trial, adding a boost showed no significant overall survival benefit at 20 years (59.7% with a boost versus 61.1% without; HR 1.05, 99% CI 0.92 to 1.19)."),
+  report("fibrosis", "safety", "In the EORTC breast-conserving boost trial, severe fibrosis at 20 years rose from 1.8% without a boost to 5.2% with one."),
   report("import", "effect", "In IMPORT HIGH the 48 Gy integrated boost met the non-inferiority criterion for breast recurrence at five years (2.0% versus 1.9% with a sequential boost)."),
   report("rtog", "effect", "RTOG 1005 met its non-inferiority criterion with a boost during 15 whole-breast treatments, with seven-year recurrence of 2.6% versus 2.2% after a sequential boost."),
   report("fast-10y", "effect", "In FAST-Forward, ten-year ipsilateral breast recurrence was 2.1% after 26 Gy in five fractions and 3.6% after 40 Gy in 15 fractions to the breast or chest wall."),
-  report("fast-late", "safety", "At ten years clinicians recorded moderate or marked breast or chest wall changes in 14.4% after 26 Gy, 19.3% after 27 Gy and 13.1% after 40 Gy among those assessed."),
+  report("fast-late", "safety", "In FAST-Forward, clinicians recorded moderate or marked breast or chest wall changes at ten years in 14.4% after 26 Gy, 19.3% after 27 Gy and 13.1% after 40 Gy among those assessed."),
   report("start", "effect", "START-B found no significant difference in ten-year locoregional relapse after 40 Gy in 15 fractions versus 50 Gy in 25 (4.3% versus 5.5%)."),
   report("hypog", "safety", "For regional nodal treatment, HypoG-01 found 40 Gy in 15 fractions non-inferior to 50 Gy in 25 for arm lymphoedema (23.4% versus 22.2% at three years)."),
   report("pmrt", "effect", "After mastectomy for high-risk disease, 43.5 Gy in 15 fractions to the chest wall and nodes met the non-inferiority criterion for five-year locoregional recurrence (8.3% versus 8.1% with 50 Gy in 25)."),
   report("charm", "safety", "RT CHARM reported reconstruction complications at 24 months in 12.3% after 16 fractions versus 10.2% after 25, within its non-inferiority margin."),
   report("fabrec", "effect", "After immediate implant-based reconstruction, FABREC found no significant difference in change in physical well-being at six months between 16 and 25 treatments."),
-  report("heart", "safety", "A historical case-control study linked each additional gray of mean heart dose to a 7.4% relative increase in the rate of major coronary events (95% confidence interval 2.9% to 14.5%).", "observational-comparison"),
+  report("heart", "safety", "In the Darby et al. historical case-control study of women irradiated for breast cancer, each additional gray of mean heart dose was linked to a 7.4% relative increase in major coronary events (95% confidence interval 2.9% to 14.5%).", "observational-comparison"),
   report("prime-local", "effect", "In PRIME II, women aged 65 or older with small node-negative hormone receptor-positive cancers receiving endocrine therapy had more local recurrence at ten years without radiotherapy (9.5% versus 0.9%).", "randomized-comparison", primeAge),
   report("prime-os", "effect", "PRIME II reported similar ten-year survival without and with radiotherapy (80.8% versus 80.7%) in its selected older population.", "randomized-comparison", primeAge),
   report("lumina", "rate", "In the prospective single-arm LUMINA cohort aged at least 55 with grade 1 or 2 T1N0 luminal A disease and endocrine therapy, five-year local recurrence without irradiation was 2.3%.", "single-arm",
@@ -57,16 +57,19 @@ export const claims: ClaimInput[] = [
   {
     id: "brt-pembrolizumab-timing", kind: "translation", situation: PEMBRO, intervention: ["pembrolizumab"],
     premises: ["brt-no-randomized-timing-pembrolizumab", "brt-pembro"],
-    statement: "The retrospective comparison can inform a discussion of skin reactions during pembrolizumab, but it cannot establish whether separating the treatments would reduce toxicity.",
+    statement: "For locally advanced triple-negative breast cancer after neoadjuvant chemo-immunotherapy, no randomized trial compares concurrent versus sequential pembrolizumab with postoperative breast radiotherapy; the retrospective series of 89 patients (grade 1 dermatitis in 83.3% with concurrent pembrolizumab versus 43.9% with radiotherapy alone) informs discussion of skin reactions, but cannot establish whether separating the treatments reduces toxicity.",
+    assumption: "Radiotherapy alone is not a randomized sequential pembrolizumab arm, and short retrospective follow-up cannot exclude late toxicity differences.",
   },
   {
     id: "brt-capecitabine-timing", kind: "translation", situation: { ...RESIDUAL_AFTER_IO, concurrentSystemicRt: ["capecitabine"] },
     intervention: ["capecitabine"], premises: ["brt-no-randomized-timing-capecitabine", "capecitabine-with-radiotherapy"],
-    statement: "The capecitabine cohorts can inform discussion of dermatitis, but differences in who received each schedule could explain the observed survival difference.",
+    statement: "For residual stage II or III triple-negative breast cancer, no randomized trial compares concurrent versus sequential capecitabine with postoperative breast radiotherapy: the Turkish cohort reported grade 3 dermatitis in 8 of 95 patients during concurrent treatment, while the Korean cohort's higher 4-year disease-free survival with concurrent versus sequential therapy (74.6% versus 63.7%) could reflect baseline differences in who received each schedule.",
+    assumption: "Neither observational cohort establishes outcomes or dermatitis risk after neoadjuvant pembrolizumab; the Turkish cohort excluded concurrent pembrolizumab and the Korean cohort did not record neoadjuvant immunotherapy.",
   },
   {
     id: "brt-olaparib-timing", kind: "translation", situation: { ...RESIDUAL_AFTER_IO_BRCA, concurrentSystemicRt: ["olaparib"] },
     intervention: ["olaparib"], premises: ["brt-no-randomized-timing-olaparib", "olaparib-with-radiotherapy-skin"],
-    statement: "The dermatitis signal from adding olaparib in inflammatory disease warrants discussion, while the dose-finding study in triple-negative disease cannot determine which schedule is safer.",
+    statement: "For residual BRCA-mutated triple-negative breast cancer, no randomized trial compares concurrent versus sequential olaparib with postoperative breast radiotherapy: adding olaparib raised grade 3 radiation dermatitis in SWOG S1706 (18 of 73 versus 4 of 73 in inflammatory breast cancer), while the dose-finding study in residual triple-negative disease (2 of 24) cannot determine which schedule is safer.",
+    assumption: "SWOG S1706 enrolled inflammatory breast cancer across receptor subtypes without BRCA selection, and neither study establishes safety after neoadjuvant pembrolizumab.",
   },
 ];

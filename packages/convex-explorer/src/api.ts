@@ -34,6 +34,36 @@ export type ClaimDefeater = {
   status: string;
   statement: string;
 };
+export type ClaimPremise = {
+  id: string;
+  sliceId: string;
+  kind: string;
+  statement: string;
+  evidenceCount: number;
+  searchesCount: number;
+  openDefeatersCount: number;
+  applicabilityNotes: string[];
+};
+export type ClaimDecision = {
+  sliceId: string;
+  id: string;
+  title: string;
+};
+export type ClaimEvidenceItem = {
+  resultId: string;
+  key: string;
+  rev: string;
+  pmid?: string | null;
+  paperId?: string | null;
+  paperTitle?: string | null;
+  paperYear?: number | null;
+  hasConflict: boolean;
+  direction?: string;
+  inference?: string;
+  applicability?: Record<string, string>;
+  overlapNote?: string;
+  body: Fields | null;
+};
 export type ClaimRow = Row & {
   sliceId: string;
   claimId: string;
@@ -52,6 +82,9 @@ export type ClaimRow = Row & {
   signal: string;
   isZeroCount: boolean;
   hasConflict: boolean;
+  inDecision: boolean;
+  decisions: ClaimDecision[];
+  premises: ClaimPremise[];
   evidenceKey: string | null;
   pmid: string | null;
   paperId: string | null;
@@ -59,8 +92,10 @@ export type ClaimRow = Row & {
   paperYear: number | null;
   openDefeatersCount: number;
   defeaters: ClaimDefeater[];
+  evidenceItems: ClaimEvidenceItem[];
   evidenceBody: Fields | null;
 };
+export type ClaimSort = "priority" | "relevance" | "newest";
 export type ClaimSearchArgs = {
   q?: string;
   cancer?: string;
@@ -77,6 +112,8 @@ export type ClaimSearchArgs = {
   signal?: string;
   hasConflict?: boolean;
   hideZero?: boolean;
+  inDecision?: boolean;
+  sort?: ClaimSort;
   limit?: number;
 };
 export type Stats = {

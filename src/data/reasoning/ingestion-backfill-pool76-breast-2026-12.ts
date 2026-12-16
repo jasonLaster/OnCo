@@ -119,7 +119,7 @@ const rows: [string, Endpoint, keyof typeof limits, string][] = [
   ["p76-na-brca", "pathologic-complete-response", "naMarker", "Across regimens the odds ratio for complete response was 3.74 (95% CI 1.58 to 8.82) for germline BRCA carriers versus noncarriers."],
   ["p76-na-odds-mut", "pathologic-complete-response", "naSub", "For germline BRCA carriers, the odds ratio for complete response with versus without carboplatin was 2.75 (95% CI 0.58 to 12.98)."],
   ["p76-na-odds-wt", "pathologic-complete-response", "naSub", "For BRCA wild type, the odds ratio for complete response with versus without carboplatin was 1.67 (95% CI 0.75 to 3.68)."],
-  ["p76-na-os", "overall-survival", "naSurvival", "For overall survival, the hazard ratio with versus without carboplatin was 1.14 (95% CI 0.58 to 2.22)."],
+  ["p76-na-os", "overall-survival", "naSurvival", "In NACATRINE (neoadjuvant chemotherapy for stage II or III triple-negative breast cancer), the overall survival hazard ratio with versus without carboplatin was 1.14 (95% CI 0.58 to 2.22)."],
   ["p76-na-os-median", "overall-survival", "naSurvival", "Median overall survival had not been reached after median follow-up of 47.7 months."],
   ["p76-na-rfs", "recurrence-free-survival", "naSurvival", "For recurrence-free survival, the hazard ratio with versus without carboplatin was 1.19 (95% CI 0.65 to 2.21)."],
   ["p76-na-rfs-median", "recurrence-free-survival", "naSurvival", "Median recurrence-free survival had not been reached after median follow-up of 47.7 months."],

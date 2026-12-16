@@ -60,6 +60,30 @@ const NOT_OA = `<?xml version="1.0"?><ns4:errorBean xmlns:ns4="http://webservice
   "<errMsg>Article with id PMC456 is not open access one</errMsg></ns4:errorBean>";
 
 describe("supplement spans", () => {
+  it("checks the named inline Extended Data table before looking for an appendix", async () => {
+    const xml = article.replace("</body>", `
+      <table-wrap><label>Table 3</label><table><tr><td>Arm</td><td>10</td></tr></table></table-wrap>
+      <table-wrap><label>Extended Data Table 3.</label><table><tr><td>Arm</td><td>12</td></tr></table>
+        <table-wrap-foot><fn>Only evaluable patients.</fn></table-wrap-foot></table-wrap>
+      <table-wrap><label>Extended Data Table 4</label><table><tr><td>Arm</td><td>14</td></tr></table></table-wrap>
+      <table-wrap><table><tr><td>Arm</td><td>16</td></tr></table></table-wrap></body>`);
+    const checks = await verifyPaper("123", spans([
+      ["Extended Data Table 3, cohort A", "Arm | 12"],
+      ["Results, Extended Data Table 4", "Arm 14"],
+      ["Extended Data Table 3, footnote", "Only evaluable patients."],
+      ["Table 3", "Arm | 12"],
+      ["Extended Data Table 3", "Arm | 10"],
+      ["Results, Extended Data Table 3", "Arm | 14"],
+      ["Extended Data Table 3", "Arm | 16"],
+      ["Extended Data Table 5", "Arm | 12"],
+      ["Extended Data Table 3", "12 vs 21"],
+      ["Supplementary Table S1", "Arm | 12"],
+      ["Appendix", "12 vs 21"],
+    ]), async () => new Response(xml), false);
+    expect(checks.slice(0, 4).map(c => c.status)).toEqual(["matched-table", "matched-table", "matched-footnote", "mismatch"]);
+    for (const check of checks.slice(4)) expect(check.status, check.location).toBe("in-supplementary-appendix");
+  });
+
   it("verifies an appendix span against the supplement's text layer, naming the file and PDF page", async () => {
     const cacheDir = mkdtempSync(join(tmpdir(), "onco-supp-test-"));
     const urls: string[] = [];

@@ -34,6 +34,41 @@ describe("extraction checklist", () => {
     expect(item(p, "primary-efficacy").score).toBe(1);
   });
 
+  it("scores a primary Bayesian decision and its uncertainty independently on the same result", () => {
+    const credibleInterval = { lower: 12, upper: 44, levelPercent: 95 };
+    const posteriorProbability = { statement: "Probability of a go decision", probability: 0.13 };
+    const model = {
+      kind: "model-estimated-proportion", analysis: "co-primary", endpoint: "Durable clinical benefit",
+      groups: [{ group: "A", estimatedPercent: 25, credibleInterval }], posteriorProbability,
+      source: { section: "full-text", text: "25% (12 - 44) | 0.13" },
+    };
+    const score = (changes: object) => item(only(empty({ paperResults: { "1": [r({ ...model, ...changes })] } })), "primary-efficacy");
+    expect(score({})).toMatchObject({ score: 1, missing: [] });
+    expect(score({ groups: [{ group: "A", estimatedPercent: 25 }] })).toMatchObject({
+      score: 0.7, missing: ["primary result has no credible interval"],
+    });
+    for (const probability of [undefined, {}, { ...posteriorProbability, probability: 1.1 }, { ...posteriorProbability, statement: " " }]) {
+      expect(score({ posteriorProbability: probability })).toMatchObject({
+        score: 0.7, missing: ["primary result has no typed posterior probability"],
+      });
+    }
+    expect(score({ groups: [], posteriorProbability: undefined }).score).toBe(0.4);
+    expect(score({ analysis: "secondary" }).score).toBe(0.7);
+    expect(score({ source: { text: " " } }).score).toBe(0.4);
+    const partial = r({ ...model, id: "partial", posteriorProbability: undefined,
+      groups: [{ group: "A", estimatedPercent: 25, credibleInterval: { lower: 12, upper: 44 } }] });
+    const p = only(empty({ paperResults: { "1": [partial, r({ ...model, id: "model" })] } }));
+    expect(item(p, "primary-efficacy")).toMatchObject({ picks: ["model"], score: 1 });
+    expect(item(p, "typing").score).toBeCloseTo(0.5);
+  });
+
+  it("accepts a typed zero posterior probability on a primary relative effect", () => {
+    const row = hr({ analysis: "primary", credibleInterval: { lower: 0.5, upper: 0.9, levelPercent: 95 },
+      posteriorProbability: { statement: "Probability of harm", probability: 0 } });
+    const p = only(empty({ paperResults: { "1": [row] } }));
+    expect(item(p, "primary-efficacy")).toMatchObject({ score: 1, missing: [] });
+  });
+
   it("credits quoted diagnostic intervals over a bare sample count without inventing a primary or a test", () => {
     const lost = r({ id: "lost", kind: "reported-percentage", endpoint: "Lost samples", source: SRC });
     const accuracy = r({ kind: "diagnostic-accuracy", measures: [

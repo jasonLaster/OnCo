@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { radiationTrials } from "@/data/radiation-wave2";
+import n0574 from "@/data/paper-results-fulltext-pool159-pre2018-rcts-2026-12.json";
+import curb from "@/data/paper-results-fulltext-pool100-unread-2026-12.json";
+import { trials } from "@/data/trials";
 import { platformTrials } from "@/data/platform-trials-wave";
 import pool from "@/data/paper-results-fulltext-pool414-w65-2026-12.json";
 import breast from "@/data/paper-results-fulltext-wave25-breast-2026-12.json";
@@ -37,9 +41,9 @@ describe("corpus cross-surface consistency", () => {
     expect(report.belowFloor).toContain("New trial differences");
   });
 
-  it("checks both DCR and PFS and accepts their distinct populations and rounded medians", () => {
+  it("checks treatment uptake, DCR and PFS and accepts their distinct populations and rounded medians", () => {
     const report = run();
-    expect(report.counts).toMatchObject({ compared: 2, fields: 11, differences: 0 });
+    expect(report.counts).toMatchObject({ compared: 3, fields: 12, differences: 0 });
     expect(report.stalePapers).toEqual([]);
     expect(report.unreferenced).toEqual([]);
   });
@@ -76,7 +80,7 @@ describe("corpus cross-surface consistency", () => {
     const t = card(), dcr = t.outcomes.find(o => o.endpoint.startsWith("Disease control"))!;
     dcr.endpoint = dcr.endpoint.replace("6 months", "3 months");
     dcr.arms[0].n = 28;
-    expect(run(t).counts).toMatchObject({ compared: 1, differences: 0 });
+    expect(run(t).counts).toMatchObject({ compared: 2, differences: 0 });
   });
 
   it("checks an arm value but respects a different denominator explained in the note", () => {
@@ -276,7 +280,7 @@ describe("reviewed report vocabulary and baseline", () => {
     const evaluate = () => evaluateConsistency([{ id, outcomes, keyPapers: [], links: [] }], [article], { [pmid]: rows });
     const report = evaluate();
     expect(report.counts).toMatchObject({ compared: selected.length, differences: 0, stale: 0, unreferenced: 0 });
-    expect(report.floors).toMatchObject({ compared: 184, fields: 613, differences: 0, stale: 0, unreferenced: 0 });
+    expect(report.floors).toMatchObject({ compared: 318, fields: 1039, differences: 0, stale: 0, unreferenced: 0 });
     expect(report.belowFloor).not.toContain("New trial differences");
 
     if (id === "aaml1031") {
@@ -291,5 +295,115 @@ describe("reviewed report vocabulary and baseline", () => {
     const regression = evaluate();
     expect(regression.counts).toMatchObject({ compared: selected.length, fields: report.counts.fields, differences: expected });
     expect(regression.belowFloor).toContain("New trial differences");
+  });
+});
+
+describe("expanded trial-card comparisons", () => {
+  it.each([
+    ["MPR", "Major pathological response", "Pathological complete response"],
+    ["MPR", "Pathologic major response", "Major pathological response among resected patients"],
+    ["CBR", "Clinical benefit rate", "Clinical benefit at 24 weeks"],
+    ["MRD negativity (10⁻⁵)", "Minimal residual disease negative (10^-5)", "MRD negativity (10^-6)"],
+    ["MRD negativity", "Measurable residual disease negativity", "MRD-negative complete response"],
+  ])("checks %s without discarding the definition", (endpoint, match, other) => {
+    const o = { ...rate, endpoint };
+    expect(compare(o, [{ ...response, endpoint: match }]).counts).toMatchObject({ fields: 3, differences: 0 });
+    expect(compare(o, [{ ...response, endpoint: other }]).counts.fields).toBe(0);
+  });
+
+  it.each([
+    ["2-yr EFS", "Event-free survival", 24], ["three-year DFS", "Disease-free survival", 36],
+    ["iDFS at 60 mo", "Invasive disease-free survival", 60], ["RFS at five years", "Recurrence-free survival", 60],
+  ])("keeps %s distinct from another landmark, age or cumulative incidence", (endpoint, label, months) => {
+    const o = { ...rate, endpoint };
+    const row = { ...single, kind: "landmark-rate", endpoint: label, landmark: { value: months, unit: "months" },
+      groups: [{ group: "A", percent: 37.5, n: 8 }] };
+    expect(compare(o, [row]).counts).toMatchObject({ fields: 2, differences: 0 });
+    for (const patch of [{ landmark: { value: 12, unit: "months" } }, { timeScale: "attained-age", landmark: { value: months / 12, unit: "years" } },
+      { estimand: "cumulative-incidence" }, { endpoint: label + " at 1 year" }])
+      expect(compare(o, [{ ...row, ...patch }]).counts.fields).toBe(0);
+    expect(compare(o, [{ ...response, endpoint: label, assessment: "Cumulative events through " + months + " months" }]).counts.fields).toBe(0);
+  });
+
+  it("checks safety rates by arm, preserving severity and attribution", () => {
+    const o = { endpoint: "Grade 3–4 treatment-related adverse events", unit: "%",
+      arms: [{ name: "A", value: 12 }, { name: "B", value: 25 }] };
+    const row = { ...response, kind: "reported-percentage", groupBasis: "assigned-treatment", endpointType: "safety",
+      endpoint: "Grade 3 or 4 treatment-related adverse event", analysisSet: "safety", population: "Safety population",
+      adverseEventGrade: { minimum: 3, maximum: 4 }, groups: [{ group: "B", percent: 25 }, { group: "A", percent: 12 }] };
+    expect(compare(o, [row]).counts).toMatchObject({ fields: 2, differences: 0 });
+    for (const patch of [{ endpoint: "Grade 3 or higher treatment-related adverse events" },
+      { endpoint: "Grade 3-4 treatment-emergent adverse events" }, { adverseEventGrade: { minimum: 3 } },
+      { analysisSet: "intention-to-treat" }, { groups: [{ group: "A + B", percent: 25 }, { group: "A", percent: 12 }] }])
+      expect(compare(o, [{ ...row, ...patch }]).counts.fields).toBe(0);
+    const toxicity = { ...response, endpointType: "safety", analysisSet: "safety",
+      endpoint: "Grade ≥3 neutropenia", adverseEventGrade: { minimum: 3 } };
+    expect(compare({ ...rate, endpoint: "Grade 3 or worse neutropenia" }, [toxicity]).counts.fields).toBe(3);
+  });
+
+  it("uses counts for finer precision only when consistent with the printed rate", () => {
+    const o = { ...rate, arms: [{ name: "A", n: 17, value: 52.9, note: "9 of 17; 95% CI 29.2 to 76.7" }] };
+    const g = { group: "A", numerator: 9, denominator: 17, percent: 53,
+      confidenceInterval: { levelPercent: 95, lower: 29.2, upper: 76.7 } };
+    const row = { ...response, kind: "reported-percentage", groups: [g] };
+    expect(compare(o, [row]).counts).toMatchObject({ differences: 0, fields: 5 });
+    expect(compare(o, [{ ...row, groups: [{ ...g, percent: 55 }] }]).differences).toMatchObject([{ field: "value", verified: 55 }]);
+  });
+
+  it("requires the median, its unit and an unbounded group summary for median follow-up", () => {
+    const o = { ...survival, endpoint: "Median follow-up" };
+    const row = { ...single, kind: "continuous-summary", measure: "Follow-up", measureUnit: "months", endpoint: "Follow-up",
+      groups: [{ group: "A", summary: { statistic: "median", value: 8.2 } }] };
+    expect(compare(o, [row]).counts).toMatchObject({ fields: 1, differences: 0 });
+    for (const summary of [{ statistic: "mean", value: 8.2 }, { statistic: "median", value: 8.2, relation: "less-than" }])
+      expect(compare(o, [{ ...row, groups: [{ group: "A", summary }] }]).counts.fields).toBe(0);
+    expect(compare(o, [{ ...row, measureUnit: "years" }]).counts.fields).toBe(0);
+  });
+
+  it("does not infer a stratification choice from an unlabelled card P", () => {
+    const o = { ...rate, p: "0.42" };
+    const row = { ...response, source: { section: "full-text", text: "Log-rank test p=0.36; stratified p=0.42" },
+      hypothesisTest: { pValue: 0.36, test: "Log-rank" } };
+    expect(compare(o, [row]).counts).toMatchObject({ fields: 3, differences: 0 });
+  });
+});
+
+describe("exact JATS baseline", () => {
+  it("pins each evaluable denominator only once, and still rejects any other value", () => {
+    const id = "27458945", trial = radiationTrials.find(t => t.id === "alliance-n0574")!;
+    const outcomes = structuredClone(trial.outcomes!);
+    const rows = n0574[id].map(r => PaperResultSchema.parse(r));
+    const article = { ...paper, pmid: id, trials: [trial.id], reportedResults: rows };
+    const run = (copy = outcomes) => evaluateConsistency([{ id: trial.id, outcomes: copy, links: [], keyPapers: [] }],
+      [article], { [id]: rows });
+    expect(run().counts).toMatchObject({ fields: 4, differences: 2, newDifferences: 0 });
+    expect(run([...outcomes, ...outcomes]).newDifferences).toHaveLength(2);
+    outcomes[0].arms[0].n = 112;
+    expect(run().newDifferences).toMatchObject([{ field: "n", card: 112, verified: 63 }]);
+    expect(run().belowFloor).toContain("New trial differences");
+    [outcomes[0].arms[0].n, outcomes[0].arms[1].n] = [63, 48];
+    expect(run().differences).toEqual([]);
+    outcomes[0].endpoint = "Cognitive deterioration at 6 months";
+    expect(run().counts.fields).toBe(0);
+  });
+
+  it("checks the published abstract conflict once and confines CURB to the named subgroup and cut", () => {
+    const id = "38104577", trial = trials.find(t => t.id === "curb-oligoprogression")!;
+    const o = structuredClone(trial.outcomes!.find(o => o.endpoint.includes("breast subgroup"))!);
+    const rows = curb[id].map(r => PaperResultSchema.parse(r));
+    const run = (records = rows) => evaluateConsistency([{ id: trial.id, outcomes: [o], links: [], keyPapers: [] }],
+      [{ ...paper, pmid: id, trials: [trial.id], reportedResults: records }], { [id]: records });
+    expect(run().counts).toMatchObject({ fields: 6, differences: 1, newDifferences: 0 });
+    expect(run().differences).toMatchObject([{ field: "pValue", card: 0.43, verified: 0.20 }]);
+    o.p = "0.21";
+    expect(run().newDifferences).toHaveLength(1);
+    o.p = "0.20";
+    expect(run().differences).toEqual([]);
+    for (const patch of [{ cohort: "p100-curb-lung" }, { maturity: { final: true } }, { analysis: "interim" },
+      { subgroup: undefined }, { reader: "local" }, { analysisSet: "as-treated" }]) {
+      const changed = rows.filter(r => "cohort" in r && r.cohort === "p100-curb-breast")
+        .map(r => PaperResultSchema.parse({ ...r, ...patch }));
+      expect(run(changed).counts.fields).toBe(0);
+    }
   });
 });

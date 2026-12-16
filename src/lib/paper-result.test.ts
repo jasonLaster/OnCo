@@ -92,6 +92,27 @@ describe("publication results", () => {
     expect(events("10 | 13 811")).toEqual([13811]);
   });
 
+  it("recognises a spaced four-digit cancer case count only with a count unit", () => {
+    const check = (text: string) => unsourcedNumbers(PaperResultSchema.parse({
+      kind: "event-count", endpoint: "Cancer cases", population: "Registry", groupBasis: "single-group",
+      groups: [{ group: "All", events: 9403 }], source: { section: "full-text", text },
+    }));
+    expect(check("Between 2011–2017, 9 403 cancer cases were recorded.")).toEqual([]);
+    for (const text of ["9 403", "2017 9 403 cancer cases", "9 403 12 cases", "9 | 403 cancer cases",
+      "0.9 403 cancer cases", "9 403.5 cancer cases", "9 4030 cancer cases", "9 403 years"])
+      expect(check(text), text).toEqual([9403]);
+  });
+
+  it("retains an optional named score model alongside its required type", () => {
+    const row = { kind: "score-difference", endpoint: "Quality of life", population: "Study",
+      groupBasis: "assigned-treatment", instrument: "FACT-O TOI", group: "A", referenceGroup: "B",
+      difference: 2, source: { section: "full-text", text: "The adjusted difference was 2 points." } };
+    const model = { type: "linear", name: "Mixed model for repeated measures" };
+    expect(PaperResultSchema.parse({ ...row, model })).toMatchObject({ model });
+    expect(PaperResultSchema.safeParse({ ...row, model: { name: model.name } }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...row, model: { ...model, name: "" } }).success).toBe(false);
+  });
+
   it("rejects impossible counts, count fields on estimates and repeated group labels", () => {
     const pcr = pick("32966830", "observed-proportion");
     expect(PaperResultSchema.safeParse({ ...pcr, groups: [{ group: "Arm", numerator: 3, denominator: 2 }] }).success).toBe(false);

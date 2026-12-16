@@ -122,11 +122,13 @@ for (const e of g.entities) {
   const pmid = e.kind === "paper" && e.pmid ? String(e.pmid) : undefined;
   const doi = e.kind === "paper" && e.doi ? String(e.doi) : undefined;
   const nctId =
-    e.kind === "trial" && typeof (e as Record<string, unknown>).nctId === "string"
-      ? String((e as Record<string, unknown>).nctId).toUpperCase()
-      : e.kind === "trial" && typeof (e as Record<string, unknown>).registryId === "string"
-        ? String((e as Record<string, unknown>).registryId).toUpperCase()
-        : undefined;
+    e.kind === "trial" && typeof (e as Record<string, unknown>).nct === "string"
+      ? String((e as Record<string, unknown>).nct).toUpperCase()
+      : e.kind === "trial" && typeof (e as Record<string, unknown>).nctId === "string"
+        ? String((e as Record<string, unknown>).nctId).toUpperCase()
+        : e.kind === "trial" && typeof (e as Record<string, unknown>).registryId === "string"
+          ? String((e as Record<string, unknown>).registryId).toUpperCase()
+          : undefined;
 
   let resultCount = 0;
   let conflictCount = 0;
@@ -152,7 +154,10 @@ for (const e of g.entities) {
   }
 
   const raw = e as unknown as Record<string, unknown>;
-  const aliases = Array.isArray(raw.aliases) ? (raw.aliases as string[]) : [];
+  const aliases = [
+    ...(Array.isArray(raw.aliases) ? (raw.aliases as string[]) : []),
+    ...(Array.isArray(raw.aka) ? (raw.aka as string[]) : []),
+  ];
   const tags = Array.isArray(e.tags) ? e.tags : [];
   const searchText = cleanText(
     [

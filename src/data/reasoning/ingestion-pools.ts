@@ -232,3 +232,4 @@ import { pool402 } from "./ingestion-backfill-pool402-w59-2026-12"; ingestionPoo
 import { pool403 } from "./ingestion-backfill-pool403-w60-2026-12"; ingestionPools.push(pool403);
 import { pool404 } from "./ingestion-backfill-pool404-w60-2026-12"; ingestionPools.push(pool404);
 import { pool405 } from "./ingestion-backfill-pool405-w61-2026-12"; ingestionPools.push(pool405);
+import { pool406 } from "./ingestion-backfill-pool406-w61-2026-12"; ingestionPools.push(pool406);

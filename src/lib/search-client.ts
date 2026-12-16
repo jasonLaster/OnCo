@@ -1,8 +1,8 @@
 import type MiniSearch from "minisearch";
 import type { SearchResult } from "minisearch";
 import type { SearchDoc } from "@/lib/search-index";
-import { NAME_BOOST, nameBoost, rankHits, recordWeight, SEARCH_INDEX_OPTIONS, TYPED_SEARCH_OPTIONS } from "@/lib/search-rank";
-import { contentWords } from "@/lib/semantic";
+import { NAME_BOOST, nameBoost, rankHits, recordWeight, SEARCH_INDEX_OPTIONS, tierWeightFor, TYPED_SEARCH_OPTIONS } from "@/lib/search-rank";
+import { askedWords, contentWords, nameStatesQuestion } from "@/lib/semantic";
 import { fromNameDoc, type SearchNameDoc } from "@/lib/search-names";
 
 /**
@@ -127,7 +127,11 @@ export function askLexical(ms: MiniSearch<SearchDoc>, question: string, k: numbe
   // or alias, or one that matched a word of its own ("early", "metastatic") keeps its score. Measured 24 Sept 2026 after
   // the 99 wave 4 subtype pages, which took extractive recall 0.416 to 0.403; a flat penalty on every record with a
   // parent measured 0.401 because the benchmark's expected records include subtypes.
+  const asked = askedWords(question);
   const capped = hits.map((h, i) => {
+    // A record whose own name states the question is not matching it on a stray word: the kind tier and the
+    // provenance weight, which exist to stop exactly that, are lifted (nameStatesQuestion).
+    if (nameStatesQuestion(asked, h.name)) return { h, i, score: h.score / tierWeightFor(h.kind, nameBoost(query, h.name, h.aka)) };
     const parent = h.parent ? byId.get(h.parent) : undefined;
     const weight = recordWeight(h.kind, h.tags ?? "");
     if (!parent || nameBoost(query, h.name, h.aka) >= NAME_BOOST.aliasExact) return { h, i, score: h.score * weight };

@@ -70,6 +70,41 @@ function stem(t: string): string {
   return t;
 }
 
+/**
+ * Words too common in this corpus to show that a text is about what a question asks: Ask's composer does not count
+ * them as covering a question (ask.ts), and its word search does not count them when it asks whether a record's name
+ * states the question (search-client.ts). Compared with tokenize's output.
+ */
+export const GENERIC_WORDS: ReadonlySet<string> = new Set(["cancer", "patient", "treatment", "drug", "trial", "study", "use", "used", "also", "one", "two", "first", "new", "year", "high", "low", "cell", "disease"]);
+
+/**
+ * Whether a record's name states the question: it holds at least NAME_STATES_MIN of the question's informative words
+ * (askedWords) and at least NAME_STATES_SHARE of them. A fetched paper's title can restate a
+ * reader's question almost word for word ("How common is interstitial lung disease with trastuzumab deruxtecan?"
+ * against "Pooled analysis of drug-related interstitial lung disease and/or pneumonitis in nine trastuzumab deruxtecan
+ * monotherapy studies") and still fall out of the twelve, because papers keep under a third of their text score
+ * (search-rank.ts TIER_WEIGHT) and fetched ones 0.6 of that (recordWeight). Those weights are for titles that share a
+ * word or two with a question; this is the case they were not meant for. Measured 15 December 2026 with
+ * scripts/ask-recall.ts: extractive recall 0.4227 to 0.4260 and rubric 0.6790 to 0.6840 with the composer changes of
+ * the same day, gi-32 gaining the DYNAMIC paper and no question losing a record or a rubric point. A share of 0.6 was
+ * measured and not taken: it lifted a capivasertib paper whose title shares only the setting of tnbc-01 ("first-line
+ * metastatic triple-negative breast cancer") and cost that question ASCENT. Placing such records ahead of the fused list
+ * in retrieveIds, as the named medicines are, fired on 18 of the 100 benchmark questions and took recall to 0.4152.
+ */
+export function nameStatesQuestion(asked: readonly string[], name: string): boolean {
+  if (asked.length < NAME_STATES_MIN) return false;
+  const words = new Set(tokenize(name));
+  const shared = asked.filter((t) => words.has(t)).length;
+  return shared >= NAME_STATES_MIN && shared >= NAME_STATES_SHARE * asked.length;
+}
+export const NAME_STATES_MIN = 4;
+export const NAME_STATES_SHARE = 0.75;
+
+/** The informative words of a question for nameStatesQuestion: its content words (contentWords), tokenized, less GENERIC_WORDS. */
+export function askedWords(question: string): string[] {
+  return [...new Set(tokenize(contentWords(question)))].filter((t) => !GENERIC_WORDS.has(t));
+}
+
 /** Normalised tokens for a piece of text. Hyphenated compounds yield the compound and its parts. */
 export function tokenize(text: string): string[] {
   let s = text.toLowerCase();

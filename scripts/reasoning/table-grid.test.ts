@@ -139,6 +139,28 @@ describe("JATS table geometry and independent quotation checks", () => {
     expect(inline.tables[0].candidates[0].flags).toEqual(["c1:ci-bound"]);
   });
 
+  it("flags suspect OCR even under a damaged heading without repairing the quote", () => {
+    const result = grid(table("<tr><th>Cohort</th><th>Median PFS (months) l95%Crlf</th><th>PPoS</th><th>PP</th></tr>",
+      `<tr><td>C1</td><td>42 (2.7 - 7.2)</td><td>O.01</td><td>(-)</td></tr>
+       <tr><td>C3</td><td>22 (1.1–5.2)</td><td>ose</td><td>069</td></tr>
+       <tr><td>B</td><td>0.2 (1-3)</td><td>&gt;0 99</td><td>0-09</td></tr>
+       <tr><td>ose</td><td>4.2 (2.7 - 7.2)</td><td>&gt;0.99</td><td>0.01</td></tr>`, "Extended Data Table 3"));
+    const rows = result.tables[0].leads;
+    expect(rows.map(r => r.flags)).toEqual([
+      ["c2:ocr-bound", "c3:ocr-token"], ["c2:ocr-bound", "c3:ocr-token", "c4:ocr-token"],
+      ["c2:ocr-bound", "c3:ocr-token", "c4:ocr-token"], [],
+    ]);
+    expect(rows[0].cells[2].parsed.kind).toBe("text");
+    expect(formatGrid(result)).toContain("C1 | 42 (2.7 - 7.2) | O.01 | (-)");
+  });
+
+  it("keeps OCR warnings separate from equality, ranges, IQRs, decimal commas and ordinary labels", () => {
+    const t = grid(table("<tr><th>ID</th><th>Median (IQR)</th><th>Range</th><th>Estimate</th><th>Other</th></tr>",
+      `<tr><td>WHO.01</td><td>2 (3–5)</td><td>10 (1–3)</td><td>2 (1–2)</td><td>12 (3,4)</td></tr>
+       <tr><td>069</td><td/><td/><td>2 (3–1)</td><td>&lt;O.01</td></tr>`)).tables[0];
+    expect(t.candidates.map(r => r.flags)).toEqual([[], ["c4:reversed-bounds", "c5:ocr-token"]]);
+  });
+
   it("checks totals before or after subgroups, ignoring other column groups and legitimate rate differences", () => {
     const head = `<tr><th colspan="3">Cases</th><th rowspan="2">Other</th></tr>
       <tr><th>Total</th><th>Males</th><th>Females</th></tr>`;

@@ -159,6 +159,17 @@ function checkNumbers(cells: Cell[], paths: string[][], totals: Map<number, numb
     const flag = (name: string) => flags.push(`c${column}:${name}`);
     if (v.kind === "missing" && pColumn.test(heading)) flag(cell.text ? "missing-or-ns-p" : "blank-p");
     if ("low" in v && v.low !== undefined && v.high !== undefined && v.low > v.high) flag("reversed-bounds");
+    // OCR can damage the heading too (e.g. "l95%Crlf"). Require an estimate and
+    // both ordered bounds in one cell. Equality can be rounding, and a comma
+    // alone can be a decimal separator rather than a pair of bounds.
+    if (v.kind === "interval" && v.estimate !== undefined && v.low <= v.high &&
+        (v.estimate < v.low || v.estimate > v.high) && /\d%?\s*-\s*[+-]?[\d.]/.test(numeric(cell.text)))
+      flag("ocr-bound");
+    // In probability columns look for lost decimal points or short garbled
+    // tokens. Leave the printed value intact, including a letter O for zero.
+    const probability = /^(?:PP|PPoS|posterior probability|predictive probability)$/i.test(path.at(-1) ?? "");
+    if (/\bO\.\d+\b/.test(cell.text) || (probability && v.kind !== "missing" &&
+        /^(?:[<>≤≥=]?\s*0[ -]?\d{2,}|o[a-z]{2})$/i.test(numeric(cell.text)))) flag("ocr-token");
     // Rounding can explain equality. Check only labelled CIs, never IQRs or ranges.
     if (v.kind === "interval" && v.low <= v.high && ci.test(heading + " " + cell.text)) {
       const estimate = v.estimate ?? valueAt(column - 1);

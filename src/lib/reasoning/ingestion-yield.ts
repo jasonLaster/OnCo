@@ -56,7 +56,7 @@ export type YieldInputs = {
 };
 
 export const CHECKLIST = [
-  ["primary-efficacy", "Primary endpoint with interval, test and verbatim source span"],
+  ["primary-efficacy", "Primary endpoint with an interval, a test or posterior probability, and a verbatim source span"],
   ["survival", "Overall survival or a mature follow-up cut (or an explicit immature / not-reached note)"],
   ["safety", "Safety: grade 3 or higher adverse events or discontinuation"],
   ["subgroup", "Subgroup results with a tested interaction"],
@@ -143,12 +143,15 @@ const isHazardRatio = (r: R) => r.kind === "relative-effect" && r.measure === "h
 const isTimed = (r: R) => CLINICAL_TIMED.has(r.kind) || isHazardRatio(r);
 const rid = (r: R) => (typeof r.id === "string" ? r.id : undefined);
 
-/** Intervals whose schema can record a confidence level. */
+/** Confidence and credible intervals whose schema can record a level. */
 function intervals(r: R): R[] {
   const out: R[] = [];
   for (const k of ["confidenceInterval", "credibleInterval"]) if (r[k]) out.push(r[k]);
   if (r.difference?.confidenceInterval) out.push(r.difference.confidenceInterval);
-  if (Array.isArray(r.groups)) for (const g of r.groups) if (g && typeof g === "object" && g.confidenceInterval) out.push(g.confidenceInterval);
+  if (Array.isArray(r.groups)) for (const g of r.groups) {
+    const interval = g?.confidenceInterval ?? g?.credibleInterval;
+    if (interval) out.push(interval);
+  }
   if (r.kind === "diagnostic-accuracy") for (const measure of r.measures) {
     const ci = measure.confidenceInterval ?? measure.confidenceIntervalProportion;
     if (ci) out.push(ci);
@@ -158,9 +161,15 @@ function intervals(r: R): R[] {
 // A continuous summary spread records the interval bounds but has no levelPercent field.
 const hasInterval = (r: R) => intervals(r).length > 0 || Boolean(r.confidenceBound ?? r.difference?.confidenceBound) ||
   (r.kind === "continuous-summary" && Array.isArray(r.groups) && r.groups.some(g => g?.summary?.spread?.type === "confidence-interval"));
-const hasTest = (r: R) => {
+const isPrimary = (r: R) => r.analysis === "primary" || r.analysis === "co-primary";
+const hasInference = (r: R) => {
   const t = r.hypothesisTest;
-  return Boolean(t && (t.pValue !== undefined || t.falseDiscoveryRate !== undefined || t.margin !== undefined));
+  if (t && (t.pValue !== undefined || t.falseDiscoveryRate !== undefined || t.margin !== undefined)) return true;
+  // A Bayesian decision probability and its interval earn independent credit.
+  // A model estimate or a probability mentioned only in prose supplies neither.
+  const p = r.posteriorProbability;
+  return isPrimary(r) && typeof p?.statement === "string" && p.statement.trim().length > 0 &&
+    typeof p.probability === "number" && p.probability >= 0 && p.probability <= 1;
 };
 const hasSpan = (r: R) => typeof r.source?.text === "string" && r.source.text.trim().length > 0;
 const text = (r: R) => `${r.endpoint ?? ""} ${r.endpointDefinition ?? ""}`;
@@ -170,7 +179,6 @@ const isSafety = (r: R) =>
   r.kind === "adverse-event-table" || r.endpointType === "safety" || r.adverseEventGrade !== undefined ||
   /adverse event|toxicit|discontinu|grade (?:≥|>=)?\s*[345]|treatment-related|safety/i.test(text(r));
 const isEfficacy = (r: R) => isClinical(r) && !isSafety(r) && r.endpointType !== "biomarker" && r.endpointType !== "patient-reported";
-const isPrimary = (r: R) => r.analysis === "primary" || r.analysis === "co-primary";
 const isNonInferiority = (r: R) => r.hypothesisTest?.testType === "non-inferiority" || r.hypothesisTest?.margin !== undefined;
 const hasMaturity = (r: R) => r.maturity !== undefined || r.followUp !== undefined;
 
@@ -215,7 +223,7 @@ function scoreItems(c: Ctx): { items: ItemScore[]; core: R[] } {
   const rs = c.results;
   const index = new Map<R, number>(rs.map((r, i) => [r, i]));
   const wired = (r: R) => (rid(r) ? 1 + (c.bound.has(rid(r)!) ? 1 : 0) + (c.cited.has(rid(r)!) ? 1 : 0) : 0);
-  const detail = (r: R) => (hasInterval(r) ? 1 : 0) + (hasTest(r) ? 1 : 0) + (r.timeOrigin ? 1 : 0) + (hasMaturity(r) ? 1 : 0) + (r.cohort ? 1 : 0) + (r.analysis ? 1 : 0);
+  const detail = (r: R) => (hasInterval(r) ? 1 : 0) + (hasInference(r) ? 1 : 0) + (r.timeOrigin ? 1 : 0) + (hasMaturity(r) ? 1 : 0) + (r.cohort ? 1 : 0) + (r.analysis ? 1 : 0);
   const clinicals = rs.filter(isClinical);
   const diagnostics = rs.filter(r => r.kind === "diagnostic-accuracy" && hasSpan(r));
   const items: ItemScore[] = [];
@@ -239,14 +247,16 @@ function scoreItems(c: Ctx): { items: ItemScore[]; core: R[] } {
     // Accuracy measures cannot carry analysis or id. Prefer their quoted intervals
     // to a bare fallback count, but never displace a declared primary or a tested result.
     let top = ranked[0];
-    if (!primary.length && (!top || (!hasInterval(top) && !hasTest(top)))) {
+    if (!primary.length && (!top || (!hasInterval(top) && !hasInference(top)))) {
       top = diagnostics.find(hasInterval) ?? top;
     }
     if (!top) item.missing.push("no marked primary endpoint or eligible efficacy result extracted");
     else {
-      item.score = 0.4 + (hasInterval(top) ? 0.3 : 0) + (hasTest(top) ? 0.3 : 0);
-      if (!hasInterval(top)) item.missing.push("primary result has no confidence interval");
-      if (!hasTest(top)) item.missing.push("primary result has no typed p-value or test");
+      const interval = hasInterval(top), inference = hasInference(top);
+      const bayesian = top.kind === "model-estimated-proportion" || top.credibleInterval || top.posteriorProbability;
+      item.score = 0.4 + (interval ? 0.3 : 0) + (inference ? 0.3 : 0);
+      if (!interval) item.missing.push(bayesian ? "primary result has no credible interval" : "primary result has no confidence interval");
+      if (!inference) item.missing.push(bayesian ? "primary result has no typed posterior probability" : "primary result has no typed p-value or test");
       if (!hasSpan(top)) { item.score = Math.min(item.score, 0.4); item.missing.push("no verbatim source span"); }
       if (!isPrimary(top)) item.missing.push("no result is marked analysis: primary");
       // Only clinical candidates can be wired. A diagnostic-only paper has no such pick.

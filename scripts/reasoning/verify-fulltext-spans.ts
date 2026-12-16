@@ -147,28 +147,37 @@ function containsCells(rows: string[][], cells: string[]) {
     i + cells.length <= row.length && cells.every((cell, j) => tableText(row[i + j]) === cell)));
 }
 
+const extendedTable = /^\s*extended\s+data\s+table\s*(\d+[a-z]?)\b/i;
+
 export function classify(source: Span["source"], article: ReturnType<typeof parseArticle>, header = false): Status {
   const { location = "", text } = source;
-  const number = /^\s*table\s*(\d+[a-z]?)\b/i.exec(location)?.[1]?.toLowerCase();
+  // Inline Extended Data tables have their own numbering. Neither an ordinary
+  // Table 3 nor an unlabelled table can verify a quote from Extended Data Table 3.
+  const extended = extendedTable.exec(location.replace(/^\s*results\s*[,;:]/i, ""))?.[1]?.toLowerCase();
+  const number = extended ?? /^\s*table\s*(\d+[a-z]?)\b/i.exec(location)?.[1]?.toLowerCase();
+  const tables = article.tables.filter(t => {
+    if (!number) return true;
+    if (extended) return t.number === number && extendedTable.test(t.label);
+    return (!t.number || t.number === number) && !extendedTable.test(t.label);
+  });
   if (header) {
     // Neither a matching body row nor an unnumbered table can establish column headings.
     const cells = text.split("|").map(tableText);
-    return number && article.tables.some(t => t.number === number && containsCells(t.headers, cells)) ? "matched-table" : "mismatch";
+    return number && tables.some(t => t.number === number && containsCells(t.headers, cells)) ? "matched-table" : "mismatch";
   }
   const appendix = /\b(?:appendix|appendices|supplements?|supplementa(?:ry|l)|additional files?|extended data|online[- ](?:only|resources?|data)|web[- ]?(?:appendix|tables?|figures?)|e(?:tables?|figures?|figs?|appendix)(?:\d+[a-z]?)?|(?:tables?|figures?|figs?\.?)\s+(?:S|[SE]\d+[a-z]?))\b/i;
   const figure = /\b(?:figures?|figs?)\b/i;
   // "Results, ... Figure 2" can quote actual prose. A primary figure or
   // appendix locator, however, must not match a coincidental value elsewhere.
   const primary = location.split(/[,;:]/, 1)[0];
-  if (appendix.test(primary)) return "in-supplementary-appendix";
+  if (!extended && appendix.test(primary)) return "in-supplementary-appendix";
   if (/^\s*fig(?:ure)?s?\b/i.test(primary)) return "in-figure";
-  const table = /^\s*table\b/i.test(location);
-  const tables = article.tables.filter(t => !number || !t.number || t.number === number);
+  const table = !!extended || /^\s*table\b/i.test(location);
   const footnote = /\b(?:footnotes?|fn)\b/i.test(location);
   if (!table && !footnote && !text.includes("|") && matchesFullTextSpan(text, article.body)) return "matched-body";
   const matchesNote = (note: string) => matchesFullTextSpan(footnote ? text.replaceAll("|", " ") : text, normalize(note));
   if (tables.some(t => t.notes.some(matchesNote)) || (!table && article.notes.some(matchesNote))) return "matched-footnote";
-  if (footnote) return "mismatch";
+  if (footnote) return extended ? "in-supplementary-appendix" : "mismatch";
   if (text.includes("|")) {
     const cells = text.split("|").map(tableText);
     if (tables.some(t => containsCells(t.rows, cells))) return "matched-table";
@@ -176,7 +185,7 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
     const span = tableText(text);
     if (tables.some(t => matchesFullTextSpan(span, t.text))) return "matched-table";
   }
-  if (appendix.test(location)) return "in-supplementary-appendix";
+  if (extended || appendix.test(location)) return "in-supplementary-appendix";
   return figure.test(location) ? "in-figure" : "mismatch";
 }
 

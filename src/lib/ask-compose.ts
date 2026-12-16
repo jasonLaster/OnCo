@@ -144,14 +144,14 @@ class Builder {
   }
   add(src: Source, text: string | undefined, field: string, score = 1): boolean {
     if (!text) return false;
-    const t = text.replace(/\s+/g, " ").trim();
+    const t = field === "source conflict" ? text : text.replace(/\s+/g, " ").trim();
     // Distinct criteria or analysis populations can otherwise look like duplicate sentences.
     const exact = isScopedEvidenceField(field) || field === "reported result" || field === "source conflict";
     if (!t || (exact ? this.seen.has(t) : this.has(t))) return false;
     if (!FIGURE_FIELDS.has(field) && hasSurvivalFigure(t)) return false;
     this.seen.add(t);
     this.tokens.push(new Set(tokenize(t)));
-    this.sentences.push({ text: /[.!?]$/.test(t) ? t : `${t}.`, cite: this.citeOf(src), field, score });
+    this.sentences.push({ text: field === "source conflict" || /[.!?]$/.test(t) ? t : `${t}.`, cite: this.citeOf(src), field, score });
     return true;
   }
 }
@@ -538,9 +538,17 @@ function safetyNotes(question: string, rows: { row: { source: { text: string } }
 
 function tResults(c: Ctx, r: AskEntityRecord): boolean {
   const s = toSource(r), e = r.entity;
-  const reports = e.kind === "paper" ? [r] : c.related.filter(x => x.entity.kind === "paper");
+  const links = new Set(r.neighbours.paper?.map(p => p.id));
+  const reports = e.kind === "paper" ? [r] : dedupe([...c.related, ...c.retrieved.filter(x => links.has(x.entity.id))])
+    .filter(x => x.entity.kind === "paper");
   if (e.kind === "trial" && e.reportedResults?.length) reports.push(r);
-  if ((e.kind === "trial" || e.kind === "paper") && asksForTrialFigure(c.question)) {
+  // The trial selector cannot express incidence, diagnostic accuracy or
+  // categorical distributions. Let the paper selector compare these rows
+  // with counts and percentages before a generic trial match scopes them out.
+  const observational = e.kind === "paper" && !asksForSafety(c.question.replace(/\b(?:deaths?|died)\b/gi, "mortality")) &&
+    (/\b(?:observational|real-world|epidemiology|registry|cohort|survey|screening|retrospective)\b/i.test(e.paperType ?? "") ||
+      e.reportedResults?.some(row => ["incidence-rate", "standardised-ratio", "diagnostic-accuracy"].includes(row.kind ?? "")));
+  if (!observational && (e.kind === "trial" || e.kind === "paper") && asksForTrialFigure(c.question)) {
     const rows = trialFigures(c.question, reports, e.kind === "trial" ? e.name : "");
     const addEfficacyOutcomes = () => {
       for (const outcome of matchingOutcomes(c.question, r)) {
@@ -575,7 +583,7 @@ function tResults(c: Ctx, r: AskEntityRecord): boolean {
         }
         if (selected.some(x => !("coverage" in x)) && !selected.some(x => x.row.sourceConflict)) {
           for (const record of [report, r]) {
-            if (c.b.add(toSource(record), trialConflict(record, selected.map(x => x.text).join(" "), false), "source conflict")) break;
+            if (c.b.add(toSource(record), trialConflict(record, selected.map(x => x.text).join(" ")), "source conflict")) break;
           }
         }
       }
@@ -1125,7 +1133,7 @@ export function composeTemplated(input: ComposeInput): AskAnswer {
 
   // A general prognosis page must not acquire a survival estimate from a
   // loosely related cohort. Only study-specific questions can cross that boundary.
-  const study = /\b(?:registry|registries|cohort|study|paper|survey|series|analysis|screening|screened|reported|diagnosed|observed|genomic|sequencing|access|prevalence|incidence)\b/i.test(input.question);
+  const study = /\b(?:registry|registries|cohort|study|paper|survey|series|analysis|screening|screened|reported|diagnosed|observed|genomic|sequencing|access|prevalence|incidence|observational|epidemiolog\w*|retrospective|disparities|population-based)\b/i.test(input.question);
   const allowFigures = applied && !scoped && (primary?.entity.kind !== "trial" || template === "orientation" || study) &&
     !["evidence", "approval", "regional-approvals"].includes(template) &&
     (!["side-effects", "treatments", "mechanism", "prognosis"].includes(template) || study || primary?.entity.kind === "paper");

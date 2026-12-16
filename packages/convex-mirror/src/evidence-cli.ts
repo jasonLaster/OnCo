@@ -1,0 +1,693 @@
+#!/usr/bin/env bun
+import { execFileSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { gunzipSync, gzipSync } from "node:zlib";
+import { canonical } from "../convex/lib/canonical.js";
+import { SCOPES } from "../convex/lib/auth.js";
+import { fingerprint } from "../fingerprint.mjs";
+import { createRpcClient, DEFAULT_LOCAL_CONFIG, mapPool, MIRROR_DIR, REPO_ROOT, sha256Hex, type RpcClient } from "./client";
+import {
+  compareDump,
+  cut,
+  dumpRows,
+  elapsed,
+  exportEdition,
+  integer,
+  materialise,
+  materialiseGraph,
+  nameOf,
+  planShadow,
+  promote,
+  publish,
+  readEdition,
+  recordDiff,
+  render,
+  resultKey,
+  review,
+  stage,
+  status,
+  withHeads,
+  writeVerified,
+  type Edition,
+  type EditionSummary,
+  type LiveHead,
+  type Plan,
+  type Row,
+  type Tip,
+} from "./evidence";
+
+const HELP = `Usage: bun run evidence-cli.ts [--config FILE] [--as stage|promote|export|admin] [--allow-remote] COMMAND
+  enable-local                         Verify a token from stdin and save locally
+  tokens                               Save scoped tokens and print only their hashes
+  plan-pool FILE | plan-assembled TSV.gz | plan-shadow DUMP.tsv.gz
+                                       --changeset KEY --out FILE
+  plan-raw --out DIR                   Plan a first copy of each raw result file
+  stage FILE [--rows N]                Open, stage and seal a changeset
+  diff KEY [--stat] [--limit N] [--full] [--json]
+  promote KEY [--chunk N]
+  cut --out DIR [--publish]            Record only after two identical exports
+  publish SEQ [--rollback]             Rollback requires admin
+  materialise DIR --out FILE           Write paper results (.json or .json.gz)
+  materialise-graph DIR --out FILE     Write the graph in registry order
+  compare DIR TSV.gz | compare-dump DIR DUMP.tsv.gz
+  status | bench FILE... | normal-form TSV.gz
+  phase0 --assembled TSV.gz --out DIR [--expect-sha256 HEX]
+  phase3 --dump DUMP.tsv.gz --out DIR [--keep]
+Phase runs write test revisions to an empty disposable local deployment.
+Only loopback deployments are accepted by default.`;
+
+export const DEFAULT_EVIDENCE_CONFIG = join(MIRROR_DIR, ".convex/onco-evidence.json");
+export type Config = { site: string; token?: string; tokens?: Record<string, string> };
+export const head = () => execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO_ROOT, encoding: "utf8" }).trim();
+export function required(value: string | undefined, label: string) {
+  if (!value) throw Error("Missing " + label);
+  return value;
+}
+export function config(path?: string): Config {
+  const file = path ?? (existsSync(DEFAULT_EVIDENCE_CONFIG) ? DEFAULT_EVIDENCE_CONFIG : DEFAULT_LOCAL_CONFIG);
+  if (path) return JSON.parse(readFileSync(file, "utf8"));
+  const saved: Config = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { site: "" };
+  return {
+    ...saved,
+    site: process.env.ONCO_EVIDENCE_SITE || process.env.ONCO_MIRROR_SITE || saved.site,
+    token: process.env.ONCO_EVIDENCE_TOKEN || process.env.ONCO_MIRROR_TOKEN || saved.token,
+  };
+}
+export function evidenceClient(saved: Config, scope?: string, allowRemote = false) {
+  if (scope !== undefined && !SCOPES.includes(scope)) throw Error("Invalid --as scope");
+  const token = scope ? saved.tokens?.[scope] : saved.token;
+  if (!token || !/^\S{32,}$/.test(token))
+    throw Error(scope ? "No saved token for " + scope : "Set a private evidence token or pass --config FILE");
+  const url = new URL(required(saved.site, "deployment site"));
+  if (
+    !["http:", "https:"].includes(url.protocol) ||
+    url.username ||
+    url.password ||
+    url.pathname !== "/" ||
+    url.search ||
+    url.hash
+  )
+    throw Error("Invalid deployment site");
+  const send = createRpcClient(url.origin, token, "/evidence", { allowRemote });
+  const client = Object.assign(
+    (op: string, args?: Record<string, unknown>) => {
+      client.calls++;
+      return send(op, args, 125000);
+    },
+    { site: send.site, endpoint: send.endpoint, calls: 0 },
+  ) as RpcClient & { calls: number };
+  return client;
+}
+function save(file: string, values: Config) {
+  mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
+  const temp = file + "." + randomBytes(8).toString("hex");
+  try {
+    writeFileSync(temp, canonical(values), { mode: 0o600, flag: "wx" });
+    chmodSync(temp, 0o600);
+    renameSync(temp, file);
+  } finally {
+    rmSync(temp, { force: true });
+  }
+}
+export function poolRows(file: string, raw = false): Row[] {
+  const pool: Record<string, { id?: string }[]> = JSON.parse(readFileSync(file, "utf8"));
+  return Object.entries(pool).flatMap(([group, results]) =>
+    results.map((result, ordinal): Row => {
+      const id = result?.id;
+      return {
+        kind: raw ? "raw-result" : "paper-result",
+        key: raw ? `${basename(file)}#${group}#${ordinal}` : resultKey(group, ordinal, id),
+        op: "put",
+        group,
+        ordinal,
+        json: JSON.stringify(result),
+        ...(id && { graphId: id }),
+        ...(raw && { expectedHeadRev: null }),
+      };
+    }),
+  );
+}
+const dataDir = join(REPO_ROOT, "src/data");
+const poolFile = join(dataDir, "paper-results-fulltext-pool373-w52-2026-12.json");
+const resultFiles = () =>
+  readdirSync(dataDir)
+    .filter((name) => /paper-results.*\.json$/.test(name))
+    .sort()
+    .map((name) => join(dataDir, name));
+function* rawPlans(schemaGitSha: string): Generator<Plan> {
+  for (const file of resultFiles())
+    yield {
+      key:
+        "cs-raw-" +
+        basename(file, ".json")
+          .toLowerCase()
+          .replace(/[^a-z0-9.-]/g, "-")
+          .slice(0, 80),
+      author: "phase-0",
+      schemaGitSha,
+      rows: poolRows(file, true),
+    };
+}
+function assembled(file: string, allowIndexOnly = false): Row[] {
+  return gunzipSync(readFileSync(file))
+    .toString()
+    .trimEnd()
+    .split("\n")
+    .map((line) => {
+      const [group, index, id, rev, ordered, json] = line.split("\t");
+      const ordinal = integer(index);
+      if (
+        !(allowIndexOnly && ordered === "-") &&
+        (sha256Hex(json) !== ordered || sha256Hex(canonical(JSON.parse(json))) !== rev)
+      )
+        throw Error("Assembled revision mismatch: " + group + "#" + index);
+      return {
+        kind: "paper-result",
+        key: resultKey(group, ordinal, id),
+        ordinal,
+        group,
+        op: "put",
+        json,
+        rev,
+        ...(id && { graphId: id }),
+      };
+    });
+}
+export function compare(edition: Edition, file: string) {
+  const tuple = (r: Row) => [r.group, r.ordinal, r.rev];
+  const a = assembled(file, true).map(tuple),
+    b = edition.rows.filter((r) => r.kind === "paper-result").map(tuple);
+  const first = [];
+  let differing = Math.abs(a.length - b.length);
+  for (let i = 0; i < Math.min(a.length, b.length); i++)
+    if (a[i].some((v, k) => v !== b[i][k])) {
+      differing++;
+      if (first.length < 5) first.push({ assembled: a[i], edition: b[i] });
+    }
+  return { assembledRows: a.length, editionRows: b.length, differing, first, match: !differing };
+}
+async function bench(client: RpcClient, paths: string[], sizes: number[]) {
+  const all = paths.flatMap((p) => poolRows(p).map((r) => r.json!));
+  const results = [];
+  for (const size of sizes) {
+    const rows = all.slice(0, size),
+      bytes = rows.reduce((s, r) => s + Buffer.byteLength(r), 0);
+    const start = performance.now();
+    try {
+      const result = await client<object>("validate", { rows });
+      results.push({ ...result, bytes, wallMs: Math.round((performance.now() - start) * 10) / 10 });
+    } catch (error) {
+      results.push({ rows: rows.length, bytes, refused: String(error).slice(0, 300) });
+      break;
+    }
+    if (size >= all.length) break;
+  }
+  return results;
+}
+async function normalForm(client: RpcClient, file: string) {
+  const rows = assembled(file);
+  const totals = { rows: rows.length, failed: 0, reshaped: [] as string[], changed: [] as string[] };
+  for (let i = 0; i < rows.length; i += 4000) {
+    const batch = rows.slice(i, i + 4000);
+    const result = await client<{ failed: number; reshaped: number[]; changed: number[] }>("validate", {
+      rows: batch.map((r) => r.json),
+    });
+    totals.failed += result.failed;
+    for (const key of ["reshaped", "changed"] as const)
+      totals[key].push(...result[key].map((j) => batch[j].group + "#" + batch[j].ordinal));
+  }
+  return totals;
+}
+
+const str = { type: "string" } as const,
+  flag = { type: "boolean" } as const;
+export async function main(args: string[]) {
+  const {
+    values: v,
+    positionals: [action, ...paths],
+  } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      help: { ...flag, short: "h" },
+      config: str,
+      as: str,
+      "allow-remote": flag,
+      changeset: str,
+      out: str,
+      chunk: str,
+      rows: str,
+      publish: flag,
+      rollback: flag,
+      stat: flag,
+      limit: str,
+      json: flag,
+      full: flag,
+      dump: str,
+      assembled: str,
+      "expect-sha256": str,
+      keep: flag,
+    },
+  });
+  if (v.help || !action) {
+    console.log(HELP);
+    return v.help ? 0 : 1;
+  }
+  const show = (result: unknown, ok = true) => {
+    console.log(JSON.stringify(result));
+    return ok ? 0 : 1;
+  };
+  const out = () => required(v.out, "--out");
+  const input = () => required(paths[0], "file or key");
+  if (action === "materialise" || action === "materialise-graph")
+    return show((action === "materialise" ? materialise : materialiseGraph)(readEdition(input()), out()));
+  if (action === "compare" || action === "compare-dump") {
+    const edition = readEdition(input()),
+      path = required(paths[1], "comparison file");
+    const result = action === "compare" ? compare(edition, path) : compareDump(edition, dumpRows(path));
+    return show(result, result.match);
+  }
+  if (action === "plan-raw") {
+    mkdirSync(out(), { recursive: true });
+    let rows = 0;
+    for (const plan of rawPlans(head())) {
+      writeVerified(join(out(), plan.key + ".json"), canonical(plan));
+      rows += plan.rows.length;
+    }
+    return show({ rows });
+  }
+  const file = v.config ?? DEFAULT_EVIDENCE_CONFIG;
+  if (action === "tokens" || action === "enable-local") {
+    const site = process.env.ONCO_EVIDENCE_SITE || (existsSync(file) ? config(file).site : config().site);
+    if (action === "enable-local") {
+      const token = (await Bun.stdin.text()).trim();
+      await evidenceClient({ site, token }, undefined, v["allow-remote"])("tip");
+      save(file, { site, token });
+      return 0;
+    }
+    const tokens = Object.fromEntries(SCOPES.map((s) => [s, randomBytes(32).toString("hex")]));
+    const values = { site, token: tokens.admin, tokens };
+    evidenceClient(values, undefined, v["allow-remote"]);
+    save(file, values);
+    return show(Object.fromEntries(SCOPES.map((s) => [s, sha256Hex(tokens[s])])));
+  }
+  const saved = config(v.config);
+  const client = evidenceClient(saved, v.as, v["allow-remote"]);
+  switch (action) {
+    case "status":
+      return show({ ...(await client<Tip>("tip")), published: await client("published") });
+    case "plan-pool":
+    case "plan-assembled":
+    case "plan-shadow": {
+      const key = required(v.changeset, "--changeset"),
+        schemaGitSha = head();
+      const shadow = action === "plan-shadow" ? dumpRows(input()) : null;
+      const planned = shadow ? await planShadow(client, shadow.kinds, shadow.rows) : null;
+      const rows =
+        planned?.dirty ??
+        (await withHeads(client, action === "plan-pool" ? poolRows(input()) : assembled(input()), action === "plan-pool"));
+      writeVerified(out(), canonical({ key, author: shadow ? "shadow" : "phase-0", schemaGitSha, rows }));
+      return show({ changeset: key, rows: rows.length, kinds: planned?.counts });
+    }
+    case "stage":
+    case "promote": {
+      const start = performance.now();
+      const result =
+        action === "stage"
+          ? await stage(client, JSON.parse(readFileSync(input(), "utf8")), integer(v.rows ?? "100", 1))
+          : await promote(client, input(), integer(v.chunk ?? "2000", 1));
+      return show({ ...result, seconds: elapsed(start) }, result.ok);
+    }
+    case "diff": {
+      const found = await review(client, input()),
+        limit = v.limit === undefined ? undefined : integer(v.limit);
+      if (v.json)
+        return show({
+          changeset: found.receipt,
+          records: found.rows
+            .slice(0, limit)
+            .map((r) => ({ ...r, status: status(r), diff: recordDiff(r, found.bodies, true) })),
+        });
+      process.stdout.write(render(found, { limit, stat: v.stat, full: v.full }));
+      return 0;
+    }
+    case "cut": {
+      const result = await cut(client, out(), v.publish);
+      return show(result, result.publication?.ok ?? true);
+    }
+    case "publish": {
+      const result = await publish(client, integer(input()), v.rollback);
+      return show(result, result.ok);
+    }
+    case "bench":
+      for (const result of await bench(client, paths, [9, 100, 250, 500, 1000, 2000, 4000, 8000, 16000, 32000])) show(result);
+      return 0;
+    case "normal-form":
+      return show(await normalForm(client, input()));
+    case "phase0":
+    case "phase3":
+      await measure(
+        evidenceClient(saved, v.as),
+        saved,
+        resolve(out()),
+        action === "phase0"
+          ? { assembled: required(v.assembled, "--assembled"), expected: v["expect-sha256"] }
+          : { dump: required(v.dump, "--dump"), keep: v.keep },
+      );
+      return 0;
+    default:
+      throw Error(HELP);
+  }
+}
+if (import.meta.main)
+  main(process.argv.slice(2))
+    .then((code) => {
+      process.exitCode = code;
+    })
+    .catch((error) => {
+      console.error(error.message);
+      process.exitCode = 1;
+    });
+
+// Disposable deployment measurements. Persist each completed step for interrupted runs.
+async function timed<T>(run: () => T | Promise<T>): Promise<[T, number]> {
+  const start = performance.now(),
+    result = await run();
+  return [result, elapsed(start)];
+}
+function storage(out: string, calls: number) {
+  const archive = join(out, "convex-export.zip");
+  const start = performance.now();
+  execFileSync("./node_modules/.bin/convex", ["export", "--path", archive], {
+    cwd: MIRROR_DIR,
+    env: { ...process.env, CONVEX_AGENT_MODE: "anonymous" },
+  });
+  const exportSeconds = elapsed(start),
+    exportZipBytes = statSync(archive).size;
+  const tables: Record<string, { documents: number; bytes: number }> = {};
+  for (const file of execFileSync("unzip", ["-Z1", archive], { encoding: "utf8" })
+    .split("\n")
+    .filter((f) => f.endsWith("/documents.jsonl"))) {
+    const data = execFileSync("unzip", ["-p", archive, file], { maxBuffer: 1024 ** 3 });
+    let documents = 0;
+    for (const b of data) if (b === 10) documents++;
+    tables[file.split("/")[0]] = { documents, bytes: data.length };
+  }
+  rmSync(archive);
+  const database = join(MIRROR_DIR, ".convex/local/default/convex_local_backend.sqlite3");
+  return {
+    tables,
+    documents: Object.values(tables).reduce((s, t) => s + t.documents, 0),
+    jsonBytes: Object.values(tables).reduce((s, t) => s + t.bytes, 0),
+    exportZipBytes,
+    exportSeconds,
+    sqliteBytes: existsSync(database) ? statSync(database).size : null,
+    calls,
+  };
+}
+type Step = <T>(name: string, run: () => T | Promise<T>) => Promise<T>;
+async function measure(
+  client: ReturnType<typeof evidenceClient>,
+  saved: Config,
+  out: string,
+  opts: { assembled: string; expected?: string } | { dump: string; keep?: boolean },
+) {
+  const tip = await client<Tip>("tip");
+  if (tip.seq || tip.inFlight || (await client<string[]>("kinds")).length) throw Error("The deployment is not empty");
+  const schema = head();
+  mkdirSync(out, { recursive: true });
+  const results: Record<string, unknown> = { commit: schema };
+  const step: Step = async (name, run) => {
+    console.log(name);
+    const result = await run();
+    results[name] = result;
+    writeVerified(join(out, "results.json"), JSON.stringify(results, null, 1));
+    return result;
+  };
+  if ("assembled" in opts) await phase0(client, schema, out, step, opts.assembled, opts.expected);
+  else await phase3(client, schema, out, step, opts.dump, saved);
+  await step("storage", () => storage(out, client.calls));
+  if ("dump" in opts && !opts.keep)
+    for (const name of ["edition-1", "edition-2", "edition-3"])
+      for (const copy of ["a", "b"]) {
+        const dir = join(out, name, copy);
+        for (const entry of readEdition(dir).manifest.files) rmSync(join(dir, entry.name));
+      }
+}
+async function measuredStage(client: RpcClient, plan: Plan) {
+  const result = await stage(client, plan, 500, 1024 * 1024);
+  if (!result.ok) throw Error("Stage refused: " + JSON.stringify(result.refused.slice(0, 3)));
+  return result;
+}
+async function phase0(client: RpcClient, schemaGitSha: string, out: string, step: Step, file: string, expected?: string) {
+  const largest = resultFiles()
+    .sort((a, b) => statSync(b).size - statSync(a).size)
+    .slice(0, 12);
+  await step("validation", async () => ({
+    pool: await bench(client, [poolFile], [9]),
+    scale: await bench(client, largest, [100, 500, 1000, 2000, 4000, 8000, 16000]),
+  }));
+  await step("pool", async () => {
+    const plan = {
+      key: "cs-pool373",
+      rows: await withHeads(client, poolRows(poolFile), true),
+      schemaGitSha,
+      author: "phase-0",
+    };
+    writeVerified(join(out, plan.key + ".json"), canonical(plan));
+    return {
+      rows: plan.rows.length,
+      stage: await stage(client, plan),
+      retriedStage: await stage(client, plan),
+      promote: await promote(client, plan.key),
+      retriedPromote: await promote(client, plan.key),
+      tip: await client("tip"),
+    };
+  });
+  await step("assembledImport", async () => {
+    const [rows, planSeconds] = await timed(() => withHeads(client, assembled(file)));
+    const plan = { key: "cs-import-assembled-" + schemaGitSha.slice(0, 12), rows, schemaGitSha, author: "phase-0" };
+    const [staged, stageSeconds] = await timed(() => measuredStage(client, plan));
+    const [retriedStage, retrySeconds] = await timed(() => measuredStage(client, plan));
+    const [landed, promoteSeconds] = await timed(() => promote(client, plan.key));
+    return {
+      rows: rows.length,
+      alreadyAtHead: rows.filter((r) => r.expectedHeadRev).length,
+      planSeconds,
+      stage: staged,
+      stageSeconds,
+      retriedStage,
+      retrySeconds,
+      promote: landed,
+      promoteSeconds,
+      tip: await client("tip"),
+    };
+  });
+  await step("edition", () => cut(client, join(out, "edition-results"), true));
+  await step("parity", () => {
+    const edition = readEdition(join(out, "edition-results/a")),
+      output = join(out, "paper-results.materialised.json.gz");
+    const written = materialise(edition, output);
+    return {
+      rows: compare(edition, file),
+      materialised: written,
+      expectedSha256: expected ?? null,
+      sameFileAsModalRebuilt: written.sha256 === expected,
+      fingerprintOfFileAsParsed: fingerprint(JSON.parse(gunzipSync(readFileSync(output)).toString())),
+    };
+  });
+  await step("rawImport", async () => {
+    const plans = [...rawPlans(schemaGitSha)];
+    const [staged, stageSeconds] = await timed(() => mapPool(plans, 4, (p) => measuredStage(client, p)));
+    const [landed, promoteSeconds] = await timed(() => mapPool(plans, 1, (p) => promote(client, p.key, 4000)));
+    return {
+      files: plans.length,
+      rows: plans.reduce((s, p) => s + p.rows.length, 0),
+      largestFile: Math.max(...plans.map((p) => p.rows.length)),
+      inserted: staged.reduce((s, r) => s + r.inserted, 0),
+      bodies: staged.reduce((s, r) => s + r.bodies, 0),
+      failingTheSchema: staged.reduce((s, r) => s + r.reported, 0),
+      stageSeconds,
+      promoteSeconds,
+      promoteCalls: landed.reduce((s, r) => s + r.calls, 0),
+      promoted: landed.filter((r) => r.ok).length,
+      written: landed.reduce((s, r) => s + (r.written ?? 0), 0),
+      tip: await client("tip"),
+    };
+  });
+  await step("editionWithRaw", () => cut(client, join(out, "edition-all"), true));
+  await step("interference", async () => {
+    const row = poolRows(poolFile)[0],
+      { kind, key } = row;
+    const heads = async () => (await client<LiveHead[]>("heads", { kind, keys: [key] }))[0];
+    const base = await heads(),
+      seq = (await client<Tip>("tip")).seq;
+    const before = (await client<EditionSummary>("edition", { seq })).manifestSha256;
+    async function revision(name: string) {
+      const body = JSON.parse(row.json!);
+      body.population += ` [phase 0 test revision ${name}]`;
+      const plan = {
+        key: "cs-pool373-test-revision-" + name,
+        author: "phase-0",
+        schemaGitSha,
+        rows: [{ ...row, ordinal: base.ordinal, expectedHeadRev: base.rev, json: JSON.stringify(body) }],
+      };
+      await measuredStage(client, plan);
+      return plan.key;
+    }
+    const a = await revision("a"),
+      b = await revision("b");
+    let firstRevision, laterManifest;
+    const during = await exportEdition(client, seq, join(out, "edition-during"), async () => {
+      firstRevision = await promote(client, a);
+      laterManifest = (await cut(client, join(out, "edition-after-revision"), true)).manifestSha256;
+    });
+    const secondRevision = await promote(client, b);
+    return {
+      history: await client("history", { kind, key }),
+      sequence: seq,
+      manifestBefore: before,
+      manifestExportedWhilePublicationMoved: during.manifestSha256,
+      same: before === during.manifestSha256,
+      publishedNow: (await client<EditionSummary>("published")).seq,
+      laterManifest,
+      firstRevision,
+      secondRevision,
+      headAfter: await heads(),
+      base,
+    };
+  });
+}
+async function phase3(client: RpcClient, schemaGitSha: string, out: string, step: Step, file: string, saved: Config) {
+  const sync = async (n: number, path = file) => {
+    const key = `cs-shadow-${n}-${schemaGitSha.slice(0, 12)}`;
+    const [dump, readSeconds] = await timed(() => dumpRows(path));
+    const [{ dirty, counts }, planSeconds] = await timed(() => planShadow(client, dump.kinds, dump.rows));
+    const plan = { key, rows: dirty, author: "shadow", schemaGitSha };
+    const [staged, stageSeconds] = await timed(() => measuredStage(client, plan));
+    const [landed, promoteSeconds] = dirty.length ? await timed(() => promote(client, key)) : [null, 0];
+    const puts = dirty.filter((r) => r.op === "put").length;
+    return {
+      plan,
+      result: {
+        changeset: key,
+        rows: dirty.length,
+        puts,
+        retirements: dirty.length - puts,
+        kinds: counts,
+        readSeconds,
+        planSeconds,
+        stage: staged,
+        stageSeconds,
+        promote: landed,
+        promoteSeconds,
+        tip: await client("tip"),
+      },
+    };
+  };
+  await step("import", async () => {
+    const { plan, result } = await sync(1);
+    const [retriedStage, retrySeconds] = await timed(() => measuredStage(client, plan));
+    return { ...result, retriedStage, retrySeconds };
+  });
+  const first = await step("edition", () => cut(client, join(out, "edition-1"), true));
+  await step("parity", async () => {
+    const edition = readEdition(join(out, "edition-1/a"));
+    const [compared, compareSeconds] = await timed(() => compareDump(edition, dumpRows(file)));
+    const [files, materialiseSeconds] = await timed(() => ({
+      paperResults: materialise(edition, join(out, "paper-results.materialised.json.gz")),
+      graph: materialiseGraph(edition, join(out, "graph.materialised.json.gz")),
+    }));
+    return { compare: compared, compareSeconds, ...files, materialiseSeconds };
+  });
+  await step("resync", async () => (await sync(2)).result);
+  await step("retirement", async () => {
+    const { kinds, rows } = dumpRows(file);
+    const lost = [rows.find((r) => r.kind === "paper-result" && r.graphId)!, rows.find((r) => r.kind === "claim")!];
+    const edited = rows.find((r) => r.kind === "defeater")!;
+    const body = JSON.parse(edited.json!);
+    body.statement += " [phase 3 test revision]";
+    edited.json = JSON.stringify(body);
+    edited.rev = (await client<string[]>("revs", { rows: [edited.json] }))[0];
+    const path = join(out, "dump-with-two-records-removed.tsv.gz");
+    const lines = rows
+      .filter((r) => !lost.includes(r))
+      .map((r) => [r.kind, r.group, r.ordinal, r.key, r.graphId, r.rev, r.json].join("\t"));
+    writeVerified(path, gzipSync("#onco-dump-v1\t" + kinds.join(",") + "\n" + lines.join("\n") + "\n"));
+    const { plan, result } = await sync(3, path);
+    const [diff, reviewSeconds] = await timed(() => review(client, plan.key));
+    writeVerified(join(out, "diff-cs-shadow-3.txt"), render(diff));
+    const edition = await cut(client, join(out, "edition-2"), true);
+    const held = readEdition(join(out, "edition-2/a"));
+    const compared = compareDump(held, dumpRows(path));
+    rmSync(path);
+    const removed = lost.map(nameOf).sort(),
+      history: Record<string, unknown> = {};
+    for (const { kind, key } of lost) history[kind + " " + key] = await client("history", { kind, key });
+    return {
+      removed,
+      edited: nameOf(edited),
+      sync: result,
+      reviewSeconds,
+      edition,
+      stillInEdition: held.rows
+        .map(nameOf)
+        .filter((id) => removed.includes(id))
+        .sort(),
+      compare: compared,
+      history,
+    };
+  });
+  await step("restore", async () => {
+    const { result } = await sync(4),
+      edition = await cut(client, join(out, "edition-3"), true);
+    const latePublishOfFirstEdition = await client("publish", { seq: first.seq, manifestSha256: first.manifestSha256 });
+    return {
+      sync: result,
+      edition,
+      sameContentAsFirstEdition: edition.contentSha256 === first.contentSha256,
+      sameManifestAsFirstEdition: edition.manifestSha256 === first.manifestSha256,
+      compare: compareDump(readEdition(join(out, "edition-3/a")), dumpRows(file)),
+      latePublishOfFirstEdition,
+      published: (await client<EditionSummary>("published")).seq,
+    };
+  });
+  await step("scopes", async () => {
+    if (!saved.tokens) return { skipped: "the deployment has no scoped tokens" };
+    const page = { kind: "claim", seq: (await client<Tip>("tip")).seq, paginationOpts: { numItems: 1, cursor: null } };
+    const empty = { changeset: "cs-x", rows: [] };
+    const found: Record<string, string | number> = {};
+    for (const [scope, op, args] of [
+      ["stage", "promote", { changeset: "cs-shadow-1-" + schemaGitSha.slice(0, 12) }],
+      ["stage", "page", page],
+      ["stage", "bodies", { revs: [] }],
+      ["export", "stage", empty],
+      ["export", "promote", { changeset: "cs-x" }],
+      ["promote", "stage", empty],
+      ["promote", "page", page],
+    ] as const) {
+      const label = scope + " token: " + op;
+      try {
+        await evidenceClient(saved, scope)(op, args);
+        found[label] = "allowed";
+      } catch (error) {
+        found[label] = String(error).slice(0, 120);
+      }
+    }
+    found["export token: page"] = (await evidenceClient(saved, "export")<{ rows: unknown[] }>("page", page)).rows.length;
+    return found;
+  });
+}

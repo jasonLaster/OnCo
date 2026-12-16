@@ -45,7 +45,7 @@ Code and tests read the files below directly. Never hand-edit them.
 
 - **`POOL-BRIEF.md` (frozen):** `scripts/reasoning/ingestion-ledger.ts` (`BRIEF`) renders this template and hashes its exact bytes. Hand-editing breaks replay matching against the 112 `brief-replay` entries in `ledger.jsonl`.
 - **`TRACE-OVERHEAD.md` (frozen):** `scripts/reasoning/worker-overhead.test.ts` reads this file and asserts that 13 figures from `trace-overhead.json` appear in it verbatim.
-- **`ledger.jsonl` (data, append-only):** Written by `scripts/reasoning/ingestion-ledger.ts` and read by `packages/convex-mirror/mirror.py`, `packages/convex-mirror/ops.py` and `scripts/reasoning/paper_archive.py`. Modify only through `ingestion-ledger.ts` subcommands.
+- **`ledger.jsonl` (data, append-only):** Written by `scripts/reasoning/ingestion-ledger.ts` and read by `packages/convex-mirror/src/mirror.ts`, `packages/convex-mirror/src/ops.ts` and `scripts/reasoning/paper_archive.py` (which remains Python). Modify only through `ingestion-ledger.ts` subcommands.
 - **`*.json` files (data):**
   - `cohort-pilot.json`: protocol configuration imported by `scripts/reasoning/ingestion-audit.ts`, `cohort-evaluation.ts` and `compare-workers.ts`.
   - `cohort-holdout.json`: frozen 20-family holdout set imported by `scripts/reasoning/ingestion-ledger.ts`, `cohort-evaluation.ts`, `cohort-evaluation.test.ts` and `scripts/reasoning/paper_archive.py`. Keep its entries out of prose and prompts.

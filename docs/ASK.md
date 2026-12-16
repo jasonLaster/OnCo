@@ -7,7 +7,11 @@ consulted sources may have supplied no sentence at all.
 
 ## What the build prepares
 
-The public site is a static Next.js export built from `src/data` in Git. Content pages read no database.
+Convex is the source of truth for content, by the owner's decision of 16 December 2026. Git holds the
+software and `convex-edition.lock.json`, which pins the edition a build reads. The switchover is not finished:
+the public site builds from the content modules under `src/data/` unless `ONCO_CONTENT_SOURCE=convex-edition`
+is set. [Cutover status](convex/CUTOVER.md) lists what has landed and what still waits.
+
 The [build scripts](../package.json) create the entity files before the Ask indexes. Running
 `scripts/build-api.ts` again clears the output directory, so rebuild the indexes afterwards.
 

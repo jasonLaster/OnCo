@@ -18,6 +18,8 @@ The root [package scripts](../package.json) define the wider gates.
 | `npm test` | `vitest run` runs the configured suite. Pass filenames to `npx vitest run` for a focused check. |
 | `npm run freshness:check` | `tsx scripts/freshness.ts --check` writes the review report and checks the critical overdue limit. `npm run freshness` only produces the report. |
 | `npm run build` | `npm run build:api` generates the API, indexes and reports before `next build` exports the site. |
+| `bun test packages/convex-mirror/src/` | Runs the Bun test suite for the Convex mirror, ops, evidence, shadow-sync, explorer-sync and edition-cutover CLIs (`bun run test` inside `packages/convex-mirror/`). |
+| `bun run test` (in `packages/convex-explorer/`) | Runs the standalone Convex Explorer Vitest suite (`packages/convex-explorer/package.json`). |
 
 [vitest.config.ts](../vitest.config.ts) includes `src/**/*.test.ts`, `scripts/**/*.test.ts` and
 `packages/*/src/**/*.test.ts`. Its default test timeout is 30 seconds. A file can set its own guard.

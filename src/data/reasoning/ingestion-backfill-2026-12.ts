@@ -139,8 +139,8 @@ const tnbcResidual: SliceAddition = {
     // KEYNOTE-522 Asia methods: https://pmc.ncbi.nlm.nih.gov/articles/PMC10652156/
     ...bind(asiaPopulation, "pathologic-complete-response", pembro, "placebo", { assay: "PD-L1 IHC 22C3 pharmDx (CPS)" })(
       "kn522-asia-pcr-pdl1-positive", "kn522-asia-pcr-pdl1-negative"),
-    ...kn("kn522-asia-efs-hr", "kn522-asia-efs-events", "kn522-asia-efs-36m"),
-    ...bind(asiaPopulation, "overall-survival", pembro, "placebo")("kn522-asia-os-hr", "kn522-asia-os-36m"),
+    ...kn("kn522-asia-efs-hr", "kn522-asia-efs-events", "kn522-asia-efs-36m", "kn522-asia-efs-hr-2026", "kn522-asia-efs-60m-2026"),
+    ...bind(asiaPopulation, "overall-survival", pembro, "placebo")("kn522-asia-os-hr", "kn522-asia-os-36m", "kn522-asia-os-hr-2026", "kn522-asia-os-60m-2026"),
     ...bind(asiaPopulation, "adverse-event", pembro, "placebo")("kn522-asia-grade3-4-trae", "kn522-asia-immune-mediated-grade3-4"),
     ...bind(asiaPopulation, "treatment-discontinuation", pembro, "placebo")("kn522-asia-trae-discontinuation"),
     ...bind(TN_NEOADJUVANT, "pathologic-complete-response", pembro, "active", { regimen: "pembrolizumab-added-to-taxane-and-anthracycline-chemotherapy" })("ispy2-pembro-pcr-triple-negative"),
@@ -165,11 +165,15 @@ const tnbcResidual: SliceAddition = {
     },
     {
       id: "pembrolizumab-asia-efs", kind: "effect", situation: STAGE_II_III_TNBC, intervention: pembro, outcome: { endpoint: "event-free-survival" },
-      statement: "Among KEYNOTE-522 patients enrolled in Asia, event-free survival favoured pembrolizumab (hazard ratio 0.35, 95% CI 0.17 to 0.71; 36-month rate 91.2% versus 77.2%), in a descriptive subgroup.",
+      statement: "Among KEYNOTE-522 patients enrolled in Asia (updated analysis), event-free survival favoured pembrolizumab (hazard ratio 0.43, 95% CI 0.23 to 0.81; 60-month rate 87.4% versus 72.1%), consistent with the earlier interim cut (hazard ratio 0.35; 36-month rate 91.2% versus 77.2%), in a descriptive regional subgroup.",
       evidence: [
-        { result: "kn522-asia-efs-hr", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, immature: INTERIM } },
-        { result: "kn522-asia-efs-36m", direction: "supports", inference: "rate-description", applicability: { subgroup: ASIA, immature: INTERIM },
-          overlapNote: "The landmark rates behind the same hazard ratio; cited for the absolute difference." },
+        { result: "kn522-asia-efs-hr-2026", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA } },
+        { result: "kn522-asia-efs-60m-2026", direction: "supports", inference: "rate-description", applicability: { subgroup: ASIA },
+          overlapNote: "The 60-month landmark rates behind the updated hazard ratio." },
+        { result: "kn522-asia-efs-hr", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, immature: INTERIM, superseded: "Earlier interim cut superseded by the March 2024 updated Asia analysis." },
+          overlapNote: "Earlier interim analysis of the same 216 Asia participants." },
+        { result: "kn522-asia-efs-36m", direction: "supports", inference: "rate-description", applicability: { subgroup: ASIA, immature: INTERIM, superseded: "Earlier 36-month landmark rate superseded by the 60-month updated Asia analysis." },
+          overlapNote: "The 36-month landmark rates behind the earlier interim hazard ratio." },
         ...["keynote-522-efs-hr-rcb0", "keynote-522-efs-hr-rcb1", "keynote-522-efs-hr-rcb3"].map(result => ({
           result, direction: "disputes" as const, inference: "randomized-subgroup" as const, applicability: residualBurden,
           overlapNote: "The global trial includes the Asian sites. Each interval includes no difference. None estimates the effect in Asia separately.",
@@ -178,8 +182,14 @@ const tnbcResidual: SliceAddition = {
     },
     {
       id: "pembrolizumab-asia-os", kind: "effect", situation: STAGE_II_III_TNBC, intervention: pembro, outcome: { endpoint: "overall-survival" },
-      statement: "In the Asia subgroup of KEYNOTE-522, the interim overall survival hazard ratio for pembrolizumab was 0.24 (95% CI 0.09 to 0.62), from 6 deaths of 136 patients against 14 of 80.",
-      evidence: [{ result: "kn522-asia-os-hr", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, immature: INTERIM } }],
+      statement: "In the updated Asia subgroup analysis of KEYNOTE-522, the overall survival hazard ratio for pembrolizumab was 0.41 (95% CI 0.19 to 0.86; 60-month overall survival 91.9% versus 81.1%), from 12 deaths of 136 patients against 16 of 80 (superseding the earlier interim hazard ratio of 0.24 from 6 against 14 deaths).",
+      evidence: [
+        { result: "kn522-asia-os-hr-2026", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA } },
+        { result: "kn522-asia-os-60m-2026", direction: "supports", inference: "rate-description", applicability: { subgroup: ASIA },
+          overlapNote: "The 60-month overall survival rates behind the updated hazard ratio." },
+        { result: "kn522-asia-os-hr", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, immature: INTERIM, superseded: "Earlier interim cut superseded by the March 2024 updated Asia analysis (HR 0.41, 12/136 vs 16/80 deaths)." },
+          overlapNote: "Earlier interim analysis of the same 216 Asia participants." },
+      ],
     },
     {
       id: "pembrolizumab-asia-safety", kind: "safety", situation: STAGE_II_III_TNBC, intervention: pembro, outcome: { endpoint: "adverse-event" },
@@ -239,8 +249,13 @@ const tnbcResidual: SliceAddition = {
   defeaters: [
     {
       id: "pembrolizumab-asia-no-alpha", kind: "undercutting", status: "residual",
-      target: { claim: "pembrolizumab-asia-efs" }, basis: { result: "kn522-asia-efs-hr" },
-      statement: "The trial was powered for the global population and no alpha was assigned to the Asia subgroup, so its hazard ratio is descriptive. It rests on an interim analysis and a small number of events.",
+      target: { claim: "pembrolizumab-asia-efs" }, basis: { result: "kn522-asia-efs-hr-2026" },
+      statement: "The trial was powered for the global population and no alpha was assigned to the Asia subgroup, so its hazard ratio is descriptive and rests on 40 total event-free survival events across 216 participants.",
+    },
+    {
+      id: "pembrolizumab-asia-os-small-subgroup", kind: "undercutting", status: "residual",
+      target: { claim: "pembrolizumab-asia-os" }, basis: { result: "kn522-asia-os-hr-2026" },
+      statement: "The Asia subgroup of KEYNOTE-522 was not powered for overall survival and had no assigned alpha; the updated estimate rests on 28 total deaths (12 of 136 vs 16 of 80), shifting from the earlier interim HR of 0.24 (20 deaths) to 0.41.",
     },
     {
       id: "pembrolizumab-asia-pdl1-untested", kind: "undercutting", status: "residual",

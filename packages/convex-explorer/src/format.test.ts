@@ -128,8 +128,20 @@ describe("paper result estimates", () => {
         confidenceInterval: { levelPercent: 95, lower: -3.46, upper: 1.38 },
       }),
     ).toBe(
-      "Pembrolizumab plus chemotherapy vs Placebo plus chemotherapy · EORTC QLQ-C30 · GHS/QoL · mean difference -1.04 points · 95% CI -3.46–1.38",
+      "Pembrolizumab plus chemotherapy vs Placebo plus chemotherapy · EORTC QLQ-C30 · GHS/QoL · mean difference -1.04 points · 95% CI -3.46 to 1.38",
     );
+  });
+  it("surfaces an explicit time-not-stated landmark warning", () => {
+    expect(
+      format({
+        kind: "landmark-rate",
+        landmark: "time-not-stated",
+        groups: [
+          { group: "Capecitabine", percent: 78.8 },
+          { group: "Control", percent: 70.3 },
+        ],
+      }),
+    ).toBe("Time point not stated · Capecitabine 78.8% · Control 70.3%");
   });
   it("retains one-sided bounds and inclusive tests", () => {
     expect(

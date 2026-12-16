@@ -107,7 +107,7 @@ export const perioperativeClaims: ClaimInput[] = [
   },
   {
     id: "no-rct-stopping-pembrolizumab-after-pcr",
-    statement: "No randomized trial has reported stopping pembrolizumab after a complete response; OptimICE-pCR (NCT05812807) and OPT-PEMBRO (NCT06606730) are recruiting.",
+    statement: "In PubMed and ClinicalTrials.gov searches, no randomized trial has reported stopping pembrolizumab after a complete response; OptimICE-pCR (NCT05812807) and OPT-PEMBRO (NCT06606730) are recruiting.",
     kind: "absence",
     situation: PCR_AFTER_IO,
     intervention: ["pembrolizumab"],
@@ -122,7 +122,7 @@ export const perioperativeClaims: ClaimInput[] = [
   /* ---------------------------------------------------------------- Olaparib: what has not been tested. */
   {
     id: "no-rct-olaparib-vs-capecitabine-gbrca",
-    statement: "No randomized trial has compared adjuvant olaparib with capecitabine in germline BRCA1/2 residual disease; PLANET (NCT07486687) uses either as background.",
+    statement: "In PubMed and ClinicalTrials.gov searches, no randomized trial has compared adjuvant olaparib with capecitabine in pathogenic germline BRCA1/2 residual disease; PLANET (NCT07486687) uses either as background.",
     kind: "absence",
     situation: RESIDUAL_AFTER_IO_BRCA,
     intervention: ["olaparib"],
@@ -136,7 +136,7 @@ export const perioperativeClaims: ClaimInput[] = [
   },
   {
     id: "no-rct-olaparib-with-pembrolizumab",
-    statement: "No randomized trial has reported olaparib with pembrolizumab after surgery for early triple-negative disease; PLANET (NCT07486687) adds pembrolizumab to standard treatment.",
+    statement: "In PubMed and ClinicalTrials.gov searches, no randomized trial has reported olaparib with pembrolizumab after surgery for early triple-negative disease; PLANET (NCT07486687) adds pembrolizumab to standard treatment.",
     kind: "absence",
     situation: RESIDUAL_AFTER_IO_BRCA,
     intervention: ["olaparib", "pembrolizumab"],
@@ -149,7 +149,7 @@ export const perioperativeClaims: ClaimInput[] = [
   },
   {
     id: "no-rct-olaparib-after-neoadjuvant-io",
-    statement: "No randomized trial has tested adjuvant olaparib after neoadjuvant pembrolizumab; OlympiA (NCT02032823) enrolled before pembrolizumab was licensed as neoadjuvant therapy.",
+    statement: "In PubMed and ClinicalTrials.gov searches, no randomized trial has tested adjuvant olaparib after neoadjuvant pembrolizumab; OlympiA (NCT02032823) enrolled before pembrolizumab was licensed as neoadjuvant therapy.",
     kind: "absence",
     situation: RESIDUAL_AFTER_IO_BRCA,
     intervention: ["olaparib"],
@@ -345,7 +345,7 @@ export const perioperativeClaims: ClaimInput[] = [
   },
   {
     id: "irae-rates-real-world",
-    statement: "Real-world cohorts of early triple-negative breast cancer treated with pembrolizumab plus chemotherapy (Jayan et al., Neo-Real, and a US multicentre cohort) report any-grade immune-related adverse events in 34%, 31% and 57.5%, and grade 3 or higher in 13.6% and 26.1%; in Jayan et al., 67 events remained unresolved at last follow-up and two patients died after colitis.",
+    statement: "Real-world cohorts of early triple-negative breast cancer treated with pembrolizumab plus chemotherapy (Jayan et al., Neo-Real, and a US multicentre cohort) report any-grade immune-related adverse events in 34%, 31% and 57.5%, and grade 3 or higher in 13.6% and 26.1%; in Jayan et al., 67 events remained unresolved at last follow-up (55%, 37 of 67, had improved to grade 1) and two patients died after colitis.",
     kind: "safety",
     situation: EARLY_PEMBROLIZUMAB,
     outcome: { endpoint: "adverse-event" },
@@ -368,7 +368,7 @@ export const perioperativeClaims: ClaimInput[] = [
   },
   {
     id: "chronic-irae-melanoma",
-    statement: "In resected melanoma given adjuvant anti-PD-1, 167 of 387 patients (43.2%) had immune-related events persisting 12 weeks after stopping; 143 of the 167 still had them at last follow-up.",
+    statement: "In a multicentre retrospective cohort of resected melanoma given adjuvant anti-PD-1, 167 of 387 patients (43.2%) had immune-related events persisting 12 weeks after stopping; 143 of the 167 still had them at last follow-up.",
     kind: "translation",
     situation: EARLY_PEMBROLIZUMAB,
     intervention: ["pembrolizumab"],

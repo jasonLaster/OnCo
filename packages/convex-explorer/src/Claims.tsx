@@ -129,9 +129,11 @@ function ClaimPassage({ source, title }: { source: Fields; title: string }) {
 function EvidenceBlock({
   item,
   showStudyHeader,
+  seenApplicability,
 }: {
   item: ClaimEvidenceItem;
   showStudyHeader: boolean;
+  seenApplicability?: Set<string>;
 }) {
   const ev = item.body;
   const estimate = ev ? formatPaperResultEstimate(ev) : "";
@@ -141,7 +143,15 @@ function EvidenceBlock({
   const isQuoteOnly = !ev && Boolean(item.quoteText);
   const hasConflict = Boolean(item.hasConflict || text(evConflict.note) || text(evConflict.text));
   const sourceUrl = text(evSource.url) || item.quoteUrl || "";
-  const appEntries = item.applicability ? Object.entries(item.applicability) : [];
+  const rawAppEntries = item.applicability ? Object.entries(item.applicability) : [];
+  const appEntries = seenApplicability
+    ? rawAppEntries.filter(([k, v]) => {
+        const sig = `${k}::${v.trim()}`;
+        if (seenApplicability.has(sig)) return false;
+        seenApplicability.add(sig);
+        return true;
+      })
+    : rawAppEntries;
   const isDisputes = item.direction === "disputes";
 
   return (
@@ -289,8 +299,14 @@ export function ClaimCard({
   const visibleSettings = row.settings.filter(
     s => !(s === "adjuvant" && row.settings.some(other => other !== "adjuvant" && other.includes("adjuvant"))),
   );
-  const visibleRcb = row.rcb.filter(r => r !== "rcb-any");
+  const allGenericResidual =
+    row.rcb.includes("rcb-i") &&
+    row.rcb.includes("rcb-ii") &&
+    row.rcb.includes("rcb-iii") &&
+    row.rcb.includes("residual-class-not-stated");
+  const visibleRcb = allGenericResidual ? ["rcb-any"] : row.rcb.filter(r => r !== "rcb-any");
   const openDefs = row.defeaters.filter(d => d.status === "open");
+  const seenApplicability = new Set<string>();
 
   return (
     <article className="panel pad evidence claim-card">
@@ -302,7 +318,7 @@ export function ClaimCard({
               <a
                 key={dec.sliceId + "/" + dec.id}
                 className="signal-pill decision"
-                href={buildHash("slices", dec.sliceId, { kind: "decision-model" })}
+                href={buildHash("slices", dec.sliceId, { kind: "decision-model", decision: dec.id })}
                 title={`Used in decision model: ${dec.title}`}
               >
                 <Scale size={13} /> Decision: {dec.title} →
@@ -436,6 +452,7 @@ export function ClaimCard({
               key={item.key || item.resultId || idx}
               item={item}
               showStudyHeader={evItems.length > 1}
+              seenApplicability={seenApplicability}
             />
           ))}
         </div>
@@ -628,9 +645,13 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
   const claimId = params.get("claimId") ?? "";
   const claimKey = params.get("claimKey") ?? "";
   const signal = params.get("signal") ?? "";
-  const hasConflict = params.get("conflict") === "1";
+  const conflictParam = params.get("conflict");
+  const hasConflictFilter = conflictParam === "1" ? true : conflictParam === "0" ? false : undefined;
+  const hasConflict = hasConflictFilter === true;
   const hideZero = params.get("hideZero") === "1";
-  const inDecision = params.get("inDecision") === "1";
+  const inDecisionParam = params.get("inDecision");
+  const inDecisionFilter = inDecisionParam === "1" ? true : inDecisionParam === "0" ? false : undefined;
+  const inDecision = inDecisionFilter === true;
   const groupByStudy = params.get("view") === "study";
   const offsetRaw = Number(params.get("offset") ?? "0");
   const offset = Number.isFinite(offsetRaw) && offsetRaw > 0 ? Math.floor(offsetRaw) : 0;
@@ -669,9 +690,9 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     claimKind: active.claimKind || undefined,
     sliceId: active.sliceId || undefined,
     signal: signal || undefined,
-    hasConflict: hasConflict || undefined,
+    hasConflict: hasConflictFilter,
     hideZero: hideZero || undefined,
-    inDecision: inDecision || undefined,
+    inDecision: inDecisionFilter,
     sort,
     offset: offset || undefined,
     limit: PAGE_SIZE,

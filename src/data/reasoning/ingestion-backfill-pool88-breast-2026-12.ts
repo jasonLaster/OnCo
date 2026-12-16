@@ -62,13 +62,13 @@ const limits = {
 
 type Detail = [Endpoint, keyof typeof limits, string];
 const claims: [string, ...Detail][] = [
-  ["p88-pat-os-5y", "overall-survival", "os", "At 5 years, overall survival was 93.4% with paclitaxel and carboplatin and 89.8% with CEF-T."],
+  ["p88-pat-os-5y", "overall-survival", "os", "In PATTERN (early triple-negative breast cancer after primary surgery), 5-year overall survival was 93.4% with adjuvant paclitaxel plus carboplatin and 89.8% with CEF-T."],
   ["p88-pat-os-events", "overall-survival", "crude", "PATTERN recorded 23 overall survival events among 325 women on paclitaxel and carboplatin and 31 among 322 on CEF-T."],
-  ["p88-pat-rfs-hr", "recurrence-free-survival", "pat", "For relapse-free survival, the hazard ratio with paclitaxel and carboplatin versus CEF-T was 0.54 (95% CI 0.34 to 0.88)."],
-  ["p88-pat-rfs-5y", "recurrence-free-survival", "pat", "At 5 years, relapse-free survival was 91.2% with paclitaxel and carboplatin and 84.4% with CEF-T."],
+  ["p88-pat-rfs-hr", "recurrence-free-survival", "pat", "In PATTERN (early triple-negative breast cancer after primary surgery), the relapse-free survival hazard ratio for paclitaxel plus carboplatin versus CEF-T was 0.54 (95% CI 0.34 to 0.88)."],
+  ["p88-pat-rfs-5y", "recurrence-free-survival", "pat", "In PATTERN (early triple-negative breast cancer after primary surgery), 5-year relapse-free survival was 91.2% with paclitaxel plus carboplatin and 84.4% with CEF-T."],
   ["p88-pat-rfs-events", "recurrence-free-survival", "crude", "PATTERN recorded 26 relapse-free survival events among 325 women on paclitaxel and carboplatin and 46 among 322 on CEF-T."],
-  ["p88-pat-ddfs-hr", "distant-disease-free-survival", "pat", "For distant disease-free survival, the hazard ratio with paclitaxel and carboplatin versus CEF-T was 0.59 (95% CI 0.35 to 0.999)."],
-  ["p88-pat-ddfs-5y", "distant-disease-free-survival", "pat", "At 5 years, distant disease-free survival was 92.6% with paclitaxel and carboplatin and 87.9% with CEF-T."],
+  ["p88-pat-ddfs-hr", "distant-disease-free-survival", "pat", "In PATTERN (early triple-negative breast cancer after primary surgery), the distant disease-free survival hazard ratio for paclitaxel plus carboplatin versus CEF-T was 0.59 (95% CI 0.35 to 0.999)."],
+  ["p88-pat-ddfs-5y", "distant-disease-free-survival", "pat", "In PATTERN (early triple-negative breast cancer after primary surgery), 5-year distant disease-free survival was 92.6% with paclitaxel plus carboplatin and 87.9% with CEF-T."],
   ["p88-pat-ddfs-events", "distant-disease-free-survival", "crude", "PATTERN recorded 22 distant disease-free survival events among 325 women on paclitaxel and carboplatin and 36 among 322 on CEF-T."],
   ["p88-pat-first-local", "locoregional-recurrence", "first", "When counting only the first disease-free survival event, PATTERN recorded local or regional recurrence in 4 of 325 women with paclitaxel and carboplatin and 10 of 322 with CEF-T."],
   ["p88-pat-first-contra", "contralateral-breast-cancer", "first", "When counting only the first disease-free survival event, PATTERN recorded a contralateral breast tumour in 9 of 325 women with paclitaxel and carboplatin and 8 of 322 with CEF-T."],
@@ -79,28 +79,28 @@ const claims: [string, ...Detail][] = [
   ["p88-pat-completed", "treatment-received", "dose", "In PATTERN, 302 of 325 women on paclitaxel and carboplatin and 305 of 322 on CEF-T completed chemotherapy."],
   ["p88-pat-reduced", "treatment-received", "dose", "In PATTERN, 28 of 325 women on paclitaxel and carboplatin and 30 of 322 on CEF-T needed dose reductions."],
   ["p88-pat-brca-dfs", "disease-free-survival", "brca", "In PATTERN (early triple-negative breast cancer after primary surgery), among germline BRCA variant carriers the disease-free survival hazard ratio for adjuvant paclitaxel plus carboplatin versus CEF-T was 0.44 (P = 0.14); the abstract and body disagree on the confidence interval."],
-  ["p88-pat-no-brca-dfs", "disease-free-survival", "repair", "Among women without a germline BRCA variant, the disease-free survival hazard ratio for paclitaxel and carboplatin versus CEF-T was 0.68 (95% CI 0.43 to 1.08)."],
-  ["p88-pat-other-dfs", "disease-free-survival", "repair", "Among carriers of a repair gene variant outside BRCA, the disease-free survival hazard ratio for paclitaxel and carboplatin versus CEF-T was 0.12 (95% CI 0.02 to 1.28)."],
-  ["p88-pat-hrr-dfs", "disease-free-survival", "repair", "Among carriers of a deleterious homologous recombination repair variant, the disease-free survival hazard ratio for paclitaxel and carboplatin versus CEF-T was 0.39 (95% CI 0.15 to 0.99)."],
-  ["p88-pat-hrr-rates", "disease-free-survival", "repair", "Among carriers of a deleterious homologous recombination repair variant, reported disease-free survival was 88.4% with paclitaxel and carboplatin and 76.3% with CEF-T."],
-  ["p88-pat-no-hrr-dfs", "disease-free-survival", "repair", "Among women with no variant detected on the repair panel, the disease-free survival hazard ratio for paclitaxel and carboplatin versus CEF-T was 0.7 (95% CI 0.42 to 1.14)."],
-  ["p88-pat-no-hrr-rates", "disease-free-survival", "repair", "Among women with no variant detected on the repair panel, reported disease-free survival was 85.9% with paclitaxel and carboplatin and 81.2% with CEF-T."],
-  ["p88-pat-panel-test", "disease-free-survival", "repair", "The test for a difference in treatment effect by homologous recombination repair variant status gave P = 0.08."],
-  ["p88-pat-by-age", "disease-free-survival", "trend", "The authors suggested a larger disease-free survival benefit from paclitaxel and carboplatin in younger women."],
+  ["p88-pat-no-brca-dfs", "disease-free-survival", "repair", "In PATTERN (early triple-negative breast cancer), among women without a germline BRCA variant, the disease-free survival hazard ratio for paclitaxel plus carboplatin versus CEF-T was 0.68 (95% CI 0.43 to 1.08)."],
+  ["p88-pat-other-dfs", "disease-free-survival", "repair", "In PATTERN (early triple-negative breast cancer), among carriers of a repair gene variant outside BRCA, the disease-free survival hazard ratio for paclitaxel plus carboplatin versus CEF-T was 0.12 (95% CI 0.02 to 1.28)."],
+  ["p88-pat-hrr-dfs", "disease-free-survival", "repair", "In PATTERN (early triple-negative breast cancer), among carriers of a deleterious homologous recombination repair variant, the disease-free survival hazard ratio for paclitaxel plus carboplatin versus CEF-T was 0.39 (95% CI 0.15 to 0.99)."],
+  ["p88-pat-hrr-rates", "disease-free-survival", "repair", "In PATTERN (early triple-negative breast cancer), among carriers of a deleterious homologous recombination repair variant, reported disease-free survival was 88.4% with paclitaxel plus carboplatin and 76.3% with CEF-T."],
+  ["p88-pat-no-hrr-dfs", "disease-free-survival", "repair", "In PATTERN (early triple-negative breast cancer), among women with no variant detected on the repair panel, the disease-free survival hazard ratio for paclitaxel plus carboplatin versus CEF-T was 0.7 (95% CI 0.42 to 1.14)."],
+  ["p88-pat-no-hrr-rates", "disease-free-survival", "repair", "In PATTERN (early triple-negative breast cancer), among women with no variant detected on the repair panel, reported disease-free survival was 85.9% with paclitaxel plus carboplatin and 81.2% with CEF-T."],
+  ["p88-pat-panel-test", "disease-free-survival", "repair", "In PATTERN (early triple-negative breast cancer), the interaction test for a difference in treatment effect by homologous recombination repair variant status gave P = 0.08."],
+  ["p88-pat-by-age", "disease-free-survival", "trend", "In PATTERN exploratory subgroup analyses (early triple-negative breast cancer after primary surgery), younger women appeared to derive a larger disease-free survival benefit from adjuvant paclitaxel plus carboplatin versus CEF-T."],
   ["p88-pat-by-grade", "disease-free-survival", "trend", "In PATTERN exploratory subgroup analyses (early triple-negative breast cancer after primary surgery), patients with high-grade tumours appeared to derive a larger disease-free survival benefit from adjuvant paclitaxel plus carboplatin versus CEF-T."],
   ["p88-pat-anaemia", "adverse-event", "tox", "PATTERN reported grade 3 or 4 anaemia more often with paclitaxel and carboplatin."],
   ["p88-pat-thrombocytopenia", "adverse-event", "tox", "PATTERN reported grade 3 or 4 thrombocytopenia more often with paclitaxel and carboplatin."],
   ["p88-pat-peripheral-neuropathy", "adverse-event", "tox", "PATTERN reported grade 3 or 4 peripheral neuropathy more often with paclitaxel and carboplatin."],
   ["p88-pat-febrile-neutropenia", "adverse-event", "tox", "PATTERN reported grade 3 or 4 febrile neutropenia more often with CEF-T."],
   ["p88-pat-fatal", "adverse-event", "tox", "Neither regimen had a reported treatment-related death or life-threatening event in PATTERN."],
-  ["p88-early-pcr-positive", "pathologic-complete-response", "earlyMarker", "In the first response analysis in Asia with PD-L1 CPS at least 1, pathologic complete response was 61.4% with pembrolizumab and 41.7% with placebo, both with chemotherapy."],
-  ["p88-early-pcr-negative", "pathologic-complete-response", "earlyMarker", "In the first response analysis in Asia with PD-L1 CPS below 1, pathologic complete response was 50% with pembrolizumab and 35.7% with placebo, both with chemotherapy."],
-  ["p88-early-distant", "distant-metastasis", "early", "In the Asian subgroup, distant recurrence was the first event in 8 of 136 patients assigned pembrolizumab and 15 of 80 assigned placebo."],
-  ["p88-early-median", "event-free-survival", "early", "Median event-free survival had not been reached in either group in Asia at the interim analysis."],
-  ["p88-early-pcr-events", "event-free-survival", "response", "Among patients in Asia with a pathologic complete response, 1 of 82 in the pembrolizumab group and 2 of 36 in the placebo group had an event."],
-  ["p88-early-residual-events", "event-free-survival", "response", "Among patients in Asia without a pathologic complete response, 12 of 54 in the pembrolizumab group and 18 of 44 in the placebo group had an event."],
-  ["p88-early-deaths", "overall-survival", "early", "In Asia, 4.4% of patients assigned pembrolizumab and 17.5% assigned placebo had died by the interim analysis."],
-  ["p88-early-fatal", "adverse-event", "trialSafety", "No treatment-related deaths were reported in either group in Asia during the combined phases."],
+  ["p88-early-pcr-positive", "pathologic-complete-response", "earlyMarker", "In the KEYNOTE-522 Asia subgroup (PD-L1 CPS at least 1, first interim analysis), pathologic complete response was 61.4% with pembrolizumab and 41.7% with placebo, both with chemotherapy."],
+  ["p88-early-pcr-negative", "pathologic-complete-response", "earlyMarker", "In the KEYNOTE-522 Asia subgroup (PD-L1 CPS below 1, first interim analysis), pathologic complete response was 50% with pembrolizumab and 35.7% with placebo, both with chemotherapy."],
+  ["p88-early-distant", "distant-metastasis", "early", "In the KEYNOTE-522 Asia subgroup, distant recurrence was the first event in 8 of 136 patients assigned pembrolizumab and 15 of 80 assigned placebo."],
+  ["p88-early-median", "event-free-survival", "early", "In the KEYNOTE-522 Asia subgroup, median event-free survival had not been reached in either group at the interim analysis."],
+  ["p88-early-pcr-events", "event-free-survival", "response", "In the KEYNOTE-522 Asia subgroup with a pathologic complete response, 1 of 82 in the pembrolizumab group and 2 of 36 in the placebo group had an event."],
+  ["p88-early-residual-events", "event-free-survival", "response", "In the KEYNOTE-522 Asia subgroup without a pathologic complete response, 12 of 54 in the pembrolizumab group and 18 of 44 in the placebo group had an event."],
+  ["p88-early-deaths", "overall-survival", "early", "In the KEYNOTE-522 Asia subgroup, 4.4% of patients assigned pembrolizumab and 17.5% assigned placebo had died by the interim analysis."],
+  ["p88-early-fatal", "adverse-event", "trialSafety", "In the KEYNOTE-522 Asia subgroup, no treatment-related deaths were reported in either group during the combined phases."],
   ["p88-adv-grade34", "adverse-event", "trialSafety", "Among treated patients in Asia, grade 3 or 4 treatment-related events occurred in 88 patients (77.9%) with pembrolizumab and 37 (78.7%) with placebo, both with chemotherapy."],
   ["p88-adv-fatal-immune", "adverse-event", "immune", "No deaths in either group in Asia were attributed to immune-mediated events or infusion reactions."],
   ["p88-adv-cps1-pfs", "progression-free-survival", "adv", "At 6 months in Asia (PD-L1 CPS of 1 or more), progression-free survival was 64.2% with pembrolizumab plus chemotherapy and 48.3% with placebo plus chemotherapy."],
@@ -216,9 +216,10 @@ function tableClaim(r: Result): Detail {
     return [endpoint, "cnpSafety", `The study reported ${label} in ${count} (${a.percent}%) on carboplatin, nab-paclitaxel and pembrolizumab.`];
   }
   const post = r.cohort === "p88-early-adjuvant";
-  const phase = post ? "after surgery" : r.id.startsWith("p88-early-") ? "across both treatment phases" : "during first-line treatment";
+  const trialName = r.id.startsWith("p88-early-") ? "KEYNOTE-522" : "KEYNOTE-355";
+  const phase = post ? "adjuvant phase after surgery" : r.id.startsWith("p88-early-") ? "combined neoadjuvant and adjuvant phases" : "first-line metastatic treatment";
   const limit = post ? "post" : r.source.location.includes("Immune-mediated") ? "immune" : r.endpointDefinition ? "doseMod" : "trialSafety";
-  return [endpoint, limit, `Among patients treated in Asia ${phase}, the reported rates for ${label} were ${a.percent}% with pembrolizumab and ${b.percent}% with placebo.`];
+  return [endpoint, limit, `In the ${trialName} Asia subgroup (triple-negative breast cancer, ${phase}), the reported rates for ${label} were ${a.percent}% with pembrolizumab and ${b.percent}% with placebo.`];
 }
 
 export function appendPool88(name: string, slice: SliceAddition) {

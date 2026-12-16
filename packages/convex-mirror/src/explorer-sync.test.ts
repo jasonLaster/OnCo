@@ -297,5 +297,71 @@ describe("explorer catalog builders", () => {
     expect(doc.rcbDirect).toBe(true);
     expect(doc.inDecision).toBe(true);
     expect(doc.priorityScore).toBeGreaterThan(10000);
+    expect(doc.paperYearSort).toBe(2025);
+  });
+
+  test("classifies toxicity discontinuation as safety, propagates result-level defeaters, and flags extrapolated translations", () => {
+    const toxStop = buildClaimFacetDoc(
+      "tnbc-residual",
+      "tox-stop",
+      "rev-tox",
+      {
+        id: "tox-stop",
+        statement: "In BREASTIMMUNE, 38% stopped treatment because of adverse events versus 14%.",
+        kind: "safety",
+        situation: { cancer: "breast-cancer" },
+        outcome: { endpoint: "treatment-discontinuation" },
+        evidence: [{ result: "res-tox-stop", direction: "supports" }],
+      },
+      {
+        drugInfo: () => undefined,
+        entityName: () => "Breast cancer",
+        evidenceMeta: () => ({
+          key: "123/res-tox-stop",
+          rev: "r-tox",
+          pmid: "123",
+          paperYear: 2025,
+          hasConflict: false,
+          isZeroCount: false,
+        }),
+        defeatersForClaim: (_cid, resultIds) =>
+          resultIds.includes("res-tox-stop")
+            ? [{ id: "res-level-def", kind: "undermining", status: "open", statement: "Result-level warning." }]
+            : [],
+      },
+    );
+    expect(toxStop.signal).toBe("safety");
+    expect(toxStop.openDefeatersCount).toBe(1);
+    expect(JSON.parse(toxStop.defeatersJson ?? "[]")[0].id).toBe("res-level-def");
+
+    const consentStop = buildClaimFacetDoc(
+      "tnbc-residual",
+      "consent-stop",
+      "rev-con",
+      {
+        id: "consent-stop",
+        statement: "In CBCSG010, 25 of 610 women withdrew consent before starting chemotherapy.",
+        kind: "rate",
+        situation: { cancer: "breast-cancer" },
+        outcome: { endpoint: "treatment-received" },
+      },
+      { drugInfo: () => undefined, entityName: () => "Breast cancer" },
+    );
+    expect(consentStop.signal).toBe("conduct");
+
+    const extTranslation = buildClaimFacetDoc(
+      "tnbc-residual",
+      "olaparib-effect-carries-over-after-io",
+      "rev-ext",
+      {
+        id: "olaparib-effect-carries-over-after-io",
+        statement: "For pathogenic germline BRCA residual disease after neoadjuvant pembrolizumab, olaparib's benefit is extrapolated from OlympiA.",
+        kind: "translation",
+        situation: { cancer: "breast-cancer" },
+        assumption: "OlympiA's relative effect holds after neoadjuvant pembrolizumab.",
+      },
+      { drugInfo: () => undefined, entityName: () => "Breast cancer" },
+    );
+    expect(extTranslation.isExtrapolated).toBe(true);
   });
 });

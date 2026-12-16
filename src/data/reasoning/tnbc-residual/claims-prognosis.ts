@@ -84,7 +84,7 @@ export const prognosisClaims: ClaimInput[] = [
   },
   {
     id: "residual-tils-prognosis",
-    statement: "More tumour-infiltrating lymphocytes in residual triple-negative disease went with fewer recurrences (hazard ratio 0.86 per 10% increment, 95% CI 0.79 to 0.92), in pooled cohorts that did not report immunotherapy, by an estimate the abstract does not say was adjusted.",
+    statement: "More tumour-infiltrating lymphocytes in residual triple-negative disease were associated with fewer recurrences (hazard ratio 0.86 per 10% increment, 95% CI 0.79 to 0.92), in pooled cohorts that did not report immunotherapy, by an estimate the abstract does not say was adjusted.",
     kind: "prognosis",
     situation: RESIDUAL_AFTER_IO,
     evidence: [

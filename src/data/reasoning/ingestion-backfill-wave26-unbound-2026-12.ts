@@ -395,12 +395,12 @@ const intismeran: Binding = {
   bind("trod-0624-capecitabine-discontinuation", concurrent(stop));
   report("safety", "observational-rate",
     ["trod-0624-capecitabine-discontinuation"],
-    "Among 95 patients receiving capecitabine with radiotherapy, two stopped capecitabine, one for hand-foot syndrome and one for grade 3 neutropenia.",
+    "In the Turkish TROD cohort of 95 patients receiving concurrent capecitabine with radiotherapy for residual triple-negative breast cancer, two stopped capecitabine: one for hand-foot syndrome and one for grade 3 neutropenia.",
     "This observational series lacked a sequential treatment control group. Dose reductions and radiation interruptions were recorded separately.", true);
   bind("trod-0624-hematologic-toxicity-any-grade", concurrent(ae));
   report("safety", "observational-rate",
     ["trod-0624-hematologic-toxicity-any-grade"],
-    "With concurrent capecitabine and radiotherapy, 25 of 95 patients had haematological toxicity of any grade.",
+    "In the Turkish TROD cohort of concurrent capecitabine and radiotherapy for residual triple-negative breast cancer, 25 of 95 patients had haematological toxicity of any grade.",
     "There was no control group. This count includes mild abnormalities and cannot be read as a severe toxicity rate.", true);
   bind("care-capecitabine-discontinuation-toxicity", { population: residual, intervention: ["capecitabine"], comparatorKind: "none", endpoint: stop });
   report("safety", "observational-rate",
@@ -420,7 +420,7 @@ const intismeran: Binding = {
   bind("gabani-lrr-hr-lvsi-tnbc-residual", marker(residual, "locoregional-recurrence", "Lymphovascular invasion present versus absent after chemotherapy"));
   report("prognosis", "prognostic-association",
     ["gabani-lrr-hr-lvsi-tnbc-residual"],
-    "Among patients with residual triple-negative breast cancer treated with surgery and radiotherapy, lymphovascular invasion was associated with locoregional recurrence (adjusted hazard ratio 3.92).",
+    "In the Gabani et al. single-centre cohort of residual triple-negative breast cancer treated with surgery and radiotherapy, lymphovascular invasion was associated with locoregional recurrence (adjusted hazard ratio 3.92).",
     "This single-centre association cannot establish how much radiotherapy changes recurrence risk.");
   bind("wong-dfs-5y-by-residual-nodal-burden-dfbwcc", marker(post, "disease-free-survival", "Isolated tumour cells or micrometastases versus clear nodes"));
   report("prognosis", "prognostic-association",
@@ -447,7 +447,7 @@ const intismeran: Binding = {
   bind("b-59-drfi-hr-postsurgery-ctdna-univariable", marker({ ...post, receptorStatus: ["triple-negative"], clinicalStage: ["II", "III"] }, "distant-disease-free-survival", "Circulating tumour DNA detectable versus undetectable after surgery"));
   report("prognosis", "prognostic-association",
     ["b-59-drfi-hr-postsurgery-ctdna-univariable"],
-    "In the postoperative blood substudy, detectable circulating tumour DNA after surgery was associated with distant recurrence (unadjusted hazard ratio 30.3, 95% CI 10.4 to 88.7).",
+    "In the GeparDouze postoperative blood substudy (early triple-negative breast cancer), detectable circulating tumour DNA after surgery was associated with distant recurrence (unadjusted hazard ratio 30.3, 95% CI 10.4 to 88.7).",
     "Only nine patients tested positive. The endpoint also counts breast cancer deaths and the analysis allows for delayed entry at blood collection.");
   bind("mirinae-early-recurrence-6m-translational", { population: { ...residual, neoadjuvantImmunotherapy: ["not-given"] }, intervention: ["capecitabine"], endpoint: "recurrence-free-survival", regimen: "Capecitabine with or without atezolizumab, pooled" });
   report("rate", "rate-description",

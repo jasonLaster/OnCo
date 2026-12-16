@@ -1217,13 +1217,13 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
     { id: "bre-residual-stop-cohort", description: "Arm A (genomically directed therapy); toxicity was not captured for arm B", trial: "bre12-158" },
   ]);
   add("bre-residual-dfs", "disease-free-survival", "rate",
-    "In the randomized residual disease study, two-year disease-free survival was numerically lower with genomically directed treatment than with physician choice.",
+    "In the BRE randomized residual triple-negative breast cancer trial, estimated 2-year disease-free survival was 56.6% with genomically directed therapy versus 62.4% with physician choice.",
     "Landmark rates alone cannot establish whether the treatment strategies differ.");
   add("bre-residual-os", "overall-survival", "observed",
     "In the BRE residual triple-negative breast cancer trial, non-randomised receipt of capecitabine versus no therapy had an inconclusive overall survival hazard ratio of 0.59 (95% CI 0.29 to 1.23; P = 0.16).",
     "The comparison was by treatment received and the interval includes no difference.", { ...uncertain, ...confounded, ...exploratory }, { intervention: ["capecitabine"], comparator: [], comparatorKind: "observation" });
   add("bre-residual-stop", "treatment-discontinuation", "single",
-    "In the genomically directed arm, some patients discontinued treatment because of treatment-related events.",
+    "In the BRE randomized residual triple-negative breast cancer trial, 3% of patients on genomically directed therapy discontinued drug because of treatment-related adverse events.",
     "Toxicity was not collected for the comparison arm, leaving no control group for this rate.", {}, { intervention: [strategy("genomically-directed-therapy")], comparator: [], comparatorKind: "none" });
 }
 
@@ -1309,7 +1309,7 @@ study("dlbcl-treatment", { cancer: "dlbcl", dlbclLine: ["second-line", "third-li
   "The POLARGO investigators reported that overall survival estimates favoured adding polatuzumab vedotin to R-GemOx across most prespecified subgroups.",
   "The exploratory summary does not demonstrate the same size of effect in every subgroup.", exploratory);
 bound("tnbc-residual", "gagliato-os-hr-tnbc-ttc-31-60d", "observed",
-  "In the triple-negative cohort, starting chemotherapy during the second month after surgery was associated with higher mortality than starting in the first month.",
+  "In the Gagliato et al. triple-negative breast cancer cohort, starting adjuvant chemotherapy 31 to 60 days after surgery was associated with higher mortality than starting within 30 days (overall survival hazard ratio 1.74, 95% CI 1.32 to 2.29).",
   "Patients with delayed treatment may have had complications or other risk factors.", { ...confounded, ...subgroup, ...exploratory });
 bound("hnscc-treatment", "hn-cm141-os-1y", "rate",
   "In platinum-refractory head and neck cancer, the proportion alive at a year was higher with nivolumab than with investigator-selected treatment.",

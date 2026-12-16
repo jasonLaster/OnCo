@@ -360,7 +360,7 @@ tnbc.claims.push({
   kind: "translation",
   situation: earlyPembrolizumab,
   intervention: ["pembrolizumab"],
-  statement: "In extended follow-up of resected melanoma treated with adjuvant anti-PD-1, 147 of 318 patients developed chronic immune-related adverse events and 93 of 318 retained persistent toxicity at last follow-up.",
+  statement: "In the Goodman et al. extended follow-up cohort of resected melanoma treated with adjuvant anti-PD-1, 147 of 318 patients developed chronic immune-related adverse events and 93 of 318 retained persistent toxicity at last follow-up.",
   assumption: "Extrapolating extended melanoma anti-PD-1 persistence to early triple-negative breast cancer assumes comparable chronicity and late resolution after pembrolizumab given with and after cytotoxic chemotherapy.",
   evidence: [
     supports("wave11i-goodman-melanoma-chronic-irae", "cross-trial", melanomaApplicability),

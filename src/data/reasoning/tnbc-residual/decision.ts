@@ -78,9 +78,9 @@ export const decisions: DecisionModelInput[] = [
         appliesTo: [RESIDUAL_AFTER_IO_BRCA, RESIDUAL_WITHOUT_IO_BRCA],
         intervention: ["olaparib"],
         argumentsFor: [
-          { claim: "olaparib-idfs-gbrca-residual-without-io", summary: "OlympiA IDFS benefit in germline BRCA residual TNBC." },
-          { claim: "olaparib-os-gbrca-residual-without-io", summary: "OlympiA OS benefit across trial and post-neoadjuvant subgroup." },
-          { claim: "olaparib-effect-carries-over-after-io", summary: "Translation claim carrying olaparib's effect after neoadjuvant immunotherapy." },
+          { claim: "olaparib-idfs-gbrca-residual-without-io", summary: "OlympiA IDFS benefit in pathogenic or likely pathogenic germline BRCA1/2 residual TNBC." },
+          { claim: "olaparib-os-gbrca-residual-without-io", summary: "OlympiA whole-trial OS benefit (HR 0.72); exploratory post-neoadjuvant subgroup interval includes no effect (HR 0.774, 95% CI 0.571 to 1.045)." },
+          { claim: "olaparib-effect-carries-over-after-io", summary: "Translation claim extrapolating OlympiA's effect after neoadjuvant immunotherapy." },
         ],
         argumentsAgainst: [
           { claim: "olaparib-with-radiotherapy-skin", summary: "Skin and mucosal toxicity when combined with radiotherapy." },

@@ -42,7 +42,7 @@ tnbc.claims.push({
 }, {
   id: "wave10h-cbcsg010-adjuvant-dfs", kind: "effect", situation: surgeryFirstTnbc,
   intervention: ["capecitabine"], outcome: { endpoint: "disease-free-survival" },
-  statement: "After surgery in CBCSG010, the regimen that added capecitabine to docetaxel and substituted it for fluorouracil in the subsequent combination improved disease-free survival.",
+  statement: "After primary surgery in CBCSG010 (early triple-negative breast cancer), adding capecitabine to docetaxel and substituting it for fluorouracil improved 5-year disease-free survival (86.3% versus 80.4%; hazard ratio 0.66, 95% CI 0.44 to 0.99; P = 0.044).",
   evidence: [supports("cbcsg010-dfs-hr-mitt", "randomized-comparison", {
     analysis: "The primary analysis excluded randomized patients who received no study treatment.",
   })],
@@ -152,7 +152,7 @@ limit(tnbc, "wave10h-pattern-brca-treatment-interaction", "wave10h-pattern-dfs-b
 
 tnbc.claims.push({
   id: "wave10h-bre12-dfs-by-ctdna", kind: "prognosis", situation: RESIDUAL_WITHOUT_IO,
-  statement: "In the postoperative genomically directed treatment trial, detectable circulating tumour DNA at treatment assignment was associated with worse disease-free survival after residual triple-negative breast cancer was found at surgery.",
+  statement: "In the BRE randomized residual triple-negative breast cancer trial, detectable circulating tumour DNA at treatment assignment was associated with worse disease-free survival (hazard ratio 2.67, 95% CI 1.28 to 5.57; P = 0.009).",
   outcome: { endpoint: "disease-free-survival" },
   evidence: [supports("bre12-158-dfs-hr-ctdna", "prognostic-association", {
     clinicalStage: "The estimate pools early-stage disease without a separate estimate for stage II or III.",
@@ -301,9 +301,9 @@ limit(survivorship, "wave10h-bcsc-mri-detection", "bsurv-mri-detection",
   "This was a nonrandomized comparison per examination, and women selected for magnetic resonance imaging differed from those who received mammography alone. The study measured detection and biopsies rather than overall survival.");
 
 tnbc.claims.push({
-  id: "wave10h-kn522-preoperative-quality-of-life", kind: "effect", situation: STAGE_II_III_TNBC,
+  id: "wave10h-kn522-preoperative-quality-of-life", kind: "safety", situation: STAGE_II_III_TNBC,
   intervention: ["pembrolizumab"], outcome: { endpoint: "quality-of-life" },
-  statement: "Before surgery in KEYNOTE-522, average global health and quality-of-life scores were similar between the pembrolizumab and placebo groups, both of which received chemotherapy.",
+  statement: "Before surgery in KEYNOTE-522 (early triple-negative breast cancer), average global health and quality-of-life scores were similar between pembrolizumab plus chemotherapy and placebo plus chemotherapy (mean difference -1.04 points, 95% CI -3.46 to 1.38).",
   evidence: [supports("keynote-522-qol-ghs-diff-neoadjuvant-wk21", "randomized-comparison", {
     endpoint: "The result is a global health and quality-of-life questionnaire score. Its existing binding groups it with treatment harms.",
     analysis: "The secondary patient-reported analysis had no allocated alpha and was not powered to establish equivalence.",

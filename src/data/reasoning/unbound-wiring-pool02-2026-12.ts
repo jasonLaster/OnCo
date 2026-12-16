@@ -1509,31 +1509,31 @@ breastReport("ma-henan-dfs-hr-capecitabine-adjusted", "observed",
   "In the Ma et al. Henan observational cohort of residual triple-negative breast cancer, adjuvant capecitabine was associated with longer disease-free survival after multivariable adjustment (adjusted hazard ratio 0.60, 95% CI 0.37 to 0.97; P = 0.036).",
   confounding, { confounded: confounding });
 breastReport("create-x-dfs-hr-itt", "comparison",
-  "In CREATE-X, disease-free survival was longer with capecitabine in the full population with residual invasive disease.",
+  "In CREATE-X (all HER2-negative residual invasive breast cancer after neoadjuvant chemotherapy), adjuvant capecitabine improved disease-free survival over control (hazard ratio 0.70, 95% CI 0.53 to 0.92; P = 0.01; 5-year rate 74.1% versus 67.6%).",
   "The overall estimate includes hormone receptor-positive disease as well as triple-negative disease.");
 breastReport("create-x-dfs-5y-itt", "description",
-  "At the CREATE-X landmark, a larger proportion of patients were disease-free with capecitabine than with control treatment.",
+  "In CREATE-X (all HER2-negative residual invasive breast cancer), 5-year disease-free survival was 74.1% with adjuvant capecitabine versus 67.6% with control treatment.",
   companion);
 breastReport("create-x-os-5y-itt", "description",
-  "The proportion alive at the CREATE-X landmark was higher with capecitabine than with control treatment.",
+  "In CREATE-X (all HER2-negative residual invasive breast cancer), 5-year overall survival was 89.2% with adjuvant capecitabine versus 83.6% with control treatment.",
   companion);
 breastReport("create-x-dfs-rate-tnbc", "subgroup",
-  "In the triple-negative subgroup of CREATE-X, the reported disease-free proportion was higher with capecitabine.",
+  "In the triple-negative subgroup of CREATE-X (residual invasive disease), reported disease-free survival was 69.8% with capecitabine versus 56.1% with control (hazard ratio 0.58, 95% CI 0.39 to 0.87; time point not stated in the subgroup sentence).",
   subset, subgroup);
 breastReport("create-x-os-rate-tnbc", "description",
-  "The reported proportion alive was higher with capecitabine in the triple-negative subgroup of CREATE-X.",
+  "In the triple-negative subgroup of CREATE-X (residual invasive disease), reported overall survival was 78.8% with capecitabine versus 70.3% with control (hazard ratio 0.52, 95% CI 0.30 to 0.90; time point not stated in the subgroup sentence).",
   subset, subgroup);
 breastReport("a-brave-dfs-hr-itt", "comparison",
-  "In A-BRAVE (high-risk early triple-negative breast cancer), adjuvant avelumab did not significantly improve disease-free survival over observation in the intention-to-treat population (hazard ratio 0.81, 95% CI 0.61 to 1.09; P = 0.172; 3-year disease-free survival 68.3%).",
+  "In A-BRAVE (high-risk early triple-negative breast cancer), adjuvant avelumab did not significantly improve disease-free survival over observation in the intention-to-treat population (hazard ratio 0.81, 95% CI 0.61 to 1.09; P = 0.172; 3-year disease-free survival 68.3% versus 63.2%).",
   uncertain, imprecise);
 breastReport("a-brave-dfs-3y-itt", "description",
-  "In A-BRAVE the disease-free proportion at the landmark was numerically higher with avelumab than with observation.",
+  "In A-BRAVE (high-risk early triple-negative breast cancer, intention-to-treat population), 3-year disease-free survival was 68.3% with adjuvant avelumab versus 63.2% with observation.",
   companion);
 breastReport("a-brave-dfs-3y-stratum-b", "description",
-  "In the residual disease stratum of A-BRAVE, the disease-free proportion was numerically higher with avelumab than with observation.",
+  "In the residual-disease stratum (stratum B) of A-BRAVE, 3-year disease-free survival was 66.9% with adjuvant avelumab versus 60.7% with observation.",
   "The reported proportions alone do not establish benefit in this stratum.");
 breastReport("keynote-522-efs-36m-itt", "description",
-  "In the early triple-negative breast cancer trial, the event-free proportion at the reported landmark was higher with the pembrolizumab regimen.",
+  "In KEYNOTE-522 (stage II or III triple-negative breast cancer), estimated 36-month event-free survival was 84.5% (95% CI 81.7 to 86.9) with pembrolizumab plus chemotherapy versus 76.8% (95% CI 72.2 to 80.7) with placebo plus chemotherapy.",
   "The trial compared the full treatment strategies and cannot isolate the contribution after surgery.");
 
 // Limitations on results already cited elsewhere. Target the result so that

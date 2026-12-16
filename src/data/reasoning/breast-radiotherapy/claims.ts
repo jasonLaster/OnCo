@@ -52,7 +52,7 @@ export const claims: ClaimInput[] = [
   report("calgb", "effect", "In CALGB-9343, women aged at least 70 with stage I ER-positive disease had ten-year freedom from local and regional recurrence of 90% on tamoxifen alone versus 98% with added radiation."),
   report("europa", "effect", "EUROPA’s interim comparison of radiotherapy alone versus endocrine therapy alone favoured radiotherapy by 6.39 points on global health status at 24 months.", "randomized-comparison",
     { immature: "Five-year breast recurrence was not reported in this interim quality-of-life analysis." }),
-  report("pembro", "safety", "In a retrospective series of 89 patients with locally advanced triple-negative disease, grade 1 radiation dermatitis occurred in 83.3% with concurrent pembrolizumab and 43.9% with radiotherapy alone.", "observational-comparison"),
+  report("pembro", "safety", "In the Institut Curie retrospective series of 89 patients with locally advanced triple-negative breast cancer, grade 1 radiation dermatitis occurred in 83.3% with concurrent pembrolizumab and 43.9% with radiotherapy alone.", "observational-comparison"),
   ...absenceClaims,
   {
     id: "brt-pembrolizumab-timing", kind: "translation", situation: PEMBRO, intervention: ["pembrolizumab"],
@@ -70,6 +70,6 @@ export const claims: ClaimInput[] = [
     id: "brt-olaparib-timing", kind: "translation", situation: { ...RESIDUAL_AFTER_IO_BRCA, concurrentSystemicRt: ["olaparib"] },
     intervention: ["olaparib"], premises: ["brt-no-randomized-timing-olaparib", "olaparib-with-radiotherapy-skin"],
     statement: "For residual pathogenic germline BRCA triple-negative breast cancer, PubMed and ClinicalTrials.gov searches found no randomized trial comparing concurrent versus sequential olaparib with postoperative breast radiotherapy: adding olaparib to radiotherapy raised grade 3 radiation dermatitis in SWOG S1706 (18 of 73 versus 4 of 73 in inflammatory breast cancer), while the RadioPARP dose-finding study in residual triple-negative disease (acute grade 3 radiodermatitis in 2 of 24) cannot determine which schedule is safer.",
-    assumption: "SWOG S1706 enrolled inflammatory breast cancer across receptor subtypes without BRCA selection and tested adding olaparib at 25 mg twice daily rather than comparing schedules; RadioPARP tested 50 to 200 mg twice daily (both well below standard 300 mg twice-daily adjuvant monotherapy), carries an abstract-vs-body toxicity conflict, and neither study establishes safety after neoadjuvant pembrolizumab.",
+    assumption: "SWOG S1706 enrolled inflammatory breast cancer across receptor subtypes without BRCA selection and tested adding olaparib at 25 mg twice daily rather than comparing schedules; RadioPARP tested 50 to 200 mg twice daily (both well below standard 300 mg twice-daily adjuvant monotherapy) and carries a reporting conflict between its Key Points/Findings summary (stating no grade 3 or higher toxicity) and its Results body (reporting acute grade 3 radiodermatitis in 2 of 24 patients, while the abstract refers specifically to late toxicity). Neither study establishes safety after neoadjuvant pembrolizumab.",
   },
 ];

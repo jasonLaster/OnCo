@@ -13,7 +13,12 @@ export const object = (v: Json | undefined): Fields =>
 const rows = (v: Json | undefined) => (Array.isArray(v) ? v.map(object) : []);
 const join = (parts: (string | undefined)[], sep = " ") => parts.filter(Boolean).join(sep);
 const numberOrLabel = (v: Json | undefined) => (typeof v === "string" ? v.replaceAll("-", " ") : text(v));
-const range = (o: Fields) => join([numberOrLabel(o.lower), numberOrLabel(o.upper)], "–");
+const range = (o: Fields) => {
+  const lo = numberOrLabel(o.lower);
+  const hi = numberOrLabel(o.upper);
+  const sep = lo.startsWith("-") || hi.startsWith("-") ? " to " : "–";
+  return join([lo, hi], sep);
+};
 const level = (o: Fields) => (o.levelPercent != null ? o.levelPercent + "%" : "");
 function interval(o: Fields) {
   const ci = object(o.confidenceInterval),
@@ -134,7 +139,9 @@ export function formatPaperResultEstimate(r: Fields): string {
       instrument,
       landmark.value != null
         ? join([r.timeScale === "attained-age" ? "Age" : "At", text(landmark.value), text(landmark.unit)])
-        : "",
+        : r.landmark === "time-not-stated"
+          ? "Time point not stated"
+          : "",
       text(r.estimand),
       join([effect, diff, window]),
       interval(r),

@@ -76,8 +76,16 @@ export const defeaters: Defeater[] = [
     id: "capecitabine-after-io-extrapolation-untested",
     target: { claim: "capecitabine-effect-carries-over-after-io" },
     kind: "undercutting",
-    statement: "No randomized trial has tested adjuvant capecitabine after neoadjuvant pembrolizumab; observational cohorts from the pre-immunotherapy era show conflicting overall survival estimates across settings.",
+    statement: "No randomized trial has tested adjuvant capecitabine after neoadjuvant pembrolizumab; retrospective cohorts where prior pembrolizumab was absent, unrecorded, or unspecified show mixed overall survival estimates across settings.",
     basis: { claim: "no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab" },
+    status: "open",
+  },
+  {
+    id: "olaparib-after-io-extrapolation-untested",
+    target: { claim: "olaparib-effect-carries-over-after-io" },
+    kind: "undercutting",
+    statement: "OlympiA enrolled before neoadjuvant pembrolizumab was licensed so no participant received it; whether adjuvant olaparib's relative effect holds after neoadjuvant pembrolizumab or alongside adjuvant pembrolizumab has not been tested in a randomized trial.",
+    basis: { claim: "no-rct-olaparib-after-neoadjuvant-io" },
     status: "open",
   },
 ];

@@ -25,7 +25,7 @@ const abstract = (label: string, pmid: string, text: string, inference: "randomi
 export const olaparibClaims: ClaimInput[] = [
   {
     id: "olaparib-idfs-gbrca-residual-without-io",
-    statement: "For people with a germline BRCA1 or BRCA2 variant and residual disease after neoadjuvant chemotherapy without immunotherapy, olaparib lowered the hazard of invasive recurrence or death (OlympiA neoadjuvant subgroup hazard ratio 0.648, 95% CI 0.508 to 0.823; triple-negative neoadjuvant subgroup at the first cut 0.57, 95% CI 0.41 to 0.79).",
+    statement: "For people with a pathogenic or likely pathogenic germline BRCA1 or BRCA2 variant and residual disease after neoadjuvant chemotherapy without immunotherapy, adjuvant olaparib lowered the hazard of invasive recurrence or death (OlympiA neoadjuvant subgroup hazard ratio 0.648, 95% CI 0.508 to 0.823; triple-negative neoadjuvant subgroup at the first cut 0.57, 95% CI 0.41 to 0.79).",
     kind: "effect",
     situation: RESIDUAL_WITHOUT_IO_BRCA,
     outcome: { endpoint: "invasive-disease-free-survival" },
@@ -51,7 +51,7 @@ export const olaparibClaims: ClaimInput[] = [
   },
   {
     id: "olaparib-os-gbrca-residual-without-io",
-    statement: "Olaparib's overall survival benefit is established across OlympiA (hazard ratio 0.72, 95% CI 0.56 to 0.93) and in triple-negative disease (hazard ratio 0.713, 95% CI 0.536 to 0.944), but for those who had neoadjuvant chemotherapy the interval still includes no effect (hazard ratio 0.774, 95% CI 0.571 to 1.045).",
+    statement: "In OlympiA (pathogenic or likely pathogenic germline BRCA1 or BRCA2 variants in high-risk HER2-negative early breast cancer), adjuvant olaparib improved overall survival across the whole trial (hazard ratio 0.72, 95% CI 0.56 to 0.93) and favoured olaparib in the exploratory triple-negative subgroup (hazard ratio 0.713, 95% CI 0.536 to 0.944), whereas in the exploratory neoadjuvant chemotherapy subgroup the interval still includes no effect (hazard ratio 0.774, 95% CI 0.571 to 1.045).",
     kind: "effect",
     situation: RESIDUAL_WITHOUT_IO_BRCA,
     outcome: { endpoint: "overall-survival" },
@@ -72,7 +72,7 @@ export const olaparibClaims: ClaimInput[] = [
   },
   {
     id: "olaparib-effect-carries-over-after-io",
-    statement: "After neoadjuvant pembrolizumab, olaparib's benefit is borrowed from OlympiA, in which no patient had pembrolizumab, and for those who had neoadjuvant chemotherapy its survival estimate (hazard ratio 0.774) does not yet exclude no effect.",
+    statement: "For pathogenic or likely pathogenic germline BRCA1 or BRCA2 residual disease after neoadjuvant pembrolizumab, olaparib's benefit is extrapolated from OlympiA, in which no patient received pembrolizumab, and in the exploratory neoadjuvant subgroup its survival estimate (hazard ratio 0.774) still includes no effect.",
     kind: "translation",
     situation: RESIDUAL_AFTER_IO_BRCA,
     intervention: ["olaparib"],

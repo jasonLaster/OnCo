@@ -1321,5 +1321,169 @@
     "text": "Median follow-up was 47.3 months."
    }
   }
+ ],
+ "42743832": [
+  {
+   "id": "kn522-asia-efs-hr-2026",
+   "supersedes": "kn522-asia-efs-hr",
+   "cohort": "keynote-522-asia",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Event-free survival",
+   "endpointDefinition": "Time from randomization to disease progression precluding definitive surgery, local or distant recurrence, second primary malignancy, or death from any cause",
+   "endpointType": "clinical",
+   "population": "Patients with early triple-negative breast cancer enrolled in Asia in KEYNOTE-522 (updated analysis, March 22, 2024 cutoff)",
+   "subgroup": {
+    "definition": "Patients enrolled in Asia",
+    "basis": "measured-characteristic",
+    "containedIn": "All patients randomized in KEYNOTE-522"
+   },
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.43,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.23,
+    "upper": 0.81
+   },
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At data cutoff (March 22, 2024), EFS events occurred in 18/136 participants (13.2%) in the pembrolizumab + chemotherapy group versus 22/80 (27.5%) in the placebo + chemotherapy group (HR, 0.43 [95% CI, 0.23‒0.81]); 60-month EFS rates (95% CIs) were 87.4% (80.6%‒92.0%) and 72.1% (60.7%‒80.6%), respectively."
+   }
+  },
+  {
+   "id": "kn522-asia-efs-60m-2026",
+   "supersedes": "kn522-asia-efs-36m",
+   "cohort": "keynote-522-asia",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "population": "Patients with early triple-negative breast cancer enrolled in Asia in KEYNOTE-522 (updated analysis, March 22, 2024 cutoff)",
+   "subgroup": {
+    "definition": "Patients enrolled in Asia",
+    "basis": "measured-characteristic",
+    "containedIn": "All patients randomized in KEYNOTE-522"
+   },
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 60,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 87.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 80.6,
+      "upper": 92.0
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 72.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 60.7,
+      "upper": 80.6
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "At data cutoff (March 22, 2024), EFS events occurred in 18/136 participants (13.2%) in the pembrolizumab + chemotherapy group versus 22/80 (27.5%) in the placebo + chemotherapy group (HR, 0.43 [95% CI, 0.23‒0.81]); 60-month EFS rates (95% CIs) were 87.4% (80.6%‒92.0%) and 72.1% (60.7%‒80.6%), respectively."
+   }
+  },
+  {
+   "id": "kn522-asia-os-hr-2026",
+   "supersedes": "kn522-asia-os-hr",
+   "cohort": "keynote-522-asia",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "endpointDefinition": "Time from randomization to death from any cause",
+   "endpointType": "clinical",
+   "population": "Patients with early triple-negative breast cancer enrolled in Asia in KEYNOTE-522 (updated analysis, March 22, 2024 cutoff)",
+   "subgroup": {
+    "definition": "Patients enrolled in Asia",
+    "basis": "measured-characteristic",
+    "containedIn": "All patients randomized in KEYNOTE-522"
+   },
+   "groupBasis": "assigned-treatment",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.41,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.19,
+    "upper": 0.86
+   },
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "adjustment": "unadjusted",
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the respective groups, 12/136 (8.8%) and 16/80 participants (20.0%) died (HR, 0.41 [95% CI, 0.19‒0.86]); 60-month OS rates (95% CIs) were 91.9% (85.8%‒95.4%) and 81.1% (70.5%‒88.1%)."
+   }
+  },
+  {
+   "id": "kn522-asia-os-60m-2026",
+   "supersedes": "kn522-asia-os-36m",
+   "cohort": "keynote-522-asia",
+   "timeOrigin": "randomization",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Patients with early triple-negative breast cancer enrolled in Asia in KEYNOTE-522 (updated analysis, March 22, 2024 cutoff)",
+   "subgroup": {
+    "definition": "Patients enrolled in Asia",
+    "basis": "measured-characteristic",
+    "containedIn": "All patients randomized in KEYNOTE-522"
+   },
+   "groupBasis": "assigned-treatment",
+   "landmark": {
+    "value": 60,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "percent": 91.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 85.8,
+      "upper": 95.4
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 81.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 70.5,
+      "upper": 88.1
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "In the respective groups, 12/136 (8.8%) and 16/80 participants (20.0%) died (HR, 0.41 [95% CI, 0.19‒0.86]); 60-month OS rates (95% CIs) were 91.9% (85.8%‒95.4%) and 81.1% (70.5%‒88.1%)."
+   }
+  }
  ]
 }

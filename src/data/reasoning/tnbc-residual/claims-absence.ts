@@ -21,7 +21,7 @@ const ADC_QUERY = "condition: triple negative breast cancer; intervention: sacit
 export const absenceClaims: ClaimInput[] = [
   {
     id: "no-reported-rct-adjuvant-adc-in-residual-tnbc",
-    statement: "No randomized trial has reported an antibody-drug conjugate after surgery for residual triple-negative disease; three are running and none has posted results.",
+    statement: "In PubMed and ClinicalTrials.gov searches, no randomized trial has reported an antibody-drug conjugate after surgery for residual triple-negative disease; three are running and none has posted results.",
     kind: "absence",
     situation: RESIDUAL_AFTER_IO,
     intervention: ["sacituzumab-govitecan"],
@@ -34,7 +34,7 @@ export const absenceClaims: ClaimInput[] = [
   },
   {
     id: "no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab",
-    statement: "No randomized trial has reported adjuvant capecitabine against no capecitabine for residual triple-negative disease after neoadjuvant pembrolizumab; a three-arm trial of capecitabine, a PD-1 antibody and both (NCT07869628) is registered and not yet recruiting.",
+    statement: "In PubMed and ClinicalTrials.gov searches, no randomized trial has reported adjuvant capecitabine against no capecitabine for residual triple-negative disease after neoadjuvant pembrolizumab; a three-arm trial of capecitabine, a PD-1 antibody and both (NCT07869628) is registered and not yet recruiting.",
     kind: "absence",
     situation: RESIDUAL_AFTER_IO,
     intervention: ["capecitabine"],
@@ -49,7 +49,7 @@ export const absenceClaims: ClaimInput[] = [
   },
   {
     id: "no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io",
-    statement: "No randomized trial has reported whether continuing pembrolizumab after surgery adds to the neoadjuvant course in residual disease; PLANET (NCT07486687) will randomize standard adjuvant treatment with or without pembrolizumab and is not yet recruiting.",
+    statement: "In PubMed and ClinicalTrials.gov searches, no randomized trial has reported whether continuing pembrolizumab after surgery adds to the neoadjuvant course in residual disease; PLANET (NCT07486687) will randomize standard adjuvant treatment with or without pembrolizumab and is not yet recruiting.",
     kind: "absence",
     situation: RESIDUAL_AFTER_IO,
     intervention: ["pembrolizumab"],

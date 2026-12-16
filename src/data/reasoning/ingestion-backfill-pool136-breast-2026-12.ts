@@ -160,7 +160,7 @@ const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, st
   ["p136-trod-gut", "trod", "adverse-event", "tox", "In the Turkish TROD cohort (residual triple-negative breast cancer treated with concurrent adjuvant capecitabine and radiotherapy), 8 of 95 patients (8.4%) had gastrointestinal toxicity."],
   ["p136-trod-hand-foot", "trod", "adverse-event", "tox", "In the Turkish TROD cohort (residual triple-negative breast cancer treated with concurrent adjuvant capecitabine and radiotherapy), 1 of 95 patients developed hand-foot syndrome."],
   ["p136-trod-grade-two", "trod", "adverse-event", "tox", "In the Turkish TROD cohort (residual triple-negative breast cancer treated with concurrent adjuvant capecitabine and radiotherapy), 32 of 95 patients (33.7%) had grade 2 skin toxicity."],
-  ["p136-trod-stage", "stage", "adverse-event", "sparse", "The adjusted odds ratio for grade 3 dermatitis was 5.71 for ypT3–4 disease versus other pathological tumour stages."],
+  ["p136-trod-stage", "stage", "adverse-event", "sparse", "In the Turkish TROD cohort (concurrent adjuvant capecitabine and radiotherapy for residual triple-negative breast cancer), the adjusted odds ratio for grade 3 dermatitis was 5.71 for ypT3–4 disease versus other pathological tumour stages."],
 ];
 
 const rows = new Map<string, Row>();

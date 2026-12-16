@@ -88,11 +88,13 @@ workflow stage 3 for model, test and timing details, especially time-specific ha
   interim, small adaptive arms and nested populations. Override default randomised-effect rules for descriptive,
   single-arm, prognostic and modifier readings. Mark uncontrolled comparisons with `uncontrolled` (stage 4).
   Cover actual applicability gaps only. Never write `interaction-untested` as a key.
-- Write every claim `statement` to stand alone without opening the JSON: name the study or cohort (trial name
-  or first author, without loose digits such as a publication year or numeric protocol suffix absent from the
-  cited quote, since `gates.test.ts` checks every digit against the cited result), disease and clinical setting,
-  intervention or regimen, and the exact verified figure and denominator with proper singular/plural agreement
-  (`1 was`, never `1 were`). When a disposition or analysis-population count conflicts with the abstract (e.g.
-  randomised versus mITT), state that contrast plainly in the statement.
+- Write every claim `statement` (not only decision-cited claims) to stand alone without opening the JSON: name
+  the study or cohort (trial name or first author, without loose digits such as a publication year or numeric
+  protocol suffix absent from the cited quote, since `gates.test.ts` checks every digit against the cited result),
+  disease and clinical setting, intervention or regimen, and the exact verified figure and denominator with proper
+  singular/plural agreement (`1 was`, never `1 were`). When a disposition or analysis-population count conflicts
+  with the abstract (e.g. randomised versus mITT), state that contrast plainly in the statement. Classify
+  discontinuations caused by adverse events or toxicity as `safety` claims (`kind: "safety"`), never mere trial
+  conduct.
 - Keep signs in claims and avoid loose digits in labels, names and summaries. Follow house style outside
   quotations, including “to” for ranges and glossary-defined abbreviations in summaries. Flag gaps and reasons.

@@ -415,7 +415,7 @@ Use a separate clean deployment for parity.
 
 ### Counting verified results
 
-Run the verifier in a separate Modal job named `spans` with `--cloud-first --strict --json --pmid <ids>`.
+Run the verifier in a separate Modal job named `spans` with `--cloud-first --strict --json --pmid <pmid,pmid>` (comma-separated, or repeat `--pmid`).
 Strict mode fails for a missing paper or any unmatched quote. For supplements use the complete local check with
 poppler as described in the pool brief. Keep the complete verifier JSON outside the repository.
 

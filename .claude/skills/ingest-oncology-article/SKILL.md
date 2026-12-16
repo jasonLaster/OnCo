@@ -165,7 +165,7 @@ shows whether it helped. A worker writing a pool reads `scripts/reasoning/pool-k
 **Assigned pools** use only the following gates in the pool brief, in one batch with at most one retry for fixes.
 
 - `npm run validate && npm run typecheck`
-- `spans` runs `verify-fulltext-spans.ts --pmid <ids> --cloud-first --strict --json --no-supplement`.
+- `spans` runs `verify-fulltext-spans.ts --pmid <pmid,pmid> --cloud-first --strict --json --no-supplement` (comma-separated, or repeat `--pmid`).
   Follow the pool brief for supplement quotes, including the full local strict receipt.
 - `ingestion-audit.ts --paper <pmid> [--baseline-json <file>]` once per assigned paper after editing.
   Copy the supplied file to an untracked path under `scripts/` for Modal and remove it before committing.

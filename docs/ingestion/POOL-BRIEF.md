@@ -80,7 +80,7 @@ Before the first Modal batch, run both checks locally on the new JSON. Resolve f
 Run only these pool gates on Modal with the onco-modal-runner skill. Use one batch, at most two if fixing a failure.
 Keep each bullet in its own job. Use the runner defaults.
 - `npm run validate && npm run typecheck`
-- Name the job `spans` and run `npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <your pmids> --cloud-first --strict --json --no-supplement`.
+- Name the job `spans` and run `npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid> --cloud-first --strict --json --no-supplement` (comma-separated, or repeat `--pmid`).
   For supplement quotes, omit `--strict` in this job and run the complete strict check locally with pdftotext,
   using `--cloud-first --strict --json --trace` without `--no-supplement`. Report the receipt digest, including
   any failed attempt. Repeat after the last result edit.

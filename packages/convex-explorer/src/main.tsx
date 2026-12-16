@@ -121,7 +121,7 @@ function DataView({ route }: { route: Route }) {
               <h1>Waiting for the first sync</h1>
               {pill}
               <p>To populate the explorer, run this from the repository root with your mirror configured.</p>
-              <pre>python3 packages/convex-mirror/explorer_sync.py sync</pre>
+              <pre>bun run packages/convex-mirror/src/explorer-sync.ts sync</pre>
               <p className="meta">This page updates automatically when the sync finishes.</p>
             </div>
           )}

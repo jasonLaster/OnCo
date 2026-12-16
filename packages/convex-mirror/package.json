@@ -1,1 +1,14 @@
-{"name":"onco-convex-mirror","private":true,"type":"module","dependencies":{"convex":"1.51.2"}}
+{
+  "name": "onco-convex-mirror",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "bun run src/explorer-sync.ts sync",
+    "status": "bun run src/explorer-sync.ts status",
+    "verify": "bun run src/explorer-sync.ts verify",
+    "test": "bun test src/"
+  },
+  "dependencies": {
+    "convex": "1.51.2"
+  }
+}

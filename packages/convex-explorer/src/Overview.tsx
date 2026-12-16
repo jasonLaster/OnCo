@@ -1,5 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { useQuery } from "convex/react";
+import { useState, type ReactNode } from "react";
 import {
   ArrowRight,
   Atom,
@@ -33,7 +32,7 @@ import {
   Waypoints,
   type LucideIcon,
 } from "lucide-react";
-import { api, type OverviewData, type Stats } from "./api";
+import type { OverviewData, Stats } from "./api";
 import { count, label } from "./format";
 import { buildHash } from "./router";
 import { EditionList } from "./Editions";
@@ -88,57 +87,9 @@ function Metric({
   );
 }
 
-// Overview has totals only. Read each nonempty slice once on request, in small
-// batches. A capped slice or missing body must never look like an exact count.
-function DefeaterBatch({
-  id,
-  report,
-}: {
-  id: string;
-  report: (id: string, open: number, known: number) => void;
-}) {
-  const data = useQuery(api.getSlice, { sliceId: id, kind: "defeater", limit: 150 });
-  useEffect(() => {
-    if (!data) return;
-    const statuses = (data.sections.defeater ?? []).map(r => r.body?.status);
-    report(
-      id,
-      statuses.filter(s => s === "open").length,
-      statuses.filter(s => s === "open" || s === "resolved" || s === "residual").length,
-    );
-  }, [data, id, report]);
-  return null;
-}
 function OpenDefeaters({ stats }: { stats: Stats }) {
-  const [active, setActive] = useState(false);
-  const [counts, setCounts] = useState<Record<string, { open: number; known: number }>>({});
-  const pending = stats.slices.filter(s => s.defeaters && !Object.hasOwn(counts, s.id));
-  if (!active)
-    return (
-      <button className="text" onClick={() => setActive(true)}>
-        Check open status
-      </button>
-    );
-  const total = Object.values(counts).reduce(
-    (a, b) => ({ open: a.open + b.open, known: a.known + b.known }),
-    { open: 0, known: 0 },
-  );
-  return (
-    <span className="meta" role="status">
-      {pending.length
-        ? "Counting…"
-        : total.known === stats.totalDefeaters
-          ? count(total.open) + " open"
-          : count(total.open) + " open in " + count(total.known) + " checked (partial)"}
-      {pending.slice(0, 4).map(s => (
-        <DefeaterBatch
-          key={s.id}
-          id={s.id}
-          report={(id, open, known) => setCounts(old => ({ ...old, [id]: { open, known } }))}
-        />
-      ))}
-    </span>
-  );
+  if (stats.totalOpenDefeaters == null) return null;
+  return <span className="meta">{count(stats.totalOpenDefeaters)} open</span>;
 }
 
 export function Overview({

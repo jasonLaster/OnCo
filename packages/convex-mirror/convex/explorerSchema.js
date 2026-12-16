@@ -84,6 +84,7 @@ export const explorerTables = {
     totalPaperResults: v.number(),
     totalClaims: v.number(),
     totalDefeaters: v.number(),
+    totalOpenDefeaters: v.optional(v.number()),
     totalBindings: v.number(),
     totalCohorts: v.number(),
     totalDecisionModels: v.number(),

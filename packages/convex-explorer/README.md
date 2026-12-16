@@ -1,20 +1,38 @@
 # OnCo Explorer
 
-A standalone, read-only Vite client for the seven public Convex explorer queries. The app has no corpus snapshot, credentials or dependency on the Next.js site.
+A standalone, read-only React + Vite client for the public Convex explorer queries (`packages/convex-mirror/convex/explorer.js`). It has zero `src/data` imports, no static corpus snapshot, no credentials, and no dependency on the Next.js static export.
 
-From this package directory, run `npm install` and `npm run dev`. Open [the explorer](http://127.0.0.1:4173/#/). The default backend is `http://127.0.0.1:3210`. Set `VITE_CONVEX_URL` to the Convex deployment URL before starting Vite or building for a different deployment. Vite exposes that value to readers. Never put a token in it.
+## Quick start (Bun)
 
-The empty state displays the operator command for the first sync. The browser only subscribes to queries and never runs a sync.
+1. Populate Convex from the repository root (single-process in-memory Bun sync):
+   ```bash
+   bun run packages/convex-mirror/src/explorer-sync.ts sync
+   ```
+2. Start the explorer:
+   ```bash
+   cd packages/convex-explorer
+   bun install
+   bun run dev
+   ```
+   Open [http://127.0.0.1:4173/#/](http://127.0.0.1:4173/#/).
+
+The default backend is `http://127.0.0.1:3210`. Set `VITE_CONVEX_URL` before starting Vite or building to point at a hosted Convex Cloud deployment. Never put a secret or admin token in `VITE_CONVEX_URL`.
 
 ## Navigating
 
-Press `/` to focus the current search or open the catalog. Share the hash URL to preserve the selected entity, catalog filters, evidence search, slice tab or revision inspector. Open a result's revision history to see the current body and up to 25 revision entries.
+Press `/` to focus the active search box or jump to the catalog. Every view (entity, catalog filters, slice tab, evidence search, revision inspector) is encoded in the hash URL so links and browser history work directly. Click **Revision History** on any result or graph record to inspect its live head and up to 25 immutable revisions from Convex.
 
-## Reading the totals
+## Query limits & totals
 
-- The overview counts paper results across abstract and full-text sources. The full-text paper count is separate. Conflict counts identify rows with a recorded source disagreement.
-- Open defeaters are counted on demand from up to 150 rows per slice. The explorer labels a partial count and shows how many statuses were checked.
-- Without search text, the catalog browses one kind at a time. Sorting a keyword search reorders the returned matches. Some NCT IDs appear only in trial payloads and cannot be found by the search index.
-- Convex returns at most 100 catalog hits, 80 evidence matches, 350 edges per entity, 300 results per PMID and 12 editions. The trial preview samples four papers, with a PMID selector for more results. Filters on loaded paper rows apply within those limits.
+- Overview totals (`totalOpenDefeaters`, per-slice `openDefeaters`, `totalConflicts`, `fullTextPapers`, entity & evidence breakdowns) are exact corpus totals computed during sync.
+- Search indexes include entity names, `aka` aliases, PMIDs, DOIs, and `Trial.nct` identifiers (with exact ID/PMID/NCT direct lookups pinned first).
+- Per-request display bounds: up to 100 catalog hits, 80 evidence matches, 350 edges per entity, 300 results per PMID, 150 rows per slice kind, and 50 latest immutable editions.
 
-Run `npm run typecheck`, `npm run test` and `npm run build` in this directory. Use `npm run preview` to serve the production build.
+## Verify
+
+```bash
+cd packages/convex-explorer
+bun run typecheck
+bun run test
+bun run build
+```

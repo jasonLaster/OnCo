@@ -105,7 +105,7 @@ export const overview = query({
   args: {},
   handler: async ctx => {
     const stats = await ctx.db.query("explorerStats").withIndex("by_key", q => q.eq("key", "latest")).unique();
-    const editions = await ctx.db.query("dataEditions").withIndex("by_seq").order("desc").take(12);
+    const editions = await ctx.db.query("dataEditions").withIndex("by_seq").order("desc").take(50);
     const promotion = await sequence(ctx, "promotion");
     const published = await sequence(ctx, "published");
     return {
@@ -122,6 +122,7 @@ export const overview = query({
             totalPaperResults: stats.totalPaperResults,
             totalClaims: stats.totalClaims,
             totalDefeaters: stats.totalDefeaters,
+            totalOpenDefeaters: stats.totalOpenDefeaters ?? null,
             totalBindings: stats.totalBindings,
             totalCohorts: stats.totalCohorts,
             totalDecisionModels: stats.totalDecisionModels,
@@ -598,6 +599,7 @@ export const setStats = internalMutation({
     totalPaperResults: v.number(),
     totalClaims: v.number(),
     totalDefeaters: v.number(),
+    totalOpenDefeaters: v.optional(v.number()),
     totalBindings: v.number(),
     totalCohorts: v.number(),
     totalDecisionModels: v.number(),

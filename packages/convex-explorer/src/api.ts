@@ -7,6 +7,7 @@ export type Slice = {
   title: string;
   claims: number;
   defeaters: number;
+  openDefeaters?: number;
   bindings: number;
   cohorts: number;
   decisions: number;
@@ -26,6 +27,7 @@ export type Stats = {
   totalPaperResults: number;
   totalClaims: number;
   totalDefeaters: number;
+  totalOpenDefeaters?: number | null;
   totalBindings: number;
   totalCohorts: number;
   totalDecisionModels: number;

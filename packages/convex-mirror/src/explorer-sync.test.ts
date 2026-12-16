@@ -1,0 +1,123 @@
+import { describe, expect, test } from "bun:test";
+import { byteBatches, deriveConvexUrl, isLoopbackUrl, mapPool, sha256Hex } from "./client";
+import { diffShadow, type EvidenceRow, type LiveHead } from "./evidence";
+import { buildEdgesForEntity, buildEntityDoc, extractNctId } from "./explorer-sync";
+
+describe("client helpers", () => {
+  test("detects loopback URLs and derives Convex client URLs cleanly", () => {
+    expect(isLoopbackUrl("http://127.0.0.1:3211")).toBe(true);
+    expect(isLoopbackUrl("http://localhost:3211")).toBe(true);
+    expect(isLoopbackUrl("https://happy-otter-123.convex.site")).toBe(false);
+
+    expect(deriveConvexUrl("http://127.0.0.1:3211/")).toBe("http://127.0.0.1:3210");
+    expect(deriveConvexUrl("https://happy-otter-123.convex.site")).toBe("https://happy-otter-123.convex.cloud");
+    expect(deriveConvexUrl("http://127.0.0.1:3211", "http://127.0.0.1:3999/")).toBe("http://127.0.0.1:3999");
+  });
+
+  test("splits byteBatches by both item limit and UTF-8 byte budget", () => {
+    const items = Array.from({ length: 7 }, (_, i) => ({ id: i, text: "x".repeat(40) }));
+    const byCount = byteBatches(items, 3, 10_000);
+    expect(byCount.map(b => b.length)).toEqual([3, 3, 1]);
+
+    const byBytes = byteBatches(items, 100, 120);
+    expect(byBytes.every(b => b.length >= 1 && b.length <= 2)).toBe(true);
+    expect(byBytes.flat().length).toBe(7);
+  });
+
+  test("mapPool preserves order under bounded concurrency", async () => {
+    const out = await mapPool([1, 2, 3, 4, 5], 2, async n => {
+      await Bun.sleep(6 - n);
+      return n * 10;
+    });
+    expect(out).toEqual([10, 20, 30, 40, 50]);
+  });
+
+  test("sha256Hex matches canonical SHA-256", () => {
+    expect(sha256Hex("abc")).toBe("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+  });
+});
+
+describe("evidence diffShadow", () => {
+  test("computes inserts, updates, ordinal moves, unchanged skips, and retirements", () => {
+    const live = {
+      "paper-result": new Map<string, LiveHead>([
+        ["100/a", { key: "100/a", rev: "rev-a", group: "100", ordinal: 0 }],
+        ["100/b", { key: "100/b", rev: "rev-b1", group: "100", ordinal: 1 }],
+        ["100/c", { key: "100/c", rev: "rev-c", group: "100", ordinal: 2 }],
+        ["100/old", { key: "100/old", rev: "rev-old", group: "100", ordinal: 3 }],
+      ]),
+    };
+    const desired: EvidenceRow[] = [
+      { kind: "paper-result", key: "100/a", op: "put", group: "100", ordinal: 0, rev: "rev-a", json: "{}" },
+      { kind: "paper-result", key: "100/b", op: "put", group: "100", ordinal: 1, rev: "rev-b2", json: "{}" },
+      { kind: "paper-result", key: "100/c", op: "put", group: "100", ordinal: 5, rev: "rev-c", json: "{}" },
+      { kind: "paper-result", key: "100/new", op: "put", group: "100", ordinal: 6, rev: "rev-new", json: "{}" },
+    ];
+    const { dirty, counts } = diffShadow(["paper-result"], live, desired);
+    expect(counts["paper-result"]).toEqual({ dump: 4, live: 4, put: 3, retire: 1, unchanged: 1 });
+    expect(dirty.map(r => [r.op, r.key, r.expectedHeadRev])).toEqual([
+      ["put", "100/b", "rev-b1"],
+      ["put", "100/c", "rev-c"],
+      ["put", "100/new", null],
+      ["retire", "100/old", "rev-old"],
+    ]);
+  });
+
+  test("rejects duplicate keys in desired rows", () => {
+    const row: EvidenceRow = { kind: "slice", key: "melanoma-io", op: "put", ordinal: 0, rev: "r1", json: "{}" };
+    expect(() => diffShadow(["slice"], { slice: new Map() }, [row, row])).toThrow(/Duplicate evidence key/);
+  });
+});
+
+describe("explorer catalog builders", () => {
+  test("extracts Trial.nct, strips embedded reportedResults, and includes aka aliases in searchText", () => {
+    const trial = {
+      id: "brf113928",
+      kind: "trial",
+      name: "BRF113928",
+      aka: ["Dabrafenib-Trametinib NSCLC"],
+      nct: "nct01336634",
+      phase: "2",
+      tldr: "BRAF V600E NSCLC trial",
+      tags: ["nsclc"],
+      reportedResults: [{ id: "huge", source: { text: "should be stripped" } }],
+    };
+    expect(extractNctId(trial)).toBe("NCT01336634");
+    const doc = buildEntityDoc(trial, { hasFullText: true, resultCount: 54, conflictCount: 0, edgeCount: 12 });
+    expect(doc.nctId).toBe("NCT01336634");
+    expect(doc.searchText).toContain("NCT01336634");
+    expect(doc.searchText).toContain("Dabrafenib-Trametinib NSCLC");
+    expect(JSON.parse(doc.payload).reportedResults).toBeUndefined();
+
+    // Deterministic sha256 across calls
+    const doc2 = buildEntityDoc(trial, { hasFullText: true, resultCount: 54, conflictCount: 0, edgeCount: 12 });
+    expect(doc.sha256).toBe(doc2.sha256);
+  });
+
+  test("deduplicates, sorts, and caps outgoing and incoming edges", () => {
+    const lookup = (id: string) =>
+      ({
+        melanoma: { id: "melanoma", kind: "cancer", name: "Melanoma", tldr: "Skin cancer" },
+        nivo: { id: "nivo", kind: "drug", name: "Nivolumab", tldr: "PD-1 inhibitor" },
+      })[id];
+    const { capped, totalCount } = buildEdgesForEntity(
+      "trial-1",
+      [
+        ["trial-1", "self"],
+        ["nivo", "drugs"],
+        ["nivo", "drugs"],
+        ["melanoma", "cancers"],
+      ],
+      [
+        { id: "nivo", kind: "drug", name: "Nivolumab" },
+        { id: "nivo", kind: "drug", name: "Nivolumab" },
+      ],
+      lookup,
+      2,
+    );
+    expect(totalCount).toBe(3);
+    expect(capped).toHaveLength(2);
+    expect(capped[0].toKind).toBe("cancer");
+    expect(capped[1].toKind).toBe("drug");
+  });
+});

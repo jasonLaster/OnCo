@@ -82,7 +82,7 @@ export function Editions({ data }: { data: OverviewData }) {
       <div className="panel pad">
         <div className="spread">
           <h2>Immutable editions</h2>
-          <span className="meta">Up to 12 latest editions</span>
+          <span className="meta">Up to 50 latest editions</span>
         </div>
         <EditionList editions={data.editions} published={data.tip.published} />
       </div>

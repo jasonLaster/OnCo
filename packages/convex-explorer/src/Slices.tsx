@@ -75,7 +75,7 @@ export function Slices({ stats, id, params }: { stats: Stats; id: string; params
             >
               {s.title}
               <span className="meta">
-                {s.claims} claims · {s.defeaters} defeaters
+                {s.claims} claims · {s.openDefeaters != null ? `${s.openDefeaters} open / ` : ""}{s.defeaters} defeaters
               </span>
             </a>
           ))}

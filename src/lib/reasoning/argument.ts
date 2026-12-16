@@ -1042,9 +1042,9 @@ export function statementNumbers(text: string, knownTrialNames?: readonly string
 }
 
 /**
- * The numbers a claim may state: those in the results it cites, in the sentences those results quote (source and
- * context, with numbers written in words read as digits) and the unit a per-unit estimate is per, in its premises'
- * statements, in its quotes, and in its recorded searches (`found` and `reading`).
+ * The numbers a claim may state: those in the results it cites, in the sentences those results quote (source,
+ * context and verified table contextHeader, with numbers written in words read as digits) and the unit a per-unit
+ * estimate is per, in its premises' statements, in its quotes, and in its recorded searches (`found` and `reading`).
  */
 export function allowedNumbers(g: ArgumentGraph, claim: Claim): Set<string> {
   const out = new Set<string>();
@@ -1056,7 +1056,12 @@ export function allowedNumbers(g: ArgumentGraph, claim: Claim): Set<string> {
     if (l.result) {
       const r = g.results.get(l.result)?.result;
       if (r) resultNumbers(r).forEach(put);
-      if (r) for (const text of [r.source.text, "context" in r ? r.context?.text : undefined, "perUnit" in r ? r.perUnit : undefined]) {
+      if (r) for (const text of [
+        r.source.text,
+        "context" in r ? r.context?.text : undefined,
+        "contextHeader" in r ? r.contextHeader?.text : undefined,
+        "perUnit" in r ? r.perUnit : undefined,
+      ]) {
         if (typeof text === "string") statementNumbers(numericText(text)).forEach(put);
       }
       if (r) JSON.stringify(r, (k, v) => { if (k === "levelPercent" && typeof v === "number") put(v); return v; });

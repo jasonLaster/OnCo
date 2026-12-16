@@ -1456,6 +1456,10 @@ export function numericText(text: string, decimalSeparator?: ","): string {
     : normalized.replace(/(?<![\d.])\d+(?:,\d{3})+(?!\d)/g, n => n.replaceAll(",", ""));
   return decimals
     .replace(/(\d+(?:\.\d+)?)\s*(?:[x×]|\\?times)\s*10\s*\^?\s*\{?\s*(-{1,2})?\s*(\d+)\}?/g, (_, m, sign, e) => `${m} ${String(Number(`${m}e${sign ? "-" : ""}${e}`))}`)
+    // Bare flattened powers of ten printed for p/q values ("P < 10−3", "p=10-8", "10^-6");
+    // require a p/q operator or explicit caret so ranges like "10-12 months" are never rewritten.
+    .replace(/(\b[pq]\s*[=<>≤≥]\s*)10\s*\^?\s*\{?\s*-\s*(\d+)\}?/gi, (m, _prefix, e) => `${m} ${String(Number(`1e-${e}`))}`)
+    .replace(/(?<![\d.])10\s*\^\s*\{?\s*-\s*(\d+)\}?/g, (m, e) => `${m} ${String(Number(`1e-${e}`))}`)
     .replace(/(^|[^0-9])\.(\d)/g, "$10.$2")
     .replace(/(\d+(?:\.\d+)?)[eE](-?\d+)\b/g, (m, a, e) => `${m} ${String(Number(`${a}e${e}`))}`)
     .replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(one|two|three|four|five|six|seven|eight|nine)\b/gi,
@@ -1579,6 +1583,10 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
       const quotes = [result.source.text, result.context?.text, result.contextHeader?.text];
       if (n === 100_000 && quotes.some(s => s && /\bper\s+100 000\b(?![.,]\d| \d{3})/i.test(s))) return;
       if (n === 1_000_000 && quotes.some(s => s && /\bper\s+(?:million\b|1 000 000\b(?![.,]\d| \d{3}))/i.test(s))) return;
+    }
+    // Multiplicative words ("doubled", "tripled", "quadrupled") establish a relative-effect ratio, never an unrelated count.
+    if (result.kind === "relative-effect" && key === "estimate") {
+      if ((n === 2 && /\bdoubled\b/i.test(text)) || (n === 3 && /\btripled\b/i.test(text)) || (n === 4 && /\bquadrupled\b/i.test(text))) return;
     }
     // A bare 1 (including "1 of 1") is also a count. A reported 100% needs its own printed figure.
     if (result.kind === "reported-percentage" && key === "percent" && n === 100) {

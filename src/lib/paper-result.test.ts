@@ -1378,3 +1378,38 @@ describe("figures printed with thousands commas", () => {
     expect(numericText("grades 1,2 and 12,34")).toBe("grades 1,2 and 12,34");
   });
 });
+
+describe("bare flattened powers of ten and multiplicative words", () => {
+  it("expands bare p/q powers of ten and explicit carets without touching hyphenated ranges", () => {
+    expect(numericText("P < 10−3, p=10-8, q<10-16, and 10^-6")).toContain("0.001");
+    expect(numericText("P < 10−3, p=10-8, q<10-16, and 10^-6")).toContain("1e-8");
+    expect(numericText("P < 10−3, p=10-8, q<10-16, and 10^-6")).toContain("1e-16");
+    expect(numericText("P < 10−3, p=10-8, q<10-16, and 10^-6")).toContain("0.000001");
+    expect(numericText("follow-up was 10-12 months")).toBe("follow-up was 10-12 months");
+  });
+
+  it("accepts doubled as a relative-effect estimate of 2 without leaking 2 into counts", () => {
+    const ratio = PaperResultSchema.parse({
+      kind: "relative-effect",
+      metric: "rate-ratio",
+      endpoint: "Driver mutation burden",
+      population: "Current vs never smokers",
+      groupBasis: "non-randomised-exposure",
+      group: "Current smokers",
+      referenceGroup: "Never smokers",
+      estimate: 2,
+      source: { section: "full-text", location: "Results", text: "Driver mutation burden doubled in current smokers." },
+    });
+    expect(unsourcedNumbers(ratio)).toEqual([]);
+
+    const count = PaperResultSchema.parse({
+      kind: "observed-proportion",
+      endpoint: "Mutations",
+      population: "Cohort",
+      groupBasis: "single-group",
+      groups: [{ group: "All", numerator: 2, denominator: 10 }],
+      source: { section: "full-text", location: "Results", text: "Burden doubled across 10 patients." },
+    });
+    expect(unsourcedNumbers(count)).toEqual([2]);
+  });
+});

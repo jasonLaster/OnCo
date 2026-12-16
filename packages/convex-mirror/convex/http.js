@@ -1,4 +1,5 @@
 import { anyApi, httpActionGeneric as httpAction, httpRouter } from "convex/server";
+import { evidence } from "./evidenceHttp.js";
 
 const router = httpRouter();
 const hash = async text => {
@@ -32,4 +33,5 @@ router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, requ
   }
   return Response.json(await ctx.runMutation(anyApi.mirror[op], args));
 })});
+router.route({path:"/evidence", method:"POST", handler:evidence});
 export default router;

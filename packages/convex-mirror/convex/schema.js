@@ -1,5 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+import { evidenceTables } from "./evidenceSchema.js";
 
 import * as ops from "./opsFields";
 
@@ -42,4 +43,5 @@ export default defineSchema({
   opsModalBilling: defineTable(ops.billing).index("identity", ["day", "app", "resource"]),
   opsTokenUsage: defineTable(ops.usage).index("identity", ["revision"]),
   opsDaily: defineTable(ops.daily).index("day", ["day"]),
+  ...evidenceTables,
 });

@@ -35,6 +35,37 @@ Record the state of each expected item. Separate verified, pending review, inacc
 4. **Validate.** Check counts against denominators, percentages against rounding, child counts against parents and stage or assay timing against methods. Sum only mutually exclusive levels with compatible units. Check every source span. Preserve discrepancies for review. Never invent missing observations.
 5. **Decide which claims are supported.** Keep verified observations searchable at paper level when no applicable treatment claim exists. Require a direct link for a claim of differential benefit. A shared root cohort and similar labels may suggest a candidate for review. They cannot establish analysis identity.
 
+### Review each analysis before binding
+
+Keep arm counts, measurement timing and missingness with the analysis that reports them.
+Read sibling levels, null tests, notes and sensitivity analyses before making claims. Record inaccessible regions and conflicts in the handoff.
+Separate coefficients, effect sizes and interaction tests when the source prints them separately.
+Verify each test against its own row and column. A matching number in a nearby denominator quote
+does not verify the test. Keep a rounded `p = 0.000` in the quotation without assigning an exact zero
+or inventing a threshold. Flag caption-only tests separately when the batch verifier cannot check them.
+
+Check the Discussion for additional breakdowns of the paper's own results. In PMID 39950102 the
+Results give changes by age, while the Discussion splits each age group by sex. Preserve the joint
+groups and directions when printed. A difference in direction alone cannot establish an interaction.
+
+For an omnibus test, name only the groups the paper says it tested. A test across all time periods
+does not compare the first period with the rest. If the groups cannot be represented faithfully,
+describe the test in the paper notes and flag it for backfill. Never borrow labels from a nearby test.
+
+Keep intervals with their estimates. Do not bury estimates in descriptions of the statistical model.
+Label counts by arm or subgroup. Leave the fitted sample size unknown unless the analysis supports it.
+Check eligibility criteria against baseline tables and the people included in each analysis.
+When those sources disagree, flag the conflict and keep pooled findings out of subgroup-specific claims.
+Keep a shared bound linked to the variables it covers. Never duplicate it as separate measured p-values.
+
+Record a log-rank test of survival curves as a separate comparison. Attaching it to a survival rate
+at a single time point changes what the graph says was tested. Keep observed and net survival distinct.
+Check the observation window for each outcome, including activities that continue beyond the primary endpoint.
+Compare signed differences with arm order and rates. Check model coding against reported subgroup estimates.
+If direction is unclear, preserve the printed sign, flag the conflict and withhold the directional claim.
+Keep clinical stage distinct from postoperative staging. Never infer a joint subgroup by combining marginal
+rows or use an interaction p-value as the test for one row.
+
 ## Migration and acceptance
 
 - First, run a parallel audit. [Current scoring](../../src/lib/reasoning/ingestion-yield.ts) gives full subgroup credit for one interaction test. Report verified eligible rows over enumerated eligible rows, denominator coverage, test coverage, inaccessible regions and unresolved conflicts separately. No printed tests means test recall is inapplicable. Record tokens, time and review minutes per additional verified row.

@@ -1,233 +1,91 @@
 ---
 name: ingest-oncology-article
-description: Ingest a peer-reviewed oncology paper into the OnCo corpus so that it yields everything it reports, or backfill a paper that is already there but thinly extracted. Use when asked to add, ingest, extract or backfill a paper, trial report or PubMed id, or to find which papers are under-extracted.
+description: Ingest or backfill a peer-reviewed oncology paper, trial report or PMID in OnCo, or identify under-extracted papers.
 ---
 
 # Ingest an oncology article
 
-Use this checklist with `docs/INGESTION-WORKFLOW.md`. For an assigned pool, start with the reading guide in
-`docs/ingestion/POOL-BRIEF.md`. For other work read the workflow first. The corpus is public and cited.
-Its readers include patients.
+For a pool, use your assignment for scope, local preflight, Modal gates and handoff. This is the worker checklist.
+For standalone work see `docs/INGESTION-WORKFLOW.md` for selection, dedupe, before/after audits, registration
+and both gate sets. Coordinators use its parallel ingestion and improvement sections.
 
-## Before anything
+## Identify and read
 
-- Never invent a fact, figure, citation or date. A source you cannot reach is a gap you name.
-- Never cite an identifier you remember. Resolve each DOI and PubMed id through Crossref or Europe PMC and read the
-  abstract that comes back. Get registry ids from ClinicalTrials.gov.
-- Never copy patient data or anything from a private project into the repository. If you found a PubMed id in
-  private material, the id is public and may be used; nothing else from where you found it may be.
-- Work in your own git worktree. Do not ship, push or set `ONCO_PRODUCT_APPROVED`: data ships on its own, product
-  changes wait for the owner.
-- Run no Node on the laptop: no `node`, `npx`, `tsx`, `vitest`, `tsc`, `eslint` or `npm run`. Parallel worktrees ran
-  the host out of memory. Every script and test goes to Modal (below); the laptop keeps `git`, `grep`, `curl`, small
-  `python3` and file edits. Small reading tools are the exception and run locally, because they load no corpus
-  build: `scripts/reasoning/pool-kit.ts`, `fulltext-digest.ts`, `table-grid.ts`, `wave-review.ts`, `ingestion-ledger.ts` and `check-results.ts` on one
-  file. For supplement quotes also run the complete strict verifier locally with pdftotext as the pool brief directs.
+- Follow AGENTS.md. Keep the work local to your own branch. No push, ship or product override.
+  Only public identifiers may cross from private material. Never record where they came from.
+- Run corpus commands and tests on Modal. Local Node exceptions under `scripts/reasoning/` are pool-kit,
+  fulltext-digest, table-grid, wave-review, ingestion-ledger, check-results on one file and the complete
+  strict supplement verification with pdftotext.
+- Resolve every DOI and PMID via Crossref or Europe PMC and read the returned abstract. Use ClinicalTrials.gov
+  for registry IDs. For PubMed absence claims rerun queries with `randomized controlled trial[pt]`, never `RCT[pt]`.
+- Use `npx tsx scripts/reasoning/fulltext-digest.ts --available <pmids>` and narrow searches for PMID, DOI and
+  NCT ID. Read the owning record once by ID. Upgrade existing records and results in place, including IDs,
+  cohorts, tests, analysis and timing. Coverage excludes unmerged work.
+- Read papers only through that digest with `--pmid ID --pmcid PMC…`. Start with the outline, then narrow
+  `--grep`, `--section`, `--table` or `--region`. Use `--help` for options. Save cohort `--inventory` once to a
+  temporary file. Select rows by ID, showing shared headings and notes once. Keep logs and large JSON on disk.
+  Never dump XML, whole data/source files or write a replacement fetcher.
+- Quote only the keyed paper's own raw text verbatim. No snippets, summaries or borrowed meeting results.
+  Name inaccessible sources and abstract-only coverage on the record. For DOI-only updates, PDF or supplement
+  work consult workflow stage 1. Check appendices for omitted null strata. Only a matching text layer verifies
+  a quote. OCR and figures are leads, never pass OCR to `--check`. Report manual checks separately.
 
-## Procedure
+## Verify before writing
 
-1. **Pick the paper.** Pool workers use only the assigned PMIDs. For standalone backfill: `ingestion-audit.ts --top-backfill 30`, or `--slice <name>` (on Modal). For a
-   new paper: you have a PMID or DOI.
-2. **Resolve and read, through the digest.** `scripts/reasoning/fulltext-digest.ts` fetches the JATS once, caches it
-   under `~/.cache/onco-jats`, and prints only what you ask for. Do not read raw XML into context and do not write
-   your own fetch-and-parse script: in one pool that cost about 25 throwaway scripts, a third of which failed.
-   Fall back to the abstract when there is no PMC copy, and say so. It needs `jsdom`; if the worktree's
-   `node_modules` lacks it, run it on Modal or set `NODE_PATH` to a complete checkout's `node_modules`.
+- Check **every** `source.text` before writing. Script-check abstracts against the fetched abstract. For full text
+  run digest `--check "<span>"` (add `--supplement` for appendices). It has no table location, so the final
+  batch check takes precedence. Compare the abstract with Results and counts. Preserve conflicting versions
+  with `sourceConflict` on the later one. Flag contradictions and withhold unsupported directions.
+- For cached tables use `--grid --table "Table 1"` and save `--json` to disk. Inspect flags. A question mark
+  marks a lead. Use `columns[].contextHeaderRow` to find the physical row in `headers` for the relevant arm
+  or unit. Copy only location and text. Verify arm alignment yourself. Paths and later headings cannot supply
+  a `contextHeader`. Use `footnoteCandidates` for checked notes. Never repair a printed value silently.
+- Join consecutive cells from one row with pipes, preserving order and blanks. For a multirow adverse-event
+  block use spaces only. Keep the result quote focused. Every number including its sign must be in that quote
+  or relevant quoted context. Use `context` for Methods, follow-up or rate footnotes and `contextHeader` only
+  for a single verified thead or all-th row of the named table. Legacy `source.tableHeader` supplies no numbers.
+  Keep the actual `perPersonYears` denominator in source or context. For split thousands see workflow stage 3.
+- Check arm totals, percentages, rounding, cell shifts and missingness against denominators. Compare eligibility,
+  baseline, measurement timing and analysis populations. Keep pooled estimates out of conflicting subgroups.
+  Check signed differences against arm order, rates and model coding. Preserve the sign even if direction is unclear.
 
-   ```sh
-   D=scripts/reasoning/fulltext-digest.ts
-   npx tsx $D --available <pmid,pmid,...>      # PMCID or no-pmc, and which corpus files already key the PMID
-   npx tsx $D --pmid <pmid>                    # outline: sections with sizes, tables with shape, figures, supplements
-   npx tsx $D --pmid <pmid> --grep "hazard ratio|grade 3"   # matching sentences, tagged with their section
-   npx tsx $D --pmid <pmid> --section "Adverse"           # one section's prose
-   npx tsx $D --pmid <pmid> --table 2                     # one table, cells joined by " | "
-   npx tsx $D --pmid <pmid> --check "<span>" --check "<cell | cell>"   # would the span verifier match it?
-   # Supplements: Europe PMC's open-access ZIP, fetched once, cached under ~/.cache/onco-jats/supp/<PMCID>/
-   npx tsx $D --pmid <pmid> --supplement                        # files, types, PDF pages; Table S4 / eFigure 2 lines per page
-   npx tsx $D --pmid <pmid> --supplement --grep "Any AE|Rash"   # matching lines, with file and PDF page
-   npx tsx $D --pmid <pmid> --supplement --page <file>:<n>      # one page, pdftotext -layout, padding squeezed
-   npx tsx $D --pmid <pmid> --supplement --check "<span>"       # which file and PDF page hold it, as the verifier judges
-   npx tsx $D --pmid <pmid> --supplement --ocr <file>:<pages>   # marker OCR of image-only pages and figures: LEADS
-   ```
+## Extract in order
 
-   A table row printed by `--table` is already in the verifier's cell form: a run of its cells joined by `|` is a
-   valid `source.text` for a table span. Pipes hold within one row only: for a block of several rows (an
-   `adverse-event-table`), join all the cells with spaces and no pipes. `--check` takes no table location, so a span
-   it matches can still fail `--check-batch` (a cell holding two paragraphs, or a figure dash printed as a hyphen);
-   treat `--check-batch` as the answer. Run `--check` on every span before writing the JSON, then
-   `verify-fulltext-spans.ts --pmid <pmid>` as the gate. A supplement span found in a supplement's text layer
-   (pdftotext, or a DOCX's XML) is `matched-supplement`, a verified quote; write its PDF page index in the location,
-   which can differ from the printed page. OCR output from `--ocr` can never be verified: compare each value with the
-   page image, and never pass it to `--check`. Supplement mode needs poppler, which the Modal image lacks: run it
-   locally, and on Modal pass `--no-supplement` to the verifier.
-3. **Check what exists.** `--available` above names every corpus file that already keys the PMID. A paper another
-   pool already took this round is not yours: CheckMate 9ER and TOWER each went into three pools in one wave. `--available` sees only merged files, not
-   pools still running, so in a parallel round take only the PMIDs your brief assigns.
-   Search for the DOI and NCT id with `grep -n` (or `rg -n`). The coordinator runs `npm run dedupe` and provides the wave baseline.
-   For standalone work run dedupe and `ingestion-audit.ts --paper <pmid>` on Modal. Supplement the record that exists; do not write a second one.
-4. **Extract down the checklist**: primary efficacy with interval and test; overall survival and its maturity;
-   grade 3 or higher harms and discontinuations; subgroups and any interaction test; `timeOrigin` (write
-   `not-stated` when the paper does not say); cohorts with sample sizes; supersession of an earlier cut.
-   Every result needs a verbatim `source.text`. Put the results in a dated file, `src/data/paper-results-fulltext-pool<N>-<area>-<yyyy>-<mm>.json`
-   for a pool; the pool's registry line (step 6) registers it.
-5. **Add the paper record** if the corpus has none, in a dated `src/data/papers-*.ts` file registered in
-   `src/data/index.ts`: DOI, PMID, trial, registration, `studyRole`, and a caveat that says only what the paper says.
-6. **Wire it.** A pool module under `src/data/reasoning/` is data plus one call: `additions` (cohorts per slice),
-   `designs`, `limits`, `readings` (`[result, design, endpoint, limit, statement]`) and
-   `export const pool<N> = definePool({ pool: <N>, results: batch, additions, designs, limits, readings })` from
-   `src/data/reasoning/ingestion-pool.ts`, which writes each binding, claim and `-limit` defeater. Where your rows read
-   differently from `DEFAULT_RULES` (rates, single-arm rows, prognostic associations, effect modifiers), pass `rules`;
-   never copy a loop. Register it with one line appended to `src/data/reasoning/ingestion-pools.ts`, and touch neither
-   `paper-results.ts` nor `reasoning/index.ts`. Write a defeater wherever the analysis limits the claim
-   (docs/INGESTION-WORKFLOW.md, stage 4).
-7. **Gate it.** Run `check-results.ts <file>` and `fulltext-digest.ts --check-batch <file>` locally before the Modal batch.
-8. **Measure.** Use the batch’s paper audit for before and after scores. Report remaining gaps and their reasons.
+1. Declared primary endpoints including safety, effects, intervals, tests and analysis roles. One endpoint and
+   one pairwise comparison per result and binding, with its own `group` and `referenceGroup`.
+   Verify tests against their own row and column. Flag caption-only tests the verifier cannot check.
+   Preserve shared bounds and rounded p-values without duplicating tests or treating printed zero as exact.
+2. Overall survival with maturity, events and follow-up. Keep observed and net survival separate. Log-rank tests
+   compare curves, so record them separately from single-time rates.
+3. Grade 3 or higher harms and discontinuations by arm. Check the observation window for each outcome.
+4. Subgroups, including null and sensitivity results. Read the Discussion for further breakdowns. Never infer
+   intersections from margins or interactions from differing directions. Record untested consistency as an
+   effect-modification claim without a test. For complex analyses, omnibus tests, interactions or joint groups
+   use the worker checklist in `docs/ingestion/COHORT-DEPTH.md` before extraction.
+5. Set `timeOrigin` on every timed result. Use `sequencing` only when follow-up starts there. Use `birth` and
+   `timeScale: "attained-age"` only for an explicit age-zero window (ages 0 through 74 give a 75-year landmark,
+   not follow-up duration). Unknown starts take `not-stated`, which still scores missing.
+6. Record cohort sizes and containment with globally unique cohort IDs. Keep clinical and postoperative stage
+   distinct. Leave fitted sample sizes unknown unless supported.
+7. For the same trial and endpoint family keep earlier cuts, point `supersedes` from the later result to the
+   earlier ID, and cite only the latest cut on the head claim. Check subgroup papers for true replacement.
 
-## Coordinating a wave
+## Encode and bind
 
-A coordinator plans, briefs, records and reports through `scripts/reasoning/ingestion-ledger.ts` (see "Running
-ingestion in parallel" in `docs/INGESTION-WORKFLOW.md`). Brief pools with the text `plan` prints, `record` each pool
-when it finishes, `merge` when it lands, and put the `report` table in the milestone changelog. Do not hand-write a pool
-brief or let a pool choose its own papers.
+Use the kit's examples. Repeat `--kind` for several schemas and `--field` for fields shared by each. Consult
+workflow stage 3 for model, test and timing details, especially time-specific hazard ratios.
 
-Before `plan`, run `wave-baseline.ts --base <full-sha> --out base.json --queue-out queue.json` once on the clean
-base in Modal. Include known counts or failures with `--known-json <file>` when available. Pull both outputs
-and pass `--candidates <queue-path> --baseline-json <base-path>` to `ingestion-ledger.ts plan`.
-The workflow gives the commands. Keep the shared baseline accessible for the wave.
-
-After each task finishes, `record` it (with `--kind` when it is not a pool) and run `diagnose` on its branch; once per
-milestone, make one change to the process that the diagnoses point at and log it with `improve`, so the next `report`
-shows whether it helped. A worker writing a pool reads `scripts/reasoning/pool-kit.ts` output, not the source files.
-
-## Traps that have already cost a round
-
-- A parser or model may find a row; only a text layer may verify it. A supplement table can be quoted when its text
-  is in the PDF's own text layer (`pdftotext -layout`). A number read by OCR or a vision model (Mistral, marker,
-  docling) from an image, a figure or a scan is a lead until a person compares it with the image: Mistral read 26 of
-  54 numbers at risk correctly on one Kaplan-Meier page and repeated one panel's numbers for another
-  (`docs/ingestion/PARSERS.md`).
-
-- A result quotes the paper it is keyed under. A figure found only in a meeting abstract is not a result of the later
-  paper that restates it, and a sentence from a search snippet is not a verified quote: if no reachable page shows the
-  raw text, name the gap rather than record it (APHINITY, December 2026).
-
-- A PubMed query for an absence claim needs the valid tag `randomized controlled trial[pt]`; `RCT[pt]` is not a tag and
-  silently returns zero. Re-run every recorded query with the valid tag before you cite its count.
-- A pattern fragment needs word boundaries.
-- A record named as a question outranks the right answer in Ask; name it for its subject.
-- Omit a number if neither the source quote nor its relevant context supports it. Keep quotes focused on the result.
-- For arm sizes printed only in full-text headings use `contextHeader: { location: "Table 1", text: "A (n=12) | B (n=15)" }`.
-  Keep `context` for Methods. Both XML checks verify the header independently. `source.tableHeader` alone supplies no numbers.
-- Two endpoints in one result must be two results.
-- Cohort ids are unique across every slice.
-- Never resolve contributor changes by union; read each hunk.
-
-## Traps from the second backfill (wave 8)
-
-- The gate is `scripts/reasoning/check-results.ts`, not `scripts/check-results.ts`. Give it no argument to check the whole corpus.
-- Raise a thin legacy result in place (ids, cohort, `hypothesisTest`, `analysis`, `timeOrigin`) before adding a result for the
-  same quantity: the audit picks an already wired result first, so a duplicate leaves the score where it was.
-- A hazard ratio printed for one time or one period of follow-up ("HR at 2 years" from a flexible parametric model, a
-  piecewise ratio for the first 28 months) carries `effectTime`: `{ at }`, or `{ from, until }` with either end open. The
-  number must be in the row's quotation. Type it only when the publication prints the ratio for that time. "5-year overall
-  survival" from one Cox model is not such a ratio, so leave it untyped and never fill a time from an endpoint string. Set
-  `hazards` only for the population and analysis the publication's test names. POSH (pool 288) is the worked example.
-- `timeOrigin: "not-stated"` counts as missing in the typing score. An abstract that gives no clock cannot earn that item; do
-  not add many timed abstract-only results hoping to raise it, they can lower it.
-- An `adverse-event-table` takes no `id` and no `cohort`; Zod rejects both.
-- `diagnostic-accuracy` and `correlation` take no `id` or `cohort` either. `hypothesisTest.pValue` is a number, with
-  `relation: "less-than"` for a printed bound, and a regression `model` is `{ type, covariates }`.
-- A supplement table can have columns swapped or shifted in some rows. Check that each row's counts add to the total
-  and match its percentages over the printed column sizes before quoting it (pool 341, PMID 41284371).
-- `supersedes` goes on the LATER result and names the earlier result's id. It is needed only when two papers of one trial
-  report the same endpoint family; a subgroup paper reads as another data cut, a ceiling the audit cannot tell apart.
-- `interaction-untested` is not an applicability key. The lint may advise it; do not write it. A note for a gap the lint did
-  not compute (a `clinicalStage` note on a trial that does not need one) is a "stale note" and fails.
-- A claim statement may print a number only if a cited result carries it, sign included: a result quoting "−5.4" does not
-  carry "5.4". Quote the figure as the source writes it, and keep trial names free of loose numbers ("ACCORD 11").
-- A pool registers in `src/data/reasoning/ingestion-pools.ts` only: one appended line, which lists both its results and
-  its wiring. A pool module must not read `paperResults` at import (`paper-results.ts` imports the registry);
-  `definePool` defers that. A non-pool backfill file still goes in `src/data/paper-results.ts` (the `batches` array)
-  and `extend()` in `src/data/reasoning/index.ts`.
-- A PMC author manuscript can differ from the abstract (a 99.5% interval against a 95% one, 6.5 against 6.9 months). Keep both
-  and mark the later one with `sourceConflict`; never choose silently.
-- Verify every `source.text` against the fetched abstract or full text with a script before writing the file, not after.
-- `observed-proportion` and `reported-percentage` need `assessment`, safety rows included; a missing one fails every gate
-  at import (pool 188 lost a Modal batch to it). The number check reads number words ("eight", "Twenty-five") and
-  leading-dot p-values (".029"), so a count printed as a word can still be typed.
-
-- A PMC author manuscript can print a sample size with a space after the comma ("n = 7, 180" in a figure legend), which
-  `check-results.ts` reads as two numbers. Take the count from a Methods sentence that prints it whole, as `context`
-  (pool 350, PMID 38504017).
-
-## Run the gates on Modal
-
-**Assigned pools** use only the following gates in the pool brief, in one batch with at most one retry for fixes.
-
-- `npm run validate && npm run typecheck`
-- `spans` runs `verify-fulltext-spans.ts --pmid <pmid,pmid> --cloud-first --strict --json --no-supplement` (comma-separated, or repeat `--pmid`).
-  Follow the pool brief for supplement quotes, including the full local strict receipt.
-- `ingestion-audit.ts --paper <pmid> [--baseline-json <file>]` once per assigned paper after editing.
-  Copy the supplied file to an untracked path under `scripts/` for Modal and remove it before committing.
-- `npx vitest run src/lib/reasoning/gates.test.ts`
-
-On retry repeat failed or missing jobs and any whose inputs changed. A result edit requires all pool jobs again.
-Compare failures to recorded findings. Report unknowns with trace paths. Never run gates on the base as a worker.
-
-**Coordinator** runs `lint.ts`, `trace-lineage.ts --audit`, `check-freshness-ratchet.ts --strict-all-fields`,
-`eval.ts --strict --trace`, strict vignettes, `paper-result.test.ts`, `ask-reasoning.test.ts`, `scripts/audit.test.ts`
-and the remaining repository checks once per integrated wave.
-For standalone work run both sets. See stage 5 of `docs/INGESTION-WORKFLOW.md` for the Modal commands and
-pass criteria. Read failures in `~/.onco-modal/traces/<run>/jobs/<job>.log`.
-
-## Sources the abstract leaves out
-
-- **Supplementary tables.** When the abstract reports only the subgroups that differed, the null strata are usually in
-  the appendix. Europe PMC serves an open-access paper's supplement as one ZIP:
-  `curl -sL -o supp.zip "https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/supplementaryFiles"`. Unzip it into
-  its own empty scratch directory outside the repository, read the table there (a PDF or DOCX may need text extraction;
-  an image-only table cannot be read, so name the gap), and quote the row verbatim in `source.text` with `section`
-  naming the supplementary table. A supplement table is evidence, not a reason to drop the abstract's own result.
-- **DOI-only conference updates** (an ASCO or ESMO abstract, an online-first NEJM paper not yet in PubMed). Results are
-  keyed by PubMed id, so such a cut cannot be a `PaperResult`. Resolve the DOI through Crossref, then record what it
-  says as a defeater or quote whose `basis.quote` carries the meeting abstract's own words, a `doi.org` URL and
-  `checkedOn`, labelled as a meeting abstract; `oes-adj-survival` in
-  `src/data/reasoning/oesophageal-treatment/defeaters.ts` is the model. Never borrow or guess a PubMed id for it. When
-  the full paper is indexed, ingest it as a result with `supersedes` and retire the quote.
-
-## Shaping results
-
-- **One comparison per result.** When a paper reports three or more arms, write a separate `PaperResult` and a
-  separate binding for each pairwise comparison, with its own `group` and `referenceGroup`. A three-arm hazard ratio
-  bound to the union of arms lets `compareOptions()` and `gradeClaim()` read one arm's effect as another's. Models:
-  `arms.etAo`, `arms.etA` and `arms.etAoVsA` for ELEVATE-TN in `src/data/reasoning/cll-treatment/bindings.ts`, and the
-  pairwise Dutch BCC bindings in `src/data/reasoning/bcc-treatment/bindings.ts`.
-- **No superseded lines on a head claim.** A claim cites the latest cut. The history lives on the result: the later
-  `PaperResult` names the earlier one in `supersedes`, and the earlier one stays in the corpus. Do not add an earlier
-  cut as a second evidence line on the head claim: the graph turns each such line into an undermining "superseded"
-  doubt on the claim (`src/lib/reasoning/argument.ts`), and `gates.test.ts` refuses a claim that rests only on
-  superseded cuts.
-
-## Traps from registry and rate pools
-
-- `incidence-rate` needs its actual `perPersonYears` denominator (for example 100,000) in `source.text` or `context.text`. A table
-  row rarely carries it, so quote the rate footnote or the Methods sentence as `context` (pools 326, 359, 365).
-- A record written from an abstract can carry the abstract's mistake. On backfill, compare its findings with the Results
-  and the counts: in pool 365 (PMID 39950102) the abstract reversed the direction of one change.
-
-## Coordinator and standalone pre-commit checklist
-
-Pool workers flag new IDs, prose edits and unresolved issues in the handoff. The coordinator checks these across the wave.
-
-- [ ] No orphan paper: every new paper record has an inbound link (the trial's or cancer's `keyPapers`, or a result
-      that cites it); `src/data/orphans.test.ts` holds the floor.
-- [ ] Every new PubMed id is in `src/data/paper-ids.json` and agrees with its DOI (`npx tsx scripts/paper-ids.ts` on
-      Modal, then `src/data/paper-identity.test.ts`).
-- [ ] No unsourced digit in an option label, an option summary, a defeater statement or an input label: the
-      `v4-e2e-free-text-numbers` probe in `eval-v4-surfaces-stress.test.ts`. Spell out what no result carries.
-- [ ] `verify-fulltext-spans.ts --pmid <pmid>`: every non-abstract span is `matched-*`; a figure or appendix span
-      is a lead, not a verified quote.
-- [ ] `check-freshness-ratchet.ts --strict-all-fields`: 0 stale, 0 mixed. A trial summary that still prints an earlier cut's figure fails.
-- [ ] `tone.test.ts` and `corpus-rules.test.ts` pass: no em or en dash in a paper summary or anywhere rendered (write
-      "to" for a range), and no trial or endpoint abbreviation in a `tldr` that the glossary does not define.
-- [ ] `check-results.ts`, `lint.ts` ("0 owed"), `trace-lineage.ts --audit` and `eval.ts` all clean on Modal.
+- `observed-proportion` and `reported-percentage` require `assessment`, even for safety.
+  Omit ID and cohort for `adverse-event-table`, `diagnostic-accuracy` and `correlation`.
+- Add a missing paper in dated `src/data/papers-*.ts`, registered in `src/data/index.ts`, with DOI, PMID,
+  trial, registration, `studyRole`, sourced caveat and inbound link. Name records for their subject.
+- Use dated `src/data/paper-results-fulltext-pool<N>-<area>-<date>.json` and
+  `src/data/reasoning/ingestion-backfill-pool<N>-<area>-<date>.ts`. Append only the kit's registry line.
+  Never read `paperResults` at import, copy a loop or edit `paper-results.ts` or `reasoning/index.ts` for a pool.
+- Bind each citable result to the exact situation and endpoint. Leave unrepresentable populations unbound.
+  Cite from a claim and give a plain-language defeater for each limitation, including post hoc, no alpha,
+  interim, small adaptive arms and nested populations. Override default randomised-effect rules for descriptive,
+  single-arm, prognostic and modifier readings. Mark uncontrolled comparisons with `uncontrolled` (stage 4).
+  Cover actual applicability gaps only. Never write `interaction-untested` as a key.
+- Keep signs in claims and avoid loose digits in labels, names and summaries. Follow house style outside
+  quotations, including “to” for ranges and glossary-defined abbreviations in summaries. Flag gaps and reasons.

@@ -84,3 +84,12 @@ it("accepts printed table labels in selection order and delegates cached grids",
   const grid = JSON.parse(digest("--grid", "--table", "Table 1", "--json"));
   expect(grid.tables[0].leads[0].text).toBe("Cases | 55 930 | 1 600 000");
 });
+
+it("shows both help forms without a PMID or cache", () => {
+  const help = (flag: string) => execFileSync(process.execPath,
+    ["--import", "tsx", "scripts/reasoning/fulltext-digest.ts", flag], { encoding: "utf8" });
+  const usage = help("--help");
+  expect(help("-h")).toBe(usage);
+  for (const option of ["Usage:", "--pmid", "--pmcid", "--grid", "--json", "--check-batch", "--supplement"])
+    expect(usage).toContain(option);
+});

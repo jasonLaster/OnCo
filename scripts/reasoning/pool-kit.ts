@@ -2,6 +2,7 @@
  * Everything a full-text pool needs to know about the code, in one read of about 5,000 tokens.
  *
  *   npx tsx scripts/reasoning/pool-kit.ts
+ *   npx tsx scripts/reasoning/pool-kit.ts --kind relative-effect --kind observed-proportion
  *   npx tsx scripts/reasoning/pool-kit.ts --kind continuous-summary --field groups --field difference
  *
  * The ingestion ledger's diagnosis of pools 180 to 187 and of the generator worker found half of every worker's
@@ -123,7 +124,7 @@ export function kit() {
 }
 
 if (process.argv[1]?.endsWith("pool-kit.ts")) {
-  const { values } = parseArgs({ options: { kind: { type: "string" }, field: { type: "string", multiple: true } } });
+  const { values } = parseArgs({ options: { kind: { type: "string", multiple: true }, field: { type: "string", multiple: true } } });
   if (values.field && !values.kind) throw Error("--field requires --kind");
-  console.log(values.kind ? describeKind(values.kind, values.field) : kit());
+  console.log(values.kind?.map(kind => describeKind(kind, values.field)).join("\n") ?? kit());
 }

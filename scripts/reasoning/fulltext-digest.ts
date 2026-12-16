@@ -1,37 +1,4 @@
-/**
- * A compact, cached view of an open-access paper's full text, so an agent ingesting it never has to read
- * the raw JATS or write its own fetch-and-parse script.
- *
- *   npx tsx scripts/reasoning/fulltext-digest.ts --available 40998092,39293462   PMCID and corpus presence, one line each
- *   npx tsx scripts/reasoning/fulltext-digest.ts --pmid 40998092                 outline: sections, tables, figures, supplements
- *   ... --pmid 40998092 --inventory   JSON source regions, headers, notes, graphics and citation IDs
- *   ... --pmid 40998092 --region t1    one table, or t1.r3 for a single source row
- *   ... --pmid 40998092 --grep "hazard ratio|HR"                                  matching sentences, with their section
- *   ... --pmid 40998092 --section "Safety"                                        one section's text
- *   ... --pmid 40998092 --table 2                                                 one table by index or printed label (e.g. "TABLE 2", S1)
- *   ... --pmid 40998092 --pmcid <id> --grid [--table 2] [--json]                 cached table paths and checked spans
- *   Repeat or mix --section and --table to print each selection in command-line order.
- *   ... --pmid 40998092 --check "0.70 (95% CI, 0.56 to 0.87)" --check "..."       would verify-fulltext-spans match this span?
- *
- *   ... --sources <pmid,pmid,...>       discover repository copies, PDFs and supplements (unverified leads)
- *   ... --pmid <pmid> --pdf <file> --grep <pattern>   screen a local public copy, DOI on page one required
- *
- * Supplements (Europe PMC's open-access supplementaryFiles ZIP, fetched once, cached under ~/.cache/onco-jats/supp):
- *   ... --pmid 41734361 --supplement                                   files, types and pages; caption lines per PDF page
- *   ... --pmid 41734361 --supplement --grep "Any AE|discontinuation"  matching lines, with file and PDF page
- *   ... --pmid 41734361 --supplement --page jco-44-742-s001.pdf:10     one page, pdftotext -layout, padding squeezed
- *                                                                      (add --wide to keep column padding)
- *   ... --pmid 41734361 --supplement --check "Any AE,a No. (%) 299 (>99) 159 (53) 277 (98) 120 (42)"
- *                                                                      would verify-fulltext-spans call it matched-supplement?
- *   ... --pmid 39282897 --supplement --ocr NIHMS2020982-supplement-supplement.pdf:9
- *                                                                      marker OCR of image-only pages: LEADS, never checked
- * Supplement text is the file's own text layer (pdftotext, both -layout and default modes) or a DOCX's XML, never OCR.
- * Pages are PDF page indexes from 1, not printed page numbers.
- *
- * The XML is cached under ~/.cache/onco-jats, so repeat calls cost nothing and do not hit Europe PMC again.
- * Table rows keep the source punctuation. The span verifier normalises punctuation when comparing cells.
- * Read-only: it writes nothing in the repository.
- */
+/** Read-only views of public articles. The JATS cache lives under ~/.cache/onco-jats. */
 import { existsSync, mkdirSync, readdirSync, renameSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
@@ -377,8 +344,28 @@ export function checkBatch(batch: Record<string, Span[]>, cache = CACHE) {
   return { matched, appendices, problems };
 }
 
+const help = `Usage: npx tsx scripts/reasoning/fulltext-digest.ts --pmid ID [--pmcid PMC…] [selection]
+  --available ID,ID     PMCID and corpus files for each PMID
+  --sources ID,ID       Public copies and PDF leads
+  --check-batch FILE    Check final JSON locations against cached XML
+
+With --pmid (default: outline)
+  --grep REGEX [--max N]     Search sentences and rows (default limit 40)
+  --section REGEX | --table LABEL    Repeat in order. Use "Table 2" for a label or 2 for document order.
+  --inventory | --region ID  Source inventory or one region (e.g. t1.r3)
+  --check TEXT               Test a span without its location (repeatable)
+  --pmcid PMC… --grid [--table LABEL] [--json]    Cached headers, rows, footnotes and review flags
+  --pdf FILE --grep REGEX    Screen a public PDF (leads only)
+
+With --pmid and --supplement (default: list files and pages)
+  --inventory | --grep REGEX [--max N] | --check TEXT
+  --page FILE:N [--wide]     Text layer, one-based PDF page index
+  --ocr FILE:N[-M]           Image leads only, never verified quotes
+  -h, --help                 Show this help`;
+
 async function main() {
   const { values, tokens } = parseArgs({ tokens: true, options: {
+    help: { type: "boolean", short: "h" },
     grid: { type: "boolean" }, json: { type: "boolean" },
     inventory: { type: "boolean" }, region: { type: "string" },
     "check-batch": { type: "string" }, sources: { type: "string" }, pdf: { type: "string" },
@@ -387,6 +374,7 @@ async function main() {
     check: { type: "string", multiple: true }, max: { type: "string" },
     supplement: { type: "boolean" }, page: { type: "string" }, ocr: { type: "string" }, wide: { type: "boolean" },
   } });
+  if (values.help) return console.log(help);
   const max = Number(values.max ?? 40);
 
   if (!Number.isSafeInteger(max) || max < 1) throw new Error("Expected a positive --max");

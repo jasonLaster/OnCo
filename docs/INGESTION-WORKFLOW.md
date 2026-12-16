@@ -6,12 +6,13 @@ reaches a page. This workflow has two halves: a procedure for ingesting a paper 
 can, and an audit that scores every paper already here against that procedure so the thin ones can be found.
 
 The skill that runs the procedure is `.claude/skills/ingest-oncology-article/SKILL.md`. This file is the reference
-behind it.
+behind it. Assigned workers start with their brief, that skill and the generated pool kit. Consult only the
+relevant section here when a paper needs it.
 
 ## Where the commands run
 
 Run corpus commands and tests on Modal. The ingestion skill allows local use of `pool-kit.ts`,
-`fulltext-digest.ts`, `ingestion-ledger.ts` and `check-results.ts` on one file. Several
+`fulltext-digest.ts`, `table-grid.ts`, `wave-review.ts`, `ingestion-ledger.ts` and `check-results.ts` on one file. Several
 worktrees running Node at once ran the host out of memory; `tsc` alone peaks near 5 GB. The runner is the
 `onco-modal-runner` skill, `R=~/.claude/skills/onco-modal-runner/scripts/onco_modal.py`, invoked from the worktree as
 `uv run --script $R run --worktree "$PWD" --cmd "<name>=<command>"` (`python3 $R` fails with "No module named
@@ -104,6 +105,20 @@ A row printed by `--table` is already in the span verifier's cell form, so a run
 `verify-fulltext-spans.ts --pmid <pmid>` at the end. The digest needs `jsdom`; where a worktree's `node_modules`
 lacks it, run it on Modal.
 
+**Reading cached tables.** Run `npx tsx $D --pmid <id> --pmcid <id> --grid --table "Table 1"` after
+the first digest read. A bare integer selects by document order. Save `--json` to disk to select individual
+rows. Row and column numbers start at one. In multi-level tables use `columns[].headerRows` for all checked
+rows over a column and `contextHeaderRow` for the suggested one. Match it to `headers[].row`, then copy the
+location and text only. Check whether the result actually needs a different row from the default attached
+to the candidate. A merged path is for orientation only. After a body heading the earlier labels may be
+wrong, so the remaining rows are leads. Review flags against the original, including CI bounds touching or
+crossing the estimate and totals smaller than a subgroup. Population rates can lie between subgroup rates,
+so the grid tests these against the bottom of the range. Nothing is corrected automatically.
+
+Use `footnoteCandidates` as location and text in a full-text source. The verifier checks table footnotes
+separately from rows. A question mark in text output marks an unchecked lead. Neither a cached match nor
+`--check` establishes the final location. Use `--check-batch` and the independent strict gate.
+
 **Supplements.** When an identified article includes a versioned PMC manifest, the reader can fetch the named
 PDF and DOCX files from that version of the PMC archive. It ignores external URLs and paths. If the archive
 does not supply them, it tries the Europe PMC supplement ZIP. The cache under `~/.cache/onco-jats/supp/` keeps
@@ -139,6 +154,17 @@ page image before using it, and never pass OCR output to `--check`, because noth
 answers "not open access" the digest says so; the supplement is then a gap to name, not a figure to type. Supplement
 checks need poppler (`brew install poppler`). The Modal image has none, so run them locally, or pass
 `--no-supplement` to the verifier on Modal, which leaves appendix spans as leads.
+
+Look for omitted or null strata in supplementary tables. Keep the abstract's own findings too. Quote
+supplementary rows verbatim, naming the file, table and PDF page where applicable. Use `--supplement --inventory`
+and inspect one page or matching line at a time. Map DOCX cells to headings before removing any empty cells
+for a quote. Check each row for swapped columns against its totals and percentages over the stated arm sizes.
+A text match cannot by itself establish sex, age band or observation window.
+
+When an important table is an image in XML, check the same article's PDF with `pdftotext -layout`.
+Verify column headings, footnotes and row alignment. Give the PDF page and table number for any
+manually checked findings. Identify those numbers separately from automatically matched quotes.
+For example, Table 4 on PDF page 8 of PMID 36862976 separates new cases from chemotherapy sessions.
 
 **DOI-only updates.** A later cut presented at ASCO or ESMO, or published online first and not yet in PubMed, has a
 DOI and no PubMed id. Results are keyed by PubMed id (`src/data/paper-results.ts` refuses any other key), so such a
@@ -198,6 +224,33 @@ registers it with its wiring (stage 4), in `src/data/reasoning/ingestion-pools.t
 registered in `src/data/paper-results.ts`. Where the result already exists in an older file, give that result its id and fields in
 place rather than writing a second copy. Run `npx tsx scripts/reasoning/check-results.ts <file>` until it is clean.
 
+#### Special cases for results
+
+- Keep intervals with their estimates, outside model descriptions. A regression `model` takes `{ type, covariates }`.
+  `hypothesisTest.pValue` is numeric with `relation: "less-than"` for a printed upper bound. For shared bounds,
+  rounded zeros, omnibus tests or interactions see [cohort review](ingestion/COHORT-DEPTH.md#worker-workflow).
+- A hazard ratio printed for one time or one period of follow-up ("HR at 2 years" from a flexible parametric model, a
+  piecewise ratio for the first 28 months) carries `effectTime` with `{ at }` or `{ from, until }` with either end open. The
+  number must be in the row's quotation. Type it only when the publication prints the ratio for that time. "5-year overall
+  survival" from one Cox model is not such a ratio, so leave it untyped and never fill a time from an endpoint string. Set
+  `hazards` only for the population and analysis the publication's test names. POSH (pool 288) is the worked example.
+- `timeOrigin: "not-stated"` counts as missing in the typing score. An abstract that gives no clock cannot earn that item.
+  Adding timed abstract-only results can lower the score.
+- A numeric word such as “eight” or “Twenty-five” and leading-dot p-values count as source numbers.
+- A PMC author manuscript can print a sample size with a space after the comma ("n = 7, 180" in a figure legend), which
+  `check-results.ts` reads as two numbers. Take the count from a Methods sentence that prints it whole, as `context`
+  (pool 350, PMID 38504017).
+- For integers printed with spaced thousands inside a single table cell, confirm the grouping
+  against the column heading and neighbouring cells. The checker accepts a thin space (U+2009)
+  between thousands groups, as in Bolivia Table 1 (PMID 40433197). Preserve the digits and cell
+  boundaries, check the rate against the printed counts where possible, and verify the span
+  against the original XML. Never join adjacent cells or ambiguous numbers.
+- For a block of several adverse-event rows join cells with spaces. Only one row can use pipes.
+  A dash or a cell containing multiple paragraphs can pass a location-free check and fail the batch check.
+- Check an older abstract result against the paper's counts and Results for reversed directions.
+  If a manuscript and abstract differ on an interval or value, retain both and mark the later result
+  with `sourceConflict`. Never silently select the version that fits.
+
 ### 4. Wire it into the graph, and say what is not known
 
 A result that no claim cites changes no page. For each paper: bind each citable result to a typed situation and
@@ -232,6 +285,9 @@ list their results in `paper-results.ts`; leave them where they are, since order
 generator or to the registration must leave every line identical at base and head. The coordinator’s `npx tsx scripts/reasoning/lint.ts` lists what each claim still owes (applicability notes for every gap
 between the claim's population and the result's); the target is "0 owed". A dimension the situation vocabulary
 cannot express (a PD-L1 score below 1, for one) is a reason to leave a result unbound, not to bend the binding.
+
+For a standalone backfill outside a pool, register the results in the `batches` array of
+`src/data/paper-results.ts` and the wiring with `extend()` in `src/data/reasoning/index.ts`.
 
 ### 5. Run the gates, on Modal
 
@@ -363,7 +419,7 @@ IDs, locally eligible IDs, IDs sent to the converter, bodies probed, cache hits 
 An assignment records the XML SHA-256 and counts of tables and listed supplements. Save the plan outside the checkout.
 Use a single coordinator to assign unique pools and replace workers only when a slot opens.
 
-The pool brief is short on purpose and says why: whatever a worker prints is re-sent
+The pool brief is short on purpose because whatever a worker prints is re-sent
 on every later step. In the first recorded wave (pools 177 to 187, December 2026) a pool used a median of 13.5 million
 input tokens, 98.7 per cent of them cached, with peak context near the 258,000-token window, 455,000 input tokens per
 result, and 5.5 per cent of commands failing; six PMIDs went to more than one pool. Those are the numbers to beat.

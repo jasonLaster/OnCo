@@ -1,3 +1,4 @@
+import { convexEdition } from "./convex-edition";
 import { EntitySchema, KINDS, REL_FIELDS, type Entity, type Kind, type RelField } from "./schema";
 import { ALL_INPUTS } from "@/data";
 
@@ -166,7 +167,7 @@ export function outgoing(e: Entity): Array<[string, Backlink["via"]]> {
 
 let cached: Graph | undefined;
 export function graph(): Graph {
-  if (!cached) cached = new Graph(ALL_INPUTS);
+  if (!cached) cached = new Graph(convexEdition()?.entities ?? ALL_INPUTS);
   return cached;
 }
 

@@ -1,3 +1,4 @@
+import { convexEdition } from "@/lib/convex-edition";
 import wave25ThoracicGynaeResults from "./paper-results-fulltext-wave25-thoracic-gynae-2026-12.json";
 import wave25GuMelResults from "./paper-results-fulltext-wave25-gu-mel-2026-12.json";
 import wave26GuMelResults from "./paper-results-fulltext-wave26-gu-mel-2026-12.json";
@@ -611,4 +612,4 @@ function buildPaperResults(): Record<string, PaperResult[]> {
   return results;
 }
 
-export const paperResults = buildPaperResults();
+export const paperResults = convexEdition()?.paperResults ?? buildPaperResults();

@@ -1574,7 +1574,7 @@ export const papersSolidTumours: PaperInput[] = [
   "kind": "paper",
   "name": "NRG-BR002: metastasis-directed ablation during first-line therapy for limited metastatic breast cancer",
   "tldr": "NRG-BR002 did not show improved progression-free or overall survival from adding metastasis-directed ablation in its selected breast-cancer population. This result is distinct from local palliation.",
-  "summary": "Randomised phase 2/3 design in breast cancer with no more than four metastases, a controlled primary and no progression during up to twelve months of first-line systemic treatment. All visible metastases had to be amenable to SBRT or surgery. The 2026 report enrolled 129 patients and analysed 125 eligible participants; 79 percent had HR-positive, HER2-negative disease. Ablation was SBRT in 93 percent.\n\nWith median follow-up 29.9 months and 72 progression events, the study did not meet the progression endpoint needed to proceed to phase 3. Its outcome does not establish that ablation is incapable of local control or symptom relief, or answer every breast subtype, later therapy or metastatic setting.",
+  "summary": "Randomised phase 2/3 design in breast cancer with no more than four metastases, a controlled primary and no progression during up to twelve months of first-line systemic treatment. All visible metastases had to be amenable to SBRT or surgery. The 2026 report enrolled 129 patients and analysed 125 eligible participants; 79 percent had HR-positive, HER2-negative disease. Ablation was SBRT in 93 percent.\n\nWith median follow-up of 29.9 months and 72 events (66 progressions and 6 deaths), the study did not meet the progression endpoint needed to proceed to phase 3. Its outcome does not establish that ablation is incapable of local control or symptom relief, or answer every breast subtype, later therapy or metastatic setting.",
   "journal": "Journal of clinical oncology : official journal of the American Society of Clinical Oncology",
   "year": 2026,
   "doi": "10.1200/jco-26-00201",
@@ -1585,10 +1585,11 @@ export const papersSolidTumours: PaperInput[] = [
   "findings": [
     "Median progression-free survival: 23.0 months without ablation versus 19.5 with it; hazard ratio 0.92, 95 percent confidence interval 0.57 to 1.47.",
     "The report gives one-sided p=0.36 and stratified p=0.42 for progression. These are different reported analyses, not a value to silently interchange.",
-    "Overall-survival hazard ratio 1.07, 95 percent confidence interval 0.60 to 1.89; no statistically significant difference was shown.",
+    "At a median follow-up of 57.5 months (4 September 2025 cutoff), the Results report an overall survival hazard ratio of 0.94 (95% CI 0.56 to 1.60) for ablation compared with no ablation. The difference in overall survival was not statistically significant.",
     "No grade 5 toxicity was reported; this does not mean no lower-grade harms occurred."
   ],
   "caveats": [
+    "For overall survival, the abstract reports a hazard ratio of 1.07 (95% CI 0.60 to 1.89). It does not specify the reference group or a separate cutoff. The extended survival plot uses no ablation as the reference.",
     "Most participants had HR-positive, HER2-negative cancer; the result does not independently settle every TNBC subgroup.",
     "The trial did not proceed to phase 3. A planned phase 2/3 label is not evidence that the phase 3 portion was completed.",
     "Exploratory circulating-tumour-cell findings do not establish a validated local-ablation selection rule.",
@@ -1621,7 +1622,7 @@ export const papersSolidTumours: PaperInput[] = [
       "url": "https://clinicaltrials.gov/study/NCT02364557"
     }
   ],
-  "asOf": "2026-11-09",
+  "asOf": "2026-12-16",
   "tags": [
     "education-audit",
     "local-treatment"

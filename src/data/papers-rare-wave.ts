@@ -319,16 +319,21 @@ export const papersRareWave: PaperInput[] = [
   // ---------------------------------------------------------------------------------------------------------------------
   // Histiocytoses
   // ---------------------------------------------------------------------------------------------------------------------
-  p({ id: "paper-ve-basket-vemurafenib-erdheim-chester-lch-jama-oncol-2018", name: "VE-BASKET: vemurafenib for BRAF V600-mutant Erdheim-Chester disease and Langerhans cell histiocytosis",
+  p({ id: "paper-ve-basket-vemurafenib-erdheim-chester-lch-jama-oncol-2018", asOf: "2026-12-16", name: "VE-BASKET: vemurafenib for BRAF V600-mutant Erdheim-Chester disease and Langerhans cell histiocytosis",
     tldr: "The BRAF inhibitor vemurafenib shrank disease in most adults with BRAF-mutant Erdheim-Chester disease, and the responses lasted, leading to the first drug approval for this histiocytosis.",
-    summary: "Analysis of the histiocytosis cohort of the histology-independent phase 2 VE-BASKET study: 26 patients (22 with Erdheim-Chester disease, 4 with Langerhans cell histiocytosis) with BRAF V600 mutations treated with vemurafenib.\n\nThe objective response rate was 61.5 percent, no patient progressed on treatment and median progression-free survival was not reached after about two years of follow-up; skin toxicity, arthralgia and secondary skin cancers were common. The FDA approved vemurafenib for Erdheim-Chester disease in 2017 on these data.",
+    summary: "In the non-randomised phase 2 VE-BASKET trial (NCT01524978), 22 people with Erdheim-Chester disease and 4 with Langerhans cell histiocytosis received vemurafenib. All had a BRAF V600 mutation.\n\nNo patient had progressive disease as their best response. Over the course of treatment, 24 of 26 patients (92%) remained free of progression. At a median follow-up of 28.8 months, median progression-free survival had not been reached.",
     journal: "JAMA Oncology", year: 2018, doi: "10.1001/jamaoncol.2017.5029", pmid: "29188284",
-    authors: "Diamond EL, Subbiah V, Lockhart AC, et al.", paperType: "observational", participants: 26, changedPractice: true,
-    findings: ["Objective response 61.5 percent; no progression on treatment at a median follow-up of about two years.", "Frequent skin toxicity and secondary cutaneous squamous cell carcinomas."],
-    whatItMeans: "Erdheim-Chester disease with a BRAF V600E mutation is treated first with a BRAF inhibitor; the first targeted approval in any histiocytosis.",
-    caveats: ["26 patients, single-arm.", "Disease usually returns when the drug is stopped, so treatment is long term."],
-    links: [{ label: "JAMA Oncol 2018", url: "https://doi.org/10.1001/jamaoncol.2017.5029" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/29188284/" }],
-    cancers: ["erdheim-chester-disease"], drugs: ["vemurafenib"], journals: ["jama-oncology"] }),
+    authors: "Diamond EL, Subbiah V, Lockhart AC, et al.", paperType: "nonrandomized-trial", participants: 26, changedPractice: true,
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT01524978", url: "https://clinicaltrials.gov/study/NCT01524978", statedIn: "methods", relation: "primary-study" }],
+    findings: [
+      "The confirmed objective response rate was 61.5% across both diseases. No patient had progressive disease as their best response.",
+      "On study treatment, 24 of 26 patients (92%) remained free of progression. At two years, estimated progression-free survival was 86% and overall survival was 96%.",
+      "Common side effects included joint pain, rash and fatigue. Eight patients (31%) stopped treatment because of adverse events.",
+    ],
+    whatItMeans: "In 2017 the FDA approved vemurafenib for people with Erdheim-Chester disease and a BRAF V600 mutation.",
+    caveats: ["All 26 patients received vemurafenib. There was no comparison group, and only 4 patients had Langerhans cell histiocytosis."],
+    links: [{ label: "JAMA Oncol 2018", url: "https://doi.org/10.1001/jamaoncol.2017.5029" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/29188284/" }, { label: "FDA approval", url: "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2017/202429Orig1s016.pdf" }],
+    cancers: ["erdheim-chester-disease", "langerhans-cell-histiocytosis"], drugs: ["vemurafenib"], journals: ["jama-oncology"] }),
 
   p({ id: "paper-erdheim-chester-disease-consensus-recommendations-blood-2020", name: "Erdheim-Chester disease: consensus recommendations for evaluation, diagnosis and treatment in the molecular era",
     tldr: "International experts set out how to diagnose Erdheim-Chester disease, which scans and mutation tests to do, and when to use BRAF and MEK inhibitors, interferon or other drugs.",

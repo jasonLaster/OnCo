@@ -482,11 +482,14 @@ async function main() {
   const { pmcid, xml, cached, article } = await xmlFor(values.pmid, values.pmcid);
   if (values.inventory || values.region) {
     const source = inventory(xml, join(CACHE, "inventory"), values.region);
-    // The verifier removes figures and table wraps before matching body prose.
-    // Keep this warning out of the cached regions and their verbatim text.
-    const regions = source.regions.map(region => region.kind === "figure"
-      ? { ...region, warning: "Verbatim <fig><caption> text can be matched-figure-caption. Plot-only values remain in-figure." }
-      : region);
+    // Keep verification guidance out of cached regions and their verbatim text.
+    const regions = source.regions.map(region => {
+      if (region.kind === "figure")
+        return { ...region, warning: "Verbatim <fig><caption> text can be matched-figure-caption. Plot-only values remain in-figure." };
+      if (region.kind === "supplement")
+        return { ...region, warning: "Strict verification with --no-supplement excludes supplementary-material captions. Verify the appendix separately." };
+      return region;
+    });
     const citationsWithoutResults = values.region ? undefined :
       [...corpusFiles(source.citations)].filter(([, files]) => !files.length).map(([id]) => id);
     console.log(JSON.stringify({ pmid: values.pmid, pmcid, ...source, regions, citationsWithoutResults }));

@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { papersTrialsWave1 } from "@/data/papers-trials-wave1";
+import { applyFulltextReview } from "@/data/fulltext-reviews-lung";
 import manifest from "@/data/paper-results-mpn-treatment-2026-12.json";
 import bone from "@/data/paper-results-bone-sarcoma-2026-12.json";
 import myeloid from "@/data/paper-results-fulltext-myeloid-cns-sarcoma-2026-12.json";
@@ -171,7 +173,20 @@ describe("Check D: reader-facing paper prose", () => {
     return evaluateConsistency([], [article], { [article.pmid]: rows });
   };
 
-  it("detects a repeated abstract P, including broken decimal spacing, without accepting the baseline for a changed summary", () => {
+  it("fails the exact formerly exempt NALA abstract until its caveat is supplied", () => {
+    const original = papersTrialsWave1.find(p => p.id === "paper-nala-j-clin-oncol-2020")!;
+    const { id, summary } = original;
+    const report = testPaper({ id, summary });
+    expect(report.floors).toMatchObject({ differences: 0, paperDifferences: 0, stale: 0, unreferenced: 0 });
+    expect(report.counts).toMatchObject({ paperDifferences: 1, newPaperDifferences: 1 });
+    expect(report.belowFloor).toContain("New paper differences");
+    const reviewed = applyFulltextReview(original);
+    if (reviewed.kind !== "paper") throw Error("Expected a paper");
+    expect(reviewed.summary).toBe(summary);
+    expect(testPaper({ id, summary, caveats: reviewed.caveats }).paperDifferences).toEqual([]);
+  });
+
+  it("detects a repeated abstract P, including broken decimal spacing", () => {
     const id = "paper-nala-j-clin-oncol-2020";
     const summary = "The OS HR was 0.88 (95% CI, 0.72 to 1.07; P =. 2098).";
     const report = testPaper({ id, summary });

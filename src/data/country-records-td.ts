@@ -17,7 +17,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
 const asOf = "2026-11-11";
 type I = Omit<InstitutionInput, "kind" | "asOf">;
 const i = (x: I): InstitutionInput => ({ kind: "institution", asOf, ...x });
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & { asOf?: string };
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
@@ -116,14 +116,15 @@ const papers: PaperInput[] = [
     institutions: ["dgpml-chad", "chad-ministry-of-public-health", "who"],
     links: [{ label: "Pan Afr Med J 2025", url: "https://www.panafrican-med-journal.com/content/article/51/72/full/" }, pubmed("41064686"), { label: "Full text (PDF, WHO Africa)", url: "https://afro.who.int/sites/default/files/2025-10/Article%20Dispo%26Prix%20Med_Chad%20PAMJ%202025.pdf" }] }),
 
-  p({ id: "paper-mboumba-bouassa-hpv-ndjamena-plosone-2019", name: "High-risk HPV infection in adult women in N'Djamena, Chad",
+  p({ id: "paper-mboumba-bouassa-hpv-ndjamena-plosone-2019", asOf: "2026-12-16", name: "High-risk HPV infection in adult women in N'Djamena, Chad",
     journal: "PLoS One", year: 2019, doi: "10.1371/journal.pone.0217486", pmid: "31158254", authors: "Mboumba Bouassa RS, Nodjikouambaye ZA, Sadjoli D, et al.", paperType: "observational", participants: 253,
-    tldr: "In a 2018 survey of 253 women in N'Djamena, 15.8% carried a high-risk type of human papillomavirus, the virus that causes cervical cancer, and about two thirds of the types found are covered by the nine-valent HPV vaccine.",
+    tldr: "In a 2018 survey of 253 women in N'Djamena, 40 (15.8%) carried a high-risk type of human papillomavirus (HPV). Of those 40 women, 27 carried at least one high-risk type covered by the nine-valent vaccine.",
     summary: "Published as \"High prevalence of cervical high-risk human papillomavirus infection mostly covered by Gardasil-9 prophylactic vaccine in adult women living in N'Djamena, Chad\". In 2018 the authors surveyed women aged 25 to 65 from five of the city's ten districts, recruited by peer educators through church communities and women's associations and seen at a women's sexual health clinic, La Renaissance Plus. HPV DNA in endocervical swabs was genotyped.",
     findings: [
       "253 women were enrolled (mean age 35.0 years), 3.5% of them HIV-positive.",
       "HPV prevalence was 22.9%, and high-risk HPV prevalence 15.8% (95% CI 11.3 to 20.3); the commonest high-risk types were HPV-58, 35, 56, 31, 16, 45, 52 and 18.",
-      "Types targeted by the nine-valent vaccine were found in 67.5% of infections, and HIV infection was strongly associated with high-risk HPV (adjusted odds ratio 13.2).",
+      "Of the 40 swabs positive for high-risk HPV, 27 (67.5%) contained at least one high-risk type covered by Gardasil-9. Of all 58 HPV-positive swabs, 29 (50.0%) contained at least one type covered by Gardasil-9.",
+      "HIV infection was strongly associated with high-risk HPV (adjusted odds ratio 13.2).",
     ],
     whatItMeans: "The authors argue that the high share of vaccine-preventable types is the rationale for introducing HPV vaccination for young adolescent girls in Chad, which WHO's data still record as not introduced.",
     caveats: ["Women were recruited through community networks, not a random population sample.", "One city; 253 women."],

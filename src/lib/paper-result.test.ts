@@ -1394,17 +1394,19 @@ describe("bare flattened powers of ten and multiplicative words", () => {
       measure: "rate-ratio",
       endpoint: "Driver mutation burden",
       population: "Current vs never smokers",
-      groupBasis: "non-randomised-exposure",
+      groupBasis: "measured-characteristic",
       group: "Current smokers",
       referenceGroup: "Never smokers",
       estimate: 2,
-      source: { section: "full-text", location: "Results", text: "Driver mutation burden doubled in current smokers." },
+      hypothesisTest: { pValue: 0.0003 },
+      source: { section: "full-text", location: "Results", text: "Driver mutation burden doubled in current smokers (p = 0.0003)." },
     });
     expect(unsourcedNumbers(ratio)).toEqual([]);
 
     const count = PaperResultSchema.parse({
       kind: "observed-proportion",
       endpoint: "Mutations",
+      assessment: "investigator-assessed",
       population: "Cohort",
       groupBasis: "single-group",
       groups: [{ group: "All", numerator: 2, denominator: 10 }],

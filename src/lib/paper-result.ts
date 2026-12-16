@@ -33,7 +33,7 @@ const quotedSource = {
   source,
   /** A separately checked run of column headings, even when the result itself is in prose. */
   contextHeader: z.strictObject({
-    location: label.regex(/^table\s+\d+[a-z]?\b/i, "Name the numbered table"),
+    location: label.regex(/^(?:extended\s+data\s+)?table\s+\d+[a-z]?\b/i, "Name the numbered table"),
     text: label.max(700).regex(/[^|\s]/, "Quote the header cells"),
   }).optional(),
 };
@@ -398,6 +398,8 @@ export const TIME_ORIGINS = [
   "sample-collection", "not-stated",
   // SINS counts from treatment initiation. The Dutch topical trial describes post-treatment follow-up.
   "start-of-treatment", "post-treatment",
+  // Duration of response can start at the first documented complete or partial response.
+  "first-response",
   // Gallbladder polyp follow-up starts with the scan, before any cancer diagnosis.
   "index-ultrasound",
   // Population risk starting at age zero and post-sequencing survival use distinct clocks.

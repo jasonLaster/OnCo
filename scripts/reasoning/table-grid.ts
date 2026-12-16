@@ -237,17 +237,22 @@ function readFootnotes(nodes: Element[]) {
   });
 }
 
+// The span verifier treats ordinary and inline Extended Data tables as separate numbering sequences.
+const extendedTable = /^extended\s+data\s+table\s*\d+[a-z]?\b/i;
+
 function buildTable(article: Article, index: number, layout: Geometry, footnotes: ReturnType<typeof readFootnotes>, pmcid: string) {
   const table = article.tables[index], { label, caption, notes, number } = table;
-  const location = number ? "Table " + number : label;
+  const extended = extendedTable.test(label);
+  const location = number ? (extended ? "Extended Data Table " : "Table ") + number : label;
   const url = `https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/`;
   const paths: string[][] = [], totals = new Map<number, number>();
   const headers: { row: number; kind: string; location: string; text: string }[] = [];
   const problems: string[] = [];
   if (!layout.length) problems.push("no-xml-rows");
-  const numbered = number && /^table\s*\d+[a-z]?\b/i.test(label);
+  const numbered = number && (extended || /^table\s*\d+[a-z]?\b/i.test(label));
   if (!numbered) problems.push("unnumbered-or-supplementary");
-  if (number && article.tables.filter(t => t.number === number).length > 1) problems.push("duplicate-number");
+  if (number && article.tables.some(t => t !== table && t.number === number && extendedTable.test(t.label) === extended))
+    problems.push("duplicate-number");
   const identifiable = numbered && !problems.includes("duplicate-number");
   const footnoteCandidates = [], uncheckedFootnotes = [];
   for (const { text, marker } of footnotes) {

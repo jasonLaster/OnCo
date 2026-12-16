@@ -4,6 +4,8 @@
  *   npx tsx scripts/reasoning/pool-kit.ts
  *   npx tsx scripts/reasoning/pool-kit.ts --kind relative-effect --kind observed-proportion
  *   npx tsx scripts/reasoning/pool-kit.ts --kind continuous-summary --field groups --field difference
+ *   npx tsx scripts/reasoning/pool-kit.ts --slice metastatic-colorectal
+ *   npx tsx scripts/reasoning/pool-kit.ts --slice metastatic-nsclc --match flaura
  *
  * The ingestion ledger's diagnosis of pools 180 to 187 and of the generator worker found half of every worker's
  * context spent on reading source files, the same ones again and again: src/lib/paper-result.ts seven times in one
@@ -16,7 +18,10 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { PaperResultSchema } from "../../src/lib/paper-result";
+import { DefeaterSchema, GAP_KEYS, type ClaimInput, type Cohort, type ResultBindingInput } from "../../src/lib/reasoning/argument-schema";
 import { INFERENCES } from "../../src/lib/reasoning/inferences";
+import { interventionKey } from "../../src/lib/reasoning/intervention";
+import { situationBranches, situationDimensions } from "../../src/lib/reasoning/situation";
 import { resultProblems } from "./result-problems";
 
 type Row = { kind: string; source?: { section?: string; location?: string; text: string } } & Record<string, unknown>;
@@ -91,6 +96,60 @@ export function describeKind(kind: string, requested?: string | string[]) {
   ].join("\n");
 }
 
+// EvidenceLineSchema accepts a record. The stale-note gate restricts keys to
+// real gaps on the line and these doubts. Read its private set without running tests.
+function doubtKeys(): string[] {
+  const gate = readFileSync(resolve("src/lib/reasoning/gates.test.ts"), "utf8");
+  const keys = /const DOUBT_NOTE_KEYS\s*=\s*new Set\((\[[^\]]+\])\)/.exec(gate);
+  if (!keys) throw Error("Cannot find DOUBT_NOTE_KEYS in the reasoning gates");
+  const conditional = [...gate.matchAll(/live\.add\("([^"]+)"\)/g)].map(m => m[1]);
+  return [...JSON.parse(keys[1]), ...conditional];
+}
+
+type Wiring = {
+  cohorts: readonly Cohort[];
+  claims: readonly ClaimInput[];
+  bindings: readonly ResultBindingInput[];
+};
+
+// Keep whole IDs, in registry order (the original trial cohorts come first).
+// A slice can have more than 7 KB of IDs alone, so show counts and allow lookup.
+function compactList(items: string[], budget: number) {
+  const shown = [];
+  for (const item of items) {
+    budget -= Buffer.byteLength(item) + 1;
+    if (budget < 0) break;
+    shown.push(item);
+  }
+  return `(${shown.length}/${items.length}): ${shown.join(" ")}`;
+}
+
+export function describeSlice(name: string, slice: Wiring, match = "") {
+  const { cohorts, claims, bindings } = slice;
+  const situations = [...bindings.flatMap(b => situationBranches(b.population)), ...claims.map(c => c.situation)];
+  const keys = situationDimensions(...situations);
+  const query = match.toLowerCase();
+  const ids = cohorts.filter(c => c.id.includes(query) || c.trial?.includes(query) ||
+    c.description.toLowerCase().includes(query)).map(c => c.id);
+  const tokens = [...new Set([...bindings, ...claims].flatMap(row =>
+    [...(row.intervention ?? []), ...(row.comparator ?? [])].map(interventionKey)))]
+    .filter(token => token.toLowerCase().includes(query));
+  const guide = [
+    "slice " + name,
+    "situation keys: cancer " + keys.join(" "),
+    "example: " + (situations.length ? JSON.stringify(situations[0]) : "(none)"),
+    "applicability (actual gaps only): " + GAP_KEYS.join(" ") + " or a differing situation dimension",
+    "applicability (actual doubts only): " + doubtKeys().join(" "),
+    "defeater kinds: " + DefeaterSchema.shape.kind.options.join(" "),
+    "Use --match TEXT to filter cohorts (ID, trial, description) and intervention tokens.",
+  ].join("\n");
+  // Reserve room for both list labels, counts and the CLI's final newline.
+  const available = 3900 - Buffer.byteLength(guide);
+  const arms = compactList(tokens, available * 0.45);
+  return [guide, "cohort IDs " + compactList(ids, available - Buffer.byteLength(arms)),
+    "intervention/comparator " + arms].join("\n");
+}
+
 export function kit() {
   const pool = readFileSync(resolve("src/data/reasoning/ingestion-pool.ts"), "utf8");
   const registry = readFileSync(resolve("src/data/reasoning/ingestion-pools.ts"), "utf8").trim().split("\n").pop();
@@ -123,8 +182,22 @@ export function kit() {
   ].join("\n");
 }
 
-if (process.argv[1]?.endsWith("pool-kit.ts")) {
-  const { values } = parseArgs({ options: { kind: { type: "string", multiple: true }, field: { type: "string", multiple: true } } });
+async function main() {
+  const { values } = parseArgs({ options: { kind: { type: "string", multiple: true }, field: { type: "string", multiple: true },
+    slice: { type: "string", multiple: true }, match: { type: "string" } } });
   if (values.field && !values.kind) throw Error("--field requires --kind");
-  console.log(values.kind?.map(kind => describeKind(kind, values.field)).join("\n") ?? kit());
+  if (values.match && !values.slice) throw Error("--match requires --slice");
+  const sections = values.kind?.map(kind => describeKind(kind, values.field)) ?? [];
+  if (values.slice) {
+    // Include previous pools, but keep the corpus out of --kind and --field.
+    const { namedSlices } = await import("../../src/data/reasoning/index");
+    for (const name of values.slice) {
+      const entry = namedSlices.find(([key]) => key === name);
+      if (!entry) throw Error("Unknown slice " + name);
+      sections.push(describeSlice(name, entry[1] as Wiring, values.match));
+    }
+  }
+  console.log(sections.length ? sections.join("\n") : kit());
 }
+
+if (process.argv[1]?.endsWith("pool-kit.ts")) void main();

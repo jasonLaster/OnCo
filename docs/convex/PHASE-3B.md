@@ -8,6 +8,8 @@ repository code.*
 Phase 3A ended with the mechanism of a shadow integration measured once by hand, no recovery drill, and parity
 shown only by eight fingerprints. This phase takes those three.
 
+The routine after a wave, and the ledger of real wave-to-wave integrations, are in [SHADOW-RUNBOOK.md](SHADOW-RUNBOOK.md).
+
 | | Milestone | Result | |
 | --- | --- | --- | --- |
 | 1 | A shadow integration as one idempotent command, with a receipt | `shadow_sync.py sync`. A first sync of 141,335 records, a second that writes nothing, then the next commit landing as 889 added records and nothing else | Done |

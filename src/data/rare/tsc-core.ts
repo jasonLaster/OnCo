@@ -628,6 +628,7 @@ export const tscPapers: PaperInput[] = [
       "Participants came from seven countries within an existing registry of specialist clinic patients, so they are not a representative sample.",
       "Cluster analysis will return clusters whether or not stable ones exist; the agreement with a separate factor analysis is supporting evidence, not proof.",
       "Wide age range, 2 to 72 years, in a condition whose neuropsychiatric profile changes with development.",
+      "The abstract reverses the sex counts (reporting female:male 40:45) compared with Table 1 (45 female, 52.9%, and 40 male, 47.1%), and omits restlessness from the scholastic cluster; the results text also omits peer difficulties from the autism-like cluster list shown in Table 2.",
     ],
     terms: ["tsc-tand", "tuberous-sclerosis-complex"],
     links: [TAND_CLUSTERS, TAND_CHECKLIST, TAND_CONSORTIUM],

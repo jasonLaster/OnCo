@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import policy from "../packages/convex-mirror/convex/opsPrivacy.json";
 import type { EvalRow, Learning, SinkTrend } from "../src/lib/ops-dashboard";
 import { check, poolMetrics, SINKS } from "./reasoning/eval-efficiency";
+import type { ConsistencyReport } from "./reasoning/eval-corpus-consistency";
 import type { GoldReport } from "./reasoning/eval-extraction-gold";
 import type { ProbeFile, summarizeProbes } from "./reasoning/eval-observational-ask";
 import { readLedger, type LedgerEvent } from "./reasoning/ingestion-ledger";
@@ -75,18 +76,25 @@ function score<T>(suite: string): T | null {
 }
 
 type AskReport = { summary: ReturnType<typeof summarizeProbes>; floors: ProbeFile["floors"] };
-export function scoreboard(events: LedgerEvent[], gold: GoldReport | null, ask: AskReport | null): Learning["evalScoreboard"] {
+export function scoreboard(events: LedgerEvent[], gold: GoldReport | null, ask: AskReport | null,
+  consistency: ConsistencyReport | null = null): Learning["evalScoreboard"] {
   const gapCount = rankedGaps(read("docs/evals/EVAL-COVERAGE-MAP.md"));
   const efficiency = check(poolMetrics(events));
   const wave = efficiency.wave && waveName(efficiency.wave);
   const compared = wave && efficiency.findings.length;
-  const t = gold?.totals, a = ask?.summary;
+  const t = gold?.totals, a = ask?.summary, c = consistency?.counts;
   const suites: EvalRow[] = [
     {
       suite: "Extraction gold", measure: "Endpoint recall, figures, conflicts and sources",
       floor: gold ? `${gold.floors.composite} composite, at most ${gold.floors.silentArmSwaps} silent arm swaps` : null,
       measured: t ? `${t.composite} composite, ${t.silentArmSwaps} silent swaps, ${t.primaryMatched} of ${t.primary} primary endpoints` : null,
       status: !gold ? "unavailable" : gold.belowFloor.length ? "baseline gap" : "passing",
+    },
+    {
+      suite: "Corpus consistency", measure: "Trial figures, abstract caveats and source conflicts",
+      floor: consistency ? "No new differences, stale caveats or missing notices, with coverage preserved" : null,
+      measured: c ? `${c.fields} figures checked, ${c.differences} ${c.differences === 1 ? "mismatch" : "mismatches"}, ${c.stale} stale caveats, ${c.unreferenced} missing notices for ${c.conflictPmids} papers` : null,
+      status: !consistency ? "unavailable" : consistency.belowFloor.length ? "baseline gap" : "passing",
     },
     {
       suite: "Observational Ask", measure: "Paper, figures and caveats in the answer",
@@ -122,7 +130,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const events = readLedger();
   const data: Learning = {
     ...poolHistory(events, readTraces()),
-    evalScoreboard: scoreboard(events, score<GoldReport>("extraction-gold"), score<AskReport>("observational-ask")),
+    evalScoreboard: scoreboard(events, score<GoldReport>("extraction-gold"), score<AskReport>("observational-ask"),
+      score<ConsistencyReport>("corpus-consistency")),
   };
   console.log(JSON.stringify(data));
 }

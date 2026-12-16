@@ -38,8 +38,8 @@ export type GoldEffect = { group: string; reference: string; measure?: string; e
 export type GoldEndpoint = {
   id: string; primary?: boolean; description: string; derived?: string;
   match: { endpoint: string; kind?: string[]; subgroup?: string; noSubgroup?: boolean; adjustment?: string; context?: string };
-  expect: { effect?: GoldEffect; groups?: GoldGroup[]; pValue?: number };
-  conflict?: { required: boolean; why?: string };
+  expect: { effect?: GoldEffect; groups?: GoldGroup[]; pValue?: number; posteriorProbability?: number };
+  conflict?: { required: boolean; why?: string; quote?: string };
   span?: { location?: string; quote?: string; header?: string };
   raw: string;
 };
@@ -65,6 +65,8 @@ function groupValue(g: Row | undefined, key: string): unknown {
     case "value": return g.summary?.value ?? g.value;
     case "lower": return g.confidenceInterval?.lower ?? g.summary?.spread?.lower;
     case "upper": return g.confidenceInterval?.upper ?? g.summary?.spread?.upper;
+    case "credibleLower": return g.credibleInterval?.lower;
+    case "credibleUpper": return g.credibleInterval?.upper;
     case "denominator": return g.denominator ?? g.n;
     case "events": return g.events ?? g.numerator;
     default: return g[key];
@@ -118,6 +120,10 @@ export function checkRow(ep: GoldEndpoint, row: Row): RowCheck {
     const got = row.hypothesisTest?.pValue;
     fields.push({ field: "pValue", expected: ep.expect.pValue, actual: got, ok: eq(got, ep.expect.pValue) });
   }
+  if (ep.expect.posteriorProbability !== undefined) {
+    const expected = ep.expect.posteriorProbability, actual = row.posteriorProbability?.probability;
+    fields.push({ field: "posteriorProbability", expected, actual, ok: eq(actual, expected) });
+  }
   const groups: Row[] = Array.isArray(row.groups) ? row.groups : [];
   const golds = ep.expect.groups ?? [];
   for (const gold of golds) {
@@ -133,7 +139,8 @@ export function checkRow(ep: GoldEndpoint, row: Row): RowCheck {
       if (elsewhere) armSwap = true;
     }
   }
-  const hasConflict = Boolean(row.sourceConflict && (row.sourceConflict.note || row.sourceConflict.text));
+  const hasConflict = Boolean(row.sourceConflict?.note && row.sourceConflict.text
+    && (!ep.conflict?.quote || squashText(row.sourceConflict.text).includes(squashText(ep.conflict.quote))));
   const spans: SpanCheck[] = [];
   const s = ep.span ?? {};
   if (s.quote) spans.push({ check: "quote", expected: s.quote, actual: row.source?.text,
@@ -156,7 +163,7 @@ export function scoreEndpoint(ep: GoldEndpoint, rows: Row[]): EndpointScore {
   const found = candidates(ep, rows);
   const expected = (ep.expect.effect ? 1 + (["measure", "estimate", "lower", "upper", "pValue"] as const)
     .filter(k => ep.expect.effect?.[k] !== undefined).length : 0)
-    + (ep.expect.pValue !== undefined ? 1 : 0)
+    + (ep.expect.pValue !== undefined ? 1 : 0) + (ep.expect.posteriorProbability !== undefined ? 1 : 0)
     + (ep.expect.groups ?? []).reduce((n, g) => n + Object.keys(g.values).length, 0);
   const spanCount = ["quote", "location", "header"].filter(k => ep.span?.[k as keyof NonNullable<GoldEndpoint["span"]>]).length;
   const conflictRequired = Boolean(ep.conflict?.required);
@@ -235,8 +242,11 @@ export function verifyGold(gold: GoldFile, jatsDir = join(homedir(), ".cache", "
   return gold.cases.map(c => {
     const path = join(jatsDir, `${c.pmcid}.xml`);
     if (!existsSync(path)) return { pmid: c.pmid, pmcid: c.pmcid, status: "xml-not-cached", missing: [], checked: 0 };
-    const text = squashText(jatsPlainText(readFileSync(path, "utf8")));
-    const strings = c.endpoints.flatMap(ep => [ep.raw, ...(ep.span?.quote ? [ep.span.quote] : [])]);
+    const xml = readFileSync(path, "utf8");
+    const pmid = /<article-id\b[^>]*pub-id-type=["']pmid["'][^>]*>\s*(\d+)\s*<\/article-id>/i.exec(xml)?.[1];
+    if (pmid !== c.pmid) throw new Error(`Expected PMID ${c.pmid} in ${c.pmcid}, found ${pmid ?? "no PMID"}`);
+    const text = squashText(jatsPlainText(xml));
+    const strings = c.endpoints.flatMap(ep => [ep.raw, ...(ep.span?.quote ? [ep.span.quote] : []), ...(ep.conflict?.quote ? [ep.conflict.quote] : [])]);
     const missing = strings.filter(s => !text.includes(squashText(s)));
     return { pmid: c.pmid, pmcid: c.pmcid, status: "checked", missing, checked: strings.length };
   });
@@ -261,7 +271,7 @@ function print(report: GoldReport, verbose: boolean) {
       console.log(`  ${tag} ${e.id}${e.primary ? " (primary)" : ""}  ${e.description}${e.best ? `  <- ${e.best.rowId}` : ""}`);
       if (!e.matched) continue;
       for (const f of e.best?.fields ?? []) if (!f.ok || verbose) console.log(`        ${f.ok ? "ok  " : "FAIL"} ${f.field}: expected ${f.expected}, row has ${JSON.stringify(f.actual)}`);
-      if (!e.conflictOk) console.log("        FAIL conflict: paper contradicts itself here and the row carries no sourceConflict");
+      if (!e.conflictOk) console.log("        FAIL conflict: paper contradicts itself here and the expected sourceConflict is missing or incomplete");
       for (const s of e.best?.spans ?? []) if (!s.ok || verbose) console.log(`        ${s.ok ? "ok  " : "FAIL"} span ${s.check}: expected ${s.expected}, row has ${JSON.stringify(s.actual)?.slice(0, 160)}`);
     }
   }

@@ -19,9 +19,8 @@ const rowFor = (data: Record<string, Row[]>, id: string) => {
 };
 
 describe("gold extraction cases", () => {
-  it("covers six to eight papers, mixing randomised trials with observational and registry papers", () => {
-    expect(gold.cases.length).toBeGreaterThanOrEqual(6);
-    expect(gold.cases.length).toBeLessThanOrEqual(8);
+  it("covers at least twelve distinct papers, mixing randomised trials with observational and registry papers", () => {
+    expect(new Set(gold.cases.map(c => c.pmid)).size).toBeGreaterThanOrEqual(12);
     expect(gold.cases.filter(c => c.design.startsWith("phase-3")).length).toBeGreaterThanOrEqual(2);
     expect(gold.cases.filter(c => c.design.startsWith("observational")).length).toBeGreaterThanOrEqual(3);
   });
@@ -48,7 +47,7 @@ describe("gold extraction cases", () => {
 describe("extraction gold scoring catches injected errors", () => {
   it("scores the unedited corpus with no silent arm swap", () => {
     expect(baseline.silentArmSwaps).toBe(0);
-    expect(baseline.composite).toBeGreaterThan(0.5);
+    expect(baseline.composite).toBeGreaterThanOrEqual(gold.floors.composite);
   });
 
   it("a dropped primary endpoint lowers recall, primary recall and the composite", () => {
@@ -101,6 +100,25 @@ describe("extraction gold scoring catches injected errors", () => {
     expect(t.conflictsFound).toBe(baseline.conflictsFound - 1);
     expect(t.conflicts).toBeLessThan(baseline.conflicts);
     expect(t.composite).toBeLessThan(baseline.composite);
+  });
+
+  it("checks the cohort, credible bounds and probability separately from the rate", () => {
+    const data = rows();
+    const row = rowFor(data, "nlmt-e2-dcb");
+    delete row.posteriorProbability;
+    row.groups[0].credibleInterval.lower = 0;
+    expect(scoreGold(gold, data).totals.fieldsOk).toBe(baseline.fieldsOk - 2);
+    data["32669708"] = data["32669708"].filter(r => r !== row);
+    expect(scoreGold(gold, data).totals.matched).toBe(baseline.matched - 1);
+  });
+
+  it("requires the actual conflicting reading and the inline table location", () => {
+    const data = rows();
+    rowFor(data, "py-bound").sourceConflict.text = "Unrelated discrepancy";
+    rowFor(data, "cobi-complete").source.location = "Table 2";
+    const t = scoreGold(gold, data).totals;
+    expect(t.conflictsFound).toBe(baseline.conflictsFound - 1);
+    expect(t.spansOk).toBe(baseline.spansOk - 1);
   });
 
   it("a wrong denominator is caught", () => {

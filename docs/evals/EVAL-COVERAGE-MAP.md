@@ -1,8 +1,7 @@
 # Eval coverage map and gap audit
 
-Measured on `33e80e436` (15 December 2026). This page lists what OnCo's evals measure, what nothing measures yet, and
-the three suites added to close the most expensive gaps. Every number below was produced by a command named beside it.
-Re-run the command rather than trusting this page once the corpus moves.
+The extraction and consistency baselines below use `030f40544` (16 December 2026). Earlier Ask and efficiency
+measurements retain their original dates and wave numbers. Rerun each command when the corpus changes.
 
 ## What is measured today
 
@@ -12,34 +11,34 @@ Re-run the command rather than trusting this page once the corpus moves.
 | Quote existence | `verify-fulltext-spans.ts`, `fulltext-digest.ts --check`, `audit-quotes.ts`, `check-results.ts` | Each quote is in the paper's JATS body, table or footnote, cell order holds, and every number in a row appears in its quote | Whether the right number went under the right arm, whether an endpoint was skipped, whether the paper contradicts itself. A supplement location is a lead, not a match, unless pdftotext finds it (the Modal image has none) |
 | Extraction depth | `ingestion-audit.ts`, `ingestion-yield`, `wave-baseline.ts`, `yield-baseline.ts` | How much of each paper has been extracted, and which papers to backfill next | Correctness of what was extracted |
 | Corpus integrity | `scripts/audit.test.ts`, `npm run validate`, `src/data/*.test.ts` (30 files), `paper-identity.test.ts`, dedupe | Schema, ids, registries, duplicate records, paper identity | Content truth |
-| Reader-facing text | `src/lib/tone.test.ts`, patient-safety and red-card tests, `link-sense-audit` | House style, tone, wrongly matched safety cards, word-boundary fragments | Numbers inside the prose |
+| Reader-facing text and trial cards | `src/lib/tone.test.ts`, patient-safety and red-card tests, `link-sense-audit`, `eval-corpus-consistency.ts` | Tone, safety, structured trial numbers against matching full-text results, stale abstract caveats and conflict notices | Arbitrary numbers in free prose, ambiguous arms and analyses |
 | Ask | `src/lib/ask.test.ts` and `scripts/ask-recall.ts` (extractive recall and rubric floors over `src/data/benchmark`), `ask-pipeline.test.ts`, `ask-reasoning.test.ts` | Retrieval recall and answer rubric for the benchmark questions, which are mostly drugs, trials and approvals | Observational, registry, screening, workforce and access questions; whether the composed answer states the figure |
 | Page cost | `page-weight.ts --check`, `audit:weight`, `audit:mobile`, `client-bundle.test.ts` | What a reader downloads, against a ratchet | – |
 | Worker cost | `ingestion-ledger.ts report`, `worker-overhead.ts`, `worker-trajectory.ts`, `agent-diagnose.ts` | Per-pool tokens, medians by provider, model and setting, before/after medians for each recorded `improve` | No regression check: nothing fails when a wave gets more expensive |
-| Convex edition | `packages/convex-mirror/test_*.py` (39 tests), `test/*.test.mjs`, `mirror.py verify`, ledger `parity()` | Mirrored rows and fingerprints match Git; the ledger export reproduces the same report | Whether a reader gets the same page, ranking or Ask answer from the Convex edition as from the static build (step 4 of `docs/ingestion/CONVEX-CUTOVER-TESTS.md` is written down, not automated) |
+| Convex edition | Mirror verification, `scripts/convex/phase3-parity-surfaces.ts` and [shadow integrations](../convex/SHADOW-RUNBOOK.md) | Materialised edition matches normalised Git on 14 of 14 tested surfaces, including Ask and rankings | End-to-end page rendering through an edition loader |
 
 ## Gaps, ranked by clinical and cost risk
 
-| # | Gap | Risk | Evidence on `33e80e436` | Now measured by |
+| # | Gap | Risk | Measured evidence | Now measured by |
 | --- | --- | --- | --- | --- |
-| 1 | Arm assignment and direction of extracted numbers | A swapped arm reverses a treatment effect on a patient's page; span checks pass it because both numbers are in the quote | 1 printed-column transposition (Iran Table 2) kept as printed; it is flagged by a `sourceConflict`, so a reader is warned. 0 silent swaps across 45 gold endpoints | `eval-extraction-gold.ts` |
-| 2 | Primary-endpoint recall in paper results | A paper page or Ask answer that lacks the result the trial was designed to test | OAK's ITT overall-survival HR (0.73, 0.62–0.87), ITT medians and co-primary PD-L1 HR exist only as a reasoning-claim measure in `ingestion-backfill-pool120`, not as result rows: primary recall 16/19 | `eval-extraction-gold.ts` |
-| 3 | Internal contradictions in a paper | A reader quotes a figure the paper itself disowns elsewhere | 8/9 required `sourceConflict` flags present. Missing: Guam Attitude 28 prints 12 (15.1%), but 12 of 152 is 7.9% | `eval-extraction-gold.ts` |
+| 1 | Arm assignment and direction | A swapped arm reverses a comparison even when the quote is correct | Iran Table 2 has one flagged transposition. Zero silent swaps across 64 endpoints | `eval-extraction-gold.ts` |
+| 2 | Primary-endpoint recall | A paper page omits the result the trial was designed to test | 28/28 primary endpoints matched, including the previously missing OAK results | `eval-extraction-gold.ts` |
+| 3 | Contradictions within a paper | A reader quotes a figure the paper reports differently elsewhere | 12/12 required conflicts present, including Guam Attitude 28 and the Paraguay interval | `eval-extraction-gold.ts` |
 | 4 | Observational and registry Ask synthesis | Waves 53–56 added registry, screening, workforce and access papers that no Ask benchmark asks about | 3/15 probes passed on `33e80e436`; 13/15 on 15 December 2026 after Ask began reading result rows (below). Retrieved 14/15, every figure stated 13/15, recorded caveats 3/3 | `eval-observational-ask.ts` |
 | 5 | Token and compute regressions per wave | Spend rises unnoticed; the ledger only reports medians | Wave 56 (gemini-4-neon/high) against waves 53–55: output per verified result 910 vs 655 (limit 819) and `read file` residency 46.4% vs 30.9% (limit 45.9%) both regressed | `eval-efficiency.ts --check` |
 | 6 | Reasoning-effort calibration (`medium` vs `high`) | Paying for `high` without a measured gain, or losing accuracy at `medium` | Not measurable yet: the ledger holds `claude-sonnet-5-5/medium` (82 pools), `gemini-4-neon/high` (13) and `gpt-6.3-astra/high` (115) / `medium` (1), and no `gemini-4-neon/medium` run. No pair of settings has extracted the same paper, so cost differences confound model, effort and paper | Partly: `eval-efficiency.ts` separates settings; an accuracy comparison needs the same gold papers run at both efforts and scored by `eval-extraction-gold.ts` |
-| 7 | Messy tables and supplements | Values in image-only or floating tables, or in supplement PDFs, are either missed or quoted unverified | 2,029 spans in 29 recorded receipts: 119 are `in-supplementary-appendix` leads never matched (all in one run), 9 matched in a supplement. Assignments record 16 unparsed of 1,053 tables and 577 supplements. Nothing scores rows from these sources for correctness | Gold cases cover multi-column tables (CheckMate 214 Table 2, Mali Table 2, OAK Table 3); no gold case is supplement-only yet |
-| 8 | Convex edition parity | A reader of the Convex edition sees a different page or answer from the static build | Row and fingerprint parity only; no page, ranking or Ask parity check | Not yet |
-| 9 | Denominators and confidence intervals | A rate over the wrong population (cases instead of patients) or a one-sided bound read as two-sided | All gold denominator, CI and p-value fields correct on matched endpoints (149/153 fields; the 4 misses are the Iran transposition) | `eval-extraction-gold.ts` |
+| 7 | Messy tables and supplements | Values in image-only or floating tables, or in supplement PDFs, are either missed or quoted unverified | 2,029 spans in 29 recorded receipts: 119 are `in-supplementary-appendix` leads never matched (all in one run), 9 matched in a supplement. Assignments record 16 unparsed of 1,053 tables and 577 supplements. Image-only tables and supplement-only results remain gaps | Gold includes inline Extended Data Tables in Diamond and Middleton |
+| 8 | Convex edition parity | A reader sees a different page or answer | [Phase 3B](../convex/PHASE-3B.md) measured 14/14 surfaces byte-identical against normalised Git. Against live Git 10 matched byte for byte and 4 differed only in order. [Shadow syncs](../convex/SHADOW-RUNBOOK.md) matched across 3/3 consecutive real wave transitions from wave 60 to 63 | `scripts/convex/phase3-parity-surfaces.ts`, `shadow_sync.py` |
+| 9 | Denominators and confidence intervals | The population changes between endpoints or the source prints conflicting bounds | 254/258 fields correct. All four misses belong to the flagged Iran transposition. I-PREDICT uses distinct response and survival populations | `eval-extraction-gold.ts` and `eval-corpus-consistency.ts` |
 
-## The three new suites
+## Evaluation suites
 
 ### Gold-standard extraction recall and precision
 
 `npx tsx scripts/reasoning/eval-extraction-gold.ts [--verbose] [--json] [--check] [--strict] [--verify-gold]`
 
-Gold in `scripts/reasoning/gold-extraction-cases.json`: 8 papers, 45 endpoints, 19 primary. Every value and quote was
-read from the paper's JATS, and `--verify-gold` checks all 89 gold strings against the cached XML (89/89 found).
+The 12 papers in `scripts/reasoning/gold-extraction-cases.json` cover 64 endpoints, including 28 primary endpoints.
+All 130 gold strings matched the cached JATS XML, including the three added quotations of conflicting readings.
 
 | Paper | Design | Trap |
 | --- | --- | --- |
@@ -51,14 +50,39 @@ read from the paper's JATS, and `--verify-gold` checks all 89 gold strings again
 | 36185725 Bamako liver trends | registry | prose swaps prostate and breast fold increases; 8553 vs 8603 |
 | 35817480 TransCon IL-2 β/γ | preclinical | Day 25 sentence prints arms in reverse order |
 | 35963179 T-DXd pooled ILD | pooled safety | 137/177 vs 137/1150; same endpoint per tumour type |
+| 30867592 Diamond, cobimetinib | phase 2 | Inline Extended Data Table 2 gives PET and RECIST different denominators |
+| 32669708 Middleton, National Lung Matrix Trial | umbrella trial | Estimated rates, credible intervals and predictive or posterior probabilities by cohort |
+| 31011206 Sicklick, I-PREDICT | prospective, non-randomised | Table 2 uses 20 and 49 for disease control, 28 and 55 for progression-free and overall survival |
+| 31246959 Kasamatsu, Paraguay | cross-sectional | Abstract lower bound 0.073, Table 4 and Results 0.73 |
 
-Baseline: recall 40/45 (88.9%), primary 16/19 (84.2%); accuracy 149/153 fields (97.4%; 83.7% counting missing
-endpoints); conflicts 8/9; provenance 62/62; arm swaps 0 silent, 1 flagged; composite 0.9366. Misses: OAK ITT OS HR,
-ITT median OS and co-primary PD-L1 OS HR (primary), OAK treatment-related grade 3–4 adverse events, Z0011 disease-free
-survival events per arm. The floor in the gold file is set to this baseline, with a silent-swap ceiling of 0.
+Recall was 64/64, including 28/28 primary endpoints. Accuracy was 254/258 (98.5%), conflicts 12/12 and provenance
+109/109. The composite floor rose from 0.9933 to **0.9953**. The ceiling remains zero silent swaps. The only flagged
+swap affects four fields in Iran Table 2. Tests inject missing endpoints, switched arms, wrong denominators,
+altered bounds and probabilities, lost conflict quotations and broken source locations.
 
-The tests inject a dropped primary endpoint, swapped arm values, exchanged effect labels, a removed `sourceConflict`, a
-wrong denominator, a wrong CI bound and p value, and a broken quote and header, and require each to lower the score.
+### Corpus cross-surface consistency
+
+`npx tsx scripts/reasoning/eval-corpus-consistency.ts [--verbose] [--json] [--check]`
+
+The evaluator loads the reviewed `paperResults` registry, including ingestion pools, and the assembled reader graph.
+It checks existing quotations and attachments for consistency. The span verifier checks the underlying source text.
+
+- **A. Trial cards.** 597 linked trials had 1,321 outcomes. For 562 outcomes the cited report or single linked
+  paper had full-text results. Exact arm labels after normalisation, compatible endpoint types, units, population,
+  time and unambiguous analyses allowed 148 field checks on 49 outcomes. Skips do not count as agreement. One
+  difference remains on NALA (32678716). The overall survival card uses the abstract P of 0.2098. The Results
+  give 0.2086 and the result row carries a `sourceConflict`. The card lacks an explanation.
+- **B. Access caveats.** Of 1,494 papers with body results, nine still say the abstract alone was read in a
+  caveat. The PMIDs are 22661320, 25047029, 39288781, 39388649, 39775044, 40240201, 42032072, 42224490 and
+  42664473. For 42032072 the caveat concerns the mTOR association specifically, which also has a Results row.
+- **C. Conflict notices.** All 2,215 rows across 505 PMIDs retained their conflict on the owning paper record.
+  Zero rows lacked both a paper reference and an Ask notice. Ask's `recordFromEntity` produced at least one
+  eligible notice for 258 PMIDs. The other 247 are listed in JSON under `withoutAsk`. Record attachment does
+  not guarantee display in a particular answer.
+
+The ratchet checks coverage and pins the known discrepancies. A newly stale paper or different mismatch fails even
+when an earlier one is fixed. The tests restore the old I-PREDICT denominator error, switch a caveat back to the Gaza
+wording, and remove one notice while leaving other conflicts on the same record.
 
 ### Token and compute efficiency regression
 
@@ -119,10 +143,10 @@ floor, with the probes unchanged at 13/15. Two honest gaps remain:
 
 ## Next
 
-1. Write OAK's ITT and co-primary results as paper-result rows, and add the Guam Attitude 28 conflict.
+1. Review the NALA card and nine stale caveats above, then tighten the consistency ratchet.
 2. Done for Ask's extractive composer (15 December 2026, above); the templated answers in `ask-compose.ts` reach it only
    through their extractive detail sentences.
-3. Run the eight gold papers at `medium` and `high` on one model and score both with the gold eval before choosing a
+3. Run the twelve gold papers at `medium` and `high` on one model and score both with the gold eval before choosing a
    default effort.
 4. Add a supplement-only gold case once a supplement-matching image is available on Modal.
-5. Automate step 4 of the Convex cutover plan: one page, one ranking and one Ask answer compared byte for byte.
+5. Repeat the Phase 3B comparisons through the edition loader once available, including rendered pages.

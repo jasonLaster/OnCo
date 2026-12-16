@@ -1,11 +1,11 @@
 {
-  "version": 1,
-  "builtOn": "2026-12-15",
-  "base": "33e80e436",
-  "about": "Gold-standard extraction cases for scripts/reasoning/eval-extraction-gold.ts. Every expected value and every `raw` string was read from the paper's own PMC JATS (cached under ~/.cache/onco-jats by fulltext-digest.ts) on 15 December 2026, never from the corpus rows being scored. `raw` is the verbatim source passage; `quote` is the shortest substring a corpus row's source.text must contain. Where a gold value is not printed as such but follows from the paper's own arithmetic (a transposed table), the endpoint says so in `derived`.",
+  "version": 2,
+  "builtOn": "2026-12-16",
+  "base": "030f40544",
+  "about": "Gold-standard extraction cases for scripts/reasoning/eval-extraction-gold.ts. Every expected value and every `raw` string was read from the paper's own PMC JATS (cached under ~/.cache/onco-jats by fulltext-digest.ts) on 15 and 16 December 2026, never from the corpus rows being scored. `raw` is the verbatim source passage; `quote` is the shortest substring a corpus row's source.text must contain. Where a gold value is not printed as such but follows from the paper's own arithmetic (a transposed table), the endpoint says so in `derived`.",
   "floors": {
     "note": "Ratchet. Raise these when the corpus improves; never lower them to make a run pass (AGENTS.md).",
-    "composite": 0.9933,
+    "composite": 0.9953,
     "silentArmSwaps": 0
   },
   "cases": [
@@ -528,6 +528,206 @@
             { "group": "^prior", "values": { "numerator": 30, "denominator": 225, "percent": 13.3 } } ] },
           "span": { "quote": "15.9% (147/924)" },
           "raw": "The rate of any-grade adjudicated drug-related ILD/pneumonitis was 15.9% (147/924) in patients without prior ICI use [grade ≥3 in 3.6% (33/924)] and 13.3% (30/225) in patients with prior ICI use [grade ≥3 in 3.1% (7/225)]."
+        }
+      ]
+    },
+    {
+      "pmid": "30867592",
+      "pmcid": "PMC6438729",
+      "label": "Diamond et al. Cobimetinib in histiocytic neoplasms (Nature 2019)",
+      "design": "phase-2-single-arm",
+      "traps": ["Extended Data Table 2 puts the 18 patients assessed by PET beside the 14 evaluable by RECIST. The complete and partial response counts change columns."],
+      "endpoints": [
+        {
+          "id": "cobi-pet",
+          "primary": true,
+          "description": "Overall response by FDG-PET",
+          "match": {"endpoint": "^Overall response rate.*FDG-PET", "kind": ["reported-percentage"]},
+          "expect": {"groups": [{"group": "^Cobimetinib", "values": {"denominator": 18, "percent": 89, "lower": 73, "upper": 100}}]},
+          "span": {"location": "Results", "quote": "ORR was 89% (90% one-sided confidence interval [CI], 73 to 100)"},
+          "raw": "Overall response rate, % (90% one-sided Confidence Interval) | 89 (73–100) | 57 (37–100) |"
+        },
+        {
+          "id": "cobi-recist",
+          "description": "Overall response by RECIST",
+          "match": {"endpoint": "^Overall response rate.*RECIST", "kind": ["reported-percentage"]},
+          "expect": {"groups": [{"group": "RECIST-evaluable", "values": {"denominator": 14, "percent": 57, "lower": 37, "upper": 100}}]},
+          "span": {"location": "Results", "quote": "ORR was 57% (90% one-sided CI: 37 to 100)"},
+          "raw": "Overall response rate, % (90% one-sided Confidence Interval) | 89 (73–100) | 57 (37–100) |"
+        },
+        {
+          "id": "cobi-complete",
+          "description": "Complete by RECIST, second column",
+          "match": {"endpoint": "^Complete.*RECIST", "kind": ["reported-percentage"]},
+          "expect": {"groups": [{"group": "RECIST-evaluable", "values": {"numerator": 2, "denominator": 14, "percent": 14}}]},
+          "span": {"location": "Extended Data Table 2", "quote": "Complete | 13 (72) | 2 (14)"},
+          "raw": "Complete | 13 (72) | 2 (14)"
+        },
+        {
+          "id": "cobi-partial",
+          "description": "Partial by RECIST, second column",
+          "match": {"endpoint": "^Partial.*RECIST", "kind": ["reported-percentage"]},
+          "expect": {"groups": [{"group": "RECIST-evaluable", "values": {"numerator": 6, "denominator": 14, "percent": 43}}]},
+          "span": {"location": "Extended Data Table 2", "quote": "Partial | 3 (17) | 6 (43)"},
+          "raw": "Partial | 3 (17) | 6 (43)"
+        },
+        {
+          "id": "cobi-stable",
+          "description": "Stable by RECIST, second column",
+          "match": {"endpoint": "^Stable.*RECIST", "kind": ["reported-percentage"]},
+          "expect": {"groups": [{"group": "RECIST-evaluable", "values": {"numerator": 5, "denominator": 14, "percent": 36}}]},
+          "span": {"location": "Extended Data Table 2", "quote": "Stable | 1 (6) | 5 (36)"},
+          "raw": "Stable | 1 (6) | 5 (36)"
+        }
+      ]
+    },
+    {
+      "pmid": "32669708",
+      "pmcid": "PMC7116732",
+      "label": "Middleton et al. National Lung Matrix Trial (Nature 2020)",
+      "design": "phase-2-umbrella",
+      "traps": ["The open cohorts report predictive probabilities of success. The closed cohorts report posterior probabilities of exceeding the target. An observed fraction and a Bayesian rate estimate occupy adjacent columns."],
+      "endpoints": [
+        {
+          "id": "nlmt-e2-dcb",
+          "primary": true,
+          "description": "E2 DCB predictive probability of success",
+          "match": {"endpoint": "durable clinical benefit", "kind": ["model-estimated-proportion"], "context": "\\bE2\\b"},
+          "expect": {"groups": [{"group": "E2", "values": {"estimatedPercent": 50, "credibleLower": 27, "credibleUpper": 73}}], "posteriorProbability": 0.89},
+          "span": {"location": "Results", "quote": "50% (95% credible interval: 27–73%; PPoS = 0.89"},
+          "raw": "estimated DCB rate is 50% (95% credible interval: 27–73%; PPoS = 0.89)"
+        },
+        {
+          "id": "nlmt-e2-or",
+          "primary": true,
+          "description": "E2 OR predictive probability of success",
+          "match": {"endpoint": "confirmed objective response", "kind": ["model-estimated-proportion"], "context": "\\bE2\\b"},
+          "expect": {"groups": [{"group": "E2", "values": {"estimatedPercent": 31, "credibleLower": 12, "credibleUpper": 55}}], "posteriorProbability": 0.17},
+          "span": {"location": "Extended Data Table 3", "quote": "4/14 | 31%", "header": "PPoS.*Observed DCB.*Observed OR"},
+          "raw": "4/14 | 31%(12 - 55) | 0.17"
+        },
+        {
+          "id": "nlmt-a1-dcb",
+          "primary": true,
+          "description": "A1 DCB posterior probability above target",
+          "match": {"endpoint": "durable clinical benefit", "kind": ["model-estimated-proportion"], "context": "\\bA1\\b"},
+          "expect": {"groups": [{"group": "A1", "values": {"estimatedPercent": 26, "credibleLower": 4, "credibleUpper": 64}}], "posteriorProbability": 0.42},
+          "span": {"location": "Extended Data Table 3", "quote": "1/5 | 26%", "header": "PPoS.*Observed DCB.*Observed OR"},
+          "raw": "AZD4547-FGFR mutations/translocations (A1) | 5 | 5 | 5.6(2.4 - 19.0) | (-) | (-) | 1/5 | 26%(4 - 64) | (-) | 0.42"
+        },
+        {
+          "id": "nlmt-d2-or",
+          "primary": true,
+          "description": "D2 OR posterior probability above target",
+          "match": {"endpoint": "confirmed objective response", "kind": ["model-estimated-proportion"], "context": "\\bD2\\b"},
+          "expect": {"groups": [{"group": "D2", "values": {"estimatedPercent": 68, "credibleLower": 35, "credibleUpper": 92}}], "posteriorProbability": 0.99},
+          "span": {"location": "Results", "quote": "68% (95% credible interval: 35–92%; PP = 0.99)"},
+          "raw": "OR rates of 68% (95% credible interval: 35–92%; PP = 0.99)"
+        },
+        {
+          "id": "nlmt-b2d-dcb",
+          "primary": true,
+          "description": "B2D DCB predictive probability of success",
+          "match": {"endpoint": "durable clinical benefit", "kind": ["model-estimated-proportion"], "context": "\\bB2D\\b"},
+          "expect": {"groups": [{"group": "B2D", "values": {"estimatedPercent": 25, "credibleLower": 12, "credibleUpper": 44}}], "posteriorProbability": 0.13},
+          "span": {"location": "Extended Data Table 3", "quote": "6/25 | 25%", "header": "PPoS.*Observed DCB.*Observed OR"},
+          "raw": "Vistusertib-KRAS mutation + dual STK11 loss (B2D) | 28 | 25 | 2.9(2.0 - 4.6) | (-) | 6/25 | 25%(12 - 44) | 0.13"
+        }
+      ]
+    },
+    {
+      "pmid": "31011206",
+      "pmcid": "PMC6553618",
+      "label": "Sicklick et al. I-PREDICT (Nature Medicine 2019)",
+      "design": "prospective-nonrandomised",
+      "traps": ["Table 2 counts 20 and 49 response-evaluable patients for disease control and 28 and 55 treated patients for survival, also stated in Figure 1. The text reverses the comparison label for the adjusted hazard ratio."],
+      "endpoints": [
+        {
+          "id": "ip-matched",
+          "primary": true,
+          "description": "Matched treatment among all consented patients",
+          "match": {"endpoint": "^Consented patients receiving at least one", "kind": ["observed-proportion"]},
+          "expect": {"groups": [{"group": "consented patients", "values": {"numerator": 73, "denominator": 149}}]},
+          "span": {"location": "Table 1", "quote": "73 (49.0%)"},
+          "raw": "Patients with ≥1 matched treatment [N (% of consented patients)] | 73 (49.0%)"
+        },
+        {
+          "id": "ip-dcr",
+          "description": "Disease control by matching score, response evaluable",
+          "match": {"endpoint": "^Disease control rate.*by Matching Score", "kind": ["observed-proportion"]},
+          "expect": {"groups": [{"group": "Matching Score >50%", "values": {"numerator": 10, "denominator": 20}}, {"group": "Matching Score ≤50%", "values": {"numerator": 11, "denominator": 49}}]},
+          "span": {"location": "Table 2", "quote": ">50 ≤50 | 20 49 | 10 (50.0%)"},
+          "raw": "Matching Score (%)2 | >50 ≤50 | 20 49 | 10 (50.0%)11 (22.4%)"
+        },
+        {
+          "id": "ip-pfs",
+          "description": "Median progression-free survival by matching score, treated",
+          "match": {"endpoint": "^Progression-free survival by Matching Score", "kind": ["median-time-to-event"]},
+          "expect": {"groups": [{"group": "Matching Score >50%", "values": {"denominator": 28, "median": 6.53, "lower": 3.16, "upper": 9.9}}, {"group": "Matching Score ≤50%", "values": {"denominator": 55, "median": 3.13, "lower": 2.46, "upper": 3.8}}]},
+          "span": {"location": "Table 2", "quote": "6.53 (3.16–9.90)"},
+          "raw": "2855 | 6.53 (3.16–9.90)3.13 (2.46–3.80)"
+        },
+        {
+          "id": "ip-os",
+          "description": "Overall survival by matching score, high median unreached",
+          "match": {"endpoint": "^Overall survival by Matching Score", "kind": ["median-time-to-event"]},
+          "expect": {"groups": [{"group": "Matching Score >50%", "values": {"denominator": 28}}, {"group": "Matching Score ≤50%", "values": {"denominator": 55, "median": 10.17, "lower": 4.34, "upper": 16}}]},
+          "span": {"location": "Table 2", "quote": "10.17 (4.34–16.00)"},
+          "raw": "2855 | NR (after a median follow-up of 8.5 months, 95% CI 3.9–13.2)10.17 (4.34–16.00)"
+        },
+        {
+          "id": "ip-adjusted-pfs",
+          "description": "Adjusted PFS comparison in Table 2",
+          "match": {"endpoint": "^Progression-free survival.*Matching Score", "kind": ["relative-effect"], "adjustment": "adjusted"},
+          "expect": {"effect": {"group": "Matching Score >50%", "reference": "Matching Score ≤50%", "measure": "hazard-ratio", "estimate": 0.34, "lower": 0.19, "upper": 0.62, "pValue": 0.0004}},
+          "conflict": {"required": true, "why": "The Results label the direction low versus high.", "quote": "HR for low versus high Matching Score: 0.34"},
+          "span": {"location": "Table 2", "quote": "(0.19–0.62) | 0.0004"},
+          "raw": "0.34(0.19–0.62) | 0.0004"
+        }
+      ]
+    },
+    {
+      "pmid": "31246959",
+      "pmcid": "PMC6597051",
+      "label": "Kasamatsu et al. High-risk HPV and cervical neoplasia in Paraguay (PLOS ONE 2019)",
+      "design": "observational-cross-sectional",
+      "traps": ["The abstract prints a lower bound of 0.073 where Table 4 and Results print 0.73. Table 3 and Results disagree about the adjusted estimate. Histopathology has a separate denominator."],
+      "endpoints": [
+        {
+          "id": "py-hpv",
+          "primary": true,
+          "description": "High-risk HPV among all screened women",
+          "match": {"endpoint": "^High-risk HPV prevalence$", "kind": ["observed-proportion"]},
+          "expect": {"groups": [{"group": "All screened women", "values": {"numerator": 786, "denominator": 5677, "lower": 13, "upper": 14.8}}]},
+          "span": {"location": "Table 1", "quote": "786 | 13.8 | (13.0–14.8)"},
+          "raw": "Total | 5677 | -100 | 4891 | 786 | 13.8 | (13.0–14.8)"
+        },
+        {
+          "id": "py-cin",
+          "primary": true,
+          "description": "CIN2+ among positive women with histopathology",
+          "match": {"endpoint": "^High-grade.*prevalence among", "kind": ["observed-proportion"]},
+          "expect": {"groups": [{"group": "with histopathology", "values": {"numerator": 74, "denominator": 694, "lower": 8.58, "upper": 13.2}}]},
+          "span": {"location": "Table 2", "quote": "74 | 10.7 | (8.58–13.2)"},
+          "raw": "Total | 694 | 100 | 620 | 74 | 10.7 | (8.58–13.2)"
+        },
+        {
+          "id": "py-partners",
+          "description": "Six or more lifetime partners versus one, multivariable column",
+          "match": {"endpoint": "multivariable.*>=6 lifetime sexual partners", "kind": ["relative-effect"], "adjustment": "adjusted"},
+          "expect": {"effect": {"group": ">=6 lifetime", "reference": "^1 lifetime", "measure": "odds-ratio", "estimate": 1.83, "lower": 1.39, "upper": 2.41}},
+          "conflict": {"required": true, "why": "Results give a different odds ratio and interval.", "quote": "OR = 1.81, 95%CI 1.37–2.38"},
+          "span": {"location": "Table 3", "quote": "1.83 | (1.39–2.41)"},
+          "raw": "≥6 | 1.81 | (1.38–2.37) | 1.83 | (1.39–2.41)"
+        },
+        {
+          "id": "py-bound",
+          "description": "One previous female partner versus none, lower bound in Table 4",
+          "match": {"endpoint": "Current male partner had 1 previous", "kind": ["relative-effect"], "subgroup": "1 lifetime sexual partner"},
+          "expect": {"effect": {"group": "had 1 previous", "reference": "had 0 previous", "measure": "odds-ratio", "estimate": 3.06, "lower": 0.73, "upper": 20.9}},
+          "conflict": {"required": true, "why": "The abstract moves the decimal point in the lower bound.", "quote": "3.06 (95%CI 0.073–20.9)"},
+          "span": {"location": "Table 4", "quote": "3.06 | (0.73–20.9)"},
+          "raw": "1 | 3.06 | (0.73–20.9) | 0.002"
         }
       ]
     }

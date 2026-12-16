@@ -5,6 +5,21 @@ import * as ops from "./opsFields";
 
 // Small presence records let us check a complete edition without reading its payloads.
 export default defineSchema({
+  ledgerEvents: defineTable({
+    digest: v.string(), seq: v.number(), json: v.string(), event: v.string(),
+    pool: v.optional(v.string()), wave: v.optional(v.string()), at: v.optional(v.string()),
+  }).index("by_digest", ["digest"]).index("by_seq", ["seq"]).index("by_pool", ["pool", "seq"])
+    .index("by_event", ["event", "seq"]).index("by_wave", ["wave", "seq"]),
+  // Only open holds. A reservation retains the line until the file-first append arrives.
+  ledgerAssignments: defineTable({
+    pmid: v.string(), pool: v.string(), pending: v.optional(v.string()),
+  }).index("by_pmid", ["pmid", "pool"]).index("by_pool", ["pool"]),
+  spanChecks: defineTable({
+    runKey: v.string(), ordinal: v.number(), pmid: v.string(), rid: v.string(), rev: v.string(),
+    quoteSha256: v.string(), artifactSha256: v.optional(v.string()), location: v.optional(v.string()),
+    status: v.string(), at: v.string(), verifier: v.string(),
+  }).index("by_run", ["runKey", "ordinal"]).index("by_rid_rev", ["rid", "rev"])
+    .index("by_artifact", ["artifactSha256"]),
   objects: defineTable({
     digest: v.string(), kind: v.string(), storage: v.optional(v.id("_storage")),
   }).index("digest", ["digest"]),

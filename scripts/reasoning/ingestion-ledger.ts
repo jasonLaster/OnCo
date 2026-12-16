@@ -2,11 +2,12 @@
  * The ingestion ledger: who was given which papers, what each pool cost, and what it yielded.
  *
  *   npx tsx scripts/reasoning/ingestion-ledger.ts plan --wave 2026-12-w30 --pools 188,189 --per 4 \
- *       (--candidates top-backfill.json | --pmids 1,2,3) [--base <sha>] [--write]
+ *       (--candidates top-backfill.json | --pmids 1,2,3) [--base <sha>] [--claim convex] [--lease-until <ISO time>] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts record --pool 188 --branch t3/pool-188 [--commit <sha>] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts merge --pool 188 --commit <sha> [--dropped 123,456] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts replay [--write]
- *   npx tsx scripts/reasoning/ingestion-ledger.ts report [--wave <id>] [--json]
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts report [--wave <id>] [--json] [--source file|convex]
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts import --write [--spans] | export | drain | parity | expired | pending --pool <id>
  *   npx tsx scripts/reasoning/ingestion-ledger.ts diagnose (--branch <b> | --worktree <dir> | --transcript f.jsonl) [--top 12]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts improve --hypothesis "..." --change <sha> [--metric inputTokensPerResult] [--write]
  *
@@ -30,13 +31,14 @@
  */
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { closeSync, openSync, readSync, appendFileSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { closeSync, openSync, readSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import holdout from "../../docs/ingestion/cohort-holdout.json";
 import { parseArgs } from "node:util";
 import { splitAntigravityModel, trajectory, type Trajectory } from "./worker-trajectory";
+import { appendEvent, drain, exportLedger, importLedger, mirror, reserve, spanDirectory } from "./ledger-mirror";
 import { resultLocator } from "./result-locator";
 import { diagnose, formatDiagnosis, parseTranscript } from "./agent-diagnose";
 
@@ -44,7 +46,7 @@ export const LEDGER = resolve("docs/ingestion/ledger.jsonl");
 const BRIEF = resolve("docs/ingestion/POOL-BRIEF.md");
 
 type Source = { pmcid: string; sha256: string; provider: string; tables: number; supplements: number; rows?: number; unparsedTables?: number };
-export type Assign = { requested?: { model: string; effort: string }; briefHash?: string; sources?: Record<string, Source>; event: "assign"; at: string; wave: string; pool: string; pmids: string[]; base?: string };
+export type Assign = { leaseUntil?: string; requested?: { model: string; effort: string }; briefHash?: string; sources?: Record<string, Source>; event: "assign"; at: string; wave: string; pool: string; pmids: string[]; base?: string };
 /** input counts every prompt token, cached or not, so Codex and Claude compare on one scale. */
 export type Usage = { input: number; cached: number; output: number; peakContext: number; toolCalls: number;
   commands: number; failedCommands: number; minutes: number; sessions: number;
@@ -71,9 +73,12 @@ export type LedgerEvent = BriefReplay | Disposition | Replay | Assign | Run | Me
 
 export function readLedger(path = LEDGER): LedgerEvent[] {
   if (!existsSync(path)) return [];
-  return readFileSync(path, "utf8").split("\n").filter(Boolean).map(line => JSON.parse(line));
+  return parseLedger(readFileSync(path, "utf8"));
 }
-const append = (e: LedgerEvent) => appendFileSync(LEDGER, JSON.stringify(e) + "\n");
+function parseLedger(text: string): LedgerEvent[] {
+  return text.split("\n").filter(Boolean).map(line => JSON.parse(line));
+}
+const append = (e: LedgerEvent, checks?: SpanCheck[]) => appendEvent(LEDGER, e, checks);
 const git = (...args: string[]) =>
   execFileSync("git", args, { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }).trim();
 
@@ -103,6 +108,17 @@ export function openAssignments(events: LedgerEvent[]): Map<string, string> {
   for (const e of events) if (e.event === "disposition") for (const id of e.pmids)
     if (!done.has(id)) open.set(id, e.pool);
   return open;
+}
+
+/** Expiry is a review signal only. A disposition or merge releases a reservation. */
+export function expiredAssignments(events: LedgerEvent[], now = Date.now()) {
+  const merged = new Set(events.flatMap(e => e.event === "merge" ? [e.pool] : []));
+  const disposed = new Set(events.flatMap(e => e.event === "disposition" ? e.pmids.map(p => e.pool + ":" + p) : []));
+  return events.flatMap(e => {
+    if (e.event !== "assign" || !e.leaseUntil || Date.parse(e.leaseUntil) > now || merged.has(e.pool)) return [];
+    const pmids = e.pmids.filter(p => !disposed.has(e.pool + ":" + p));
+    return pmids.length ? [{ pool: e.pool, wave: e.wave, leaseUntil: e.leaseUntil, pmids }] : [];
+  });
 }
 
 export type Skip = { pmid: string; reason: string };
@@ -415,7 +431,7 @@ export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "
 }
 
 type ResultRow = { id?: string; source?: { section?: string; location?: string; text?: string } };
-type SpanCheck = { pmid: string; pmcid: string; result: string; status: string; sha256?: string; location?: string; quoteHash?: string };
+export type SpanCheck = { pmid: string; pmcid: string; result: string; status: string; sha256?: string; location?: string; quoteHash?: string };
 type ChangedSpan = { pmid: string; id: string; location?: string; quoteHash: string };
 
 export function spanReceipt(checks: SpanCheck[], options?: {strict?: boolean; supplements?: boolean}) {
@@ -473,7 +489,8 @@ export function transcriptsFor(worktree: string) {
   return [...rolloutsFor(worktree), ...claudeTranscriptsFor(worktree), ...antigravityTranscriptsFor(worktree)];
 }
 
-export function record(opts: { pool: string; branch: string; commit?: string; base?: string; worktree?: string; kind?: string; verification?: string }): Run {
+export function record(opts: { pool: string; branch: string; commit?: string; base?: string; worktree?: string; kind?: string; verification?: string },
+  events = readLedger(), onChecks?: (checks: SpanCheck[]) => void): Run {
   const commit = git("rev-parse", opts.commit ?? opts.branch);
   const base = opts.base ? git("rev-parse", opts.base) : git("rev-parse", `${commit}^`);
   const changes: ChangedSpan[] = [];
@@ -494,7 +511,7 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
   const usage = sumUsage(sessions.map((lines, i) => i < codex.length ? summarizeRollout(lines)
     : i < codex.length + claude.length ? summarizeClaudeTranscript(lines) : summarizeAntigravityTranscript(lines)));
   const sinks = sessions.length ? sinkShares(sessions.flat()) : undefined;
-  const assignment = readLedger().find((e): e is Assign => e.event === "assign" && e.pool === opts.pool);
+  const assignment = events.find((e): e is Assign => e.event === "assign" && e.pool === opts.pool);
   const path = opts.verification ?? modal.spans;
   let verification: Run["verification"];
   if (path && assignment?.sources) {
@@ -502,7 +519,10 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
     if (!Array.isArray(checks)) throw new Error("Expected --verification to contain the verifier JSON checks");
     if (checks.some(c => !c.quoteHash)) {
       console.error("Verifier log predates quote fingerprints. Run the current verifier on the integrated batches and pass --verification.");
-    } else verification = { ...verificationYield(changes, assignment, checks), receipt: spanReceipt(checks, { strict, supplements }) };
+    } else {
+      verification = { ...verificationYield(changes, assignment, checks), receipt: spanReceipt(checks, { strict, supplements }) };
+      onChecks?.(checks);
+    }
   }
   return { event: "run", at: new Date().toISOString(), pool: opts.pool, branch: opts.branch, commit, base,
     pmids: [...pmids].sort(), resultsAdded: added, resultsChanged: changed, filesChanged: files.length,
@@ -642,6 +662,15 @@ export function report(events: LedgerEvent[], wave?: string) {
 
 // ---------- cli ----------
 
+export function parity(file: string, remote: string, wave?: string) {
+  const events = parseLedger(file);
+  if (JSON.stringify(report(events, wave)) !== JSON.stringify(report(parseLedger(remote), wave))) {
+    throw Error("Ledger report JSON differs");
+  }
+  if (file !== remote) throw Error("Ledger event bytes differ despite equal reports");
+  return { events: events.length, report: "identical", bytes: Buffer.byteLength(file) };
+}
+
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   const { values: v } = parseArgs({ args: rest, options: {
@@ -651,12 +680,40 @@ async function main() {
     kind: { type: "string" }, verification: { type: "string" }, transcript: { type: "string", multiple: true }, top: { type: "string" },
     hypothesis: { type: "string" }, change: { type: "string" }, metric: { type: "string" },
     branch: { type: "string" }, commit: { type: "string" }, worktree: { type: "string" }, dropped: { type: "string" }, "no-cancer-results": { type: "string" },
-    json: { type: "boolean" },
+    "lease-until": { type: "string" }, json: { type: "boolean" }, source: { type: "string" }, claim: { type: "string" }, spans: { type: "boolean" },
   } });
-  const events = readLedger();
+  if (cmd === "import") {
+    if (!v.write) throw Error("Import requires --write");
+    console.log(JSON.stringify(await importLedger(mirror(), readFileSync(LEDGER, "utf8"), v.spans ? spanDirectory : undefined)));
+    return;
+  }
+  if (cmd === "drain") { console.log(JSON.stringify({ drained: await drain(mirror(), process.env.ONCO_LEDGER_SOURCE === "convex" ? undefined : LEDGER) })); return; }
+  if (cmd === "export") { process.stdout.write(await exportLedger(mirror())); return; }
+  if (cmd === "parity") {
+    console.log(JSON.stringify(parity(readFileSync(LEDGER, "utf8"), await exportLedger(mirror()), v.wave)));
+    return;
+  }
+  if (cmd === "pending") {
+    if (!v.pool) throw Error("pending needs --pool");
+    const line = await mirror().post<string | null>("ledgerPending", { pool: v.pool });
+    if (line) console.log(line);
+    return;
+  }
+  if (v.source && cmd !== "report") throw Error("--source applies to report only");
+  if (v.claim !== undefined && (cmd !== "plan" || v.claim !== "convex")) throw Error("Expected plan --claim convex");
+  const source = v.source ?? process.env.ONCO_LEDGER_SOURCE ?? "file";
+  if (!["file", "convex"].includes(source)) throw Error("Expected file or convex ledger source");
+  const transactional = source === "convex" || v.claim === "convex";
+  const events = source === "convex" ? parseLedger(await exportLedger(mirror())) : readLedger();
   const list = (s?: string) => (s ?? "").split(/[,\s]+/).filter(Boolean);
 
+  if (cmd === "expired") { console.log(JSON.stringify(expiredAssignments(events))); return; }
   if (cmd === "plan") {
+    const lease = v["lease-until"];
+    if (lease !== undefined && (!/(Z|[+-]\d\d:\d\d)$/.test(lease) || !(Date.parse(lease) > Date.now()))) {
+      throw Error("Expected --lease-until to be a future time with a time zone");
+    }
+    const leaseUntil = lease ? new Date(lease).toISOString() : undefined;
     const requested = v.model && v.effort ? { model: v.model, effort: v.effort } : undefined;
     if ((v.model !== undefined || v.effort !== undefined) &&
       (!requested || !/^[a-z0-9][a-z0-9._-]{0,79}$/i.test(requested.model) || !/^(none|minimal|low|medium|high|very_high|xhigh|max|adaptive)$/.test(requested.effort)))
@@ -678,13 +735,21 @@ async function main() {
     const base = v.base ? git("rev-parse", v.base) : git("rev-parse", "HEAD");
     const template = readFileSync(BRIEF, "utf8");
     for (const s of skipped) console.error(`skip ${s.pmid}: ${s.reason}`);
+    const assignments: Assign[] = pools.filter(pool => plan[pool].length).map(pool => ({
+      event: "assign", at: new Date().toISOString(), wave: v.wave!, pool, pmids: plan[pool], base, requested, leaseUntil,
+      briefHash: createHash("sha256").update(template).digest("hex"),
+      sources: Object.fromEntries(plan[pool].map(p => [p, sources.get(p)!])),
+    }));
+    if (v.write && assignments.length) {
+      // Reserve the whole wave before emitting any brief. The ledger append itself is always file-first.
+      if (transactional) await reserve(mirror(), assignments.map(a => JSON.stringify(a)));
+      for (const assignment of assignments) append(assignment);
+    }
     for (const pool of pools) {
       const pmids = plan[pool];
       if (pmids.length < per) console.error(`pool ${pool} has ${pmids.length} of ${per} papers: too few candidates`);
       console.log(`\n===== POOL ${pool} =====\n` + brief(template, { POOL: pool, WAVE: v.wave, BASE: base.slice(0, 9),
         PMIDS: pmids.map(p => `${p} (${sources.get(p)!.pmcid})`).join(", ") }));
-      if (v.write && pmids.length) append({ event: "assign", at: new Date().toISOString(), wave: v.wave, pool, pmids, base, requested,
-        briefHash: createHash("sha256").update(template).digest("hex"), sources: Object.fromEntries(pmids.map(p => [p, sources.get(p)!])) });
     }
     return;
   }
@@ -701,9 +766,11 @@ async function main() {
   }
   if (cmd === "record") {
     if (!v.pool || !v.branch) throw new Error("record needs --pool and --branch");
-    const run = record({ pool: v.pool, branch: v.branch, commit: v.commit, base: v.base, worktree: v.worktree, kind: v.kind, verification: v.verification });
+    let checks: SpanCheck[] | undefined;
+    const run = record({ pool: v.pool, branch: v.branch, commit: v.commit, base: v.base, worktree: v.worktree, kind: v.kind, verification: v.verification },
+      events, rows => { checks = rows; });
     console.log(JSON.stringify(run, null, v.json ? 0 : 1));
-    if (v.write) append(run);
+    if (v.write) append(run, checks);
     return;
   }
   if (cmd === "merge") {
@@ -795,7 +862,7 @@ async function main() {
     if (v.write) append(e);
     return;
   }
-  throw new Error("usage: ingestion-ledger.ts plan|record|disposition|merge|replay|report|diagnose|improve (see the header)");
+  throw new Error("usage: ingestion-ledger.ts plan|record|disposition|merge|replay|report|diagnose|improve|import|export|parity|drain|pending|expired (see the header)");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

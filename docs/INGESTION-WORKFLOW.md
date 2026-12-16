@@ -322,6 +322,63 @@ splits medians by provider, because Codex, Claude Code and Antigravity count and
 and Antigravity, `input` counts cache reads (and cache writes where reported) as well as fresh input, so all providers share
 one definition of input tokens.
 
+### Mirroring the ledger and switching coordinators
+
+Git and `docs/ingestion/ledger.jsonl` remain authoritative by default (`ONCO_LEDGER_SOURCE=file`).
+Use the mirror's existing loopback-only `packages/convex-mirror/.convex/onco-local.json` or set both
+`ONCO_MIRROR_SITE` and `ONCO_MIRROR_TOKEN` in the environment. Only the explicit environment pair can
+select an approved HTTPS Convex site. Never put credentials in a brief, a command argument or the ledger.
+
+From the repository root, seed a fresh deployment before planning. The import verifies the complete export,
+preserves original JSONL bytes and refuses a divergent sequence. Repeating it is safe.
+
+```sh
+L=scripts/reasoning/ingestion-ledger.ts
+npx tsx "$L" import --write --spans
+npx tsx "$L" drain
+npx tsx "$L" report --source convex --json
+npx tsx "$L" parity
+```
+
+Every append writes the file first. With the mirror configured, a detached process sends queued events in
+file order. The worktree's ignored `.convex/ledger-*/` queues are separate per site. The next append or
+`drain` retries interrupted jobs. Drain each writing worktree before comparing. During file authority a
+missing predecessor triggers a checked file import. If a job cannot be queued, repair the configuration,
+repeat the import from the integrated ledger and run parity. Never reorder or overwrite divergent histories.
+Each row uses SHA-256 of canonical JSON for identity and retains its original line and sequence for export.
+
+`record` sends the linked verifier checks with the queued event. For historical runs, `import --write --spans`
+looks only for receipts named by the ledger digest under `~/.onco-modal/span-traces`. It verifies the checks
+digest and count and reports missing receipts separately. Only result identifiers, locations, statuses, hashes
+and run metadata enter `spanChecks`. Keep transcripts, raw verifier reports, account details and local paths private.
+
+To try transactional planning during the comparison wave, add `--claim convex` to **every** coordinator's
+`plan --write`. All must use the same deployment. File-only planners cannot see another worktree's reservations.
+Dry runs reserve nothing. The planner synchronously reserves the whole wave before appending or printing briefs.
+A conflict reserves nothing and requires replanning. A merge releases its pool's holds. A disposition releases
+only the named papers, while the usual queue filter continues to exclude unresolved and deliberately excluded
+papers. An optional `--lease-until` ISO timestamp with a time zone lets `expired` list overdue work for review.
+Time alone never releases a reservation.
+
+After a lost claim response or interrupted file write, check `pending --pool <id>` and the file before retrying.
+If the exact reservation is already in the file, drain or re-import. Otherwise reconcile with the coordinator,
+restore the missing line once in plan order and re-import before issuing briefs. Use an explicit disposition for
+abandoned work. Pending reservations remain protected until reconciled.
+
+After one full wave with no new duplicate assignments, run `parity` on the integrated file. It fails on different
+report JSON or event bytes, including events a report omits. Only on the owner's go-ahead, set
+`ONCO_LEDGER_SOURCE=convex` on every coordinator. This switches the ledger CLI's reads and makes transactional
+planning automatic. Explicit reads fail if Convex is unavailable. Allow the detached drain to finish before
+dependent operations. Use `report --source file` to compare. For an edition or rollback, pause writers, drain
+all queues, check pending plans and run `npx tsx "$L" export > /tmp/ledger-export.jsonl`. Compare the export
+with the file, reconcile any differences and restore the verified export before switching back to `file`.
+
+The race test writes synthetic events. Run it **only on a disposable deployment**. From
+`packages/convex-mirror` run `CONVEX_AGENT_MODE=anonymous npx convex dev --local-cloud-port 3410 --local-site-port 3411 --codegen disable --typecheck disable`.
+Configure its own local mirror token, then from the root run
+`ONCO_LEDGER_RACE=1 python3 -m unittest discover -s packages/convex-mirror -p test_ledger.py`.
+Use a separate clean deployment for parity.
+
 ### Counting verified results
 
 Run the verifier in a separate Modal job named `spans` with `--cloud-first --strict --json --pmid <ids>`.

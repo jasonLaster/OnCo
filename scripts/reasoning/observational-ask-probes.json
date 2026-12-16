@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "builtOn": "2026-12-15",
+  "base": "33e80e436",
+  "about": "Fifteen Ask probes for scripts/reasoning/eval-observational-ask.ts, each backed by an observational, registry, screening, workforce, access or pooled-safety paper ingested in waves 53 to 56. Questions are written the way a patient, carer or public-health reader would ask them, not in the record's own words. Every figure and caveat value was found verbatim in the paper's PMC JATS on 15 December 2026; `raw` is that passage. A probe passes only if Ask retrieves the paper in its top six and its composed answer states every figure (and the caveat, where one is set). Do not reword a question or drop a figure to make a probe pass.",
+  "floors": {
+    "note": "Ratchet. Raise when Ask improves; never lower to make a run pass (AGENTS.md).",
+    "passed": 3
+  },
+  "probes": [
+    {
+      "id": "obs-mali-liver-trend", "pmid": "36185725", "pmcid": "PMC9521454", "topic": "registry incidence trend",
+      "question": "Is liver cancer becoming less common in Bamako, Mali?",
+      "figures": ["19.41", "8.15"],
+      "caveat": { "pattern": "634|1,?633", "why": "Results prose counts 634 primary liver cancers; Table 1 and Table 2 rows sum to 1633." },
+      "raw": "Liver | 426 | 19.41 | 21.93 | 378 | 13.12 | 17.69 | 405 | 8.15 | 8.95 | 0.67 (0.59-0.76) | 0.42 (0.34-0.50)"
+    },
+    {
+      "id": "obs-myanmar-registry-asr", "pmid": "35092400", "pmcid": "PMC9258644", "topic": "registry incidence",
+      "question": "What is the cancer incidence rate in Nay Pyi Taw, Myanmar?",
+      "figures": ["125.9", "107.3"],
+      "raw": "age-standardized incidence rate for all cancer sites excluding non-melanoma skin cancers in males was 125.9 and 107.3 for females."
+    },
+    {
+      "id": "obs-ghana-radiotherapy-distance", "pmid": "35951324", "pmcid": "PMC9372791", "topic": "access",
+      "question": "How far do people in Ghana have to travel to reach radiotherapy?",
+      "figures": ["110.6", "47%"],
+      "raw": "median Euclidean distance from the district centroids to the nearest radiotherapy facility was 110.6 km, and only 47% of the population lived within a 100-km radial distance."
+    },
+    {
+      "id": "obs-ghana-breast-household-cost", "pmid": "36962351", "pmcid": "PMC10022245", "topic": "financial toxicity",
+      "question": "How much does breast cancer treatment cost a household in Ghana?",
+      "figures": ["990.40"],
+      "raw": "The average household expenditure was USD 990.40 (medical cost: USD 789.78; non-medical cost: USD 150.73; and in"
+    },
+    {
+      "id": "obs-senegal-hpv-introduction", "pmid": "34593269", "pmcid": "PMC10662429", "topic": "screening and prevention",
+      "question": "When did Senegal start HPV vaccination and which girls were vaccinated?",
+      "figures": ["2018", "9-year-old"],
+      "raw": "the human papillomavirus (HPV) vaccine was introduced nationwide in Senegal for 9-year-old girls in 2018, using a routine service delivery strategy at health facilities,"
+    },
+    {
+      "id": "obs-zimbabwe-hiv-cancer-linkage", "pmid": "34873875", "pmcid": "PMC9575496", "topic": "record linkage",
+      "question": "How often do people living with HIV on antiretroviral therapy in Zimbabwe develop cancer?",
+      "figures": ["341"],
+      "raw": "There were 66 incident cancer cases for an overall incidence rate of 341/100 000 PY (95% confidence interval [CI]: 268–434)."
+    },
+    {
+      "id": "obs-iran-crc-fit-coverage", "pmid": "36447540", "pmcid": "PMC9700411", "topic": "screening programme",
+      "question": "How many people did Iran's national colorectal cancer screening programme reach in 2018 and 2019?",
+      "figures": ["14.23", "12.89"],
+      "caveat": { "pattern": "revers|transpos|swap|column", "why": "Table 2 prints the 2018 and 2019 columns the other way round from the Results prose." },
+      "raw": "The number of people evaluated by Behvarz and community health workers for the CRC program in 2018 and 2019 were 1,365,248 (14.23%) and 1,304,377 (12.89%), respectively."
+    },
+    {
+      "id": "obs-philippines-oncology-workforce", "pmid": "36332171", "pmcid": "PMC9668555", "topic": "workforce",
+      "question": "How many medical oncologists and radiation oncologists are there in the Philippines?",
+      "figures": ["348", "99"],
+      "raw": "For a population of almost 110 million, the Philippines has a total of 348 medical oncologists, 164 surgical oncologists, 99 radiation oncologists, 142 gynecologic oncologists, and 35 hospice"
+    },
+    {
+      "id": "obs-china-ndpn-affordability", "pmid": "36527382", "pmcid": "PMC9758701", "topic": "drug access",
+      "question": "Did China's national drug price negotiation make cancer drugs more affordable?",
+      "figures": ["17.35", "1.99"],
+      "raw": "Out-of-pocket costs decreased by 17.35 times the catastrophic health expenditures to 1.99 times, but the affordability ratio for 14 negotiated medicines was still greater than 1."
+    },
+    {
+      "id": "obs-tdxd-ild-rate", "pmid": "35963179", "pmcid": "PMC9434416", "topic": "pooled drug safety",
+      "question": "How common is interstitial lung disease with trastuzumab deruxtecan?",
+      "figures": ["15.4", "2.2"],
+      "raw": "The overall incidence of adjudicated drug-related ILD/pneumonitis was 15.4% (grade 5, 2.2%)."
+    },
+    {
+      "id": "obs-nepal-urban-rural", "pmid": "34158833", "pmcid": "PMC8183641", "topic": "registry incidence",
+      "question": "Is cancer more common in Kathmandu than in rural Nepal?",
+      "figures": ["1.6", "1.9"],
+      "raw": "The age-adjusted incidence rate (AAR) in Kathmandu was higher than that in Rukum (1.6 times among males and 1.9 times among females)."
+    },
+    {
+      "id": "obs-kampala-projections", "pmid": "35296484", "pmcid": "PMC8928275", "topic": "registry projection",
+      "question": "How much will cervical and breast cancer cases rise in Kampala, Uganda by 2030?",
+      "figures": ["35.3", "57.7"],
+      "raw": "In contrast, cervical, breast and prostate cancer incidence were projected to increase by 35.3%, 57.7% and 33.4%, respectively."
+    },
+    {
+      "id": "obs-misurata-incidence", "pmid": "34129289", "pmcid": "PMC8789607", "topic": "registry incidence",
+      "question": "What is the cancer incidence in Misurata, Libya?",
+      "figures": ["71.7"],
+      "caveat": { "pattern": "71\\.1", "why": "The abstract's conclusion gives 71.1 where the results give 71.7." },
+      "raw": "yielding a cancer incidence of 71.7 per 100 000 population."
+    },
+    {
+      "id": "obs-gaza-permit-survival", "pmid": "34077436", "pmcid": "PMC8172025", "topic": "access and survival",
+      "question": "Do cancer patients from Gaza who are refused an exit permit die sooner?",
+      "figures": ["1.45"],
+      "raw": "Adjusted | 375/1923 | 1 (ref) | 141/ 493 | 1.45 (1.19–1.78) | <0.001"
+    },
+    {
+      "id": "obs-northwest-syria-diagnoses", "pmid": "36570430", "pmcid": "PMC9771609", "topic": "conflict-zone pathology",
+      "question": "Which cancers are diagnosed most in northwest Syria during the war?",
+      "figures": ["397", "20.2"],
+      "raw": "The overall proportion of cancer diagnoses were breast cancer (20.2%), skin cancer (12.1%), cancer affecting lymph nodes (8.8%), and"
+    }
+  ]
+}

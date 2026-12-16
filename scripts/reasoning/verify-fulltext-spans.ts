@@ -15,7 +15,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { squash } from "./jats-text";
+import { detachTableNote, prepareTableCells, squash } from "./jats-text";
 import { resultLocator, resultQuotes, type HeaderQuote } from "./result-locator";
 import { setTimeout as delay } from "node:timers/promises";
 import { JSDOM } from "jsdom";
@@ -49,27 +49,34 @@ function manifest(article: Element) {
   return [...files.values()];
 }
 
-export function readTable(wrap: Element) {
+export function readTable(wrap: Element, legacy = prepareTableCells(wrap)) {
   // The digest prints these strings verbatim. Fold thin spaces and punctuation only for comparison.
   const quote = (el: Element | null) => squash(el?.textContent ?? "");
   const label = quote(wrap.querySelector(":scope > label"));
   const caption = quote(wrap.querySelector(":scope > caption"));
   const number = /\bTable\s*(\d+[a-z]?)\b/i.exec(label)?.[1]?.toLowerCase();
   const notes = [...wrap.querySelectorAll("fn")].map(quote);
-  for (const fn of wrap.querySelectorAll("fn")) fn.remove();
+  for (const fn of wrap.querySelectorAll("fn")) detachTableNote(fn);
   for (const foot of wrap.querySelectorAll("table-wrap-foot")) {
     if (quote(foot)) notes.push(quote(foot));
     foot.remove();
   }
   // JATS allows tr directly in table as well as within thead/tbody/tfoot.
-  const headers: string[][] = [];
+  const headers: string[][] = [], legacyRows: string[][] = [], legacyHeaders: string[][] = [];
   const rows = [...wrap.querySelectorAll("tr")].map(row => {
     const cells = [...row.querySelectorAll(":scope > th, :scope > td")];
     const values = cells.map(cell => joinBounds(quote(cell)));
-    if (row.closest("thead") || cells.every(cell => cell.matches("th"))) headers.push(values);
+    const header = row.closest("thead") || cells.every(cell => cell.matches("th"));
+    if (header) headers.push(values);
+    // Match either rendering of this physical row, never arbitrary joins of adjacent digits.
+    if (cells.some(cell => legacy.has(cell))) {
+      const old = cells.map((cell, i) => legacy.has(cell) ? joinBounds(squash(legacy.get(cell)!)) : values[i]);
+      legacyRows.push(old);
+      if (header) legacyHeaders.push(old);
+    }
     return values;
   });
-  return { label, caption, number, notes, rows, headers, text: normalize(rows.flat().map(tableText).join(" ")) };
+  return { label, caption, number, notes, rows, headers, legacyRows, legacyHeaders, text: normalize(rows.flat().map(tableText).join(" ")) };
 }
 
 type InspectTable = (wrap: Element, footnotes: Element[]) => void;
@@ -100,6 +107,7 @@ function parseArticle(xml: string, expected?: DocumentId, inspectTable?: Inspect
       el.after(" ");
     }
     if (!content(article.querySelector("body"))) throw new Error("empty article body");
+    const legacy = prepareTableCells(article);
     const text = content(article);
     for (const el of article.querySelectorAll("supplementary-material")) el.replaceWith("\0");
     // A panel can have its own label even when it lacks a text caption.
@@ -116,7 +124,7 @@ function parseArticle(xml: string, expected?: DocumentId, inspectTable?: Inspect
       // Retain the detached nodes for the grid only. The verifier still matches the
       // original whole notes, even when a footer contains several marked paragraphs.
       const footnotes = inspectTable ? [...wrap.querySelectorAll("fn, table-wrap-foot")] : [];
-      const table = readTable(wrap);
+      const table = readTable(wrap, legacy);
       // Allow the grid to inspect geometry after the same exclusions, spacing and footnote removal.
       inspectTable?.(wrap, footnotes);
       return table;
@@ -195,7 +203,8 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
   if (header) {
     // Neither a matching body row nor an unnumbered table can establish column headings.
     const cells = text.split("|").map(tableText);
-    return number && tables.some(t => t.number === number && containsCells(t.headers, cells)) ? "matched-table" : "mismatch";
+    return number && tables.some(t => t.number === number &&
+      (containsCells(t.headers, cells) || containsCells(t.legacyHeaders, cells))) ? "matched-table" : "mismatch";
   }
   const appendix = /\b(?:appendix|appendices|supplements?|supplementa(?:ry|l)|additional files?|extended data|online[- ](?:only|resources?|data)|web[- ]?(?:appendix|tables?|figures?)|e(?:tables?|figures?|figs?|appendix)(?:\d+[a-z]?)?|(?:tables?|figures?|figs?\.?)\s+(?:S|[SE]\d+[a-z]?))\b/i;
   const figure = /\b(?:figures?|figs?)\b/i;
@@ -228,7 +237,7 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
   if (footnote) return extended ? "in-supplementary-appendix" : "mismatch";
   if (text.includes("|")) {
     const cells = text.split("|").map(tableText);
-    if (tables.some(t => containsCells(t.rows, cells))) return "matched-table";
+    if (tables.some(t => containsCells(t.rows, cells) || containsCells(t.legacyRows, cells))) return "matched-table";
   } else {
     const span = tableText(text);
     if (tables.some(t => matchesFullTextSpan(span, t.text))) return "matched-table";

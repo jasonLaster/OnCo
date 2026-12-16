@@ -59,6 +59,24 @@ const spans = (rows: [string, string][]) => rows.map(([location, text], i) => ({
 const NOT_OA = `<?xml version="1.0"?><ns4:errorBean xmlns:ns4="http://webservice.cdb.ebi.ac.uk/"><errCode>0</errCode>` +
   "<errMsg>Article with id PMC456 is not open access one</errMsg></ns4:errorBean>";
 
+it("replays old whole rows only at real marker boundaries and verifies new quotations", async () => {
+  const xml = article.replace("</body>", `<table-wrap><label>Table 3</label><table>
+    <thead><tr><th>RR<sup>a</sup></th><th>Arm</th></tr></thead>
+    <tr><td>1.02<sup><xref ref-type="table-fn">1</xref></sup></td><td>0.79<sup>2</sup></td></tr>
+    <tr><td>10<sup>-6</sup></td><td>m<sup>2</sup></td></tr>
+    <tr><td>Other</td><td>1.02 3</td></tr></table></table-wrap></body>`);
+  const rows = spans([
+    ["Table 3", "1.02 1 | 0.79 2"], ["Table 3", "1.021 | 0.792"],
+    ["Table 3", "10^-6 | m^2"], ["Table 3", "10-6 | m2"],
+    ["Table 3", "1.021 | 0.793"], ["Table 3", "Other | 1.023"],
+    ["Table 3", "1.021"], ["Table 2", "1.021 | 0.792"],
+  ]);
+  const checks = await verifyPaper("123", rows.map((row, i) => i > 1 ? row : {
+    ...row, contextHeader: { location: "Table 3", text: i ? "RRa | Arm" : "RR a | Arm" },
+  }), async () => new Response(xml), false);
+  expect(checks.map(c => c.status)).toEqual([...Array(6).fill("matched-table"), ...Array(4).fill("mismatch")]);
+});
+
 describe("supplement spans", () => {
   it("uses the base caption only when a panel has no exact label in the same figure series", async () => {
     const xml = article.replace("</body>", `

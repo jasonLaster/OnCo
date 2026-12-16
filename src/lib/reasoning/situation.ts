@@ -795,9 +795,10 @@ export function inDimensionOrder(names: Iterable<string>): Dimension[] {
   return out.length > 1 ? out.sort(byDimensionOrder) : out;
 }
 
+// Presets may use const tuples. Keep the same nonempty enum checks on every dimension.
 const dimensionShape = Object.fromEntries(
-  DIMENSION_NAMES.map(d => [d, z.array(z.enum(DIMENSIONS[d] as unknown as [string, ...string[]])).min(1).optional()]),
-) as { [D in Dimension]: z.ZodOptional<z.ZodArray<z.ZodEnum<{ [V in (typeof DIMENSIONS)[D][number]]: V }>>> };
+  DIMENSION_NAMES.map(d => [d, z.array(z.enum(DIMENSIONS[d] as unknown as [string, ...string[]])).min(1).readonly().optional()]),
+) as { [D in Dimension]: z.ZodOptional<z.ZodReadonly<z.ZodArray<z.ZodEnum<{ [V in (typeof DIMENSIONS)[D][number]]: V }>>>> };
 
 /**
  * Each listed dimension holds the values the people can have; an absent dimension is unrestricted. `cancer` is a

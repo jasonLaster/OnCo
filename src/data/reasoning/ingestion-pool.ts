@@ -1,5 +1,5 @@
 import type { PaperResult } from "@/lib/paper-result";
-import type { ClaimInput, Endpoint, EvidenceLine, ResultBindingInput } from "@/lib/reasoning/argument";
+import type { ClaimInput, Endpoint, EvidenceLine, InterventionItem, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
 
@@ -17,7 +17,9 @@ import type { SliceAddition } from "./ingestion-backfill-2026-12";
  */
 
 /** The contrast a reading makes, and the slice whose claims it joins. */
-export type PoolDesign = Pick<ResultBindingInput, "intervention" | "comparator" | "comparatorKind" | "regimen"> & {
+export type PoolDesign = Pick<ResultBindingInput, "comparatorKind" | "regimen"> & {
+  intervention?: readonly InterventionItem[];
+  comparator?: readonly InterventionItem[];
   slice: string;
   population: Situation;
 };
@@ -75,6 +77,9 @@ export const DEFAULT_RULES: PoolRules = {
 
 export { spansOne as intervalSpansOne };
 
+/** Per-slice additions keyed by the slice name used in the designs. */
+export type SliceAdditions = Record<string, { [K in keyof SliceAddition]: Readonly<SliceAddition[K]> }>;
+
 type PublishedResults = Readonly<Record<string, readonly PaperResult[]>>;
 type SliceTarget = { [K in keyof SliceAddition]: readonly unknown[] };
 
@@ -91,11 +96,11 @@ export type PoolSpec<D extends string, L extends string> = {
    * The pool's full-text results, by PMID. A reading may cite any row of these papers in the merged results. When the
    * pool is listed in `ingestion-pools.ts`, `paper-results.ts` merges these from there.
    */
-  results: Record<string, unknown[]>;
+  results: Record<string, readonly unknown[]>;
   /** Prepended to every reading's result. */
   prefix?: string;
   /** The cohorts each slice gains, and any records written by hand; the readings are appended to these. */
-  additions: Record<string, SliceAddition>;
+  additions: SliceAdditions;
   designs?: Record<D, PoolDesign>;
   limits?: Record<L, string>;
   readings: readonly PoolReading<D, L>[];
@@ -105,6 +110,12 @@ export type PoolSpec<D extends string, L extends string> = {
 };
 
 function build<D extends string, L extends string>(spec: PoolSpec<D, L>, paperResults: PublishedResults) {
+  // Work on private arrays so a readonly preset can seed more than one pool.
+  const additions: Record<string, SliceAddition> = Object.fromEntries(
+    Object.entries(spec.additions).map(([name, a]) => [name, {
+      cohorts: [...a.cohorts], bindings: [...a.bindings], claims: [...a.claims], defeaters: [...a.defeaters],
+    }]),
+  );
   const rules = { ...DEFAULT_RULES, ...spec.rules };
   const rows = new Map<string, PoolRow>();
   for (const pmid of Object.keys(spec.results)) {
@@ -122,8 +133,14 @@ function build<D extends string, L extends string>(spec: PoolSpec<D, L>, paperRe
     const limit = spec.limits ? spec.limits[limitation] : limitation;
     if (!limit) throw new Error(`Pool ${spec.pool} has no limitation ${limitation}`);
     const c: PoolContext = { result, limit, design, endpoint };
-    const { slice, population, comparatorKind, ...contrast } = design;
-    const extra = spec.additions[slice];
+    const { slice, population, comparatorKind, intervention, comparator, ...rest } = design;
+    // Binding and claim inputs own mutable arrays. Never pass through a preset's const tuples.
+    const contrast = {
+      ...rest,
+      ...(intervention && { intervention: [...intervention] }),
+      ...(comparator && { comparator: [...comparator] }),
+    };
+    const extra = additions[slice];
     if (!extra) throw new Error(`Pool ${spec.pool} has no additions for ${slice}`);
     const id = result + "-claim";
     const statement = reading ?? rules.describe?.(r, c);
@@ -145,10 +162,11 @@ function build<D extends string, L extends string>(spec: PoolSpec<D, L>, paperRe
     const unread = [...rows.keys()].filter(id => id.startsWith(`p${spec.pool}-`) && !read.has(id));
     if (unread.length) throw new Error(`Uncited Pool ${spec.pool} results ${unread.join(", ")}`);
   }
+  return additions;
 }
 
 /** Appends a slice's additions to it, keeping the slice's own records first. */
-export function appendAdditions(additions: Record<string, SliceAddition>, name: string, slice: SliceTarget) {
+export function appendAdditions(additions: SliceAdditions, name: string, slice: SliceTarget) {
   const extra = additions[name];
   if (!extra) return;
   Object.assign(slice, {
@@ -161,15 +179,12 @@ export function appendAdditions(additions: Record<string, SliceAddition>, name: 
 
 /** A pool from its data: see the comment at the top of this file. */
 export function definePool<D extends string, L extends string = string>(spec: PoolSpec<D, L>): IngestionPool {
-  let built = false;
+  let additions: SliceAdditions | undefined;
   return {
-    results: spec.results,
+    results: Object.fromEntries(Object.entries(spec.results).map(([pmid, rows]) => [pmid, [...rows]])),
     append(name, slice, paperResults) {
-      if (!built) {
-        build(spec, paperResults);
-        built = true;
-      }
-      appendAdditions(spec.additions, name, slice);
+      additions ??= build(spec, paperResults);
+      appendAdditions(additions, name, slice);
     },
   };
 }

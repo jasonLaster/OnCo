@@ -83,12 +83,12 @@ function readGeometry(wrap: Element) {
         occupied[cursor] = index + rowspan;
       }
       const text = (node.textContent ?? "").replace(/[^\S\u2008\u2009\u202f]+/gu, " ").trim();
-      // An attached numeric footnote can turn 12 into 121. Strip explicit note references
+      // An attached numeric footnote can turn 12 into 121. Strip note markers
       // only from the parse input, keeping both that marker and all breaks in the quotation.
       const copy = node.cloneNode(true) as Element;
       for (const el of copy.querySelectorAll("xref, sup")) {
         if (el.matches('xref[ref-type="table-fn"], xref[ref-type="fn"]') ||
-          (el.matches("sup") && /^[a-z*†‡§¶]+$/i.test(el.textContent ?? ""))) el.remove();
+          (el.matches("sup") && /^[\da-z*†‡§¶]+$/i.test(el.textContent ?? ""))) el.remove();
       }
       return { column, colspan, rowspan, text, input: copy.textContent?.trim() ?? "" };
     });

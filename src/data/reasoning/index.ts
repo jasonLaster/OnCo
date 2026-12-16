@@ -445,6 +445,7 @@ import { appendPool186 } from "./ingestion-backfill-pool186-pre2020-2026-12"; na
 namedSlices.forEach(([name, slice]) => appendPool187(name, slice));
 // Every pool registered in ingestion-pools.ts, in its order. Add a pool there, not here.
 import { ingestionPools } from "./ingestion-pools";
+export type { SliceAdditions } from "./ingestion-pool";
 for (const pool of ingestionPools) namedSlices.forEach(([name, slice]) => pool.append(name, slice, paperResults));
 // Overall-survival and safety slots that existing treatment groups owed, filled from results already in the corpus.
 // Hand-wired after every pool because a fill anchors to a claim that a pool may have added.

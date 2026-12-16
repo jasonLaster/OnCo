@@ -1,12 +1,35 @@
 import { execFileSync } from "node:child_process";
 import { expect, it } from "vitest";
-import { namedSlices } from "../../src/data/reasoning";
+import { definePool, type PoolDesign, type SliceAdditions } from "../../src/data/reasoning/ingestion-pool";
+import { namedSlices, type SliceAdditions as PublicAdditions } from "../../src/data/reasoning";
 import { PaperResultSchema } from "../../src/lib/paper-result";
 import { EvidenceLineSchema } from "../../src/lib/reasoning/argument";
 import { DefeaterSchema, GAP_KEYS } from "../../src/lib/reasoning/argument-schema";
-import { SituationSchema } from "../../src/lib/reasoning/situation";
+import { SituationSchema, type Situation } from "../../src/lib/reasoning/situation";
 import { resultProblems } from "./result-problems";
-import { describeKind, describeSlice, kit, sliceGuide } from "./pool-kit";
+import { describeKind, describeSlice, exampleRows, kit, sliceGuide } from "./pool-kit";
+
+it("accepts const tuples in the pool kit without weakening the situation schema", () => {
+  const population = { cancer: "nsclc", clinicalStage: ["IV"] } as const satisfies Situation;
+  const designs = { arm: {
+    slice: "metastatic-nsclc", population, intervention: ["dabrafenib", "trametinib"], comparator: [], comparatorKind: "none",
+  } } as const satisfies Record<string, PoolDesign>;
+  const additions = {
+    "metastatic-nsclc": { cohorts: [], bindings: [], claims: [], defeaters: [] },
+  } as const satisfies SliceAdditions;
+  const spec = {
+    pool: 1, results: { "123": [] }, designs, additions,
+    readings: [["example", "arm", "overall-survival", "Example limitation", "Example reading"]],
+  } as const;
+  const pool = definePool(spec);
+  const slice: PublicAdditions[string] = { cohorts: [], bindings: [], claims: [], defeaters: [] };
+  const row = PaperResultSchema.parse({ ...exampleRows()[0], id: "example" });
+  pool.append("metastatic-nsclc", slice, { "123": [row] });
+  expect(slice.bindings).toMatchObject([{ population, intervention: ["dabrafenib", "trametinib"], comparator: [] }]);
+  expect(additions["metastatic-nsclc"].bindings).toEqual([]);
+  expect(SituationSchema.parse(population)).toEqual(population);
+  for (const clinicalStage of [[], ["unknown-stage"]]) expect(SituationSchema.safeParse({ ...population, clinicalStage }).success).toBe(false);
+});
 
 it("includes all exported presets and the allowed values used by presets and later pools", async () => {
   const sheet = (name: string) => sliceGuide(name, namedSlices.find(([key]) => key === name)![1] as Parameters<typeof sliceGuide>[1]);
@@ -122,6 +145,10 @@ it("prints kinds in request order and applies every requested field to each kind
 
 it("prints live enums, the lineage rule and both table shapes within eight examples", () => {
   const output = kit();
+  expect(output).toContain('import { definePool, type PoolDesign, type SliceAdditions } from "./ingestion-pool";');
+  expect(output).toContain("as const satisfies Situation");
+  expect(output).toContain("as const satisfies Record<string, PoolDesign>");
+  expect(output).toContain("as const satisfies SliceAdditions");
   expect(output).toContain("analysis (if stated): " + JSON.parse(describeKind("relative-effect", "analysis")).enum.join("|"));
   expect(output).toContain("inference: " + EvidenceLineSchema.shape.inference.options.join("|"));
   expect(output).toContain("crosses no effect");

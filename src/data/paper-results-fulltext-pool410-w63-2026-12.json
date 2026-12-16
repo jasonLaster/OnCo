@@ -1,0 +1,2860 @@
+{
+  "32865804": [
+    {
+      "id": "32865804-compound-type",
+      "cohort": "p410-npra-2017-all",
+      "kind": "categorical-distribution",
+      "endpoint": "Compound type among approved products",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by Malaysia's National Pharmaceutical Regulatory Agency (NPRA) in 2017 (n = 26: 25 new active substances and 1 biosimilar; 1 biologic was a vaccine and 1 was a biosimilar)",
+      "groupBasis": "single-group",
+      "categories": [
+        "New chemical entities",
+        "Biologics"
+      ],
+      "groups": [
+        {
+          "group": "Products approved by NPRA in 2017",
+          "denominator": 26,
+          "counts": [
+            {
+              "category": "New chemical entities",
+              "n": 14,
+              "percent": 54
+            },
+            {
+              "category": "Biologics",
+              "n": 12,
+              "percent": 46
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Results",
+        "text": "Twenty-five new active substances (NASs) and one biosimilar were approved by the NPRA in 2017, of which 14 (54%) were new chemical entities and 12 (46%) were biologics."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-review-type-full",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Products undergoing full regulatory review",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "OpERA qualitative review-type classification supplied by NPRA",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 26,
+          "denominator": 26
+        },
+        {
+          "group": "New chemical entities",
+          "numerator": 14,
+          "denominator": 14
+        },
+        {
+          "group": "Biologics",
+          "numerator": 12,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Type of review",
+        "text": "Full | 26 | 14 | 12"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-priority-review",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Priority review designation (Path I)",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "NPRA assessment pathway designation (Path I priority review vs Path II standard review)",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 5,
+          "denominator": 26
+        },
+        {
+          "group": "New chemical entities",
+          "numerator": 4,
+          "denominator": 14
+        },
+        {
+          "group": "Biologics",
+          "numerator": 1,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Priority review",
+        "text": "Yes | 5 | 4 | 1"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-standard-review",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Standard review designation (Path II)",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "single-group",
+      "assessment": "NPRA assessment pathway designation (Path II standard review)",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 21,
+          "denominator": 26
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Assessment route",
+        "text": "Path II | 21 |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-priority-therapy-areas",
+      "cohort": "p410-npra-2017-priority",
+      "kind": "categorical-distribution",
+      "endpoint": "Therapeutic class distribution among priority-review products",
+      "endpointType": "clinical",
+      "population": "Products approved by NPRA in 2017 through Path I priority review (n = 5)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Path I priority review",
+        "basis": "measured-characteristic",
+        "containedIn": "Products approved by NPRA in 2017 (n = 26)"
+      },
+      "categories": [
+        "Anti-infectives",
+        "Anti-cancer",
+        "ATC other"
+      ],
+      "groups": [
+        {
+          "group": "Priority-review products",
+          "denominator": 5,
+          "counts": [
+            {
+              "category": "Anti-infectives",
+              "n": 3
+            },
+            {
+              "category": "Anti-cancer",
+              "n": 1
+            },
+            {
+              "category": "ATC other",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Results",
+        "text": "Of the five products that underwent a priority review, three were anti-infectives, one was an anti-cancer product, and one was classified as ATC other."
+      }
+    },
+    {
+      "id": "32865804-applicant-multinational",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Applications submitted by multinational companies",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "OpERA applicant-type classification (multinational vs local company)",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 20,
+          "denominator": 26
+        },
+        {
+          "group": "New chemical entities",
+          "numerator": 12,
+          "denominator": 14
+        },
+        {
+          "group": "Biologics",
+          "numerator": 8,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Applicant type",
+        "text": "Multinational | 20 | 12 | 8"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-applicant-local",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Applications submitted by local companies",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "OpERA applicant-type classification (multinational vs local company)",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 6,
+          "denominator": 26
+        },
+        {
+          "group": "New chemical entities",
+          "numerator": 2,
+          "denominator": 14
+        },
+        {
+          "group": "Biologics",
+          "numerator": 4,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Applicant type",
+        "text": "Local | 6 | 2 | 4"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-therapy-anticancer",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Products in anti-cancer and immunomodulators therapeutic class",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "ATC therapeutic class supplied by NPRA",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 9,
+          "denominator": 26
+        },
+        {
+          "group": "New chemical entities",
+          "numerator": 2,
+          "denominator": 14
+        },
+        {
+          "group": "Biologics",
+          "numerator": 7,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Therapy area",
+        "text": "Anti-cancer and immunomodulators | 9 | 2 | 7"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-therapy-alimentary",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Products in alimentary and metabolism therapeutic class",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "ATC therapeutic class supplied by NPRA",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 2,
+          "denominator": 26
+        },
+        {
+          "group": "Biologics",
+          "numerator": 2,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Therapy area",
+        "text": "Alimentary and metabolism | 2 |  | 2"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-therapy-antidiabetic",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Products in anti-diabetic therapeutic class",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "ATC therapeutic class supplied by NPRA",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 1,
+          "denominator": 26
+        },
+        {
+          "group": "New chemical entities",
+          "numerator": 1,
+          "denominator": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Therapy area",
+        "text": "Anti-diabetic | 1 | 1 | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-therapy-antiinfectives",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Products in anti-infectives therapeutic class",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "ATC therapeutic class supplied by NPRA",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 4,
+          "denominator": 26
+        },
+        {
+          "group": "New chemical entities",
+          "numerator": 4,
+          "denominator": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Therapy area",
+        "text": "Anti-infectives | 4 | 4 | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-therapy-cardiovascular",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Products in cardiovascular therapeutic class",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "ATC therapeutic class supplied by NPRA",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 4,
+          "denominator": 26
+        },
+        {
+          "group": "New chemical entities",
+          "numerator": 2,
+          "denominator": 14
+        },
+        {
+          "group": "Biologics",
+          "numerator": 2,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Therapy area",
+        "text": "Cardiovascular | 4 | 2 | 2"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-therapy-genitourinary",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Products in genitourinary and sex hormones therapeutic class",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "ATC therapeutic class supplied by NPRA",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 1,
+          "denominator": 26
+        },
+        {
+          "group": "New chemical entities",
+          "numerator": 1,
+          "denominator": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Therapy area",
+        "text": "Genitourinary and sex hormones | 1 | 1 | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-therapy-ophthalmologicals",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Products in ophthalmologicals therapeutic class",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "ATC therapeutic class supplied by NPRA",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 1,
+          "denominator": 26
+        },
+        {
+          "group": "New chemical entities",
+          "numerator": 1,
+          "denominator": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Therapy area",
+        "text": "Ophthalmologicals | 1 | 1 | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-therapy-other",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Products in other therapeutic class",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "ATC therapeutic class supplied by NPRA",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 1,
+          "denominator": 26
+        },
+        {
+          "group": "Biologics",
+          "numerator": 1,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Therapy area",
+        "text": "Other | 1 |  | 1"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-therapy-respiratory",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Products in respiratory therapeutic class",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "ATC therapeutic class supplied by NPRA",
+      "groups": [
+        {
+          "group": "All approved products",
+          "numerator": 3,
+          "denominator": 26
+        },
+        {
+          "group": "New chemical entities",
+          "numerator": 3,
+          "denominator": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Table 2, Therapy area",
+        "text": "Respiratory | 3 | 3 | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | 2017 | Chemical | Biologic"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-overall-approval-time",
+      "cohort": "p410-npra-2017-all",
+      "kind": "continuous-summary",
+      "endpoint": "Overall regulatory approval time (agency and applicant time combined)",
+      "endpointDefinition": "Calendar days from dossier receipt date to marketing authorization date, combining agency and applicant time",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26: 25 new active substances and 1 biosimilar)",
+      "groupBasis": "single-group",
+      "measure": "Overall approval time",
+      "measureUnit": "calendar days",
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "n": 26,
+          "summary": {
+            "statistic": "median",
+            "value": 515
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Discussion, Study Confounders",
+        "text": "In this study, 25 NASs and 1 biosimilar were approved by the NPRA in 2017 in a median of 515 days."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-approval-time-by-pathway",
+      "cohort": "p410-npra-2017-all",
+      "kind": "continuous-summary",
+      "endpoint": "Overall regulatory approval time by review pathway",
+      "endpointDefinition": "Calendar days from dossier receipt to marketing authorization, combining agency and applicant time, stratified by priority (Path I) vs standard (Path II) review",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Overall approval time",
+      "measureUnit": "calendar days",
+      "groups": [
+        {
+          "group": "Priority review (Path I)",
+          "n": 5,
+          "summary": {
+            "statistic": "median",
+            "value": 246
+          }
+        },
+        {
+          "group": "Standard review (Path II)",
+          "n": 21,
+          "summary": {
+            "statistic": "median",
+            "value": 559
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Results",
+        "text": "Median review time for these five products was 246 days, compared with 559 for products undergoing a standard review."
+      },
+      "context": {
+        "location": "Table 2, Assessment route",
+        "text": "Path II | 21 |  | "
+      }
+    },
+    {
+      "id": "32865804-approval-time-by-applicant",
+      "cohort": "p410-npra-2017-all",
+      "kind": "continuous-summary",
+      "endpoint": "Overall regulatory approval time by applicant type",
+      "endpointDefinition": "Calendar days from dossier receipt to marketing authorization, stratified by international (multinational) vs local company applicants",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Overall approval time",
+      "measureUnit": "calendar days",
+      "groups": [
+        {
+          "group": "International companies",
+          "n": 20,
+          "summary": {
+            "statistic": "median",
+            "value": 509
+          }
+        },
+        {
+          "group": "Local companies",
+          "n": 6,
+          "summary": {
+            "statistic": "median",
+            "value": 557
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Discussion, The Effect of Application Characteristics on Timing",
+        "text": "In this study, the median review time for the 20 product applications from international companies was 509 days compared with 557 days for six applications from local companies."
+      },
+      "context": {
+        "location": "Methods, Time Periods",
+        "text": "All time periods were measured in calendar days for this study."
+      }
+    },
+    {
+      "id": "32865804-approval-time-by-therapy-area",
+      "cohort": "p410-npra-2017-all",
+      "kind": "continuous-summary",
+      "endpoint": "Overall regulatory approval time by therapeutic area (anti-cancer vs other)",
+      "endpointDefinition": "Calendar days from dossier receipt to marketing authorization, stratified by anti-cancer products vs other therapeutic areas",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Overall approval time",
+      "measureUnit": "calendar days",
+      "groups": [
+        {
+          "group": "Anti-cancer products",
+          "n": 9,
+          "summary": {
+            "statistic": "median",
+            "value": 481
+          }
+        },
+        {
+          "group": "Other therapeutic areas",
+          "summary": {
+            "statistic": "median",
+            "value": 517
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Discussion, The Effect of Application Characteristics on Timing",
+        "text": "In this study, the median review time for the 9 anti-cancer products was 481 days compared with 517 days for the other therapeutic areas."
+      },
+      "context": {
+        "location": "Methods, Time Periods",
+        "text": "All time periods were measured in calendar days for this study."
+      }
+    },
+    {
+      "id": "32865804-receipt-to-assessment-time",
+      "cohort": "p410-npra-2017-all",
+      "kind": "continuous-summary",
+      "endpoint": "Time from dossier receipt to start of scientific assessment",
+      "endpointDefinition": "Combined dossier validation and queue time in calendar days (median and 25th to 75th percentile)",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "single-group",
+      "measure": "Dossier receipt to scientific assessment start",
+      "measureUnit": "calendar days",
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "summary": {
+            "statistic": "median",
+            "value": 135,
+            "spread": {
+              "type": "iqr",
+              "lower": 46,
+              "upper": 254
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Discussion, Queuing Time Variation and Proposed Solutions",
+        "text": "The median time between dossier receipt and the initiation of NPRA scientific assessment was 135 days across all products, with the validation stage being just over a month, followed by approximately 3 months queuing time."
+      },
+      "context": {
+        "location": "Results, Breakdown of Time Spent in the Approval Process",
+        "text": "the variation from when the dossier was received by the agency to when it was picked up by the reviewers for scientific assessment ranged from 46 to 254 days (25–75 percentile)"
+      }
+    },
+    {
+      "id": "32865804-validation-time",
+      "cohort": "p410-npra-2017-all",
+      "kind": "continuous-summary",
+      "endpoint": "Dossier validation time",
+      "endpointDefinition": "Calendar days from dossier submission to agency acceptance of the file (median and 25th to 75th percentile)",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "single-group",
+      "measure": "Dossier validation time",
+      "measureUnit": "calendar days",
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "n": 26,
+          "summary": {
+            "statistic": "median",
+            "value": 40,
+            "spread": {
+              "type": "iqr",
+              "lower": 23,
+              "upper": 77
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Results, Breaking Down the First Component: Timing from Dossier Receipt to Start of Scientific Assessment",
+        "text": "The two components of time from dossier receipt to start of scientific assessment are the validation stage (timing from submission to the agency until agency acceptance of the file), which was a median of 40 days in 2017 (variation, 23–77 days), and queue time (timing from agency acceptance until beginning of scientific assessment), which was a median of 105 days (variation, 19–171 days)."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-queue-time",
+      "cohort": "p410-npra-2017-all",
+      "kind": "continuous-summary",
+      "endpoint": "Queue time before scientific assessment",
+      "endpointDefinition": "Calendar days from agency acceptance of the file until beginning of scientific assessment (median and 25th to 75th percentile)",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "single-group",
+      "measure": "Queue time",
+      "measureUnit": "calendar days",
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "n": 26,
+          "summary": {
+            "statistic": "median",
+            "value": 105,
+            "spread": {
+              "type": "iqr",
+              "lower": 19,
+              "upper": 171
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Results, Breaking Down the First Component: Timing from Dossier Receipt to Start of Scientific Assessment",
+        "text": "The two components of time from dossier receipt to start of scientific assessment are the validation stage (timing from submission to the agency until agency acceptance of the file), which was a median of 40 days in 2017 (variation, 23–77 days), and queue time (timing from agency acceptance until beginning of scientific assessment), which was a median of 105 days (variation, 19–171 days)."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-total-scientific-assessment-time",
+      "cohort": "p410-npra-2017-all",
+      "kind": "continuous-summary",
+      "endpoint": "Total scientific assessment time (agency and applicant combined)",
+      "endpointDefinition": "Calendar days from start to completion of all scientific assessments, including both NPRA agency time and applicant response time (median and 25th to 75th percentile)",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "single-group",
+      "measure": "Total scientific assessment time",
+      "measureUnit": "calendar days",
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "summary": {
+            "statistic": "median",
+            "value": 279,
+            "spread": {
+              "type": "iqr",
+              "lower": 217,
+              "upper": 470
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Abstract, Results",
+        "text": "The median total assessment time was 279 days (agency and applicant timing)."
+      },
+      "context": {
+        "location": "Results, Breakdown of Time Spent in the Approval Process",
+        "text": "and the scientific assessment time, which included both agency and applicant time, ranged from 217 to 470 days."
+      }
+    },
+    {
+      "id": "32865804-agency-vs-applicant-assessment-time",
+      "cohort": "p410-npra-2017-all",
+      "kind": "continuous-summary",
+      "endpoint": "Agency scientific assessment time and applicant response time",
+      "endpointDefinition": "Breakdown of scientific assessment duration in calendar days into NPRA agency review time vs applicant response time (median and 25th to 75th percentile)",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Scientific assessment component time",
+      "measureUnit": "calendar days",
+      "groups": [
+        {
+          "group": "NPRA agency scientific assessment time",
+          "n": 26,
+          "summary": {
+            "statistic": "median",
+            "value": 166,
+            "spread": {
+              "type": "iqr",
+              "lower": 110,
+              "upper": 220
+            }
+          }
+        },
+        {
+          "group": "Applicant response time to agency questions",
+          "n": 26,
+          "summary": {
+            "statistic": "median",
+            "value": 131,
+            "spread": {
+              "type": "iqr",
+              "lower": 94,
+              "upper": 238
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Results, Breaking Down the Second Component: Company and Agency Timing in the Scientific Assessment",
+        "text": "The total time taken by agencies to undertake the assessment and the companies to respond to the agency questions was similar, a median of 166 days versus 131 days, respectively. The variation around the median was also similar: variation, 25th–75th percentile, 110 to 220 days) and applicant timing to answer agency questions, variation, 94 to 238 days (Fig. 4)."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-primary-scientific-assessment-time",
+      "cohort": "p410-npra-2017-all",
+      "kind": "continuous-summary",
+      "endpoint": "NPRA primary scientific assessment time",
+      "endpointDefinition": "Calendar days spent by NPRA reviewing the dossier prior to sending deficiency questions to the applicant",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26: 25 new active substances and 1 biosimilar)",
+      "groupBasis": "single-group",
+      "measure": "Primary scientific assessment time",
+      "measureUnit": "calendar days",
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "n": 26,
+          "summary": {
+            "statistic": "median",
+            "value": 50
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Results, Breaking Down the Second Component: Company and Agency Timing in the Scientific Assessment",
+        "text": "For NPRA, the median time for the primary scientific assessment for the 25 NASs and one biosimilar approved in 2017 was 50 days, resulting in approximately 29% of total agency scientific assessment time being spent in the primary review cycle."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-primary-assessment-share",
+      "cohort": "p410-npra-2017-all",
+      "kind": "reported-percentage",
+      "endpoint": "Share of total agency scientific assessment time spent in primary review cycle",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "single-group",
+      "assessment": "OpERA milestone timing analysis of NPRA primary vs total agency scientific assessment time",
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "percent": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Results, Breaking Down the Second Component: Company and Agency Timing in the Scientific Assessment",
+        "text": "For NPRA, the median time for the primary scientific assessment for the 25 NASs and one biosimilar approved in 2017 was 50 days, resulting in approximately 29% of total agency scientific assessment time being spent in the primary review cycle."
+      }
+    },
+    {
+      "id": "32865804-primary-applicant-response-time",
+      "cohort": "p410-npra-2017-all",
+      "kind": "continuous-summary",
+      "endpoint": "Applicant primary response time",
+      "endpointDefinition": "Calendar days taken by applicants to provide primary responses to NPRA deficiency questions",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "single-group",
+      "measure": "Primary applicant response time",
+      "measureUnit": "calendar days",
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "n": 26,
+          "summary": {
+            "statistic": "median",
+            "value": 41
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Results, Breaking Down the Second Component: Company and Agency Timing in the Scientific Assessment",
+        "text": "The median time for applicants to provide primary responses to agency questions was 41 days (29% of total applicant response time)."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-primary-response-share",
+      "cohort": "p410-npra-2017-all",
+      "kind": "reported-percentage",
+      "endpoint": "Share of total applicant response time spent on primary responses",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "single-group",
+      "assessment": "OpERA milestone timing analysis of primary vs total applicant response time",
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "percent": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Results, Breaking Down the Second Component: Company and Agency Timing in the Scientific Assessment",
+        "text": "The median time for applicants to provide primary responses to agency questions was 41 days (29% of total applicant response time)."
+      }
+    },
+    {
+      "id": "32865804-authorization-time",
+      "cohort": "p410-npra-2017-all",
+      "kind": "continuous-summary",
+      "endpoint": "Marketing authorization time after completion of scientific assessment",
+      "endpointDefinition": "Calendar days from completion of all scientific assessments to marketing authorization",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "single-group",
+      "measure": "Authorization time",
+      "measureUnit": "calendar days",
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "n": 26,
+          "summary": {
+            "statistic": "median",
+            "value": 7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Results, Breakdown of Time Spent in the Approval Process",
+        "text": "The median timing for the final stage of the review from the completion of all scientific assessments to marketing authorization was 7 days, which was consistent (Fig. 3)."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-review-cycles-distribution",
+      "cohort": "p410-npra-2017-all",
+      "kind": "categorical-distribution",
+      "endpoint": "Number of review cycles required to complete scientific assessment",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "single-group",
+      "categories": [
+        "2 cycles",
+        "3 cycles",
+        "4 cycles",
+        "5 cycles",
+        "6 cycles"
+      ],
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "denominator": 26,
+          "counts": [
+            {
+              "category": "2 cycles",
+              "n": 1
+            },
+            {
+              "category": "3 cycles",
+              "n": 3
+            },
+            {
+              "category": "4 cycles",
+              "n": 9
+            },
+            {
+              "category": "5 cycles",
+              "n": 8
+            },
+            {
+              "category": "6 cycles",
+              "n": 5
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Results, Breaking Down the Second Component: Company and Agency Timing in the Scientific Assessment",
+        "text": "For this cohort of products, the completion of scientific assessment took two cycles for one product, three cycles for three products, four cycles for nine products, five cycles for eight products, and six cycles for five products."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    },
+    {
+      "id": "32865804-review-cycles-4-to-5",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Applications requiring 4 to 5 review cycles to respond to dossier deficiency questions",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "single-group",
+      "assessment": "Count of review cycles recorded in OpERA milestone dataset",
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "numerator": 17,
+          "denominator": 26
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Discussion, Applicant Response Time and Number of Review Cycles and Proposed Solutions",
+        "text": "Moreover, 17 of 26 applications (65%) took between 4 and 5 cycles of review to fully respond to dossier deficiency questions."
+      }
+    },
+    {
+      "id": "32865804-met-agency-target",
+      "cohort": "p410-npra-2017-all",
+      "kind": "observed-proportion",
+      "endpoint": "Applications meeting NPRA 365-day agency-only registration timeline",
+      "endpointType": "clinical",
+      "population": "New active substances and biosimilars approved by NPRA in 2017 (n = 26)",
+      "groupBasis": "single-group",
+      "assessment": "Comparison of agency-only review time (excluding applicant response clock-stop time) against NPRA 365-day target timeline",
+      "groups": [
+        {
+          "group": "All products approved in 2017",
+          "numerator": 26,
+          "denominator": 26
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7458937/",
+        "location": "Discussion, Study Results Versus NPRA Goals",
+        "text": "The current timeline established by NPRA to register new chemical entities and biologics is within 365 days, not including the time taken by the applicant to respond to agency queries [15]. All products approved in 2017 met this registration timeline."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No of approved: 25 new active substances and 1 biosimilar | 26 | 14 | 12a"
+      }
+    }
+  ],
+  "33038342": [
+    {
+      "id": "33038342-teams-analysed",
+      "cohort": "p410-tesla-teams",
+      "kind": "observed-proportion",
+      "endpoint": "Consortium prediction teams included in primary analyses",
+      "endpointType": "biomarker",
+      "population": "Unique TESLA consortium teams submitting ranked neoantigen predictions on six discovery subjects (3 metastatic melanoma, 3 NSCLC)",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "assessment": "Inclusion criterion requiring ranked predictions on at least 2 of 6 discovery subjects",
+      "groups": [
+        {
+          "group": "Submitting TESLA teams",
+          "numerator": 25,
+          "denominator": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, TESLA Participation and Immunogenicity Validation Results",
+        "text": "28 unique teams submitted ranked neoantigen predictions on these samples; predictions from 3 teams were excluded from further analyses due to an insufficient number of subjects included in their prediction (at least 2), and subsequent analyses were performed on the predictions from 25 teams."
+      }
+    },
+    {
+      "id": "33038342-submitted-pmhc-per-tumor",
+      "cohort": "p410-tesla-teams",
+      "kind": "continuous-summary",
+      "endpoint": "Number of ranked candidate pMHC submitted per tumor sample",
+      "endpointType": "biomarker",
+      "population": "25 TESLA consortium teams submitting predictions across 6 discovery subjects (3 metastatic melanoma, 3 NSCLC)",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "measure": "Ranked pMHC per tumor sample",
+      "measureUnit": "pMHC",
+      "groups": [
+        {
+          "group": "TESLA team submissions",
+          "n": 25,
+          "summary": {
+            "statistic": "median",
+            "value": 204,
+            "spread": {
+              "type": "range",
+              "lower": 7,
+              "upper": 81904
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, TESLA Participation and Immunogenicity Validation Results",
+        "text": "Teams submissions ranged from 7–81,904 ranked pMHC per tumor sample (median: 204)."
+      },
+      "context": {
+        "location": "RESULTS, TESLA Participation and Immunogenicity Validation Results",
+        "text": "subsequent analyses were performed on the predictions from 25 teams."
+      }
+    },
+    {
+      "id": "33038342-peptides-tested-per-subject",
+      "cohort": "p410-tesla-peptides-608",
+      "kind": "continuous-summary",
+      "endpoint": "Predicted neoepitope peptides tested for immunogenicity per discovery subject",
+      "endpointType": "biomarker",
+      "population": "Six discovery subjects (3 with metastatic melanoma and 3 with NSCLC; 608 total peptides tested)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "measure": "Tested peptides per subject",
+      "measureUnit": "peptides",
+      "groups": [
+        {
+          "group": "Discovery subjects",
+          "n": 6,
+          "summary": {
+            "statistic": "median",
+            "value": 97,
+            "spread": {
+              "type": "range",
+              "lower": 73,
+              "upper": 144
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, TESLA Participation and Immunogenicity Validation Results",
+        "text": "From these submitted predictions, 608 peptides selected from among the top-ranked peptides from all groups (median, 97/subject; range, 73–144, see Table S4 for complete list of tested peptides) were tested for immunogenicity by pMHC multimer-based assays and 37 (6%) of those were found to be immunogenic, a validation rate similar to what has previously been reported (Yadav et al., 2014)."
+      },
+      "context": {
+        "location": "RESULTS, TESLA Participation and Immunogenicity Validation Results",
+        "text": "Samples from six subjects were analyzed: 3 from subjects with metastatic melanoma and 3 from subjects with non-small cell lung cancer (NSCLC) (Table S3)."
+      }
+    },
+    {
+      "id": "33038342-discovery-immunogenicity-rate",
+      "cohort": "p410-tesla-peptides-608",
+      "kind": "observed-proportion",
+      "endpoint": "Validated T-cell immunogenicity among tested candidate pMHC peptides (discovery cohort)",
+      "endpointType": "biomarker",
+      "population": "608 candidate pMHC peptides selected from top-ranked TESLA consortium predictions across 6 subjects (3 metastatic melanoma, 3 NSCLC)",
+      "analysisUnit": "peptides",
+      "groupBasis": "single-group",
+      "assessment": "pMHC multimer-based T-cell binding assays in subject-matched PBMCs and/or TILs",
+      "groups": [
+        {
+          "group": "Tested candidate pMHC peptides",
+          "numerator": 37,
+          "denominator": 608
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, TESLA Participation and Immunogenicity Validation Results",
+        "text": "From these submitted predictions, 608 peptides selected from among the top-ranked peptides from all groups (median, 97/subject; range, 73–144, see Table S4 for complete list of tested peptides) were tested for immunogenicity by pMHC multimer-based assays and 37 (6%) of those were found to be immunogenic, a validation rate similar to what has previously been reported (Yadav et al., 2014)."
+      }
+    },
+    {
+      "id": "33038342-per-team-tested-peptides",
+      "cohort": "p410-tesla-teams",
+      "kind": "continuous-summary",
+      "endpoint": "Number of submitted peptides tested for immunogenicity per TESLA team",
+      "endpointType": "biomarker",
+      "population": "25 analysed TESLA consortium teams",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "measure": "Tested peptides per team",
+      "measureUnit": "peptides",
+      "groups": [
+        {
+          "group": "TESLA teams",
+          "n": 25,
+          "summary": {
+            "statistic": "median",
+            "value": 51
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, TESLA Participation and Immunogenicity Validation Results",
+        "text": "Each TESLA team had a median of 51 of their submitted peptides tested of which on median 3 (6%) were immunogenic (Figure 1B)."
+      },
+      "context": {
+        "location": "RESULTS, TESLA Participation and Immunogenicity Validation Results",
+        "text": "subsequent analyses were performed on the predictions from 25 teams."
+      }
+    },
+    {
+      "id": "33038342-per-team-immunogenic-peptides",
+      "cohort": "p410-tesla-teams",
+      "kind": "continuous-summary",
+      "endpoint": "Number of validated immunogenic peptides per TESLA team",
+      "endpointType": "biomarker",
+      "population": "25 analysed TESLA consortium teams",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "measure": "Immunogenic peptides per team",
+      "measureUnit": "peptides",
+      "groups": [
+        {
+          "group": "TESLA teams",
+          "n": 25,
+          "summary": {
+            "statistic": "median",
+            "value": 3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, TESLA Participation and Immunogenicity Validation Results",
+        "text": "Each TESLA team had a median of 51 of their submitted peptides tested of which on median 3 (6%) were immunogenic (Figure 1B)."
+      },
+      "context": {
+        "location": "RESULTS, TESLA Participation and Immunogenicity Validation Results",
+        "text": "subsequent analyses were performed on the predictions from 25 teams."
+      }
+    },
+    {
+      "id": "33038342-per-team-immunogenic-percent",
+      "cohort": "p410-tesla-teams",
+      "kind": "reported-percentage",
+      "endpoint": "Median proportion of tested peptides per team confirmed immunogenic",
+      "endpointType": "biomarker",
+      "population": "25 analysed TESLA consortium teams",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "assessment": "pMHC multimer-based T-cell binding assays in subject-matched PBMCs and/or TILs",
+      "groups": [
+        {
+          "group": "TESLA teams",
+          "percent": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, TESLA Participation and Immunogenicity Validation Results",
+        "text": "Each TESLA team had a median of 51 of their submitted peptides tested of which on median 3 (6%) were immunogenic (Figure 1B)."
+      }
+    },
+    {
+      "id": "33038342-top100-pairwise-overlap",
+      "cohort": "p410-tesla-teams",
+      "kind": "continuous-summary",
+      "endpoint": "Median pairwise overlap of top-100 ranked pMHC predictions between TESLA teams",
+      "endpointDefinition": "Median pairwise overlap (%) in top-100 ranked pMHC across pairs of TESLA teams (maximum 62%)",
+      "endpointType": "biomarker",
+      "population": "Pairs of the 25 analysed TESLA consortium teams",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "measure": "Top-100 pMHC pairwise overlap",
+      "measureUnit": "%",
+      "groups": [
+        {
+          "group": "TESLA team pairs",
+          "summary": {
+            "statistic": "median",
+            "value": 13
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Prediction Overlap",
+        "text": "The median overlap between teams was 13% with a maximum overlap of 62%."
+      }
+    },
+    {
+      "id": "33038342-top100-max-overlap",
+      "cohort": "p410-tesla-teams",
+      "kind": "continuous-summary",
+      "endpoint": "Maximum pairwise overlap of top-100 ranked pMHC predictions between TESLA teams",
+      "endpointType": "biomarker",
+      "population": "Pairs of the 25 analysed TESLA consortium teams",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "measure": "Maximum top-100 pMHC pairwise overlap",
+      "measureUnit": "%",
+      "groups": [
+        {
+          "group": "TESLA team pairs",
+          "summary": {
+            "statistic": "observed",
+            "value": 62
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Prediction Overlap",
+        "text": "The median overlap between teams was 13% with a maximum overlap of 62%."
+      }
+    },
+    {
+      "id": "33038342-pairwise-rank-correlation",
+      "cohort": "p410-tesla-teams",
+      "kind": "continuous-summary",
+      "endpoint": "Median pairwise Spearman correlation of pMHC rank between TESLA teams",
+      "endpointType": "biomarker",
+      "population": "Pairs of the 25 analysed TESLA consortium teams",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "measure": "Spearman rank correlation (rho) of overlapping pMHC",
+      "measureUnit": "rho",
+      "groups": [
+        {
+          "group": "TESLA team pairs",
+          "summary": {
+            "statistic": "median",
+            "value": 0.18
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Prediction Overlap",
+        "text": "Next, we looked at the Spearman correlation of pMHC rank between teams which was also, on median, low (rho less than 0.3) in the majority of cases (median correlation: 0.18) (shown in Figure 1D)."
+      }
+    },
+    {
+      "id": "33038342-top100-vs-full-list-overlap",
+      "cohort": "p410-tesla-teams",
+      "kind": "continuous-summary",
+      "endpoint": "Pairwise overlap between one team's top-100 ranked pMHC and another team's entire submitted list",
+      "endpointType": "biomarker",
+      "population": "Pairs of the 25 analysed TESLA consortium teams",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "measure": "Top-100 vs full list (ranked and unranked) overlap",
+      "measureUnit": "%",
+      "groups": [
+        {
+          "group": "TESLA team pairs",
+          "summary": {
+            "statistic": "median",
+            "value": 32
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Prediction Overlap",
+        "text": "Finally, we looked at the overlap between the top-100 ranked pMHC for one team with the entire list (ranked and unranked) of another (Figure 1E). Median overlap in this setting was substantially larger (32%), suggesting that the lack of consensus in prediction by TESLA participants is driven in part by differences in epitope filtering and/or ranking."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Area under the precision-recall curve (AUPRC)",
+        "Fraction ranked in top 100 (FR)"
+      ],
+      "population": "25 analysed TESLA consortium teams",
+      "analysisUnit": "stakeholders",
+      "coefficient": "spearman",
+      "value": 0.42,
+      "direction": "positive",
+      "n": 25,
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Spearman rank correlation"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Identification and Ranking of Immunogenic Peptides",
+        "text": "AUPRC and FR showed a weak yet significant correlation (Figure 1G, top; rho = 0.42, p = 0.04, n = 25), whereas TTIF was more strongly correlated with both metrics (Figure 1G, center and bottom; rho = 0.66, p = 4*10−4 and rho = 0.58, p = 3*10−3, respectively), suggesting that the ability to rank and identify immunogenic peptides are related but distinct characteristics of a neoepitope prediction pipeline, and both are strongly associated with the ability to effectively produce an efficacious set of peptides for a therapeutic."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Top-20 immunogenic fraction (TTIF)",
+        "Area under the precision-recall curve (AUPRC)"
+      ],
+      "population": "25 analysed TESLA consortium teams",
+      "analysisUnit": "stakeholders",
+      "coefficient": "spearman",
+      "value": 0.66,
+      "direction": "positive",
+      "n": 25,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Identification and Ranking of Immunogenic Peptides",
+        "text": "AUPRC and FR showed a weak yet significant correlation (Figure 1G, top; rho = 0.42, p = 0.04, n = 25), whereas TTIF was more strongly correlated with both metrics (Figure 1G, center and bottom; rho = 0.66, p = 4*10−4 and rho = 0.58, p = 3*10−3, respectively), suggesting that the ability to rank and identify immunogenic peptides are related but distinct characteristics of a neoepitope prediction pipeline, and both are strongly associated with the ability to effectively produce an efficacious set of peptides for a therapeutic."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Top-20 immunogenic fraction (TTIF)",
+        "Fraction ranked in top 100 (FR)"
+      ],
+      "population": "25 analysed TESLA consortium teams",
+      "analysisUnit": "stakeholders",
+      "coefficient": "spearman",
+      "value": 0.58,
+      "direction": "positive",
+      "n": 25,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Identification and Ranking of Immunogenic Peptides",
+        "text": "AUPRC and FR showed a weak yet significant correlation (Figure 1G, top; rho = 0.42, p = 0.04, n = 25), whereas TTIF was more strongly correlated with both metrics (Figure 1G, center and bottom; rho = 0.66, p = 4*10−4 and rho = 0.58, p = 3*10−3, respectively), suggesting that the ability to rank and identify immunogenic peptides are related but distinct characteristics of a neoepitope prediction pipeline, and both are strongly associated with the ability to effectively produce an efficacious set of peptides for a therapeutic."
+      }
+    },
+    {
+      "id": "33038342-teams-identifying-at-least-one",
+      "cohort": "p410-tesla-teams",
+      "kind": "observed-proportion",
+      "endpoint": "Teams identifying at least one confirmed immunogenic epitope in their top 100",
+      "endpointDefinition": "Proportion of teams ranking at least 1 of the 37 validated immunogenic epitopes in their top 100 across all discovery subjects; no team included more than 20 of 37",
+      "endpointType": "biomarker",
+      "population": "25 analysed TESLA consortium teams",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "assessment": "Comparison of top-100 ranked pMHC per team against the 37 multimer-validated immunogenic epitopes",
+      "groups": [
+        {
+          "group": "Analysed TESLA teams",
+          "numerator": 25,
+          "denominator": 25
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Pipeline Combination Improves Prediction Performance",
+        "text": "Every team identified and ranked at least one of the confirmed immunogenic epitopes in their top 100 (across all patients), however, substantial differences were observed in the number and ranking of these epitopes (Figure 2A). In particular, no team included more than 20 of the 37 immunogenic peptides in their top 100, and several of the identified immunogenic peptides were predicted by only a small subset of teams."
+      },
+      "context": {
+        "location": "RESULTS, TESLA Participation and Immunogenicity Validation Results",
+        "text": "subsequent analyses were performed on the predictions from 25 teams."
+      }
+    },
+    {
+      "id": "33038342-pipeline-pairs-improved",
+      "cohort": "p410-tesla-teams",
+      "kind": "reported-percentage",
+      "endpoint": "Pipeline pair combinations showing improved TTIF performance",
+      "endpointDefinition": "Share of pairwise intersect-and-rerank pipeline combinations exceeding the maximum TTIF of the two constituent pipelines on the same subject",
+      "endpointType": "biomarker",
+      "population": "Pairwise combinations of TESLA prediction pipelines across discovery subjects",
+      "groupBasis": "single-group",
+      "assessment": "Difference between combined intersect-and-rerank TTIF and maximum individual TTIF of the paired pipelines",
+      "groups": [
+        {
+          "group": "Pipeline pair combinations",
+          "percent": 19
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Pipeline Combination Improves Prediction Performance",
+        "text": "19% of pipeline combinations demonstrated improved performance (Figure 2C)."
+      }
+    },
+    {
+      "id": "33038342-pipeline-pairs-overlap-test",
+      "cohort": "p410-tesla-teams",
+      "kind": "comparison-test",
+      "endpoint": "Distribution of pairwise prediction overlap in improved vs non-improved pipeline combinations",
+      "endpointType": "biomarker",
+      "population": "Pairwise combinations of TESLA prediction pipelines across discovery subjects",
+      "groupBasis": "observed-outcome",
+      "groups": [
+        "Pipeline pairs with improved performance",
+        "Pipeline pairs without improved performance"
+      ],
+      "referenceGroup": "Pipeline pairs without improved performance",
+      "direction": "More constrained overlap distribution in improved pipeline pairs",
+      "hypothesisTest": {
+        "pValue": 0.016,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Kolmogorov-Smirnov test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Pipeline Combination Improves Prediction Performance",
+        "text": "Pipeline pairs with improved performance had a significantly more constrained distribution of overlap values (Figure 2D, p = 0.016, Kolmogorov-Smirnov test) and a significantly smaller relative difference (Figure 2E, p = 0.015, Mann-Whitney U), and these two metrics were independent (Figure 2F)."
+      }
+    },
+    {
+      "id": "33038342-pipeline-pairs-relative-diff-test",
+      "cohort": "p410-tesla-teams",
+      "kind": "comparison-test",
+      "endpoint": "Relative TTIF difference between constituent pipelines in improved vs non-improved combinations",
+      "endpointType": "biomarker",
+      "population": "Pairwise combinations of TESLA prediction pipelines across discovery subjects",
+      "groupBasis": "observed-outcome",
+      "groups": [
+        "Pipeline pairs with improved performance",
+        "Pipeline pairs without improved performance"
+      ],
+      "referenceGroup": "Pipeline pairs without improved performance",
+      "direction": "Smaller relative TTIF difference in improved pipeline pairs",
+      "hypothesisTest": {
+        "pValue": 0.015,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Pipeline Combination Improves Prediction Performance",
+        "text": "Pipeline pairs with improved performance had a significantly more constrained distribution of overlap values (Figure 2D, p = 0.016, Kolmogorov-Smirnov test) and a significantly smaller relative difference (Figure 2E, p = 0.015, Mann-Whitney U), and these two metrics were independent (Figure 2F)."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Average TTIF of paired pipelines",
+        "Combined intersect-and-rerank TTIF"
+      ],
+      "population": "Pairwise combinations of TESLA prediction pipelines across discovery subjects",
+      "coefficient": "spearman",
+      "value": 0.75,
+      "direction": "positive",
+      "hypothesisTest": {
+        "pValue": 1e-16,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Spearman rank correlation"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Pipeline Combination Improves Prediction Performance",
+        "text": "Larger average TTIF values for pairs of pipelines were positively correlated with the combined TTIF values (Figure 2G, rho = 0.75, p < 10−16, Spearman correlation), and pairs of pipelines with improved performance were significantly more likely to produce combined TTIF values that were larger than all previously observed TTIF values from single pipelines for the same patient (OR = 6.06, p = 4*10−9, termed “global improvement”)."
+      }
+    },
+    {
+      "id": "33038342-pipeline-pairs-global-improvement-or",
+      "cohort": "p410-tesla-teams",
+      "kind": "continuous-summary",
+      "endpoint": "Global improvement odds ratio (combined TTIF exceeding all single-pipeline TTIF values for the same patient)",
+      "endpointDefinition": "Odds ratio comparing improved vs non-improved pipeline pairs for producing a global improvement (printed p = 4*10−9; recorded as continuous-summary because numericText does not parse *10− scientific notation required for relative-effect hypothesisTest and no confidence interval is printed)",
+      "endpointType": "biomarker",
+      "population": "Pairwise combinations of TESLA prediction pipelines across discovery subjects",
+      "groupBasis": "single-group",
+      "measure": "Odds ratio (improved vs non-improved pipeline pairs)",
+      "groups": [
+        {
+          "group": "Improved vs non-improved pipeline pairs",
+          "summary": {
+            "statistic": "observed",
+            "value": 6.06
+          }
+        }
+      ],
+      "missingData": "Printed p = 4*10−9 in source text; confidence interval not printed.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Pipeline Combination Improves Prediction Performance",
+        "text": "Larger average TTIF values for pairs of pipelines were positively correlated with the combined TTIF values (Figure 2G, rho = 0.75, p < 10−16, Spearman correlation), and pairs of pipelines with improved performance were significantly more likely to produce combined TTIF values that were larger than all previously observed TTIF values from single pipelines for the same patient (OR = 6.06, p = 4*10−9, termed “global improvement”)."
+      }
+    },
+    {
+      "id": "33038342-improved-pairs-above-median-ttif-global",
+      "cohort": "p410-tesla-teams",
+      "kind": "comparison-test",
+      "endpoint": "Global improvement rate by baseline average TTIF among improved pipeline pairs",
+      "endpointType": "biomarker",
+      "population": "Improved pairwise combinations of TESLA prediction pipelines",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Improved team pairs with above-median TTIF over all patients",
+        "Improved team pairs with below-median TTIF over all patients"
+      ],
+      "referenceGroup": "Improved team pairs with below-median TTIF over all patients",
+      "direction": "Higher global improvement in pairs with above-median TTIF",
+      "hypothesisTest": {
+        "pValue": 0.017,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Pipeline Combination Improves Prediction Performance",
+        "text": "Finally, improved team pairs with above-median TTIF over all patients were more likely to produce prediction results that were global improvements (Figure 2F, p = 0.017, Mann-Whitney U)."
+      }
+    },
+    {
+      "id": "33038342-presentation-binding-affinity-test",
+      "cohort": "p410-tesla-peptides-608",
+      "kind": "comparison-test",
+      "endpoint": "Measured MHC class I binding affinity of immunogenic vs non-immunogenic pMHC",
+      "endpointType": "biomarker",
+      "population": "Tested candidate pMHC peptides from the 6-subject discovery cohort (n = 608 total; 37 immunogenic)",
+      "analysisUnit": "peptides",
+      "groupBasis": "observed-outcome",
+      "groups": [
+        "Immunogenic pMHC",
+        "Non-immunogenic tested pMHC"
+      ],
+      "referenceGroup": "Non-immunogenic tested pMHC",
+      "direction": "Stronger measured MHC binding affinity in immunogenic pMHC",
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U test"
+      },
+      "missingData": "Results text prints exact p = 4*10−6 (asterisk scientific notation not parsed by numericText); structured hypothesisTest records the Figure 3C threshold p < 10−5.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "Immunogenic pMHC had significantly stronger measured binding affinity (Figure 3C; p = 4*10−6, Mann-Whitney U), significantly higher tumor abundance (Figure 3D; p = 0.01, Mann-Whitney U), significantly higher binding stability (Figure 3E, p = 1.4*10−4, Mann-Whitney U), and were significantly less hydrophobic (Figure 3F, p = 0.04, Mann-Whitney U) than non-immunogenic tested pMHC."
+      },
+      "context": {
+        "location": "Figure 3C caption",
+        "text": "(C) Violin plot of binding affinity stratified by peptide immunogenicity. *****p < 10−5, Mann-Whitney U test."
+      }
+    },
+    {
+      "id": "33038342-presentation-tumor-abundance-test",
+      "cohort": "p410-tesla-peptides-608",
+      "kind": "comparison-test",
+      "endpoint": "Tumor RNA abundance of originating gene in immunogenic vs non-immunogenic pMHC",
+      "endpointType": "biomarker",
+      "population": "Tested candidate pMHC peptides from the 6-subject discovery cohort (n = 608 total; 37 immunogenic)",
+      "analysisUnit": "peptides",
+      "groupBasis": "observed-outcome",
+      "groups": [
+        "Immunogenic pMHC",
+        "Non-immunogenic tested pMHC"
+      ],
+      "referenceGroup": "Non-immunogenic tested pMHC",
+      "direction": "Higher tumor abundance in immunogenic pMHC",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "Immunogenic pMHC had significantly stronger measured binding affinity (Figure 3C; p = 4*10−6, Mann-Whitney U), significantly higher tumor abundance (Figure 3D; p = 0.01, Mann-Whitney U), significantly higher binding stability (Figure 3E, p = 1.4*10−4, Mann-Whitney U), and were significantly less hydrophobic (Figure 3F, p = 0.04, Mann-Whitney U) than non-immunogenic tested pMHC."
+      }
+    },
+    {
+      "id": "33038342-presentation-binding-stability-test",
+      "cohort": "p410-tesla-peptides-608",
+      "kind": "comparison-test",
+      "endpoint": "Predicted pMHC binding stability in immunogenic vs non-immunogenic pMHC",
+      "endpointType": "biomarker",
+      "population": "Tested candidate pMHC peptides from the 6-subject discovery cohort (n = 608 total; 37 immunogenic)",
+      "analysisUnit": "peptides",
+      "groupBasis": "observed-outcome",
+      "groups": [
+        "Immunogenic pMHC",
+        "Non-immunogenic tested pMHC"
+      ],
+      "referenceGroup": "Non-immunogenic tested pMHC",
+      "direction": "Higher binding stability in immunogenic pMHC",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U test"
+      },
+      "missingData": "Results text prints exact p = 1.4*10−4 (asterisk scientific notation not parsed by numericText); structured hypothesisTest records the Figure 3E threshold p < 0.001.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "Immunogenic pMHC had significantly stronger measured binding affinity (Figure 3C; p = 4*10−6, Mann-Whitney U), significantly higher tumor abundance (Figure 3D; p = 0.01, Mann-Whitney U), significantly higher binding stability (Figure 3E, p = 1.4*10−4, Mann-Whitney U), and were significantly less hydrophobic (Figure 3F, p = 0.04, Mann-Whitney U) than non-immunogenic tested pMHC."
+      },
+      "context": {
+        "location": "Figure 3E caption",
+        "text": "(E) Violin plot of binding stability stratified by peptide immunogenicity. ***p < 0.001, Mann-Whitney U test."
+      }
+    },
+    {
+      "id": "33038342-presentation-hydrophobicity-test",
+      "cohort": "p410-tesla-peptides-608",
+      "kind": "comparison-test",
+      "endpoint": "Peptide hydrophobicity fraction in immunogenic vs non-immunogenic pMHC",
+      "endpointType": "biomarker",
+      "population": "Tested candidate pMHC peptides from the 6-subject discovery cohort (n = 608 total; 37 immunogenic)",
+      "analysisUnit": "peptides",
+      "groupBasis": "observed-outcome",
+      "groups": [
+        "Immunogenic pMHC",
+        "Non-immunogenic tested pMHC"
+      ],
+      "referenceGroup": "Non-immunogenic tested pMHC",
+      "direction": "Lower hydrophobicity in immunogenic pMHC",
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "Immunogenic pMHC had significantly stronger measured binding affinity (Figure 3C; p = 4*10−6, Mann-Whitney U), significantly higher tumor abundance (Figure 3D; p = 0.01, Mann-Whitney U), significantly higher binding stability (Figure 3E, p = 1.4*10−4, Mann-Whitney U), and were significantly less hydrophobic (Figure 3F, p = 0.04, Mann-Whitney U) than non-immunogenic tested pMHC."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Measured pMHC binding affinity (IC50)",
+        "Predicted pMHC binding stability"
+      ],
+      "population": "Tested candidate pMHC peptides from the 6-subject discovery cohort",
+      "analysisUnit": "peptides",
+      "coefficient": "spearman",
+      "direction": "negative",
+      "hypothesisTest": {
+        "pValue": 1e-15,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Spearman rank correlation"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "However, pMHC binding affinity was significantly inversely correlated with binding stability (Figure 3H, p < 10−15, Spearman rho), and binding stability was positively correlated with the peptide hydrophobicity (Figure 3I, p = 5*10−9, Spearman rho), although this association was less pronounced in immunogenic peptides."
+      }
+    },
+    {
+      "id": "33038342-mutation-position-2-test",
+      "cohort": "p410-tesla-peptides-608",
+      "kind": "comparison-test",
+      "endpoint": "Immunogenicity of peptides with mutation at amino-acid position 2 vs other positions",
+      "endpointType": "biomarker",
+      "population": "Tested candidate pMHC peptides from the 6-subject discovery cohort",
+      "analysisUnit": "peptides",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Peptides with mutation at amino-acid position 2",
+        "Peptides with mutation at other positions"
+      ],
+      "referenceGroup": "Peptides with mutation at other positions",
+      "direction": "Depleted (none of the immunogenic peptides had a position-2 mutation)",
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher's exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "Finally, in this dataset, immunogenic peptides were never derived from mutations that changed the second amino acid in a peptide (p = 0.006; Fisher exact test), although this was the most commonly predicted mutation location, while they were much more likely to be derived from mutations to the third amino acid (p = 0.003; Fisher exact test; Figure 3J)."
+      }
+    },
+    {
+      "id": "33038342-mutation-position-3-test",
+      "cohort": "p410-tesla-peptides-608",
+      "kind": "comparison-test",
+      "endpoint": "Immunogenicity of peptides with mutation at amino-acid position 3 vs other positions",
+      "endpointType": "biomarker",
+      "population": "Tested candidate pMHC peptides from the 6-subject discovery cohort",
+      "analysisUnit": "peptides",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Peptides with mutation at amino-acid position 3",
+        "Peptides with mutation at other positions"
+      ],
+      "referenceGroup": "Peptides with mutation at other positions",
+      "direction": "Enriched for immunogenicity in peptides with a position-3 mutation",
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher's exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "Finally, in this dataset, immunogenic peptides were never derived from mutations that changed the second amino acid in a peptide (p = 0.006; Fisher exact test), although this was the most commonly predicted mutation location, while they were much more likely to be derived from mutations to the third amino acid (p = 0.003; Fisher exact test; Figure 3J)."
+      }
+    },
+    {
+      "id": "33038342-peptides-complete-5-features",
+      "cohort": "p410-tesla-peptides-608",
+      "kind": "observed-proportion",
+      "endpoint": "Tested candidate pMHC peptides with measurements of all five presentation features",
+      "endpointType": "biomarker",
+      "population": "608 tested candidate pMHC peptides from the 6-subject discovery cohort",
+      "analysisUnit": "peptides",
+      "groupBasis": "single-group",
+      "assessment": "Complete data across binding affinity, tumor abundance, binding stability, fraction hydrophobic, and mutational position",
+      "groups": [
+        {
+          "group": "Tested discovery pMHC peptides",
+          "numerator": 286,
+          "denominator": 608
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "286 (out of the 608) peptides had measurements of all 5 of these variables, and it is this set we analyzed."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "TESLA presentation criteria (MHC binding affinity < 34 nM, tumor abundance > 33 TPM, binding stability > 1.4 h)",
+      "referenceStandard": "pMHC multimer-based T-cell immunogenicity assay in patient-matched PBMCs and/or TILs",
+      "population": "286 discovery pMHC peptides with measurements of all five presentation features (29 classified as presented)",
+      "analysisUnit": "peptides",
+      "threshold": "Binding affinity < 34 nM, tumor abundance > 33 TPM, and binding stability > 1.4 h",
+      "validation": "cross-validated",
+      "development": {
+        "selection": "other",
+        "candidatePredictors": 5,
+        "predictors": [
+          "MHC binding affinity",
+          "tumor abundance",
+          "binding stability",
+          "fraction hydrophobic",
+          "mutational position"
+        ],
+        "resamples": 10,
+        "chosenOnEvaluationData": true
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 55
+        },
+        {
+          "measure": "specificity",
+          "percent": 93
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "Using our approach, we identified a set of thresholds on these variables that filtered out 93% of non-immunogenic peptides while maintaining 55% of immunogenic peptides (Figure 3L, p = 3.7*10−8, Fisher’s exact test). This threshold set is composed of binding affinity less than 34 nM, tumor abundance greater than 33 TPM, and binding stability greater than 1.4 h."
+      },
+      "context": {
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "286 (out of the 608) peptides had measurements of all 5 of these variables, and it is this set we analyzed."
+      }
+    },
+    {
+      "id": "33038342-presented-filter-fisher",
+      "cohort": "p410-tesla-peptides-286",
+      "kind": "stated-comparison",
+      "endpoint": "Immunogenicity enrichment of peptides meeting presentation criteria vs failing presentation criteria",
+      "endpointType": "biomarker",
+      "population": "286 discovery pMHC peptides with complete presentation feature measurements",
+      "analysisUnit": "peptides",
+      "groupBasis": "measured-characteristic",
+      "validation": "cross-validated",
+      "groups": [
+        {
+          "group": "Presented pMHC (binding affinity < 34 nM, tumor abundance > 33 TPM, binding stability > 1.4 h)"
+        },
+        {
+          "group": "Non-presented pMHC"
+        }
+      ],
+      "nAnalysed": 286,
+      "direction": "Enriched for immunogenicity among presented pMHC (printed Fisher's exact p = 3.7*10−8)",
+      "numbersIn": "Results text (p = 3.7*10−8 in asterisk scientific notation) and Figure 3L",
+      "testNamed": "Fisher's exact test",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "Using our approach, we identified a set of thresholds on these variables that filtered out 93% of non-immunogenic peptides while maintaining 55% of immunogenic peptides (Figure 3L, p = 3.7*10−8, Fisher’s exact test)."
+      },
+      "context": {
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "286 (out of the 608) peptides had measurements of all 5 of these variables, and it is this set we analyzed."
+      }
+    },
+    {
+      "id": "33038342-filtered-out-low-abundance",
+      "cohort": "p410-tesla-peptides-286",
+      "kind": "observed-proportion",
+      "endpoint": "Filtered-out immunogenic peptides excluded due to low tumor abundance",
+      "endpointType": "biomarker",
+      "population": "10 immunogenic discovery pMHC peptides filtered out by the presentation threshold set",
+      "analysisUnit": "peptides",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Immunogenic peptides filtered out by presentation criteria",
+        "basis": "observed-outcome",
+        "containedIn": "286 discovery pMHC peptides with complete presentation measurements"
+      },
+      "assessment": "Cause of exclusion among immunogenic peptides failing presentation criteria",
+      "groups": [
+        {
+          "group": "Filtered-out immunogenic peptides",
+          "numerator": 5,
+          "denominator": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "Of those immunogenic peptides that were filtered out, 50% (5/10) were filtered out due to low tumor abundance, whereas 40% (4/10) were filtered out by more than one filter (Figure S4)."
+      }
+    },
+    {
+      "id": "33038342-filtered-out-multiple-filters",
+      "cohort": "p410-tesla-peptides-286",
+      "kind": "observed-proportion",
+      "endpoint": "Filtered-out immunogenic peptides excluded by more than one presentation filter",
+      "endpointType": "biomarker",
+      "population": "10 immunogenic discovery pMHC peptides filtered out by the presentation threshold set",
+      "analysisUnit": "peptides",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Immunogenic peptides filtered out by presentation criteria",
+        "basis": "observed-outcome",
+        "containedIn": "286 discovery pMHC peptides with complete presentation measurements"
+      },
+      "assessment": "Cause of exclusion among immunogenic peptides failing presentation criteria",
+      "groups": [
+        {
+          "group": "Filtered-out immunogenic peptides",
+          "numerator": 4,
+          "denominator": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Presentation Features of Immunogenic Peptides",
+        "text": "Of those immunogenic peptides that were filtered out, 50% (5/10) were filtered out due to low tumor abundance, whereas 40% (4/10) were filtered out by more than one filter (Figure S4)."
+      }
+    },
+    {
+      "id": "33038342-presented-immunogenic-rate",
+      "cohort": "p410-tesla-presented-29",
+      "kind": "observed-proportion",
+      "endpoint": "Validated immunogenicity among presented pMHC peptides",
+      "endpointType": "biomarker",
+      "population": "29 discovery pMHC peptides passing all presentation thresholds (MHC binding affinity < 34 nM, tumor abundance > 33 TPM, binding stability > 1.4 h)",
+      "analysisUnit": "peptides",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Presented pMHC peptides",
+        "basis": "measured-characteristic",
+        "containedIn": "286 discovery pMHC peptides with complete presentation measurements"
+      },
+      "assessment": "pMHC multimer-based T-cell immunogenicity assay in patient-matched PBMCs and/or TILs",
+      "groups": [
+        {
+          "group": "Presented pMHC peptides",
+          "numerator": 12,
+          "denominator": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Recognition Features of Immunogenic Peptides",
+        "text": "This pMHC set was comprised of 12 immunogenic peptides and 17 non-immunogenic peptides."
+      },
+      "context": {
+        "location": "RESULTS, Recognition Features of Immunogenic Peptides",
+        "text": "Thus, we considered only the 29 pMHC that passed all of the presentation-associated criteria defined in the previous section."
+      }
+    },
+    {
+      "id": "33038342-recognition-mutual-exclusivity",
+      "cohort": "p410-tesla-presented-29",
+      "kind": "comparison-test",
+      "endpoint": "Mutual exclusivity of low agretopicity (< 0.1) and high foreignness (> 10^-16) among presented pMHC",
+      "endpointType": "biomarker",
+      "population": "29 discovery pMHC peptides passing all presentation thresholds",
+      "analysisUnit": "peptides",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Low agretopicity presented pMHC (group 1)",
+        "High foreignness presented pMHC (group 2)"
+      ],
+      "nAnalysed": 29,
+      "direction": "Mutually exclusive subsets among presented pMHC",
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Binomial test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Recognition Features of Immunogenic Peptides",
+        "text": "These subsets of low agretopicity or high foreignness pMHC were mutually exclusive (p = 0.005, binomial test)."
+      },
+      "context": {
+        "location": "RESULTS, Recognition Features of Immunogenic Peptides",
+        "text": "Thus, we considered only the 29 pMHC that passed all of the presentation-associated criteria defined in the previous section."
+      }
+    },
+    {
+      "id": "33038342-recognized-among-presented-or",
+      "cohort": "p410-tesla-presented-29",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Validated T-cell immunogenicity among presented pMHC by recognition status",
+      "endpointType": "biomarker",
+      "population": "29 discovery pMHC peptides passing all presentation thresholds (12 immunogenic, 17 non-immunogenic)",
+      "analysisUnit": "peptides",
+      "groupBasis": "measured-characteristic",
+      "group": "Recognized presented pMHC (low agretopicity < 0.1 or high foreignness > 10^-16)",
+      "referenceGroup": "Non-recognized presented pMHC",
+      "estimate": 14.3,
+      "nAnalysed": 29,
+      "nEvents": 12,
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher's exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Recognition Features of Immunogenic Peptides",
+        "text": "Recognized peptides were strongly enriched in immunogenic pMHC (Figure 4D; p = 0.003, Fisher’s exact test; odds ratio, 14.3)."
+      },
+      "context": {
+        "location": "RESULTS, Recognition Features of Immunogenic Peptides",
+        "text": "Thus, we considered only the 29 pMHC that passed all of the presentation-associated criteria defined in the previous section. Specifically, the pMHC in this set all had MHC binding affinity stronger than 34 nM, tumor abundance greater than 33 TPM, and binding stability greater than 1.4 h. This pMHC set was comprised of 12 immunogenic peptides and 17 non-immunogenic peptides."
+      }
+    },
+    {
+      "id": "33038342-group1-vs-group2-anchor-mutations",
+      "cohort": "p410-tesla-presented-29",
+      "kind": "comparison-test",
+      "endpoint": "Mutations near anchor residues in low-agretopicity vs high-foreignness presented pMHC",
+      "endpointType": "biomarker",
+      "population": "29 discovery pMHC peptides passing all presentation thresholds",
+      "analysisUnit": "peptides",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Group 1 (low agretopicity presented pMHC)",
+        "Group 2 (high foreignness presented pMHC)"
+      ],
+      "referenceGroup": "Group 2 (high foreignness presented pMHC)",
+      "nAnalysed": 29,
+      "direction": "Group 1 enriched in mutations near anchor residues compared with Group 2",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher's exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Recognition Features of Immunogenic Peptides",
+        "text": "Among the 29 presented peptides, those in group 1 were enriched in mutations near anchor residues compared to those in group 2. (Figure 4E, p = 0.03, Fisher’s exact test)."
+      }
+    },
+    {
+      "id": "33038342-all-four-features-or",
+      "cohort": "p410-tesla-peptides-286",
+      "kind": "continuous-summary",
+      "endpoint": "Immunogenicity enrichment odds ratio for presence of all four presentation and recognition features",
+      "endpointDefinition": "Odds ratio for immunogenicity comparing pMHC meeting all four presentation and recognition features vs lacking one or more (printed Fisher's exact p = 6*10−10; recorded as continuous-summary because numericText does not parse *10− scientific notation required for relative-effect hypothesisTest and no confidence interval is printed)",
+      "endpointType": "biomarker",
+      "population": "286 discovery pMHC peptides with complete presentation feature measurements",
+      "analysisUnit": "peptides",
+      "groupBasis": "single-group",
+      "validation": "cross-validated",
+      "measure": "Odds ratio (all four features present vs absent)",
+      "groups": [
+        {
+          "group": "Presented and recognized pMHC vs others",
+          "n": 286,
+          "summary": {
+            "statistic": "observed",
+            "value": 51.7
+          }
+        }
+      ],
+      "missingData": "Printed Fisher's exact p = 6*10−10 in source text; confidence interval not printed.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Recognition Features of Immunogenic Peptides",
+        "text": "The presence of all four features was very strongly enriched in immunogenic peptides (Figure 4G, p = 6*10−10, Fisher’s exact test; odds ratio: 51.7), filtering out 98% of non-immunogenic peptides while preserving 45% of immunogenic ones."
+      },
+      "context": {
+        "location": "RESULTS, Recognition Features of Immunogenic Peptides",
+        "text": "Our results highlight 4 distinct, independent pMHC features—strong binding affinity, high tumor abundance, high binding stability, and peptide recognition—that when all present, greatly enrich for immunogenicity, and the overlap in these features across the entire 286 pMHC considered in this analysis is shown in Figure 4F."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "TESLA integrated presentation and recognition model (binding affinity < 34 nM, tumor abundance > 33 TPM, binding stability > 1.4 h, and agretopicity < 0.1 or foreignness > 10^-16)",
+      "referenceStandard": "pMHC multimer-based T-cell immunogenicity assay in patient-matched PBMCs and/or TILs",
+      "population": "286 discovery pMHC peptides with complete presentation feature measurements",
+      "analysisUnit": "peptides",
+      "threshold": "All four presentation and recognition features met",
+      "validation": "cross-validated",
+      "development": {
+        "selection": "other",
+        "predictors": [
+          "MHC binding affinity",
+          "tumor abundance",
+          "binding stability",
+          "agretopicity",
+          "foreignness"
+        ],
+        "resamples": 10,
+        "chosenOnEvaluationData": true
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 45
+        },
+        {
+          "measure": "specificity",
+          "percent": 98
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Recognition Features of Immunogenic Peptides",
+        "text": "The presence of all four features was very strongly enriched in immunogenic peptides (Figure 4G, p = 6*10−10, Fisher’s exact test; odds ratio: 51.7), filtering out 98% of non-immunogenic peptides while preserving 45% of immunogenic ones."
+      },
+      "context": {
+        "location": "RESULTS, Recognition Features of Immunogenic Peptides",
+        "text": "Our results highlight 4 distinct, independent pMHC features—strong binding affinity, high tumor abundance, high binding stability, and peptide recognition—that when all present, greatly enrich for immunogenicity, and the overlap in these features across the entire 286 pMHC considered in this analysis is shown in Figure 4F."
+      }
+    },
+    {
+      "id": "33038342-pr-curve-precision-comparison",
+      "cohort": "p410-tesla-peptides-286",
+      "kind": "continuous-summary",
+      "endpoint": "Optimal precision across precision-recall ranking strategies (discovery cohort)",
+      "endpointDefinition": "Precision (%) at the maximum precision-plus-recall cutoff comparing ranking by MHC binding affinity alone (< 20% uniform precision), prioritizing presented pMHC (~50% precision at 55% recall), and prioritizing presented and recognized pMHC (> 70% precision at 45% recall)",
+      "endpointType": "biomarker",
+      "population": "286 discovery pMHC peptides with complete presentation feature measurements",
+      "analysisUnit": "peptides",
+      "groupBasis": "measured-characteristic",
+      "validation": "cross-validated",
+      "measure": "Precision",
+      "measureUnit": "%",
+      "groups": [
+        {
+          "group": "Ranked by measured MHC binding affinity only",
+          "summary": {
+            "statistic": "observed",
+            "value": 20,
+            "relation": "less-than"
+          }
+        },
+        {
+          "group": "Presented pMHC prioritized, then ranked by MHC binding affinity (at 55% recall)",
+          "summary": {
+            "statistic": "observed",
+            "value": 50,
+            "relation": "approximately"
+          }
+        },
+        {
+          "group": "Presented and recognized pMHC prioritized, then ranked by MHC binding affinity (at 45% recall)",
+          "summary": {
+            "statistic": "observed",
+            "value": 70,
+            "relation": "greater-than"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Recognition Features of Immunogenic Peptides",
+        "text": "Ranking pMHC only by their measured MHC binding affinity had a uniform precision less than 20%. Ranking presented pMHC first and then ranking by MHC binding affinity had an optimal precision of ~50% with 55% recall, while ranking presented and recognized pMHC and then ranking by MHC binding affinity had an optimal precision greater than 70% with a recall of 45% (see STAR Methods)."
+      }
+    },
+    {
+      "id": "33038342-submission-feature-pairs-correlated",
+      "cohort": "p410-tesla-teams",
+      "kind": "reported-percentage",
+      "endpoint": "Submission feature pairs with a significant correlation",
+      "endpointType": "biomarker",
+      "population": "All pairwise comparisons among 14 quantitative submission features calculated across TESLA pipeline submissions (note: Figure 5B caption prints 17 submission features)",
+      "analysisUnit": "features",
+      "groupBasis": "single-group",
+      "assessment": "Pairwise correlation screening across submission features (Figure 5A)",
+      "groups": [
+        {
+          "group": "Possible submission feature pairs",
+          "percent": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Submission Features Associated with Pipeline Performance",
+        "text": "In general, there was limited correlation between these values, and only 20% of possible submission feature pairs had a significant correlation (Figure 5A)."
+      }
+    },
+    {
+      "id": "33038342-intervention-mhc-filter-improved",
+      "cohort": "p410-tesla-teams",
+      "kind": "reported-percentage",
+      "endpoint": "Pipeline submissions improved by filtering pMHC with binding affinity > 34 nM",
+      "endpointType": "biomarker",
+      "population": "TESLA consortium pipeline submissions subjected to directed MHC binding-affinity filtering (> 34 nM removed)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Fraction of submissions with improved AUPRC or TTIF after removing pMHC with binding affinity > 34 nM",
+      "groups": [
+        {
+          "group": "AUPRC improved",
+          "percent": 67
+        },
+        {
+          "group": "TTIF improved",
+          "percent": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Directed Interventions Improve Pipeline Performance",
+        "text": "Notably, although filtering on MHC improved only a fraction of submissions (AUPRC, 67%; TTIF, 38%), these values were greatly increased upon filtering for presentation and presentation and recognition."
+      }
+    },
+    {
+      "id": "33038342-melanoma-prna-os-logrank",
+      "cohort": "p410-tesla-melanoma-55",
+      "kind": "comparison-test",
+      "endpoint": "Overall survival stratified by above-median vs below-median PRNA",
+      "endpointDefinition": "Log-rank comparison of overall survival by median predicted and recognized neoantigen abundance (PRNA) in ICI-naive cutaneous melanoma treated with anti-PD-1; note that STAR Methods specifies significance as p < 0.05 whereas Results calls p = 0.063 significant",
+      "endpointType": "clinical",
+      "population": "55 ICI-naive patients with cutaneous melanoma treated with anti-PD-1 who had pre-treatment tumor whole-exome and RNA sequencing (Liu et al., 2019 cohort)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "groups": [
+        "Above-median PRNA",
+        "Below-median PRNA"
+      ],
+      "referenceGroup": "Below-median PRNA",
+      "nAnalysed": 55,
+      "direction": "Longer overall survival in above-median PRNA group (p = 0.063, does not meet the paper's STAR Methods p < 0.05 threshold)",
+      "hypothesisTest": {
+        "pValue": 0.063,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Log-rank test"
+      },
+      "missingData": "Results describes p = 0.063 as 'significantly longer overall survival', conflicting with STAR Methods which defines significance as p < 0.05 and states p values between 0.05 and 0.1 are reported numerically. Hazard ratio, confidence interval, follow-up duration, and survival time origin are not reported in the main text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Predicted and Recognized Neoantigen Abundance Is Associated with Overall Survival to PD1 Blockade",
+        "text": "However, patients with tumors with above-median PRNA values did have significantly longer overall survival than those with below-median PRNA values (Figure 6D, p = 0.063, log rank test)."
+      },
+      "context": {
+        "location": "RESULTS, Predicted and Recognized Neoantigen Abundance Is Associated with Overall Survival to PD1 Blockade",
+        "text": "We applied these metrics to a cohort of 55 melanoma patients homogeneous in treatment (anti-PD1), primary type (cutaneous), and treatment history (ICI-naive), who all had whole exome and RNA-sequencing of tumor biopsy samples before treatment initiation (Liu et al., 2019) (Figure 6A)."
+      }
+    },
+    {
+      "id": "33038342-melanoma-cnb-os-null",
+      "cohort": "p410-tesla-melanoma-55",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival stratified by above-median vs below-median classical neoantigen burden (CNB)",
+      "endpointType": "clinical",
+      "population": "55 ICI-naive patients with cutaneous melanoma treated with anti-PD-1 (Liu et al., 2019 cohort)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Above-median CNB"
+        },
+        {
+          "group": "Below-median CNB"
+        }
+      ],
+      "nAnalysed": 55,
+      "direction": "No significant association between CNB and overall survival",
+      "numbersIn": "Figure 6B",
+      "testNamed": "Log-rank test",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Predicted and Recognized Neoantigen Abundance Is Associated with Overall Survival to PD1 Blockade",
+        "text": "Stratifying this patient cohort by the median value of each metric showed no significant association with CNB or PNA with overall survival (Figures 6B and 6C, p: log rank test)."
+      },
+      "context": {
+        "location": "RESULTS, Predicted and Recognized Neoantigen Abundance Is Associated with Overall Survival to PD1 Blockade",
+        "text": "We applied these metrics to a cohort of 55 melanoma patients homogeneous in treatment (anti-PD1), primary type (cutaneous), and treatment history (ICI-naive), who all had whole exome and RNA-sequencing of tumor biopsy samples before treatment initiation (Liu et al., 2019) (Figure 6A)."
+      }
+    },
+    {
+      "id": "33038342-melanoma-pna-os-null",
+      "cohort": "p410-tesla-melanoma-55",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival stratified by above-median vs below-median predicted neoantigen abundance (PNA)",
+      "endpointType": "clinical",
+      "population": "55 ICI-naive patients with cutaneous melanoma treated with anti-PD-1 (Liu et al., 2019 cohort)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Above-median PNA"
+        },
+        {
+          "group": "Below-median PNA"
+        }
+      ],
+      "nAnalysed": 55,
+      "direction": "No significant association between PNA and overall survival",
+      "numbersIn": "Figure 6C",
+      "testNamed": "Log-rank test",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Predicted and Recognized Neoantigen Abundance Is Associated with Overall Survival to PD1 Blockade",
+        "text": "Stratifying this patient cohort by the median value of each metric showed no significant association with CNB or PNA with overall survival (Figures 6B and 6C, p: log rank test)."
+      },
+      "context": {
+        "location": "RESULTS, Predicted and Recognized Neoantigen Abundance Is Associated with Overall Survival to PD1 Blockade",
+        "text": "We applied these metrics to a cohort of 55 melanoma patients homogeneous in treatment (anti-PD1), primary type (cutaneous), and treatment history (ICI-naive), who all had whole exome and RNA-sequencing of tumor biopsy samples before treatment initiation (Liu et al., 2019) (Figure 6A)."
+      }
+    },
+    {
+      "id": "33038342-melanoma-prna-2yr-os-relative",
+      "cohort": "p410-tesla-melanoma-55",
+      "kind": "relative-change",
+      "endpoint": "Relative likelihood of surviving longer than 2 years in PRNA-high vs PRNA-low melanoma patients",
+      "endpointDefinition": "Approximate (~50%) relative increase in likelihood of surviving longer than 2 years for PRNA-high vs PRNA-low patients; exact 2-year survival rates and confidence interval are not printed in the text",
+      "endpointType": "clinical",
+      "population": "55 ICI-naive patients with cutaneous melanoma treated with anti-PD-1 (Liu et al., 2019 cohort)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 55,
+      "measure": "Likelihood of surviving longer than 2 years",
+      "scale": "percent-change",
+      "direction": "increase",
+      "value": 50,
+      "group": "PRNA-high (above-median PRNA)",
+      "comparator": "PRNA-low (below-median PRNA)",
+      "timepoint": "2 years",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Predicted and Recognized Neoantigen Abundance Is Associated with Overall Survival to PD1 Blockade",
+        "text": "Furthermore, PRNA-high patients were ~50% more likely to survive longer than 2 years."
+      },
+      "context": {
+        "location": "RESULTS, Predicted and Recognized Neoantigen Abundance Is Associated with Overall Survival to PD1 Blockade",
+        "text": "We applied these metrics to a cohort of 55 melanoma patients homogeneous in treatment (anti-PD1), primary type (cutaneous), and treatment history (ICI-naive), who all had whole exome and RNA-sequencing of tumor biopsy samples before treatment initiation (Liu et al., 2019) (Figure 6A)."
+      }
+    },
+    {
+      "id": "33038342-validation-immunogenicity-rate",
+      "cohort": "p410-tesla-validation-310",
+      "kind": "observed-proportion",
+      "endpoint": "Validated T-cell immunogenicity among tested candidate pMHC peptides (independent validation cohort)",
+      "endpointType": "biomarker",
+      "population": "310 candidate pMHC peptides prioritized from tumor sequencing in an independent cohort of 3 melanoma patients",
+      "analysisUnit": "peptides",
+      "groupBasis": "single-group",
+      "validation": "external",
+      "assessment": "Tetramer-based T-cell immunogenicity assay in patient-matched PBMC samples",
+      "groups": [
+        {
+          "group": "Tested validation cohort pMHC peptides",
+          "numerator": 4,
+          "denominator": 310
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "To assess whether the results identified herein are robust beyond our initial cohort, we identified an independent cohort of 3 melanoma patients with whole exome tumor-normal DNA sequencing and tumor RNA sequencing from tissue samples and for which 310 pMHC had been tested for immunogenicity using a tetramer-based assay in patient-matched PBMC samples (Figure S7; Table S7). Of those pMHC tested, 4 were found to be immunogenic (Figure 7A)."
+      }
+    },
+    {
+      "id": "33038342-validation-binding-affinity-test",
+      "cohort": "p410-tesla-validation-310",
+      "kind": "comparison-test",
+      "endpoint": "MHC binding affinity in immunogenic vs non-immunogenic pMHC (independent validation cohort)",
+      "endpointType": "biomarker",
+      "population": "310 candidate pMHC peptides from 3 melanoma patients (4 immunogenic)",
+      "analysisUnit": "peptides",
+      "groupBasis": "observed-outcome",
+      "validation": "external",
+      "groups": [
+        "Immunogenic pMHC",
+        "Non-immunogenic pMHC"
+      ],
+      "referenceGroup": "Non-immunogenic pMHC",
+      "nAnalysed": 310,
+      "nEvents": 4,
+      "direction": "Stronger binding affinity in immunogenic peptides",
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "In this cohort, immunogenic peptides had significantly stronger binding affinity (Figure 7B, p = 0.012, Mann-Whitney U); significantly higher tumor abundance (Figure 7C, p = 0.033, Mann-Whitney U), and longer binding stability (Figure 7D, p = 0.067, Mann-Whitney U)."
+      },
+      "context": {
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "for which 310 pMHC had been tested for immunogenicity using a tetramer-based assay in patient-matched PBMC samples (Figure S7; Table S7). Of those pMHC tested, 4 were found to be immunogenic (Figure 7A)."
+      }
+    },
+    {
+      "id": "33038342-validation-tumor-abundance-test",
+      "cohort": "p410-tesla-validation-310",
+      "kind": "comparison-test",
+      "endpoint": "Tumor RNA abundance in immunogenic vs non-immunogenic pMHC (independent validation cohort)",
+      "endpointType": "biomarker",
+      "population": "310 candidate pMHC peptides from 3 melanoma patients (4 immunogenic)",
+      "analysisUnit": "peptides",
+      "groupBasis": "observed-outcome",
+      "validation": "external",
+      "groups": [
+        "Immunogenic pMHC",
+        "Non-immunogenic pMHC"
+      ],
+      "referenceGroup": "Non-immunogenic pMHC",
+      "nAnalysed": 310,
+      "nEvents": 4,
+      "direction": "Higher tumor abundance in immunogenic peptides",
+      "hypothesisTest": {
+        "pValue": 0.033,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "In this cohort, immunogenic peptides had significantly stronger binding affinity (Figure 7B, p = 0.012, Mann-Whitney U); significantly higher tumor abundance (Figure 7C, p = 0.033, Mann-Whitney U), and longer binding stability (Figure 7D, p = 0.067, Mann-Whitney U)."
+      },
+      "context": {
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "for which 310 pMHC had been tested for immunogenicity using a tetramer-based assay in patient-matched PBMC samples (Figure S7; Table S7). Of those pMHC tested, 4 were found to be immunogenic (Figure 7A)."
+      }
+    },
+    {
+      "id": "33038342-validation-binding-stability-test",
+      "cohort": "p410-tesla-validation-310",
+      "kind": "comparison-test",
+      "endpoint": "Predicted pMHC binding stability in immunogenic vs non-immunogenic pMHC (independent validation cohort)",
+      "endpointType": "biomarker",
+      "population": "310 candidate pMHC peptides from 3 melanoma patients (4 immunogenic)",
+      "analysisUnit": "peptides",
+      "groupBasis": "observed-outcome",
+      "validation": "external",
+      "groups": [
+        "Immunogenic pMHC",
+        "Non-immunogenic pMHC"
+      ],
+      "referenceGroup": "Non-immunogenic pMHC",
+      "nAnalysed": 310,
+      "nEvents": 4,
+      "direction": "Longer binding stability in immunogenic peptides (not statistically significant at p < 0.05)",
+      "hypothesisTest": {
+        "pValue": 0.067,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U test"
+      },
+      "missingData": "Results text prints p = 0.067 whereas Figure 7D caption rounds this to p = 0.06.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "In this cohort, immunogenic peptides had significantly stronger binding affinity (Figure 7B, p = 0.012, Mann-Whitney U); significantly higher tumor abundance (Figure 7C, p = 0.033, Mann-Whitney U), and longer binding stability (Figure 7D, p = 0.067, Mann-Whitney U)."
+      },
+      "context": {
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "for which 310 pMHC had been tested for immunogenicity using a tetramer-based assay in patient-matched PBMC samples (Figure S7; Table S7). Of those pMHC tested, 4 were found to be immunogenic (Figure 7A)."
+      }
+    },
+    {
+      "id": "33038342-validation-presented-or",
+      "cohort": "p410-tesla-validation-310",
+      "kind": "continuous-summary",
+      "endpoint": "Immunogenicity enrichment odds ratio for presentation threshold set (independent validation cohort)",
+      "endpointDefinition": "Odds ratio for immunogenicity among peptides meeting presentation thresholds refit on the validation cohort via repeated random subsampling (printed Fisher's exact p = 9*10−5; recorded as continuous-summary because numericText does not parse *10− scientific notation required for relative-effect hypothesisTest and no confidence interval is printed)",
+      "endpointType": "biomarker",
+      "population": "310 candidate pMHC peptides from 3 melanoma patients (4 immunogenic; 10 classified as presented)",
+      "analysisUnit": "peptides",
+      "groupBasis": "single-group",
+      "validation": "external",
+      "measure": "Odds ratio (presented vs non-presented validation pMHC)",
+      "groups": [
+        {
+          "group": "Presented vs non-presented validation pMHC",
+          "n": 310,
+          "summary": {
+            "statistic": "observed",
+            "value": 116.5
+          }
+        }
+      ],
+      "missingData": "Thresholds were re-identified on the validation cohort using the same repeated-random-subsample method rather than strictly locking discovery-cohort cutoffs. Printed Fisher's exact p = 9*10−5 in source text; confidence interval not printed.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "Applying the same repeated-random-subsample method on these peptides identified a threshold set that incorporated all three of these features with similar values to our initial cohort and that filtered out 97% of non-immunogenic peptides while preserving 75% of immunogenic ones (Figure 7E, p = 9*10−5, odds ratio: 116.5; Fisher’s exact test)."
+      },
+      "context": {
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "for which 310 pMHC had been tested for immunogenicity using a tetramer-based assay in patient-matched PBMC samples (Figure S7; Table S7). Of those pMHC tested, 4 were found to be immunogenic (Figure 7A)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Presentation criteria threshold set refit on validation cohort (binding affinity, tumor abundance, binding stability)",
+      "referenceStandard": "Tetramer-based T-cell immunogenicity assay in patient-matched PBMC samples",
+      "population": "310 candidate pMHC peptides from 3 melanoma patients (4 immunogenic)",
+      "analysisUnit": "peptides",
+      "threshold": "Repeated-random-subsample presentation thresholds refit on validation cohort",
+      "validation": "external",
+      "development": {
+        "selection": "other",
+        "predictors": [
+          "MHC binding affinity",
+          "tumor abundance",
+          "binding stability"
+        ],
+        "resamples": 10,
+        "chosenOnEvaluationData": true
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 75
+        },
+        {
+          "measure": "specificity",
+          "percent": 97
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "Applying the same repeated-random-subsample method on these peptides identified a threshold set that incorporated all three of these features with similar values to our initial cohort and that filtered out 97% of non-immunogenic peptides while preserving 75% of immunogenic ones (Figure 7E, p = 9*10−5, odds ratio: 116.5; Fisher’s exact test)."
+      },
+      "context": {
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "for which 310 pMHC had been tested for immunogenicity using a tetramer-based assay in patient-matched PBMC samples (Figure S7; Table S7). Of those pMHC tested, 4 were found to be immunogenic (Figure 7A)."
+      }
+    },
+    {
+      "id": "33038342-validation-recognized-among-presented",
+      "cohort": "p410-tesla-validation-presented-10",
+      "kind": "reported-percentage",
+      "endpoint": "Recognition criteria met among presented pMHC by immunogenicity status (independent validation cohort)",
+      "endpointType": "biomarker",
+      "population": "10 validation-cohort pMHC peptides meeting all presentation criteria",
+      "analysisUnit": "peptides",
+      "groupBasis": "observed-outcome",
+      "validation": "external",
+      "assessment": "Presence of low agretopicity or high foreignness among presented pMHC peptides",
+      "groups": [
+        {
+          "group": "Immunogenic presented pMHC",
+          "percent": 100
+        },
+        {
+          "group": "Non-immunogenic presented pMHC",
+          "percent": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "Of the remaining 10 pMHC that met all of the “presented” criteria, 100% of immunogenic pMHC also met the recognition criteria (low agretopicity or high foreignness), whereas only 28% of non-immunogenic pMHC did (Figure 7F)."
+      }
+    },
+    {
+      "id": "33038342-validation-presented-and-recognized-or",
+      "cohort": "p410-tesla-validation-310",
+      "kind": "continuous-summary",
+      "endpoint": "Immunogenicity enrichment odds ratio for combined presentation and recognition criteria (independent validation cohort)",
+      "endpointDefinition": "Odds ratio for immunogenicity comparing validation pMHC meeting both presentation and recognition criteria vs not (printed Fisher's exact p = 8*10−6; recorded as continuous-summary because numericText does not parse *10− scientific notation required for relative-effect hypothesisTest and no confidence interval is printed)",
+      "endpointType": "biomarker",
+      "population": "310 candidate pMHC peptides from 3 melanoma patients (4 immunogenic)",
+      "analysisUnit": "peptides",
+      "groupBasis": "single-group",
+      "validation": "external",
+      "measure": "Odds ratio (presented and recognized vs other validation pMHC)",
+      "groups": [
+        {
+          "group": "Presented and recognized vs other validation pMHC",
+          "n": 310,
+          "summary": {
+            "statistic": "observed",
+            "value": 348
+          }
+        }
+      ],
+      "missingData": "Printed Fisher's exact p = 8*10−6 in source text; confidence interval not printed.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "Filtering pMHC on both presentation and recognition criteria achieved a recall of 75% and filtered out 99% of non-immunogenic peptides (Figures 7G and 7H; p = 8*10−6, odds ratio: 348, Fisher’s exact test)."
+      },
+      "context": {
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "for which 310 pMHC had been tested for immunogenicity using a tetramer-based assay in patient-matched PBMC samples (Figure S7; Table S7). Of those pMHC tested, 4 were found to be immunogenic (Figure 7A)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Combined presentation and recognition criteria (independent validation cohort)",
+      "referenceStandard": "Tetramer-based T-cell immunogenicity assay in patient-matched PBMC samples",
+      "population": "310 candidate pMHC peptides from 3 melanoma patients (4 immunogenic)",
+      "analysisUnit": "peptides",
+      "threshold": "Presentation and recognition criteria met",
+      "validation": "external",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 75
+        },
+        {
+          "measure": "specificity",
+          "percent": 99
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7652061/",
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "Filtering pMHC on both presentation and recognition criteria achieved a recall of 75% and filtered out 99% of non-immunogenic peptides (Figures 7G and 7H; p = 8*10−6, odds ratio: 348, Fisher’s exact test)."
+      },
+      "context": {
+        "location": "RESULTS, Validation in an Independent Cohort",
+        "text": "for which 310 pMHC had been tested for immunogenicity using a tetramer-based assay in patient-matched PBMC samples (Figure S7; Table S7). Of those pMHC tested, 4 were found to be immunogenic (Figure 7A)."
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 """A shadow integration in one command, and a recovery in one. Git stays authoritative.
 
-  shadow_sync.py sync DUMP.tsv.gz --out DIR [--git GIT.json] [--commit SHA] [--rebuild | --rebuilt FILE] [--keep]
+  shadow_sync.py sync DUMP.tsv.gz --out DIR [--git GIT.json] [--commit SHA] [--previous OLD.tsv.gz] [--rebuild | --rebuilt FILE] [--keep]
   shadow_sync.py restore EDITION_DIR --config TARGET.json --out DIR [--git GIT.json] [--rebuild | --rebuilt FILE] [--keep]
   shadow_sync.py delta OLD.tsv.gz NEW.tsv.gz
 
@@ -15,7 +15,8 @@ there and compares the two record for record. It refuses a deployment that holds
 `delta` prints what the second dump changes in the first, from the two files alone: what a sync's diff must show.
 
 Each step uses the token of the one scope it needs (stage, promote, export) when the config holds scoped tokens.
-`--git` is the git.json the dump job wrote; with `--rebuild` the corpus is rebuilt from the edition by
+`sync` finds git.json beside dump.tsv.gz unless given `--git`. With `--previous` the plan and the review must
+both equal the delta from that dump. With `--rebuild` the corpus is rebuilt from the edition by
 scripts/convex/phase3-rebuild.ts and its eight fingerprints are compared with git's. That needs about 2 GB here;
 `--rebuilt FILE` takes the output of the same script run elsewhere, and checks it read this edition's files.
 """
@@ -23,6 +24,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -81,9 +83,13 @@ def plan_key(prefix, rows):
 
 def dump_delta(old, new):
     """{(kind, key): add | change | move | retire}: what the dump `new` changes in the dump `old`."""
-    def read(path):
-        return {(r["kind"], r["key"]): (r["rev"], *(r.get(f) for f in PLACE)) for r in dump_rows(path)[1]}
-    before, after = read(old), read(new)
+    return row_delta(dump_rows(old)[1], dump_rows(new)[1])
+
+
+def row_delta(old, new):
+    def index(rows):
+        return {(r["kind"], r["key"]): (r["rev"], *(r.get(f) for f in PLACE)) for r in rows}
+    before, after = index(old), index(new)
     out = {name: "retire" for name in before if name not in after}
     for name, held in after.items():
         if name not in before:
@@ -200,30 +206,91 @@ def write(out, receipt):
     return receipt
 
 
-def sync(scoped, dump, out, commit, schema, top, git_file=None, rebuild=False, rebuilt_file=None, diff_rows=5000, keep=False):
+def dump_metadata(dump):
+    """Both phase3-dump's dump.tsv.gz and a kept wNN-SHA.dump.tsv.gz have a matching git.json."""
+    path = Path(dump)
+    if path.name == "dump.tsv.gz" or path.name.endswith(".dump.tsv.gz"):
+        sibling = path.with_name(path.name.removesuffix("dump.tsv.gz") + "git.json")
+        if sibling.is_file():
+            return sibling
+
+
+def dump_identity(dump, git_file):
+    """Check bytes even for pre-stamp dumps. Never infer a clean checkout from missing metadata."""
+    identity = dict(sha256=sha(Path(dump).read_bytes()))
+    if not git_file:
+        return identity
+    try:
+        git = json.loads(Path(git_file).read_bytes())
+    except (OSError, ValueError) as error:
+        raise Stopped(f"Cannot read {git_file}: {error}") from error
+    if not isinstance(git, dict) or git.get("dumpSha256") != identity["sha256"]:
+        raise Stopped(f"{git_file} was written with another dump")
+    if "commit" in git or "dirty" in git:
+        stamp = git.get("commit")
+        if not isinstance(stamp, str) or not re.fullmatch("[0-9a-f]{40}", stamp) or not isinstance(git.get("dirty"), bool):
+            raise Stopped(f"Invalid commit or dirty flag in {git_file}")
+        identity.update(commit=stamp, dirty=git["dirty"])
+    return identity
+
+
+def sync(scoped, dump, out, commit, schema, top, git_file=None, rebuild=False, rebuilt_file=None, diff_rows=5000, keep=False,
+         allow_commit_mismatch=False, previous=None):
     """Make the deployment hold exactly `dump`, and say what that took. Every step can be repeated."""
     out, seconds = Path(out), {}
     out.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
-    receipt = dict(format=RECEIPT, ok=False, commit=commit, schemaGitSha=schema)
+    receipt = dict(format=RECEIPT, ok=False, commit=commit or schema, schemaGitSha=schema)
     try:
-        resumed = finish_in_flight(scoped)
+        git_file = git_file or dump_metadata(dump)
+        identity = receipt["dump"] = dump_identity(dump, git_file)
+        stamp = identity.get("commit")
+        commit = receipt["commit"] = commit or stamp or schema
+        if stamp and commit != stamp:
+            if not allow_commit_mismatch:
+                raise Stopped(f"Dump commit {stamp} differs from --commit {commit}")
+            receipt["commitMismatchOverridden"] = True
         kinds, rows = timed(seconds, "read", lambda: dump_rows(dump))
-        receipt["dump"] = dict(sha256=sha(Path(dump).read_bytes()), rows=len(rows), kinds=kinds)
-        git = json.loads(Path(git_file).read_bytes()) if git_file else None
-        if git and git["dumpSha256"] != receipt["dump"]["sha256"]:
-            raise Stopped(f"{git_file} was written with another dump: {git['dumpSha256']}")
+        identity.update(rows=len(rows), kinds=kinds)
+        expected = None
+        if previous:
+            prior = dump_identity(previous, dump_metadata(previous))
+            old_kinds, old_rows = dump_rows(previous)
+            expected = timed(seconds, "delta", lambda: row_delta(old_rows, rows))
+            check = receipt["deltaCheck"] = dict(previousSha256=prior["sha256"], deltaRecords=len(expected))
+        # Even resuming an interrupted promotion writes to the deployment. Check identity first.
+        resumed = finish_in_flight(scoped)
+        if previous:
+            # Different starting revisions can give the same list of changes. Verify the baseline too.
+            drift, _ = timed(seconds, "baseline", lambda: plan_shadow(scoped["stage"], old_kinds, old_rows))
+            check["baselineMatches"] = not drift
+            if drift:
+                raise Stopped(f"The deployment differs from --previous by {len(drift)} records")
+            del old_rows
         planned, counts = timed(seconds, "plan", lambda: plan_shadow(scoped["stage"], kinds, rows))
+        if expected is not None:
+            check["planEqualsDelta"] = {(r["kind"], r["key"]): what(r) for r in planned} == expected
+            if not check["planEqualsDelta"]:
+                raise Stopped("The plan differs from the delta against --previous")
         plan = changeset(plan_key("cs-shadow-" + commit[:12], planned), planned, schema, "shadow")
         receipt["changeset"] = dict(land(scoped, plan, seconds), resumed=resumed, puts=sum(1 for r in planned if r["op"] == "put"),
                                     retirements=sum(1 for r in planned if r["op"] == "retire"),
                                     does=tally((r["kind"], what(r)) for r in planned),
                                     unchanged=sum(c["unchanged"] for c in counts.values()))
-        if planned and len(planned) <= diff_rows:
+        # The diff size limit applies to text, never to an explicitly requested review.
+        staged = []
+        if planned and (len(planned) <= diff_rows or expected is not None):
             said, staged, bodies = timed(seconds, "review", lambda: review(scoped["export"], plan["key"]))
             reviewed = tally((r["kind"], status(r)) for r in staged if status(r) in WORDS)
             if reviewed != receipt["changeset"]["does"]:
                 raise Stopped(f"The changeset as reviewed is not the plan: {json.dumps(reviewed)}")
+        if expected is not None:
+            actual = {(r["kind"], r["key"]): status(r) for r in staged}
+            check.update(reviewRows=len(staged), reviewEqualsDelta=actual == expected,
+                         writtenEqualsDelta=receipt["changeset"]["written"] == len(expected))
+            if not check["reviewEqualsDelta"] or check["reviewRows"] != len(expected) or not check["writtenEqualsDelta"]:
+                raise Stopped("The changeset differs from the delta against --previous")
+        if planned and len(planned) <= diff_rows:
             text = render(said, staged, bodies)
             (out / f"diff-{plan['key']}.txt").write_text(text, encoding="utf-8")
             receipt["changeset"]["diff"] = dict(file=f"diff-{plan['key']}.txt", sha256=sha(text.encode()), records=sum(
@@ -357,7 +424,9 @@ def main():
     parser.add_argument("paths", nargs="+")
     parser.add_argument("--out")
     parser.add_argument("--config", help="The deployment's saved site and tokens; the package's own by default")
-    parser.add_argument("--commit", help="sync: the commit the dump was taken at; HEAD by default")
+    parser.add_argument("--commit", help="sync: expected full SHA, defaults to the dump stamp or HEAD for legacy dumps")
+    parser.add_argument("--allow-commit-mismatch", action="store_true", help="sync: record an explicit override of the dump commit")
+    parser.add_argument("--previous", help="sync: check the plan and review record for record against the delta from this dump")
     parser.add_argument("--git", help="The git.json written with the dump: git's eight fingerprints")
     parser.add_argument("--rebuild", action="store_true", help="Rebuild the corpus from the edition here and fingerprint it")
     parser.add_argument("--rebuilt", help="The output of phase3-rebuild.ts --out on this edition's two files, run elsewhere")
@@ -377,7 +446,8 @@ def main():
     head = evidence.git("rev-parse", "HEAD")
     options = dict(git_file=args.git, rebuild=args.rebuild, rebuilt_file=args.rebuilt, keep=args.keep)
     if args.action == "sync":
-        receipt = sync(scoped, args.paths[0], args.out, args.commit or head, head, top, diff_rows=args.diff_rows, **options)
+        receipt = sync(scoped, args.paths[0], args.out, args.commit, head, top, diff_rows=args.diff_rows,
+                       allow_commit_mismatch=args.allow_commit_mismatch, previous=args.previous, **options)
     else:
         receipt = restore(scoped, args.paths[0], args.out, head, top, **options)
     for client in scoped.values():

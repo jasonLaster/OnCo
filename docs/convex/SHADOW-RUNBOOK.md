@@ -1,19 +1,20 @@
 # Convex shadow integration: the runbook and the ledger
 
-*16 December 2026, on `6d53c1455`. Git stays authoritative. Nothing the site reads is changed by a shadow
+*16 December 2026, through `c1e6f42b7`. Git stays authoritative. Nothing the site reads is changed by a shadow
 integration, nothing is pushed or deployed, and the shared local Convex on ports 3210 and 3211 is never used.*
 
-A shadow integration takes the corpus at two consecutive wave commits and shows that a Convex deployment can
+A shadow integration takes the corpus at two wave commits and shows that a Convex deployment can
 follow git from one to the other: the older commit lands as an edition, the newer lands as one changeset that is
 exactly the difference between the two, and each edition exports as the dump it was made from. The mechanism is
 [Phase 3B](PHASE-3B.md)'s `shadow_sync.py`; the schemas reach the deployment directly from
 `src/lib/reasoning/schemas.ts` since [Decision E](PHASE-3.md#decision-e-taken-the-bundle-is-gone).
 
 [Phase 0](PHASE-0.md)'s plan cuts over "after three consecutive integrations whose fingerprints match and whose
-gates pass from the edition". The ledger below counts the first half of that on real waves, and now holds three
-in a row: waves 60 to 61, 61 to 62 and 62 to 63. The second half needs the loader, which is a product change and
-is not written, so no row here says the gates pass from an edition.
-[Three of three](#three-of-three-what-is-proved-and-what-waits) says what the three rows prove and what they do
+gates pass from the edition". The ledger below counts the first half of that on real waves, with three
+single-wave integrations from wave 60 through 63 and a fourth that takes waves 64 through 72 in one changeset.
+The second half needs the loader, which is a product change and is not written, so no row here says the gates
+pass from an edition.
+[Three of three](#three-of-three-what-is-proved-and-what-waits) says what the first three rows prove and what they do
 not.
 
 ## The ledger
@@ -23,8 +24,9 @@ not.
 | 1 | 60 to 61 | `8a52678f3` to `d2494792b` | 143,783 rows, content `6c4b65b2…36e9` | 143,971 rows, content `e906fdfe…17f8` | 188 added, 0 changed, 0 moved, 0 retired | 0 missing, 0 extra, 0 differing, both editions | 8 of 8, both editions | 0 rows written, both | `~/.onco-convex/shadow-integrations/run-1-w60-w61/` |
 | 2 | 61 to 62 | `d2494792b` to `64d7a8bf3` | 143,971 rows, content `e906fdfe…17f8` | 144,522 rows, content `ec5429d2…72f1` | 551 added, 0 changed, 4 moved, 0 retired | 0 missing, 0 extra, 0 differing, both editions | 8 of 8, both editions | 0 rows written, both | `~/.onco-convex/shadow-integrations/run-2-w61-w62/` |
 | 3 | 62 to 63 | `64d7a8bf3` to `da8e8c8c3` | 144,522 rows, content `ec5429d2…72f1` | 144,706 rows, content `27663bcb…506b` | 184 added, 0 changed, 0 moved, 0 retired | 0 missing, 0 extra, 0 differing, both editions | 8 of 8, both editions | 0 rows written, both | `~/.onco-convex/shadow-integrations/run-3-w62-w63/` |
+| 4 | 63 to 72 | `da8e8c8c3` to `c1e6f42b7` | 144,706 rows, content `27663bcb…506b` | 147,909 rows, content `cb3d8985…62fe` | 3,203 added, 6 changed, 4 moved, 0 retired | 0 missing, 0 extra, 0 differing, both editions | 8 of 8, both editions | 0 rows written, both | `~/.onco-convex/shadow-integrations/run-4-w63-to-w72/` |
 
-An integration counts when all of these hold, and each is a field of a receipt or of `delta-check.json`:
+An integration counts when all of these hold, and each is a field of a receipt or, in the first three runs, of `delta-check.json`:
 
 - **The older commit**, into an empty deployment: `ok`, sequence 1, 0 retirements, 0 unchanged, `verify` with 0
   missing, 0 extra and 0 differing, and 8 of 8 fingerprints equal to the `normal` lines of its `git.json`.
@@ -39,8 +41,9 @@ Integrations are consecutive when each starts from the commit the last one ended
 deleted after each run, so the next one syncs its older commit into an empty store again. Its first edition must
 then have the content hash the ledger holds for that commit (for integration 2,
 `e906fdfe4b43a10a1af50e7873e757f1f40599eb276ac815acfa1d58138117f8`, which it had; for integration 3,
-`ec5429d252d328bdcf5c0e3cb97d347e961d9c760bc0391e9d883600c6f272f1`, which it had; for an integration 4,
-`27663bcb4322be85f0c89747139647275611b37c6e8f98d402112765ecbc506b`). The manifest hash will differ, because a
+`ec5429d252d328bdcf5c0e3cb97d347e961d9c760bc0391e9d883600c6f272f1`, which it had; for integration 4,
+`27663bcb4322be85f0c89747139647275611b37c6e8f98d402112765ecbc506b`, which it had). The next run starting at
+wave 72 must reproduce `cb3d8985de921f013b0789d6b2b538e7a98f526318027ff268943e75147362fe`. The manifest hash will differ, because a
 manifest names its sequence and its parent ([Phase 3B](PHASE-3B.md), the recovery drill). So will the hash of
 each `.ndjson` file the previous wave wrote to, because every line says the sequence its record landed at;
 integrations 2 and 3 measure that below.
@@ -156,6 +159,10 @@ When the last integration kept its newer dump, that file is this integration's o
 `git.json` to `$T/dump-old/dump.tsv.gz` and `$T/dump-old/git.json`, check its SHA-256 against the `dump.sha256` of
 that integration's receipt, and make only the `new` worktree and dump. Integration 2 did this.
 
+From integration 4, `phase3-dump.ts` writes the full source `commit` and a boolean `dirty` in `git.json` alongside
+`dumpSha256`. Use a clean checkout for the ledger. When running an older commit's own script, expect an
+unstamped file. Keep the original metadata and verify the archive against its receipt before reuse.
+
 ### 2. A scratch deployment on 3610 and 3611, with scoped tokens
 
 A local deployment keeps its state in `<project>/.convex/local`, so it needs a project directory of its own.
@@ -170,7 +177,8 @@ ln -s "$W/src" "$T/convex/src"; ln -s "$W/node_modules" "$T/convex/node_modules"
 (cd "$P" && CONVEX_AGENT_MODE=anonymous nohup ./node_modules/.bin/convex dev --local-cloud-port 3610 \
   --local-site-port 3611 --typecheck disable --codegen disable --tail-logs disable > "$T/convex-dev.log" 2>&1 &)
 until grep -q "Convex functions ready" "$T/convex-dev.log"; do sleep 1; done
-cat "$P/.convex/local/default/config.json"       # must say cloud 3610, site 3611 before the next two lines
+python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))["ports"] == {"cloud":3610, "site":3611}' \
+  "$P/.convex/local/default/config.json" || exit 1
 HASHES="$(ONCO_EVIDENCE_SITE=http://127.0.0.1:3611 python3 packages/convex-mirror/evidence.py --config "$CFG" tokens)"
 (cd "$P" && ./node_modules/.bin/convex env set ONCO_EVIDENCE_TOKENS "$HASHES")
 ```
@@ -187,7 +195,7 @@ shadow() { python3 packages/convex-mirror/shadow_sync.py sync "$T/dump-$1/dump.t
   --commit "$2" --git "$T/dump-$1/git.json" --out "$RUN/$3" "${@:4}"; }
 shadow old "$OLD" a-sync-old --rebuild
 shadow old "$OLD" b-sync-old-again
-shadow new "$NEW" c-sync-new --rebuild
+shadow new "$NEW" c-sync-new --rebuild --previous "$T/dump-old/dump.tsv.gz"
 shadow new "$NEW" d-sync-new-again
 ```
 
@@ -195,30 +203,32 @@ Each prints its receipt as one line of JSON, writes it to `receipt.json` under i
 when `ok` is true. The third also writes the changeset as a diff. A first sync takes about 3.5 minutes, a wave
 about 50 s and a repeat about 22 s.
 
-### 4. The changeset against the delta
+### 4. Check the commit and the changeset
 
-`sync` checks that the review the deployment returns has the plan's counts. That it is the dump delta record for
-record is checked here, as `phase3b.py` checks it. `reviewEqualsDelta` and `writtenEqualsDelta` must both be
-true:
+`sync` finds `git.json` beside `dump.tsv.gz` and `wNN-SHA.git.json` beside `wNN-SHA.dump.tsv.gz`. Use `--git` for
+other names. Before any deployment call, it checks the dump SHA-256 against that metadata. For a stamped dump
+it uses the stamp unless given `--commit`, which must match all 40 digits. Only `--allow-commit-mismatch`
+permits another label. The receipt retains the requested `commit`, the actual `dump.commit`, `dump.dirty` and
+`commitMismatchOverridden: true` in that case. The override never bypasses the file hash. Legacy dumps still
+use `--commit` or, if omitted, the sync checkout's HEAD. Their receipts have no `dump.commit` or `dump.dirty`.
+The checkout providing the schemas remains `schemaGitSha` in either case.
+
+Use `--previous` on step C only. It checks the live records against the older dump and compares the planned
+changes to the dump delta before staging. After promotion it checks every reviewed (kind, key, action) and the
+write count before cutting the edition, even when the text diff exceeds `--diff-rows`. Check `deltaCheck` in
+step C's receipt. Its `previousSha256` must equal step A's `dump.sha256`, `deltaRecords` and `reviewRows` must
+equal the count in `delta.json`, and `baselineMatches`, `planEqualsDelta`, `reviewEqualsDelta` and
+`writtenEqualsDelta` must all be true. After promotion the older dump is no longer the baseline. Omit
+`--previous` on a repeat or when resuming a sync that already promoted its changeset.
+
+For parity beyond the fingerprints, run the following on the two files from step C. The comparison uses all
+items on all 14 surfaces, with an edited edition as a control. The groups can also run separately with
+`--only ask`, `--only decisions` and `--only payloads`, each with a separate output file.
 
 ```sh
-python3 - "$CFG" "$T/dump-old/dump.tsv.gz" "$T/dump-new/dump.tsv.gz" "$RUN/c-sync-new" <<'EOF'
-import json, sys
-sys.path.insert(0, "packages/convex-mirror")
-from evidence import review, status
-from shadow_sync import clients, dump_delta, tally
-config, old, new, out = sys.argv[1:]
-receipt = json.load(open(out + "/receipt.json"))
-export = clients(json.load(open(config)))["export"]
-expected = dump_delta(old, new)
-_said, staged, _bodies = review(export, receipt["changeset"]["key"])
-reviewed = {(row["kind"], row["key"]): status(row) for row in staged}
-result = dict(reviewRows=len(staged), deltaRecords=len(expected), reviewEqualsDelta=reviewed == expected,
-              writtenEqualsDelta=receipt["changeset"]["written"] == len(expected),
-              does=tally((kind, did) for (kind, _key), did in expected.items()), tip=export("tip"))
-json.dump(result, open(out + "/delta-check.json", "w"), indent=1)
-print(json.dumps(result))
-EOF
+NODE_OPTIONS=--max-old-space-size=14336 npx tsx scripts/convex/phase3-parity-surfaces.ts \
+  "$RUN/c-sync-new/graph.materialised.json.gz" "$RUN/c-sync-new/paper-results.materialised.json.gz" \
+  --out "$RUN/parity.json"
 ```
 
 ### 5. Keep, then tear down
@@ -737,15 +747,108 @@ Tests on this commit: `python3 -m unittest discover -s packages/convex-mirror -p
 (19 live tests skipped, as they are without `ONCO_EVIDENCE_TEST=1`), and
 `node --test packages/convex-mirror/test/*.test.mjs` passed 15 of 15.
 
+## Integration 4: wave 63 to wave 72
+
+*16 December 2026. `da8e8c8c3` to `c1e6f42b7`, 107 commits. This run crossed nine waves in one changeset.
+The four syncs took 5 min 23 s wall time, including the checks between them. The scratch server on 3610 and
+3611 stopped 5 min 33 s after the first sync started. Parity continued from the exported files. All work ran
+locally, with no Modal jobs ($0.00).*
+
+### The two dumps
+
+The wave 63 dump came from integration 3. Its SHA-256 matched both its original metadata and the earlier
+receipt. It predates the stamp, so step A used the full commit from that receipt. Its edition reproduced the
+previous content hash, both materialised files and all eight fingerprints at sequence 1 instead of 2.
+
+The updated dumper ran from a temporary directory against the clean source tree at `c1e6f42b7`. A second
+run from the edited worktree recorded `dirty: true` and produced the same compressed bytes. Step C used
+the clean dump and verified its full stamp without an override. Giving the same archive the wave 63 label produced a
+refusal with zero deployment calls (`rejected-label/receipt.json`). Both editions used the schemas and rebuild
+code from `c1e6f42b7`, including the new `first-response` time origin, inclusive bounds
+(`less-than-or-equal` and `greater-than-or-equal`) and the optional model name for score differences.
+
+| | Wave 63 | Wave 72 |
+| --- | --- | --- |
+| Git commit | `da8e8c8c37b38cf16bf92b181698559b8446fb3c` | `c1e6f42b7458e47420a23faa2cb4ab9190f15921` |
+| Dump SHA-256 | `6372a002e5b3939fda09ab86fe17fc4d2b0d3da393374c44a359d807d4c1cf98` | `25b7aa2c6a4b8637cc47dcf3c1ab2da9ac455147d203d0f89ca5bae13ac41f21` |
+| Content SHA-256 | `27663bcb4322be85f0c89747139647275611b37c6e8f98d402112765ecbc506b` | `cb3d8985de921f013b0789d6b2b538e7a98f526318027ff268943e75147362fe` |
+| Manifest SHA-256 | `9812329e2658fb7257115d4b834c42e35a1928be0d1203f5ddda24e306b88ea0` | `2434c940ffc5c2225d1f39bedfe5839f9b4a21dc8624a8737d096e67b107ccc1` |
+| Rows | 144,706 | 147,909 |
+| Papers | 2,134 | 2,169 |
+| Members of 72 slices | 81,961 | 82,471 |
+
+### What changed
+
+| Kind | Wave 63 | Wave 72 | Net | Changed | Moved | Retired |
+| --- | --- | --- | --- | --- | --- | --- |
+| `paper-result` | 62,650 | 65,343 | +2,693 | 6 | 0 | 0 |
+| `claim` | 25,304 | 25,457 | +153 | 0 | 2 | 0 |
+| `binding` | 24,913 | 25,066 | +153 | 0 | 0 | 0 |
+| `defeater` | 24,586 | 24,739 | +153 | 0 | 2 | 0 |
+| `cohort` | 6,021 | 6,072 | +51 | 0 | 0 | 0 |
+| `model-input`, `consumer`, `decision-model`, `slice`, `cohort-protocol` | 1,232 | 1,232 | 0 | 0 | 0 | 0 |
+| **All** | **144,706** | **147,909** | **+3,203** | **6** | **4** | **0** |
+
+Pools 411 through 428 account for all 2,693 added result rows. Five slices gained graph members. Two claims
+and two defeaters in `metastatic-nsclc` moved forward 11 places apiece and kept their revisions.
+
+This was the first integration to change existing bodies. The six edits were the `sourceConflict` disclosures
+for `28379796/p08-heme-ifm2009-cr`, `32678716/b25-nala-os` and `38252908/csccm-ktr-orr`, and removal of
+`resamples` from results `@29`, `@38` and `@51` of paper 33038342. Trial card and review edits outside the ten
+kinds remain in Git. This check covers only the records in the edition.
+
+### The four steps
+
+| Step | Changeset | Written | Sequence | Missing, extra, differing | Time | Calls |
+| --- | --- | --- | --- | --- | --- | --- |
+| A. Load wave 63 into an empty store | `cs-shadow-da8e8c8c37b3-bedf3727847e` | 144,706 | 1 | 0, 0, 0 | 205.68 s | 919 |
+| B. Repeat wave 63 | none | 0 | 1 | 0, 0, 0 | 23.35 s | 317 |
+| C. Apply waves 64 through 72 | `cs-shadow-c1e6f42b7458-2656e482bafb` | 3,213 | 2 | 0, 0, 0 | 57.85 s | 666 |
+| D. Repeat wave 72 | none | 0 | 2 | 0, 0, 0 | 30.28 s | 323 |
+
+Step C's `--previous` check matched the live baseline to wave 63. The plan and the deployment's review each
+matched all 3,213 (kind, key, action) entries in the dump delta. The write count was 3,213, with 144,696
+records unchanged. Both repeats staged and wrote zero rows, kept their manifests and materialised files and
+left publication in place. The final tip was sequence 2, published 2, with nothing in flight.
+
+### Fingerprints and parity
+
+Both editions matched all eight fingerprints of Git's normal form. Four of eight also matched in Git's
+original key order on each side. Neither matched any line of the unnormalised identity script.
+
+`phase3-parity-surfaces.ts` ran all three groups locally without an item limit. **14 of 14 surfaces were
+byte-identical to Git's normal form**, and the edited control differed on all 14. Wall time from the first
+sync through the last parity result was 13 min 37 s. The checks used the files from step C.
+
+| Group | Items compared |
+| --- | --- |
+| Ask | 25,699 index entries, 136 served files, 43 answers, 107 reasoning cards, 43 retrieval rankings |
+| Decisions | 25,457 claim standings, 807 model evaluations, 77 plans and sets of open questions, 10 graph audits |
+| Payloads | 81 reasoning API files, 149 lineage files, 25,460 proof hashes, 2,169 paper result sets, 82,471 argument records |
+
+**10 of 14 surfaces were also byte-identical to Git as assembled.** Key order differed in 102 lineage files,
+8 paper result sets and 1,462 argument records. In the fourth surface, the graph audits, `staleNotes` walked
+applicability keys in a different order. Sorting both lists confirmed the same 2,476 entries, with 69 positions
+different across 34 claims (`stale-notes.json`). All 2,169 entity records printing results carried the same
+bytes as the edition. No reader was switched to the edition and no page build ran from it.
+
+### Receipts and tests
+
+`~/.onco-convex/shadow-integrations/run-4-w63-to-w72/` holds `results.json`, the four step receipts and
+materialised files, the step C diff, `delta.json`, the parity reports and test logs. The next run can reuse
+`dumps/w72-c1e6f42b7.dump.tsv.gz` with `dumps/w72-c1e6f42b7.git.json`.
+
+The default Python suite passed 44 tests and skipped 19 opt-in tests. With both live suites enabled, all 63
+passed on fresh disposable stores on 3410/3411 and 3610/3611. All 15 Node tests passed. The shared server on
+3210/3211 kept PID 6972 and its 13 December start time. Nothing was pushed or deployed to a hosted service.
+
 ## Friction met on a real wave
 
-Nothing blocked the run and no code was changed. Each of these cost time or needed a step the tools do not
-take, in the order it was met.
+The first three integrations ran without changing code. Integration 4 closes items 1 and 8.
 
-1. **A dump does not say which commit it is.** `phase3-dump.ts` dumps the checkout it runs in and `git.json`
-   holds no commit. `sync --commit` is the operator's word, and the receipt's `commit` is that word. A dump of
-   one commit synced under another's name would produce a receipt that looks right. The dump could record
-   `git rev-parse HEAD` and whether the tree is clean, and `sync` could refuse a `--commit` that differs.
+1. **Closed in integration 4.** Earlier dumps had no commit, so an operator could label a dump with another
+   commit and the receipt would repeat it. [The stamp check](#4-check-the-commit-and-the-changeset) now
+   verifies the label against the metadata before any deployment call.
 2. **A dump of an older commit needs a checkout of it.** A temporary `git worktree add --detach` with a link to
    `node_modules` works. It is two commands a side and a cleanup that the runbook now spells out.
 3. **The dump does not need Modal on this machine.** Phase 3B says it does. Here each took 39 s and about 4 GB
@@ -762,10 +865,9 @@ take, in the order it was met.
    Both receipts say `schemaGitSha` `6d53c1455`, and edition 1 was fingerprinted with code two waves newer than
    its dump, including the cancer hierarchy `phase3-rebuild.ts` reads from the entity corpus. Nothing it reads
    changed between the commits and a rebuild at `8a52678f3` agreed, but that was checked by hand.
-8. **`sync` cannot check its changeset against the previous dump.** Only `phase3b.py` compares the review with
-   `delta` record for record, and it also demands a second deployment for the recovery drill and uses the
-   package's own config. The runbook carries the check as fifteen lines of Python. A `sync --previous OLD.tsv.gz`
-   that fails when the two differ would remove them.
+8. **Closed in integration 4 by `sync --previous`.** Checking the review against the dump delta used to
+   require a separate Python script or the two deployments of the recovery drill. The receipt now carries
+   the check when the older dump is supplied.
 9. **Keeping the manifest means keeping the edition.** `--keep` leaves 138 MB of `.ndjson`; without it the
    `manifest.json` goes too. In this run both were kept, the manifests copied out and the rest deleted. The
    receipt holds every hash the manifest does, so the runbook does not pass `--keep`.

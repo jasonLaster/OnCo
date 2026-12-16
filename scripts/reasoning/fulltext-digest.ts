@@ -383,7 +383,7 @@ With --pmid (default: outline)
   --abstract                 Print the main JATS abstract, including section headings
   --grep REGEX [--max N]     Search sentences and rows (default limit 40)
   --section REGEX | --table LABEL    Repeat in order. Use "Table 2" for a label or 2 for document order.
-  --inventory | --region ID  Source inventory or one region (e.g. t1.r3)
+  --inventory | --region ID  Source inventory or one region (e.g. t1.r3), with JATS breaks spaced as in --grid
   --check TEXT               Test a span without its location (repeatable)
   --pmcid PMC… --grid [--table LABEL] [--json]    Cached headers, rows, footnotes and review flags
   --max-rows N               Limit each --table or --grid to N rows. Cached tables can use --pmcid alone.

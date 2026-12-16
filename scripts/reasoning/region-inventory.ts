@@ -19,6 +19,8 @@ function extract(xml: string) {
   const dom = new JSDOM(xml, { contentType: "text/xml" });
   const article = dom.window.document.querySelector("article");
   if (!article) throw Error("Missing JATS article");
+  // Match the grid and span verifier before reading cell, row or header text.
+  for (const br of article.querySelectorAll("break")) br.replaceWith(" ");
   const regions: Region[] = [];
   const pathOf = (element: Element) => {
     const path: string[] = [];
@@ -73,7 +75,7 @@ function extract(xml: string) {
 // Only cache parsed candidates. No review status or new evidence crosses document versions.
 export function inventory(xml: string, cache?: string, region?: string) {
   // Invalidate flattened quotes without changing the pinned region coordinates.
-  const file = cache && join(cache, parser + "-spacing2-" + digestOf(xml) + ".json");
+  const file = cache && join(cache, parser + "-spacing3-" + digestOf(xml) + ".json");
   let out: ReturnType<typeof extract>;
   if (file && existsSync(file)) out = JSON.parse(readFileSync(file, "utf8"));
   else {

@@ -222,7 +222,7 @@ describe("continual improvement", () => {
     }
     const missing = scoreboard([], null, null);
     expect(missing.suites.some(s => s.status === "passing")).toBe(false);
-    expect(missing.suites.filter(s => s.status === "unavailable")).toHaveLength(4);
+    expect(missing.suites.filter(s => s.status === "unavailable")).toHaveLength(5);
     const failing = scoreboard([], null, { floors: { passed: 1 }, summary: {
       probes: 1, passed: 0, retrieved: 1, figuresStated: 0, caveatsRequired: 0, caveatsStated: 0,
       figuresInRecord: 1, figuresInRows: 1, gaps: { "composition-gap": 1 },

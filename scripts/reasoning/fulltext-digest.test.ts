@@ -45,6 +45,14 @@ function cachedRun(source: string, ...args: string[]) {
   return { ...result, root };
 }
 
+it("keeps a single space at a JATS break in both the inventory row and its cell", () => {
+  const source = xml.replace("<td>346</td>", "<td>31.1<break/>(11.6, 83.4)</td>");
+  const { regions } = JSON.parse(cachedRun(source, "--inventory").stdout);
+  const row = regions.find((r: { id: string }) => r.id === "t2.r1");
+  expect(row.text).toBe("Age | 19 | 31.1 (11.6, 83.4)");
+  expect(row.cells[2].text).toBe("31.1 (11.6, 83.4)");
+});
+
 it("prints only the main JATS abstract with headings, inline text and paragraph boundaries intact", () => {
   const source = xml.replace("</article-meta>", `<abstract abstract-type="teaser"><p>Teaser</p></abstract>
     <abstract><sec><title>Results</title><p>Of 19&#x2009;346, <italic>n</italic> = 10 (2–3%).</p><p>A &amp; B.</p></sec>

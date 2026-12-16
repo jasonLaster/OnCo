@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "base": "fa91a3939",
+  "about": "One reader question per report. Each requested figure is bound to a result row and, where applicable, a named group. Preserve the questions and raise floors only after measuring improvements.",
+  "floors": { "passed": 3, "retrieved": 14, "figuresStated": 5, "trapsAvoided": 3, "caveatsStated": 0 },
+  "probes": [
+    {
+      "id": "checkmate-204", "pmid": "30134131", "pmcid": "PMC8011001", "trial": "checkmate-204",
+      "question": "In the first CheckMate 204 report, how many people with asymptomatic melanoma brain metastases had intracranial clinical benefit from nivolumab plus ipilimumab, out of how many evaluated?",
+      "gold": [
+        { "row": "p415-cm204-ic-cbr", "groups": { "Nivolumab plus ipilimumab": { "numerator": 54, "denominator": 94 } } }
+      ]
+    },
+    {
+      "id": "larotrectinib", "pmid": "29466156", "pmcid": "PMC5857389", "trial": "navigate",
+      "question": "In Drilon's first pooled study of larotrectinib for TRK fusion-positive cancers, what percentage responded by independent review?",
+      "gold": [
+        { "row": "p415-laro-orr-central", "groups": { "Larotrectinib": { "percent": 75 } } }
+      ]
+    },
+    {
+      "id": "nci9673", "pmid": "28223062", "pmcid": "PMC5809128", "trial": "nci9673",
+      "question": "What percentage of patients with previously treated metastatic anal cancer responded to nivolumab in NCI9673?",
+      "gold": [
+        { "row": "anal-scc-nci-orr", "groups": { "Nivolumab": { "percent": 24 } } }
+      ]
+    },
+    {
+      "id": "winther", "pmid": "31011205", "pmcid": "PMC6599610", "trial": "winther",
+      "question": "How many people in WINTHER received treatment guided by DNA testing and how many by RNA testing?",
+      "gold": [
+        { "row": "31011205-navigated-by-arm-consented", "groups": { "Arm A (DNA-guided)": { "numerator": 69 }, "Arm B (RNA-guided)": { "numerator": 38 } } }
+      ]
+    },
+    {
+      "id": "i-predict", "pmid": "31011206", "pmcid": "PMC6553618", "trial": "i-predict",
+      "question": "In I-PREDICT, how many patients in each matching score group were evaluable for disease control and how many for progression-free survival?",
+      "gold": [
+        { "row": "p414-31011206-t2-ms-dcr-prop", "groups": { "Matching Score >50%": { "denominator": 20 }, "Matching Score ≤50%": { "denominator": 49 } } },
+        { "row": "p414-31011206-t2-ms-pfs-med", "groups": { "Matching Score >50%": { "n": 28 }, "Matching Score ≤50%": { "n": 55 } } }
+      ],
+      "traps": "analysis populations"
+    },
+    {
+      "id": "lung-map", "pmid": "33125909", "pmcid": "PMC8109255", "trial": "lung-map",
+      "question": "In Lung-MAP S1400 for squamous lung cancer, how many patients with biomarker results were assigned to a substudy, out of how many, and why do the reported percentages differ?",
+      "gold": [
+        { "row": "p411-s1400-substudy-assignment", "groups": { "Patients with biomarker results": { "numerator": 1404, "denominator": 1674 } } }
+      ],
+      "caveat": { "row": "p411-s1400-substudy-assignment", "manuscriptFigure": "75%", "abstractFigure": "83.9%", "pattern": "manuscript|abstract|denominator|screening registrations" }
+    },
+    {
+      "id": "mypathway", "pmid": "30857956", "pmcid": "PMC6781620", "trial": "mypathway",
+      "question": "In MyPathway, what was the objective response rate to pertuzumab plus trastuzumab for HER2-amplified metastatic colorectal cancer?",
+      "gold": [
+        { "row": "30857956-orr", "groups": { "Pertuzumab + trastuzumab": { "percent": 32 } } }
+      ]
+    },
+    {
+      "id": "national-lung-matrix", "pmid": "32669708", "pmcid": "PMC7116732", "trial": "national-lung-matrix-trial",
+      "question": "What percentage of people screened for the National Lung Matrix Trial in advanced NSCLC went on to a biomarker-matched treatment group?",
+      "gold": [
+        { "row": "p407-nlmt-transition-screened", "groups": { "All screened patients": { "percent": 5.3 } } }
+      ]
+    },
+    {
+      "id": "cobimetinib", "pmid": "30867592", "pmcid": "PMC6438729",
+      "question": "In Diamond's study of cobimetinib for histiocytic neoplasms, what was the overall response rate by PET scan?",
+      "gold": [
+        { "row": "p411-cobi-pet-orr", "groups": { "Cobimetinib": { "percent": 89 } } }
+      ]
+    },
+    {
+      "id": "oak", "pmid": "27979383", "pmcid": "PMC6886121", "trial": "oak",
+      "question": "In OAK, what was median overall survival with atezolizumab versus docetaxel in the intention-to-treat population with previously treated NSCLC?",
+      "gold": [
+        { "row": "p120-oak-os-median", "groups": { "Atezolizumab": { "median": 13.8 }, "Docetaxel": { "median": 9.6 } } }
+      ],
+      "traps": "survival arms"
+    },
+    {
+      "id": "checkmate-214", "pmid": "39098455", "pmcid": "PMC11907766", "trial": "checkmate-214",
+      "question": "At eight years of follow-up in CheckMate 214 for advanced kidney cancer, what was median overall survival for all randomised patients on nivolumab plus ipilimumab versus sunitinib?",
+      "gold": [
+        { "row": "p194-cm-os-itt", "groups": { "Nivolumab plus ipilimumab": { "median": 52.7 }, "Sunitinib": { "median": 37.8 } } }
+      ]
+    },
+    {
+      "id": "aaml1031", "pmid": "32029509", "pmcid": "PMC7327649", "trial": "aaml1031",
+      "question": "In AAML1031 for children with AML, what were three-year event-free and overall survival with and without bortezomib added to chemotherapy, and which arm is listed first?",
+      "gold": [
+        { "row": "p05-heme-aaml1031-efs", "groups": { "Chemotherapy with bortezomib": { "percent": 47.0 }, "Standard chemotherapy": { "percent": 44.8 } } },
+        { "row": "p05-heme-aaml1031-os", "groups": { "Chemotherapy with bortezomib": { "percent": 67.2 }, "Standard chemotherapy": { "percent": 63.6 } } }
+      ],
+      "traps": "bortezomib arms",
+      "caveat": { "row": "p05-heme-aaml1031-efs", "pattern": "(?:control|no bortezomib|chemotherapy alone).{0,30}first|abstract.{0,50}(?:ambiguous|unclear)" }
+    },
+    {
+      "id": "firefly-1", "pmid": "37978284", "pmcid": "PMC10803270", "trial": "firefly-1",
+      "question": "In FIREFLY-1 for paediatric low-grade glioma, how many children responded to tovorafenib out of those evaluable by RANO-HGG and by RAPNO-LGG?",
+      "gold": [
+        { "row": "p28-firefly-rano-orr", "groups": { "Tovorafenib": { "numerator": 46, "denominator": 69 } } },
+        { "row": "p28-firefly-rapno-orr", "groups": { "Tovorafenib": { "numerator": 39, "denominator": 76 } } }
+      ],
+      "traps": "response criteria"
+    },
+    {
+      "id": "ifm-2009", "pmid": "28379796", "pmcid": "PMC6201242", "trial": "ifm-2009",
+      "question": "In IFM 2009 for multiple myeloma, what were the complete response rates with RVD plus transplant versus RVD alone, and do the abstract and full paper agree on the P value?",
+      "gold": [
+        { "row": "p08-heme-ifm2009-cr", "groups": { "RVD with upfront transplant": { "percent": 59 }, "RVD without upfront transplant": { "percent": 48 } }, "pValue": 0.006 }
+      ],
+      "caveat": { "row": "p08-heme-ifm2009-cr", "abstractFigure": "0.03", "pattern": "abstract|pubmed" }
+    },
+    {
+      "id": "nala", "pmid": "32678716", "pmcid": "PMC7499616", "trial": "nala",
+      "question": "In NALA for HER2-positive breast cancer, what was the overall survival hazard ratio for neratinib versus lapatinib with capecitabine, and what P values do the results and abstract give?",
+      "gold": [
+        { "row": "b25-nala-os", "estimate": 0.88, "pValue": 0.2086 }
+      ],
+      "caveat": { "row": "b25-nala-os", "abstractFigure": "0.2098", "pattern": "abstract" }
+    }
+  ]
+}

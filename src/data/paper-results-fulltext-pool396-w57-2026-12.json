@@ -1,0 +1,1547 @@
+{
+  "34261675": [
+    {
+      "id": "34261675-orr",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Patients with advanced unresectable malignant peritoneal mesothelioma after progression on or intolerance to platinum-pemetrexed chemotherapy treated with atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "endpoint": "Confirmed objective response rate per RECIST v1.1 by independent radiology review",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "assessment": "Confirmed per RECIST v1.1 by independent radiology review",
+      "nAnalysed": 20,
+      "followUp": {
+        "statistic": "median",
+        "value": 23.5,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 10.1,
+          "upper": 36.1
+        }
+      },
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "numerator": 8,
+          "denominator": 20,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19.1,
+            "upper": 64.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Efficacy Analyses",
+        "text": "Among 20 evaluable patients, the primary endpoint of confirmed objective response rate (ORR) per Response Evaluation Criteria in Solid Tumors-version1.1 (RECISTv1.1) by independent radiology review (IRR) was 40% (95%CI:19.1–64.0) (8/20 patients) (Figure 1a)."
+      },
+      "context": {
+        "location": "Results › Efficacy Analyses",
+        "text": "At data cutoff, the median follow-up was 23.5 months (range:10.1–36.1)."
+      }
+    },
+    {
+      "id": "34261675-dcr-12wk",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Patients with advanced unresectable malignant peritoneal mesothelioma after progression on or intolerance to platinum-pemetrexed chemotherapy treated with atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "endpoint": "Disease control rate at 12 weeks per RECIST v1.1",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "assessment": "At 12 weeks per RECIST v1.1",
+      "nAnalysed": 20,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "numerator": 19,
+          "denominator": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Efficacy Analyses",
+        "text": "Disease control at 12 and 18 weeks per RECISTv1.1 was seen in 19 (95%) and 17 (85%) patients, respectively."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "Between March 30, 2017, and February 12, 2019, 20 patients were enrolled and treated with AtezoBev."
+      }
+    },
+    {
+      "id": "34261675-dcr-18wk",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Patients with advanced unresectable malignant peritoneal mesothelioma after progression on or intolerance to platinum-pemetrexed chemotherapy treated with atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "endpoint": "Disease control rate at 18 weeks per RECIST v1.1",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "assessment": "At 18 weeks per RECIST v1.1",
+      "nAnalysed": 20,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "numerator": 17,
+          "denominator": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Efficacy Analyses",
+        "text": "Disease control at 12 and 18 weeks per RECISTv1.1 was seen in 19 (95%) and 17 (85%) patients, respectively."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "Between March 30, 2017, and February 12, 2019, 20 patients were enrolled and treated with AtezoBev."
+      }
+    },
+    {
+      "id": "34261675-dor",
+      "cohort": "p396-mpem-atezobev-resp",
+      "population": "Responders with advanced unresectable malignant peritoneal mesothelioma treated with atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "endpoint": "Duration of response",
+      "endpointDefinition": "Time interval between date of first confirmed response and progression",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "nAnalysed": 8,
+      "groups": [
+        {
+          "group": "Responders",
+          "n": 8,
+          "median": 12.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Efficacy Analyses",
+        "text": "Responses were ongoing in 6 (75%) of these 8 patients at data cutoff. Median duration of response (DoR) was 12.8 months (Figure 1b) in responders."
+      }
+    },
+    {
+      "id": "34261675-pfs-median",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Patients with advanced unresectable malignant peritoneal mesothelioma after progression on or intolerance to platinum-pemetrexed chemotherapy treated with atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "nEvents": 10,
+      "maturity": {
+        "eventsObserved": 10,
+        "final": false,
+        "note": "Progression-free survival immature at data cutoff"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 23.5,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 10.1,
+          "upper": 36.1
+        }
+      },
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "median": 17.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.1,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Efficacy Analyses",
+        "text": "At data cutoff, 10 (50%) progression events and 7 (35%) deaths were seen. Most patients progressed within the peritoneal cavity and two (20%) patients had extraperitoneal progression. Median progression-free survival (PFS) was estimated to be 17.6 months (95%CI:9.1-not reached [NR]) and 1-year PFS was 61% (95%CI:35–80) (Figure 1c)."
+      },
+      "context": {
+        "location": "Results › Efficacy Analyses",
+        "text": "At data cutoff, the median follow-up was 23.5 months (range:10.1–36.1)."
+      }
+    },
+    {
+      "id": "34261675-pfs-1yr",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Patients with advanced unresectable malignant peritoneal mesothelioma after progression on or intolerance to platinum-pemetrexed chemotherapy treated with atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "endpoint": "1-year progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "nAnalysed": 20,
+      "nEvents": 10,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "n": 20,
+          "percent": 61,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 35,
+            "upper": 80
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Efficacy Analyses",
+        "text": "At data cutoff, 10 (50%) progression events and 7 (35%) deaths were seen. Most patients progressed within the peritoneal cavity and two (20%) patients had extraperitoneal progression. Median progression-free survival (PFS) was estimated to be 17.6 months (95%CI:9.1-not reached [NR]) and 1-year PFS was 61% (95%CI:35–80) (Figure 1c)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "Between March 30, 2017, and February 12, 2019, 20 patients were enrolled and treated with AtezoBev."
+      }
+    },
+    {
+      "id": "34261675-os-median",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Patients with advanced unresectable malignant peritoneal mesothelioma after progression on or intolerance to platinum-pemetrexed chemotherapy treated with atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "nEvents": 7,
+      "maturity": {
+        "eventsObserved": 7,
+        "final": false,
+        "note": "Median overall survival not reached at data cutoff"
+      },
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "median": "not-reached"
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Efficacy Analyses",
+        "text": "Median overall survival (OS) was not reached at data cutoff. The 1-year OS was 85% (95%CI:60–95) (Figure 1d)."
+      },
+      "context": {
+        "location": "Results › Efficacy Analyses",
+        "text": "At data cutoff, 10 (50%) progression events and 7 (35%) deaths were seen."
+      }
+    },
+    {
+      "id": "34261675-os-1yr",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Patients with advanced unresectable malignant peritoneal mesothelioma after progression on or intolerance to platinum-pemetrexed chemotherapy treated with atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "endpoint": "1-year overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "nAnalysed": 20,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "n": 20,
+          "percent": 85,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 60,
+            "upper": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Efficacy Analyses",
+        "text": "Median overall survival (OS) was not reached at data cutoff. The 1-year OS was 85% (95%CI:60–95) (Figure 1d)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "Between March 30, 2017, and February 12, 2019, 20 patients were enrolled and treated with AtezoBev."
+      }
+    },
+    {
+      "id": "34261675-prior-ttnt",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Patients with advanced unresectable malignant peritoneal mesothelioma treated on NCT03074513, intrapatient comparison of prior platinum-pemetrexed time to next treatment and on-study atezolizumab plus bevacizumab",
+      "groupBasis": "repeated-measurement",
+      "analysis": "exploratory",
+      "endpoint": "Time to next treatment on prior platinum-pemetrexed versus progression-free survival on atezolizumab plus bevacizumab",
+      "endpointDefinition": "Time interval between platinum-pemetrexed initiation and commencement of next line of therapy",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "nAnalysed": 20,
+      "groups": [
+        {
+          "group": "Prior platinum-pemetrexed",
+          "n": 20,
+          "median": 8.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.3,
+            "upper": 10.3
+          }
+        },
+        {
+          "group": "Atezolizumab plus bevacizumab on study",
+          "n": 20,
+          "median": 17.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Efficacy Analyses",
+        "text": "The median time to next treatment on standard of care platinum-pemetrexed treatment prior to enrollment was 8.3 months (95%CI:6.3–10.3) compared to 17·6 months with AtezoBev on study (Figure S4 and S5)."
+      },
+      "context": {
+        "location": "Results › Efficacy Analyses",
+        "text": "We performed an exploratory analysis to assess impact of selection bias pertaining to indolent tumor biology in confounding outcomes by evaluating patient and population dynamics of the study cohort (all 20 patients) prior to enrollment (Supplementary Methods 1)."
+      }
+    },
+    {
+      "id": "34261675-trae-any",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Safety population of patients with advanced unresectable malignant peritoneal mesothelioma who received at least one dose of atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Any-grade treatment-related adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "adverseEventGrade": {
+        "minimum": 1
+      },
+      "assessment": "From initiation of protocol therapy until at least 28 days after last dose per CTCAE v4.0",
+      "nAnalysed": 20,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "numerator": 17,
+          "denominator": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Safety Analyses",
+        "text": "All 20 patients were included in safety analyses and received a median of 15 (range:4–38) cycles of AtezoBev. Mean dose intensity was 99% for atezolizumab and 81% for bevacizumab. Treatment-emergent adverse events (TRAEs) of any grade were reported by 17 (85%) patients (Table 2 and S3)."
+      }
+    },
+    {
+      "id": "34261675-trae-grade3",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Safety population of patients with advanced unresectable malignant peritoneal mesothelioma who received at least one dose of atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 treatment-related adverse events (no grade 4 or 5 events)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "From initiation of protocol therapy until at least 28 days after last dose per CTCAE v4.0",
+      "nAnalysed": 20,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "numerator": 10,
+          "denominator": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Safety Analyses",
+        "text": "Grade 3 TRAEs occurred in 10 (50%) patients; most common were hypertension (40%) and anemia (10%). No grade 4/5 events occurred."
+      },
+      "context": {
+        "location": "Results › Safety Analyses",
+        "text": "All 20 patients were included in safety analyses and received a median of 15 (range:4–38) cycles of AtezoBev."
+      }
+    },
+    {
+      "id": "34261675-trae-discont",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Safety population of patients with advanced unresectable malignant peritoneal mesothelioma who received at least one dose of atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Treatment discontinuation due to grade 3 immune-related adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "During protocol therapy per CTCAE v4.0",
+      "nAnalysed": 20,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "numerator": 2,
+          "denominator": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Safety Analyses",
+        "text": "Two (10%) patients had grade 3 immune-related AEs, pancreatitis and thrombocytopenia managed with corticosteroids, required treatment discontinuation."
+      },
+      "context": {
+        "location": "Results › Safety Analyses",
+        "text": "All 20 patients were included in safety analyses and received a median of 15 (range:4–38) cycles of AtezoBev."
+      }
+    },
+    {
+      "id": "34261675-bev-interrupt",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Safety population of patients with advanced unresectable malignant peritoneal mesothelioma who received at least one dose of atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Bevacizumab dose interruption due to proteinuria",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "During protocol therapy",
+      "nAnalysed": 20,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "numerator": 5,
+          "denominator": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Safety Analyses",
+        "text": "Proteinuria, the only TRAEs that caused dose interruptions (all bevacizumab) occurred in 5 (25%) patients, after a median of 6 cycles."
+      },
+      "context": {
+        "location": "Results › Safety Analyses",
+        "text": "All 20 patients were included in safety analyses and received a median of 15 (range:4–38) cycles of AtezoBev."
+      }
+    },
+    {
+      "id": "34261675-trae-hypertension-g3",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Safety population of patients with advanced unresectable malignant peritoneal mesothelioma who received at least one dose of atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or higher treatment-related hypertension",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "assessment": "On study per CTCAE v4.0",
+      "nAnalysed": 20,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "numerator": 8,
+          "denominator": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Table 2",
+        "text": "Hypertension | 12 (60) | 8 (40)",
+        "tableHeader": "Adverse Event1 | All Grades (%) | Grade ≥ 3 (%)"
+      },
+      "context": {
+        "location": "Results › Safety Analyses",
+        "text": "All 20 patients were included in safety analyses and received a median of 15 (range:4–38) cycles of AtezoBev."
+      }
+    },
+    {
+      "id": "34261675-trae-anemia-g3",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Safety population of patients with advanced unresectable malignant peritoneal mesothelioma who received at least one dose of atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "endpoint": "Grade 3 or higher treatment-related anemia",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "assessment": "On study per CTCAE v4.0",
+      "nAnalysed": 20,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "numerator": 2,
+          "denominator": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Table 2",
+        "text": "Anemia | 2 (10) | 2 (10)",
+        "tableHeader": "Adverse Event1 | All Grades (%) | Grade ≥ 3 (%)"
+      },
+      "context": {
+        "location": "Results › Safety Analyses",
+        "text": "All 20 patients were included in safety analyses and received a median of 15 (range:4–38) cycles of AtezoBev."
+      }
+    },
+    {
+      "id": "34261675-orr-subgroups",
+      "cohort": "p396-mpem-atezobev",
+      "population": "Patients with advanced unresectable malignant peritoneal mesothelioma treated with atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "endpoint": "Objective response rate across clinical subgroups",
+      "endpointType": "surrogate",
+      "kind": "effect-modification-claim",
+      "nAnalysed": 20,
+      "contrast": "Objective response rate on atezolizumab plus bevacizumab",
+      "modifier": "Key clinical subgroups reflecting patient, disease, and pre-study treatment factors",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Patient factors",
+        "Disease factors",
+        "Pre-study treatment factors"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure S2 (uncached supplement)",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Efficacy Analyses",
+        "text": "In a post-hoc analysis, similar ORR was observed across key clinical subgroups reflecting patient, disease, and pre-study treatment factors (Figure S2)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "Between March 30, 2017, and February 12, 2019, 20 patients were enrolled and treated with AtezoBev."
+      }
+    },
+    {
+      "id": "34261675-orr-pdl1",
+      "cohort": "p396-mpem-atezobev-pdl1",
+      "population": "Patients with advanced unresectable malignant peritoneal mesothelioma with evaluable pre-treatment PD-L1 immunohistochemistry treated with atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "endpoint": "Objective response rate by PD-L1 status",
+      "endpointType": "biomarker",
+      "biomarker": "PD-L1 (SP263)",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "PD-L1 positive",
+      "referenceGroup": "PD-L1 negative",
+      "estimate": 2.4,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.2,
+        "upper": 38.0
+      },
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "relation": "greater-than"
+      },
+      "nAnalysed": 13,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Biomarker Analyses",
+        "text": "Responses were seen in both PD-L1 positive and negative cases (44.5% vs. 25.0%; odds-ratio (OR) 2.4, 95%CI:0.2–38.0; P>0.99) and median PD-L1 expression did not differ between responders and non-responders (Figure 2a)."
+      },
+      "context": {
+        "location": "Results › Biomarker Analyses",
+        "text": "PD-L1 and TMB status was determined in 13 (65%) and 14 (70%), respectively."
+      }
+    },
+    {
+      "id": "34261675-orr-emt",
+      "cohort": "p396-mpem-atezobev-rna",
+      "population": "Patients with advanced unresectable malignant peritoneal mesothelioma with evaluable pre-treatment RNA sequencing treated with atezolizumab plus bevacizumab (NCT03074513)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "endpoint": "Objective response rate by epithelial-mesenchymal transition gene-expression score",
+      "endpointType": "biomarker",
+      "biomarker": "EMT gene-expression signature",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "High EMT gene-expression",
+      "referenceGroup": "Low EMT gene-expression",
+      "estimate": 0.03,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.0,
+        "upper": 0.6
+      },
+      "hypothesisTest": {
+        "pValue": 0.029,
+        "relation": "equal"
+      },
+      "nAnalysed": 14,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Biomarker Analyses",
+        "text": "High EMT gene-expression was associated with poorer ORR (14% vs. 86%; OR 0.03, 95%CI:0.0–0.6; P=0.029) but no differences were seen with other scores (Figure S9)."
+      },
+      "context": {
+        "location": "Results › Biomarker Analyses",
+        "text": "We then explored plausible biology underlying efficacy of combined PD-L1 and VEGF blockade using transcriptomic profiling in 14 (70%) patients with evaluable pretreatment tumors."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Pre-treatment EMT gene-signature score",
+        "Magnitude of tumor response to atezolizumab plus bevacizumab"
+      ],
+      "population": "Patients with advanced unresectable malignant peritoneal mesothelioma with evaluable pre-treatment RNA sequencing treated with atezolizumab plus bevacizumab (NCT03074513)",
+      "coefficient": "spearman",
+      "value": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.9
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "n": 14,
+      "biomarker": "EMT gene-expression signature",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563380/",
+        "location": "Results › Biomarker Analyses",
+        "text": "Conversely, the EMT gene-signature scores were lower (favoring an epithelial over mesenchymal phenotype) in responders (median: −0.4 vs. 0.8) compared to non-responders and correlated with the magnitude of response (spearman r: 0.8; 95%CI:0.5–0.9; P=0.0010) (Figure 2b).(24)"
+      },
+      "context": {
+        "location": "Results › Biomarker Analyses",
+        "text": "We then explored plausible biology underlying efficacy of combined PD-L1 and VEGF blockade using transcriptomic profiling in 14 (70%) patients with evaluable pretreatment tumors."
+      }
+    }
+  ],
+  "34413099": [
+    {
+      "id": "34413099-asir-all-sites",
+      "cohort": "p396-lahore-all",
+      "population": "Residents of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry; 58,394 incident malignancies in 58,287 patients; average annual population 11,128,776)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "endpoint": "Age-standardised incidence rate (Segi world standard), all cancer sites combined",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "nAnalysed": 58394,
+      "groups": [
+        {
+          "group": "Females (all ages)",
+          "rate": 103.4
+        },
+        {
+          "group": "Males (all ages)",
+          "rate": 65.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Results › An overview",
+        "text": "Over 10 years, 58 394 new malignancies were recorded in 58 287 patients due to double primaries seen in 107 patients. Female patients were predominant (57.1%), with a female-to-male ratio of 1.3:1. Almost 34% of the patients were in the 50–64 year age-group. Most of the patients were adults (92.2%), followed by children (5.6%) and adolescents (2.2%). Per 100 000 population, for all sites combined, the age-standardised incidence rate (ASIR) was 103.4 in females and 65.6 in males; among children, it was 6.1 and 8.9, in adolescents 8.6 and 11.4 and among adults 167.8 and 103.1, for females and males, respectively (figure 2)."
+      }
+    },
+    {
+      "id": "34413099-asir-adults-all",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "endpoint": "Age-standardised incidence rate (Segi world standard), all cancer sites combined in adults",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 167.8,
+          "events": 31526
+        },
+        {
+          "group": "Adult males (≥20 years)",
+          "rate": 103.1,
+          "events": 22334
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "All sites | 31 526 | 100.0 | 124.4 | 167.8 | 22 334 | 100.0 | 75.3 | 103.1",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-children-all",
+      "cohort": "p396-lahore-children",
+      "population": "Children (0 to 14 years) in Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate (Segi world standard), all cancer sites combined in children",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Girls (0–14 years)",
+          "rate": 6.1,
+          "events": 1270
+        },
+        {
+          "group": "Boys (0–14 years)",
+          "rate": 8.9,
+          "events": 1995
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 1",
+        "text": "All sites | 1270 | 100.0 | 6.0 | 6.1 | 1995 | 100.0 | 8.9 | 8.9 | 529 | 100.0 | 8.6 | 8.6 | 740 | 100.0 | 11.4 | 11.4",
+        "tableHeader": "Incidence rate→ | ICD-10-CM* code | Children (0–14 years) Girls | Children Boys | Adolescent (15–19 years) Females | Adolescent Males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adolescents-all",
+      "cohort": "p396-lahore-adolescents",
+      "population": "Adolescents (15 to 19 years) in Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate (Segi world standard), all cancer sites combined in adolescents",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adolescent females (15–19 years)",
+          "rate": 8.6,
+          "events": 529
+        },
+        {
+          "group": "Adolescent males (15–19 years)",
+          "rate": 11.4,
+          "events": 740
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 1",
+        "text": "All sites | 1270 | 100.0 | 6.0 | 6.1 | 1995 | 100.0 | 8.9 | 8.9 | 529 | 100.0 | 8.6 | 8.6 | 740 | 100.0 | 11.4 | 11.4",
+        "tableHeader": "Incidence rate→ | ICD-10-CM* code | Children (0–14 years) Girls | Children Boys | Adolescent (15–19 years) Females | Adolescent Males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-breast",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of breast cancer (C50) in adults",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 76.7,
+          "events": 14671
+        },
+        {
+          "group": "Adult males (≥20 years)",
+          "rate": 1.4,
+          "events": 286
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Breast | C50 | 14 671 | 46.5 | 57.9 | 76.7 | 286 | 1.3 | 1.0 | 1.4",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-prostate",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult male residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of prostate cancer (C61) in adult males",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult males (≥20 years)",
+          "rate": 10.7,
+          "events": 1974
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Prostate | C61 | – | – | – | – | 1974 | 8.8 | 6.7 | 10.7",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-bladder",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of urinary bladder cancer (C67) in adults",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 2.3,
+          "events": 372
+        },
+        {
+          "group": "Adult males (≥20 years)",
+          "rate": 8.0,
+          "events": 1574
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Urinary bladder | C67 | 372 | 1.2 | 1.5 | 2.3 | 1574 | 7.0 | 5.3 | 8.0",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-lung",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of trachea, bronchus, and lung cancer (C33–C34) in adults",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 2.3,
+          "events": 400
+        },
+        {
+          "group": "Adult males (≥20 years)",
+          "rate": 7.6,
+          "events": 1463
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Trachea, bronchus, lung | C33–C34 | 400 | 1.3 | 1.6 | 2.3 | 1463 | 6.6 | 4.9 | 7.6",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-nhl",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of non-Hodgkin lymphoma (C82–C86, C88.4, C96) in adults",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 5.5,
+          "events": 990
+        },
+        {
+          "group": "Adult males (≥20 years)",
+          "rate": 7.1,
+          "events": 1611
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Non-Hodgkin’s lymphoma | C82–C86, C88.4, C96 | 990 | 3.1 | 3.9 | 5.5 | 1611 | 7.2 | 5.4 | 7.1",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-ovary",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult female residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of ovarian cancer (C56) in adult females",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 7.1,
+          "events": 1375
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Ovary | C56 | 1375 | 4.4 | 5.4 | 7.1 | – | – | – | –",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-corpus-uteri",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult female residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of corpus uteri cancer (C54) in adult females",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 7.1,
+          "events": 1173
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Corpus uteri | C54 | 1173 | 3.7 | 4.6 | 7.1 | – | – | – | –",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-cervix",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult female residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of cervical cancer (C53) in adult females",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 4.1,
+          "events": 774
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Cervix uteri | C53 | 774 | 2.5 | 3.1 | 4.1 | – | – | – | –",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-liver",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of liver cancer (C22) in adults",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 3.7,
+          "events": 605
+        },
+        {
+          "group": "Adult males (≥20 years)",
+          "rate": 5.7,
+          "events": 1144
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Liver | C22 | 605 | 1.9 | 2.4 | 3.7 | 1144 | 5.1 | 3.9 | 5.7",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-colon",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of colon cancer (C18) in adults",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 3.2,
+          "events": 577
+        },
+        {
+          "group": "Adult males (≥20 years)",
+          "rate": 4.0,
+          "events": 882
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Colon | C18 | 577 | 1.8 | 2.3 | 3.2 | 882 | 3.9 | 3.0 | 4.0",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-rectum",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of rectal cancer (C19–C20) in adults",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 2.4,
+          "events": 456
+        },
+        {
+          "group": "Adult males (≥20 years)",
+          "rate": 3.0,
+          "events": 677
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Rectum | C19–C20 | 456 | 1.4 | 1.8 | 2.4 | 677 | 3.0 | 2.3 | 3.0",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-brain",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of brain and nervous system cancer (C70–C72) in adults",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 3.7,
+          "events": 798
+        },
+        {
+          "group": "Adult males (≥20 years)",
+          "rate": 5.8,
+          "events": 1474
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Brain, nervous system | C70–C72 | 798 | 2.5 | 3.1 | 3.7 | 1474 | 6.6 | 5.0 | 5.8",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adult-mouth",
+      "cohort": "p396-lahore-adults",
+      "population": "Adult residents (20 years and older) of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of mouth cancer (C03–C06) in adults",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adult females (≥20 years)",
+          "rate": 2.9,
+          "events": 499
+        },
+        {
+          "group": "Adult males (≥20 years)",
+          "rate": 3.8,
+          "events": 849
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 2",
+        "text": "Mouth | C03–C06 | 499 | 1.6 | 2.0 | 2.9 | 849 | 3.8 | 2.9 | 3.8",
+        "tableHeader": "Incidence rate→ | ICD-10-CM code | Adult females (≥20 years) | Adult males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-child-lymphoid-leukaemia",
+      "cohort": "p396-lahore-children",
+      "population": "Children (0 to 14 years) in Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of lymphoid leukaemia (C91) in children",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Girls (0–14 years)",
+          "rate": 1.6,
+          "events": 332
+        },
+        {
+          "group": "Boys (0–14 years)",
+          "rate": 2.4,
+          "events": 522
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 1",
+        "text": "Lymphoid leukaemia | C91 | 332 | 26.1 | 1.6 | 1.6 | 522 | 26.2 | 2.3 | 2.4 | 17 | 3.2 | 0.3 | 0.3 | 36 | 4.9 | 0.6 | 0.6",
+        "tableHeader": "Incidence rate→ | ICD-10-CM* code | Children (0–14 years) Girls | Children Boys | Adolescent (15–19 years) Females | Adolescent Males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-child-hodgkin",
+      "cohort": "p396-lahore-children",
+      "population": "Children (0 to 14 years) in Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of Hodgkin lymphoma (C81) in children",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Girls (0–14 years)",
+          "rate": 0.3,
+          "events": 64
+        },
+        {
+          "group": "Boys (0–14 years)",
+          "rate": 1.0,
+          "events": 242
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 1",
+        "text": "Hodgkin’s lymphoma | C81 | 64 | 5.0 | 0.3 | 0.3 | 242 | 12.1 | 1.1 | 1.0 | 37 | 7.0 | 0.6 | 0.6 | 65 | 8.8 | 1.0 | 1.0",
+        "tableHeader": "Incidence rate→ | ICD-10-CM* code | Children (0–14 years) Girls | Children Boys | Adolescent (15–19 years) Females | Adolescent Males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-child-brain",
+      "cohort": "p396-lahore-children",
+      "population": "Children (0 to 14 years) in Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of brain and nervous system cancer (C70–C72) in children",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Girls (0–14 years)",
+          "rate": 0.7,
+          "events": 160
+        },
+        {
+          "group": "Boys (0–14 years)",
+          "rate": 0.9,
+          "events": 207
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 1",
+        "text": "Brain, nervous system | C70–C72 | 160 | 12.6 | 0.8 | 0.7 | 207 | 10.4 | 0.9 | 0.9 | 67 | 12.7 | 1.1 | 1.1 | 100 | 13.5 | 1.5 | 1.5",
+        "tableHeader": "Incidence rate→ | ICD-10-CM* code | Children (0–14 years) Girls | Children Boys | Adolescent (15–19 years) Females | Adolescent Males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adolescent-bone",
+      "cohort": "p396-lahore-adolescents",
+      "population": "Adolescents (15 to 19 years) in Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of bone cancer (C40–C41) in adolescents",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adolescent females (15–19 years)",
+          "rate": 1.2,
+          "events": 73
+        },
+        {
+          "group": "Adolescent males (15–19 years)",
+          "rate": 2.2,
+          "events": 142
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 1",
+        "text": "Bone | C40–C41 | 95 | 7.5 | 0.4 | 0.4 | 120 | 6.0 | 0.5 | 0.5 | 73 | 13.8 | 1.2 | 1.2 | 142 | 19.2 | 2.2 | 2.2",
+        "tableHeader": "Incidence rate→ | ICD-10-CM* code | Children (0–14 years) Girls | Children Boys | Adolescent (15–19 years) Females | Adolescent Males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adolescent-brain",
+      "cohort": "p396-lahore-adolescents",
+      "population": "Adolescents (15 to 19 years) in Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of brain and nervous system cancer (C70–C72) in adolescents",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adolescent females (15–19 years)",
+          "rate": 1.1,
+          "events": 67
+        },
+        {
+          "group": "Adolescent males (15–19 years)",
+          "rate": 1.5,
+          "events": 100
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 1",
+        "text": "Brain, nervous system | C70–C72 | 160 | 12.6 | 0.8 | 0.7 | 207 | 10.4 | 0.9 | 0.9 | 67 | 12.7 | 1.1 | 1.1 | 100 | 13.5 | 1.5 | 1.5",
+        "tableHeader": "Incidence rate→ | ICD-10-CM* code | Children (0–14 years) Girls | Children Boys | Adolescent (15–19 years) Females | Adolescent Males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-asir-adolescent-nhl",
+      "cohort": "p396-lahore-adolescents",
+      "population": "Adolescents (15 to 19 years) in Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Age-standardised incidence rate of non-Hodgkin lymphoma (C82–C86, C88.4, C96) in adolescents",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Adolescent females (15–19 years)",
+          "rate": 0.4,
+          "events": 25
+        },
+        {
+          "group": "Adolescent males (15–19 years)",
+          "rate": 1.4,
+          "events": 88
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Table 1",
+        "text": "Non-Hodgkin’s lymphoma | C82–C86, C88.4, C96 | 87 | 6.9 | 0.4 | 0.4 | 193 | 9.7 | 0.9 | 0.8 | 25 | 4.7 | 0.4 | 0.4 | 88 | 11.9 | 1.4 | 1.4",
+        "tableHeader": "Incidence rate→ | ICD-10-CM* code | Children (0–14 years) Girls | Children Boys | Adolescent (15–19 years) Females | Adolescent Males"
+      },
+      "context": {
+        "location": "Methods › Study population › Study design and incidence rates",
+        "text": "The rates computed were standardised using the Segi world standard and presented per 100 000 population.23"
+      }
+    },
+    {
+      "id": "34413099-peak-age-specific-rate",
+      "cohort": "p396-lahore-all",
+      "population": "Residents of Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Peak age-specific all-sites cancer incidence rate",
+      "endpointType": "clinical",
+      "kind": "incidence-rate",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Females (55–65 year age-group)",
+          "rate": 420
+        },
+        {
+          "group": "Males (60–70 year age-group)",
+          "rate": 330
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Results › Age-specific incidence rates",
+        "text": "The age-specific incidence rates were higher for females than for males reaching a peak of 420 per 100 000 females in the 55–65 year age-group and 330 per 100 000 males in the 60–70 year age-group (figure 5)."
+      }
+    },
+    {
+      "id": "34413099-age-at-diagnosis-sex",
+      "cohort": "p396-lahore-all",
+      "population": "Incident cancer cases in Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Mean age at cancer diagnosis by sex",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis",
+      "measureUnit": "years",
+      "nAnalysed": 58394,
+      "groups": [
+        {
+          "group": "Females",
+          "n": 33325,
+          "summary": {
+            "statistic": "mean",
+            "value": 48.5,
+            "spread": {
+              "type": "sd",
+              "value": 16.4
+            }
+          }
+        },
+        {
+          "group": "Males",
+          "n": 25069,
+          "summary": {
+            "statistic": "mean",
+            "value": 49.8,
+            "spread": {
+              "type": "sd",
+              "value": 20.5
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Results › Descriptive statistics",
+        "text": "For cancers in females (N=33 325), the mean age was 48.5±16.4 (0–106 years), median and mode 50 years, and for breast cancer (14 975 cases), mean 50.1±12.9 (7–94 years), and median and mode 50 years. In males (N=25 069), the mean age was 49.8±20.5 (0–116 years), median 54 years, and mode 60 years and, for prostate cancer (1974 cases), mean 68.9±9.8 (22–116 years), and median and mode 70 years."
+      },
+      "context": {
+        "location": "Results › An overview",
+        "text": "Over 10 years, 58 394 new malignancies were recorded in 58 287 patients due to double primaries seen in 107 patients."
+      }
+    },
+    {
+      "id": "34413099-age-at-diagnosis-breast-prostate",
+      "cohort": "p396-lahore-all",
+      "population": "Incident breast and prostate cancer cases in Lahore district, Pakistan, 2010 to 2019 (Punjab Cancer Registry)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "endpoint": "Mean age at diagnosis for breast cancer and prostate cancer",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Breast cancer",
+          "n": 14975,
+          "summary": {
+            "statistic": "mean",
+            "value": 50.1,
+            "spread": {
+              "type": "sd",
+              "value": 12.9
+            }
+          }
+        },
+        {
+          "group": "Prostate cancer",
+          "n": 1974,
+          "summary": {
+            "statistic": "mean",
+            "value": 68.9,
+            "spread": {
+              "type": "sd",
+              "value": 9.8
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8378360/",
+        "location": "Results › Descriptive statistics",
+        "text": "For cancers in females (N=33 325), the mean age was 48.5±16.4 (0–106 years), median and mode 50 years, and for breast cancer (14 975 cases), mean 50.1±12.9 (7–94 years), and median and mode 50 years. In males (N=25 069), the mean age was 49.8±20.5 (0–116 years), median 54 years, and mode 60 years and, for prostate cancer (1974 cases), mean 68.9±9.8 (22–116 years), and median and mode 70 years."
+      }
+    }
+  ]
+}

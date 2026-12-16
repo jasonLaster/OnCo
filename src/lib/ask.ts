@@ -12,11 +12,24 @@
 import type { Kind } from "./kinds";
 import { normaliseName } from "./search-rank";
 import { regionFromQuestion } from "./ask-index";
-import { fuseRanks, tokenize } from "./semantic";
+import { fuseRanks, GENERIC_WORDS, tokenize } from "./semantic";
 import { isScopedEvidenceField, scopedEvidencePassages, type ScopedFields } from "./scoped-evidence-text";
 
 export type Passage = { text: string; field: string };
-export type AskRecord = { id: string; kind: Kind; name: string; route: string; tldr: string; passages: Passage[] };
+/**
+ * A disagreement the source itself prints: a reported result whose publication gives a second, different reading
+ * (paper-result.ts `sourceConflict`), or a caveat on the record that restates one. `figures` are the figures the
+ * caveat is about; it travels with any answer sentence from the same record that states one of them, or, for a
+ * record-wide caveat (`scope: "record"`), with any sentence from the record that states a figure at all.
+ */
+export type Conflict = { text: string; field: string; figures: string[]; scope: "figure" | "record" };
+/**
+ * A paper's reviewed result row as Ask reads it: the figures its quote from the publication states, the kind of result
+ * (paper-result.ts), and the words of what it measures (measureWords of its endpoint), so Ask can tell a sentence that
+ * states the paper's own figure for a measure from one that rounds it or happens to share a number.
+ */
+export type VerifiedResult = { kind: string; figures: string[]; measures: string[] };
+export type AskRecord = { id: string; kind: Kind; name: string; route: string; tldr: string; passages: Passage[]; conflicts?: Conflict[]; results?: VerifiedResult[] };
 export type Cited = { text: string; cite: number; field: string; score: number };
 export type Source = { id: string; kind: Kind; name: string; route: string };
 export type Answer = { sentences: Cited[]; sources: Source[]; confidence: "high" | "medium" | "low"; note?: string };
@@ -32,6 +45,8 @@ export type EntityLike = ScopedFields & {
   outcomes?: Array<{ endpoint: string; unit?: string; arms: Array<{ name: string; value?: number; n?: number }>; hr?: number; p?: string }>;
   approvals?: Array<{ region: string; year: number; indication: string }>;
   dosing?: { route: string; schedule: string };
+  /** A paper's reviewed result rows (src/data/paper-results.ts); Ask reads their kind, endpoint, quoted source and any recorded conflict. */
+  reportedResults?: ReadonlyArray<{ kind?: string; endpoint?: string; source?: { text: string }; sourceConflict?: { text: string; location: string; note: string } }>;
 };
 
 /** Split prose into sentences; keeps abbreviations like "vs." and decimals intact well enough for display. */
@@ -80,11 +95,84 @@ export function recordFromEntity(e: EntityLike, route: string): AskRecord {
   // These statements retain the whole scoped observation. Sentence splitting could detach a threshold,
   // hypothesis or local recruitment claim from the subject, model, facility or date that qualifies it.
   p.push(...scopedEvidencePassages(e));
-  return { id: e.id, kind: e.kind, name: e.name, route, tldr: e.tldr, passages: p };
+  const conflicts = sourceConflicts(e, p);
+  const results: VerifiedResult[] = (e.reportedResults ?? []).map((r) => ({ kind: r.kind ?? "", figures: figuresOf(r.source?.text ?? ""),
+    measures: measureWords(r.endpoint ?? "") })).filter((r) => r.figures.length && r.measures.length);
+  return { id: e.id, kind: e.kind, name: e.name, route, tldr: e.tldr, passages: p, ...(conflicts.length ? { conflicts } : {}), ...(results.length ? { results } : {}) };
 }
 
-/** Generic words that should not count as evidence that a sentence answers the question. */
-const GENERIC = new Set(["cancer", "patient", "treatment", "drug", "trial", "study", "use", "used", "also", "one", "two", "first", "new", "year", "high", "low", "cell", "disease"]);
+/**
+ * The figures a text states, as numbers with grouping commas and trailing zeros dropped: "1,365,248 (14.23%)" gives
+ * 1365248 and 14.23, "USD 990.40" gives 990.4. Whole numbers under ten and years (1900 to 2099) are not counted:
+ * they are counts of arms, grades and dates more often than results.
+ */
+export function figuresOf(text: string): string[] {
+  const out = new Set<string>();
+  for (const m of text.matchAll(/(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?!\d|,\d{3})/g)) {
+    const whole = m[1].replace(/,/g, ""), n = Number(whole + (m[2] ?? ""));
+    if (!Number.isFinite(n)) continue;
+    if (!m[2] && (n < 10 || (n >= 1900 && n <= 2099 && whole.length === 4))) continue;
+    out.add(String(n));
+  }
+  return [...out];
+}
+
+/**
+ * The figures in a text that could only be a result: a decimal, a percentage, or a whole number of 100 or more.
+ * "Aged 16", "five regions" and "grade 3" are thresholds and counts that a result row may share by chance.
+ */
+export function distinctiveFigures(text: string): string[] {
+  const out = new Set<string>();
+  for (const m of text.matchAll(/(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?!\d|,\d{3})(\s?%)?/g)) {
+    const whole = m[1].replace(/,/g, ""), n = Number(whole + (m[2] ?? ""));
+    if (!Number.isFinite(n) || (!m[2] && whole.length === 4 && n >= 1900 && n <= 2099)) continue;
+    if (m[2] || m[3] || n >= 100) out.add(String(n));
+  }
+  return [...out];
+}
+
+/**
+ * The words that name what a result measures, cut to six letters so "incident" and "incidence", "diagnosed" and
+ * "diagnoses" meet. Read from the row's endpoint only: its definition adds method words ("person-years", "recorded")
+ * that any sentence about the cohort shares.
+ */
+export function measureWords(text: string): string[] {
+  return [...new Set(tokenize(text).filter((t) => t.length > 3 && !GENERIC.has(t) && !/^\d/.test(t)).map((t) => t.slice(0, 6)))];
+}
+
+/** Fields that state what a paper found, as against its caveats and limitations. */
+const FINDING_FIELDS = new Set(["TL;DR", "summary", "result", "outcome", "findings", "what it means", "plain language"]);
+
+/**
+ * The disagreements a paper's own result rows record, as caveats Ask can carry beside a figure. A row's conflict note
+ * is about the figures it names that the row's quoted reading also holds; a caveat already on the record that names
+ * a figure from any conflict restates the disagreement for the paper as a whole. Notes repeated across rows are kept once.
+ */
+function sourceConflicts(e: EntityLike, passages: Passage[]): Conflict[] {
+  const rows = (e.reportedResults ?? []).filter((r) => r.sourceConflict?.note);
+  if (!rows.length) return [];
+  const out: Conflict[] = [], seen = new Set<string>(), conflictFigures = new Set<string>();
+  for (const r of rows) {
+    const c = r.sourceConflict!;
+    for (const f of [...figuresOf(c.note), ...figuresOf(c.text)]) conflictFigures.add(f);
+    const kept = new Set(figuresOf(r.source?.text ?? ""));
+    const text = sentences(c.note)[0];
+    const figures = figuresOf(text ?? "").filter((f) => kept.has(f));
+    if (!text || !figures.length || seen.has(text)) continue;
+    seen.add(text);
+    out.push({ text, field: "source conflict", figures, scope: "figure" });
+  }
+  for (const p of passages) {
+    if (p.field !== "caveats" || seen.has(p.text)) continue;
+    const figures = figuresOf(p.text).filter((f) => conflictFigures.has(f));
+    // Two shared figures, not one: a lone "12" or "95" can be anything.
+    if (figures.length >= 2) { seen.add(p.text); out.push({ text: p.text, field: p.field, figures, scope: "record" }); }
+  }
+  return out;
+}
+
+/** Generic words that should not count as evidence that a sentence answers the question (semantic.ts GENERIC_WORDS). */
+const GENERIC = GENERIC_WORDS;
 
 export type ComposeOptions = { maxSentences?: number; perRecord?: number };
 
@@ -93,7 +181,14 @@ export type ComposeOptions = { maxSentences?: number; perRecord?: number };
  *   coverage  share of the question's informative tokens present (weighted by rarity across candidates)
  *   field     TL;DR +0.12, outcome or result +0.08 (they carry the numbers), plain language +0.04
  *   rank      +0.10 for the top retrieved record falling to 0 for the last
+ *   figure    +0.10 when the question asks for a quantity (asksForFigure) and the sentence states one (figuresOf)
  * Records are assumed to be in retrieval order. Near-duplicate sentences are dropped.
+ *
+ * Two rules then keep a figure whole, each adding at most one sentence per record. When the question asks for a
+ * quantity, a paper in the answer adds its best sentence stating a figure its reviewed results verify (verifiedFigures):
+ * the TL;DR often rounds ("about 990 US dollars") what a finding gives exactly (990.40), and rounding a figure away
+ * from its source turns it into a verdict (docs/TONE.md). And a disagreement the source prints about a figure the
+ * answer states travels with it (conflictsFor), so the reader is not handed one reading of a paper that gives two.
  */
 export function composeAnswer(question: string, records: AskRecord[], opts: ComposeOptions = {}): Answer {
   const maxSentences = opts.maxSentences ?? 6, perRecord = opts.perRecord ?? 2;
@@ -101,9 +196,10 @@ export function composeAnswer(question: string, records: AskRecord[], opts: Comp
   const sources: Source[] = records.map((r) => ({ id: r.id, kind: r.kind, name: r.name, route: r.route }));
   if (!records.length) return { sentences: [], sources, confidence: "low", note: "OnCo has no record close to this question." };
 
-  type Cand = { r: number; i: number; text: string; field: string; toks: Set<string>; score: number };
+  type Cand = { r: number; i: number; text: string; field: string; toks: Set<string>; score: number; figures: string[] };
   const cands: Cand[] = [];
-  records.forEach((r, ri) => r.passages.forEach((p, pi) => cands.push({ r: ri, i: pi, text: p.text, field: p.field, toks: new Set(tokenize(p.text)), score: 0 })));
+  const quantity = asksForFigure(question);
+  records.forEach((r, ri) => r.passages.forEach((p, pi) => cands.push({ r: ri, i: pi, text: p.text, field: p.field, toks: new Set(tokenize(p.text)), score: 0, figures: quantity ? figuresOf(p.text) : [] })));
   // Rarity of each question token across candidate sentences: a token in every sentence carries little.
   const df = new Map<string, number>();
   for (const t of qTokens) df.set(t, cands.filter((c) => c.toks.has(t)).length);
@@ -117,7 +213,8 @@ export function composeAnswer(question: string, records: AskRecord[], opts: Comp
     const field = c.field === "TL;DR" ? 0.12 : c.field === "outcome" || c.field === "result" ? 0.08 : c.field === "plain language" ? 0.04 : 0;
     const rank = 0.1 * (1 - c.r / Math.max(1, records.length));
     const named = nameHit[c.r] && c.field === "TL;DR" ? 0.15 : 0;
-    c.score = covered + field + rank + named;
+    const figure = c.figures.length ? FIGURE_BONUS : 0;
+    c.score = covered + field + rank + named + figure;
   }
   cands.sort((a, b) => b.score - a.score || a.r - b.r || a.i - b.i);
 
@@ -136,6 +233,8 @@ export function composeAnswer(question: string, records: AskRecord[], opts: Comp
   }
   // Fall back to the top record's TL;DR so the reader always gets an orientation sentence.
   if (!chosen.length) { const t = cands.find((c) => c.r === 0 && c.field === "TL;DR"); if (t) chosen.push(t); }
+  if (quantity) chosen.push(...verifiedFigures(question, records, cands, chosen));
+  chosen.push(...conflictsFor(records, chosen));
 
   // Present in record order, then original order, with citation numbers in order of first appearance.
   chosen.sort((a, b) => a.r - b.r || a.i - b.i);
@@ -150,6 +249,86 @@ export function composeAnswer(question: string, records: AskRecord[], opts: Comp
   const confidence: Answer["confidence"] = best >= 0.55 && used.length >= 2 ? "high" : best >= 0.35 ? "medium" : "low";
   const note = confidence === "low" ? "No record answers this directly. The sentences below are the closest OnCo has; check the linked pages." : undefined;
   return { sentences: out, sources: used, confidence, note };
+}
+
+/** Score added to a sentence that states a figure, when the question asks for one. */
+const FIGURE_BONUS = 0.1;
+
+/**
+ * Whether a question asks for a quantity: how many, how much, how often, how common or how far; a rate, a count, a
+ * share, a cost or a risk; or a comparison that only a figure settles (more common, fewer, sooner, rising, the most).
+ */
+export function asksForFigure(question: string): boolean {
+  return /\bhow\s+(?:many|much|often|common|frequent|rare|far|long|likely|high|low|big|large)\b/i.test(question)
+    || /\b(?:rates?|incidence|prevalence|proportion|percentage|share|number|numbers|costs?|expenditure|odds|risk)\b/i.test(question)
+    || /\b(?:more|less|fewer|most|least|commonest|higher|lower|sooner|faster|rise|rising|fall|falling|increase|increasing|decrease|decreasing|grow|growing|drop|dropping)\b/i.test(question);
+}
+
+/**
+ * The result kinds (paper-result.ts) a question's form asks for: whether people die sooner or live longer is a
+ * comparison of survival or mortality; how often something happens, or how common it is, is a rate or a proportion.
+ * Other questions prefer no kind.
+ */
+const EFFECT_KINDS = ["relative-effect", "median-time-to-event", "landmark-rate", "restricted-mean-time", "comparison-test", "relative-change", "score-difference", "stated-comparison"];
+const RATE_KINDS = ["incidence-rate", "observed-proportion", "reported-percentage", "landmark-rate", "standardised-ratio", "model-estimated-proportion", "event-count"];
+export function resultKindsAsked(question: string): string[] {
+  if (/\b(?:die|dies|died|dying|death|deaths|mortality|surviv\w*|sooner|live longer|hazard)\b/i.test(question)) return EFFECT_KINDS;
+  if (/\bhow\s+(?:often|common|frequent|rare|likely)\b|\b(?:incidence|rates?|prevalence|risk)\b/i.test(question)) return RATE_KINDS;
+  return [];
+}
+
+/**
+ * On a question that asks for a quantity, each paper already in the answer gives a figure its reviewed results
+ * verify and the answer does not yet state: its best sentence that does is added, placed with that record. The TL;DR
+ * may round ("about 990 US dollars") what a finding states exactly (990.40), or orient the reader without the number
+ * the question asked for. A figure counts as verified only when a result row quotes it and that row measures something
+ * the sentence names (a word of its endpoint), so a sentence does not borrow a number that a different measure
+ * happens to share. Sentences whose verified figures are of the kind the question asks for (resultKindsAsked) come
+ * first, then by score.
+ */
+function verifiedFigures<C extends { r: number; i: number; text: string; field: string; toks: Set<string>; score: number; figures: string[] }>(question: string, records: AskRecord[], cands: C[], chosen: C[]): C[] {
+  const out: C[] = [];
+  const said = new Set(chosen.flatMap((c) => c.figures));
+  const asked = new Set(resultKindsAsked(question));
+  for (const r of new Set(chosen.map((c) => c.r))) {
+    const results = records[r].results;
+    if (!results?.length) continue;
+    const ranked = cands.filter((c) => c.r === r && FINDING_FIELDS.has(c.field) && !chosen.includes(c)).map((c) => {
+      const words = new Set(measureWords(c.text));
+      const rows = results.filter((x) => x.measures.some((t) => words.has(t)));
+      const fresh = distinctiveFigures(c.text).filter((f) => !said.has(f));
+      const verified = rows.filter((x) => x.figures.some((f) => fresh.includes(f)));
+      return { c, verified: verified.length > 0, kindMatch: verified.some((x) => asked.has(x.kind)) };
+    }).filter((x) => x.verified).sort((a, b) => Number(b.kindMatch) - Number(a.kindMatch) || b.c.score - a.c.score || a.c.i - b.c.i);
+    const best = ranked[0]?.c;
+    if (best) { out.push(best); for (const f of best.figures) said.add(f); }
+  }
+  return out;
+}
+
+/**
+ * The recorded disagreements that travel with the chosen sentences: for each record, the conflict about a figure its
+ * chosen sentences state (the one naming most of them), else a record-wide one when they state any figure at all. A
+ * conflict whose other reading the answer already gives ("71.7 per 100,000 (the abstract's conclusion gives 71.1)") is
+ * already said. At most one per record, placed after that record's sentences.
+ */
+function conflictsFor<C extends { r: number; i: number; text: string; field: string; score: number; figures: string[] }>(records: AskRecord[], chosen: C[]): C[] {
+  const out: C[] = [];
+  const byRecord = new Map<number, C[]>();
+  for (const c of chosen) byRecord.set(c.r, [...(byRecord.get(c.r) ?? []), c]);
+  for (const [r, cs] of byRecord) {
+    const conflicts = records[r].conflicts;
+    if (!conflicts?.length) continue;
+    const said = new Set(cs.flatMap((c) => figuresOf(c.text)));
+    if (!said.size) continue;
+    const texts = new Set(cs.map((c) => c.text));
+    const alreadySaid = (k: Conflict) => { const other = figuresOf(k.text).filter((f) => !k.figures.includes(f)); return other.length > 0 && other.every((f) => said.has(f)); };
+    const open = conflicts.filter((k) => !texts.has(k.text) && !alreadySaid(k));
+    const about = open.filter((k) => k.scope === "figure").map((k) => ({ k, n: k.figures.filter((f) => said.has(f)).length })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0]?.k
+      ?? open.find((k) => k.scope === "record");
+    if (about) out.push({ ...cs[0], i: records[r].passages.length + 1, text: about.text, field: about.field, figures: [] });
+  }
+  return out;
 }
 
 /**

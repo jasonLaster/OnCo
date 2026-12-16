@@ -25,7 +25,7 @@ Re-run the command rather than trusting this page once the corpus moves.
 | 1 | Arm assignment and direction of extracted numbers | A swapped arm reverses a treatment effect on a patient's page; span checks pass it because both numbers are in the quote | 1 printed-column transposition (Iran Table 2) kept as printed; it is flagged by a `sourceConflict`, so a reader is warned. 0 silent swaps across 45 gold endpoints | `eval-extraction-gold.ts` |
 | 2 | Primary-endpoint recall in paper results | A paper page or Ask answer that lacks the result the trial was designed to test | OAK's ITT overall-survival HR (0.73, 0.62–0.87), ITT medians and co-primary PD-L1 HR exist only as a reasoning-claim measure in `ingestion-backfill-pool120`, not as result rows: primary recall 16/19 | `eval-extraction-gold.ts` |
 | 3 | Internal contradictions in a paper | A reader quotes a figure the paper itself disowns elsewhere | 8/9 required `sourceConflict` flags present. Missing: Guam Attitude 28 prints 12 (15.1%), but 12 of 152 is 7.9% | `eval-extraction-gold.ts` |
-| 4 | Observational and registry Ask synthesis | Waves 53–56 added registry, screening, workforce and access papers that no Ask benchmark asks about | 3/15 probes pass. The paper is retrieved for 13/15 and its record holds the figure for 15/15, but the answer states every figure for 4/15 and 0/3 recorded caveats | `eval-observational-ask.ts` |
+| 4 | Observational and registry Ask synthesis | Waves 53–56 added registry, screening, workforce and access papers that no Ask benchmark asks about | 3/15 probes passed on `33e80e436`; 13/15 on 15 December 2026 after Ask began reading result rows (below). Retrieved 14/15, every figure stated 13/15, recorded caveats 3/3 | `eval-observational-ask.ts` |
 | 5 | Token and compute regressions per wave | Spend rises unnoticed; the ledger only reports medians | Wave 56 (gemini-4-neon/high) against waves 53–55: output per verified result 910 vs 655 (limit 819) and `read file` residency 46.4% vs 30.9% (limit 45.9%) both regressed | `eval-efficiency.ts --check` |
 | 6 | Reasoning-effort calibration (`medium` vs `high`) | Paying for `high` without a measured gain, or losing accuracy at `medium` | Not measurable yet: the ledger holds `claude-sonnet-5-5/medium` (82 pools), `gemini-4-neon/high` (13) and `gpt-6.3-astra/high` (115) / `medium` (1), and no `gemini-4-neon/medium` run. No pair of settings has extracted the same paper, so cost differences confound model, effort and paper | Partly: `eval-efficiency.ts` separates settings; an accuracy comparison needs the same gold papers run at both efforts and scored by `eval-extraction-gold.ts` |
 | 7 | Messy tables and supplements | Values in image-only or floating tables, or in supplement PDFs, are either missed or quoted unverified | 2,029 spans in 29 recorded receipts: 119 are `in-supplementary-appendix` leads never matched (all in one run), 9 matched in a supplement. Assignments record 16 unparsed of 1,053 tables and 577 supplements. Nothing scores rows from these sources for correctness | Gold cases cover multi-column tables (CheckMate 214 Table 2, Mali Table 2, OAK Table 3); no gold case is supplement-only yet |
@@ -92,11 +92,32 @@ workforce, Nepal urban and rural pass). Gaps:
   drops it; Iran's Table 2 reversal and Bamako's 634 vs 1,633 liver cases are recorded only in result rows, not in the
   record text Ask reads.
 
+**15 December 2026: 13/15** (floor raised to 13). Ask now reads a paper's reviewed result rows (`src/lib/ask.ts`):
+
+- On a question that asks for a quantity, a paper in the answer adds its best sentence stating a figure its result
+  rows quote, when that row measures what the sentence names (a word of its endpoint) and, for "die sooner" or "how
+  often" questions, is of the kind asked for. This states 990.40, 35.3% and 57.7%, 341, 1.45, 110.6 and 47%, 125.9 and
+  107.3, 19.41 and 8.15, and 14.23% and 12.89%.
+- A row's `sourceConflict` note travels with the figure it is about, and a record caveat that restates a recorded
+  conflict travels with any figure from that paper: Iran's Table 2 reversal and Bamako's 634 vs 1,633 now reach the answer.
+- Ask's word search lifts the paper tier and the fetched-paper weight from a record whose name states the question
+  (`semantic.ts nameStatesQuestion`), which retrieves the pooled T-DXd ILD paper.
+
+Measured with `scripts/ask-recall.ts`, extractive recall 0.4227 to 0.4260 and rubric 0.6790 to 0.6840, with no benchmark
+question losing a record or a rubric point. Two honest gaps remain:
+
+- retrieval, China's drug price negotiation: the paper is fourth in the word search and absent from the concept search,
+  so fusion leaves it seventh or lower; the policy and Medicare negotiation records hold the six. Placing records whose
+  name states the question ahead of fusion was measured and not taken (it fired on 18 benchmark questions and cost recall).
+- composition, northwest Syria: the answer gives 397 diagnoses and the split by sex, but not the overall shares
+  (breast 20.2%) that answer "which cancers are diagnosed most"; the sentence that has them shares no word with the
+  question.
+
 ## Next
 
 1. Write OAK's ITT and co-primary results as paper-result rows, and add the Guam Attitude 28 conflict.
-2. Give Ask's composer a reason to keep a retrieved paper's figure sentence when the question asks "how many", "how
-   far", "how much" or "how common".
+2. Done for Ask's extractive composer (15 December 2026, above); the templated answers in `ask-compose.ts` reach it only
+   through their extractive detail sentences.
 3. Run the eight gold papers at `medium` and `high` on one model and score both with the gold eval before choosing a
    default effort.
 4. Add a supplement-only gold case once a supplement-matching image is available on Modal.

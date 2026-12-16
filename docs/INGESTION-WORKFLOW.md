@@ -246,8 +246,14 @@ uv run --script $R run --worktree "$PWD" --label "pool <id>" \
   --cmd "validate=npm run validate && npm run typecheck" \
   --cmd "spans=npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid> --strict --json --cloud-first --no-supplement" \
   --cmd "audit=npx tsx scripts/reasoning/ingestion-audit.ts --paper <pmid> --baseline-json scripts/wave-<base>.json" \
-  --cmd "tests=npx vitest run src/lib/reasoning/gates.test.ts src/lib/paper-result.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts"
+  --cmd "tests=npx vitest run src/lib/reasoning/gates.test.ts"
 ```
+
+The narrow Vitest command applies to an assigned results batch, its pool module and its registration.
+For changes to schema, Ask, spike sources or other shared code, also run the affected tests immediately.
+On retry, keep the receipts for passing jobs with unchanged inputs. Retry missing and failed checks.
+A result edit requires all pool jobs again. A transient source outage alone requires only the span job.
+Always verify the final data. Release checks are unchanged.
 
 **Coordinator.** Run the corpus checks once on the integrated wave. Compare failure IDs and counts with
 the shared baseline. Investigate unknowns centrally and keep failed gates visible. For standalone work,
@@ -261,9 +267,19 @@ uv run --script $R run --worktree "$PWD" --label "integrated evaluation" \
   --cmd "eval=npx tsx scripts/reasoning/eval.ts --strict --trace" \
   --cmd "vignettes=npx tsx scripts/reasoning/eval-vignettes.ts --strict"
 uv run --script $R run --worktree "$PWD" --gates validate,typecheck,lint
-uv run --script $R run --worktree "$PWD" --cmd "t=npx vitest run src/lib/tone.test.ts src/lib/corpus-rules.test.ts \
+uv run --script $R run --worktree "$PWD" --cmd "t=npx vitest run src/lib/paper-result.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts \
+  src/lib/tone.test.ts src/lib/corpus-rules.test.ts \
   src/data/paper-identity.test.ts src/data/orphans.test.ts src/lib/reasoning/eval-v4-surfaces-stress.test.ts src/lib/reasoning/eval-v<newest>.test.ts"
 ```
+
+Review the integrated wave with `npx tsx scripts/reasoning/wave-review.ts --last 4` or `--wave <id> --json`.
+The report uses recorded workers, drops superseded observations of the same revision, and excludes rescues
+and ambiguous multi-revision pools. Unverified results get no credit. Spend needs a complete set of local
+Modal summaries for the branch. Compare estimated cost and failed jobs per pool against the previous wave.
+Wave 53–56 traces showed 21 worker Vitest jobs costing an estimated $0.384 total. Their sole test failure
+was an unsupported claim number in `gates.test.ts`. Keep that check per pool, plus the local result checks,
+strict spans, audits and validation. Run the three broader files once together on the merged data.
+Measure savings from new traces before assuming file counts predict cost.
 
 Briefs have named scripts that do not exist. The real names are `trace-lineage.ts --audit`, `audit-contradictions.ts`,
 `check-freshness-ratchet.ts --strict-all-fields` and `eval-multicancer-specialty.ts`; list `scripts/reasoning` before

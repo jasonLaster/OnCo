@@ -8,7 +8,8 @@
  *   ... --pmid 40998092 --region t1    one table, or t1.r3 for a single source row
  *   ... --pmid 40998092 --grep "hazard ratio|HR"                                  matching sentences, with their section
  *   ... --pmid 40998092 --section "Safety"                                        one section's text
- *   ... --pmid 40998092 --table 2                                                 one table, cells joined by " | "
+ *   ... --pmid 40998092 --table 2                                                 one table by index or printed label (e.g. "TABLE 2", S1)
+ *   ... --pmid 40998092 --pmcid <id> --grid [--table 2] [--json]                 cached table paths and checked spans
  *   Repeat or mix --section and --table to print each selection in command-line order.
  *   ... --pmid 40998092 --check "0.70 (95% CI, 0.56 to 0.87)" --check "..."       would verify-fulltext-spans match this span?
  *
@@ -36,7 +37,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
-import { squash } from "./jats-text";
+import { selectTable, squash } from "./jats-text";
 import { resultQuotes } from "./result-locator";
 import { inventory, digestOf } from "./region-inventory";
 import { JSDOM } from "jsdom";
@@ -378,6 +379,7 @@ export function checkBatch(batch: Record<string, Span[]>, cache = CACHE) {
 
 async function main() {
   const { values, tokens } = parseArgs({ tokens: true, options: {
+    grid: { type: "boolean" }, json: { type: "boolean" },
     inventory: { type: "boolean" }, region: { type: "string" },
     "check-batch": { type: "string" }, sources: { type: "string" }, pdf: { type: "string" },
     pmid: { type: "string" }, pmcid: { type: "string" }, available: { type: "string" },
@@ -408,6 +410,13 @@ async function main() {
     return;
   }
   if (!values.pmid || !/^[1-9]\d*$/.test(values.pmid)) throw new Error("Expected --pmid <id> or --available <ids>");
+  if (values.grid) {
+    if (values.section || values.inventory || values.region || values.grep || values.check || values.pdf || values.supplement)
+      throw Error("--grid accepts table selections only");
+    const { printGrid } = await import("./table-grid");
+    return printGrid(values.pmid, values.pmcid, values.table, values.json);
+  }
+  if (values.json) throw Error("Use --json with --grid");
   if (values.pdf) {
     if (!values.grep || values.check || values.supplement || values.ocr) throw new Error("--pdf requires --grep and produces only leads");
     return screenPdf(values.pmid, values.pdf, values.grep, max);
@@ -443,9 +452,7 @@ async function main() {
         const re = new RegExp(token.value, "i");
         for (const s of d.sections.filter(s => re.test(s.path))) console.log(`## ${s.path}\n${s.text}\n`);
       } else {
-        const n = token.value.toLowerCase();
-        const t = d.tables.find(t => (t.number ?? "") === n) ?? d.tables[Number(n) - 1];
-        if (!t) throw new Error(`No table ${token.value}; this paper has ${d.tables.length}`);
+        const t = selectTable(d.tables, token.value);
         console.log(`${t.label} ${t.caption}`);
         for (const row of t.rows) console.log(row.join(" | "));
         for (const note of t.notes) console.log(`note: ${note}`);

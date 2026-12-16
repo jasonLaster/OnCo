@@ -20,8 +20,8 @@ Its readers include patients.
   changes wait for the owner.
 - Run no Node on the laptop: no `node`, `npx`, `tsx`, `vitest`, `tsc`, `eslint` or `npm run`. Parallel worktrees ran
   the host out of memory. Every script and test goes to Modal (below); the laptop keeps `git`, `grep`, `curl`, small
-  `python3` and file edits. Four small reading tools are the exception and run locally, because they load no corpus
-  build: `scripts/reasoning/pool-kit.ts`, `fulltext-digest.ts`, `ingestion-ledger.ts` and `check-results.ts` on one
+  `python3` and file edits. Small reading tools are the exception and run locally, because they load no corpus
+  build: `scripts/reasoning/pool-kit.ts`, `fulltext-digest.ts`, `table-grid.ts`, `wave-review.ts`, `ingestion-ledger.ts` and `check-results.ts` on one
   file. For supplement quotes also run the complete strict verifier locally with pdftotext as the pool brief directs.
 
 ## Procedure
@@ -169,12 +169,14 @@ shows whether it helped. A worker writing a pool reads `scripts/reasoning/pool-k
   Follow the pool brief for supplement quotes, including the full local strict receipt.
 - `ingestion-audit.ts --paper <pmid> [--baseline-json <file>]` once per assigned paper after editing.
   Copy the supplied file to an untracked path under `scripts/` for Modal and remove it before committing.
-- `npx vitest run src/lib/reasoning/gates.test.ts src/lib/paper-result.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts`
+- `npx vitest run src/lib/reasoning/gates.test.ts`
 
+On retry repeat failed or missing jobs and any whose inputs changed. A result edit requires all pool jobs again.
 Compare failures to recorded findings. Report unknowns with trace paths. Never run gates on the base as a worker.
 
 **Coordinator** runs `lint.ts`, `trace-lineage.ts --audit`, `check-freshness-ratchet.ts --strict-all-fields`,
-`eval.ts --strict --trace`, strict vignettes and the remaining repository checks once per integrated wave.
+`eval.ts --strict --trace`, strict vignettes, `paper-result.test.ts`, `ask-reasoning.test.ts`, `scripts/audit.test.ts`
+and the remaining repository checks once per integrated wave.
 For standalone work run both sets. See stage 5 of `docs/INGESTION-WORKFLOW.md` for the Modal commands and
 pass criteria. Read failures in `~/.onco-modal/traces/<run>/jobs/<job>.log`.
 

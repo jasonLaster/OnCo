@@ -17,7 +17,7 @@ the types a pool fills, the smallest pool and its registry line. Do not read `sr
 were half of all context. Three rules decide most of the rest:
 
 1. Read papers only through `scripts/reasoning/fulltext-digest.ts` (`--pmid`, `--grep`, `--section`, `--table`,
-   `--check`), and supplements through its `--supplement` mode (`--grep`, `--page <file>:<n>`, `--check`): one page
+   `--check`, `--grid`), and supplements through its `--supplement` mode (`--grep`, `--page <file>:<n>`, `--check`): one page
    or line at a time, never a whole file. Never print raw XML, a whole JSON data file or a whole source file into your
    context: everything you read is re-sent on every later step. Pass the assigned --pmcid alongside --pmid to skip
    repeat ID lookups. Use `grep -n` (or `rg -n`) for a narrow search, `sed -n` for a range. `--ocr` output is a lead, never a quote.
@@ -28,6 +28,9 @@ were half of all context. Three rules decide most of the rest:
 3. Run `--check` on every span before writing it. A result quotes the paper it is keyed under.
    Claims and defeaters may use only numbers in the cited evidence. For an interval spanning the null, write “crosses no effect”.
 
+For cached tables use `--pmid <id> --pmcid <id> --grid --table "Table 1"`. Pick the physical heading that
+supports the row. Paths describe merged cells. A question mark marks an unchecked lead. Inspect flagged values.
+Use `--json` on disk for structured cells and candidate quotes. The final independent check still applies.
 For cohort work, save `--pmid <id> --pmcid <id> --inventory` to a temporary file once. Select rows by ID from
 that file. Print each shared heading and note once per table, then only the cells needed for review. Read the
 owning record once by ID. Keep large gate logs on disk and inspect summaries and failure locations only.
@@ -87,8 +90,11 @@ Keep each bullet in its own job. Use the runner defaults.
 - Run `npx tsx scripts/reasoning/ingestion-audit.ts --paper <pmid>` once per assigned paper after editing.
   If supplied, copy the shared baseline to an untracked `scripts/wave-{{BASE}}.json` in your worktree before the batch.
   Pass `--baseline-json scripts/wave-{{BASE}}.json` to each audit. Remove that copy before committing.
-- `npx vitest run src/lib/reasoning/gates.test.ts src/lib/paper-result.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts`
+- `npx vitest run src/lib/reasoning/gates.test.ts`
 
+On retry run failed, missing and changed-input jobs only. A result edit invalidates the full pool batch.
+Keep the successful traces for unchanged inputs. The coordinator runs `paper-result.test.ts`,
+`ask-reasoning.test.ts` and `scripts/audit.test.ts` on the integrated wave.
 The coordinator owns `lint.ts`, `trace-lineage.ts --audit`, `check-freshness-ratchet.ts --strict-all-fields` and
 `eval.ts` once per integrated wave, plus identity, orphan, tone, style and stress tests. Flag ID and prose edits.
 Never rerun gates on {{BASE}}. Compare failures with the shared baseline and flag unknowns for the coordinator.

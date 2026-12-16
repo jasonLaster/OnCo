@@ -26,6 +26,7 @@ type Measures<T> = T extends Clinical ? Omit<T, "id" | "source" | "context" | "g
 type Reading = {
   id: string;
   endpoint: Endpoint;
+  sourceLocation?: string;
   sourceSpan: string;
   sourceContext: string;
   contextLocation: string;
@@ -63,23 +64,23 @@ function study(design: Design) {
   data.cohorts.push(efficacy, safety);
   const contrast = { intervention, comparator, regimen };
 
-  return ({ id, endpoint, sourceSpan, sourceContext, contextLocation, measures, statement, limitation, subgroup, earlier }: Reading) => {
+  return ({ id, endpoint, sourceLocation, sourceSpan, sourceContext, contextLocation, measures, statement, limitation, subgroup, earlier }: Reading) => {
     const harm = endpoint === "adverse-event" || endpoint === "treatment-discontinuation";
     const cohort = subgroup ?? (harm ? safety : efficacy);
     if (subgroup) data.cohorts.push(subgroup);
     const binding: Omit<ResultBindingInput, "result"> = { ...contrast, population: situation, endpoint, comparatorKind: "active" };
-    const put = (result: string, values: Measures<Clinical>, text: string, context: string) => {
+    const put = (result: string, values: Measures<Clinical>, text: string, context: string, location?: string) => {
       const row = PaperResultSchema.parse({
         ...values, id: result, cohort: cohort.id, population: cohort.description, groupBasis: "assigned-treatment",
         analysisSet: harm ? "safety" : "intention-to-treat",
-        source: { section: "full-text", location: "Results, " + values.endpoint, url: "https://pmc.ncbi.nlm.nih.gov/articles/" + pmcid + "/", text },
+        source: { section: "full-text", location: location ?? "Results, " + values.endpoint, url: "https://pmc.ncbi.nlm.nih.gov/articles/" + pmcid + "/", text },
         context: { location: contextLocation, text: context },
       });
       rows.push(row);
       data.bindings.push({ ...binding, result });
     };
     if (earlier) put(earlier.id, earlier.measures, earlier.sourceSpan, earlier.sourceContext);
-    put(id, measures, sourceSpan, sourceContext);
+    put(id, measures, sourceSpan, sourceContext, sourceLocation);
 
     const claim = id + "-claim";
     const subgroupAnalysis = Boolean(subgroup) || measures.kind === "interaction-test";
@@ -373,7 +374,8 @@ oak({
 oak({
   id: "p120-oak-related", endpoint: "adverse-event",
   measures: { ...oakHarms, endpoint: "Grade 3 or 4 treatment-related adverse events", adverseEventGrade: grade34, groups: oakCounts(90, 247) },
-  sourceSpan: "There were fewer treatment-related adverse events with atezolizumab than with docetaxel, including grade 3 or 4 events (90 [15%] of 609 patients vs 247 [43%] of 578 patients, figure 4A; table 3).",
+  sourceLocation: "Table 3, Safety population",
+  sourceSpan: "Treatment-related grade 3 or 4 adverse events | 90 (15%) | 247 (43%)",
   contextLocation: "Results, safety population", sourceContext: oakSafety,
   statement: "Investigators attributed grade 3 or 4 events to treatment in 90 of 609 patients with atezolizumab and 247 of 578 with docetaxel.",
   limitation: "Investigators knew which drug patients received. These events overlap the all-cause counts.",

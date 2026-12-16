@@ -5,7 +5,7 @@
   "about": "Gold-standard extraction cases for scripts/reasoning/eval-extraction-gold.ts. Every expected value and every `raw` string was read from the paper's own PMC JATS (cached under ~/.cache/onco-jats by fulltext-digest.ts) on 15 December 2026, never from the corpus rows being scored. `raw` is the verbatim source passage; `quote` is the shortest substring a corpus row's source.text must contain. Where a gold value is not printed as such but follows from the paper's own arithmetic (a transposed table), the endpoint says so in `derived`.",
   "floors": {
     "note": "Ratchet. Raise these when the corpus improves; never lower them to make a run pass (AGENTS.md).",
-    "composite": 0.9366,
+    "composite": 0.9933,
     "silentArmSwaps": 0
   },
   "cases": [

@@ -154,6 +154,41 @@
       }
     },
     {
+      "id": "p193-z-dfs-events",
+      "cohort": "p193-z-dfs",
+      "population": "Z0011, women with cT1 or cT2 breast cancer, no palpable axillary nodes and one or two positive sentinel nodes, with lumpectomy, whole-breast irradiation and systemic therapy planned",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "assessment": "Cumulative disease-free survival events through 10-year analysis",
+      "groups": [
+        {
+          "group": "Sentinel node dissection alone",
+          "numerator": 73,
+          "denominator": 435
+        },
+        {
+          "group": "Axillary dissection",
+          "numerator": 82,
+          "denominator": 418
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5672806/",
+        "location": "Table 2, Disease-free survival",
+        "text": "No. of events/No. of patients | 73/435 | 82/418 |",
+        "tableHeader": "Sentinel Alone | Axillary"
+      },
+      "context": {
+        "location": "Results, Overall Survival",
+        "text": "At a median follow-up of 9.3 years (IQR, 6.93–10.34 years), there were 110 deaths (51 in the SLND alone group and 59 in the ALND group)."
+      }
+    },
+    {
       "id": "p193-z-dfs-unadjusted",
       "cohort": "p193-z-dfs",
       "population": "Z0011, women with cT1 or cT2 breast cancer, no palpable axillary nodes and one or two positive sentinel nodes, with lumpectomy, whole-breast irradiation and systemic therapy planned",

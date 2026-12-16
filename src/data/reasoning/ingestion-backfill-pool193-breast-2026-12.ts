@@ -53,6 +53,9 @@ const readings: PoolReading<never, string>[] = [
   ["z-dfs", surgery, "disease-free-survival",
     "Disease-free survival counts death or first breast cancer recurrence. The trial tested noninferiority for overall survival.",
     "At 10 years, estimated disease-free survival was 80.2% with sentinel surgery alone and 78.2% with axillary dissection."],
+  ["z-dfs-events", surgery, "disease-free-survival",
+    "Disease-free survival counts death or first breast cancer recurrence. Crude event proportions do not account for follow-up time or censoring.",
+    "In Z0011, disease-free survival events were recorded in 73 of 435 women assigned sentinel surgery alone and 82 of 418 assigned axillary dissection."],
   ["z-dfs-unadjusted", surgery, "disease-free-survival", dfs,
     "For sentinel surgery alone versus axillary dissection, the hazard ratio for recurrence or death was 0.85 (95% confidence interval 0.62 to 1.17)."],
   ["z-dfs-adjusted", surgery, "disease-free-survival", dfs,
@@ -91,9 +94,9 @@ const readings: PoolReading<never, string>[] = [
 export const pool193 = definePool({
   pool: 193, prefix: "p193-", results: batch, additions, readings,
   rules: {
-    kind: r => r.endpointType === "safety" ? "safety" : r.groupBasis === "single-group" || r.kind === "reported-percentage" || r.kind === "event-count" ? "rate" : "effect",
+    kind: r => r.endpointType === "safety" ? "safety" : r.groupBasis === "single-group" || r.kind === "reported-percentage" || r.kind === "event-count" || r.kind === "observed-proportion" ? "rate" : "effect",
     inference: (r, c) => r.groupBasis === "single-group" ? "single-arm" :
-      r.kind === "reported-percentage" || r.kind === "event-count" ? "rate-description" : DEFAULT_RULES.inference(r, c),
+      r.kind === "reported-percentage" || r.kind === "event-count" || r.kind === "observed-proportion" ? "rate-description" : DEFAULT_RULES.inference(r, c),
     uncontrolled: { when: r => r.groupBasis === "single-group", note: "Everyone in this study group received bicalutamide. There was no comparison group. " },
   },
 });

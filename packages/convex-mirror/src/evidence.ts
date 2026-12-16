@@ -146,7 +146,7 @@ export async function stageChangeset(
   return result;
 }
 
-export async function promoteChangeset(client: RpcClient, key: string, chunk = 2000) {
+export async function promoteChangeset(client: RpcClient, key: string, chunk = 400) {
   const result = await promote(client, key, chunk);
   if (!result.ok) {
     const detail = result.blockedBy

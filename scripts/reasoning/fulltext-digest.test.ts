@@ -140,6 +140,17 @@ it("distinguishes verifiable captions from plot-only leads without changing inve
   expect(digest("--check", "Histogram of counts.")).toContain("match\tHistogram of counts.");
 });
 
+it("warns that strict --no-supplement verification excludes supplement captions without changing their text", () => {
+  const source = xml.replace("</body>", "<supplementary-material><caption><p>Extra counts.</p></caption></supplementary-material></body>");
+  for (const args of [["--inventory"], ["--region", "s1"]]) {
+    const { regions } = JSON.parse(cachedRun(source, ...args).stdout);
+    expect(regions).toContainEqual(expect.objectContaining({
+      id: "s1", kind: "supplement", text: "Extra counts.",
+      warning: expect.stringContaining("--no-supplement excludes supplementary-material captions"),
+    }));
+  }
+});
+
 it("keeps adjacent caption paragraphs copyable from inventory into both span checks", async () => {
   const source = xml.replace("<p>Distribution by age.</p>",
     "<title>Age.</title><p>Patients aged <italic>18</italic>+.</p><p>Counts by group.</p>  <p>All sites.</p>");

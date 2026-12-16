@@ -33,6 +33,11 @@ it("prints the same usage for --help and -h", () => {
   for (const option of ["Usage:", "--kind", "--field", "--slice", "--match"]) expect(usage).toContain(option);
 });
 
+it("warns about stale situation keys on one line even in a filtered slice", () => {
+  const guide = describeSlice("example", { cohorts: [], claims: [], bindings: [] }, "absent");
+  expect(guide).toMatch(/^Warning: .*applicability only if binding\.population differs from claim\.situation on that key\..*defeater text.*stale keys.*gates\.test\.ts\.$/m);
+});
+
 it("reports unfiltered cohort and unique intervention counts when a filter matches nothing", () => {
   const slice = {
     cohorts: [{ id: "group", description: "Example" }], bindings: [],

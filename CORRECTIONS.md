@@ -1,5 +1,15 @@
 # Corrections
 
+### Abstracts and full-text results, 16 December 2026
+
+We compared 13 papers with their full text. Where a page reproduces an abstract, we kept the authors' words and added the differing results under Caveats. The differences cover adverse events, response counts, confidence intervals, survival estimates, statistical tests and one vaccine type.
+
+| Date | Entity | What was wrong | How found | Fix |
+|---|---|---|---|---|
+| 2026-12-16 | [HPV types in Curaçao](/key-papers/paper-hooi-hpv-genotypes-cervical-cancer-curacao-sti-2018/) | The list of vaccine types repeated an apparent misprint in the abstract. | The abstract objective and Introduction both list type 33. | The list now includes type 33 and the caveat explains where 35 appeared. |
+| 2026-12-16 | [VE-BASKET](/key-papers/paper-ve-basket-vemurafenib-erdheim-chester-lch-jama-oncol-2018/) | The page called the trial observational and said nobody progressed during treatment. | The Methods, Results and response table distinguish best response from subsequent progression. | The page identifies the non-randomised trial and reports that 24 of 26 patients remained free of progression on treatment. |
+| 2026-12-16 | [HPV in Chad](/key-papers/paper-mboumba-bouassa-hpv-ndjamena-plosone-2019/) | The page gave 67.5% without specifying the high-risk group. | Results and Table 1. | Vaccine types were present in 27 of 40 high-risk HPV-positive swabs and 29 of all 58 HPV-positive swabs. |
+
 ### DIPG deep dive, the six layers combined and read against each other, 30 November 2026
 
 Combining the six parts of the diffuse intrinsic pontine glioma deep dive meant reading each against the registry entries, the label and the abstracts again. The most serious finding is the first: the page told parents of a child with a pontine tumour to consider a trial that does not take pontine tumours. Rows marked as written the same day correct text that had not yet been published.

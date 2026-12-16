@@ -12,7 +12,7 @@ import { CX, asOf, doi, epmc, pubmed } from "./dipg-evidence-shared";
  * Other records draw on the indexed abstracts where available. Two papers (Castel 2020 and Cooney
  * 2017) have no indexed abstract and carry no figures.
  */
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & { asOf?: string };
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, tags: ["dipg-evidence"], ...x });
 
 export const dipgFoundationPapers: PaperInput[] = [
@@ -672,23 +672,23 @@ export const dipgFoundationPapers: PaperInput[] = [
     cancers: [CX.dipg], targets: ["h3-3a"], technologies: ["liquid-biopsy"], terms: ["ctdna", "h3k27m", "radiotherapy"],
     journals: ["clinical-cancer-research"] }),
 
-  p({ id: "paper-cantor-serial-h3k27m-cell-free-dna-onc201-neuro-oncol-2022",
+  p({ id: "paper-cantor-serial-h3k27m-cell-free-dna-onc201-neuro-oncol-2022", asOf: "2026-12-16",
     name: "Serial H3K27M cell-free tumor DNA (cf-tDNA) tracking predicts ONC201 treatment response and progression in diffuse midline glioma",
     aka: ["Cantor 2022"],
     tldr: "In children with diffuse midline glioma taking ONC201 (dordaviprone) in an early trial, repeated tests for tumour DNA in spinal fluid and blood tracked the disease: a falling level went with a longer time before the tumour grew, and a sharp rise came before growth in about half of cases.",
-    summary: "A study within a multi-site phase 1 trial of ONC201 (dordaviprone) for children with H3 K27M-mutant glioma, the tumour classified as diffuse midline glioma (NCT03416530). The 24 patients on Arm D had repeated lumbar punctures to measure cell-free tumour DNA in cerebrospinal fluid, and patients on all arms at the University of Michigan had repeated plasma samples. The fraction of DNA carrying the mutation was measured by digital droplet PCR and compared with the change in tumour area on MRI.\n\nChange in the mutant fraction over time correlated with prolonged progression-free survival in both cerebrospinal fluid and plasma. Patients without recurrence whose cerebrospinal fluid level fell had longer progression-free survival (p = 0.0042); a fall in plasma showed a similar trend that did not reach significance (p = 0.085). A rise of at least 25 per cent preceded tumour progression in 8 of 16 cases (50 per cent) in plasma and 5 of 11 (45.4 per cent) in cerebrospinal fluid. In individual cases, an early reduction predicted clinical response lasting more than a year, and the level did not rise in cases later judged to be pseudo-progression, where a scan looks worse without true tumour growth.",
+    summary: "A study within a multi-site phase 1 trial of ONC201 (dordaviprone) for children with H3 K27M-mutant glioma, the tumour classified as diffuse midline glioma (NCT03416530). The 24 patients on Arm D had repeated lumbar punctures to measure cell-free tumour DNA in cerebrospinal fluid, and patients on all arms at the University of Michigan had repeated plasma samples. The fraction of DNA carrying the mutation was measured by digital droplet PCR and compared with the change in tumour area on MRI.\n\nChange in the mutant fraction over time correlated with prolonged progression-free survival in both cerebrospinal fluid and plasma. Patients without recurrence whose cerebrospinal fluid level fell had longer progression-free survival (P = 0.0042). The trend for a fall in plasma did not reach statistical significance (P = 0.06 in the Results for Figure 3D, P = 0.085 in the abstract). A rise of at least 25 per cent preceded tumour progression in 8 of 16 cases (50 per cent) in plasma and 5 of 11 (45.4 per cent) in cerebrospinal fluid. In individual cases, an early reduction predicted clinical response lasting more than a year, and the level did not rise in cases later judged to be pseudo-progression, where a scan looks worse without true tumour growth.",
     journal: "Neuro-Oncology", year: 2022, doi: "10.1093/neuonc/noac030", pmid: "35137228",
     authors: "Cantor E, Wierzbicki K, Tarapore RS, et al.", paperType: "translational", participants: 24,
     findings: [
       "Change in H3.3 K27M variant allele fraction over time correlated with prolonged progression-free survival in both cerebrospinal fluid and plasma samples.",
-      "Non-recurrent patients with a decrease in cerebrospinal fluid variant allele fraction had longer progression-free survival (p = 0.0042); a decrease in plasma showed a similar trend (p = 0.085).",
+      "Non-recurrent patients with a decrease in cerebrospinal fluid variant allele fraction had longer progression-free survival (P = 0.0042). For the plasma comparison, the Results give P = 0.06 (Figure 3D) and the abstract gives P = 0.085.",
       "Increases of at least 25 per cent in variant allele fraction preceded tumour progression in 8 of 16 cases (50 per cent) in plasma and 5 of 11 cases (45.4 per cent) in cerebrospinal fluid.",
       "In individual cases, early reduction predicted long-term clinical response (more than one year) to ONC201, and the fraction did not increase in cases of later-defined pseudo-progression.",
     ],
     whatItMeans: "Repeated fluid tests may add to scans in following this tumour during treatment, including in telling true growth from a misleading scan. The authors present this as feasibility and potential usefulness; a rise came before progression in only about half of cases.",
     caveats: [
       "Small numbers from an early-phase, uncontrolled trial; several results are described for individual cases.",
-      "The plasma result was a trend that did not reach statistical significance.",
+      "Neither reported P value for a fall in plasma reached statistical significance.",
       "The abstract gives 24 patients for the cerebrospinal fluid arm and no count for the plasma group.",
     ],
     links: [doi("10.1093/neuonc/noac030", "Neuro-Oncology 2022"), pubmed("35137228"), epmc("35137228")],

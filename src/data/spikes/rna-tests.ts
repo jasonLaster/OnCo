@@ -35,7 +35,7 @@ const K510 = (n: string) => ({ label: `FDA 510(k) ${n}`, url: `https://www.acces
 const PMA = (n: string) => ({ label: `FDA PMA ${n}`, url: `https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm?id=${n}` });
 
 const test = (x: Omit<DrugInput, "kind" | "asOf">): DrugInput => ({ kind: "drug", asOf, ...x, tags: ["test", "rna", ...(x.tags ?? [])] });
-const p = (x: Omit<PaperInput, "kind" | "asOf">): PaperInput => ({ kind: "paper", asOf, ...x });
+const p = (x: Omit<PaperInput, "kind" | "asOf"> & { asOf?: string }): PaperInput => ({ kind: "paper", asOf, ...x });
 
 const LIQUID_RNA = "liquid-rna-biopsy";
 const BOTTLENECK = "b-subclone-attribution-residual-disease";
@@ -543,11 +543,11 @@ const papers: PaperInput[] = [
     whatItMeans: "Same-draw RNA and DNA together catch fusions one alone misses.", caveats: ["Small cohort; advanced disease."],
     technologies: [LIQUID_RNA, "liquid-biopsy"], cancers: ["alk-positive-nsclc"], terms: ["ctdna"], sections: ["diagnostics"],
     links: ref("Heeke et al., JTO Clin Res Rep 2025", "10.1016/j.jtocrr.2025.100795", "40160974") }),
-  p({ id: P.yen, name: "Tumour extracellular vesicle surface Protein-mRNA integration assay for early detection of epithelial ovarian cancer",
+  p({ id: P.yen, asOf: "2026-12-16", name: "Tumour extracellular vesicle surface Protein-mRNA integration assay for early detection of epithelial ovarian cancer",
     tldr: "An ovarian cancer study that captured tumour vesicles from blood by surface proteins, including TROP2, and then read RNA inside them.",
-    summary: "Three ovarian cancer vesicle surface markers (FRalpha, MSLN and TROP2) were used; the integrated score had an area under the curve of 0.99 in training and 0.93 (95% CI 0.88 to 0.97) in validation, and 0.93 for stage I and II.",
+    summary: "The test used three markers on the surface of ovarian cancer vesicles (FRalpha, MSLN and TROP2). The area under the curve was 0.99 in training and 0.93 in validation. In a separate analysis of stages I and II it was also 0.93.",
     journal: "eBioMedicine", year: 2025, doi: "10.1016/j.ebiom.2025.105884", pmid: "40803203", authors: "Yen YT, Zhao C, Gao T, et al.", paperType: "translational", participants: 236,
-    findings: ["Validation area under the curve 0.93."],
+    findings: ["For the validation area under the curve of 0.93, the abstract gives a 95% confidence interval of 0.88 to 0.97. The Results give a wider interval (95% CI 0.87 to 0.98)."],
     whatItMeans: "Capturing tumour vesicles by a surface marker before reading their RNA is feasible; it was tested for detection, not residual disease.", caveats: ["Case-control; reference transcripts rather than target expression."],
     technologies: [LIQUID_RNA], cancers: ["ovarian"], targets: ["trop2"], terms: ["biomarker"], sections: ["early-detection"],
     links: ref("Yen et al., eBioMedicine 2025", "10.1016/j.ebiom.2025.105884", "40803203") }),

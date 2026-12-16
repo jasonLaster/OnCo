@@ -993,38 +993,12 @@ function checkPaper(paper: Article, pmid: string, results: PaperResult[], issues
   return { notices, bodyNotices, comparable, cohort: Number(totals.size === 1) };
 }
 
-// Each exception is one JATS-reviewed field, not a paper-wide allowance.
-// Pin the exact prose too, so replacing or moving a claim requires review.
-// Remove entries as editors add context. Never edit a reproduced abstract.
-const reviewedPaperDifferences = new Set([
-  "29021405|29021405-nonavalent-hrhpv-attribution|findings|vaccine genotype|35|33|uzBh6jkZRO4pGMo8aghUuFN59Tjq+KtEDvwC19xep5Q=",
-  "31229240|p152-en-orr|summary|95% CI|27–53|27–52|YD5sVEHGo6pOpf5GrH3YPo9T/jw0saxCqxUG+Fx7xrM=",
-  "32017652|p78-hpv-two-ppv|summary|95% CI|70–99|70–100|krWOoLy034p5K9VNHwAPEpbQqIgVJy+WAhtM+pkeZjM=",
-  "32678716|b25-nala-os|summary|P|0.2098|0.2086|xNiYA66kFqvdzO8qQ/SHJQgmCg00PPWTK8gRbvdo4rA=",
-  "32919527|p46-match-b-diarrhoea|summary|%|25|20|1O+JRPaIHuaBh9tlpo5+kiMppquAGmkoY8/qe2IWwlU=",
-  "35137228|p86-onc-nr-plasma-pfs|summary|P|0.085|0.06|40Uh3F5v+8wjckxDnzUeHLQcEZGc1z4bzjBUqwst4qM=",
-  "35137228|p86-onc-nr-plasma-pfs|findings|P|0.085|0.06|HobHIdHPUILBKnz26syRupmOxFUrpgaDlixmzqDzFfI=",
-  "35648432|p65-rcm-reduction|summary|%|43.4|43.2|hQ73CccRghpV41iyEBDlveJUJ1LWHKKoxvzlS/CFACk=",
-  "38335473|p79-onc-combined-orr|summary|95% CI|17.9–44.6|17.9–44.7|uYYm6tfpafxA5WggVPYC9uSG5BtmT15rIHHxiV5ll+M=",
-  "38335473|p79-onc-ps|summary|count|6/34|7/34|uYYm6tfpafxA5WggVPYC9uSG5BtmT15rIHHxiV5ll+M=",
-  "40592848|p35-liv-related|summary|%|55.2|58.6|Mc27dsOrcAzEgpsQhKqHTlSePh6C/+BKp8PO/zcAAWU=",
-  "40803203|Results|summary|95% CI|0.88–0.97|0.87–0.98|ssEQR6YpkiWB5ia9GBSTMLvgXb0JpwdxAzbufc2DII0=",
-  "41159912|p46-dna-e-clear-or|summary|P|0.01|0.001|r3ooddb2KUPbd/Q1SFyevTqmg9UBZ//5eyTXo6dE7yo=",
-  "42539439|p70-b-icans|findings|%|26.3|31.6|feMZNIHFgw0GEJSnDt/Kn5sxokFqz1ELZvsKDpMulRk=",
-  "42842849|p152-br-os|findings|HR|1.07|0.94|IW1XqAczfhYC4vJH33KyqzGbufNBr+fL3BVoAyIsBhI=",
-  "42842849|p152-br-os|findings|95% CI|0.6–1.89|0.56–1.6|IW1XqAczfhYC4vJH33KyqzGbufNBr+fL3BVoAyIsBhI=",
-]);
-
-function paperKey(d: PaperDifference) {
-  return [d.pmid, d.row, d.field, d.statistic, d.reported, d.verified, digest(d.paper + "\n" + d.text)].join("|");
-}
-
 const floors = {
   linkedTrials: 597, outcomes: 1321, withFullText: 565, compared: 451, fields: 1483,
   fullTextPapers: 1518, conflictPmids: 515, conflictRows: 2251, paperPmids: 515, askPmids: 268,
   prosePapers: 1518, proseConflictPmids: 514, proseConflictRows: 2250, bodyConflictRows: 2220, comparableConflicts: 115, participantChecks: 5,
 };
-const limits = { differences: 0, stale: 0, unreferenced: 0, newPaperDifferences: 0 };
+const limits = { differences: 0, stale: 0, unreferenced: 0, paperDifferences: 0 };
 
 export function evaluateConsistency(trials: Card[], papers: Article[], results: Results) {
   const differences: Difference[] = [];
@@ -1113,9 +1087,9 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
     }
     if (attached === conflicts.length) paperPmids++;
   }
-  // Keep the report keys for existing consumers. Every trial difference fails the check.
+  // Keep the report keys for existing consumers. Every trial or paper difference fails the check.
   const newDifferences = differences;
-  const newPaperDifferences = paperDifferences.filter(d => !reviewedPaperDifferences.has(paperKey(d)));
+  const newPaperDifferences = paperDifferences;
   const counts = { linkedTrials, outcomes, withFullText, compared, fields, jatsCorroborated, fullTextPapers, conflictPmids, conflictRows, paperPmids, askPmids,
     prosePapers, proseConflictPmids, proseConflictRows, bodyConflictRows, comparableConflicts, participantChecks, paperDifferences: paperDifferences.length,
     newPaperDifferences: newPaperDifferences.length, differences: differences.length, newDifferences: newDifferences.length, stale: stalePapers.length, unreferenced: unreferenced.length };
@@ -1123,7 +1097,7 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
   if (counts.differences > limits.differences) belowFloor.push("New trial differences");
   if (counts.stale > limits.stale) belowFloor.push("New stale caveats");
   if (counts.unreferenced > limits.unreferenced) belowFloor.push("Unreferenced conflicts");
-  if (counts.newPaperDifferences > limits.newPaperDifferences) belowFloor.push("New paper differences");
+  if (counts.paperDifferences > limits.paperDifferences) belowFloor.push("New paper differences");
   return { counts, paperDifferences, newPaperDifferences, skipped, floors: { ...floors, ...limits }, differences, newDifferences, stalePapers, unreferenced, withoutAsk, belowFloor };
 }
 export type ConsistencyReport = ReturnType<typeof evaluateConsistency>;
@@ -1141,8 +1115,7 @@ async function main() {
     console.log("Corpus cross-surface consistency", report.counts);
     if (values.verbose) {
       console.log("Skipped full-text outcomes", report.skipped);
-      for (const item of [...report.differences, ...report.stalePapers, ...report.unreferenced]) console.log(JSON.stringify(item));
-      for (const item of report.paperDifferences) console.log(JSON.stringify({ ...item, baseline: reviewedPaperDifferences.has(paperKey(item)) }));
+      for (const item of [...report.differences, ...report.paperDifferences, ...report.stalePapers, ...report.unreferenced]) console.log(JSON.stringify(item));
     }
     if (report.belowFloor.length) console.log(report.belowFloor.join(", "));
   }

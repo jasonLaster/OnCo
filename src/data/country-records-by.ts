@@ -27,7 +27,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
 const asOf = "2026-11-11";
 type I = Omit<InstitutionInput, "kind" | "asOf">;
 const i = (x: I): InstitutionInput => ({ kind: "institution", asOf, ...x });
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & { asOf?: string };
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
@@ -260,17 +260,17 @@ const papers: PaperInput[] = [
     cancers: ["all-leukemia", "cll"], technologies: ["car-t"], institutions: ["belarus-paediatric-oncology-centre"],
     links: [doi("10.1016/j.omton.2025.201081", "Mol Ther Oncol 2025"), pubmed("41322200"), { label: "ClinicalTrials.gov: NCT05333302", url: "https://clinicaltrials.gov/study/NCT05333302" }] }),
 
-  p({ id: "paper-konoplya-academic-cd19-car-t-lymphoma-belarus-front-oncol-2026", name: "Academic CD19 CAR T-cell therapy for relapsed B-cell lymphoma at Belarus's national cancer centre",
+  p({ id: "paper-konoplya-academic-cd19-car-t-lymphoma-belarus-front-oncol-2026", asOf: "2026-12-16", name: "Academic CD19 CAR T-cell therapy for relapsed B-cell lymphoma at Belarus's national cancer centre",
     journal: "Frontiers in Oncology", year: 2026, doi: "10.3389/fonc.2026.1862517", pmid: "42539439", authors: "Konoplya NE, Doroshenko TM, Zharkova KY, et al.", paperType: "real-world", participants: 76,
     tldr: "Seventy-six people with relapsed or refractory B-cell lymphoma treated at the N.N. Alexandrov National Cancer Centre with an academic, non-commercial CAR T-cell product had a 57.5% complete response rate, and 67% were alive at four years.",
     summary: "Published as \"Academic anti CD19 CAR-T cell therapy for relapsed/refractory B-cell lymphomas in real-world clinical practice: a prospective cohort study\". From June 2021 to December 2025 the trial (NCT07524816) enrolled 76 patients aged 23 to 68 at the N.N. Alexandrov National Cancer Centre of Belarus, treated with an anti-CD19 CAR T-cell product made with a lentiviral vector. The authors' rationale is that commercial products cost too much for routine use.",
     findings: [
       "Complete response was achieved in 57.5% of patients, and in 83.3% of those with follicular lymphoma.",
       "Four-year event-free survival was 46.2% and four-year overall survival 67%.",
-      "Cytokine release syndrome occurred in 43.4% (grade 3 or higher in 2.6%) and neurotoxicity in 26.3% (grade 3 or higher in 5.3%).",
+      "Cytokine release syndrome occurred in 43.4% (grade 3 or higher in 2.6%) and neurotoxicity in 31.6% (grade 3 or higher in 5.3%).",
     ],
     whatItMeans: "Belarus offers CAR T-cell therapy through an academic product rather than a commercial one; the authors describe it as the only option where commercial products are not accessible.",
-    caveats: ["Single-centre cohort without a comparison group.", "Median follow-up for the whole cohort was 7.85 months."],
+    caveats: ["The abstract reports neurotoxicity of any grade in 26.3% of patients. The Results and Discussion both report 31.6%.", "Single-centre cohort without a comparison group.", "Median follow-up for the whole cohort was 7.85 months."],
     cancers: ["non-hodgkin-lymphoma", "follicular-lymphoma"], technologies: ["car-t"], institutions: ["alexandrov-national-cancer-centre-belarus"],
     links: [doi("10.3389/fonc.2026.1862517", "Front Oncol 2026"), pubmed("42539439"), { label: "ClinicalTrials.gov: NCT07524816", url: "https://clinicaltrials.gov/study/NCT07524816" }] }),
 ];

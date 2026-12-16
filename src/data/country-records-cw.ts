@@ -13,7 +13,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
 const asOf = "2026-11-16";
 type I = Omit<InstitutionInput, "kind" | "asOf">;
 const i = (x: I): InstitutionInput => ({ kind: "institution", asOf, ...x });
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & { asOf?: string };
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
@@ -59,17 +59,17 @@ const institutions: InstitutionInput[] = [
 ];
 
 const papers: PaperInput[] = [
-  p({ id: "paper-hooi-hpv-genotypes-cervical-cancer-curacao-sti-2018", name: "HPV genotypes in cervical cancers and precancers of Curaçao",
+  p({ id: "paper-hooi-hpv-genotypes-cervical-cancer-curacao-sti-2018", asOf: "2026-12-16", name: "HPV genotypes in cervical cancers and precancers of Curaçao",
     journal: "Sexually Transmitted Infections", year: 2018, doi: "10.1136/sextrans-2017-053109", pmid: "29021405", authors: "Hooi DJ, Lissenberg-Witte BI, de Koning MNC, Pinedo HM, Kenter GG, Meijer CJ, Quint WG.", paperType: "observational",
     tldr: "Testing 104 cervical cancers from Curaçao, the authors found HPV types 16 and 18 in a smaller share than worldwide, with other high-risk types making a relatively large contribution, which matters for the choice of vaccine.",
     summary: "Published as \"High prevalence of high-risk HPV genotypes other than 16 and 18 in cervical cancers of Curaçao: implications for choice of prophylactic HPV vaccine\". Paraffin blocks of 104 cervical cancers and 120 precancerous lesions were analysed for HPV genotypes. The full text cites the Cancer Registry of Curaçao for a cervical cancer incidence of 13.4 per 100,000 women in 2004 to 2008, and says HPV vaccines were then not part of a national vaccination programme.",
     findings: [
       "HPV was found in 92 of 104 invasive cervical cancers (88.5%).",
       "The three most common types were 16 (38.5%), 18 (13.5%) and 45 (6.7%), together 58.7%.",
-      "High-risk vaccine genotypes 16, 18, 31, 35, 45, 52 and 58 were responsible for 73.1% of invasive cancers.",
+      "The authors attributed 73.1% of invasive cervical cancers to the seven high-risk HPV types covered by the nine-valent vaccine (16, 18, 31, 33, 45, 52 and 58).",
     ],
     whatItMeans: "The authors say the relatively high contribution of HPV types other than 16 and 18 should be taken into account when considering HPV vaccination in Curaçao.",
-    caveats: ["104 cancers from pathology archives.", "Written when HPV vaccines were not part of a national vaccination programme in Curaçao."],
+    caveats: ["The Results section of the abstract appears to misprint HPV type 33 as 35. Both the abstract objective and the Introduction list type 33.", "104 cancers from pathology archives.", "Written when HPV vaccines were not part of a national vaccination programme in Curaçao."],
     institutions: [], cancers: ["cervical"],
     links: [doi("10.1136/sextrans-2017-053109", "Sex Transm Infect 2018"), pubmed("29021405")] }),
 

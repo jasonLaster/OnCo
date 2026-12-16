@@ -7,7 +7,7 @@
  *   - src/data/reasoning/index.ts     (slice/backfill imports + `rawSlices` / `namedSlices` tuples)
  *   - src/data/spikes/index.ts        (spike imports + `spikes` array)
  *   - scripts/spike-sources.ts        (spike imports + single-line/multi-line `SPIKE_FILES` map + `NON_SPIKE_FILES`)
- *   - src/lib/reasoning/argument.ts   (`ENDPOINTS` array + `ENDPOINT_FAMILY` map)
+ *   - src/lib/reasoning/argument-schema.ts   (`ENDPOINTS` array + `ENDPOINT_FAMILY` map)
  *
  * Usage:
  *   npx tsx scripts/reasoning/resolve-slice-merge.ts --check [--root <dir>]
@@ -1455,7 +1455,7 @@ export function detectRegistryKind(filePath: string, content?: string): Registry
   if (norm.endsWith("/reasoning/index.ts") || norm === "reasoning/index.ts") return "reasoning-index";
   if (norm.endsWith("/spikes/index.ts") || norm === "spikes/index.ts") return "spikes-index";
   if (norm.endsWith("/spike-sources.ts") || norm === "spike-sources.ts") return "spike-sources";
-  if (norm.endsWith("/argument.ts") || norm === "argument.ts") return "argument";
+  if (/(?:^|\/)argument(?:-schema)?\.ts$/.test(norm)) return "argument";
 
   if (content) {
     if (/export\s+const\s+SPIKE_FILES\b/.test(content)) return "spike-sources";
@@ -1772,7 +1772,7 @@ export function checkRegistries(rootDir: string = resolve(dirname(fileURLToPath(
     ["src/data/reasoning/index.ts", "reasoning-index"],
     ["src/data/spikes/index.ts", "spikes-index"],
     ["scripts/spike-sources.ts", "spike-sources"],
-    ["src/lib/reasoning/argument.ts", "argument"],
+    ["src/lib/reasoning/argument-schema.ts", "argument"],
   ];
 
   const sources = new Map<RegistryKind, string>();
@@ -1986,13 +1986,13 @@ export function checkRegistries(rootDir: string = resolve(dirname(fileURLToPath(
     }
   }
 
-  // 5. src/lib/reasoning/argument.ts (ENDPOINTS vs ENDPOINT_FAMILY)
+  // 5. src/lib/reasoning/argument-schema.ts (ENDPOINTS vs ENDPOINT_FAMILY)
   const argumentSrc = sources.get("argument");
   if (argumentSrc !== undefined) {
     const epDecl = locateBracketedDecl(argumentSrc, ENDPOINTS_ANCHOR, "[", "]");
     const famDecl = locateBracketedDecl(argumentSrc, ENDPOINT_FAMILY_ANCHOR, "{", "}");
-    if (!epDecl) problems.push("src/lib/reasoning/argument.ts: could not locate `export const ENDPOINTS = [...]`");
-    if (!famDecl) problems.push("src/lib/reasoning/argument.ts: could not locate `export const ENDPOINT_FAMILY = {...}`");
+    if (!epDecl) problems.push("src/lib/reasoning/argument-schema.ts: could not locate `export const ENDPOINTS = [...]`");
+    if (!famDecl) problems.push("src/lib/reasoning/argument-schema.ts: could not locate `export const ENDPOINT_FAMILY = {...}`");
     if (epDecl && famDecl) {
       const endpoints = splitTopLevel(epDecl.inner).items.map((it) => unquoteStringLiteral(it.code));
       const famEntries = parseMapEntries(famDecl, "string");
@@ -2001,21 +2001,21 @@ export function checkRegistries(rootDir: string = resolve(dirname(fileURLToPath(
       summary.endpointFamilies = new Set(famKeys).size;
 
       for (const dup of findDuplicateStrings(endpoints)) {
-        problems.push(`src/lib/reasoning/argument.ts: duplicate endpoint "${dup}" in ENDPOINTS`);
+        problems.push(`src/lib/reasoning/argument-schema.ts: duplicate endpoint "${dup}" in ENDPOINTS`);
       }
       for (const dup of findDuplicateStrings(famKeys)) {
-        problems.push(`src/lib/reasoning/argument.ts: duplicate key "${dup}" in ENDPOINT_FAMILY`);
+        problems.push(`src/lib/reasoning/argument-schema.ts: duplicate key "${dup}" in ENDPOINT_FAMILY`);
       }
       const famSet = new Set(famKeys);
       const epSet = new Set(endpoints);
       for (const ep of epSet) {
         if (!famSet.has(ep)) {
-          problems.push(`src/lib/reasoning/argument.ts: endpoint "${ep}" in ENDPOINTS has no ENDPOINT_FAMILY entry`);
+          problems.push(`src/lib/reasoning/argument-schema.ts: endpoint "${ep}" in ENDPOINTS has no ENDPOINT_FAMILY entry`);
         }
       }
       for (const fk of famSet) {
         if (!epSet.has(fk)) {
-          problems.push(`src/lib/reasoning/argument.ts: ENDPOINT_FAMILY key "${fk}" is not in ENDPOINTS`);
+          problems.push(`src/lib/reasoning/argument-schema.ts: ENDPOINT_FAMILY key "${fk}" is not in ENDPOINTS`);
         }
       }
     }
@@ -2065,7 +2065,7 @@ if (isCliEntrypoint(import.meta.url)) {
           `  src/data/reasoning/index.ts:   ${s.reasoningSlices}/${s.reasoningDirsOnDisk} slices registered, 0 duplicates\n` +
           `  src/data/spikes/index.ts:      ${s.spikesEntries} spike entries, 0 duplicates\n` +
           `  scripts/spike-sources.ts:      ${s.spikeFilesMapped}/${s.spikeFilesOnDisk} spike files mapped, 0 duplicate keys\n` +
-          `  src/lib/reasoning/argument.ts: ${s.endpoints}/${s.endpointFamilies} ENDPOINTS matched in ENDPOINT_FAMILY, 0 duplicates`,
+          `  src/lib/reasoning/argument-schema.ts: ${s.endpoints}/${s.endpointFamilies} ENDPOINTS matched in ENDPOINT_FAMILY, 0 duplicates`,
       );
     } else {
       console.error(`Registry fan-in check FAILED (${report.problems.length} problem(s)):`);

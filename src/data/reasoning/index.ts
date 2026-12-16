@@ -366,21 +366,19 @@ import { appendPool113 } from "./ingestion-backfill-pool113-cns-rare-2026-12"; n
 import { appendPool115, pool115Results } from "./ingestion-backfill-pool115-thoracic-gynae-2026-12";
 for (const [pmid, rows] of Object.entries(pool115Results)) {
   const paper = ALL_INPUTS.find(p => p.kind === "paper" && p.pmid === pmid);
-  if (paper?.kind !== "paper" || paper.reportedResults || paperResults[pmid]) {
-    throw new Error(`Pool 115 expected an unread paper for PMID ${pmid}`);
+  if (paper?.kind !== "paper" || paper.reportedResults !== rows) {
+    throw new Error(`Pool 115 expected the registered results for PMID ${pmid}`);
   }
-  paper.reportedResults = paperResults[pmid] = rows;
 }
 namedSlices.forEach(([name, slice]) => appendPool115(name, slice));
 import { appendPool143, registerPool143Reports } from "./ingestion-backfill-pool143-floor-2026-12";
 registerPool143Reports(ALL_INPUTS);
 import { appendPool187, registerPool187Reports } from "./ingestion-backfill-pool187-floor-2026-12";
 registerPool187Reports(ALL_INPUTS);
-import { appendPool114, registerPool114 } from "./ingestion-backfill-pool114-paed-rt-surg-2026-12";
-registerPool114(paperResults, graph().kind("paper"));
+import { appendPool114, assertPool114Reports } from "./ingestion-backfill-pool114-paed-rt-surg-2026-12";
+assertPool114Reports(ALL_INPUTS);
 namedSlices.forEach(([name, slice]) => appendPool114(name, slice));
-import { appendPool116, appendPool116Results } from "./ingestion-backfill-pool116-heme-2026-12";
-appendPool116Results(paperResults);
+import { appendPool116 } from "./ingestion-backfill-pool116-heme-2026-12";
 namedSlices.forEach(([name, slice]) => appendPool116(name, slice));
 import { appendPool117 } from "./ingestion-backfill-pool117-prevention-supportive-2026-12";
 namedSlices.forEach(appendPool117);
@@ -390,17 +388,9 @@ import { appendPool119 } from "./ingestion-backfill-pool119-floor-lifter-2026-12
 import { appendPool120 } from "./ingestion-backfill-pool120-unread-rcts-2026-12";
 namedSlices.forEach(([name, slice]) => appendPool120(name, slice));
 import { appendPool121 } from "./ingestion-backfill-pool121-breast-2026-12"; namedSlices.forEach(([name, slice]) => appendPool121(name, slice));
-import { appendPool122, pool122Results } from "./ingestion-backfill-pool122-gi-2026-12";
-for (const [pmid, rows] of Object.entries(pool122Results)) {
-  if (paperResults[pmid]) throw new Error("Pool 122 overlaps existing results for PMID " + pmid);
-  paperResults[pmid] = rows;
-}
+import { appendPool122 } from "./ingestion-backfill-pool122-gi-2026-12";
 namedSlices.forEach(([name, slice]) => appendPool122(name, slice));
-import { appendPool123, pool123Results } from "./ingestion-backfill-pool123-cns-rare-2026-12";
-for (const [pmid, rows] of Object.entries(pool123Results)) {
-  if (paperResults[pmid]) throw new Error(`Pool 123 expected an unread paper for PMID ${pmid}`);
-  paperResults[pmid] = rows;
-}
+import { appendPool123 } from "./ingestion-backfill-pool123-cns-rare-2026-12";
 namedSlices.forEach(([name, slice]) => appendPool123(name, slice));
 import { appendPool124 } from "./ingestion-backfill-pool124-gu-mel-hnscc-2026-12"; namedSlices.forEach(([name, slice]) => appendPool124(name, slice));
 import { appendPool125 } from "./ingestion-backfill-pool125-thoracic-gynae-2026-12"; namedSlices.forEach(([name, slice]) => appendPool125(name, slice));

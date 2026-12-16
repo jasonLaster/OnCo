@@ -1,17 +1,21 @@
 import { compileDepth, type Publication } from "./cohort-depth";
-import { z } from "zod";
+import {
+  cohortParents, ENDPOINT_FAMILY, type ArgumentData, type CitedResult, type Claim, type Cohort,
+  type Defeater, type Endpoint, type EvidenceLine, type ModelInput, type ResultBinding,
+} from "./argument-schema";
 import { effectTimeText } from "@/lib/effect-time";
-import { TIME_ORIGINS, numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
+import { numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionModel, EvaluationContext } from "./decision";
-import { InterventionSchema, interventionKey, interventionKind, type InterventionItem } from "./intervention";
+import { interventionKey, interventionKind, type InterventionItem } from "./intervention";
 import { INFERENCES } from "./inferences";
 import { extractStatementNumbers } from "./number-parser";
 import * as reasoner from "./reasoner";
 import {
-  DIMENSION_NAMES, NUMERIC_DIMENSIONS, SituationSchema, SituationOrUnionSchema, cancerRelation, jointCoverageGaps, numericBands, situationBranches, situationGaps,
+  NUMERIC_DIMENSIONS, cancerRelation, jointCoverageGaps, numericBands, situationBranches, situationGaps,
   type CoverageCell, type Dimension, type DimensionGap, type NumericDimension, type Situation, type SituationOrUnion,
 } from "./situation";
 
+export * from "./argument-schema";
 export { INFERENCES };
 export { INTERVENTION_KINDS, InterventionItemSchema, InterventionSchema, interventionDrugs, interventionKey, interventionKind, type InterventionItem } from "./intervention";
 
@@ -33,290 +37,6 @@ export { INTERVENTION_KINDS, InterventionItemSchema, InterventionSchema, interve
  * A claim's standing is reported as eliminative argumentation does, by counting doubts: how many were identified, how
  * many were resolved by evidence, how many are accepted and stated, and how many are open. No number is put on belief.
  */
-
-const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "ids are kebab-case");
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-
-export const ENDPOINTS = [
-  "overall-survival", "event-free-survival", "invasive-disease-free-survival", "disease-free-survival",
-  "distant-disease-free-survival", "recurrence-free-survival", "progression-free-survival", "pathologic-complete-response",
-  "adverse-event", "treatment-discontinuation", "ctdna-detection", "local-recurrence", "breast-cancer-mortality",
-  // Appended for the HER2-positive residual slice: KATHERINE reports the brain as the site of first recurrence.
-  "cns-recurrence",
-  // Nodal sampling accuracy, specific sites of relapse and the B-51 composite have different denominators.
-  "false-negative-rate", "axillary-recurrence", "locoregional-recurrence", "invasive-breast-cancer-recurrence-free-interval",
-  // Local events in the retained nipple are a subset of local recurrences; contralateral primaries and reconstruction harms are distinct.
-  "nipple-areola-recurrence", "contralateral-breast-cancer", "reconstruction-complication",
-  // Added for colon cancer (src/data/reasoning/colon-adjuvant): time to recurrence censors deaths without recurrence,
-  // which the older-patient analyses use to separate cancer from competing deaths; treatment-received is the share of
-  // patients given a treatment, the outcome a ctDNA-guided strategy is meant to change.
-  "time-to-recurrence", "treatment-received",
-  // Local control includes failure to clear the original lesion. A subsequent primary is a different tumour.
-  "local-treatment-success", "local-treatment-failure", "cosmetic-outcome", "second-primary",
-  // Localised prostate cancer. Progression and metastasis counts exclude deaths without the event.
-  "prostate-cancer-mortality", "distant-metastasis", "clinical-progression", "biochemical-or-clinical-failure",
-  "disease-related-treatment-failure", "tme-free-survival", "clinical-complete-response", "local-regrowth",
-  "urinary-incontinence", "erectile-function", "faecal-leakage",
-  // Cancer detected in a person differs from malignancy within a sampled polyp.
-  "gallbladder-cancer-detection", "polyp-malignancy", "polyp-growth", "polyp-size", "persistent-symptoms",
-  // Death from the index cancer excludes other causes. Port-site deposits are specific to surgical access sites.
-  "disease-specific-survival", "port-site-metastasis",
-  // Metastatic prostate cancer. Imaging-based progression includes death. A PSA fall is a surrogate.
-  "radiographic-progression-free-survival", "psa-response",
-  // Melanoma neoadjuvant trials grade response as at most 10% viable tumour, which is not a complete response.
-  "major-pathologic-response",
-  // Lymphoma response is graded by the Lugano criteria. The glofitamab trial's primary endpoint was complete response, EPCORE NHL-1's overall response.
-  // GTN studies distinguish normalisation of a blood marker from clinical response and early mortality.
-  "hcg-normalisation", "early-death",
-  "complete-response", "objective-response",
-  // Months from leukapheresis to infusion: a CAR T-cell trial cannot start the comparison until the product is made.
-  "time-to-treatment",
-  // Breast-only relapse excludes regional failure. Preserve the direction of recurrence-free estimates.
-  "ipsilateral-breast-tumour-recurrence", "locoregional-recurrence-free",
-  "late-normal-tissue-effect", "cardiac-event", "quality-of-life",
-  // Myeloma response depth and measurable residual disease have different denominators and criteria.
-  "complete-response-or-better", "stringent-complete-response", "mrd-negativity", "mrd-negative-complete-response",
-  // Ovarian recovery, conception and birth are separate outcomes. Imaging performance cannot stand in for survival.
-  "premature-ovarian-insufficiency", "menstrual-resumption", "pregnancy-rate", "live-birth", "breast-cancer-free-interval",
-  "breast-cancer-detection", "breast-imaging-sensitivity", "breast-biopsy",
-] as const;
-export type Endpoint = (typeof ENDPOINTS)[number];
-
-/**
- * What a result counts, typed: the population as a situation, the endpoint, and the treatments compared. The
- * publication result keeps its own words in `population` and `endpoint`; this is the reading a program can compare.
- */
-export const ResultBindingSchema = z.strictObject({
-  result: id,
-  /** A situation, or a union of situations for disjunctive eligibility (DESTINY-Breast05: ypN+ OR inoperable). */
-  population: SituationOrUnionSchema,
-  endpoint: z.enum(ENDPOINTS),
-  /**
-   * What the experimental group was given, or the measured exposure for an observational result: corpus drug ids, or
-   * typed non-drug items (`{ kind: "radiotherapy", id }`) as `intervention.ts` describes.
-   */
-  intervention: InterventionSchema.default([]),
-  /** What the reference group was given; empty with `comparatorKind` for placebo or no treatment. */
-  comparator: InterventionSchema.default([]),
-  comparatorKind: z.enum(["placebo", "observation", "active", "none"]).optional(),
-  /**
-   * The strategy or schedule compared when the drug lists cannot tell the arms apart: IDEA and SCOT give the same
-   * drugs for 3 or 6 months, so intervention and comparator are the same list and only this says what was compared.
-   */
-  regimen: z.string().min(1).optional(),
-  /**
-   * The interval the source itself drew on a thresholded dimension, when its cut is not the band's: a polyp series
-   * reporting "below 7 mm" bound to the 5 mm-or-less band, or one cutting at 4.15 mm. `lineGaps` reports a cut gap
-   * whenever it is not exactly the bound band's interval (`NUMERIC_DIMENSIONS`), so the line must say how it applies.
-   * Bounds are inclusive unless said otherwise; an absent bound is the end of the scale.
-   */
-  sourceInterval: z.strictObject({
-    dimension: z.enum(DIMENSION_NAMES as [Dimension, ...Dimension[]]),
-    min: z.number().optional(), max: z.number().optional(),
-    minInclusive: z.boolean().optional(), maxInclusive: z.boolean().optional(),
-    unit: z.string().min(1).optional(),
-  }).optional(),
-  /** The assay that measured the dimension the result is split by (PD-L1 22C3 TPS, SP263 tumour cells, CPS). */
-  assay: z.string().min(1).optional(),
-});
-export type ResultBinding = z.infer<typeof ResultBindingSchema>;
-export type ResultBindingInput = z.input<typeof ResultBindingSchema>;
-
-/** A quoted passage of a guideline, label, protocol or paper, with where and when it was read. */
-export const QuoteSchema = z.strictObject({ label: z.string().min(1), url: z.httpUrl(), text: z.string().min(1).max(700), checkedOn: isoDate });
-export type SourceQuote = z.infer<typeof QuoteSchema>;
-
-/**
- * How a cohort's protocol bounded brain metastases, from strictest to most permissive, and `required` for a cohort that
- * enrolled only people with them. A boolean cannot carry it: "treated and stable allowed" and "active allowed" admit
- * different patients.
- */
-export const CNS_ENVELOPES = ["excluded", "treated-stable-only", "asymptomatic-allowed", "active-allowed", "required"] as const;
-export type CnsEnvelope = (typeof CNS_ENVELOPES)[number];
-
-const percent = z.number().min(0).max(100);
-
-/**
- * A TRIAL ENROLMENT ENVELOPE: the bounds a cohort's protocol set on who could enter it, on the dimensions where a
- * patient most often falls outside a trial without the evidence saying so (performance status, age, brain metastases,
- * kidney and heart function), and how many such people were in fact enrolled.
- *
- * It is a side channel, not a situation. A cohort's population situation says whom a result is about; the envelope says
- * whom the protocol would have admitted, and `enrolled` says who came. A protocol that admitted ECOG 2 and enrolled few
- * such people admitted the patient and learned little about them. enrolment-envelope.ts reads it; no eligibility depends on it.
- *
- * Every number is quoted: `sources` must contain each bound and each enrolled figure (`envelopeNumberGrounding`).
- * Bounds are inclusive: `ecogMax: 1` admits 0 and 1, `ageMax: 75` admits a 75-year-old, `renalMinCrCl: 30` admits 30.
- */
-export const EnrolmentEnvelopeSchema = z.strictObject({
-  /** The highest ECOG/WHO performance status the protocol admitted. */
-  ecogMax: z.number().int().min(0).max(4).optional(),
-  /** Age bounds in completed years, inclusive. */
-  ageMin: z.number().nonnegative().optional(),
-  ageMax: z.number().positive().optional(),
-  cns: z.enum(CNS_ENVELOPES).optional(),
-  /** Whether leptomeningeal disease was admitted, when the protocol says so separately from brain metastases. */
-  leptomeningeal: z.enum(["excluded", "allowed"]).optional(),
-  /** The lowest creatinine clearance admitted, in mL/min. */
-  renalMinCrCl: z.number().positive().optional(),
-  /** Strict lower bound, e.g. CREATE-X required clearance above 50 mL/min. */
-  renalMinCrClExclusive: z.boolean().optional(),
-  /** The lowest left ventricular ejection fraction admitted, in percent. */
-  lvefMin: percent.optional(),
-  /** Other organ-function criteria in the protocol's words. Printed, never evaluated. */
-  organNotes: z.string().min(1).optional(),
-  /** Who was in fact enrolled, as the report gives it: allowed by protocol is not represented in the data. */
-  enrolled: z.strictObject({
-    ecog2Percent: percent.optional(),
-    age75PlusPercent: percent.optional(),
-    medianAge: z.number().positive().optional(),
-    cnsPercent: percent.optional(),
-  }).optional(),
-  sources: z.array(QuoteSchema).min(1),
-}).refine(e => e.ageMin === undefined || e.ageMax === undefined || e.ageMin <= e.ageMax, "ageMin is above ageMax");
-export type EnrolmentEnvelope = z.infer<typeof EnrolmentEnvelopeSchema>;
-
-/** A named group of patients and the group(s) it lies inside or overlaps. Results from nested or overlapping cohorts share people. */
-export const CohortSchema = z.strictObject({
-  id,
-  description: z.string().min(1),
-  n: z.number().int().positive().optional(),
-  /** Parent cohort(s) this cohort lies strictly inside (single id or multiple when a trial enters several pooled analyses). */
-  containedIn: z.union([id, z.array(id).min(1)]).optional(),
-  /** Cohorts that share some patients with this one without strict containment (e.g. SCOT and IDEA; Symmans and Yau). */
-  overlapsWith: z.array(id).min(1).optional(),
-  /** Corpus trial id when the cohort is a trial's population or part of it. */
-  trial: id.optional(),
-  /**
-   * Whom the cohort's protocol admitted and who was enrolled (`EnrolmentEnvelopeSchema`). A sub-cohort without one
-   * inherits its single parent's (`resolveCohortEnvelope`).
-   */
-  envelope: EnrolmentEnvelopeSchema.optional(),
-});
-export type Cohort = z.infer<typeof CohortSchema>;
-
-/** Parent cohort ids declared via `containedIn` (handles both single-parent and multi-parent DAGs). */
-export const cohortParents = (c: Cohort | undefined): string[] =>
-  !c?.containedIn ? [] : Array.isArray(c.containedIn) ? c.containedIn : [c.containedIn];
-
-const Quote = QuoteSchema;
-
-/** A dimension of a population, or of what was compared or measured, on which an evidence line departs from its claim. */
-export const GAP_KEYS = ["cancer", "intervention", "comparator", "regimen", "endpoint", "timeOrigin", "assay"] as const;
-
-export const EvidenceLineSchema = z.strictObject({
-  /** A result id, or a quoted guideline or label for a practice or regulatory claim. Exactly one. */
-  result: id.optional(),
-  quote: Quote.optional(),
-  direction: z.enum(["supports", "disputes"]),
-  inference: z.enum(INFERENCES),
-  /**
-   * One note per way the line departs from its claim: a population dimension that differs, is broader or only
-   * overlaps, an intervention, comparator, endpoint or time origin that is not the claim's. The keys are checked
-   * against the gaps the program computes; a gap without a note fails the build.
-   */
-  applicability: z.record(z.string(), z.string().min(1)).default({}),
-  /** What this line adds that the claim's other lines do not, when it shares patients with one of them. */
-  overlapNote: z.string().min(1).optional(),
-}).refine(l => (l.result === undefined) !== (l.quote === undefined), "A line cites a result or a quote");
-export type EvidenceLine = z.infer<typeof EvidenceLineSchema>;
-
-/** A record that something was looked for and not found: the evidence for a claim that a study does not exist. */
-export const SearchSchema = z.strictObject({
-  registry: z.enum(["clinicaltrials.gov", "pubmed", "europe-pmc"]),
-  query: z.string().min(1),
-  url: z.httpUrl(),
-  on: isoDate,
-  /** Records returned, and what reading them found. */
-  found: z.number().int().nonnegative(),
-  reading: z.string().min(1),
-  /** Ongoing ClinicalTrials.gov registry ids (NCT...) found by this search that could eventually answer the question. */
-  ongoingTrials: z.array(z.string().regex(/^NCT\d{8}$/, "ClinicalTrials.gov NCT id")).min(1).optional(),
-});
-
-export const CLAIM_KINDS = ["effect", "prognosis", "rate", "safety", "absence", "practice", "translation"] as const;
-
-export const ClaimSchema = z.strictObject({
-  id,
-  /** The proposition, in one sentence. Every number in it must come from a cited result or a premise. */
-  statement: z.string().min(1),
-  kind: z.enum(CLAIM_KINDS),
-  situation: SituationSchema,
-  outcome: z.strictObject({ endpoint: z.enum(ENDPOINTS), timeOrigin: z.enum(TIME_ORIGINS).optional() }).optional(),
-  /** Drug ids or typed non-drug items (procedure, radiotherapy, strategy, observation); see `intervention.ts`. */
-  intervention: InterventionSchema.default([]),
-  comparator: InterventionSchema.default([]),
-  /** The strategy or schedule the claim is about, when the drugs alone do not say it ("3-months-vs-6-months"). */
-  regimen: z.string().min(1).optional(),
-  /** The assay the claim's biomarker band is read by; a line measured by another assay is an `assay` gap. */
-  assay: z.string().min(1).optional(),
-  evidence: z.array(EvidenceLineSchema).default([]),
-  /** Claims this one rests on. The graph of premises must be acyclic. */
-  premises: z.array(id).default([]),
-  /** Why the claim is held without evidence of its own, when it is an assumption a model makes. */
-  assumption: z.string().min(1).optional(),
-  searches: z.array(SearchSchema).default([]),
-}).refine(c => c.kind !== "absence" || c.searches.length > 0, "A claim that something does not exist needs the search that looked for it");
-export type Claim = z.infer<typeof ClaimSchema>;
-export type ClaimInput = z.input<typeof ClaimSchema>;
-
-const Target = z.union([
-  z.strictObject({ claim: id }),
-  z.strictObject({ claim: id, result: id }),
-  z.strictObject({ result: id }),
-]);
-const Basis = z.union([z.strictObject({ result: id }), z.strictObject({ claim: id }), z.strictObject({ quote: Quote })]);
-
-export const DefeaterSchema = z.strictObject({
-  id,
-  target: Target,
-  kind: z.enum(["rebutting", "undermining", "undercutting"]),
-  statement: z.string().min(1),
-  basis: Basis,
-  /** open: unanswered. resolved: answered by evidence in `resolution`. residual: accepted and stated, not answered. */
-  status: z.enum(["open", "resolved", "residual"]),
-  resolution: z.strictObject({ statement: z.string().min(1), basis: Basis }).optional(),
-}).refine(d => d.status !== "resolved" || d.resolution !== undefined, "A resolved defeater says what resolved it");
-export type Defeater = z.infer<typeof DefeaterSchema>;
-
-/** A page element that rests on claims: a decision-tool card, today. Lets a changed result name the cards it moves. */
-export const ConsumerSchema = z.strictObject({ tool: id, card: id, claims: z.array(id).min(1) });
-
-export const INPUT_BASES = ["claim", "judgment", "unsourced"] as const;
-
-/**
- * A MODEL INPUT: one number a decision card shows or a planning model needs, and what it rests on. `claim`: a claim
- * of the graph carries it, and each value must be one the claim may state, or the `derivation` says how it was
- * reached (rounded, read off a curve, subtracted). `judgment`: a clinician's or modeller's choice, with its reason in
- * `note`. `unsourced`: a number in use that nothing here supports, named so it can be found. The scorecard counts
- * them; an input is only as strong as the claim under it.
- */
-export const ModelInputSchema = z.strictObject({
-  id,
-  /** Where the number is used: a decision-tool card (`tool#card`) or a named planning model. */
-  use: z.string().min(1),
-  /** What the number is, in words a modeller would put on the input. */
-  label: z.string().min(1),
-  values: z.array(z.number()).default([]),
-  basis: z.enum(INPUT_BASES),
-  claim: id.optional(),
-  derivation: z.string().min(1).optional(),
-  note: z.string().min(1).optional(),
-}).refine(i => i.basis !== "claim" || i.claim !== undefined, "An input resting on a claim names the claim")
-  .refine(i => i.basis === "claim" || i.note !== undefined, "A judgment or an unsourced input says why in a note");
-export type ModelInput = z.infer<typeof ModelInputSchema>;
-export type ModelInputInput = z.input<typeof ModelInputSchema>;
-
-export type ArgumentData = {
-  claims: Claim[];
-  defeaters: Defeater[];
-  bindings: ResultBinding[];
-  cohorts: Cohort[];
-  consumers: z.infer<typeof ConsumerSchema>[];
-  inputs?: ModelInput[];
-};
-
-export type CitedResult = { pmid: string; result: PaperResult };
 
 /** A doubt found by the program, keyed so a report can count it once. */
 export type Doubt = {
@@ -1376,32 +1096,6 @@ const PROGRESSION_ENDPOINTS: ReadonlySet<string> = new Set(["progression-free-su
 /** Time origins that come before a group formed after randomization could be known. */
 const CLOCK_BEFORE_RANDOMIZED_GROUPING: ReadonlySet<string> = new Set(["randomization", "registration", "diagnosis", "start-of-neoadjuvant-therapy", "start-of-treatment"]);
 
-/**
- * Families of endpoints: a line answers a doubt on another line only when it measures the same kind of outcome. Death,
- * a disease event (recurrence, progression, metastasis), a response, a harm, a function or symptom, and care given.
- */
-export const ENDPOINT_FAMILY: Record<Endpoint, string> = {
-  "overall-survival": "death", "breast-cancer-mortality": "death", "prostate-cancer-mortality": "death", "disease-specific-survival": "death",
-  "event-free-survival": "event", "invasive-disease-free-survival": "event", "disease-free-survival": "event", "distant-disease-free-survival": "event",
-  "recurrence-free-survival": "event", "progression-free-survival": "event", "radiographic-progression-free-survival": "event", "local-recurrence": "event",
-  "cns-recurrence": "event", "time-to-recurrence": "event", "distant-metastasis": "event", "clinical-progression": "event",
-  "axillary-recurrence": "event", "locoregional-recurrence": "event", "invasive-breast-cancer-recurrence-free-interval": "event",
-  "nipple-areola-recurrence": "event", "contralateral-breast-cancer": "event",
-  "ipsilateral-breast-tumour-recurrence": "event", "locoregional-recurrence-free": "event", "breast-cancer-free-interval": "event",
-  "biochemical-or-clinical-failure": "event", "disease-related-treatment-failure": "event", "tme-free-survival": "event", "local-regrowth": "event",
-  "local-treatment-failure": "event", "local-treatment-success": "event", "second-primary": "event", "port-site-metastasis": "event",
-  "pathologic-complete-response": "response", "major-pathologic-response": "response", "complete-response": "response", "objective-response": "response",
-  "complete-response-or-better": "response", "stringent-complete-response": "response", "mrd-negativity": "response", "mrd-negative-complete-response": "response",
-  "hcg-normalisation": "response", "early-death": "death",
-  "clinical-complete-response": "response", "psa-response": "response", "ctdna-detection": "response",
-  "adverse-event": "harm", "treatment-discontinuation": "harm", "reconstruction-complication": "harm",
-  "late-normal-tissue-effect": "harm", "cardiac-event": "harm", "premature-ovarian-insufficiency": "harm",
-  "urinary-incontinence": "function", "erectile-function": "function", "faecal-leakage": "function", "cosmetic-outcome": "function", "persistent-symptoms": "function", "quality-of-life": "function",
-  "menstrual-resumption": "function", "pregnancy-rate": "function", "live-birth": "function",
-  "treatment-received": "care", "time-to-treatment": "care", "breast-biopsy": "care",
-  "gallbladder-cancer-detection": "detection", "polyp-malignancy": "detection", "polyp-growth": "detection", "polyp-size": "detection", "false-negative-rate": "detection",
-  "breast-cancer-detection": "detection", "breast-imaging-sensitivity": "detection",
-};
 export const endpointFamily = (e: string | undefined): string | undefined => (e ? ENDPOINT_FAMILY[e as Endpoint] : undefined);
 
 /** An unbound result's endpoint read from its own words, for the common time-to-event endpoints only. */

@@ -1,4 +1,3 @@
-import { paperResults } from "../paper-results";
 import { PaperResultSchema, type PaperResult } from "@/lib/paper-result";
 import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
@@ -18,7 +17,9 @@ const context = (location: string, text: string) => ({ location, text });
 const additions: Record<string, SliceAddition> = {};
 export const pool119Results: Record<string, Clinical[]> = {};
 
-function paper(slice: string, pmid: string, pmcid: string, cohort: string, population: Situation) {
+type Results = Record<string, PaperResult[]>;
+
+function paper(paperResults: Results, slice: string, pmid: string, pmcid: string, cohort: string, population: Situation) {
   const extra: SliceAddition = additions[slice] ?? { bindings: [], claims: [], defeaters: [], cohorts: [] };
   const reviewed: Clinical[] = [];
   additions[slice] = extra;
@@ -79,9 +80,9 @@ function paper(slice: string, pmid: string, pmcid: string, cohort: string, popul
 
 // FOxTROT. Deaths unrelated to colon cancer were censored for the primary
 // endpoint. Keep the alternative disease-free survival analysis separate.
-{
+function foxtrot(paperResults: Results) {
   const cohort = "foxtrot-cohort";
-  const { source, enrich, record, cite } = paper("colon-adjuvant", "36657089", "PMC10022855", cohort,
+  const { source, enrich, record, cite } = paper(paperResults, "colon-adjuvant", "36657089", "PMC10022855", cohort,
     { cancer: "colorectal", primarySite: ["colon"] });
   const arms: Contrast = {
     intervention: [{ kind: "strategy", id: "preoperative-chemotherapy" }],
@@ -134,9 +135,9 @@ function paper(slice: string, pmid: string, pmcid: string, cohort: string, popul
 
 // PSMAiSRT. The failure clock starts on the last day of radiotherapy.
 // Toxicity starts on the first day. Testosterone recovery is a third clock.
-{
+function psma(paperResults: Results) {
   const cohort = "pet-salvage-fail-cohort";
-  const { source, enrich, record, cite } = paper("prostate-localised", "41037308", "PMC12581501", cohort, PROSTATE);
+  const { source, enrich, record, cite } = paper(paperResults, "prostate-localised", "41037308", "PMC12581501", cohort, PROSTATE);
   const arms: Contrast = {
     intervention: [{ kind: "radiotherapy", id: "psma-pet-intensified-salvage" }],
     comparator: [{ kind: "radiotherapy", id: "standard-salvage" }],
@@ -184,8 +185,8 @@ function paper(slice: string, pmid: string, pmcid: string, cohort: string, popul
 
 // L-MOCA. All groups received olaparib. For the HRD-positive subgroup the
 // paper reports PD-L1-negative patients first. Preserve that order.
-{
-  const { enrich, cite } = paper("ovarian-recurrent", "38755585", "PMC11100112", "lmoca-cohort", sensitive);
+function lmoca(paperResults: Results) {
+  const { enrich, cite } = paper(paperResults, "ovarian-recurrent", "38755585", "PMC11100112", "lmoca-cohort", sensitive);
   const clock = context("Methods", "The primary endpoint of the L-MOCA study was investigator-assessed PFS according to RECIST 1.1 criteria, defined as the time from the date of first olaparib dose to the date of disease progression or death.");
   const timing = { timeOrigin: "start-of-treatment" } as const;
   const hrd = marker("hrd-positive", "hrd-negative");
@@ -215,9 +216,9 @@ function paper(slice: string, pmid: string, pmcid: string, cohort: string, popul
 
 // Extended follow-up of the original pancreatic vaccine cohort. Response
 // was measured after vaccination. The reported non-landmark clock is surgery.
-{
+function pancreas(paperResults: Results) {
   const cohort = "pancreas-vaccine-early-rfs-cohort";
-  const { source, enrich, record, cite } = paper("pancreatic-first", "39972124", "PMC11946889", cohort,
+  const { source, enrich, record, cite } = paper(paperResults, "pancreatic-first", "39972124", "PMC11946889", cohort,
     { cancer: "pancreatic", phase: ["adjuvant-after-primary-surgery"] });
   const arms = marker("vaccine-induced-t-cells", "no-expansion");
   const timing = context("Methods", "We defined RFS from either the date of surgery (RFS) or from the date of the last autogene cevumeran priming dose (landmark RFS) to the date of recurrence or death, whichever occurred first. We defined OS from the date of surgery to the date of death.");
@@ -243,6 +244,13 @@ function paper(slice: string, pmid: string, pmcid: string, cohort: string, popul
     context: timing,
   }), arms, "overall-survival", "Median overall survival had not been reached in either immune response group at extended follow-up.",
   "The groups were defined after vaccination. Unreached medians cannot show a survival advantage or equivalence.");
+}
+
+export function appendPool119Results(paperResults: Results) {
+  foxtrot(paperResults);
+  psma(paperResults);
+  lmoca(paperResults);
+  pancreas(paperResults);
 }
 
 export function appendPool119(name: string, slice: { [K in keyof SliceAddition]: readonly unknown[] }) {

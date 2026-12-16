@@ -1,7 +1,6 @@
-import { PaperResultSchema, type PaperResultInput } from "@/lib/paper-result";
+import { PaperResultSchema, type PaperResult, type PaperResultInput } from "@/lib/paper-result";
 import type { ClaimInput, Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { paperResults } from "../paper-results";
 import { tamoxifen } from "./breast-survivorship/bindings";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
 import { ks } from "./kaposi-sarcoma-treatment/situations";
@@ -31,6 +30,7 @@ type Design = Pick<ResultBindingInput, "intervention" | "comparator" | "comparat
   pmid: Pmid;
 };
 type Line = NonNullable<ClaimInput["evidence"]>[number];
+const results: Record<string, PaperResult[]> = {};
 const additions: Record<string, SliceAddition> = {};
 function forSlice(name: string): SliceAddition {
   return additions[name] ??= { cohorts: [], claims: [], bindings: [], defeaters: [] };
@@ -44,7 +44,7 @@ function record(
   const { sourceSpan, sourceContext, location = "Results", ...fields } = row;
   const result = row.id;
   const source = { section: "full-text", url: `https://pmc.ncbi.nlm.nih.gov/articles/${documents[pmid]}/`, location, text: sourceSpan };
-  paperResults[pmid].push(PaperResultSchema.parse({ ...fields, source, context: { text: sourceContext } }));
+  (results[pmid] ??= []).push(PaperResultSchema.parse({ ...fields, source, context: { text: sourceContext } }));
 
   const extra = forSlice(slice);
   const claim = result + "-claim";
@@ -69,7 +69,7 @@ const ksClock = "Progression-free survival (PFS), defined as time from day 1 of 
 
 // The methods resolve the clocks on the already cited abstract estimates too.
 // Keep the original IDs, values and quotations. Do not infer clocks for later additions.
-function completeClock(pmid: Pmid, ids: string[]) {
+function completeClock(paperResults: Record<string, PaperResult[]>, pmid: Pmid, ids: string[]) {
   const rows = paperResults[pmid];
   for (const id of ids) {
     const index = rows.findIndex(r => "id" in r && r.id === id);
@@ -80,10 +80,14 @@ function completeClock(pmid: Pmid, ids: string[]) {
     rows[index] = PaperResultSchema.parse({ ...row, timeOrigin: "start-of-treatment" });
   }
 }
-completeClock("33729863", ["tgct-igcccg-sem-good-pfs", "tgct-igcccg-sem-good-os", "tgct-igcccg-sem-int-pfs", "tgct-igcccg-sem-int-os"]);
-completeClock("33822655", ["tgct-igcccg-ns-good-pfs", "tgct-igcccg-ns-good-os", "tgct-igcccg-ns-int-pfs",
-  "tgct-igcccg-ns-int-os", "tgct-igcccg-ns-poor-pfs", "tgct-igcccg-ns-poor-os"]);
-completeClock("34862247", ["ks-pom-pfs"]);
+
+export function appendPool118Results(paperResults: Record<string, PaperResult[]>) {
+  completeClock(paperResults, "33729863", ["tgct-igcccg-sem-good-pfs", "tgct-igcccg-sem-good-os", "tgct-igcccg-sem-int-pfs", "tgct-igcccg-sem-int-os"]);
+  completeClock(paperResults, "33822655", ["tgct-igcccg-ns-good-pfs", "tgct-igcccg-ns-good-os", "tgct-igcccg-ns-int-pfs",
+    "tgct-igcccg-ns-int-os", "tgct-igcccg-ns-poor-pfs", "tgct-igcccg-ns-poor-os"]);
+  completeClock(paperResults, "34862247", ["ks-pom-pfs"]);
+  for (const [pmid, rows] of Object.entries(results)) paperResults[pmid].push(...rows);
+}
 
 const sem: Design = { slice: "testicular-gct", pmid: "33729863", population: goodSeminoma, intervention: ep, comparatorKind: "none" };
 const ns: Design = { ...sem, pmid: "33822655", population: { cancer: "non-seminoma", tgctSetting: ["metastatic-first-line"] } };

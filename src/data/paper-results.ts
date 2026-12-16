@@ -577,4 +577,38 @@ for (const { trial, registration, publicationTypes, pmid, pmcid, doi, ...paper }
   });
 }
 
-export const paperResults: Record<string, PaperResult[]> = z.record(z.string().regex(/^\d+$/), z.array(PaperResultSchema).min(1)).parse(byPmid);
+import { pool114Results } from "./reasoning/ingestion-backfill-pool114-paed-rt-surg-2026-12";
+import { pool115Results } from "./reasoning/ingestion-backfill-pool115-thoracic-gynae-2026-12";
+import { appendPool116Results } from "./reasoning/ingestion-backfill-pool116-heme-2026-12";
+import { pool117Results } from "./reasoning/ingestion-backfill-pool117-prevention-supportive-2026-12";
+import { appendPool118Results } from "./reasoning/ingestion-backfill-pool118-floor-lifter-2026-12";
+import { appendPool119Results } from "./reasoning/ingestion-backfill-pool119-floor-lifter-2026-12";
+import { appendPool120Results } from "./reasoning/ingestion-backfill-pool120-unread-rcts-2026-12";
+import { appendPool121Results } from "./reasoning/ingestion-backfill-pool121-breast-2026-12";
+import { pool122Results } from "./reasoning/ingestion-backfill-pool122-gi-2026-12";
+import { pool123Results } from "./reasoning/ingestion-backfill-pool123-cns-rare-2026-12";
+
+// These legacy pools contribute parsed rows as well as slice records. Finish their
+// additions and corrections here so every reader sees the same publication table.
+function buildPaperResults(): Record<string, PaperResult[]> {
+  const results = z.record(z.string().regex(/^\d+$/), z.array(PaperResultSchema).min(1)).parse(byPmid);
+  function addUnread(pool: number, batch: Record<string, PaperResult[]>) {
+    for (const [pmid, rows] of Object.entries(batch)) {
+      if (results[pmid]) throw new Error(`Pool ${pool} overlaps existing results for PMID ${pmid}`);
+      results[pmid] = rows;
+    }
+  }
+  addUnread(114, pool114Results);
+  addUnread(115, pool115Results);
+  appendPool116Results(results);
+  addUnread(117, pool117Results);
+  appendPool118Results(results);
+  appendPool119Results(results);
+  appendPool120Results(results);
+  appendPool121Results(results);
+  addUnread(122, pool122Results);
+  addUnread(123, pool123Results);
+  return results;
+}
+
+export const paperResults = buildPaperResults();

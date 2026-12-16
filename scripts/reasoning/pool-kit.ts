@@ -114,7 +114,8 @@ type Wiring = {
 
 // Keep whole IDs, in registry order (the original trial cohorts come first).
 // A slice can have more than 7 KB of IDs alone, so show counts and allow lookup.
-function compactList(items: string[], budget: number) {
+function compactList(items: string[], budget: number, total: number) {
+  if (!items.length && total) return `(0 matching of ${total} total)`;
   const shown = [];
   for (const item of items) {
     budget -= Buffer.byteLength(item) + 1;
@@ -131,9 +132,9 @@ export function describeSlice(name: string, slice: Wiring, match = "") {
   const query = match.toLowerCase();
   const ids = cohorts.filter(c => c.id.includes(query) || c.trial?.includes(query) ||
     c.description.toLowerCase().includes(query)).map(c => c.id);
-  const tokens = [...new Set([...bindings, ...claims].flatMap(row =>
-    [...(row.intervention ?? []), ...(row.comparator ?? [])].map(interventionKey)))]
-    .filter(token => token.toLowerCase().includes(query));
+  const allTokens = new Set([...bindings, ...claims].flatMap(row =>
+    [...(row.intervention ?? []), ...(row.comparator ?? [])].map(interventionKey)));
+  const tokens = [...allTokens].filter(token => token.toLowerCase().includes(query));
   const guide = [
     "slice " + name,
     "situation keys: cancer " + keys.join(" "),
@@ -145,8 +146,8 @@ export function describeSlice(name: string, slice: Wiring, match = "") {
   ].join("\n");
   // Reserve room for both list labels, counts and the CLI's final newline.
   const available = 3900 - Buffer.byteLength(guide);
-  const arms = compactList(tokens, available * 0.45);
-  return [guide, "cohort IDs " + compactList(ids, available - Buffer.byteLength(arms)),
+  const arms = compactList(tokens, available * 0.45, allTokens.size);
+  return [guide, "cohort IDs " + compactList(ids, available - Buffer.byteLength(arms), cohorts.length),
     "intervention/comparator " + arms].join("\n");
 }
 
@@ -182,9 +183,18 @@ export function kit() {
   ].join("\n");
 }
 
+const help = `Usage: npx tsx scripts/reasoning/pool-kit.ts [options]
+  No options                  Print the pool guide and examples
+  --kind KIND [--field NAME]  Show result fields or a specific input schema
+  --slice NAME [--match TEXT] Show slice details and filter cohorts and interventions
+  -h, --help                  Show this help
+Repeat --kind, --field or --slice to request more than one.`;
+
 async function main() {
-  const { values } = parseArgs({ options: { kind: { type: "string", multiple: true }, field: { type: "string", multiple: true },
+  const { values } = parseArgs({ options: { help: { type: "boolean", short: "h" },
+    kind: { type: "string", multiple: true }, field: { type: "string", multiple: true },
     slice: { type: "string", multiple: true }, match: { type: "string" } } });
+  if (values.help) return console.log(help);
   if (values.field && !values.kind) throw Error("--field requires --kind");
   if (values.match && !values.slice) throw Error("--match requires --slice");
   const sections = values.kind?.map(kind => describeKind(kind, values.field)) ?? [];

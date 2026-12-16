@@ -366,6 +366,14 @@ export function checkBatch(batch: Record<string, Span[]>, cache = CACHE) {
   return { matched, appendices, problems };
 }
 
+// Some JATS labels include a separator before the caption, e.g. "Table 1 |".
+// Match on a clean label while keeping the original table and its source text.
+function digestTable<T extends { label: string }>(tables: T[], selector: string): T {
+  const clean = (label: string) => label.replace(/[\s|:.]+$/, "");
+  const choices = tables.map(table => ({ label: clean(table.label), table }));
+  return selectTable(choices, clean(selector)).table;
+}
+
 const help = `Usage: npx tsx scripts/reasoning/fulltext-digest.ts --pmid ID [--pmcid PMC…] [selection]
   --available ID,ID     PMCID and corpus files for each PMID
   --sources ID,ID       Public copies and PDF leads
@@ -429,8 +437,15 @@ async function main() {
   if (values.grid) {
     if (values.section || values.inventory || values.region || values.grep || values.check || values.pdf || values.supplement)
       throw Error("--grid accepts table selections only");
-    const { printGrid } = await import("./table-grid");
-    return printGrid(values.pmid, values.pmcid, values.table, values.json);
+    const { printGrid, tableGrid, formatGrid } = await import("./table-grid");
+    const selectors = values.table;
+    if (!selectors || selectors.every(s => /^[1-9]\d*$/.test(s.trim())))
+      return printGrid(values.pmid, values.pmcid, selectors, values.json);
+    if (!values.pmcid || !/^PMC[1-9]\d*$/.test(values.pmcid)) throw Error("Expected --pmid <id> --pmcid PMC<id>");
+    const xml = readFileSync(join(CACHE, values.pmcid + ".xml"), "utf8");
+    const grid = tableGrid(xml, values.pmid, values.pmcid);
+    grid.tables = selectors.map(selector => digestTable(grid.tables, selector));
+    return console.log(values.json ? JSON.stringify(grid) : formatGrid(grid));
   }
   if (values.json) throw Error("Use --json with --grid");
   if (values.pdf) {
@@ -476,7 +491,7 @@ async function main() {
         const re = new RegExp(token.value, "i");
         for (const s of d.sections.filter(s => re.test(s.path))) console.log(`## ${s.path}\n${s.text}\n`);
       } else {
-        const t = selectTable(d.tables, token.value);
+        const t = digestTable(d.tables, token.value);
         console.log(`${t.label} ${t.caption}`);
         for (const row of t.rows) console.log(row.join(" | "));
         for (const note of t.notes) console.log(`note: ${note}`);

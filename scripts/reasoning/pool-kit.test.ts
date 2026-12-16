@@ -8,6 +8,26 @@ import { SituationSchema } from "../../src/lib/reasoning/situation";
 import { resultProblems } from "./result-problems";
 import { describeKind, describeSlice, kit } from "./pool-kit";
 
+it("prints the same usage for --help and -h", () => {
+  const help = (flag: string) => execFileSync(process.execPath,
+    ["--import", "tsx", "scripts/reasoning/pool-kit.ts", flag], { encoding: "utf8" });
+  const usage = help("--help");
+  expect(help("-h")).toBe(usage);
+  for (const option of ["Usage:", "--kind", "--field", "--slice", "--match"]) expect(usage).toContain(option);
+});
+
+it("reports unfiltered cohort and unique intervention counts when a filter matches nothing", () => {
+  const slice = {
+    cohorts: [{ id: "group", description: "Example" }], bindings: [],
+    claims: [{ id: "example", statement: "Example", kind: "effect" as const, situation: { cancer: "breast" },
+      intervention: ["a", "b"], comparator: ["a"] }],
+  };
+  const sheet = describeSlice("example", slice, "absent");
+  expect(sheet).toContain("cohort IDs (0 matching of 1 total)");
+  expect(sheet).toContain("intervention/comparator (0 matching of 2 total)");
+  expect(describeSlice("example", { ...slice, claims: [] }, "absent")).toContain("intervention/comparator (0/0)");
+});
+
 it("prints compact sheets for wired slices, including earlier pools and live note keys", () => {
   // Reuse Vitest's loaded corpus instead of starting a second graph in a child process.
   const sheets = ["metastatic-colorectal", "metastatic-nsclc"].map(name => {

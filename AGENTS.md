@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Working in this repository
 
-OnCo is a public, cited knowledge graph of oncology: about 19,000 records in `src/data`, rendered as a static
+OnCo is a public, cited knowledge graph of oncology: records in `src/data` (`npm run validate`, `docs/ARCHITECTURE.md`), rendered as a static
 Next.js export. Readers are patients and the people caring for them. Every claim carries a source, and a page
 that is confidently wrong is the worst thing this project can ship.
 
@@ -104,7 +104,7 @@ Prose drifts; these do not. Read them rather than a description of them.
 - `scripts/ship.sh` — the ship chain: gates, commit, push, deploy, then verify the live pages.
 - `scripts/resolve-spike-registry.py`, `scripts/resolve-additive.py` — the two merge conflicts every parallel
   round produces, resolved by union.
-- `npm run validate` · `typecheck` · `lint` · `vitest run` — the gates. 113 test files encode rules, including
+- `npm run validate` · `typecheck` · `lint` · `vitest run`: the gates (`docs/TESTING.md`). The test suite encodes rules, including
   tone, duplicate records, page cost, red-card matching and search recall.
 - `npm run dedupe` · `dedupe:plan` · `dedupe:merge` — duplicate records, with `docs/DUPLICATE-RECORDS.md`.
 - `npm run audit:weight` · `audit:mobile` — what a reader actually downloads, and how it reads on a phone.
@@ -115,3 +115,4 @@ Prose drifts; these do not. Read them rather than a description of them.
 - `docs/CANCER-PAGES.md`, `docs/CANCER-FAMILIES.md`, `docs/DATA-SOURCES.md`, `docs/TABLES.md` — the corpus rules,
   the family roll-up, how to read sources that refuse a script, and the table engine.
 - `CONTRIBUTING.md` — how to add a record.
+- `docs/README.md`: index of product, technical, editorial and dated documentation.

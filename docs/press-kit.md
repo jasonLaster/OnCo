@@ -14,7 +14,7 @@ OnCo (onco.cc) is a public, cited knowledge graph of oncology. Every cancer, tre
 
 **Long (three paragraphs)**
 
-OnCo (onco.cc) is a public, cited knowledge graph of oncology built so that a patient, a carer, a clinician, a scientist, an investor or a policymaker can start from any object and walk to everything connected to it. There are 18 kinds of record: cancers, fronts (the broad approaches, from imaging to cell therapy), technologies, targets, treatments and tests, companies, institutions, pathways, glossary terms, trials, pairings, roadmaps, ideas, collections, people, bottlenecks, key papers and journals. Each record opens with a plain-English TL;DR, then a technical summary, then the structured facts, each dated and linked to its source. Where a number is not sourced it is left out.
+OnCo (onco.cc) is a public, cited knowledge graph of oncology built so that a patient, a carer, a clinician, a scientist, an investor or a policymaker can start from any object and walk to everything connected to it. There are 21 kinds of record: cancers, fronts (the broad approaches, from imaging to cell therapy), technologies, targets, biomarkers, treatments and tests, companies, institutions, pathways, glossary terms, trials, pairings, roadmaps, ideas, collections, people, bottlenecks, key papers, journals, years and care protocols. Each record opens with a plain-English TL;DR, then a technical summary, then the structured facts, each dated and linked to its source. Where a number is not sourced it is left out.
 
 Around the records sit tools built from them: an explorer that ranks everything for a chosen cancer, lines of therapy by biomarker, a biomarker-against-cancer matrix, trial results explained as people out of 100, a forest plot of every hazard ratio in the corpus, approvals by region, HTA verdicts from NICE, SMC, G-BA and PBAC, what insurers and the NHS pay for, deals and exclusivity expiry, a catalyst calendar, a resistance atlas, animated schematics, three-dimensional molecules, a living-with-cancer area, and a completeness dashboard that measures the corpus against named external lists such as the NCI cancer type list and the FDA and EMA approved oncology drugs. Every correction is logged publicly.
 
@@ -25,12 +25,12 @@ The corpus ships in every form a builder needs: a static JSON API with no key an
 Never quote a count from memory. The metadata file is rewritten on every deploy:
 
 ```sh
-curl -s https://onco.cc/api/v1/meta.json | jq '{built, total, counts}'
+curl -s https://onco.cc/api/v1/meta.json | jq '{built, total, kinds: (.counts | length), counts}'
 ```
 
-Template sentence, filled from that output: "OnCo holds `total` records in 19 kinds, including `counts.cancer` cancers, `counts.drug` treatments and tests, `counts.trial` trials, `counts.company` companies, `counts.institution` institutions and `counts.person` people (build of `built`)." The `/about/` page prints the same numbers, and `/completeness/` shows how much of each named external list they cover.
+Template sentence, filled from that output: "OnCo holds `total` records in `kinds` kinds, including `counts.cancer` cancers, `counts.drug` treatments and tests, `counts.trial` trials, `counts.company` companies, `counts.institution` institutions and `counts.person` people (build of `built`)." The `/about/` page prints the same numbers, and `/completeness/` shows how much of each named external list they cover.
 
-Safe floor for copy that will not be refreshed: "more than 6,000 records in 19 kinds".
+Safe floor for copy that will not be refreshed: "more than 6,000 records in 21 kinds".
 
 ## Attribution line
 

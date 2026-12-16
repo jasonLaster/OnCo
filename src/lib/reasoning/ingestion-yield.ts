@@ -149,6 +149,10 @@ function intervals(r: R): R[] {
   for (const k of ["confidenceInterval", "credibleInterval"]) if (r[k]) out.push(r[k]);
   if (r.difference?.confidenceInterval) out.push(r.difference.confidenceInterval);
   if (Array.isArray(r.groups)) for (const g of r.groups) if (g && typeof g === "object" && g.confidenceInterval) out.push(g.confidenceInterval);
+  if (r.kind === "diagnostic-accuracy") for (const measure of r.measures) {
+    const ci = measure.confidenceInterval ?? measure.confidenceIntervalProportion;
+    if (ci) out.push(ci);
+  }
   return out;
 }
 // A continuous summary spread records the interval bounds but has no levelPercent field.
@@ -213,6 +217,7 @@ function scoreItems(c: Ctx): { items: ItemScore[]; core: R[] } {
   const wired = (r: R) => (rid(r) ? 1 + (c.bound.has(rid(r)!) ? 1 : 0) + (c.cited.has(rid(r)!) ? 1 : 0) : 0);
   const detail = (r: R) => (hasInterval(r) ? 1 : 0) + (hasTest(r) ? 1 : 0) + (r.timeOrigin ? 1 : 0) + (hasMaturity(r) ? 1 : 0) + (r.cohort ? 1 : 0) + (r.analysis ? 1 : 0);
   const clinicals = rs.filter(isClinical);
+  const diagnostics = rs.filter(r => r.kind === "diagnostic-accuracy" && hasSpan(r));
   const items: ItemScore[] = [];
   const core: R[] = [];
   const owes = c.trialLike && reportsEfficacy(rs);
@@ -231,7 +236,12 @@ function scoreItems(c: Ctx): { items: ItemScore[]; core: R[] } {
     const primary = clinicals.filter(isPrimary);
     const candidates = primary.length ? primary : clinicals.filter(r => !isSafety(r) && EFFICACY_KINDS.has(r.kind));
     const ranked = best(candidates, r => (isEfficacy(r) ? 2 : 0) + wired(r), detail);
-    const top = ranked[0];
+    // Accuracy measures cannot carry analysis or id. Prefer their quoted intervals
+    // to a bare fallback count, but never displace a declared primary or a tested result.
+    let top = ranked[0];
+    if (!primary.length && (!top || (!hasInterval(top) && !hasTest(top)))) {
+      top = diagnostics.find(hasInterval) ?? top;
+    }
     if (!top) item.missing.push("no marked primary endpoint or eligible efficacy result extracted");
     else {
       item.score = 0.4 + (hasInterval(top) ? 0.3 : 0) + (hasTest(top) ? 0.3 : 0);
@@ -239,7 +249,9 @@ function scoreItems(c: Ctx): { items: ItemScore[]; core: R[] } {
       if (!hasTest(top)) item.missing.push("primary result has no typed p-value or test");
       if (!hasSpan(top)) { item.score = Math.min(item.score, 0.4); item.missing.push("no verbatim source span"); }
       if (!isPrimary(top)) item.missing.push("no result is marked analysis: primary");
-      core.push(mostWired(ranked)!);
+      // Only clinical candidates can be wired. A diagnostic-only paper has no such pick.
+      const wireable = mostWired(ranked);
+      if (wireable) core.push(wireable);
     }
     done(item, top ? [top] : []);
   }
@@ -302,7 +314,7 @@ function scoreItems(c: Ctx): { items: ItemScore[]; core: R[] } {
       parts.push(have / timed.length);
       if (have < timed.length) item.missing.push(`${timed.length - have} timed result(s) with no timeOrigin`);
     }
-    const iv = clinicals.flatMap(r => intervals(r));
+    const iv = [...clinicals, ...diagnostics].flatMap(intervals);
     if (iv.length) {
       const have = iv.filter(i => i.levelPercent !== undefined).length;
       parts.push(have / iv.length);

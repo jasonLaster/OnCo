@@ -34,6 +34,44 @@ describe("extraction checklist", () => {
     expect(item(p, "primary-efficacy").score).toBe(1);
   });
 
+  it("credits quoted diagnostic intervals over a bare sample count without inventing a primary or a test", () => {
+    const lost = r({ id: "lost", kind: "reported-percentage", endpoint: "Lost samples", source: SRC });
+    const accuracy = r({ kind: "diagnostic-accuracy", measures: [
+      { measure: "sensitivity", percent: 80, confidenceInterval: { lower: 70, upper: 90, levelPercent: 95 } },
+      { measure: "specificity", percent: 90, confidenceIntervalProportion: { lower: 0.8, upper: 1 } },
+    ], source: { section: "full-text", text: "Sensitivity 80% (95% CI 70–90), specificity 90% (CI 0.8–1)." } });
+    const audit = (...rows: PaperResult[]) => only(empty({ paperResults: { "1": rows } }));
+    const p = audit(lost, accuracy);
+    expect(item(p, "primary-efficacy")).toMatchObject({ picks: ["#1"], score: 0.7,
+      missing: ["primary result has no typed p-value or test", "no result is marked analysis: primary"] });
+    expect(item(p, "typing")).toMatchObject({ applicable: true, score: 0.5 });
+    expect(p.wiring).toBe(audit(lost).wiring);
+    const diagnosticOnly = audit(accuracy);
+    expect(item(diagnosticOnly, "primary-efficacy")).toMatchObject({ picks: ["#0"], score: 0.7 });
+    expect(diagnosticOnly.wiring).toBe(0);
+    const tested = hr({ id: "tested", hypothesisTest: { pValue: 0.1 } });
+    expect(item(audit(accuracy, tested), "primary-efficacy").picks).toEqual(["tested"]);
+    for (const analysis of ["primary", "co-primary"]) {
+      const primary = hr({ id: "clinical", analysis });
+      expect(item(audit(accuracy, primary), "primary-efficacy")).toMatchObject({ picks: ["clinical"], score: 0.4 });
+    }
+  });
+
+  it("does not treat diagnostic ranges, point estimates or unquoted intervals as primary uncertainty", () => {
+    const lost = r({ id: "lost", kind: "observed-proportion", endpoint: "Lost samples", source: SRC });
+    const bare = r({ kind: "diagnostic-accuracy", measures: [
+      { measure: "sensitivity", percent: 80 }, { measure: "specificity", percentRange: { lower: 70, upper: 90 } },
+    ], source: SRC });
+    const unquoted = r({ kind: "diagnostic-accuracy", measures: [
+      { measure: "sensitivity", percent: 80, confidenceInterval: { lower: 70, upper: 90, levelPercent: 95 } },
+    ], source: { section: "full-text", text: " " } });
+    for (const row of [bare, unquoted]) {
+      const p = only(empty({ paperResults: { "1": [row, lost] } }));
+      expect(item(p, "primary-efficacy")).toMatchObject({ picks: ["lost"], score: 0.4 });
+      expect(item(p, "typing").applicable).toBe(false);
+    }
+  });
+
   it("credits only confidence intervals among continuous summary spreads", () => {
     const audit = (spread: object) => only(empty({ paperResults: { "1": [r({
       kind: "continuous-summary", endpoint: "Level change", analysis: "primary", hypothesisTest: { pValue: 0.01 },

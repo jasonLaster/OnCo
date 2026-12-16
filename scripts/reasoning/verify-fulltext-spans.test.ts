@@ -1,4 +1,5 @@
-import { existsSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { crc32, deflateRawSync } from "node:zlib";
@@ -347,5 +348,42 @@ it("checks pipe and space joined table spans against the same JATS breaks in sin
   for (const text of ["Arm A | 1 | 0.6,0.8", "Arm A 12 0.6,0.9", "12 | Arm A", "Arm A | 0.6,0.8", " | "]) {
     expect(checkSpan(text, doc)).toBe(false);
     expect(checkBatch({ "123": spans([["Table 1", text]]) }, dir).problems).toHaveLength(1);
+  }
+});
+
+it("checks header cells separately against the named table in cached XML and a strict independent fetch", async () => {
+  const { checkBatch } = await import("./fulltext-digest");
+  const dir = mkdtempSync(join(tmpdir(), "onco-header-"));
+  try {
+    const xml = article.replace("</body>", `<table-wrap><label>Table 1</label><table>
+      <thead><tr><th>A (n=12)</th><th>B (n=15)</th></tr></thead>
+      <tbody><tr><td>Response</td><td>3</td></tr></tbody></table></table-wrap></body>`);
+    writeFileSync(join(dir, "PMC456.xml"), xml);
+    const row = (text: string, location = "Table 1") => ({
+      id: "r", source: { ...source, text: "Results & harms: 12 vs 21." }, contextHeader: { location, text },
+    });
+    const good = row("A (n=12) | B (n=15)");
+    const fabricated = row("A (n=12) | B (n=150)");
+    expect(checkBatch({ "123": [good] }, dir)).toEqual({ matched: 2, appendices: 0, problems: [] });
+    for (const bad of [fabricated, row(good.contextHeader.text, "Table 2"), row("B (n=15) | A (n=12)"), row("Response | 3")]) {
+      expect(checkBatch({ "123": [bad] }, dir).problems[0]).toContain("r#contextHeader: mismatch");
+      const checks = await verifyPaper("123", [bad], async () => new Response(xml), false);
+      expect(checks.map(c => c.status)).toEqual(["matched-body", "mismatch"]);
+    }
+
+    // Run the actual strict CLI on an isolated batch. Supply JATS over the fetch boundary, without network access.
+    mkdirSync(join(dir, "src/data"), { recursive: true });
+    const preload = join(dir, "fixture.mjs");
+    writeFileSync(preload, `process.chdir(${JSON.stringify(dir)}); globalThis.fetch = async () => new Response(${JSON.stringify(xml)});`);
+    for (const example of [good, fabricated]) {
+      writeFileSync(join(dir, "src/data/paper-results-test.json"), JSON.stringify({ "123": [example] }));
+      const result = spawnSync(process.execPath, ["--import", "tsx", "--import", preload,
+        join(process.cwd(), "scripts/reasoning/verify-fulltext-spans.ts"), "--pmid", "123", "--strict", "--json", "--no-supplement"],
+      { encoding: "utf8" });
+      expect(result.status, result.stderr).toBe(example === good ? 0 : 1);
+      expect(JSON.parse(result.stdout).totals).toMatchObject({ spans: 2, matched: example === good ? 2 : 1 });
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });

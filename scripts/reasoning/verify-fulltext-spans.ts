@@ -1,7 +1,7 @@
 /**
  * npx tsx scripts/reasoning/verify-fulltext-spans.ts [--pmid 34380663,35864254] [--limit 25] [--json] [--no-supplement] [--strict] [--cloud-first]
  * Repeat --pmid to add IDs. Apply the limit after filtering in corpus order.
- * --trace saves a local receipt, including failed checks, under ~/.onco-modal/span-traces. One check per non-abstract result, even for shared spans.
+ * --trace saves a local receipt, including failed checks, under ~/.onco-modal/span-traces. One check per non-abstract result plus one per contextHeader.
  * A table match checks cell order, not the interpretation of merged headings.
  * Figure locations are leads, never verified quotes. An appendix or supplement location is a lead too, unless its
  * text is found in the text layer of the paper's open-access supplement (pdftotext for PDFs, the document XML for
@@ -15,13 +15,13 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { resultLocator } from "./result-locator";
+import { resultLocator, resultQuotes, type HeaderQuote } from "./result-locator";
 import { setTimeout as delay } from "node:timers/promises";
 import { JSDOM } from "jsdom";
 import { IMAGE_ONLY_CHARS, MissingToolError, pagesOf, supplementFiles, textChars,
   type PdfText, type SupplementOptions, type Supplements, type TextMode } from "./supplements";
 
-export type Span = { id: string; source: { section: string; text: string; url?: string; location?: string } };
+export type Span = { id: string; contextHeader?: HeaderQuote; source: { section: string; text: string; url?: string; location?: string } };
 type DocumentId = { pmid: string; pmcid: string };
 type Status = "matched-body" | "matched-table" | "matched-footnote" | "matched-supplement" | "mismatch"
   | "in-supplementary-appendix" | "in-figure" | "xml-unavailable";
@@ -58,9 +58,14 @@ export function readTable(wrap: Element) {
     foot.remove();
   }
   // JATS allows tr directly in table as well as within thead/tbody/tfoot.
-  const rows = [...wrap.querySelectorAll("tr")].map(row =>
-    [...row.querySelectorAll(":scope > th, :scope > td")].map(cell => tableText(cell.textContent ?? "")));
-  return { label, caption, number, notes, rows, text: normalize(rows.flat().join(" ")) };
+  const headers: string[][] = [];
+  const rows = [...wrap.querySelectorAll("tr")].map(row => {
+    const cells = [...row.querySelectorAll(":scope > th, :scope > td")];
+    const values = cells.map(cell => tableText(cell.textContent ?? ""));
+    if (row.closest("thead") || cells.every(cell => cell.matches("th"))) headers.push(values);
+    return values;
+  });
+  return { label, caption, number, notes, rows, headers, text: normalize(rows.flat().join(" ")) };
 }
 
 /** Parse once per article. Separate structures before searching so that a
@@ -123,8 +128,18 @@ export function matchesFullTextSpan(text: string, normalizedArticle: string): bo
   return false;
 }
 
-export function classify(source: Span["source"], article: ReturnType<typeof parseArticle>): Status {
+function containsCells(rows: string[][], cells: string[]) {
+  return cells.some(Boolean) && rows.some(row => row.some((_, i) => cells.every((cell, j) => row[i + j] === cell)));
+}
+
+export function classify(source: Span["source"], article: ReturnType<typeof parseArticle>, header = false): Status {
   const { location = "", text } = source;
+  const number = /^\s*table\s*(\d+[a-z]?)\b/i.exec(location)?.[1]?.toLowerCase();
+  if (header) {
+    // Neither a matching body row nor an unnumbered table can establish column headings.
+    const cells = text.split("|").map(tableText);
+    return number && article.tables.some(t => t.number === number && containsCells(t.headers, cells)) ? "matched-table" : "mismatch";
+  }
   const appendix = /\b(?:appendix|appendices|supplements?|supplementa(?:ry|l)|additional files?|extended data|online[- ](?:only|resources?|data)|web[- ]?(?:appendix|tables?|figures?)|e(?:tables?|figures?|figs?|appendix)(?:\d+[a-z]?)?|(?:tables?|figures?|figs?\.?)\s+(?:S|[SE]\d+[a-z]?))\b/i;
   const figure = /\b(?:figures?|figs?)\b/i;
   // "Results, ... Figure 2" can quote actual prose. A primary figure or
@@ -133,7 +148,6 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
   if (appendix.test(primary)) return "in-supplementary-appendix";
   if (/^\s*fig(?:ure)?s?\b/i.test(primary)) return "in-figure";
   const table = /^\s*table\b/i.test(location);
-  const number = /^\s*table\s*(\d+[a-z]?)\b/i.exec(location)?.[1]?.toLowerCase();
   const tables = article.tables.filter(t => !number || !t.number || t.number === number);
   const footnote = /\b(?:footnotes?|fn)\b/i.test(location);
   if (!table && !footnote && !text.includes("|") && matchesFullTextSpan(text, article.body)) return "matched-body";
@@ -142,8 +156,7 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
   if (footnote) return "mismatch";
   if (text.includes("|")) {
     const cells = text.split("|").map(tableText);
-    if (cells.some(Boolean) && tables.some(t => t.rows.some(row =>
-      row.some((_, i) => cells.every((cell, j) => row[i + j] === cell))))) return "matched-table";
+    if (tables.some(t => containsCells(t.rows, cells))) return "matched-table";
   } else {
     const span = tableText(text);
     if (tables.some(t => matchesFullTextSpan(span, t.text))) return "matched-table";
@@ -244,12 +257,13 @@ export async function verifyPaper(pmid: string, spans: Span[], request: RequestX
   const documents = new Map<string, Awaited<ReturnType<typeof fetchArticle>>>();
   const lookups = new Map<string, SupplementLookup>();
   const checks = [];
-  for (const { id, source } of spans) {
+  for (const row of spans) for (const { id, location, text, header } of resultQuotes(row.id, row.source, row.contextHeader)) {
+    const source = { ...row.source, location, text };
     if (source.section === "abstract") continue;
     const pmcid = /\bPMC\d+\b/i.exec(source.url ?? "")?.[0].toUpperCase();
     if (pmcid && !documents.has(pmcid)) documents.set(pmcid, await fetchArticle({ pmid, pmcid }, request, cloudFirst));
     const doc = pmcid ? documents.get(pmcid) : undefined;
-    let status: Status = doc?.article ? classify(source, doc.article) : "xml-unavailable";
+    let status: Status = doc?.article ? classify(source, doc.article, header) : "xml-unavailable";
     let supplement: SupplementMatch | undefined;
     let reason = pmcid ? doc?.error : "no PMCID in source URL";
     if (status === "in-supplementary-appendix" && pmcid && supplements) {

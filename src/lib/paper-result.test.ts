@@ -29,6 +29,21 @@ describe("publication results", () => {
     expect(missing).toEqual([]);
   });
 
+  it("accepts only a located full-text header as extra numeric evidence", () => {
+    const row = {
+      kind: "observed-proportion", groupBasis: "single-group", population: "Study", endpoint: "Response",
+      assessment: "At follow-up", groups: [{ group: "A", numerator: 3, denominator: 12 }],
+      source: { section: "full-text", text: "Response | 3", tableHeader: "A (n=12)" },
+    };
+    const contextHeader = { location: "Table 1", text: "A (n=12)" };
+    expect(unsourcedNumbers(PaperResultSchema.parse(row))).toEqual([12]);
+    expect(unsourcedNumbers(PaperResultSchema.parse({ ...row, contextHeader }))).toEqual([]);
+    for (const invalid of [{ text: "A (n=12)" }, { ...contextHeader, location: "Methods" },
+      { ...contextHeader, text: " | " }, { ...contextHeader, text: "x".repeat(701) }])
+      expect(PaperResultSchema.safeParse({ ...row, contextHeader: invalid }).success).toBe(false);
+    expect(PaperResultSchema.safeParse({ ...row, contextHeader, source: { ...row.source, section: "abstract" } }).success).toBe(false);
+  });
+
   it("rejects impossible counts, count fields on estimates and repeated group labels", () => {
     const pcr = pick("32966830", "observed-proportion");
     expect(PaperResultSchema.safeParse({ ...pcr, groups: [{ group: "Arm", numerator: 3, denominator: 2 }] }).success).toBe(false);

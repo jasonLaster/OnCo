@@ -75,20 +75,21 @@ Before the first Modal batch, run both checks locally on the new JSON. Resolve f
 - `npx tsx scripts/reasoning/fulltext-digest.ts --check-batch <file>` checks the final locations and table cells
   against cached XML. Check appendix spans separately. The independent strict gate below still applies.
 
-Run the following gates on Modal (onco-modal-runner skill), two batches at most. Keep the four required
-test files in their own job. The coordinator checks identity, orphan records, tone and house style against
-the integrated wave and its base. Flag edits to IDs or prose in the handoff. The coordinator runs
-the corpus-wide `eval.ts` separately on the integrated wave. Leave `eval-v4-surfaces-stress.test.ts`
-to the coordinator too. Its setup repeats the entire benchmark, even for one named test. For a
-targeted numeric provenance check use `npx tsx scripts/reasoning/eval.ts --only v4-e2e-free-text-numbers --strict`
-and compare findings with the assigned base. Keep each gate in its own job.
+{{BASELINE}}
+
+Run only these pool gates on Modal with the onco-modal-runner skill. Use one batch, at most two if fixing a failure.
+Keep each bullet in its own job. Use the runner defaults.
 - `npm run validate && npm run typecheck`
-- `npx tsx scripts/reasoning/lint.ts`, `trace-lineage.ts --audit`, `check-freshness-ratchet.ts --strict-all-fields`,
-  `verify-fulltext-spans.ts --pmid <your pmids> --cloud-first --strict --json --no-supplement` in its own job named spans,
-  `ingestion-audit.ts --paper <pmid>` for each paper (add `--baseline-json <file>` if supplied). For supplement quotes, omit --strict in the Modal spans job
-  and run the complete strict check locally with pdftotext, using `--cloud-first --strict --json --trace`
-  without `--no-supplement`. Report the receipt digest, including any failed attempt. Repeat after the last result edit.
+- Name the job `spans` and run `npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <your pmids> --cloud-first --strict --json --no-supplement`.
+  For supplement quotes, omit `--strict` in this job and run the complete strict check locally with pdftotext,
+  using `--cloud-first --strict --json --trace` without `--no-supplement`. Report the receipt digest, including
+  any failed attempt. Repeat after the last result edit.
+- Run `npx tsx scripts/reasoning/ingestion-audit.ts --paper <pmid>` once per assigned paper after editing.
+  If supplied, copy the shared baseline to an untracked `scripts/wave-{{BASE}}.json` in your worktree before the batch.
+  Pass `--baseline-json scripts/wave-{{BASE}}.json` to each audit. Remove that copy before committing.
 - `npx vitest run src/lib/reasoning/gates.test.ts src/lib/paper-result.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts`
 
-A failure in a file you did not touch: compare with a Modal run on {{BASE}} before reporting it. Report: commit sha,
-per paper PMID / results added / yield before and after / spans matched, gate results with trace paths.
+The coordinator owns `lint.ts`, `trace-lineage.ts --audit`, `check-freshness-ratchet.ts --strict-all-fields` and
+`eval.ts` once per integrated wave, plus identity, orphan, tone, style and stress tests. Flag ID and prose edits.
+Never rerun gates on {{BASE}}. Compare failures with the shared baseline and flag unknowns for the coordinator.
+Report commit SHA, results added by PMID, before and after yields where measured, span matches and gate trace paths.

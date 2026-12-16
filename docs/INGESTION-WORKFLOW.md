@@ -32,7 +32,8 @@ npx tsx scripts/reasoning/ingestion-audit.ts --scores-json > base.json  # once o
 npx tsx scripts/reasoning/ingestion-audit.ts --paper 38422473 --baseline-json base.json  # score and change in points
 ```
 
-The coordinator can pull the compact score file from Modal once and supply it to every pool.
+For parallel work the coordinator generates a shared score file with the queue once per wave (see below).
+The file carries the same `scores` map as `--scores-json`, the base commit and any known gate findings.
 A saved `--paper <pmid> --json` report also works for that PMID. With `--json`, the comparison adds
 `baseScore` and `delta`. An unscored paper has no measurable change, so its delta is null.
 
@@ -153,13 +154,18 @@ as a result that `supersedes` the earlier cut, and retire the quote.
 A paper is its DOI and its PubMed id; a trial is its registry id. `fulltext-digest.ts --available` names every corpus
 file that already keys a PMID. In a parallel round, a coordinator assigns each pool its PMIDs: in one December wave,
 CheckMate 9ER went into three pools and TOWER into three, and all but one copy of each had to be thrown away at merge.
-Run `npm run dedupe` and search the corpus for the PMID, the DOI and the NCT id. If a record exists, supplement it. Run `ingestion-audit.ts --paper <pmid>` to see what
-is already extracted: the scorecard names what is missing. Write a new paper record only when none exists.
+The coordinator runs `npm run dedupe` and supplies the base yields. Search for the PMID, DOI and NCT id locally.
+Supplement an existing record. For standalone work, run dedupe and `ingestion-audit.ts --paper <pmid>` to find gaps.
 
 ### 3. Extract for yield
 
 Work down the checklist against the raw text. Every result is a `PaperResult` whose `source.text` is a verbatim
-span, and every number in it must appear in that span or its context. In order:
+span. Every number must appear there or in a quoted context. Keep Methods or follow-up in `context.text`.
+For full-text denominators printed in column headings, add a separate
+`contextHeader: { location: "Table 1", text: "A (n=12) | B (n=15)" }`. Copy consecutive cells from one
+header row, preserving empty cells and order. Both XML checks require the named table and a JATS header row
+(`thead` or all `th`). Check arm alignment yourself. The legacy `source.tableHeader` alone cannot source numbers.
+Work through these steps in order.
 
 1. Extract the declared primary endpoints, including safety when applicable, with their effects, intervals, tests and analysis roles.
 2. Overall survival, and the maturity of each analysis (final or interim, events, follow-up).
@@ -223,28 +229,40 @@ A pool module may not read `paperResults` when it is imported, because `paper-re
 `definePool` reads them only when `index.ts` first appends the pool. Older pools wire themselves in `index.ts` and
 list their results in `paper-results.ts`; leave them where they are, since order can change what a slice holds.
 `npx tsx scripts/reasoning/ingestion-identity.ts` fingerprints the built graph and results: a change to the
-generator or to the registration must leave every line identical at base and head. `npx tsx scripts/reasoning/lint.ts` lists what each claim still owes (applicability notes for every gap
+generator or to the registration must leave every line identical at base and head. The coordinator’s `npx tsx scripts/reasoning/lint.ts` lists what each claim still owes (applicability notes for every gap
 between the claim's population and the result's); the target is "0 owed". A dimension the situation vocabulary
 cannot express (a PD-L1 score below 1, for one) is a reason to leave a result unbound, not to bend the binding.
 
 ### 5. Run the gates, on Modal
 
+**Assigned pool.** Run `check-results.ts <file>` and `fulltext-digest.ts --check-batch <file>` locally first.
+Then run only these jobs in one Modal batch, with a second batch only for fixes. Add an audit for each PMID.
+Copy the supplied file into your worktree under `scripts/` so the runner includes it in the overlay. Remove
+your temporary copy before committing. Omit `--baseline-json` if no file was supplied. Never rerun the base.
+For supplement quotes follow the strict local verification procedure in [the pool brief](ingestion/POOL-BRIEF.md).
+
+```sh
+uv run --script $R run --worktree "$PWD" --label "pool <id>" \
+  --cmd "validate=npm run validate && npm run typecheck" \
+  --cmd "spans=npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid> --strict --json --cloud-first --no-supplement" \
+  --cmd "audit=npx tsx scripts/reasoning/ingestion-audit.ts --paper <pmid> --baseline-json scripts/wave-<base>.json" \
+  --cmd "tests=npx vitest run src/lib/reasoning/gates.test.ts src/lib/paper-result.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts"
 ```
-uv run --script $R run --worktree "$PWD" --label "ingest <pmid>" \
-  --cmd "results=npx tsx scripts/reasoning/check-results.ts src/data/<file>.json" \
+
+**Coordinator.** Run the corpus checks once on the integrated wave. Compare failure IDs and counts with
+the shared baseline. Investigate unknowns centrally and keep failed gates visible. For standalone work,
+run both sets of checks.
+
+```sh
+uv run --script $R run --worktree "$PWD" --label "integrated evaluation" \
   --cmd "lint=npx tsx scripts/reasoning/lint.ts" \
   --cmd "lineage=npx tsx scripts/reasoning/trace-lineage.ts --audit" \
   --cmd "fresh=npx tsx scripts/reasoning/check-freshness-ratchet.ts --strict-all-fields" \
-  --cmd "spans=npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid> --strict --json --cloud-first"
-uv run --script $R run --worktree "$PWD" --label "integrated evaluation" \
   --cmd "eval=npx tsx scripts/reasoning/eval.ts --strict --trace" \
   --cmd "vignettes=npx tsx scripts/reasoning/eval-vignettes.ts --strict"
 uv run --script $R run --worktree "$PWD" --gates validate,typecheck,lint
-uv run --script $R run --worktree "$PWD" --cmd "t=npx vitest run src/lib/reasoning/gates.test.ts \
-  src/lib/paper-result.test.ts src/lib/tone.test.ts src/lib/corpus-rules.test.ts src/data/paper-identity.test.ts \
-  src/data/orphans.test.ts src/lib/reasoning/eval-v4-surfaces-stress.test.ts src/lib/reasoning/ask-reasoning.test.ts \
-  scripts/audit.test.ts src/lib/reasoning/eval-v<newest>.test.ts"
-uv run --script $R run --worktree "$PWD" --cmd "audit=npx tsx scripts/reasoning/ingestion-audit.ts --paper <pmid>"
+uv run --script $R run --worktree "$PWD" --cmd "t=npx vitest run src/lib/tone.test.ts src/lib/corpus-rules.test.ts \
+  src/data/paper-identity.test.ts src/data/orphans.test.ts src/lib/reasoning/eval-v4-surfaces-stress.test.ts src/lib/reasoning/eval-v<newest>.test.ts"
 ```
 
 Briefs have named scripts that do not exist. The real names are `trace-lineage.ts --audit`, `audit-contradictions.ts`,
@@ -261,8 +279,7 @@ What each must say: `verify-fulltext-spans.ts` reports every non-abstract span a
 span is a lead, never a verified quote); `check-results.ts` clean (with no argument it checks the whole corpus); `lint.ts` "0 owed";
 `trace-lineage.ts --audit` exits 0, since it exits 1 on any broken hop from a card to a raw source;
 `check-freshness-ratchet.ts` exits 0 only when no trial summary is stale or mixed; `eval-vignettes.ts --strict`
-fails on known gaps as well as on regressions. Then run the audit on the paper again and keep its before and after
-in the pull request.
+fails on known gaps as well as on regressions. Include the worker audit’s before and after scores in the pull request.
 
 With no filenames, `check-results.ts` audits every raw `*paper-results*.json` file in `src/data` and checks IDs
 across files. It exits nonzero for an empty audit. Record both the file count and schema-valid row count.
@@ -270,7 +287,7 @@ Raw-file findings include missing fields and repeated IDs that the corpus assemb
 older batches. Check the assembled graph separately before attributing these findings to published records.
 Run the same command with the changed filenames to isolate the batch. Preserve both outcomes.
 
-### Before you commit
+### Coordinator checks before integration
 
 - No orphan paper. A new paper record needs an inbound link, usually the trial's or the cancer's `keyPapers`;
   `src/data/orphans.test.ts` fails when orphans rise above `src/data/orphans-floor.json`.
@@ -293,8 +310,14 @@ pool cost in tokens, tool calls, failed commands and Modal runs, what it added, 
 
 ```
 L=scripts/reasoning/ingestion-ledger.ts
-# 1. Pull back queue.json from the Modal --candidates run above. Omit --write for a dry run.
-npx tsx $L plan --wave <id> --pools <new-pool-ids> --per 2 --candidates queue.json --model <model> --effort <level> --write   # prints one brief per pool
+# 1. On a clean wave base, generate both files once in the same Modal job.
+BASE=$(git rev-parse HEAD)
+uv run --script $R run --worktree "$PWD" \
+  --cmd "wave=npx tsx scripts/reasoning/wave-baseline.ts --base $BASE --out base.json --queue-out queue.json" \
+  --pull base.json --pull queue.json
+# Set WAVE_DIR to the trace's pulled/wave directory. Omit --write for a dry run.
+npx tsx "$L" plan --wave <id> --pools <new-pool-ids> --per 2 --base "$BASE" \
+  --candidates "$WAVE_DIR/queue.json" --baseline-json "$WAVE_DIR/base.json" --model <model> --effort <level> --write
 # 2. Brief each pool with exactly the text plan printed (docs/ingestion/POOL-BRIEF.md, filled in).
 # 3. When a pool finishes, record what it cost and added (Codex rollout, Claude Code or Antigravity transcript, Modal traces, git diff):
 npx tsx $L record --pool <pool> --branch <branch> --commit <sha> --write
@@ -304,9 +327,14 @@ npx tsx $L merge --pool <pool> --commit <integration sha> --dropped <pmid,...> -
 npx tsx $L report --wave <id>
 ```
 
+The helper accepts `--known-json scripts/known.json` for previously recorded counts or failure IDs on that
+base, for example `{"lint":0,"lineage":["example-id"]}`. Supply only public findings. Omitted checks are unknown.
+The planner checks the snapshot’s base SHA before assigning papers and includes its path in each brief.
+Keep the shared file outside git and accessible to each worker. The helper and `--candidates` use the same ranking.
+
 `plan` deduplicates the queue and removes papers with a full-text result or an open assignment before any network
 calls. It resolves batches of up to 200 IDs, checks article bodies in candidate order and stops when the wave is full.
-Generate the queue with `--candidates` so it checks the assembled corpus, including full-text results registered
+Generate the queue with `--queue-out` so it checks the assembled corpus, including full-text results registered
 directly in TypeScript. The local planner checks JSON batches and open assignments again. Manually supplied
 PMIDs bypass the assembled check. Check their existing results with `--paper` before assigning them.
 The queue uses the backfill ranking, followed by unextracted trial records, then observational and real-world
@@ -395,7 +423,8 @@ poppler as described in the pool brief. Keep the complete verifier JSON outside 
 local check or a newer integration check. If a worker used a verifier predating quote hashes, run the current
 verifier on the integrated batches and record again with that JSON. The most recent record for each pool wins.
 A changed or added row counts when its PMID, PMCID, result ID, location, article hash and quote hash match a unique
-successful check. The verifier scans every paper-results JSON file so it includes upgrades in the original file.
+successful check. A row with `contextHeader` also requires a unique `#contextHeader` receipt with the current
+heading hash, location and a table match. Two verified spans count as one verified result. The verifier scans every paper-results JSON file so it includes upgrades in the original file.
 Rows without graph IDs use file, PMID and array position to join the check to that exact batch. This locator
 cannot be used as a graph ID. A source version change needs review. A match verifies the quotation, not its interpretation.
 

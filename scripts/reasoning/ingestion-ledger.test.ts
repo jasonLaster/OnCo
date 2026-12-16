@@ -180,6 +180,19 @@ describe("verified yield", () => {
       expect(verificationYield(rows, a, checks).byPmid).toEqual({});
   });
 
+  it("credits one result only when both its source and its current header have unique matching receipts", () => {
+    const a = { event: "assign" as const, at: "", pool: "1", wave: "w", pmids: ["123"],
+      sources: { "123": { pmcid: "PMC1", sha256: "xml", provider: "cache", tables: 1, supplements: 0 } } };
+    const changes: NonNullable<Parameters<typeof resultDelta>[2]> = [];
+    resultDelta({}, { "123": [{ id: "r", source: { section: "full-text", text: "Response" },
+      contextHeader: { location: "Table 1", text: "A (n=12)" } }] }, changes);
+    const c = { pmid: "123", pmcid: "PMC1", sha256: "xml", result: "r", status: "matched-body", quoteHash: changes[0].quoteHash };
+    const header = { ...c, result: "r#contextHeader", location: "Table 1", status: "matched-table", quoteHash: changes[0].header!.quoteHash };
+    expect(verificationYield(changes, a, [c, header])).toEqual({ checked: 1, byPmid: { "123": 1 } });
+    for (const checks of [[c], [header], [c, header, header], [c, { ...header, quoteHash: "old" }], [c, { ...header, status: "mismatch" }]])
+      expect(verificationYield(changes, a, checks).byPmid).toEqual({});
+  });
+
   it("counts only retained verified results and distinguishes an unknown first batch from a failed one", () => {
     const run = { event: "run" as const, at: "", pool: "1", branch: "b", base: "a", commit: "c", pmids: ["10", "20"],
       resultsAdded: 10, resultsChanged: 0, filesChanged: 1, modalRuns: 2, modalSeconds: 5,

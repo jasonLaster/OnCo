@@ -1,10 +1,11 @@
 import { z } from "zod";
 
 const score = z.number().min(0).max(100);
+export const scoreMap = z.record(z.string().regex(/^\d+$/), score);
 const baseline = z.union([
   z.object({ pmid: z.string(), score }),
   z.object({ pmid: z.string(), extracted: z.literal(false) }),
-  z.object({ scores: z.record(z.string().regex(/^\d+$/), score) }),
+  z.object({ scores: scoreMap }),
 ]);
 
 /** An unextracted paper has no yield score. A missing measurement is never a measured zero. */

@@ -1,6 +1,7 @@
 # What a Convex pilot has to prove
 
 > Historical record, 13 December 2026. Current reference: [Convex in OnCo](../convex/README.md).
+> Superseded on 16 December 2026: the owner decided to make Convex the source of truth for content. The Python tools named below were removed in `79a4573fc` and `29081b84d`. Status: [Cutover to Convex](../convex/CUTOVER.md).
 
 **Keep Git and the existing archive authoritative during the pilot.** The first experiment can use synthetic blobs and public metadata. Approve the storage location, permissions and retention rules before transferring any source files. Nothing here authorises an upload.
 

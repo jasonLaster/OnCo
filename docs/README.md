@@ -32,13 +32,13 @@ Repository entry points: [README](../README.md), [Contributing](../CONTRIBUTING.
 
 | Document | Covers |
 | --- | --- |
-| [System architecture](ARCHITECTURE.md) | As-built system diagram, authority boundaries, data flow and single dated scale table |
+| [System architecture](ARCHITECTURE.md) | Default and opt-in build paths, browser data sources and dated scale table |
 | [The argument graph](REASONING.md) | Results, cohorts, bindings, claims, defeaters, decision models and gates |
-| [Convex overview](convex/README.md) | What Convex holds, what it does not, Git authority and map of the phase logs |
+| [Convex overview](convex/README.md) | What reads Convex and what the experiments established |
+| [Cutover to Convex](convex/CUTOVER.md) | Current editing procedure, measured results, outstanding work and owner decisions |
 | [Convex storage](convex/STORAGE.md) | Tables, indexes, editions, changesets and scopes |
-| [Convex operations](convex/OPERATIONS.md) | Deployments, tokens, Bun and Python sync CLIs and verification commands |
+| [Convex operations](convex/OPERATIONS.md) | Deployments, tokens and Bun commands for sync, editions and verification |
 | [Convex Explorer architecture](convex/EXPLORER.md) | Explorer read model, seven public queries, limits and isolation test |
-| [Convex shadow runbook](convex/SHADOW-RUNBOOK.md) | Live shadow integration routine and append-only ledger (updated 16 December 2026) |
 
 ### Ask, evaluations and testing
 
@@ -108,6 +108,7 @@ These files are kept intact for traceability and code-comment links. Check the d
 | 15 December 2026 | [Convex Phase 0 log](convex/PHASE-0.md) | Baseline measurements of storage and sync primitives |
 | 15 December 2026 | [Convex Phase 3A log](convex/PHASE-3.md) | Hardened store, argument graph in shadow, changeset diffs and Decision E |
 | 15 December 2026 | [Convex Phase 3B log](convex/PHASE-3B.md) | One-command shadow integration, recovery drill and parity checks |
+| 16 December 2026 | [Convex shadow runbook](convex/SHADOW-RUNBOOK.md) | Historical procedure and ledger of local comparisons through wave 72 |
 
 ### Ingestion research notes and frozen templates
 

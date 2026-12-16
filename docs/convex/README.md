@@ -1,8 +1,9 @@
 # Convex in OnCo
 
-**Git is authoritative.** No edition loader exists yet. The public site builds from the corpus in Git.
-Convex keeps a shadow copy of evidence so that an export can be compared with the same Git revision.
-Publishing an edition moves a pointer inside Convex. It leaves the site unchanged.
+Convex is the source of truth for content, by the owner's decision of 16 December 2026. Git holds the
+software and `convex-edition.lock.json`, which pins the edition a build reads. The switchover is not finished:
+the public site builds from the content modules under `src/data/` unless `ONCO_CONTENT_SOURCE=convex-edition`
+is set. [Cutover status](CUTOVER.md) lists what has landed and what still waits.
 
 ## What reads the store
 
@@ -12,7 +13,7 @@ published edition can refer to different versions. Check the sync commit and edi
 
 On the public site, the browser at `/admin/ops/` can query `ops:dashboard` when
 `NEXT_PUBLIC_OPS_CONVEX_URL` is set. It falls back to `public/ops-dashboard.json`.
-Content pages have no Convex dependency. See the [architecture and measured scale](../ARCHITECTURE.md#measured-scale).
+Browsers read static content pages with either build input. See the [architecture and measured scale](../ARCHITECTURE.md#measured-scale).
 
 ## Where to look
 
@@ -20,8 +21,9 @@ Content pages have no Convex dependency. See the [architecture and measured scal
   becomes a revision and how an export stays fixed while other edits land.
 - [Operations](OPERATIONS.md) covers setup, sync and verification.
 - [Explorer](EXPLORER.md) maps views to public queries and their limits.
-- The [shadow runbook](SHADOW-RUNBOOK.md#the-runbook) gives the procedure for comparing successive Git revisions.
-  Its [ledger](SHADOW-RUNBOOK.md#the-ledger) records what each run checked.
+- [Where to edit a record](CUTOVER.md#until-the-switchover-where-a-record-is-edited) covers the current workflow.
+  The [historical runbook](SHADOW-RUNBOOK.md#the-runbook) and its [ledger](SHADOW-RUNBOOK.md#the-ledger)
+  record how earlier experiments compared successive Git revisions.
 
 ## What the experiments established
 
@@ -31,6 +33,7 @@ Content pages have no Convex dependency. See the [architecture and measured scal
 | [Phase 3A](PHASE-3.md) | The shadow edition carried the argument graph alongside results. The tests covered concurrent appends, publication order, repeat imports, retirements and scoped access. Review showed a diff for each changed record. [Decision E](PHASE-3.md#decision-e-taken-the-bundle-is-gone) replaced the prebuilt schema bundle with direct imports. |
 | [Phase 3B](PHASE-3B.md) | Repeating a sync wrote nothing. The local restore recovered the content. Earlier history stayed in the source store. Ask, decision and payload checks matched Git after normalisation. Some ordering differed before normalisation. The experiment did not build pages from an edition. |
 | [Shadow integrations](SHADOW-RUNBOOK.md) | The recorded changesets matched the differences between successive dumps. Comparing content hashes connected runs across disposable deployments. The [later comparison](SHADOW-RUNBOOK.md#fingerprints-and-parity) also checked that a deliberately changed copy produced different outputs. |
+| [U3 edition comparison](CUTOVER.md#what-the-measurements-cover) | On 16 December 2026 at `379a7a753`, a disposable local Convex deployment reproduced every catalogue entity under strict field comparison and 8/8 Git fingerprints under both Bun and Node. The static export remains unverified. |
 
 The [proposal](../CONVEX-DATA-PROPOSAL.md) and [cutover tests](../ingestion/CONVEX-CUTOVER-TESTS.md)
-describe the questions the pilot set out to answer. A change of authority remains undecided.
+describe the questions the pilot set out to answer. The [decisions log](../DECISIONS.md) records the owner’s answers and the questions still open.

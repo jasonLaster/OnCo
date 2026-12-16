@@ -1,6 +1,7 @@
 # Convex shadow integration: the runbook and the ledger
 
 > Historical record, 16 December 2026. Current reference: [Convex in OnCo](README.md).
+> Superseded on 16 December 2026: the owner decided to make Convex the source of truth for content. The Python tools named below were removed in `79a4573fc` and `29081b84d`. Status: [Cutover to Convex](CUTOVER.md).
 
 *16 December 2026, through `c1e6f42b7`. Git stays authoritative. Nothing the site reads is changed by a shadow
 integration, nothing is pushed or deployed, and the shared local Convex on ports 3210 and 3211 is never used.*

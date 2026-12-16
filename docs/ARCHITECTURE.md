@@ -2,33 +2,56 @@
 
 ## As built
 
-1. **The public site** is a static Next.js export (`next.config.ts`: `output: "export"`) built from `src/data`
-   in Git. Content pages read no database.
-2. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only public Convex queries.
-3. **Git is authoritative.** Convex holds a shadow edition of the evidence graph, the Explorer's read model, the
-   ingestion ledger mirror and ops telemetry.
-4. **One page crosses the line:** `/admin/ops/` reads a public aggregate query in the browser when configured,
-   and a committed snapshot otherwise.
+1. **Convex is the source of truth for content.** The owner decided this on 16 December 2026. Content means
+   the catalogue entities (kind `entity`), the full-text result rows (`paper-result`), the argument graph
+   (`claim`, `defeater`, `binding`, `cohort`, `decision-model`, `model-input`, `consumer`, `slice` and
+   `cohort-protocol`), the ingestion ledger and operations telemetry. Convex checks each body against the
+   schemas this repository defines (`EntitySchema`, `PaperResultSchema`, `GRAPH_SCHEMAS`) and records each
+   export as an immutable edition (`dataEditions`) with SHA-256 manifest and content hashes.
+   The ledger still defaults to the file `docs/ingestion/ledger.jsonl` (`ONCO_LEDGER_SOURCE=file`).
+   Its switch is tracked on the same status page.
+2. **Git holds the software and one pin.** Code, Zod schemas, tests, the interface, documentation and
+   `convex-edition.lock.json`, which names the edition a build reads.
+3. **The public site** is a static Next.js export (`next.config.ts`: `output: "export"`). Content pages make
+   no database call in the browser. With `ONCO_CONTENT_SOURCE=convex-edition` the build reads the pinned
+   edition. Without it the build reads the content modules under `src/data/`, and until the default changes
+   that is how the live site is built.
+4. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only the public
+   `explorer:*` Convex queries. It ships no corpus.
+5. **One page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
+   `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
+6. **The Convex tooling has one runtime.** The command-line tools in `packages/convex-mirror/src/`
+   (`ops.ts`, `mirror.ts`, `evidence-cli.ts`, `shadow-sync.ts`, `explorer-sync.ts`, `edition-cutover.ts`) and
+   the Explorer in `packages/convex-explorer/` run on Bun and TypeScript.
+
+**The switchover is not finished.** The content modules under `src/data/` are still in Git. They are removed
+after a hosted Convex deployment and its backup have been verified and the edition loader has become the
+default. [Cutover status](convex/CUTOVER.md) lists what has landed, with the evidence for each line, and
+what still waits.
 
 ```text
-Git
-  src/data  +--> entity and argument graphs --> Next.js export --> content pages
-            |                               +-> API files under /api/v1/
-            |
-            |    Convex
-            +--> evidence revisions and editions --+
-            +--> Explorer catalogue and indexes ---+--> public queries --> Explorer
-            +--> object mirror (commit and format)
-  ledger ------> ingestion events, holds and span checks
+Git src/data/ --> Git inputs (default) -----------------+
+       |                                                |
+       +--> Convex edition --> verified files (opt-in) --+--> entity and argument graphs
+       |                             ^                              |
+       |                   convex-edition.lock.json                 +--> static API files
+       |                                                            +--> Next.js export
+       +--> Explorer sync --> Convex catalogue and indexes --> explorer:* --> Explorer
+       +--> Git mirror --> Convex objects by commit and format
 
+Ingestion ledger --> Convex ingestion events, holds and span checks
 Feedback and usage --> Convex ops tables --> ops:dashboard ---+
 Git snapshot --------> /ops-dashboard.json ------------------+--> /admin/ops/ in browser
 ```
 
 ### From a record to a page
 
-[The corpus entry point](../src/data/index.ts) assembles `ALL_INPUTS`. The
-[entity schema](../src/lib/schema.ts) re-exports `KINDS`, `KIND_META` and `REL_FIELDS` from
+By default, [the corpus entry point](../src/data/index.ts) supplies `ALL_INPUTS`. With the edition
+flag set, [the loader](../src/lib/convex-edition.ts) checks the local files against the
+[pin](../convex-edition.lock.json) and supplies the entities, paper results and argument graph inputs.
+The loader makes no network request. A missing or invalid cache stops the build.
+
+The [entity schema](../src/lib/schema.ts) re-exports `KINDS`, `KIND_META` and `REL_FIELDS` from
 [kinds.ts](../src/lib/kinds.ts). They define the record types, how to name them and which fields
 link records. [graph.ts](../src/lib/graph.ts) validates the records, rejects duplicate ids and
 dangling references, and builds indexes by id and kind. It derives backlinks from outgoing links.
@@ -45,13 +68,16 @@ under `public/api/v1/`. Other steps build the reasoning, lineage and [Ask](ASK.m
 
 [The release script](../scripts/ship.sh) runs checks, pushes the commit, requests a remote build
 and verifies the live release. [The classifier](../scripts/change-class.ts) separates data changes
-from product changes that [require owner approval](PRODUCT-APPROVAL.md). A Convex sync runs separately.
+from product changes that [require owner approval](PRODUCT-APPROVAL.md).
+The [edition command](../packages/convex-mirror/src/edition-cutover.ts) and
+[Explorer sync](../packages/convex-mirror/src/explorer-sync.ts) run separately from the release.
+Publishing an edition in Convex does not change the pin in Git.
 
 ### What a browser reads
 
 The [Explorer](../packages/convex-explorer/README.md) reads public queries for the catalogue, links,
 search results and revision details. The [Convex guide](convex/README.md) explains which tables
-support each use. No loader builds the public site from an evidence edition.
+support each use. With either build input, browsers read exported content pages and static API files.
 
 [OpsDashboard](../src/components/OpsDashboard.tsx) passes `NEXT_PUBLIC_OPS_CONVEX_URL` to
 [loadOps](../src/lib/ops-dashboard.ts). If configured, the browser tries `ops:dashboard`.
@@ -183,5 +209,5 @@ console.log(JSON.stringify({entities, evidence, totalEntities:g.entities.length,
 The [architecture white paper](IDEAL-ARCHITECTURE-WHITEPAPER.md) describes how a reader could trace
 each conclusion to its evidence and see what changes when a source changes.
 The [working-backwards announcement](VISION-PRESS-RELEASE.md) describes that intended experience.
-The [shadow experiments](convex/README.md#what-the-experiments-established) tested export and recovery.
-A cutover remains undecided.
+The [experiments](convex/README.md#what-the-experiments-established) tested export and recovery.
+[Cutover status](convex/CUTOVER.md) tracks the remaining work before the edition becomes the default.

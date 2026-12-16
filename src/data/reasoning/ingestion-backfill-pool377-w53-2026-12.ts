@@ -29,9 +29,9 @@ export const pool377 = definePool({
   pool: 377, results: batch, additions, designs, limits, prefix: "38917371-",
   readings: [
     ["os-primary", "dfmo", "overall-survival", "external", `In the protocol-specified primary analysis, the overall survival hazard ratio was 0.32 for eflornithine compared with matched external controls among ${who}.`],
-    ["efs-fda-conservative", "dfmo", "event-free-survival", "sensitivity", `In the FDA's conservative sensitivity analysis the event-free survival hazard ratio was 0.59, with an interval that includes 1, for eflornithine compared with matched external controls.`],
+    ["efs-fda-conservative", "dfmo", "event-free-survival", "sensitivity", `In the FDA's conservative sensitivity analysis the event-free survival hazard ratio was 0.59, with a confidence interval that crosses no effect, for eflornithine compared with matched external controls.`],
     ["os-fda-conservative", "dfmo", "overall-survival", "sensitivity", `In the FDA's conservative sensitivity analysis the overall survival hazard ratio was 0.16 for eflornithine compared with matched external controls.`],
-    ["efs-index-2012", "dfmo", "event-free-survival", "sensitivity", `When control patients with earlier index dates were excluded, the event-free survival hazard ratio was 0.63, with an interval that includes 1.`],
+    ["efs-index-2012", "dfmo", "event-free-survival", "sensitivity", `When control patients with earlier index dates were excluded, the event-free survival hazard ratio was 0.63, with a confidence interval that crosses no effect.`],
     ["os-index-2012", "dfmo", "overall-survival", "sensitivity", `When control patients with earlier index dates were excluded, the overall survival hazard ratio was 0.45.`],
     ["hearing-aid", "dfmo", "adverse-event", "safety", `New or worsening hearing loss needing new hearing aids occurred in 7% of the pooled eflornithine safety population.`],
   ],

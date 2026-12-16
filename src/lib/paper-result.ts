@@ -1131,6 +1131,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     ]).optional(),
     model: z.strictObject({
       type: label,
+      name: label.optional(),
       covariates: z.array(label).min(1).optional(),
     }).optional(),
   }).refine(r => r.groupBasis !== "single-group", "A score difference compares groups"),
@@ -1572,10 +1573,10 @@ const noCount = /\bno\s+(?:(?:cases|patient)\b(?![-\s]reported\b|\s+data\b)|grad
 // field or a stated unit and never join across excerpts, decimal bounds or longer lists.
 function hasGroupedCount(quote: string, n: number, key: string) {
   const feature = ["featuresTested", "featuresEvaluated", "totalSignificant", "upregulated", "downregulated"].includes(key);
-  if (!feature && !["n", "events", "numerator", "denominator"].includes(key)) return false;
+  if (!feature && !["n", "nAnalysed", "events", "numerator", "denominator"].includes(key)) return false;
   for (const match of quote.matchAll(/(?<!\d[.,]|\d )\b[1-9]\d{0,2}(?:[ \u00a0\u2009]\d{3})+\b(?![.,]\d| \d)/g)) {
     if (Number(match[0].replace(/\s/g, "")) !== n) continue;
-    if (feature || /^\s+(?:patients|participants|cases|events|deaths|samples|specimens)\b/i.test(quote.slice(match.index + match[0].length)))
+    if (feature || /^\s+(?:patients|participants|(?:cancer )?cases|events|deaths|samples|specimens)\b/i.test(quote.slice(match.index + match[0].length)))
       return true;
   }
   return false;

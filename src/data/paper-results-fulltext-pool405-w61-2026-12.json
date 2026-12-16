@@ -1,0 +1,1735 @@
+{
+  "32245369": [
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Conventional cervical cytology (Pap smear)",
+      "referenceStandard": "Colposcopy and biopsy confirming high-grade intraepithelial lesion (CIN2+) or invasive cervical cancer (normal colposcopy or biopsy lower than CIN2 classified as negative)",
+      "threshold": "ASCUS or more severe lesion",
+      "population": "Screening group: women aged 25 to 64 years attending Hospital Cochabamba cervical pathology clinic, Bolivia (January 2016 to April 2018) with no prior screening results and available cytology (283 of 362; 79 lost samples)",
+      "endpointDefinition": "Detection of CIN2+ or invasive cervical cancer; paper prints PPV as 30% (exact 8/26 = 30.8%); biopsy was taken only when colposcopy was grade I or higher, so normal colposcopy was treated as reference negative.",
+      "counts": {
+        "truePositive": 8,
+        "falsePositive": 18,
+        "falseNegative": 10,
+        "trueNegative": 247
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 44,
+          "confidenceInterval": { "levelPercent": 95, "lower": 21, "upper": 67 }
+        },
+        {
+          "measure": "specificity",
+          "percent": 93,
+          "confidenceInterval": { "levelPercent": 95, "lower": 90, "upper": 96 }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "percent": 30,
+          "confidenceInterval": { "levelPercent": 95, "lower": 13, "upper": 48 }
+        },
+        {
+          "measure": "negative-predictive-value",
+          "percent": 96,
+          "confidenceInterval": { "levelPercent": 95, "lower": 93, "upper": 98 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 2, Screening group (CIN 2+ or worse), Cytology",
+        "text": "Cytologya N Negative reference test Positive reference test PPV % NPV % 95% IC Positive 26 18 8 30 13–48 Negative 257 247 10 96 93–98 Total 283 Sensitivity 44% 21–67 Specificity 93% 90–96"
+      },
+      "context": {
+        "location": "Table 2 footnote a",
+        "text": "acytology lost samples = 79"
+      },
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "The cytology in the screened group showed a low sensitivity (21–67%) and a specificity of 92%, to detect CIN2 + lesion or worse, giving the lowest performance amongst the evaluated tests.",
+        "note": "Discussion reports specificity as 92% and cites the 95% confidence interval (21–67%) for sensitivity, whereas Table 2 and Results report sensitivity 44% (95% CI 21–67%) and specificity 93% (95% CI 90–96%; 247/265 = 93.2%)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Visual inspection with acetic acid (VIA, 5% acetic acid)",
+      "referenceStandard": "Colposcopy and biopsy confirming high-grade intraepithelial lesion (CIN2+) or invasive cervical cancer (normal colposcopy or biopsy lower than CIN2 classified as negative)",
+      "threshold": "Presence of aceto-white lesions in the squamo-columnar junction or near the cervical os",
+      "population": "Screening group: women aged 25 to 64 years attending Hospital Cochabamba cervical pathology clinic, Bolivia (January 2016 to April 2018) with no prior screening results (n = 362; 0 lost samples)",
+      "endpointDefinition": "Detection of CIN2+ or invasive cervical cancer; paper prints specificity as 86% (exact 294/338 = 87.0%); VIA and colposcopy were performed on the same day by the same examiner, and biopsy was not performed for normal colposcopy.",
+      "counts": {
+        "truePositive": 24,
+        "falsePositive": 44,
+        "falseNegative": 0,
+        "trueNegative": 294
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 100
+        },
+        {
+          "measure": "specificity",
+          "percent": 86,
+          "confidenceInterval": { "levelPercent": 95, "lower": 83, "upper": 90 }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "percent": 35,
+          "confidenceInterval": { "levelPercent": 95, "lower": 24, "upper": 46 }
+        },
+        {
+          "measure": "negative-predictive-value",
+          "percent": 100
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 2, Screening group (CIN 2+ or worse), VIA",
+        "text": "VIA Negative reference test Positive reference test PPV % NPV % 95% IC Positive 68 44 24 35 24–46 Negative 294 294 0 100 Total 362 Sensitivity 100% Specificity 86% 83–90"
+      },
+      "context": {
+        "location": "Methods, Colposcopy",
+        "text": "Colposcopy was a separate independent examination, performed after the three screening tests, on the same day (VIA and colposcopy were done by the same examiner)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Self-sampled high-risk HPV DNA detection (BSGP5+/6+ PCR/EIA or pU1ML-2R PCR)",
+      "referenceStandard": "Colposcopy and biopsy confirming high-grade intraepithelial lesion (CIN2+) or invasive cervical cancer (normal colposcopy or biopsy lower than CIN2 classified as negative)",
+      "threshold": "Positive on either pU1ML-2R PCR or BSGP5+/6+ PCR/EIA among beta-globin-positive vaginal self-samples",
+      "population": "Screening group: women aged 25 to 64 years attending Hospital Cochabamba cervical pathology clinic, Bolivia (January 2016 to April 2018) with no prior screening results and available HR-HPV result (346 of 362; 16 lost samples)",
+      "endpointDefinition": "Detection of CIN2+ or invasive cervical cancer; biopsy was taken only when colposcopy was grade I or higher, so normal colposcopy was treated as reference negative.",
+      "counts": {
+        "truePositive": 16,
+        "falsePositive": 71,
+        "falseNegative": 5,
+        "trueNegative": 254
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 76,
+          "confidenceInterval": { "levelPercent": 95, "lower": 57, "upper": 94 }
+        },
+        {
+          "measure": "specificity",
+          "percent": 78,
+          "confidenceInterval": { "levelPercent": 95, "lower": 73, "upper": 82 }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "percent": 18,
+          "confidenceInterval": { "levelPercent": 95, "lower": 10, "upper": 26 }
+        },
+        {
+          "measure": "negative-predictive-value",
+          "percent": 98,
+          "confidenceInterval": { "levelPercent": 95, "lower": 96, "upper": 99 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 2, Screening group (CIN 2+ or worse), HPV",
+        "text": "HPVb N Negative reference test Positive reference test PPV % NPV % 95% IC Positive 87 71 16 18 10–26 Negative 259 254 5 98 96–99 total 346 Sensitivity 76% 57–94 Specificity 78% 73–82"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "bHPV lost samples = 16"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Conventional cervical cytology (Pap smear) as triage in HR-HPV-positive women",
+      "referenceStandard": "Colposcopy and biopsy confirming high-grade intraepithelial lesion (CIN2+) or invasive cervical cancer (normal colposcopy or biopsy lower than CIN2 classified as negative)",
+      "threshold": "ASCUS or more severe lesion",
+      "population": "Referred group: women aged 25 to 64 years referred to Hospital Cochabamba after a positive HR-HPV DNA test from urban and rural prevention campaigns in Cochabamba, Bolivia, with available cytology (56 of 107; 51 lost samples)",
+      "endpointDefinition": "Detection of CIN2+ or invasive cervical cancer in HR-HPV-positive women; paper prints sensitivity as 81% (exact 9/11 = 81.8%) and specificity as 88% (exact 40/45 = 88.9%).",
+      "counts": {
+        "truePositive": 9,
+        "falsePositive": 5,
+        "falseNegative": 2,
+        "trueNegative": 40
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 81,
+          "confidenceInterval": { "levelPercent": 95, "lower": 59, "upper": 100 }
+        },
+        {
+          "measure": "specificity",
+          "percent": 88,
+          "confidenceInterval": { "levelPercent": 95, "lower": 79, "upper": 98 }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "percent": 64,
+          "confidenceInterval": { "levelPercent": 95, "lower": 39, "upper": 89 }
+        },
+        {
+          "measure": "negative-predictive-value",
+          "percent": 95,
+          "confidenceInterval": { "levelPercent": 95, "lower": 89, "upper": 100 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 3, Referred group CIN2+ or worse, Cytology",
+        "text": "Cytologya N Negative reference test Positive reference test PPV % NPV % 95% IC Positive 14 5 9 64 39–89 Negative 42 40 2 95 89–100 Total 56 Sensitivity 81% 59–100 Specificity 88% 79–98"
+      },
+      "context": {
+        "location": "Table 3 footnote a",
+        "text": "alost samples: 51"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Visual inspection with acetic acid (VIA, 5% acetic acid) as triage in HR-HPV-positive women",
+      "referenceStandard": "Colposcopy and biopsy confirming high-grade intraepithelial lesion (CIN2+) or invasive cervical cancer (normal colposcopy or biopsy lower than CIN2 classified as negative)",
+      "threshold": "Presence of aceto-white lesions in the squamo-columnar junction or near the cervical os",
+      "population": "Referred group: women aged 25 to 64 years referred to Hospital Cochabamba after a positive HR-HPV DNA test from urban and rural prevention campaigns in Cochabamba, Bolivia (n = 107; 0 lost samples)",
+      "endpointDefinition": "Detection of CIN2+ or invasive cervical cancer in HR-HPV-positive women; paper prints PPV as 53% (exact 15/28 = 53.6%) and specificity as 85% (exact 79/92 = 85.9%); VIA and colposcopy were performed on the same day by the same examiner.",
+      "counts": {
+        "truePositive": 15,
+        "falsePositive": 13,
+        "falseNegative": 0,
+        "trueNegative": 79
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 100
+        },
+        {
+          "measure": "specificity",
+          "percent": 85,
+          "confidenceInterval": { "levelPercent": 95, "lower": 78, "upper": 92 }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "percent": 53,
+          "confidenceInterval": { "levelPercent": 95, "lower": 35, "upper": 72 }
+        },
+        {
+          "measure": "negative-predictive-value",
+          "percent": 100
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 3, Referred group CIN2+ or worse, VIA",
+        "text": "VIA N Negative reference test Positive reference test PPV % NPV % 95% IC Positive 28 13 15 53 35–72 Negative 79 79 0 100 Total 107 Sensitivity 100% Specificity 85% 78–92"
+      },
+      "context": {
+        "location": "Methods, Colposcopy",
+        "text": "Colposcopy was a separate independent examination, performed after the three screening tests, on the same day (VIA and colposcopy were done by the same examiner)."
+      }
+    },
+    {
+      "id": "32245369-age",
+      "cohort": "p405-bo-all",
+      "kind": "continuous-summary",
+      "endpoint": "Participant age at enrolment",
+      "endpointType": "clinical",
+      "endpointDefinition": "Reported combined mean (38.1 years) equals the unweighted average of the two group means (40 and 36.2) rather than the sample-size-weighted mean.",
+      "population": "Women aged 25 to 64 years enrolled in the Cochabamba cervical screening study, Bolivia (n = 469)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Mean age",
+      "measureUnit": "years",
+      "groups": [
+        { "group": "Screening group", "n": 362, "summary": { "statistic": "mean", "value": 40 } },
+        { "group": "Referred group", "n": 107, "summary": { "statistic": "mean", "value": 36.2 } },
+        { "group": "Screening and referred combined", "n": 469, "summary": { "statistic": "mean", "value": 38.1 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 1, Age",
+        "text": "Age | 362 | 40 | 0 | 107 | 36.2 | 0 | 469 | 38.1 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Data(n) | mean | No data(n) | Data(n) | mean | No data(n) | Data(n) | mean | No data(n)"
+      },
+      "context": {
+        "location": "Results, Characteristics of the study population",
+        "text": "Characteristics of the women, aged between 25 and 64 years, participating either to the screening group (n = 362) or the referred group (n = 107) are presented in Table 1."
+      }
+    },
+    {
+      "id": "32245369-menarche",
+      "cohort": "p405-bo-all",
+      "kind": "continuous-summary",
+      "endpoint": "Age at menarche",
+      "endpointType": "clinical",
+      "endpointDefinition": "Reported combined mean (12.95 years) equals the unweighted average of the two group means (13 and 12.9).",
+      "population": "Women aged 25 to 64 years enrolled in the Cochabamba cervical screening study with recorded menarche data (n = 403 of 469)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Mean age at menarche",
+      "measureUnit": "years",
+      "missingData": "No data recorded for 27 women in the screening group, 39 in the referred group, and 66 combined.",
+      "groups": [
+        { "group": "Screening group", "n": 335, "summary": { "statistic": "mean", "value": 13 } },
+        { "group": "Referred group", "n": 68, "summary": { "statistic": "mean", "value": 12.9 } },
+        { "group": "Screening and referred combined", "n": 403, "summary": { "statistic": "mean", "value": 12.95 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 1, Menarche",
+        "text": "Menarche | 335 | 13 | 27 | 68 | 12.9 | 39 | 403 | 12.95 | 66"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Data(n) | mean | No data(n) | Data(n) | mean | No data(n) | Data(n) | mean | No data(n)"
+      }
+    },
+    {
+      "id": "32245369-first-intercourse",
+      "cohort": "p405-bo-all",
+      "kind": "continuous-summary",
+      "endpoint": "Age at first sexual intercourse",
+      "endpointType": "clinical",
+      "endpointDefinition": "Reported combined mean (17.95 years) equals the unweighted average of the two group means (18.4 and 17.5).",
+      "population": "Women aged 25 to 64 years enrolled in the Cochabamba cervical screening study with recorded age at first sexual intercourse (n = 403 of 469)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Mean age at first sexual intercourse",
+      "measureUnit": "years",
+      "missingData": "No data recorded for 27 women in the screening group, 39 in the referred group, and 66 combined.",
+      "groups": [
+        { "group": "Screening group", "n": 335, "summary": { "statistic": "mean", "value": 18.4 } },
+        { "group": "Referred group", "n": 68, "summary": { "statistic": "mean", "value": 17.5 } },
+        { "group": "Screening and referred combined", "n": 403, "summary": { "statistic": "mean", "value": 17.95 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 1, First sexual intercourse",
+        "text": "First sexual intercourse | 335 | 18.4 | 27 | 68 | 17.5 | 39 | 403 | 17.95 | 66"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Data(n) | mean | No data(n) | Data(n) | mean | No data(n) | Data(n) | mean | No data(n)"
+      }
+    },
+    {
+      "id": "32245369-sexual-partners",
+      "cohort": "p405-bo-all",
+      "kind": "continuous-summary",
+      "endpoint": "Number of sexual partners",
+      "endpointType": "clinical",
+      "endpointDefinition": "Reported combined mean (2.1) equals the unweighted average of the two group means (2 and 2.2).",
+      "population": "Women aged 25 to 64 years enrolled in the Cochabamba cervical screening study with recorded number of sexual partners (n = 402 of 469)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Mean number of sexual partners",
+      "measureUnit": "partners",
+      "missingData": "No data recorded for 28 women in the screening group, 39 in the referred group, and 67 combined.",
+      "groups": [
+        { "group": "Screening group", "n": 334, "summary": { "statistic": "mean", "value": 2 } },
+        { "group": "Referred group", "n": 68, "summary": { "statistic": "mean", "value": 2.2 } },
+        { "group": "Screening and referred combined", "n": 402, "summary": { "statistic": "mean", "value": 2.1 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 1, Number of sexual partners",
+        "text": "Number of sexual partners | 334 | 2 | 28 | 68 | 2.2 | 39 | 402 | 2.1 | 67"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Data(n) | mean | No data(n) | Data(n) | mean | No data(n) | Data(n) | mean | No data(n)"
+      }
+    },
+    {
+      "id": "32245369-pregnancies",
+      "cohort": "p405-bo-all",
+      "kind": "continuous-summary",
+      "endpoint": "Number of pregnancies",
+      "endpointType": "clinical",
+      "endpointDefinition": "Reported combined mean (2.95) equals the unweighted average of the two group means (3 and 2.9).",
+      "population": "Women aged 25 to 64 years enrolled in the Cochabamba cervical screening study with recorded pregnancy count (n = 387 of 469)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Mean number of pregnancies",
+      "measureUnit": "pregnancies",
+      "missingData": "No data recorded for 42 women in the screening group, 40 in the referred group, and 82 combined.",
+      "groups": [
+        { "group": "Screening group", "n": 320, "summary": { "statistic": "mean", "value": 3 } },
+        { "group": "Referred group", "n": 67, "summary": { "statistic": "mean", "value": 2.9 } },
+        { "group": "Screening and referred combined", "n": 387, "summary": { "statistic": "mean", "value": 2.95 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 1, Pregnancies",
+        "text": "Pregnancies | 320 | 3 | 42 | 67 | 2.9 | 40 | 387 | 2.95 | 82"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Data(n) | mean | No data(n) | Data(n) | mean | No data(n) | Data(n) | mean | No data(n)"
+      }
+    },
+    {
+      "id": "32245369-lost-screening-cytology",
+      "cohort": "p405-bo-screening",
+      "kind": "reported-percentage",
+      "endpoint": "Lost cytology screening samples in the screening group",
+      "endpointType": "clinical",
+      "population": "Screening group women aged 25 to 64 years at Hospital Cochabamba (n = 362)",
+      "groupBasis": "single-group",
+      "assessment": "Comparison of enrolled participants with returned laboratory cytology results in Table 4",
+      "groups": [
+        { "group": "Screening group, cytology", "numerator": 79, "denominator": 362, "percent": 22 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 4, Screening group, Cytology",
+        "text": "Cytology | 362 (100) | 79 (22) | 283 (78)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Screening group | Study population N (%) | Lost samples N (%) | Final Study population N (%)"
+      }
+    },
+    {
+      "id": "32245369-lost-screening-via",
+      "cohort": "p405-bo-screening",
+      "kind": "observed-proportion",
+      "endpoint": "Lost VIA results in the screening group",
+      "endpointType": "clinical",
+      "population": "Screening group women aged 25 to 64 years at Hospital Cochabamba (n = 362)",
+      "groupBasis": "single-group",
+      "assessment": "Immediate on-site VIA examination recorded by nurse before colposcopy",
+      "groups": [
+        { "group": "Screening group, VIA", "numerator": 0, "denominator": 362 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 4, Screening group, VIA",
+        "text": "VIA | 362 (100) | 0 | 362 (100)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Screening group | Study population N (%) | Lost samples N (%) | Final Study population N (%)"
+      }
+    },
+    {
+      "id": "32245369-lost-screening-hpv",
+      "cohort": "p405-bo-screening",
+      "kind": "reported-percentage",
+      "endpoint": "Lost HR-HPV self-sampling results in the screening group",
+      "endpointType": "clinical",
+      "population": "Screening group women aged 25 to 64 years at Hospital Cochabamba (n = 362)",
+      "groupBasis": "single-group",
+      "assessment": "Comparison of enrolled screening participants with available HR-HPV PCR results in Table 4",
+      "groups": [
+        { "group": "Screening group, HR-HPV", "numerator": 16, "denominator": 362, "percent": 4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 4, Screening group, HPV",
+        "text": "HPV | 362/100) | 16 (4) | 346 (96)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Screening group | Study population N (%) | Lost samples N (%) | Final Study population N (%)"
+      }
+    },
+    {
+      "id": "32245369-lost-referred-cytology",
+      "cohort": "p405-bo-referred",
+      "kind": "reported-percentage",
+      "endpoint": "Lost cytology samples in the referred HR-HPV-positive group",
+      "endpointType": "clinical",
+      "population": "Referred group women aged 25 to 64 years with positive HR-HPV test at Hospital Cochabamba (n = 107)",
+      "groupBasis": "single-group",
+      "assessment": "Comparison of enrolled referred participants with returned laboratory cytology results in Table 4",
+      "groups": [
+        { "group": "Referred group, cytology", "numerator": 51, "denominator": 107, "percent": 48 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 4, Referred group, Cytology",
+        "text": "Cytology | 107 (100) | 51 (48) | 56 (52)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Screening group | Study population N (%) | Lost samples N (%) | Final Study population N (%)"
+      },
+      "context": {
+        "location": "Results, Screening samples lost in the study population",
+        "text": "There were losses in the results of the HR-HPV test (4% in the screened group) but also mainly in the cytology analyses (22 and 48% in the screened and referred group, respectively)."
+      }
+    },
+    {
+      "id": "32245369-lost-referred-via",
+      "cohort": "p405-bo-referred",
+      "kind": "observed-proportion",
+      "endpoint": "Lost VIA results in the referred HR-HPV-positive group",
+      "endpointType": "clinical",
+      "population": "Referred group women aged 25 to 64 years with positive HR-HPV test at Hospital Cochabamba (n = 107)",
+      "groupBasis": "single-group",
+      "assessment": "Immediate on-site VIA examination recorded by nurse before colposcopy",
+      "groups": [
+        { "group": "Referred group, VIA", "numerator": 0, "denominator": 107 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Table 4, Referred group, VIA",
+        "text": "VIA | 107 (100) | 0 | 107 (100)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Screening group | Study population N (%) | Lost samples N (%) | Final Study population N (%)"
+      },
+      "context": {
+        "location": "Results, Screening samples lost in the study population",
+        "text": "As VIA was performed immediately, on the place, all the results were available for this test (Table 4)."
+      }
+    },
+    {
+      "id": "32245369-biopsies-screening",
+      "cohort": "p405-bo-screening",
+      "kind": "observed-proportion",
+      "endpoint": "Women undergoing cervical biopsy in the screening group",
+      "endpointType": "clinical",
+      "population": "Screening group women aged 25 to 64 years at Hospital Cochabamba (n = 362)",
+      "groupBasis": "single-group",
+      "assessment": "Colposcopy-directed biopsy taken for IFCPC grade I (minor lesion) or more severe findings",
+      "groups": [
+        { "group": "Screening group", "numerator": 72, "denominator": 362 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Results, primary screened population",
+        "text": "In this screened group, 72 biopsies were taken, out of which16 had high-grade intraepithelial lesions (CIN2+) and 8 had invasive cancer."
+      },
+      "context": {
+        "location": "Results, primary screened population",
+        "text": "This phase 1 study, was performed on 362 women, named “the screening group”, that underwent, consecutively, HR-HPV DNA detection by self-sampling, Pap smear and VIA, before colposcopy."
+      }
+    },
+    {
+      "id": "32245369-cin2plus-screening-biopsies",
+      "cohort": "p405-bo-screening",
+      "kind": "observed-proportion",
+      "endpoint": "High-grade intraepithelial lesions (CIN2+) among biopsied women in the screening group",
+      "endpointType": "clinical",
+      "population": "Screening group women undergoing colposcopy-directed cervical biopsy (n = 72)",
+      "groupBasis": "single-group",
+      "assessment": "Histological classification by the reference pathology laboratory of the Bolivian-Japanese gastroenterological hospital",
+      "groups": [
+        { "group": "Screening group biopsies", "numerator": 16, "denominator": 72 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Results, primary screened population",
+        "text": "In this screened group, 72 biopsies were taken, out of which16 had high-grade intraepithelial lesions (CIN2+) and 8 had invasive cancer."
+      }
+    },
+    {
+      "id": "32245369-cancer-screening-biopsies",
+      "cohort": "p405-bo-screening",
+      "kind": "observed-proportion",
+      "endpoint": "Invasive cervical cancer among biopsied women in the screening group",
+      "endpointType": "clinical",
+      "population": "Screening group women undergoing colposcopy-directed cervical biopsy (n = 72)",
+      "groupBasis": "single-group",
+      "assessment": "Histological classification by the reference pathology laboratory of the Bolivian-Japanese gastroenterological hospital",
+      "groups": [
+        { "group": "Screening group biopsies", "numerator": 8, "denominator": 72 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Results, primary screened population",
+        "text": "In this screened group, 72 biopsies were taken, out of which16 had high-grade intraepithelial lesions (CIN2+) and 8 had invasive cancer."
+      }
+    },
+    {
+      "id": "32245369-biopsies-referred",
+      "cohort": "p405-bo-referred",
+      "kind": "observed-proportion",
+      "endpoint": "Women undergoing cervical biopsy in the referred HR-HPV-positive group",
+      "endpointType": "clinical",
+      "population": "Referred group women aged 25 to 64 years with positive HR-HPV test at Hospital Cochabamba (n = 107)",
+      "groupBasis": "single-group",
+      "assessment": "Colposcopy-directed biopsy taken for IFCPC grade I (minor lesion) or more severe findings",
+      "groups": [
+        { "group": "Referred group", "numerator": 29, "denominator": 107 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Results, HR-HPV DNA positive population",
+        "text": "In the group of referred women, 29 biopsies were obtained, from which 11 corresponded to high-grade intraepithelial lesions (CIN2+) and 4 to invasive cancers, the rest of the biopsies had a result lower than CIN2."
+      },
+      "context": {
+        "location": "Results, HR-HPV DNA positive population",
+        "text": "The sensitivity, specificity and positive values of the two screening tests to detect high-grade intraepithelial lesions and cervical cancer (CIN2+ or worse) were determined through the analysis of the results of 107 patients."
+      }
+    },
+    {
+      "id": "32245369-cin2plus-referred-biopsies",
+      "cohort": "p405-bo-referred",
+      "kind": "observed-proportion",
+      "endpoint": "High-grade intraepithelial lesions (CIN2+) among biopsied women in the referred group",
+      "endpointType": "clinical",
+      "population": "Referred HR-HPV-positive women undergoing colposcopy-directed cervical biopsy (n = 29)",
+      "groupBasis": "single-group",
+      "assessment": "Histological classification by the reference pathology laboratory of the Bolivian-Japanese gastroenterological hospital",
+      "groups": [
+        { "group": "Referred group biopsies", "numerator": 11, "denominator": 29 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Results, HR-HPV DNA positive population",
+        "text": "In the group of referred women, 29 biopsies were obtained, from which 11 corresponded to high-grade intraepithelial lesions (CIN2+) and 4 to invasive cancers, the rest of the biopsies had a result lower than CIN2."
+      }
+    },
+    {
+      "id": "32245369-cancer-referred-biopsies",
+      "cohort": "p405-bo-referred",
+      "kind": "observed-proportion",
+      "endpoint": "Invasive cervical cancer among biopsied women in the referred group",
+      "endpointType": "clinical",
+      "population": "Referred HR-HPV-positive women undergoing colposcopy-directed cervical biopsy (n = 29)",
+      "groupBasis": "single-group",
+      "assessment": "Histological classification by the reference pathology laboratory of the Bolivian-Japanese gastroenterological hospital",
+      "groups": [
+        { "group": "Referred group biopsies", "numerator": 4, "denominator": 29 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Results, HR-HPV DNA positive population",
+        "text": "In the group of referred women, 29 biopsies were obtained, from which 11 corresponded to high-grade intraepithelial lesions (CIN2+) and 4 to invasive cancers, the rest of the biopsies had a result lower than CIN2."
+      }
+    },
+    {
+      "id": "32245369-qc-biopsies-reread",
+      "cohort": "p405-bo-biopsies",
+      "kind": "observed-proportion",
+      "endpoint": "Biopsies sent to CHU Liege, Belgium for external pathology quality control",
+      "endpointType": "clinical",
+      "population": "All cervical biopsies obtained across the screening and referred groups (n = 101)",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Random sampling of CIN1 biopsies and availability-based selection of CIN2+ biopsies for rereading at CHU Liege",
+      "groups": [
+        { "group": "All study biopsies", "numerator": 29, "denominator": 101 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Results, Quality control of the gold standard procedure",
+        "text": "The Bolivian anatomo-pathology analyses were assessed by rereading in a Belgian laboratory, 29 biopsies out of 101 biopsies, chosen randomly by a technician from the Laboratory of Virology at the Universidad Mayor de San Simón, Cochabamba, Bolivia in the case of CIN1 lesion biopsies or according to availabilities for the CIN2+ lesion biopsies."
+      }
+    },
+    {
+      "id": "32245369-qc-concordance",
+      "cohort": "p405-bo-biopsies",
+      "kind": "reported-percentage",
+      "endpoint": "Inter-laboratory histopathology concordance between Bolivia and CHU Liege",
+      "endpointType": "clinical",
+      "population": "Subsample of 29 cervical biopsies reread at CHU Liege pathology laboratory, Belgium",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Histopathology rereading comparison between the Bolivian anatomo-pathology reference laboratory and CHU Liege",
+      "groups": [
+        { "group": "CIN2+ lesions", "percent": 84 },
+        { "group": "CIN1 lesions", "percent": 70 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Results, Quality control of the gold standard procedure",
+        "text": "The comparison of biopsies results between the Bolivian anatomo-pathology reference laboratory and the CHU Liège pathology laboratory (Belgium) gave a concordance of 84% for the CIN2 + lesions and an agreement of 70% for the lesions CIN 1 lesions (Additional file 1)."
+      }
+    },
+    {
+      "id": "32245369-cytology-undiagnosed-cin2plus",
+      "cohort": "p405-bo-all",
+      "kind": "reported-percentage",
+      "endpoint": "Women with CIN2+ or invasive cervical cancer missed when diagnosis relied solely on cytology",
+      "endpointType": "clinical",
+      "endpointDefinition": "Combined effect of lost cytology samples and low cytology sensitivity among women with confirmed CIN2+ or cervical cancer.",
+      "population": "Women with reference-confirmed CIN2+ or invasive cervical cancer in the screening group (24 cases) and referred group (15 cases)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Comparison of confirmed CIN2+ or cervical cancer cases against cytology-detected cases accounting for lost samples",
+      "groups": [
+        { "group": "Screening group", "percent": 67 },
+        { "group": "Referred group", "percent": 40 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Discussion",
+        "text": "Taking this into account but also the low sensitivity found for cytological analyses, many women were not being properly diagnosed with CIN2+ or cervical cancer (67% of the screening group and 40% of the referred group) when diagnosis was only based on cytology."
+      }
+    },
+    {
+      "id": "32245369-cytology-turnaround",
+      "cohort": "p405-bo-all",
+      "kind": "continuous-summary",
+      "endpoint": "Minimum delivery time for conventional cytology results",
+      "endpointType": "clinical",
+      "population": "Cytology samples processed for study participants in Cochabamba, Bolivia",
+      "groupBasis": "single-group",
+      "measure": "Minimum time to result delivery",
+      "measureUnit": "days",
+      "groups": [
+        { "group": "Conventional cytology (Pap smear)", "summary": { "statistic": "observed", "relation": "at-least", "value": 45 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7119273/",
+        "location": "Discussion",
+        "text": "Furthermore, cytological results were delivered only after a minimal 45 days."
+      }
+    }
+  ],
+  "32116658": [
+    {
+      "id": "32116658-atc-antineoplastic",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "New active substances approved: Antineoplastic and Immuno-modulating Agents",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 28 },
+        { "group": "2017", "events": 37 },
+        { "group": "2018", "events": 25 },
+        { "group": "2016 to 2018 total", "events": 90 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Antineoplastic and Immuno-modulating Agents",
+        "text": "Antineoplastic and Immuno-modulating Agents | 28 | 37 | 25 | 90"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-atc-alimentary",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "New active substances approved: Alimentary Tract and Metabolism",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 7 },
+        { "group": "2017", "events": 13 },
+        { "group": "2018", "events": 24 },
+        { "group": "2016 to 2018 total", "events": 44 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Alimentary Tract and Metabolism",
+        "text": "Alimentary Tract and Metabolism | 7 | 13 | 24 | 44"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-atc-antiinfectives",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "New active substances approved: Anti-infectives for Systemic Use",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 16 },
+        { "group": "2017", "events": 15 },
+        { "group": "2018", "events": 7 },
+        { "group": "2016 to 2018 total", "events": 38 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Anti-infectives for Systemic Use",
+        "text": "Anti-infectives for Systemic Use | 16 | 15 | 7 | 38"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-atc-blood",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "New active substances approved: Blood and Blood Forming Organs",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 7 },
+        { "group": "2017", "events": 12 },
+        { "group": "2018", "events": 9 },
+        { "group": "2016 to 2018 total", "events": 28 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Blood and Blood Forming Organs",
+        "text": "Blood and Blood Forming Organs | 7 | 12 | 9 | 28"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-atc-nervous",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "New active substances approved: Nervous System",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 8 },
+        { "group": "2017", "events": 15 },
+        { "group": "2018", "events": 2 },
+        { "group": "2016 to 2018 total", "events": 25 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Nervous System",
+        "text": "Nervous System | 8 | 15 | 2 | 25"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-atc-genitourinary",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "New active substances approved: Genito Urinary System and Sex Hormones",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 4 },
+        { "group": "2017", "events": 5 },
+        { "group": "2018", "events": 9 },
+        { "group": "2016 to 2018 total", "events": 18 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Genito Urinary System and Sex Hormones",
+        "text": "Genito Urinary System and Sex Hormones | 4 | 5 | 9 | 18"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-atc-cardiovascular",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "New active substances approved: Cardiovascular System",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 12 },
+        { "group": "2017", "events": 1 },
+        { "group": "2018", "events": 1 },
+        { "group": "2016 to 2018 total", "events": 14 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Cardiovascular System",
+        "text": "Cardiovascular System | 12 | 1 | 1 | 14"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-atc-various",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "New active substances approved: Various ATC classes",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 3 },
+        { "group": "2017", "events": 5 },
+        { "group": "2018", "events": 5 },
+        { "group": "2016 to 2018 total", "events": 13 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Various",
+        "text": "Various | 3 | 5 | 5 | 13"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-atc-hormonal",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "New active substances approved: Systemic Hormonal Preparations, excluding Sex Hormones and Insulins",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 0 },
+        { "group": "2017", "events": 11 },
+        { "group": "2018", "events": 1 },
+        { "group": "2016 to 2018 total", "events": 12 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Systemic Hormonal Prep., Excl. Sex Horm. And Insulins",
+        "text": "Systemic Hormonal Prep., Excl. Sex Horm. And Insulins | 0 | 11 | 1 | 12"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-atc-respiratory",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "New active substances approved: Respiratory System",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 1 },
+        { "group": "2017", "events": 2 },
+        { "group": "2018", "events": 2 },
+        { "group": "2016 to 2018 total", "events": 5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Respiratory System",
+        "text": "Respiratory System | 1 | 2 | 2 | 5"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-atc-dermatological",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "New active substances approved: Dermatological",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 2 },
+        { "group": "2017", "events": 0 },
+        { "group": "2018", "events": 0 },
+        { "group": "2016 to 2018 total", "events": 2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Dermatological",
+        "text": "Dermatological | 2 | 0 | 0 | 2"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-atc-sensory",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "New active substances approved: Sensory Organs",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 0 },
+        { "group": "2017", "events": 1 },
+        { "group": "2018", "events": 1 },
+        { "group": "2016 to 2018 total", "events": 2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Sensory Organs",
+        "text": "Sensory Organs | 0 | 1 | 1 | 2"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-atc-total",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "event-count",
+      "endpoint": "Total new active substances approved across all ATC classes",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey from 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 88 },
+        { "group": "2017", "events": 117 },
+        { "group": "2018", "events": 86 },
+        { "group": "2016 to 2018 total", "events": 291 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Table 1, Total",
+        "text": "Total | 88 | 117 | 86 | 291"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Anatomical Therapeutic Chemical (ATC) Class | 2016 | 2017 | 2018 | Total"
+      }
+    },
+    {
+      "id": "32116658-antineoplastic-share",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "reported-percentage",
+      "endpoint": "Share of approved new active substances in the antineoplastic and immunomodulating ATC class",
+      "endpointType": "clinical",
+      "endpointDefinition": "Paper states 30% in Discussion; exact Table 1 ratio is 90 of 291 approved new active substances (30.9%).",
+      "population": "New active substance marketing authorization applications approved by TİTCK from 2016 to 2018 (n = 291)",
+      "groupBasis": "single-group",
+      "assessment": "WHO Anatomical Therapeutic Chemical (ATC) classification of TİTCK approved new active substances, 2016 to 2018",
+      "groups": [
+        { "group": "Antineoplastic and immunomodulating agents", "percent": 30 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Discussion, TİTCK Review Timelines",
+        "text": "In terms of ATC class, similar to other agencies, antineoplastic and immunomodulating agents were 30% of the total the TİTCK NAS approvals from 2016 to 2018, which ranged from 553 days to 663 days (Bujar et al., 2018; Mullard, 2018)."
+      }
+    },
+    {
+      "id": "32116658-nas-total-time",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Total median approval time for new active substances (validation to final approval)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Includes both agency review time and company response time; excludes validation time.",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey, 2016 to 2018 (n = 291)",
+      "groupBasis": "repeated-measurement",
+      "measure": "Median total approval time",
+      "measureUnit": "calendar days",
+      "hypothesisTest": {
+        "pValue": 0.34,
+        "relation": "equal",
+        "test": "Mann-Whitney test"
+      },
+      "groups": [
+        { "group": "2016", "summary": { "statistic": "median", "value": 529 } },
+        { "group": "2017", "summary": { "statistic": "median", "value": 624 } },
+        { "group": "2018", "summary": { "statistic": "median", "value": 663 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "For NASs (2016–2018) the results showed that the median approval times (from validation to final approval) were 529, 624, and 663 calendar days for 2016, 2017, and 2018, respectively, including both agency and company response time. However, this increase was not statistically significant (P = 0.34)."
+      },
+      "context": {
+        "location": "Materials and Methods, Data Analysis",
+        "text": "Since data did not show a normal distribution, Mann Whitney test was used to compare data on different use. Type 1 error (α) was accepted as 0.05."
+      }
+    },
+    {
+      "id": "32116658-nas-agency-time",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Median agency review time for new active substances",
+      "endpointType": "clinical",
+      "endpointDefinition": "Agency review time excluding company clock-stop response time; P < 0.001 is reported jointly for the changes in agency time and company time between 2016 and 2018.",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey, 2016 and 2018",
+      "groupBasis": "repeated-measurement",
+      "measure": "Median agency review time",
+      "measureUnit": "days",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Mann-Whitney test"
+      },
+      "groups": [
+        { "group": "2016", "summary": { "statistic": "median", "value": 408 } },
+        { "group": "2018", "summary": { "statistic": "median", "value": 326 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "Agency response time was reduced from 408 days in 2016 to 326 days in 2018, whereas company time increased from 137 days in 2016 to 268 days in 2018. These changes were statistically significant (P < 0.001) ( Figure 3 )."
+      },
+      "context": {
+        "location": "Materials and Methods, Data Analysis",
+        "text": "Since data did not show a normal distribution, Mann Whitney test was used to compare data on different use. Type 1 error (α) was accepted as 0.05."
+      }
+    },
+    {
+      "id": "32116658-nas-company-time",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Median company response time for new active substances",
+      "endpointType": "clinical",
+      "endpointDefinition": "Company clock-stop response time during TİTCK review; P < 0.001 is reported jointly for the changes in agency time and company time between 2016 and 2018.",
+      "population": "New active substance marketing authorization applications approved by TİTCK in Turkey, 2016 and 2018",
+      "groupBasis": "repeated-measurement",
+      "measure": "Median company response time",
+      "measureUnit": "days",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Mann-Whitney test"
+      },
+      "groups": [
+        { "group": "2016", "summary": { "statistic": "median", "value": 137 } },
+        { "group": "2018", "summary": { "statistic": "median", "value": 268 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "Agency response time was reduced from 408 days in 2016 to 326 days in 2018, whereas company time increased from 137 days in 2016 to 268 days in 2018. These changes were statistically significant (P < 0.001) ( Figure 3 )."
+      },
+      "context": {
+        "location": "Materials and Methods, Data Analysis",
+        "text": "Since data did not show a normal distribution, Mann Whitney test was used to compare data on different use. Type 1 error (α) was accepted as 0.05."
+      }
+    },
+    {
+      "id": "32116658-generics-approved",
+      "cohort": "p405-tr-titck-generics-2016-2018",
+      "kind": "event-count",
+      "endpoint": "Generic marketing authorization applications approved by TİTCK",
+      "endpointType": "clinical",
+      "population": "Generic medicine marketing authorization applications approved by TİTCK in Turkey, 2016 and 2018",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        { "group": "2016", "events": 561 },
+        { "group": "2018", "events": 610 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "The number of NASs approved ranged from 86 (2018) to 117 (2017), whereas the number of generic applications approved ranged from 561(2016) to 610 (2018)."
+      }
+    },
+    {
+      "id": "32116658-generics-share-2018",
+      "cohort": "p405-tr-titck-generics-2016-2018",
+      "kind": "reported-percentage",
+      "endpoint": "Share of all 2018 TİTCK marketing authorization approvals that were generics",
+      "endpointType": "clinical",
+      "population": "All new active substance and generic marketing authorization approvals by TİTCK in 2018",
+      "groupBasis": "single-group",
+      "assessment": "Proportion of generic approvals among combined generic and new active substance approvals in 2018",
+      "groups": [
+        { "group": "2018 generic approvals", "percent": 88 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Discussion, TİTCK Review Timelines",
+        "text": "In 2018, 88% of all approvals were generics and the remainder were NASs."
+      }
+    },
+    {
+      "id": "32116658-generics-total-time",
+      "cohort": "p405-tr-titck-generics-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Total median approval time for generic medicines",
+      "endpointType": "clinical",
+      "endpointDefinition": "Combined agency and company time excluding validation; P < 0.001 is reported across total, agency, and company timeline changes for generics from 2016 to 2018.",
+      "population": "Generic medicine marketing authorization applications approved by TİTCK in Turkey, 2016 to 2018",
+      "groupBasis": "repeated-measurement",
+      "measure": "Median total approval time",
+      "measureUnit": "calendar days",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Mann-Whitney test"
+      },
+      "groups": [
+        { "group": "2016", "summary": { "statistic": "median", "value": 699 } },
+        { "group": "2017", "summary": { "statistic": "median", "value": 584 } },
+        { "group": "2018", "summary": { "statistic": "median", "value": 454 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "For the generics, the total approval timelines were 699, 584, and 454 calendar days for 2016, 2017, and 2018 respectively. Again, the agency time decreased from 477 days in 2016 to 190 days in 2018, whereas the company time increased from 230 days in 2016 to 249 days in 2018. All these changes were statistically significant (P < 0.001) ( Figure 4 )."
+      },
+      "context": {
+        "location": "Materials and Methods, Data Analysis",
+        "text": "Since data did not show a normal distribution, Mann Whitney test was used to compare data on different use. Type 1 error (α) was accepted as 0.05."
+      }
+    },
+    {
+      "id": "32116658-generics-agency-time",
+      "cohort": "p405-tr-titck-generics-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Median agency review time for generic medicines",
+      "endpointType": "clinical",
+      "endpointDefinition": "Agency review time excluding company response time; P < 0.001 is reported across total, agency, and company timeline changes for generics from 2016 to 2018.",
+      "population": "Generic medicine marketing authorization applications approved by TİTCK in Turkey, 2016 and 2018",
+      "groupBasis": "repeated-measurement",
+      "measure": "Median agency review time",
+      "measureUnit": "days",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Mann-Whitney test"
+      },
+      "groups": [
+        { "group": "2016", "summary": { "statistic": "median", "value": 477 } },
+        { "group": "2018", "summary": { "statistic": "median", "value": 190 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "Again, the agency time decreased from 477 days in 2016 to 190 days in 2018, whereas the company time increased from 230 days in 2016 to 249 days in 2018. All these changes were statistically significant (P < 0.001) ( Figure 4 )."
+      },
+      "context": {
+        "location": "Materials and Methods, Data Analysis",
+        "text": "Since data did not show a normal distribution, Mann Whitney test was used to compare data on different use. Type 1 error (α) was accepted as 0.05."
+      }
+    },
+    {
+      "id": "32116658-generics-company-time",
+      "cohort": "p405-tr-titck-generics-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Median company response time for generic medicines",
+      "endpointType": "clinical",
+      "endpointDefinition": "Company response time during review; P < 0.001 is reported across total, agency, and company timeline changes for generics from 2016 to 2018.",
+      "population": "Generic medicine marketing authorization applications approved by TİTCK in Turkey, 2016 and 2018",
+      "groupBasis": "repeated-measurement",
+      "measure": "Median company response time",
+      "measureUnit": "days",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Mann-Whitney test"
+      },
+      "groups": [
+        { "group": "2016", "summary": { "statistic": "median", "value": 230 } },
+        { "group": "2018", "summary": { "statistic": "median", "value": 249 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "Again, the agency time decreased from 477 days in 2016 to 190 days in 2018, whereas the company time increased from 230 days in 2016 to 249 days in 2018. All these changes were statistically significant (P < 0.001) ( Figure 4 )."
+      },
+      "context": {
+        "location": "Materials and Methods, Data Analysis",
+        "text": "Since data did not show a normal distribution, Mann Whitney test was used to compare data on different use. Type 1 error (α) was accepted as 0.05."
+      }
+    },
+    {
+      "id": "32116658-priority-nas-share-first-year",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "reported-percentage",
+      "endpoint": "Approved new active substance applications granted priority or high-priority designation in the first year of prioritization",
+      "endpointType": "clinical",
+      "endpointDefinition": "Denominators for the reported 4% (5 applications) and 7% (8 applications) are not explicitly printed in the text (5/117 = 4.3% and 8/117 = 6.8% match 2017 approved NASs rather than 88 in 2016).",
+      "population": "New active substance marketing authorization applications in the first year of TİTCK priority designation",
+      "groupBasis": "measured-characteristic",
+      "assessment": "TİTCK Prioritization Committee designation of approved new active substances",
+      "groups": [
+        { "group": "Priority designation (n = 5)", "percent": 4 },
+        { "group": "High-priority designation (n = 8)", "percent": 7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "In the first year, the total number of approved applications granted priority was only 5 (4% of all NAS applications) whereas 8 products were designated as high priority (7% of all NAS applications)."
+      }
+    },
+    {
+      "id": "32116658-priority-nas-share-2018",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "reported-percentage",
+      "endpoint": "Combined priority and high-priority new active substance approvals in 2018",
+      "endpointType": "clinical",
+      "population": "New active substance marketing authorization applications approved by TİTCK in 2018 (n = 86)",
+      "groupBasis": "single-group",
+      "assessment": "TİTCK Prioritization Committee designation of approved new active substances in 2018",
+      "groups": [
+        { "group": "Priority and high-priority NASs combined (2018)", "numerator": 35, "denominator": 86, "percent": 41 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "However, in 2018, when prioritization was embedded by all stakeholders with the increase in the recognition of the prioritization process, the number of priority approvals as well as high-priority applications increased to 35 (41%)."
+      },
+      "context": {
+        "location": "Table 1, Total",
+        "text": "Total | 88 | 117 | 86 | 291"
+      }
+    },
+    {
+      "id": "32116658-priority-agency-time",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Median agency review time for priority new active substance applications",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time within TİTCK excluding company response time; target approval time for priority applications is 180 calendar days.",
+      "population": "New active substance applications granted priority designation by TİTCK in 2017 and 2018",
+      "groupBasis": "repeated-measurement",
+      "measure": "Median agency approval time",
+      "measureUnit": "days",
+      "groups": [
+        { "group": "2017", "summary": { "statistic": "median", "value": 68 } },
+        { "group": "2018", "summary": { "statistic": "median", "value": 66 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Discussion, TİTCK Review Timelines",
+        "text": "Accordingly, target approval times for high-priority and priority applications were achieved in 2017, with 68 days for priority applications and 148 days for high-priority applications and in 2018 with 66 days for priority applications and 105 days for high-priority applications."
+      },
+      "context": {
+        "location": "Results, TİTCK Review Timelines",
+        "text": "In addition, the median approval timelines within the agency were categorized according to the designation granted as high priority (150 days target approval time), priority (180 days target approval time) and standard (210 days target approval time)."
+      }
+    },
+    {
+      "id": "32116658-high-priority-agency-time",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Median agency review time for high-priority new active substance applications",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time within TİTCK excluding company response time; target approval time for high-priority applications is 150 calendar days.",
+      "population": "New active substance applications granted high-priority designation by TİTCK in 2017 and 2018",
+      "groupBasis": "repeated-measurement",
+      "measure": "Median agency approval time",
+      "measureUnit": "days",
+      "groups": [
+        { "group": "2017", "summary": { "statistic": "median", "value": 148 } },
+        { "group": "2018", "summary": { "statistic": "median", "value": 105 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Discussion, TİTCK Review Timelines",
+        "text": "Accordingly, target approval times for high-priority and priority applications were achieved in 2017, with 68 days for priority applications and 148 days for high-priority applications and in 2018 with 66 days for priority applications and 105 days for high-priority applications."
+      },
+      "context": {
+        "location": "Results, TİTCK Review Timelines",
+        "text": "In addition, the median approval timelines within the agency were categorized according to the designation granted as high priority (150 days target approval time), priority (180 days target approval time) and standard (210 days target approval time)."
+      }
+    },
+    {
+      "id": "32116658-atc-time-antineoplastic",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Total median approval time range for antineoplastic and immuno-modulating new active substances (2016 to 2018)",
+      "endpointType": "clinical",
+      "population": "Antineoplastic and immuno-modulating new active substances approved by TİTCK from 2016 to 2018 (n = 90)",
+      "groupBasis": "single-group",
+      "measure": "Range of annual total median approval times",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Antineoplastic and immuno-modulating agents (2016 to 2018)",
+          "n": 90,
+          "summary": { "spread": { "type": "range", "lower": 553, "upper": 663 } }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "The total median approval times for antineoplastic and immuno-modulating agents as well as alimentary tract and metabolism products were relatively stable from 2016 to 2018 with the approval timelines ranging from 553 days to 663 days for antineoplastic and immuno-modulating agents, respectively, and from 606 days to 695 days for the alimentary tract and metabolism products, respectively."
+      },
+      "context": {
+        "location": "Table 1, Antineoplastic and Immuno-modulating Agents",
+        "text": "Antineoplastic and Immuno-modulating Agents | 28 | 37 | 25 | 90"
+      }
+    },
+    {
+      "id": "32116658-atc-time-alimentary",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Total median approval time range for alimentary tract and metabolism new active substances (2016 to 2018)",
+      "endpointType": "clinical",
+      "population": "Alimentary tract and metabolism new active substances approved by TİTCK from 2016 to 2018 (n = 44)",
+      "groupBasis": "single-group",
+      "measure": "Range of annual total median approval times",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Alimentary tract and metabolism products (2016 to 2018)",
+          "n": 44,
+          "summary": { "spread": { "type": "range", "lower": 606, "upper": 695 } }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "The total median approval times for antineoplastic and immuno-modulating agents as well as alimentary tract and metabolism products were relatively stable from 2016 to 2018 with the approval timelines ranging from 553 days to 663 days for antineoplastic and immuno-modulating agents, respectively, and from 606 days to 695 days for the alimentary tract and metabolism products, respectively."
+      },
+      "context": {
+        "location": "Table 1, Alimentary Tract and Metabolism",
+        "text": "Alimentary Tract and Metabolism | 7 | 13 | 24 | 44"
+      }
+    },
+    {
+      "id": "32116658-atc-time-antiinfectives",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Total median approval time range for systemic anti-infective new active substances (2016 to 2018)",
+      "endpointType": "clinical",
+      "population": "Anti-infectives for systemic use new active substances approved by TİTCK from 2016 to 2018 (n = 38)",
+      "groupBasis": "single-group",
+      "measure": "Range of annual review times",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Anti-infectives for systemic use (2016 to 2018)",
+          "n": 38,
+          "summary": { "spread": { "type": "range", "lower": 553, "upper": 1287 } }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "The review times for anti-infectives for systemic use ranged from 553 to 1287 days (2016–2018), for blood and blood-forming organs the range was 517 to 272 days (2016–2018) and for nervous system products the range was 500 to 727 for 2016 to 2018, respectively."
+      },
+      "context": {
+        "location": "Table 1, Anti-infectives for Systemic Use",
+        "text": "Anti-infectives for Systemic Use | 16 | 15 | 7 | 38"
+      }
+    },
+    {
+      "id": "32116658-atc-time-blood",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Total median approval time range for blood and blood-forming organ new active substances (2016 to 2018)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Text reports the range in chronological order as 517 to 272 days across 2016 to 2018.",
+      "population": "Blood and blood-forming organ new active substances approved by TİTCK from 2016 to 2018 (n = 28)",
+      "groupBasis": "single-group",
+      "measure": "Range of annual review times",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Blood and blood-forming organs (2016 to 2018)",
+          "n": 28,
+          "summary": { "spread": { "type": "range", "lower": 272, "upper": 517 } }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "The review times for anti-infectives for systemic use ranged from 553 to 1287 days (2016–2018), for blood and blood-forming organs the range was 517 to 272 days (2016–2018) and for nervous system products the range was 500 to 727 for 2016 to 2018, respectively."
+      },
+      "context": {
+        "location": "Table 1, Blood and Blood Forming Organs",
+        "text": "Blood and Blood Forming Organs | 7 | 12 | 9 | 28"
+      }
+    },
+    {
+      "id": "32116658-atc-time-nervous",
+      "cohort": "p405-tr-titck-nas-2016-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Total median approval time range for nervous system new active substances (2016 to 2018)",
+      "endpointType": "clinical",
+      "population": "Nervous system new active substances approved by TİTCK from 2016 to 2018 (n = 25)",
+      "groupBasis": "single-group",
+      "measure": "Range of annual review times",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Nervous system products (2016 to 2018)",
+          "n": 25,
+          "summary": { "spread": { "type": "range", "lower": 500, "upper": 727 } }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, TİTCK Review Timelines",
+        "text": "The review times for anti-infectives for systemic use ranged from 553 to 1287 days (2016–2018), for blood and blood-forming organs the range was 517 to 272 days (2016–2018) and for nervous system products the range was 500 to 727 for 2016 to 2018, respectively."
+      },
+      "context": {
+        "location": "Table 1, Nervous System",
+        "text": "Nervous System | 8 | 15 | 2 | 25"
+      }
+    },
+    {
+      "id": "32116658-nas-total-time-2013-2015",
+      "cohort": "p405-tr-titck-nas-2013-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Total median review time for new active substances (2013 to 2015)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Comparison with prior study period (2013 to 2015); P < 0.0001 is reported for decreases in total time and time in the agency.",
+      "population": "New active substance marketing authorization applications reviewed by TİTCK from 2013 to 2015",
+      "groupBasis": "repeated-measurement",
+      "measure": "Median total review time",
+      "measureUnit": "days",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Mann-Whitney test"
+      },
+      "groups": [
+        { "group": "2013", "summary": { "statistic": "median", "value": 820 } },
+        { "group": "2015", "summary": { "statistic": "median", "value": 548 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Discussion, TİTCK Review Timelines",
+        "text": "The total review time for NASs from validation to final approval increased from 529 to 663 days in the period from 2016 to 2018, whereas between 2013 and 2015 the review time decreased from 820 to 548 days ( Figure 6 ). Decreases in the total time as well as the time in the agency were statistically significant (P < .0001)."
+      },
+      "context": {
+        "location": "Materials and Methods, Data Analysis",
+        "text": "Since data did not show a normal distribution, Mann Whitney test was used to compare data on different use. Type 1 error (α) was accepted as 0.05."
+      }
+    },
+    {
+      "id": "32116658-nas-agency-time-2013-2018",
+      "cohort": "p405-tr-titck-nas-2013-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Overall median agency approval time for new active substances (2013 to 2018)",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time within TİTCK excluding company response time across the six-year comparison period (2013 to 2018).",
+      "population": "New active substance marketing authorization applications reviewed by TİTCK from 2013 to 2018",
+      "groupBasis": "repeated-measurement",
+      "measure": "Median agency approval time",
+      "measureUnit": "days",
+      "groups": [
+        { "group": "2013", "summary": { "statistic": "median", "value": 457 } },
+        { "group": "2018", "summary": { "statistic": "median", "value": 326 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Discussion, TİTCK Review Timelines",
+        "text": "However, it is of significance that the overall approval time within the agency between 2013 and 2018 decreased from 457 days in 2013 to 326 days in 2018 ( Figure 6 )."
+      }
+    },
+    {
+      "id": "32116658-titck-reviewers-share",
+      "cohort": "p405-tr-titck-org-2018",
+      "kind": "observed-proportion",
+      "endpoint": "Proportion of TİTCK staff working as reviewers in 2018",
+      "endpointType": "clinical",
+      "population": "Total staff employed at the Turkish Medicines and Medical Devices Agency (TİTCK) in 2018 (n = 1040)",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "assessment": "TİTCK Annual Activity Report 2018 issued in 2019",
+      "groups": [
+        { "group": "TİTCK agency staff (2018)", "numerator": 182, "denominator": 1040 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, Organizational Structure of the TİTCK",
+        "text": "According to the official “Annual Activity Report 2018” issued by the TİTCK in 2019, the total number of agency staff in 2018 was 1040, 182 of whom were working as reviewers, with 64% being pharmacists (TİTCK, 2019)."
+      }
+    },
+    {
+      "id": "32116658-titck-reviewers-pharmacists",
+      "cohort": "p405-tr-titck-org-2018",
+      "kind": "reported-percentage",
+      "endpoint": "Share of TİTCK reviewers who were pharmacists in 2018",
+      "endpointType": "clinical",
+      "population": "TİTCK reviewers in 2018 (n = 182)",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "assessment": "TİTCK Annual Activity Report 2018 issued in 2019",
+      "groups": [
+        { "group": "TİTCK reviewers (2018)", "percent": 64 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, Organizational Structure of the TİTCK",
+        "text": "According to the official “Annual Activity Report 2018” issued by the TİTCK in 2019, the total number of agency staff in 2018 was 1040, 182 of whom were working as reviewers, with 64% being pharmacists (TİTCK, 2019)."
+      }
+    },
+    {
+      "id": "32116658-titck-budget-2018",
+      "cohort": "p405-tr-titck-org-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Total annual TİTCK agency budget in 2018",
+      "endpointType": "clinical",
+      "population": "Turkish Medicines and Medical Devices Agency (TİTCK) in 2018",
+      "groupBasis": "single-group",
+      "measure": "Annual agency budget",
+      "measureUnit": "million USD",
+      "groups": [
+        { "group": "TİTCK (2018)", "summary": { "statistic": "observed", "value": 28 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, Organizational Structure of the TİTCK",
+        "text": "The agency budget in 2018 was 28 million USD, 22% of which was funded by the government, whereas the rest was from the fees allocated and paid by applicants for marketing authorizations and post-marketing variations (TİTCK, 2019)."
+      }
+    },
+    {
+      "id": "32116658-titck-budget-gov-share",
+      "cohort": "p405-tr-titck-org-2018",
+      "kind": "reported-percentage",
+      "endpoint": "Government-funded share of the 2018 TİTCK budget",
+      "endpointType": "clinical",
+      "endpointDefinition": "Results report 22% government-funded (implying 78% from applicant fees), whereas Discussion states the self-funded share reached 88% in 2018.",
+      "population": "Turkish Medicines and Medical Devices Agency (TİTCK) annual budget in 2018 (28 million USD)",
+      "groupBasis": "single-group",
+      "assessment": "TİTCK Annual Activity Report 2018 issued in 2019",
+      "groups": [
+        { "group": "Government-funded share (2018)", "percent": 22 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Results, Organizational Structure of the TİTCK",
+        "text": "The agency budget in 2018 was 28 million USD, 22% of which was funded by the government, whereas the rest was from the fees allocated and paid by applicants for marketing authorizations and post-marketing variations (TİTCK, 2019)."
+      }
+    },
+    {
+      "id": "32116658-titck-budget-selffunded",
+      "cohort": "p405-tr-titck-org-2018",
+      "kind": "reported-percentage",
+      "endpoint": "Self-funded share of the TİTCK budget (2015 and 2018)",
+      "endpointType": "clinical",
+      "population": "Turkish Medicines and Medical Devices Agency (TİTCK) annual budget in 2015 and 2018",
+      "groupBasis": "repeated-measurement",
+      "assessment": "Share of agency budget derived from applicant fees rather than government funding",
+      "groups": [
+        { "group": "2015", "percent": 70 },
+        { "group": "2018", "percent": 88 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Discussion, TİTCK Organizational Structure",
+        "text": "Nevertheless, from an economic perspective, the agency is more independent due to the redesigning of the fee structure in 2017 with the self-funded part of the budget increasing from 70% in 2015 to 88% in 2018."
+      },
+      "sourceConflict": {
+        "location": "Results, Organizational Structure of the TİTCK",
+        "text": "The agency budget in 2018 was 28 million USD, 22% of which was funded by the government, whereas the rest was from the fees allocated and paid by applicants for marketing authorizations and post-marketing variations (TİTCK, 2019).",
+        "note": "Results state 22% of the 2018 budget was government-funded (implying 78% from applicant fees), whereas Discussion states the self-funded part of the budget reached 88% in 2018."
+      }
+    },
+    {
+      "id": "32116658-titck-annual-capacity",
+      "cohort": "p405-tr-titck-org-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Estimated annual regulatory review capacity of TİTCK",
+      "endpointType": "clinical",
+      "population": "Marketing authorization applications reviewed by TİTCK in Turkey",
+      "groupBasis": "single-group",
+      "measure": "Annual regulatory review capacity",
+      "measureUnit": "marketing authorization applications per year",
+      "groups": [
+        { "group": "TİTCK agency capacity", "summary": { "statistic": "observed", "relation": "approximately", "value": 700 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Discussion, TİTCK Review Timelines",
+        "text": "This study identified the TİTCK regulatory review capacity at approximately 700 marketing authorization application per year."
+      }
+    },
+    {
+      "id": "32116658-queuing-standard",
+      "cohort": "p405-tr-titck-nas-2013-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Queuing and backlog time for standard marketing authorization applications",
+      "endpointType": "clinical",
+      "population": "Standard (non-prioritized) marketing authorization applications entering TİTCK scientific review",
+      "groupBasis": "repeated-measurement",
+      "measure": "Queuing and backlog duration",
+      "measureUnit": "months",
+      "groups": [
+        { "group": "Prior period (2013 to 2015)", "summary": { "spread": { "type": "range", "lower": 2, "upper": 6 } } },
+        { "group": "Recent period (2016 to 2018)", "summary": { "statistic": "observed", "relation": "approximately", "value": 3 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Discussion, TİTCK Review Timelines",
+        "text": "Moreover, the queuing/backlog time decreased from 2 to 6 months to around 3 months for normal applications and from 2–8 weeks to 0 weeks for prioritized applications."
+      }
+    },
+    {
+      "id": "32116658-queuing-prioritized",
+      "cohort": "p405-tr-titck-nas-2013-2018",
+      "kind": "continuous-summary",
+      "endpoint": "Queuing and backlog time for prioritized marketing authorization applications",
+      "endpointType": "clinical",
+      "population": "Prioritized marketing authorization applications entering TİTCK scientific review",
+      "groupBasis": "repeated-measurement",
+      "measure": "Queuing and backlog duration",
+      "measureUnit": "weeks",
+      "groups": [
+        { "group": "Prior period (2013 to 2015)", "summary": { "spread": { "type": "range", "lower": 2, "upper": 8 } } },
+        { "group": "Recent period (2016 to 2018)", "summary": { "statistic": "observed", "value": 0 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008400/",
+        "location": "Discussion, TİTCK Review Timelines",
+        "text": "Moreover, the queuing/backlog time decreased from 2 to 6 months to around 3 months for normal applications and from 2–8 weeks to 0 weeks for prioritized applications."
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Wiring for portraits: Wikimedia Commons photos of people
 
+> Historical record, 10 September 2026. Current reference: [documentation index](../README.md).
+
 Standalone pieces that ship with this batch and need no shared-file edits:
 
 - `scripts/fetch-portraits.ts` — resolves each person to a Wikidata human, takes P18, keeps only CC0 / CC BY /

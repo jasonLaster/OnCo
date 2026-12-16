@@ -88,10 +88,12 @@ npx tsx $D --pmid <pmid> --pdf <public-copy.pdf> --grep "Table" --max 5
 npx tsx $D --check-batch <file.json>       # local replay of final body, table and footnote locations
 npx tsx $D --available <pmid,pmid,...>    # PMCID or no-pmc, and which corpus files already key each PMID
 npx tsx $D --pmid <pmid>                  # outline: sections with sizes, tables with shape, figures, supplements
+npx tsx $D --pmid <pmid> --abstract       # main JATS abstract with section headings (combine with --section/--table only)
 npx tsx $D --pmid <pmid> --grep "hazard ratio|grade 3"   # matching sentences, tagged with their section
 npx tsx $D --pmid <pmid> --section "Adverse"           # one section's prose
-npx tsx $D --pmid <pmid> --table 2                     # one table, cells joined by " | "
+npx tsx $D --pmid <pmid> --table 2 [--max-rows 20]     # one table, cells joined by " | " (or "Table 2" by label)
 npx tsx $D --pmid <pmid> --check "<span>" --check "<cell | cell>"   # would the span verifier match it?
+npx tsx $D --help                         # full flag summary including --inventory, --region and --max-rows
 ```
 
 Pass the assigned `--pmcid` with `--pmid` to skip the ID lookup. The reader checks the PMID and any PMCID in
@@ -118,9 +120,11 @@ wrong, so the remaining rows are leads. Review flags against the original, inclu
 crossing the estimate and totals smaller than a subgroup. Population rates can lie between subgroup rates,
 so the grid tests these against the bottom of the range. Nothing is corrected automatically.
 
-Use `footnoteCandidates` as location and text in a full-text source. The verifier checks table footnotes
-separately from rows. A question mark in text output marks an unchecked lead. Neither a cached match nor
-`--check` establishes the final location. Use `--check-batch` and the independent strict gate.
+`--grid` splits table footnotes per paragraph (retaining each footnote marker) into verified `footnoteCandidates`
+and unverified `uncheckedFootnotes` (printed with `? footnote` in text mode). Use `footnoteCandidates` as location
+and text in a full-text source; the verifier checks table footnotes separately from rows. A question mark in text
+output marks an unchecked lead. Neither a cached match nor `--check` establishes the final location. Use
+`--check-batch` and the independent strict gate.
 
 **Supplements.** When an identified article includes a versioned PMC manifest, the reader can fetch the named
 PDF and DOCX files from that version of the PMC archive. It ignores external URLs and paths. If the archive
@@ -280,6 +284,15 @@ associations or effect modifiers overrides `kind`, `inference` or `applicability
 `uncontrolled` so their defeater is open and says so. Override the rule; do not copy the loop. Then register the pool
 with one line appended to `src/data/reasoning/ingestion-pools.ts`, which feeds both `paper-results.ts` (its results)
 and `index.ts` (its records). Edit neither of those two files for a pool: every parallel round conflicted on them.
+
+Before reading a slice file or schema source, inspect it through `scripts/reasoning/pool-kit.ts`:
+
+```
+npx tsx scripts/reasoning/pool-kit.ts                                      # pool guide, examples and registration line
+npx tsx scripts/reasoning/pool-kit.ts --kind relative-effect [--field effectTime]  # input fields or nested schema
+npx tsx scripts/reasoning/pool-kit.ts --slice metastatic-nsclc [--match flaura]    # slice keys, presets, cohorts, arms
+npx tsx scripts/reasoning/pool-kit.ts --help                               # options (--kind, --field, --slice repeatable)
+```
 
 A pool module may not read `paperResults` when it is imported, because `paper-results.ts` imports the registry;
 `definePool` reads them only when `index.ts` first appends the pool. Older pools wire themselves in `index.ts` and
@@ -552,6 +565,8 @@ assignment the report uses the run timestamp. Check source coverage alongside co
 - The audit's floors are not lowered to make a test pass. If the measure is wrong, change what it counts and say why.
 
 ## The December 2026 pilot
+
+*Status: completed. The workflow moved from this five-paper pilot into parallel waves recorded in `docs/ingestion/ledger.jsonl` (see [the ingestion folder index](ingestion/README.md)); the five pilot floors below remain enforced.*
 
 Five public papers on triple-negative breast cancer went through the workflow: three backfills and two new
 ingestions. The before and after scores, from `ingestion-audit.ts --paper`, are in the pull request description;

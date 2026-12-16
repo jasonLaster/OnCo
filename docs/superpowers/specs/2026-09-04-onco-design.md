@@ -1,5 +1,7 @@
 # OnCo design (2026-09-04)
 
+> Historical record, 4 September 2026. Current reference: [architecture overview](../../ARCHITECTURE.md).
+
 ## Purpose
 
 A public web app and repository that lets anyone see, for every cancer, the current state of the art, the history, and what is coming, and follow links between technologies, targets, products, companies, institutions, pathways, trials, pairings, roadmaps, ideas, and terms. Non-technical readers get a TL;DR on every page; technical readers get a sourced summary.

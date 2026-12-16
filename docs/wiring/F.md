@@ -1,5 +1,7 @@
 # Wiring for batch F (Site mechanics)
 
+> Historical record, 9 September 2026. Current reference: [documentation index](../README.md).
+
 Everything in batch F ships working and testable from the files the batch owns. The lines below are the
 small edits to shared files that only the main session makes after merge. Nothing here is required for the
 build to pass; each block says what it switches on.

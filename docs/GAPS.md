@@ -1,5 +1,7 @@
 # Gap audit: corpus vs "total information dominance on cancer"
 
+> Historical record, 8 September 2026. Current reference: [documentation index](README.md).
+
 Audited 2026-09-08 against the corpus at commit 2f94c7e (1,574 entities: 31 cancers, 290 products, 72 targets, ~150 technologies, 18 fronts). Method: enumerate the universe (ICD-O cancer sites, WHO classifications, FDA novel approvals 2018-2026, NCCN/ESMO guideline tables, WHO EML, supportive-care guideline bodies) and diff against existing ids. Items marked **filled** are in `src/data/gap-fill.ts` (with cancers in `src/data/spikes/gap-cancers.ts`); the rest are proposals.
 
 Size: S = one record, M = a handful of records or a data-only feature, L = a new page/feature or a full spike.

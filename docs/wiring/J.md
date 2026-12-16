@@ -1,5 +1,7 @@
 # Wiring for batch J: intelligence feeds and currency automation
 
+> Historical record, 9 September 2026. Current reference: [documentation index](../README.md).
+
 Everything in this batch is static-export safe: a script under `scripts/` fetches a public source (no keys, no
 secrets), writes a JSON snapshot under `public/`, and the pages read the snapshot at build time through
 `readPublicJson()` in `src/lib/feed-meta.ts`. GitHub workflows run the scripts on a schedule and open pull

@@ -1,5 +1,7 @@
 # Wiring for Improvements batch A: Patients and families
 
+> Historical record, 9 September 2026. Current reference: [documentation index](../README.md).
+
 Everything in batch A ships as standalone routes, side data and components, so the site builds and every page renders without touching a shared file. The lines below are what the main session adds after merge so the work is reachable from navigation and from entity pages. Nothing here changes `src/lib/schema.ts` or `src/data/index.ts`: no batch A dataset is an entity array, so there is no spread to add; every id in the side data is checked with `graph().must()` at build time and by a vitest.
 
 ## 1. `src/lib/nav.ts`

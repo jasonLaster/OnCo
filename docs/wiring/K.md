@@ -1,5 +1,7 @@
 # Wiring for batch K (Every page has content)
 
+> Historical record, 10 September 2026. Current reference: [documentation index](../README.md).
+
 Exact edits to shared files that batch K could not touch. One change, additive.
 
 ## 1. `package.json` scripts

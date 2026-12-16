@@ -59,6 +59,8 @@ describe("publication results", () => {
     }));
     for (const text of [
       "We recorded no cases of pseudoprogression",
+      "We did not observe any recurring CPTAC-confirmed SNV-derived putative neoantigens.",
+      "We did not detect any acquired mutations.",
       "no patients discontinued owing to drug-related adverse events",
       "No patient discontinued treatment.",
       "No grade 4 or 5 events",
@@ -73,10 +75,22 @@ describe("publication results", () => {
     ]) expect(check(text), text).toEqual([55]);
     for (const text of [
       "No patient-reported data were available.", "No casework was available.", "No grade 4 toxicity data.",
+      "We did not observe anything unusual.", "We did not detect anyone.", "Undid not observe any cases.",
+      "We did not observe any interaction between time of presentation and survival.",
+      "We did not detect any significant differences.", "We did not observe any events in more than 5% of patients.",
       "No treatment-related grade 3 adverse events occurred in more than 5% of patients.",
       "No complications data were collected.", "No major bleeding rates were available.",
       "No major bleeding occurred in more than 5% of patients.", "No complications-related data.",
     ]) expect(check(text), text).toContain(0);
+  });
+
+  it("uses explicit absence for event counts only, without supplying a percentage", () => {
+    const common = { groupBasis: "single-group", population: "Study", endpoint: "Mutations",
+      source: { section: "full-text", text: "We did not detect any acquired mutations." } };
+    expect(unsourcedNumbers(PaperResultSchema.parse({ ...common, kind: "event-count",
+      groups: [{ group: "All", events: 0 }] }))).toEqual([]);
+    expect(unsourcedNumbers(PaperResultSchema.parse({ ...common, kind: "reported-percentage", assessment: "At follow-up",
+      groups: [{ group: "All", percent: 0 }] }))).toEqual([0]);
   });
 
   it("recognises grouped JATS feature counts without joining cells, dates, lists or decimal fragments", () => {

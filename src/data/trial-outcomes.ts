@@ -542,7 +542,7 @@ const RAW: Record<string, TrialOutcomeIn> = {
   },
   arasens: {
     enrolled: 1306,
-    outcomes: [{ endpoint: "Overall survival", primary: true, unit: "months", arms: [{ name: "Darolutamide + ADT + docetaxel", n: 651, note: "Median not reached" }, { name: "Placebo + ADT + docetaxel", n: 655, value: 48.9 }], hr: 0.68, ci: [0.57, 0.80], p: "<0.001", source: nejm("NEJMoa2119115") }],
+    outcomes: [{ endpoint: "Overall survival", primary: true, unit: "months", arms: [{ name: "Darolutamide + ADT + docetaxel", n: 651, note: "Median not reached" }, { name: "Placebo + ADT + docetaxel", n: 654, value: 48.9 }], hr: 0.68, ci: [0.57, 0.80], p: "<0.001", source: nejm("NEJMoa2119115") }],
     replication: "Consistent with PEACE-1 (abiraterone triplet) in de novo metastatic disease.",
   },
   "peace-1": {

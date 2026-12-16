@@ -477,7 +477,7 @@ export const reviewedAnalyses: ReviewedAnalysis[] = [
   { trial: "cemiplimab-kidney-transplant-cscc", pmid: "38252908", card: "Objective response",
     rows: ["csccm-ktr-orr"], cohort: "csccm-ktr", assessment: "response every 8 weeks",
     arms: { "Cemiplimab with mammalian target of rapamycin inhibitor and pulsed prednisone": "Cemiplimab with mTOR inhibitor and corticosteroids" },
-    jats: { region: "PMC10950183.1:p38", passage: "t5HU3j6bPaSYnYo6fordD8p0fxqcvJcaQ4TQoPr++F4=", rows: ["1jU6IXfz6mls5eReMpG8pxji8rpBmgdoQ7i98lusL94="] } },
+    jats: { region: "PMC10950183.1:p38", passage: "t5HU3j6bPaSYnYo6fordD8p0fxqcvJcaQ4TQoPr++F4=", rows: ["Za6rj8BO5Jz5ulJUjIJVjaWnZTnOD+YO4EgBPfJyAa0="] } },
   { trial: "cepheus", pmid: "39910273", card: "Progression-free survival at 54 months",
     rows: ["mm-cepheus-pfs-hr"], endpoint: "Progression-free survival", cohort: "mm-cepheus", analysisSet: "intention-to-treat",
     arms: { "Dara-VRd": "D-VRd then D-Rd", "VRd": "VRd then Rd" },

@@ -9,6 +9,12 @@ const parser = "jats-1";
 export const digestOf = (data: string | Buffer) => createHash("sha256").update(data).digest("hex");
 const clean = (e: Element | null) => squash(e?.textContent ?? "");
 const href = (e: Element) => e.getAttribute("xlink:href") ?? e.getAttribute("href");
+
+// JATS may have no whitespace between caption blocks. Keep inline markup intact.
+export function spaceFigureCaptions(article: Element) {
+  for (const block of article.querySelectorAll("fig > caption > p + p, fig > caption > title + p")) block.before(" ");
+}
+
 type Region = {
   id: string; kind: "section" | "row" | "figure" | "supplement"; path: string[]; text: string;
   assets?: string[]; table?: string; row?: number; header?: boolean; notes?: string[];
@@ -21,6 +27,7 @@ function extract(xml: string) {
   if (!article) throw Error("Missing JATS article");
   // Match the grid and span verifier before reading cell, row or header text.
   for (const br of article.querySelectorAll("break")) br.replaceWith(" ");
+  spaceFigureCaptions(article);
   const regions: Region[] = [];
   const pathOf = (element: Element) => {
     const path: string[] = [];
@@ -75,7 +82,7 @@ function extract(xml: string) {
 // Only cache parsed candidates. No review status or new evidence crosses document versions.
 export function inventory(xml: string, cache?: string, region?: string) {
   // Invalidate flattened quotes without changing the pinned region coordinates.
-  const file = cache && join(cache, parser + "-spacing3-" + digestOf(xml) + ".json");
+  const file = cache && join(cache, parser + "-spacing4-" + digestOf(xml) + ".json");
   let out: ReturnType<typeof extract>;
   if (file && existsSync(file)) out = JSON.parse(readFileSync(file, "utf8"));
   else {

@@ -1557,17 +1557,24 @@ function resultConflicts(result: PaperResult | PaperResultInput): string[] {
   return conflicts;
 }
 
+// "No treatment-related grade 3 adverse events occurred in more than 5%" is a threshold, not zero.
+const excludeThreshold = /(?![^.;|]*\bin\s+(?:more than|over|at least|[>≥])\s*\d)/;
 // Require a named event immediately after "no" and its safety qualifiers.
 // Stop at the event or a reporting phrase, excluding e.g. "no toxicity data".
 const noSafetyEvent = new RegExp([
   /\bno\s+/,
-  // "No treatment-related grade 3 adverse events occurred in more than 5%" is a threshold, not zero.
-  /(?![^.;|]*\bin\s+(?:more than|over|at least|[>≥])\s*\d)/,
+  excludeThreshold,
   /(?:(?:serious|severe|(?:treatment|drug)[- ]related|dose[- ]limiting|grade\s+(?:≥\s*)?[1-5](?:\s+or\s+(?:higher|[1-5]))?)\s+){0,2}/,
   /(?:(?:adverse\s+)?events?|AEs?|infusion(?:[-\s]?site)?\s+reactions?|toxicit(?:y|ies)|deaths?|(?:(?:post[- ]procedure\s+)?infectious\s+)?complications?|major\s+bleeding)\b/,
   /(?=\s*(?:$|[.,;:)|]|(?:(?:were|was)\s+)?(?:occurred|reported|observed|seen|recorded|noted|related|higher|in|among|during|due|attributed|attributable|considered|or|and)\b))/,
 ].map(part => part.source).join(""), "i");
 const noCount = /\bno\s+(?:(?:cases|patient)\b(?![-\s]reported\b|\s+data\b)|grade\s+[1-5](?:\s+or\s+[1-5])?\b(?=\s*(?:$|[.;|])))/i;
+// A null comparison ("did not observe any interaction") does not establish an event count.
+const noneObserved = new RegExp([
+  /\bdid\s+not\s+(?:observe|detect)\s+any\b/,
+  /(?!\s+(?:(?:statistically\s+)?significant\s+)?(?:interactions?|differences?|associations?|changes?|effects?|evidence|data)\b)/,
+  excludeThreshold,
+].map(part => part.source).join(""), "i");
 
 // Plain spaces can separate columns or counts ("19 346 of 600,000"). Require a feature
 // field or a stated unit and never join across excerpts, decimal bounds or longer lists.
@@ -1627,7 +1634,7 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
     if (key === "pValue" && row.relation === "less-than" &&
       [...text.matchAll(/\|\s*<\s*(0\.\d{4})\s*\|/g)].some(m => Number(Number(m[1]).toFixed(3)) === n)) return;
     if (n === 0 && (key === "events" || key === "numerator" || key === "n") &&
-      (noSafetyEvent.test(result.source.text) || noCount.test(result.source.text))) return;
+      (noSafetyEvent.test(result.source.text) || noCount.test(result.source.text) || noneObserved.test(result.source.text))) return;
     if (n === 0 && ["n", "nWithDlt", "events", "numerator", "percent"].includes(key) &&
       /\b(?:no (?:patients|DLT|objective response|(?:unexpected or )?(?:cardiac|treatment-related) deaths|drug-related side effects)|absent in all)\b/i.test(text)) return;
     if (key === "nWithDlt" && n === 0 && typeof row.level === "string") {

@@ -15,6 +15,11 @@ import gynBody from "@/data/paper-results-fulltext-breast-gynae-2026-12.json";
 import deaths from "@/data/paper-results-fulltext-pool109-floor-2026-12.json";
 import { radiationTrials } from "@/data/radiation-wave2";
 import { breastTrialsAxilla } from "@/data/spikes/breast-treatment-trials-surgery";
+import surgery from "@/data/paper-results-breast-surgery-2026-12.json";
+import surgeryBody from "@/data/paper-results-fulltext-pool193-breast-2026-12.json";
+import prostate from "@/data/paper-results-metastatic-prostate-2026-12.json";
+import prostateBody from "@/data/paper-results-fulltext-pool143-floor-2026-12.json";
+import { TRIAL_OUTCOMES } from "@/data/trial-outcomes";
 import z1071 from "@/data/paper-results-fulltext-pool98-floor-2026-12.json";
 import n0574 from "@/data/paper-results-fulltext-pool159-pre2018-rcts-2026-12.json";
 import curb from "@/data/paper-results-fulltext-pool100-unread-2026-12.json";
@@ -498,13 +503,31 @@ describe("body-reviewed comparisons", () => {
     expect(run([...body, abstract]).counts.fields).toBe(0);
   });
 
+  it("rejects the former Z0011 and ARASENS survival denominators", () => {
+    const z = breastTrialsAxilla.find(t => t.id === "acosog-z0011")!;
+    expect(z.outcomes!.map(o => o.arms.map(a => a.n))).toEqual([[436, 420], [436, 420]]);
+    const os = structuredClone(z.outcomes![0]);
+    const zRun = () => check(z.id, "28898379", os, [...surgery["28898379"], ...surgeryBody["28898379"]]);
+    expect(zRun().counts).toMatchObject({ compared: 1, differences: 0 });
+    [os.arms[0].n, os.arms[1].n] = [446, 445];
+    expect(zRun().newDifferences).toMatchObject([{ field: "n", verified: 436 }, { field: "n", verified: 420 }]);
+    expect(zRun().belowFloor).toContain("New trial differences");
+
+    const arasens = structuredClone(TRIAL_OUTCOMES.arasens.outcomes![0]);
+    const aRun = () => check("arasens", "35179323", arasens, [...prostate["35179323"], ...prostateBody["35179323"]]);
+    expect(aRun().counts).toMatchObject({ compared: 1, differences: 0 });
+    arasens.arms[1].n = 655;
+    expect(aRun().newDifferences).toMatchObject([{ field: "n", verified: 654 }]);
+    expect(aRun().belowFloor).toContain("New trial differences");
+  });
+
   it.each(["anaemia", "thrombocytopenia"])("uses the treated population for MANIFEST-2 grade 3 or higher %s", event => {
     const id = "manifest-2", pmid = "40065169";
     const o = structuredClone(trialsSubtypesWave.find(t => t.id === id)!.outcomes!.find(o => o.endpoint.endsWith(event))!);
     const run = () => check(id, pmid, o, [...manifest[pmid], ...myeloid[pmid]]);
-    expect(run().counts).toMatchObject({ fields: 4, newDifferences: 0 });
+    expect(run().counts).toMatchObject({ fields: 4, differences: 0 });
     [o.arms[0].n, o.arms[1].n] = [214, 216];
-    expect(run().differences).toMatchObject([{ field: "n", verified: 212 }, { field: "n", verified: 214 }]);
+    expect(run().newDifferences).toMatchObject([{ field: "n", verified: 212 }, { field: "n", verified: 214 }]);
     [o.arms[0].n, o.arms[1].n] = [212, 214];
     o.arms.reverse();
     expect(run().differences).toEqual([]);
@@ -518,9 +541,9 @@ describe("body-reviewed comparisons", () => {
     if (trial.kind !== "trial") throw new Error(trial.id);
     const o = structuredClone(trial.outcomes![0]);
     const run = () => check(id, pmid, o, [...bone[pmid], ...myeloid[pmid]]);
-    expect(run().counts).toMatchObject({ fields: 3, newDifferences: 0 });
+    expect(run().counts).toMatchObject({ fields: 3, differences: 0 });
     [o.arms[0].n, o.arms[1].n] = [310, 308];
-    expect(run().differences).toMatchObject([{ arm: "MAPIE", verified: 308 }, { arm: "MAP", verified: 310 }]);
+    expect(run().newDifferences).toMatchObject([{ arm: "MAPIE", verified: 308 }, { arm: "MAP", verified: 310 }]);
     [o.arms[0].n, o.arms[1].n] = [308, 310];
     expect(run().differences).toEqual([]);
     o.arms.reverse();
@@ -531,10 +554,10 @@ describe("body-reviewed comparisons", () => {
     const o = structuredClone(radiationTrials.find(t => t.id === "import-low")!.outcomes![0]);
     const row = importLow["28779963"][0];
     const run = (raw: unknown = row) => check("import-low", "28779963", o, [raw]);
-    expect(run().counts).toMatchObject({ fields: 4, newDifferences: 0 });
+    expect(run().counts).toMatchObject({ fields: 4, differences: 0 });
     expect(run({ ...row, groups: row.groups!.map(g => g.group.startsWith("Reduced") ? { ...g, group: "Another dose" } : g) }).counts.fields).toBe(0);
-    o.arms[0].n = 673;
-    expect(run().newDifferences).toMatchObject([{ field: "n", card: 673, verified: 669 }]);
+    o.arms[0].n = 674;
+    expect(run().newDifferences).toMatchObject([{ field: "n", card: 674, verified: 669 }]);
     o.arms[0].n = 669;
     expect(run().differences).toEqual([]);
   });
@@ -542,10 +565,10 @@ describe("body-reviewed comparisons", () => {
   it("checks the two evaluable denominators in NETTER-1 Table 2 independently", () => {
     const o = structuredClone(trials.find(t => t.id === "netter-1")!.outcomes!.find(o => o.endpoint === "Objective response rate")!);
     const run = () => check("netter-1", "28076709", o, netter["28076709"]);
-    expect(run().counts).toMatchObject({ fields: 4, newDifferences: 0 });
-    [o.arms[0].n, o.arms[1].n] = [101, 100];
-    expect(run().differences).toEqual([]);
-    o.arms[1].n = 116;
+    expect(run().counts).toMatchObject({ fields: 4, differences: 0 });
+    [o.arms[0].n, o.arms[1].n] = [116, 113];
+    expect(run().newDifferences).toMatchObject([{ field: "n", verified: 101 }, { field: "n", verified: 100 }]);
+    o.arms[0].n = 101;
     expect(run().newDifferences).toMatchObject([{ arm: "High-dose octreotide LAR", field: "n", verified: 100 }]);
   });
 
@@ -553,9 +576,13 @@ describe("body-reviewed comparisons", () => {
     const id = "cemiplimab-kidney-transplant-cscc";
     const o = structuredClone(skinTrialsAdvanced.find(t => t.id === id)!.outcomes!.find(o => o.endpoint === "Objective response")!);
     const run = () => check(id, "38252908", o, [...skin["38252908"], ...skinBody["38252908"]]);
-    expect(run().counts).toMatchObject({ fields: 5, newDifferences: 0 });
+    expect(run().counts).toMatchObject({ fields: 5, differences: 0, conflictRows: 1, unreferenced: 0 });
+    expect(o.arms[0].note).toContain("22 to 73% in the abstract");
+    const row = skin["38252908"].find(r => r.id === "csccm-ktr-orr")!;
+    expect(row.source.text).toContain("90% CI, 22 to 73");
+    expect(row).toMatchObject({ sourceConflict: { text: expect.stringContaining("90% CI, 20 to 73") } });
     o.arms[0].note = "5 of 11 evaluable patients; 90 per cent confidence interval 22 to 73";
-    expect(run().differences).toMatchObject([{ field: "ciLower", card: 22, verified: 20 }]);
+    expect(run().newDifferences).toMatchObject([{ field: "ciLower", card: 22, verified: 20 }]);
     o.arms[0].note = "5 of 11 evaluable patients; 90 per cent confidence interval 20 to 73";
     expect(run().differences).toEqual([]);
     o.arms[0].note = "5 of 11 evaluable patients; 95 per cent confidence interval 22 to 73";

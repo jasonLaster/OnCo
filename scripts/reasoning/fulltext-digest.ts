@@ -6,7 +6,7 @@ import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 import { selectTable, squash } from "./jats-text";
 import { resultQuotes } from "./result-locator";
-import { inventory, digestOf } from "./region-inventory";
+import { inventory, digestOf, spaceFigureCaptions } from "./region-inventory";
 import { JSDOM } from "jsdom";
 import { checkedArticle, classify, type Span, fetchArticle, findInSupplement, matchesFullTextSpan, normalize } from "./verify-fulltext-spans";
 import { headings, IMAGE_ONLY_CHARS, pdftotext, MissingToolError, OCR_HEADER, ocrPages, pagesOf, POPPLER, requireTool, squeeze,
@@ -176,6 +176,7 @@ function digest(xml: string, tables: ReturnType<typeof checkedArticle>["article"
   }
   const abstract = primary?.textContent?.split("\n").map(line => line.trim()).filter(Boolean).join("\n");
 
+  spaceFigureCaptions(article);
   const figures = [...article.querySelectorAll("fig")].map(f =>
     clip(squash(`${f.querySelector("label")?.textContent ?? ""} ${f.querySelector("caption")?.textContent ?? ""}`), 140));
   const supplements = [...article.querySelectorAll("supplementary-material")].map(s =>

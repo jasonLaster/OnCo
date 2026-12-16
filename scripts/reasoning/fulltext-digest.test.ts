@@ -140,6 +140,20 @@ it("distinguishes verifiable captions from plot-only leads without changing inve
   expect(digest("--check", "Histogram of counts.")).toContain("match\tHistogram of counts.");
 });
 
+it("keeps adjacent caption paragraphs copyable from inventory into both span checks", async () => {
+  const source = xml.replace("<p>Distribution by age.</p>",
+    "<title>Age.</title><p>Patients aged <italic>18</italic>+.</p><p>Counts by group.</p>  <p>All sites.</p>");
+  const { root, stdout } = cachedRun(source, "--inventory");
+  const figure = JSON.parse(stdout).regions.find((r: { id: string }) => r.id === "f1");
+  const text = figure.text.slice("Fig. 1".length);
+  expect(text).toBe("Age. Patients aged 18+. Counts by group. All sites.");
+  expect(cachedRun(source).stdout).toContain("Fig. 1 " + text);
+  const rows = [{ id: "caption", source: { section: "full-text", location: "Figure 1", text,
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC456/" } }];
+  expect(checkBatch({ "123": rows }, root)).toEqual({ matched: 1, appendices: 0, problems: [] });
+  expect(await verifyPaper("123", rows, async () => new Response(source))).toMatchObject([{ status: "matched-figure-caption" }]);
+});
+
 it("prints the same dashes as the inventory and verifies verbatim and ASCII table quotes", async () => {
   const row = digest("--table", "3").split("\n")[1];
   const expected = "Pre‑treatment | 1.03 (1.01–1.06) | −0.5 | —";

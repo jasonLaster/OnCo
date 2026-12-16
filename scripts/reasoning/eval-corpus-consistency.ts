@@ -685,45 +685,6 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
   return checked || (estimates.length > 1 || effects.length > 1 ? "ambiguous" : "noComparableField");
 }
 
-// Exact, single-use findings. Remove each entry when its card is corrected.
-// The budget for any other difference stays zero.
-const knownDifferences: Difference[] = [
-  // PMC5672806.1, Methods (intent-to-treat sample).
-  { trial: "acosog-z0011", pmid: "28898379", endpoint: "Overall survival at 10 years", row: "bsurg-z0011-os",
-    arm: "Sentinel node dissection alone", field: "n", card: 446, verified: 436 },
-  { trial: "acosog-z0011", pmid: "28898379", endpoint: "Overall survival at 10 years", row: "bsurg-z0011-os",
-    arm: "Axillary lymph node dissection", field: "n", card: 445, verified: 420 },
-  // PMC9844551.1, Results (full analysis set).
-  { trial: "arasens", pmid: "35179323", endpoint: "Overall survival", row: "arasens-os",
-    arm: "Placebo + ADT + docetaxel", field: "n", card: 655, verified: 654 },
-  // PMC5052459.1, Results and Table 1 (poor responders).
-  { trial: "euramos-1", pmid: "27569442", endpoint: "Event-free survival, poor responders (MAPIE vs MAP)", row: "bone-sarcoma-mapie-efs",
-    arm: "MAPIE", field: "n", card: 310, verified: 308 },
-  { trial: "euramos-1", pmid: "27569442", endpoint: "Event-free survival, poor responders (MAPIE vs MAP)", row: "bone-sarcoma-mapie-efs",
-    arm: "MAP", field: "n", card: 308, verified: 310 },
-  // PMC12092244.1, Safety and Table 2 (treated population).
-  { trial: "manifest-2", pmid: "40065169", endpoint: "Grade 3 or higher anaemia", row: "mpn-manifest2-anaemia-grade3",
-    arm: "Pelabresib + ruxolitinib", field: "n", card: 214, verified: 212 },
-  { trial: "manifest-2", pmid: "40065169", endpoint: "Grade 3 or higher anaemia", row: "mpn-manifest2-anaemia-grade3",
-    arm: "Placebo + ruxolitinib", field: "n", card: 216, verified: 214 },
-  { trial: "manifest-2", pmid: "40065169", endpoint: "Grade 3 or higher thrombocytopenia", row: "mpn-manifest2-thrombocytopenia-grade3",
-    arm: "Pelabresib + ruxolitinib", field: "n", card: 214, verified: 212 },
-  { trial: "manifest-2", pmid: "40065169", endpoint: "Grade 3 or higher thrombocytopenia", row: "mpn-manifest2-thrombocytopenia-grade3",
-    arm: "Placebo + ruxolitinib", field: "n", card: 216, verified: 214 },
-  // PMC10950183.1, Results, response in five of eleven patients. The abstract
-  // prints 22 rather than 20 as the lower bound of the 90% interval.
-  { trial: "cemiplimab-kidney-transplant-cscc", pmid: "38252908", endpoint: "Objective response", row: "csccm-ktr-orr",
-    arm: "Cemiplimab with mammalian target of rapamycin inhibitor and pulsed prednisone", field: "ciLower", card: 22, verified: 20 },
-  // PMC5594247.1, Table 1 and Results, local relapse.
-  { trial: "import-low", pmid: "28779963", endpoint: "Local relapse at 5 years", row: "b26-il-local-relapse-5y",
-    arm: "Partial-breast radiotherapy", field: "n", card: 674, verified: 669 },
-  // PMC5895095.1, Table 2 excludes patients without response data.
-  { trial: "netter-1", pmid: "28076709", endpoint: "Objective response rate", row: "net-netter1-response",
-    arm: "177Lu-Dotatate + octreotide", field: "n", card: 116, verified: 101 },
-  { trial: "netter-1", pmid: "28076709", endpoint: "Objective response rate", row: "net-netter1-response",
-    arm: "High-dose octreotide LAR", field: "n", card: 113, verified: 100 },
-];
-
 const floors = {
   linkedTrials: 597, outcomes: 1321, withFullText: 565, compared: 425, fields: 1413,
   fullTextPapers: 1500, conflictPmids: 507, conflictRows: 2217, paperPmids: 507, askPmids: 260,
@@ -808,19 +769,12 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
     }
     if (attached === conflicts.length) paperPmids++;
   }
-  const remaining = [...knownDifferences];
-  const newDifferences = differences.filter(item => {
-    const index = remaining.findIndex(known => known.trial === item.trial && known.pmid === item.pmid
-      && known.endpoint === item.endpoint && known.row === item.row && known.arm === item.arm
-      && known.field === item.field && known.card === item.card && known.verified === item.verified);
-    if (index < 0) return true;
-    remaining.splice(index, 1);
-    return false;
-  });
+  // Keep the report keys for existing consumers. Every difference now fails the check.
+  const newDifferences = differences;
   const counts = { linkedTrials, outcomes, withFullText, compared, fields, jatsCorroborated, fullTextPapers, conflictPmids, conflictRows, paperPmids, askPmids,
     differences: differences.length, newDifferences: newDifferences.length, stale: stalePapers.length, unreferenced: unreferenced.length };
   const belowFloor = Object.entries(floors).filter(([k, n]) => counts[k as keyof typeof floors] < n).map(([k, n]) => k + " below " + n);
-  if (counts.newDifferences > limits.differences) belowFloor.push("New trial differences");
+  if (counts.differences > limits.differences) belowFloor.push("New trial differences");
   if (counts.stale > limits.stale) belowFloor.push("New stale caveats");
   if (counts.unreferenced > limits.unreferenced) belowFloor.push("Unreferenced conflicts");
   return { counts, skipped, floors: { ...floors, ...limits }, differences, newDifferences, stalePapers, unreferenced, withoutAsk, belowFloor };

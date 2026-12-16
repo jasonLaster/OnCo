@@ -1,5 +1,5 @@
-import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, expect, it } from "vitest";
@@ -31,6 +31,54 @@ function digest(...args: string[]) {
   return execFileSync(process.execPath, ["--import", "tsx", "scripts/reasoning/fulltext-digest.ts",
     "--pmid", "123", "--pmcid", "PMC456", ...args], { env: { ...process.env, HOME: home }, encoding: "utf8" });
 }
+
+// Keep the CLI offline and make even a swallowed request visible on stderr.
+function cachedRun(source: string, ...args: string[]) {
+  const dir = mkdtempSync(join(home, "fixture-"));
+  const root = join(dir, ".cache", "onco-jats");
+  mkdirSync(root, { recursive: true });
+  writeFileSync(join(root, "PMC456.xml"), source);
+  const stub = `globalThis.fetch = async url => { console.error("fetch", url); return new Response("x".repeat(201)); };`;
+  const result = spawnSync(process.execPath, ["--import", "data:text/javascript," + encodeURIComponent(stub),
+    "--import", "tsx", "scripts/reasoning/fulltext-digest.ts", "--pmid", "123", "--pmcid", "PMC456", ...args],
+    { env: { ...process.env, HOME: dir }, encoding: "utf8" });
+  return { ...result, root };
+}
+
+it("prints only the main JATS abstract with headings, inline text and paragraph boundaries intact", () => {
+  const source = xml.replace("</article-meta>", `<abstract abstract-type="teaser"><p>Teaser</p></abstract>
+    <abstract><sec><title>Results</title><p>Of 19&#x2009;346, <italic>n</italic> = 10 (2–3%).</p><p>A &amp; B.</p></sec>
+    <sec><title>Conclusion</title><p>Uncertain.</p></sec></abstract></article-meta>`);
+  const { status, stdout, stderr } = cachedRun(source, "--abstract");
+  expect(status).toBe(0);
+  expect(stderr).toBe("");
+  expect(stdout).toBe("Results\nOf 19\u2009346, n = 10 (2–3%).\nA & B.\nConclusion\nUncertain.\n");
+  expect(cachedRun(source, "--abstract", "--section", "Methods").stdout)
+    .toBe(stdout + "\n---\n\n## Methods\nAge 15 years.\n\n");
+});
+
+it("reports a missing abstract without substituting teaser or body text", () => {
+  const teaser = xml.replace("</article-meta>", '<abstract abstract-type="teaser"><p>Teaser</p></abstract></article-meta>');
+  expect(cachedRun(teaser, "--abstract")).toMatchObject({ status: 1, stdout: "", stderr: "PMC456: no abstract in JATS XML\n" });
+});
+
+it("skips supplement requests when JATS lists none and keeps inventory output valid JSON", () => {
+  const message = "no supplements listed in JATS XML\n";
+  const plain = cachedRun(xml, "--supplement");
+  expect(plain).toMatchObject({ status: 0, stdout: message, stderr: "" });
+  expect(existsSync(join(plain.root, "supp"))).toBe(false);
+  expect(cachedRun(xml, "--supplement", "--inventory")).toMatchObject({ status: 0, stdout: "[]\n", stderr: message });
+});
+
+it("rejects non-ZIP HTTP 200 responses without caching them for listed or forced downloads", () => {
+  const listed = xml.replace("</body>", "<supplementary-material><label>Appendix</label></supplementary-material></body>");
+  for (const result of [cachedRun(listed, "--supplement"), cachedRun(xml, "--supplement", "--force-supplement")]) {
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("/PMC456/supplementaryFiles");
+    expect(result.stderr).toContain("HTTP 200 with 201 bytes that are not a ZIP");
+    expect(existsSync(join(result.root, "supp"))).toBe(false);
+  }
+});
 
 it("keeps thousands in copied prose and cells through the result checker and independent span verification", async () => {
   const prose = digest("--section", "Counts").split("\n")[1];
@@ -104,6 +152,6 @@ it("shows both help forms without a PMID or cache", () => {
     ["--import", "tsx", "scripts/reasoning/fulltext-digest.ts", flag], { encoding: "utf8" });
   const usage = help("--help");
   expect(help("-h")).toBe(usage);
-  for (const option of ["Usage:", "--pmid", "--pmcid", "--grid", "--json", "--check-batch", "--supplement"])
+  for (const option of ["Usage:", "--pmid", "--pmcid", "--abstract", "--grid", "--json", "--check-batch", "--supplement", "--force-supplement"])
     expect(usage).toContain(option);
 });

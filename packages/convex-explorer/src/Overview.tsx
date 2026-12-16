@@ -133,7 +133,7 @@ export function Overview({
         >
           <span className="meta">{count(s.fullTextPapers)} full-text papers</span>
         </Metric>
-        <Metric title="Claims" icon={Quote} value={s.totalClaims} href="#/conflicts?all=1&kind=claim" />
+        <Metric title="Claims" icon={Quote} value={s.totalClaims} href="#/claims" />
         <Metric
           title="Defeaters"
           icon={ShieldQuestion}

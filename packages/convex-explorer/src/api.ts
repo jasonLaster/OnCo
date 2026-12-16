@@ -15,6 +15,49 @@ export type Slice = {
   consumers: number;
 };
 type Counts = { kind: string; count: number }[];
+export type FacetOption = { value: string; label: string; count: number };
+export type ClaimFacets = {
+  cancers: FacetOption[];
+  subtypes: FacetOption[];
+  settings: FacetOption[];
+  stages: FacetOption[];
+  rcb: FacetOption[];
+  drugs: FacetOption[];
+  targets: FacetOption[];
+  payloads: FacetOption[];
+  endpoints: FacetOption[];
+  claimKinds: FacetOption[];
+};
+export type ClaimRow = Row & {
+  sliceId: string;
+  claimId: string;
+  statement: string;
+  claimKind: string;
+  cancer: string;
+  subtypes: string[];
+  settings: string[];
+  stages: string[];
+  rcb: string[];
+  drugs: string[];
+  targets: string[];
+  payloads: string[];
+  endpoint: string | null;
+};
+export type ClaimSearchArgs = {
+  q?: string;
+  cancer?: string;
+  subtype?: string;
+  setting?: string;
+  stage?: string;
+  rcb?: string;
+  drug?: string;
+  target?: string;
+  payload?: string;
+  endpoint?: string;
+  claimKind?: string;
+  sliceId?: string;
+  limit?: number;
+};
 export type Stats = {
   commit: string;
   syncedAt: string;
@@ -38,6 +81,7 @@ export type Stats = {
   entityCounts: Counts;
   evidenceCounts: Counts;
   slices: Slice[];
+  claimFacets?: ClaimFacets | null;
 };
 export type Edition = {
   seq: number;
@@ -139,6 +183,11 @@ export const api = {
     SearchArgs & { group?: string; hasConflict?: boolean },
     { items: Evidence[] }
   >("explorer:searchEvidence"),
+  searchClaims: makeFunctionReference<
+    "query",
+    ClaimSearchArgs,
+    { items: ClaimRow[]; hasMore: boolean }
+  >("explorer:searchClaims"),
   getSlice: makeFunctionReference<
     "query",
     { sliceId: string; kind?: string; limit?: number },

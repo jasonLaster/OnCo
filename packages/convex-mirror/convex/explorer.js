@@ -52,6 +52,30 @@ const evidenceIndexFields = {
   entityId: v.optional(v.string()),
 };
 
+const claimFields = {
+  claimKey: v.string(),
+  sliceId: v.string(),
+  claimId: v.string(),
+  rev: v.string(),
+  sha256: v.string(),
+  statement: v.string(),
+  claimKind: v.string(),
+  cancer: v.string(),
+  subtypes: v.array(v.string()),
+  settings: v.array(v.string()),
+  stages: v.array(v.string()),
+  rcb: v.array(v.string()),
+  drugs: v.array(v.string()),
+  targets: v.array(v.string()),
+  payloads: v.array(v.string()),
+  endpoint: v.optional(v.string()),
+  searchText: v.string(),
+};
+
+function facetToken(dim, value) {
+  return "fx" + dim + String(value).toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
 function summaryOf(doc) {
   return {
     entityId: doc.entityId,
@@ -133,6 +157,7 @@ export const overview = query({
             entityCounts: JSON.parse(stats.entityCountsJson),
             evidenceCounts: JSON.parse(stats.evidenceCountsJson),
             slices: JSON.parse(stats.slicesJson),
+            claimFacets: stats.claimFacetsJson ? JSON.parse(stats.claimFacetsJson) : null,
           }
         : null,
       tip: {
@@ -386,6 +411,127 @@ export const searchEvidence = query({
   },
 });
 
+export const searchClaims = query({
+  args: {
+    q: v.optional(v.string()),
+    cancer: v.optional(v.string()),
+    subtype: v.optional(v.string()),
+    setting: v.optional(v.string()),
+    stage: v.optional(v.string()),
+    rcb: v.optional(v.string()),
+    drug: v.optional(v.string()),
+    target: v.optional(v.string()),
+    payload: v.optional(v.string()),
+    endpoint: v.optional(v.string()),
+    claimKind: v.optional(v.string()),
+    sliceId: v.optional(v.string()),
+    limit: v.optional(v.number()),
+  },
+  handler: async (
+    ctx,
+    { q, cancer, subtype, setting, stage, rcb, drug, target, payload, endpoint, claimKind, sliceId, limit },
+  ) => {
+    const take = Math.min(Math.max(limit ?? 50, 1), 80);
+    const text = (q ?? "").trim();
+    const tokens = [];
+    if (subtype) tokens.push(facetToken("subtype", subtype));
+    if (setting) tokens.push(facetToken("setting", setting));
+    if (stage) tokens.push(facetToken("stage", stage));
+    if (rcb) tokens.push(facetToken("rcb", rcb));
+    if (drug) tokens.push(facetToken("drug", drug));
+    if (target) tokens.push(facetToken("target", target));
+    if (payload) tokens.push(facetToken("payload", payload));
+
+    const searchQuery = [text, ...tokens].filter(Boolean).join(" ");
+    let docs;
+    if (searchQuery) {
+      docs = await ctx.db
+        .query("explorerClaims")
+        .withSearchIndex("search_claims", sq => {
+          let builder = sq.search("searchText", searchQuery);
+          if (cancer) builder = builder.eq("cancer", cancer);
+          if (claimKind) builder = builder.eq("claimKind", claimKind);
+          if (endpoint) builder = builder.eq("endpoint", endpoint);
+          if (sliceId) builder = builder.eq("sliceId", sliceId);
+          return builder;
+        })
+        .take(Math.min(take * 3, 240));
+    } else if (sliceId) {
+      docs = await ctx.db
+        .query("explorerClaims")
+        .withIndex("by_slice_kind", idx =>
+          claimKind ? idx.eq("sliceId", sliceId).eq("claimKind", claimKind) : idx.eq("sliceId", sliceId),
+        )
+        .take(Math.min(take * 3, 240));
+    } else if (cancer) {
+      docs = await ctx.db
+        .query("explorerClaims")
+        .withIndex("by_cancer_kind", idx =>
+          claimKind ? idx.eq("cancer", cancer).eq("claimKind", claimKind) : idx.eq("cancer", cancer),
+        )
+        .take(Math.min(take * 3, 240));
+    } else if (endpoint) {
+      docs = await ctx.db
+        .query("explorerClaims")
+        .withIndex("by_endpoint", idx => idx.eq("endpoint", endpoint))
+        .take(Math.min(take * 3, 240));
+    } else if (claimKind) {
+      docs = await ctx.db
+        .query("explorerClaims")
+        .withIndex("by_kind", idx => idx.eq("claimKind", claimKind))
+        .take(Math.min(take * 3, 240));
+    } else {
+      docs = await ctx.db.query("explorerClaims").withIndex("by_cancer_kind").take(take + 1);
+    }
+
+    const filtered = docs.filter(d => {
+      if (cancer && d.cancer !== cancer) return false;
+      if (claimKind && d.claimKind !== claimKind) return false;
+      if (endpoint && d.endpoint !== endpoint) return false;
+      if (sliceId && d.sliceId !== sliceId) return false;
+      if (subtype && !d.subtypes.includes(subtype)) return false;
+      if (setting && !d.settings.includes(setting)) return false;
+      if (stage && !d.stages.includes(stage)) return false;
+      if (rcb && !d.rcb.includes(rcb)) return false;
+      if (drug && !d.drugs.includes(drug)) return false;
+      if (target && !d.targets.includes(target)) return false;
+      if (payload && !d.payloads.includes(payload)) return false;
+      return true;
+    });
+
+    const hasMore = filtered.length > take;
+    const page = filtered.slice(0, take);
+
+    const hydrated = await Promise.all(
+      page.map(async d => {
+        const body = await ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", d.rev)).unique();
+        return {
+          kind: "claim",
+          key: d.claimKey,
+          group: d.sliceId,
+          rev: d.rev,
+          sliceId: d.sliceId,
+          claimId: d.claimId,
+          statement: d.statement,
+          claimKind: d.claimKind,
+          cancer: d.cancer,
+          subtypes: d.subtypes,
+          settings: d.settings,
+          stages: d.stages,
+          rcb: d.rcb,
+          drugs: d.drugs,
+          targets: d.targets,
+          payloads: d.payloads,
+          endpoint: d.endpoint ?? null,
+          body: body ? JSON.parse(body.json) : null,
+        };
+      }),
+    );
+
+    return { items: hydrated, hasMore };
+  },
+});
+
 export const getSlice = query({
   args: {
     sliceId: v.string(),
@@ -586,6 +732,61 @@ export const pruneEvidenceIndex = internalMutation({
   },
 });
 
+export const claimHashes = internalQuery({
+  args: { cursor: v.optional(v.string()), numItems: v.optional(v.number()) },
+  handler: async (ctx, { cursor, numItems }) => {
+    const page = await ctx.db
+      .query("explorerClaims")
+      .paginate({ cursor: cursor ?? null, numItems: Math.min(numItems ?? 2000, 3000) });
+    return {
+      rows: page.page.map(d => ({ claimKey: d.claimKey, sha256: d.sha256 })),
+      isDone: page.isDone,
+      continueCursor: page.continueCursor,
+    };
+  },
+});
+
+export const upsertClaims = internalMutation({
+  args: { entries: v.array(v.object(claimFields)) },
+  handler: async (ctx, { entries }) => {
+    let inserted = 0, updated = 0, unchanged = 0;
+    for (const entry of entries) {
+      const existing = await ctx.db
+        .query("explorerClaims")
+        .withIndex("by_claim_key", q => q.eq("claimKey", entry.claimKey))
+        .unique();
+      if (!existing) {
+        await ctx.db.insert("explorerClaims", entry);
+        inserted++;
+      } else if (existing.sha256 !== entry.sha256) {
+        await ctx.db.patch(existing._id, entry);
+        updated++;
+      } else {
+        unchanged++;
+      }
+    }
+    return { inserted, updated, unchanged };
+  },
+});
+
+export const pruneClaims = internalMutation({
+  args: { claimKeys: v.array(v.string()) },
+  handler: async (ctx, { claimKeys }) => {
+    let deleted = 0;
+    for (const claimKey of claimKeys) {
+      const existing = await ctx.db
+        .query("explorerClaims")
+        .withIndex("by_claim_key", q => q.eq("claimKey", claimKey))
+        .unique();
+      if (existing) {
+        await ctx.db.delete(existing._id);
+        deleted++;
+      }
+    }
+    return { deleted };
+  },
+});
+
 export const setStats = internalMutation({
   args: {
     commit: v.string(),
@@ -610,6 +811,7 @@ export const setStats = internalMutation({
     entityCountsJson: v.string(),
     evidenceCountsJson: v.string(),
     slicesJson: v.string(),
+    claimFacetsJson: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const existing = await ctx.db.query("explorerStats").withIndex("by_key", q => q.eq("key", "latest")).unique();

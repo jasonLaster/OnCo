@@ -2,9 +2,27 @@ import { describe, expect, it } from "vitest";
 import { buildHash, parseHash, type Page } from "./router";
 
 describe("hash navigation", () => {
-  it.each(["", "catalog", "conflicts", "slices", "editions"] as Page[])("round-trips /%s", page => {
+  it.each(["", "catalog", "claims", "conflicts", "slices", "editions"] as Page[])("round-trips /%s", page => {
     const route = parseHash(buildHash(page));
     expect([route.page, route.id, route.params.size]).toEqual([page, "", 0]);
+  });
+  it("supports multi-facet claims filters", () => {
+    const hash = buildHash("claims", "", {
+      cancer: "breast-cancer",
+      subtype: "triple-negative",
+      setting: "post-neoadjuvant",
+      rcb: "rcb-ii",
+      payload: "dxd",
+    });
+    const route = parseHash(hash);
+    expect(route.page).toBe("claims");
+    expect(Object.fromEntries(route.params)).toEqual({
+      cancer: "breast-cancer",
+      subtype: "triple-negative",
+      setting: "post-neoadjuvant",
+      rcb: "rcb-ii",
+      payload: "dxd",
+    });
   });
   it.each(["entity", "slices"] as const)("preserves reserved characters in %s IDs", page => {
     const id = "Δ/1?# % +";

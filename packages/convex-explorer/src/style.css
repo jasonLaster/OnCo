@@ -790,7 +790,95 @@ dialog {
 dialog::backdrop {
   background: #00182566;
 }
+.claims-filters .presets {
+  margin-top: 12px;
+}
+.facet-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px 12px;
+  margin-top: 14px;
+}
+.facet-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.facet-field span {
+  font-size: 11px;
+  font-weight: 620;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.facet-field select {
+  width: 100%;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.active-chip {
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.active-chip span {
+  opacity: 0.78;
+}
+.facet-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+.facet-badge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+.facet-badge strong {
+  color: var(--muted);
+  font-weight: 600;
+}
+.facet-badge.drug,
+.facet-badge.target {
+  background: var(--tint);
+  border-color: transparent;
+}
+.facet-badge.payload {
+  background: var(--warning);
+  color: var(--amber);
+  border-color: var(--gold);
+}
+.facet-badge.payload strong {
+  color: var(--amber);
+}
+.facet-badge.endpoint {
+  background: var(--tint);
+  color: var(--blue);
+  border-color: transparent;
+}
 @media (max-width: 1120px) {
+  .facet-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .bar {
     gap: 20px;
   }
@@ -840,6 +928,9 @@ dialog::backdrop {
   }
   .cards {
     grid-template-columns: 1fr;
+  }
+  .facet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .inspector h2 {
     width: 100%;
@@ -935,6 +1026,9 @@ dialog::backdrop {
   }
   .inspector label {
     min-width: 0;
+  }
+  .facet-grid {
+    grid-template-columns: 1fr;
   }
   .setup {
     padding: 22px 14px;

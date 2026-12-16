@@ -71,6 +71,35 @@ export const explorerTables = {
       filterFields: ["kind", "group", "hasConflict"],
     }),
 
+  explorerClaims: defineTable({
+    claimKey: v.string(),
+    sliceId: v.string(),
+    claimId: v.string(),
+    rev: v.string(),
+    sha256: v.string(),
+    statement: v.string(),
+    claimKind: v.string(),
+    cancer: v.string(),
+    subtypes: v.array(v.string()),
+    settings: v.array(v.string()),
+    stages: v.array(v.string()),
+    rcb: v.array(v.string()),
+    drugs: v.array(v.string()),
+    targets: v.array(v.string()),
+    payloads: v.array(v.string()),
+    endpoint: v.optional(v.string()),
+    searchText: v.string(),
+  })
+    .index("by_claim_key", ["claimKey"])
+    .index("by_cancer_kind", ["cancer", "claimKind"])
+    .index("by_slice_kind", ["sliceId", "claimKind"])
+    .index("by_kind", ["claimKind"])
+    .index("by_endpoint", ["endpoint"])
+    .searchIndex("search_claims", {
+      searchField: "searchText",
+      filterFields: ["cancer", "claimKind", "endpoint", "sliceId"],
+    }),
+
   explorerStats: defineTable({
     key: v.string(),
     commit: v.string(),
@@ -95,5 +124,6 @@ export const explorerTables = {
     entityCountsJson: v.string(),
     evidenceCountsJson: v.string(),
     slicesJson: v.string(),
+    claimFacetsJson: v.optional(v.string()),
   }).index("by_key", ["key"]),
 };

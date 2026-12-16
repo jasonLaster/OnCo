@@ -9,6 +9,7 @@ import {
   LayoutGrid,
   Moon,
   Network,
+  Quote,
   Search,
   Sun,
   WifiOff,
@@ -21,6 +22,7 @@ import { Empty, Skeleton } from "./ui";
 import { Overview } from "./Overview";
 import { Catalog } from "./Catalog";
 import { EntityPage } from "./Entity";
+import { Claims } from "./Claims";
 import { Slices } from "./Slices";
 import { Conflicts } from "./Evidence";
 import { Editions, RevisionDrawer } from "./Editions";
@@ -29,6 +31,7 @@ const url = import.meta.env.VITE_CONVEX_URL || "http://127.0.0.1:3210";
 const tabs = [
   ["", "Overview", LayoutGrid],
   ["catalog", "Catalog", BookOpen],
+  ["claims", "Claims", Quote],
   ["slices", "Slices", GitFork],
   ["conflicts", "Conflicts", CircleAlert],
   ["editions", "Editions", Layers3],
@@ -133,6 +136,7 @@ function DataView({ route }: { route: Route }) {
                 {page === "" && <Overview stats={stats} data={data} connection={pill} />}
                 {page === "catalog" && <Catalog stats={stats} params={params} />}
                 {page === "entity" && <EntityPage key={id} id={id} />}
+                {page === "claims" && <Claims stats={stats} params={params} />}
                 {page === "slices" && <Slices stats={stats} id={id} params={params} />}
                 {page === "conflicts" && <Conflicts params={params} />}
               </>

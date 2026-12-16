@@ -31,6 +31,9 @@ router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, requ
   if (op === "explorerReplaceEdges") return Response.json(await ctx.runMutation(anyApi.explorer.replaceEntityEdges, args));
   if (op === "explorerUpsertEvidence") return Response.json(await ctx.runMutation(anyApi.explorer.upsertEvidenceIndex, args));
   if (op === "explorerPruneEvidence") return Response.json(await ctx.runMutation(anyApi.explorer.pruneEvidenceIndex, args));
+  if (op === "explorerClaimHashes") return Response.json(await ctx.runQuery(anyApi.explorer.claimHashes, args));
+  if (op === "explorerUpsertClaims") return Response.json(await ctx.runMutation(anyApi.explorer.upsertClaims, args));
+  if (op === "explorerPruneClaims") return Response.json(await ctx.runMutation(anyApi.explorer.pruneClaims, args));
   if (op === "explorerSetStats") return Response.json(await ctx.runMutation(anyApi.explorer.setStats, args));
   if (["missing","read","status"].includes(op)) return Response.json(await ctx.runQuery(anyApi.mirror[op], args));
   if (!["put","upload","attach","seal"].includes(op)) return new Response(null, {status:400});

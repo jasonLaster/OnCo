@@ -17,6 +17,7 @@ const expected = [
   "getEntity",
   "getPaperResults",
   "searchEvidence",
+  "searchClaims",
   "getSlice",
   "getRevisionHistory",
 ];

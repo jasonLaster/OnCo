@@ -25,7 +25,12 @@ function Workbench({ slice, requested }: { slice: Slice; requested: string | nul
       <div className="panel pad filters">
         <div className="spread">
           <code>{slice.id}</code>
-          <HistoryButton row={{ kind: "slice", key: slice.id }} />
+          <div className="line">
+            {slice.claims > 0 && (
+              <a href={buildHash("claims", "", { sliceId: slice.id })}>Filter claims →</a>
+            )}
+            <HistoryButton row={{ kind: "slice", key: slice.id }} />
+          </div>
         </div>
         <h2>{slice.title}</h2>
         <div className="pills">

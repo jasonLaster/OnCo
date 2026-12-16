@@ -97,6 +97,310 @@ export type EvidenceIndexDoc = {
   entityId?: string;
 };
 
+export type ExplorerClaimDoc = {
+  claimKey: string;
+  sliceId: string;
+  claimId: string;
+  rev: string;
+  sha256: string;
+  statement: string;
+  claimKind: string;
+  cancer: string;
+  subtypes: string[];
+  settings: string[];
+  stages: string[];
+  rcb: string[];
+  drugs: string[];
+  targets: string[];
+  payloads: string[];
+  endpoint?: string;
+  searchText: string;
+};
+
+export type FacetOption = { value: string; label: string; count: number };
+export type ClaimFacets = {
+  cancers: FacetOption[];
+  subtypes: FacetOption[];
+  settings: FacetOption[];
+  stages: FacetOption[];
+  rcb: FacetOption[];
+  drugs: FacetOption[];
+  targets: FacetOption[];
+  payloads: FacetOption[];
+  endpoints: FacetOption[];
+  claimKinds: FacetOption[];
+};
+
+export function facetToken(dim: string, value: string): string {
+  return "fx" + dim + value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+const PAYLOAD_FAMILIES: Array<[RegExp, string, string]> = [
+  [/\bDXd\b/i, "dxd", "DXd (TOP1 inhibitor)"],
+  [/\bSN-?38\b/i, "sn-38", "SN-38 (TOP1 inhibitor)"],
+  [/\bMMAE\b/i, "mmae", "MMAE (auristatin)"],
+  [/\bMMAF\b/i, "mmaf", "MMAF (auristatin)"],
+  [/\bDM1\b/i, "dm1", "DM1 (maytansinoid)"],
+  [/\bDM4\b/i, "dm4", "DM4 (maytansinoid)"],
+  [/\bCalicheamicin\b/i, "calicheamicin", "Calicheamicin"],
+  [/\bT030\b/i, "t030", "T030 (belotecan TOP1)"],
+  [/\bPBD\b|\bSG3199\b/i, "pbd-dimer", "PBD dimer"],
+  [/\bExatecan\b/i, "exatecan", "Exatecan"],
+  [/\bCamptothecin\b|\bTOP1\b/i, "top1-other", "Other TOP1 inhibitor"],
+];
+
+export function normalizePayloadFamily(rawPayload: string): { id: string; label: string } | null {
+  const s = rawPayload.trim();
+  if (!s) return null;
+  for (const [re, id, label] of PAYLOAD_FAMILIES) {
+    if (re.test(s)) return { id, label };
+  }
+  const head = s.split(/[ (,]/)[0]?.trim();
+  if (!head) return null;
+  const id = head.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return id ? { id, label: head } : null;
+}
+
+const SUBTYPE_LABELS: Record<string, string> = {
+  "triple-negative": "Triple-negative (TNBC)",
+  "hr-positive-her2-negative": "HR+ / HER2-",
+  "her2-positive": "HER2+",
+  "egfr-sensitizing": "EGFR sensitizing",
+  "egfr-exon20-insertion": "EGFR exon 20 insertion",
+  "kras-g12c": "KRAS G12C",
+  "alk-rearranged": "ALK rearranged",
+  "ret-rearranged": "RET rearranged",
+  "ros1-rearranged": "ROS1 rearranged",
+  "braf-v600e": "BRAF V600E",
+  "met-exon14-skipping": "MET exon 14 skipping",
+  "her2-mutant": "HER2 mutant",
+  "no-egfr-alk": "No EGFR / ALK",
+  "ras-wild-type": "RAS wild-type",
+  "ras-other-mutant": "RAS other mutant",
+  mcrpc: "mCRPC",
+  mhspc: "mHSPC",
+  nmcrpc: "nmCRPC",
+  squamous: "Squamous",
+  adenocarcinoma: "Adenocarcinoma",
+};
+
+const SETTING_LABELS: Record<string, string> = {
+  metastatic: "Metastatic (all)",
+  "metastatic-first-line": "Metastatic · First-line",
+  "metastatic-later-line": "Metastatic · Later-line",
+  "metastatic-maintenance": "Metastatic · Maintenance",
+  adjuvant: "Adjuvant (all)",
+  "adjuvant-after-primary-surgery": "Adjuvant (post-surgery)",
+  neoadjuvant: "Neoadjuvant",
+  "post-neoadjuvant": "Post-neoadjuvant",
+  "extended-adjuvant": "Extended adjuvant",
+  "locally-advanced": "Locally advanced",
+  resectable: "Resectable",
+  borderline: "Borderline resectable",
+  "first-line": "First-line",
+  "later-line": "Later-line",
+  maintenance: "Maintenance",
+  "relapsed-refractory": "Relapsed / refractory",
+  "newly-diagnosed": "Newly diagnosed",
+  "primary-prevention": "Primary prevention",
+};
+
+const RCB_LABELS: Record<string, string> = {
+  "rcb-any": "Any RCB / residual disease",
+  "rcb-i": "RCB-I",
+  "rcb-ii": "RCB-II",
+  "rcb-iii": "RCB-III",
+  "residual-class-not-stated": "Residual (class not stated)",
+  pcr: "pCR (pathologic complete response)",
+};
+
+const ENDPOINT_LABELS: Record<string, string> = {
+  "overall-survival": "Overall survival (OS)",
+  "progression-free-survival": "Progression-free survival (PFS)",
+  "objective-response": "Objective response (ORR)",
+  "adverse-event": "Adverse event / toxicity",
+  "event-free-survival": "Event-free survival (EFS)",
+  "disease-free-survival": "Disease-free survival (DFS)",
+  "invasive-disease-free-survival": "Invasive DFS (iDFS)",
+  "distant-disease-free-survival": "Distant DFS (DDFS)",
+  "recurrence-free-survival": "Recurrence-free survival (RFS)",
+  "pathologic-complete-response": "Pathologic complete response (pCR)",
+  "complete-response": "Complete response (CR)",
+  "ctdna-detection": "ctDNA detection",
+  "quality-of-life": "Quality of life",
+};
+
+function humanizeSlug(slug: string): string {
+  return slug
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+function asStrings(value: unknown): string[] {
+  if (typeof value === "string") return value.trim() && value !== "undefined" ? [value.trim()] : [];
+  if (Array.isArray(value)) {
+    return value
+      .filter((v): v is string => typeof v === "string" && Boolean(v.trim()) && v !== "undefined")
+      .map(v => v.trim());
+  }
+  return [];
+}
+
+/** Pure helper: extract all structured clinical & therapeutic facets from a claim record. */
+export function buildClaimFacetDoc(
+  sliceId: string,
+  claimId: string,
+  rev: string,
+  claim: Record<string, unknown>,
+  lookups: {
+    drugInfo: (id: string) => { name: string; targets: string[]; payload?: string } | undefined;
+    entityName: (id: string) => string | undefined;
+  },
+): ExplorerClaimDoc {
+  const sit = (claim.situation && typeof claim.situation === "object" ? claim.situation : {}) as Record<string, unknown>;
+  const cancer = typeof sit.cancer === "string" ? sit.cancer.trim() : "";
+  const statement = clip(String(claim.statement ?? claim.title ?? claimId), 500);
+  const claimKind = typeof claim.kind === "string" ? claim.kind : "other";
+  const outcome = (claim.outcome && typeof claim.outcome === "object" ? claim.outcome : {}) as Record<string, unknown>;
+  const endpoint = typeof outcome.endpoint === "string" && outcome.endpoint.trim() ? outcome.endpoint.trim() : undefined;
+
+  const subtypeSet = new Set<string>();
+  for (const field of [
+    "receptorStatus",
+    "driverAlteration",
+    "prostateDiseaseState",
+    "oesophagealHistology",
+    "allLineage",
+    "ovarianGrade",
+    "histology",
+    "molecularSubtype",
+    "biomarker",
+  ] as const) {
+    for (const v of asStrings(sit[field])) subtypeSet.add(v);
+  }
+  for (const v of asStrings(sit.rasStatus)) {
+    subtypeSet.add(v === "wild-type" ? "ras-wild-type" : v === "other-mutant" ? "ras-other-mutant" : v);
+  }
+
+  const settingSet = new Set<string>();
+  for (const ph of asStrings(sit.phase)) {
+    settingSet.add(ph);
+    if (ph === "metastatic-first-line") {
+      settingSet.add("metastatic");
+      settingSet.add("first-line");
+    } else if (ph === "metastatic-later-line") {
+      settingSet.add("metastatic");
+      settingSet.add("later-line");
+    } else if (ph === "metastatic-maintenance") {
+      settingSet.add("metastatic");
+      settingSet.add("maintenance");
+    } else if (ph === "adjuvant-after-primary-surgery" || ph === "extended-adjuvant" || ph === "post-neoadjuvant") {
+      settingSet.add("adjuvant");
+    }
+  }
+  for (const res of asStrings(sit.resectability)) settingSet.add(res);
+  for (const field of ["mclLine", "cllLine", "dlbclLine", "myelomaSetting", "allSetting", "amlSetting"] as const) {
+    for (const v of asStrings(sit[field])) settingSet.add(v);
+  }
+  if (subtypeSet.has("mcrpc") || subtypeSet.has("mhspc")) settingSet.add("metastatic");
+
+  const stageSet = new Set<string>();
+  for (const st of asStrings(sit.clinicalStage)) stageSet.add(st);
+
+  const rcbSet = new Set<string>();
+  for (const pr of asStrings(sit.pathologicResponse)) {
+    rcbSet.add(pr);
+    if (pr.startsWith("rcb-") || pr === "residual-class-not-stated") rcbSet.add("rcb-any");
+  }
+  if (endpoint === "pathologic-complete-response") rcbSet.add("pcr");
+
+  const drugSet = new Set<string>();
+  const targetSet = new Set<string>();
+  const payloadSet = new Set<string>();
+  const extraSearchTerms: string[] = [];
+
+  for (const id of [...asStrings(claim.intervention), ...asStrings(claim.comparator)]) {
+    drugSet.add(id);
+    const info = lookups.drugInfo(id);
+    if (info) {
+      extraSearchTerms.push(info.name);
+      for (const t of info.targets) {
+        targetSet.add(t);
+        const tName = lookups.entityName(t);
+        if (tName) extraSearchTerms.push(tName);
+      }
+      if (info.payload) {
+        const fam = normalizePayloadFamily(info.payload);
+        if (fam) {
+          payloadSet.add(fam.id);
+          extraSearchTerms.push(fam.label);
+        }
+      }
+    }
+  }
+
+  const subtypes = [...subtypeSet].sort();
+  const settings = [...settingSet].sort();
+  const stages = [...stageSet].sort();
+  const rcb = [...rcbSet].sort();
+  const drugs = [...drugSet].sort();
+  const targets = [...targetSet].sort();
+  const payloads = [...payloadSet].sort();
+
+  const facetTokens = [
+    ...subtypes.map(v => facetToken("subtype", v)),
+    ...settings.map(v => facetToken("setting", v)),
+    ...stages.map(v => facetToken("stage", v)),
+    ...rcb.map(v => facetToken("rcb", v)),
+    ...drugs.map(v => facetToken("drug", v)),
+    ...targets.map(v => facetToken("target", v)),
+    ...payloads.map(v => facetToken("payload", v)),
+  ];
+
+  // Put facet tokens FIRST so clipping never drops a structured filter token
+  const tokensPrefix = facetTokens.join(" ");
+  const freeText = cleanText(
+    [
+      statement,
+      sliceId,
+      claimId,
+      cancer,
+      lookups.entityName(cancer),
+      endpoint,
+      ...subtypes,
+      ...settings,
+      ...drugs,
+      ...targets,
+      ...payloads,
+      ...extraSearchTerms,
+    ],
+    1800,
+  );
+  const searchText = tokensPrefix ? `${tokensPrefix} ${freeText}` : freeText;
+
+  const base = {
+    claimKey: `${sliceId}/${claimId}`,
+    sliceId,
+    claimId,
+    rev,
+    statement,
+    claimKind,
+    cancer,
+    subtypes,
+    settings,
+    stages,
+    rcb,
+    drugs,
+    targets,
+    payloads,
+    ...(endpoint ? { endpoint } : {}),
+    searchText,
+  };
+  return { ...base, sha256: sha256Hex(canonical(base)) };
+}
+
 /** Pure helper: extract NCT identifier across Trial.nct / nctId / registryId fields. */
 export function extractNctId(raw: Record<string, unknown>): string | undefined {
   if (raw.kind !== "trial") return undefined;
@@ -385,6 +689,41 @@ async function buildCorpusInMemory() {
   }
 
   const sliceSummaries: Array<Record<string, unknown>> = [];
+  const claimDocs: ExplorerClaimDoc[] = [];
+
+  const drugLookupMap = new Map<string, { name: string; targets: string[]; payload?: string }>();
+  for (const e of g.entities) {
+    if (e.kind === "drug") {
+      const rec = e as unknown as Record<string, unknown>;
+      drugLookupMap.set(e.id, {
+        name: e.name,
+        targets: Array.isArray(rec.targets) ? rec.targets.filter((t): t is string => typeof t === "string") : [],
+        payload: typeof rec.payload === "string" ? rec.payload : undefined,
+      });
+    }
+  }
+  const claimLookups = {
+    drugInfo: (id: string) => drugLookupMap.get(id),
+    entityName: (id: string) => g.get(id)?.name,
+  };
+
+  const facetCounts = {
+    cancers: new Map<string, number>(),
+    subtypes: new Map<string, number>(),
+    settings: new Map<string, number>(),
+    stages: new Map<string, number>(),
+    rcb: new Map<string, number>(),
+    drugs: new Map<string, number>(),
+    targets: new Map<string, number>(),
+    payloads: new Map<string, number>(),
+    endpoints: new Map<string, number>(),
+    claimKinds: new Map<string, number>(),
+  };
+  const payloadLabelMap = new Map<string, string>();
+  const bump = (map: Map<string, number>, val: string) => {
+    if (!val) return;
+    map.set(val, (map.get(val) ?? 0) + 1);
+  };
 
   slices.forEach(([sliceId, collections], sliceOrdinal) => {
     incEvidence("slice");
@@ -432,6 +771,28 @@ async function buildCorpusInMemory() {
         if (collectionName === "defeaters" && m.status === "open") {
           openDefeaters++;
           totalOpenDefeaters++;
+        }
+
+        if (collectionName === "claims") {
+          const cdoc = buildClaimFacetDoc(sliceId, k, rev, m, claimLookups);
+          claimDocs.push(cdoc);
+          bump(facetCounts.cancers, cdoc.cancer);
+          bump(facetCounts.claimKinds, cdoc.claimKind);
+          if (cdoc.endpoint) bump(facetCounts.endpoints, cdoc.endpoint);
+          for (const v of cdoc.subtypes) bump(facetCounts.subtypes, v);
+          for (const v of cdoc.settings) bump(facetCounts.settings, v);
+          for (const v of cdoc.stages) bump(facetCounts.stages, v);
+          for (const v of cdoc.rcb) bump(facetCounts.rcb, v);
+          for (const v of cdoc.drugs) {
+            bump(facetCounts.drugs, v);
+            const rawPay = drugLookupMap.get(v)?.payload;
+            if (rawPay) {
+              const fam = normalizePayloadFamily(rawPay);
+              if (fam && !payloadLabelMap.has(fam.id)) payloadLabelMap.set(fam.id, fam.label);
+            }
+          }
+          for (const v of cdoc.targets) bump(facetCounts.targets, v);
+          for (const v of cdoc.payloads) bump(facetCounts.payloads, v);
         }
 
         if (!INDEXED_COLLECTIONS.has(collectionName)) return;
@@ -522,6 +883,57 @@ async function buildCorpusInMemory() {
   sliceSummaries.sort((a, b) => Number(b.claims) - Number(a.claims) || String(a.id).localeCompare(String(b.id)));
   const totalEvidenceRows = Object.values(evidenceCounts).reduce((a, b) => a + b, 0);
 
+  const toOptions = (
+    map: Map<string, number>,
+    labelOf: (v: string) => string,
+    max = 200,
+    customOrder?: readonly string[],
+  ): FacetOption[] => {
+    const entries = [...map.entries()];
+    if (customOrder) {
+      const rank = new Map(customOrder.map((v, i) => [v, i]));
+      entries.sort((a, b) => (rank.get(a[0]) ?? 999) - (rank.get(b[0]) ?? 999) || b[1] - a[1]);
+    } else {
+      entries.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    }
+    return entries.slice(0, max).map(([value, count]) => ({ value, label: labelOf(value), count }));
+  };
+
+  const claimFacets: ClaimFacets = {
+    cancers: toOptions(facetCounts.cancers, v => g.get(v)?.name ?? humanizeSlug(v), 120),
+    subtypes: toOptions(facetCounts.subtypes, v => SUBTYPE_LABELS[v] ?? humanizeSlug(v), 120),
+    settings: toOptions(facetCounts.settings, v => SETTING_LABELS[v] ?? humanizeSlug(v), 40, [
+      "metastatic",
+      "metastatic-first-line",
+      "metastatic-later-line",
+      "metastatic-maintenance",
+      "adjuvant",
+      "neoadjuvant",
+      "post-neoadjuvant",
+      "locally-advanced",
+      "resectable",
+      "relapsed-refractory",
+      "newly-diagnosed",
+      "first-line",
+      "later-line",
+      "maintenance",
+    ]),
+    stages: toOptions(facetCounts.stages, v => `Stage ${v}`, 10, ["I", "II", "III", "IV"]),
+    rcb: toOptions(facetCounts.rcb, v => RCB_LABELS[v] ?? humanizeSlug(v), 15, [
+      "rcb-any",
+      "rcb-i",
+      "rcb-ii",
+      "rcb-iii",
+      "residual-class-not-stated",
+      "pcr",
+    ]),
+    drugs: toOptions(facetCounts.drugs, v => g.get(v)?.name ?? humanizeSlug(v), 200),
+    targets: toOptions(facetCounts.targets, v => g.get(v)?.name ?? humanizeSlug(v), 150),
+    payloads: toOptions(facetCounts.payloads, v => payloadLabelMap.get(v) ?? humanizeSlug(v), 30),
+    endpoints: toOptions(facetCounts.endpoints, v => ENDPOINT_LABELS[v] ?? humanizeSlug(v), 80),
+    claimKinds: toOptions(facetCounts.claimKinds, v => humanizeSlug(v), 20),
+  };
+
   const stats: Record<string, unknown> = {
     commit,
     syncedAt: new Date().toISOString(),
@@ -550,6 +962,7 @@ async function buildCorpusInMemory() {
         .map(([kind, count]) => ({ kind, count })),
     ),
     slicesJson: JSON.stringify(sliceSummaries),
+    claimFacetsJson: JSON.stringify(claimFacets),
   };
 
   return {
@@ -559,6 +972,7 @@ async function buildCorpusInMemory() {
     edgeGroups,
     evidenceRows,
     evidenceIndex,
+    claimDocs,
     stats,
   };
 }
@@ -695,6 +1109,40 @@ async function cmdSync(opts: {
       `(inserted=${idxInserted}, updated=${idxUpdated}, pruned=${idxPruned})`,
   );
 
+  // 4b. Faceted Claims Index (incremental by sha256)
+  const tClaims = performance.now();
+  const existingClaimRows = await fetchAllPages<{ claimKey: string; sha256: string }>(
+    mirror,
+    "explorerClaimHashes",
+    2500,
+  );
+  const existingClaims = new Map(existingClaimRows.map(r => [r.claimKey, r.sha256]));
+  const desiredClaimKeys = new Set(corpus.claimDocs.map(c => c.claimKey));
+  const claimsToUpsert = corpus.claimDocs.filter(c => existingClaims.get(c.claimKey) !== c.sha256);
+  const claimsStale = [...existingClaims.keys()].filter(k => !desiredClaimKeys.has(k)).sort();
+
+  console.log(
+    `[catalog] claims index: ${corpus.claimDocs.length} total, ${claimsToUpsert.length} to upsert, ${claimsStale.length} stale`,
+  );
+  let claimsInserted = 0;
+  let claimsUpdated = 0;
+  const claimBatches = byteBatches(claimsToUpsert, 140, 750_000);
+  await mapPool(claimBatches, opts.workers, async batch => {
+    const res = await mirror<{ inserted: number; updated: number }>("explorerUpsertClaims", { entries: batch });
+    claimsInserted += res.inserted;
+    claimsUpdated += res.updated;
+  });
+
+  let claimsPruned = 0;
+  for (const batch of byteBatches(claimsStale, 150, 200_000)) {
+    const res = await mirror<{ deleted: number }>("explorerPruneClaims", { claimKeys: batch });
+    claimsPruned += res.deleted;
+  }
+  console.log(
+    `[catalog] claims index synced in ${((performance.now() - tClaims) / 1000).toFixed(1)}s ` +
+      `(inserted=${claimsInserted}, updated=${claimsUpdated}, pruned=${claimsPruned})`,
+  );
+
   // 5. Atomic Stats Update
   const pub = evidenceSummary.published as EditionSummary | null | undefined;
   const statsPayload = { ...corpus.stats };
@@ -715,6 +1163,12 @@ async function cmdSync(opts: {
     entities: { total: corpus.entities.length, inserted: entInserted, updated: entUpdated, pruned: entPruned },
     edgesWritten,
     evidenceIndex: { total: corpus.evidenceIndex.length, inserted: idxInserted, updated: idxUpdated, pruned: idxPruned },
+    claimsIndex: {
+      total: corpus.claimDocs.length,
+      inserted: claimsInserted,
+      updated: claimsUpdated,
+      pruned: claimsPruned,
+    },
     evidenceGraph: {
       totalRows: evidenceSummary.totalRows ?? null,
       writtenRows: evidenceSummary.writtenRows ?? 0,
@@ -830,6 +1284,36 @@ async function cmdVerify(opts: { config?: string; convexUrl?: string }) {
     ms: Number(slice.ms.toFixed(1)),
     ok: (slice.value.sections.claim?.length ?? 0) > 0 && (slice.value.sections["decision-model"]?.length ?? 0) > 0,
     detail: `claims=${slice.value.sections.claim?.length ?? 0}, models=${slice.value.sections["decision-model"]?.length ?? 0}`,
+  });
+
+  const claimsFilter = await queryPublic<{ items: Array<{ key: string; cancer: string; subtypes: string[]; rcb: string[] }> }>(
+    cfg.convexUrl,
+    "explorer:searchClaims",
+    { cancer: "breast-cancer", subtype: "triple-negative", setting: "post-neoadjuvant", rcb: "rcb-ii", limit: 10 },
+  );
+  checks.push({
+    name: "explorer:searchClaims(breast+TNBC+post-neoadj+RCB-II)",
+    ms: Number(claimsFilter.ms.toFixed(1)),
+    ok:
+      claimsFilter.value.items.length > 0 &&
+      claimsFilter.value.items.every(
+        i => i.cancer === "breast-cancer" && i.subtypes.includes("triple-negative") && i.rcb.includes("rcb-ii"),
+      ),
+    detail: `hits=${claimsFilter.value.items.length}, first=${claimsFilter.value.items[0]?.key ?? "none"}`,
+  });
+
+  const payloadFilter = await queryPublic<{ items: Array<{ key: string; payloads: string[]; targets: string[] }> }>(
+    cfg.convexUrl,
+    "explorer:searchClaims",
+    { cancer: "breast-cancer", payload: "dxd", target: "her2", limit: 10 },
+  );
+  checks.push({
+    name: "explorer:searchClaims(breast+DXd+HER2)",
+    ms: Number(payloadFilter.ms.toFixed(1)),
+    ok:
+      payloadFilter.value.items.length > 0 &&
+      payloadFilter.value.items.every(i => i.payloads.includes("dxd") && i.targets.includes("her2")),
+    detail: `hits=${payloadFilter.value.items.length}, first=${payloadFilter.value.items[0]?.key ?? "none"}`,
   });
 
   const sampleKey = conf.value.items[0]?.key ?? "27283860/@0";

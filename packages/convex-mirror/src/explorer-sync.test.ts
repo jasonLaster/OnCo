@@ -1,7 +1,14 @@
 import { describe, expect, test } from "bun:test";
 import { byteBatches, deriveConvexUrl, isLoopbackUrl, mapPool, sha256Hex, type RpcClient } from "./client";
 import { diffShadow, promoteChangeset, stageChangeset, type EvidenceRow, type LiveHead } from "./evidence";
-import { buildEdgesForEntity, buildEntityDoc, extractNctId } from "./explorer-sync";
+import {
+  buildClaimFacetDoc,
+  buildEdgesForEntity,
+  buildEntityDoc,
+  extractNctId,
+  facetToken,
+  normalizePayloadFamily,
+} from "./explorer-sync";
 
 describe("client helpers", () => {
   test("detects loopback URLs and derives Convex client URLs cleanly", () => {
@@ -144,5 +151,64 @@ describe("explorer catalog builders", () => {
     expect(capped).toHaveLength(2);
     expect(capped[0].toKind).toBe("cancer");
     expect(capped[1].toKind).toBe("drug");
+  });
+
+  test("normalizes ADC payload families and extracts multi-dimensional claim facets", () => {
+    expect(normalizePayloadFamily("DXd (exatecan derivative, TOP1 inhibitor), DAR ~8")).toEqual({
+      id: "dxd",
+      label: "DXd (TOP1 inhibitor)",
+    });
+    expect(normalizePayloadFamily("SN-38 (topoisomerase-I inhibitor), DAR ~7.6")).toEqual({
+      id: "sn-38",
+      label: "SN-38 (TOP1 inhibitor)",
+    });
+    expect(normalizePayloadFamily("MMAE (tubulin inhibitor), DAR ~3.5")?.id).toBe("mmae");
+
+    const claim = {
+      id: "no-reported-rct-adjuvant-adc-in-residual-tnbc",
+      statement: "No randomized trial has reported an ADC after surgery for residual TNBC.",
+      kind: "absence",
+      situation: {
+        cancer: "breast-cancer",
+        receptorStatus: ["triple-negative"],
+        clinicalStage: ["II", "III"],
+        phase: ["post-neoadjuvant"],
+        pathologicResponse: ["rcb-i", "rcb-ii"],
+      },
+      intervention: ["sacituzumab-govitecan"],
+      comparator: ["trastuzumab-deruxtecan"],
+      outcome: { endpoint: "invasive-disease-free-survival" },
+    };
+    const doc = buildClaimFacetDoc("breast-tnbc", claim.id, "rev123", claim, {
+      drugInfo: id =>
+        ({
+          "sacituzumab-govitecan": {
+            name: "Sacituzumab govitecan",
+            targets: ["trop2"],
+            payload: "SN-38 (topoisomerase-I inhibitor), DAR ~7.6",
+          },
+          "trastuzumab-deruxtecan": {
+            name: "Trastuzumab deruxtecan",
+            targets: ["her2"],
+            payload: "DXd (exatecan derivative, TOP1 inhibitor), DAR ~8",
+          },
+        })[id],
+      entityName: id => ({ "breast-cancer": "Breast cancer", trop2: "TROP2", her2: "HER2" })[id],
+    });
+
+    expect(doc.cancer).toBe("breast-cancer");
+    expect(doc.subtypes).toEqual(["triple-negative"]);
+    expect(doc.settings).toEqual(["adjuvant", "post-neoadjuvant"]);
+    expect(doc.stages).toEqual(["II", "III"]);
+    expect(doc.rcb).toEqual(["rcb-any", "rcb-i", "rcb-ii"]);
+    expect(doc.drugs).toEqual(["sacituzumab-govitecan", "trastuzumab-deruxtecan"]);
+    expect(doc.targets).toEqual(["her2", "trop2"]);
+    expect(doc.payloads).toEqual(["dxd", "sn-38"]);
+    expect(doc.endpoint).toBe("invasive-disease-free-survival");
+    expect(doc.searchText).toContain(facetToken("subtype", "triple-negative"));
+    expect(doc.searchText).toContain(facetToken("setting", "post-neoadjuvant"));
+    expect(doc.searchText).toContain(facetToken("rcb", "rcb-ii"));
+    expect(doc.searchText).toContain(facetToken("payload", "dxd"));
+    expect(doc.searchText).toContain(facetToken("target", "trop2"));
   });
 });

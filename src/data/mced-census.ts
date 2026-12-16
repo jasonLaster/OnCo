@@ -287,7 +287,13 @@ export const mcedPapers: PaperInput[] = [
     journal: "Nature Communications", year: 2020, doi: "10.1038/s41467-020-17316-z", pmid: "32694610", authors: "Chen X, Gole J, Gore A, et al.", paperType: "observational", participants: 1028, changedPractice: false,
     findings: ["88% sensitivity in post-diagnosis patients at 96% specificity.", "95% of asymptomatic people later diagnosed were positive on stored samples."],
     whatItMeans: "An eye-catching result from a nested case-control analysis of stored samples; it has not been reproduced in a prospective screening study.",
-    caveats: ["Nested case-control, 191 future cases; specificity of 96% would mean 4 in 100 false positives in screening.", "Authors' own call for confirmation."],
+    caveats: [
+      "Nested case-control, 191 future cases; specificity of 96% would mean 4 in 100 false positives in screening.",
+      "Authors' own call for confirmation; sequencing library preparation and initial data analysis were performed at Singlera Genomics.",
+      "High sample attrition after sequencing quality control and matched-pair removal: 223 of 357 post-diagnosis, 191 of 221 pre-diagnosis and 414 of 578 healthy plasma samples were retained.",
+      "Restricting the classifier to the 277 regions with concordant methylation direction between cancer tissue and plasma lowered leave-out test sensitivity to 85.0% post-diagnosis and 89.8% pre-diagnosis at 95.1% specificity; specificity was also lower in healthy samples stored before 2010.",
+      "The Results prose mentions 143 pre-diagnosis patients where Table 1, the abstract and Methods report 191 pre-diagnosis samples in total (98 in the leave-out test set).",
+    ],
     links: [DOI("Nature Communications 2020: PanSeer", "10.1038/s41467-020-17316-z"), PUBMED("32694610")],
     drugs: ["panseer"], companies: ["singlera"], technologies: ["mced", "cfdna-methylation-testing"], journals: ["nature-communications"] }),
 

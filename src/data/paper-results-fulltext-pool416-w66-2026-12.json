@@ -1,0 +1,3493 @@
+{
+  "28223062": [
+    {
+      "id": "28223062-stage1-pr",
+      "cohort": "p416-nci9673-stage1",
+      "kind": "observed-proportion",
+      "endpoint": "Partial response in stage one of two-stage phase two design",
+      "endpointType": "surrogate",
+      "population": "First-stage cohort of patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Investigator-assessed RECIST 1.1 radiographic response",
+      "subgroup": {
+        "definition": "First stage of Simon optimal two-stage phase 2 design",
+        "basis": "single-group",
+        "prespecified": true,
+        "containedIn": "Intention-to-treat nivolumab cohort (n = 37)"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab (stage one)",
+          "numerator": 4,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "In the first stage of the two-stage design, four of the first 12 patients had partial responses, which allowed the recruitment of 25 additional patients for the second stage."
+      }
+    },
+    {
+      "id": "28223062-cr",
+      "cohort": "anal-scc-nci",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Investigator-assessed RECIST 1.1 radiographic response",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 2,
+          "denominator": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "Nine (24% [95% CI 15–33]) of 37 patients achieved a response (seven partial responses and two complete responses; figure 1A)."
+      }
+    },
+    {
+      "id": "28223062-pr",
+      "cohort": "anal-scc-nci",
+      "kind": "observed-proportion",
+      "endpoint": "Partial response",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Investigator-assessed RECIST 1.1 radiographic response",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 7,
+          "denominator": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "Nine (24% [95% CI 15–33]) of 37 patients achieved a response (seven partial responses and two complete responses; figure 1A)."
+      }
+    },
+    {
+      "id": "28223062-hiv-pr",
+      "cohort": "p416-nci9673-hiv",
+      "kind": "observed-proportion",
+      "endpoint": "Partial response in HIV-positive patients",
+      "endpointType": "surrogate",
+      "population": "HIV-positive patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Investigator-assessed RECIST 1.1 radiographic response",
+      "subgroup": {
+        "definition": "HIV-positive patients with CD4 count above 300 cells per uL and undetectable viral load",
+        "basis": "measured-characteristic",
+        "containedIn": "Intention-to-treat nivolumab cohort (n = 37)"
+      },
+      "groups": [
+        {
+          "group": "HIV-positive patients",
+          "numerator": 1,
+          "denominator": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "One of the two HIV-positive patients had a partial radiographic response."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were HIV-positive."
+      }
+    },
+    {
+      "id": "28223062-sd",
+      "cohort": "anal-scc-nci",
+      "kind": "reported-percentage",
+      "endpoint": "Stable disease",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Investigator-assessed RECIST 1.1 best response",
+      "missingData": "Paper printed 17 (47% [95% CI 30-63]) of 37 patients, whereas 17 of 37 equals 45.9%; printed value preserved verbatim.",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 17,
+          "denominator": 37,
+          "percent": 47,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30,
+            "upper": 63
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "17 (47% [95% CI 30–63]) of 37 patients had stable disease and 27 (72% [95% CI 53–84]) had disease control."
+      }
+    },
+    {
+      "id": "28223062-dcr",
+      "cohort": "anal-scc-nci",
+      "kind": "reported-percentage",
+      "endpoint": "Disease control",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Investigator-assessed RECIST 1.1 disease control",
+      "missingData": "Paper printed 27 (72% [95% CI 53-84]) of 37 patients, whereas 9 objective responses plus 17 stable disease equals 26 and 27 of 37 equals 73.0%; printed values preserved verbatim.",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 27,
+          "denominator": 37,
+          "percent": 72,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 53,
+            "upper": 84
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "17 (47% [95% CI 30–63]) of 37 patients had stable disease and 27 (72% [95% CI 53–84]) had disease control."
+      }
+    },
+    {
+      "id": "28223062-durable-response",
+      "cohort": "p416-nci9673-responders",
+      "kind": "reported-percentage",
+      "endpoint": "Durable response among responders",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma who achieved a partial or complete radiographic response to nivolumab",
+      "groupBasis": "observed-outcome",
+      "reader": "local",
+      "assessment": "Documented radiographic response lasting past first detection of partial or complete response",
+      "subgroup": {
+        "definition": "Patients achieving partial or complete radiographic response",
+        "basis": "observed-outcome",
+        "containedIn": "Intention-to-treat nivolumab cohort (n = 37)"
+      },
+      "groups": [
+        {
+          "group": "Responders",
+          "numerator": 7,
+          "denominator": 9,
+          "percent": 78
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "Durable responses were recorded in seven (78%) of nine patients with a median duration of response of 5.8 months (IQR 3.9–8.1) among responders (figure 1B)."
+      }
+    },
+    {
+      "id": "28223062-ongoing-response",
+      "cohort": "p416-nci9673-responders",
+      "kind": "reported-percentage",
+      "endpoint": "Ongoing response at data cutoff among responders",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma who achieved a partial or complete radiographic response to nivolumab",
+      "groupBasis": "observed-outcome",
+      "reader": "local",
+      "assessment": "Remaining on study at data cutoff (May 16, 2016)",
+      "subgroup": {
+        "definition": "Patients achieving partial or complete radiographic response",
+        "basis": "observed-outcome",
+        "containedIn": "Intention-to-treat nivolumab cohort (n = 37)"
+      },
+      "groups": [
+        {
+          "group": "Responders",
+          "numerator": 6,
+          "denominator": 9,
+          "percent": 67
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "As of the date of data cutoff, six (67%) of the nine patients who responded remained on study, with the longest ongoing duration of response of 10.4 months."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The data cutoff date was May 16, 2016. The median follow-up time for all patients was 10.1 months (95% CI 9.4–12.2)."
+      }
+    },
+    {
+      "id": "28223062-dor-median",
+      "cohort": "p416-nci9673-responders",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointDefinition": "Time from identified tumour response according to RECIST criteria until onset of radiographic disease progression",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma who achieved a partial or complete radiographic response to nivolumab",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "first-response",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "nAnalysed": 9,
+      "subgroup": {
+        "definition": "Patients achieving partial or complete radiographic response",
+        "basis": "observed-outcome",
+        "containedIn": "Intention-to-treat nivolumab cohort (n = 37)"
+      },
+      "groups": [
+        {
+          "group": "Responders",
+          "n": 9,
+          "median": 5.8,
+          "interquartileRange": {
+            "lower": 3.9,
+            "upper": 8.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "Durable responses were recorded in seven (78%) of nine patients with a median duration of response of 5.8 months (IQR 3.9–8.1) among responders (figure 1B)."
+      },
+      "context": {
+        "location": "Methods › Outcomes",
+        "text": "Duration of response and depth of response were assessed in a post-hoc analysis. Depth of response was defined as the percentage change from baseline, using the prespecified target lesions (chosen by the primary treating physician), in the sum of measurable diameters of assessed tumours. Duration of response was the time from identified tumour response according to RECIST criteria until the onset of radiographic disease progression."
+      }
+    },
+    {
+      "id": "28223062-dor-longest",
+      "cohort": "p416-nci9673-responders",
+      "kind": "duration-bound",
+      "endpoint": "Longest ongoing duration of response",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma who achieved a partial or complete radiographic response to nivolumab",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "first-response",
+      "relation": "greater-than",
+      "value": 10.4,
+      "unit": "months",
+      "subgroup": {
+        "definition": "Patients achieving partial or complete radiographic response",
+        "basis": "observed-outcome",
+        "containedIn": "Intention-to-treat nivolumab cohort (n = 37)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "As of the date of data cutoff, six (67%) of the nine patients who responded remained on study, with the longest ongoing duration of response of 10.4 months."
+      },
+      "context": {
+        "location": "Methods › Outcomes",
+        "text": "Duration of response was the time from identified tumour response according to RECIST criteria until the onset of radiographic disease progression."
+      }
+    },
+    {
+      "id": "28223062-depth-of-response",
+      "cohort": "p416-nci9673-responders",
+      "kind": "continuous-summary",
+      "endpoint": "Depth of response",
+      "endpointDefinition": "Percentage reduction from baseline in sum of measurable diameters of prespecified target lesions",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma who achieved a partial or complete radiographic response to nivolumab",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "measure": "Reduction in target lesions from baseline",
+      "measureUnit": "percent",
+      "subgroup": {
+        "definition": "Patients achieving partial or complete radiographic response",
+        "basis": "observed-outcome",
+        "containedIn": "Intention-to-treat nivolumab cohort (n = 37)"
+      },
+      "groups": [
+        {
+          "group": "Responders",
+          "n": 9,
+          "summary": {
+            "statistic": "median",
+            "value": 70,
+            "spread": {
+              "type": "iqr",
+              "lower": 57,
+              "upper": 90
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "Median reduction in target lesions for the responders from baseline (depth of response) was 70% (IQR 57–90)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Nine (24% [95% CI 15–33]) of 37 patients achieved a response (seven partial responses and two complete responses; figure 1A)."
+      }
+    },
+    {
+      "id": "28223062-progression-events",
+      "cohort": "anal-scc-nci",
+      "kind": "reported-percentage",
+      "endpoint": "Disease progression on treatment by data cutoff",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Disease progression while taking nivolumab by data cutoff (May 16, 2016)",
+      "followUp": {
+        "statistic": "median",
+        "value": 10.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 9.4,
+          "upper": 12.2
+        },
+        "method": "all-patients"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 24,
+          "denominator": 37,
+          "percent": 65
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "At the time of data cutoff, 24 (65%) of the 37 patients who received treatment had disease progression while taking nivolumab."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The data cutoff date was May 16, 2016. The median follow-up time for all patients was 10.1 months (95% CI 9.4–12.2)."
+      }
+    },
+    {
+      "id": "28223062-pfs-median",
+      "cohort": "anal-scc-nci",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointDefinition": "Time from start of treatment to progression or death, whichever occurred first",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "nAnalysed": 37,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 9.4,
+          "upper": 12.2
+        },
+        "method": "all-patients"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "n": 37,
+          "median": 4.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3,
+            "upper": 7.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "There were no treatment-related deaths; 16 (43%) of 37 patients died because of progression of disease. Median progression-free survival was 4.1 months (95% CI 3.0–7.9; figure 2A)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The data cutoff date was May 16, 2016. The median follow-up time for all patients was 10.1 months (95% CI 9.4–12.2)."
+      }
+    },
+    {
+      "id": "28223062-pfs-6mo",
+      "cohort": "anal-scc-nci",
+      "kind": "landmark-rate",
+      "endpoint": "Six-month progression-free survival",
+      "endpointDefinition": "Time from start of treatment to progression or death, whichever occurred first",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "nAnalysed": 37,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 9.4,
+          "upper": 12.2
+        },
+        "method": "all-patients"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "n": 37,
+          "percent": 38,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 24,
+            "upper": 60
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "There were no treatment-related deaths; 16 (43%) of 37 patients died because of progression of disease. Median progression-free survival was 4.1 months (95% CI 3.0–7.9; figure 2A). 6-month progression-free survival was 38% (95% CI 24–60)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The data cutoff date was May 16, 2016. The median follow-up time for all patients was 10.1 months (95% CI 9.4–12.2)."
+      }
+    },
+    {
+      "id": "28223062-os-median",
+      "cohort": "anal-scc-nci",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Time from start of treatment to death of any cause",
+      "endpointType": "clinical",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "nAnalysed": 37,
+      "nEvents": 16,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 9.4,
+          "upper": 12.2
+        },
+        "method": "all-patients"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "n": 37,
+          "median": 11.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.1,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "There were no treatment-related deaths; 16 (43%) of 37 patients died because of progression of disease. Median progression-free survival was 4.1 months (95% CI 3.0–7.9; figure 2A). 6-month progression-free survival was 38% (95% CI 24–60). Median overall survival was 11·5 months (95% CI 7.1–not estimable; figure 2A), with an estimated 1-year overall survival of 48% (32–74)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The data cutoff date was May 16, 2016. The median follow-up time for all patients was 10.1 months (95% CI 9.4–12.2)."
+      }
+    },
+    {
+      "id": "28223062-os-1yr",
+      "cohort": "anal-scc-nci",
+      "kind": "landmark-rate",
+      "endpoint": "One-year overall survival",
+      "endpointDefinition": "Time from start of treatment to death of any cause",
+      "endpointType": "clinical",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "nAnalysed": 37,
+      "nEvents": 16,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 9.4,
+          "upper": 12.2
+        },
+        "method": "all-patients"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "n": 37,
+          "percent": 48,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32,
+            "upper": 74
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "There were no treatment-related deaths; 16 (43%) of 37 patients died because of progression of disease. Median progression-free survival was 4.1 months (95% CI 3.0–7.9; figure 2A). 6-month progression-free survival was 38% (95% CI 24–60). Median overall survival was 11·5 months (95% CI 7.1–not estimable; figure 2A), with an estimated 1-year overall survival of 48% (32–74)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The data cutoff date was May 16, 2016. The median follow-up time for all patients was 10.1 months (95% CI 9.4–12.2)."
+      }
+    },
+    {
+      "id": "28223062-deaths-progression",
+      "cohort": "anal-scc-nci",
+      "kind": "reported-percentage",
+      "endpoint": "Death from disease progression",
+      "endpointType": "clinical",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Deaths attributed to progression of disease by data cutoff",
+      "followUp": {
+        "statistic": "median",
+        "value": 10.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 9.4,
+          "upper": 12.2
+        },
+        "method": "all-patients"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 16,
+          "denominator": 37,
+          "percent": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "There were no treatment-related deaths; 16 (43%) of 37 patients died because of progression of disease."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The data cutoff date was May 16, 2016. The median follow-up time for all patients was 10.1 months (95% CI 9.4–12.2)."
+      }
+    },
+    {
+      "id": "28223062-tr-deaths",
+      "cohort": "anal-scc-nci",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Deaths attributed to nivolumab during treatment and follow-up",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 0,
+          "denominator": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "There were no treatment-related deaths; 16 (43%) of 37 patients died because of progression of disease."
+      }
+    },
+    {
+      "id": "28223062-ae-grade3",
+      "cohort": "anal-scc-nci",
+      "kind": "observed-proportion",
+      "endpoint": "Grade three adverse events",
+      "endpointType": "safety",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "NCI CTCAE version 4.0 assessed every two weeks before each dose",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 5,
+          "denominator": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "Five patients had grade 3 adverse events: anaemia (two patients), fatigue (one patient), rash (one patient), and hypothyroidism (one patient)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were ineligible and 37 patients were enrolled, received at least one dose of nivolumab, and were included in the analyses."
+      }
+    },
+    {
+      "id": "28223062-sae",
+      "cohort": "anal-scc-nci",
+      "kind": "observed-proportion",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Serious adverse events reported during study treatment",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 0,
+          "denominator": 37
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28223062/",
+        "text": "No serious adverse events were reported."
+      },
+      "context": {
+        "text": "We screened 39 patients, of whom 37 were enrolled and received at least one dose of nivolumab."
+      }
+    },
+    {
+      "id": "28223062-ae-discontinuation",
+      "cohort": "anal-scc-nci",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment discontinuation due to drug-related toxic effects",
+      "endpointType": "safety",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Study discontinuation due to drug-related toxic effects",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 0,
+          "denominator": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "No patients discontinued the study because of drug-related toxic effects."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were ineligible and 37 patients were enrolled, received at least one dose of nivolumab, and were included in the analyses."
+      }
+    },
+    {
+      "id": "28223062-hiv-ae-g34",
+      "cohort": "p416-nci9673-hiv",
+      "kind": "observed-proportion",
+      "endpoint": "Grade three or four adverse events in HIV-positive patients",
+      "endpointType": "safety",
+      "population": "HIV-positive patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "measured-characteristic",
+      "analysisSet": "intention-to-treat",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "NCI CTCAE version 4.0 during nivolumab therapy",
+      "subgroup": {
+        "definition": "HIV-positive patients with CD4 count above 300 cells per uL and undetectable viral load",
+        "basis": "measured-characteristic",
+        "containedIn": "Intention-to-treat nivolumab cohort (n = 37)"
+      },
+      "groups": [
+        {
+          "group": "HIV-positive patients",
+          "numerator": 0,
+          "denominator": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "No grade 3 or 4 adverse events occurred in the HIV-positive patients."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were HIV-positive."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "gradingSystem": "NCI CTCAE version 4.0",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "denominator": 37
+        }
+      ],
+      "events": [
+        {
+          "term": "Anaemia",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 13, "percent": 35 }]
+        },
+        {
+          "term": "Anaemia",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 11, "percent": 30 }]
+        },
+        {
+          "term": "Anaemia",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 2, "percent": 5 }]
+        },
+        {
+          "term": "Fatigue",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 17, "percent": 46 }]
+        },
+        {
+          "term": "Fatigue",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 7, "percent": 19 }]
+        },
+        {
+          "term": "Fatigue",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 1, "percent": 3 }]
+        },
+        {
+          "term": "Rash",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 8, "percent": 22 }]
+        },
+        {
+          "term": "Rash",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 2, "percent": 5 }]
+        },
+        {
+          "term": "Rash",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 1, "percent": 3 }]
+        },
+        {
+          "term": "Constipation",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 8, "percent": 22 }]
+        },
+        {
+          "term": "Constipation",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 2, "percent": 5 }]
+        },
+        {
+          "term": "Constipation",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 0 }]
+        },
+        {
+          "term": "Anorexia",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 5, "percent": 14 }]
+        },
+        {
+          "term": "Anorexia",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 4, "percent": 11 }]
+        },
+        {
+          "term": "Anorexia",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 0 }]
+        },
+        {
+          "term": "Diarrhoea",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 8, "percent": 22 }]
+        },
+        {
+          "term": "Diarrhoea",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 0 }]
+        },
+        {
+          "term": "Diarrhoea",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 0 }]
+        },
+        {
+          "term": "Weight loss",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 5, "percent": 14 }]
+        },
+        {
+          "term": "Weight loss",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 1, "percent": 3 }]
+        },
+        {
+          "term": "Weight loss",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 0 }]
+        },
+        {
+          "term": "Arthralgia",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 3, "percent": 8 }]
+        },
+        {
+          "term": "Arthralgia",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 3, "percent": 8 }]
+        },
+        {
+          "term": "Arthralgia",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 0 }]
+        },
+        {
+          "term": "Hyperglycaemia",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 3, "percent": 8 }]
+        },
+        {
+          "term": "Hyperglycaemia",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 1, "percent": 3 }]
+        },
+        {
+          "term": "Hyperglycaemia",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 0 }]
+        },
+        {
+          "term": "Hypothyroidism",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 1, "percent": 3 }]
+        },
+        {
+          "term": "Hypothyroidism",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 1, "percent": 3 }]
+        },
+        {
+          "term": "Hypothyroidism",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 1, "percent": 3 }]
+        },
+        {
+          "term": "Lymphoedema",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 1, "percent": 3 }]
+        },
+        {
+          "term": "Lymphoedema",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 1, "percent": 3 }]
+        },
+        {
+          "term": "Lymphoedema",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 0 }]
+        },
+        {
+          "term": "Nausea",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 2, "percent": 5 }]
+        },
+        {
+          "term": "Nausea",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 0 }]
+        },
+        {
+          "term": "Nausea",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 0 }]
+        },
+        {
+          "term": "Pneumonitis",
+          "adverseEventGrade": { "minimum": 1, "maximum": 1 },
+          "counts": [{ "group": "Nivolumab", "n": 0 }]
+        },
+        {
+          "term": "Pneumonitis",
+          "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+          "counts": [{ "group": "Nivolumab", "n": 1, "percent": 3 }]
+        },
+        {
+          "term": "Pneumonitis",
+          "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+          "counts": [{ "group": "Nivolumab", "n": 0 }]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Table 2, All adverse events",
+        "text": "Anaemia 13 (35%) 11 (30%) 2 (5%) Fatigue 17 (46%) 7 (19%) 1 (3%) Rash 8 (22%) 2 (5%) 1 (3%) Constipation 8 (22%) 2 (5%) 0 Anorexia 5 (14%) 4 (11%) 0 Diarrhoea 8 (22%) 0 0 Weight loss 5 (14%) 1 (3%) 0 Arthralgia 3 (8%) 3 (8%) 0 Hyperglycaemia 3 (8%) 1 (3%) 0 Hypothyroidism 1 (3%) 1 (3%) 1 (3%) Lymphoedema 1 (3%) 1 (3%) 0 Nausea 2 (5%) 0 0 Pneumonitis 0 1 (3%) 0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Grade 1 | Grade 2 | Grade 3"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "Data are n (%). n=37."
+      }
+    },
+    {
+      "id": "28223062-ae-pneumonitis-steroids",
+      "cohort": "anal-scc-nci",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related grade two pneumonitis requiring corticosteroids and treatment interruption",
+      "endpointType": "safety",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "adverseEventGrade": {
+        "minimum": 2,
+        "maximum": 2
+      },
+      "assessment": "NCI CTCAE version 4.0 during nivolumab therapy",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 1,
+          "denominator": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "One patient developed treatment-related grade 2 pneumonitis requiring steroid therapy and a temporary treatment break."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were ineligible and 37 patients were enrolled, received at least one dose of nivolumab, and were included in the analyses."
+      }
+    },
+    {
+      "id": "28223062-ae-hypothyroidism-steroids",
+      "cohort": "anal-scc-nci",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related autoimmune hypothyroidism requiring corticosteroids",
+      "endpointType": "safety",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "single-group",
+      "analysisSet": "intention-to-treat",
+      "assessment": "NCI CTCAE version 4.0 during nivolumab therapy",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 1,
+          "denominator": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "Only one other patient required immunosuppressive drugs for treatment of nivolumab-related autoimmune hypothyroidism, which resolved after a short course of corticosteroids."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were ineligible and 37 patients were enrolled, received at least one dose of nivolumab, and were included in the analyses."
+      }
+    },
+    {
+      "id": "28223062-hpv-positivity",
+      "cohort": "p416-nci9673-hpv-tissue",
+      "kind": "observed-proportion",
+      "endpoint": "Tumour HPV positivity",
+      "endpointType": "biomarker",
+      "population": "Patients in NCI9673 with pre-existing archival tumour tissue tested for HPV",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "biomarker": "HPV",
+      "assessment": "Archival pretreatment tumour tissue tested for p16 immunohistochemistry and HPV subtypes",
+      "groups": [
+        {
+          "group": "Archival tumour tissue cohort",
+          "numerator": 15,
+          "denominator": 15
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "We also had HPV test results for 15 pre-existing archival tissue tumour samples from these patients. HPV was detected in all 15 of these tumour samples."
+      }
+    },
+    {
+      "id": "28223062-cfdna-tp53-prev",
+      "cohort": "p416-nci9673-cfdna",
+      "kind": "reported-percentage",
+      "endpoint": "Pretreatment plasma cell-free DNA TP53 mutation prevalence",
+      "endpointType": "biomarker",
+      "population": "Patients in NCI9673 with pretreatment plasma samples analysed by targeted cell-free DNA sequencing",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "biomarker": "TP53 mutation",
+      "assessment": "Targeted 70-gene next-generation sequencing of pretreatment plasma cell-free DNA",
+      "groups": [
+        {
+          "group": "Cell-free DNA cohort",
+          "numerator": 8,
+          "denominator": 30,
+          "percent": 27
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "The most common mutations were in TP53 (n=8, 27%) and PIK3CA (n=7, 23%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "30 patients had pretreatment plasma samples available for analysis of cell-free DNA."
+      }
+    },
+    {
+      "id": "28223062-cfdna-pik3ca-prev",
+      "cohort": "p416-nci9673-cfdna",
+      "kind": "reported-percentage",
+      "endpoint": "Pretreatment plasma cell-free DNA PIK3CA mutation prevalence",
+      "endpointType": "biomarker",
+      "population": "Patients in NCI9673 with pretreatment plasma samples analysed by targeted cell-free DNA sequencing",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "biomarker": "PIK3CA mutation",
+      "assessment": "Targeted 70-gene next-generation sequencing of pretreatment plasma cell-free DNA",
+      "groups": [
+        {
+          "group": "Cell-free DNA cohort",
+          "numerator": 7,
+          "denominator": 30,
+          "percent": 23
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "The most common mutations were in TP53 (n=8, 27%) and PIK3CA (n=7, 23%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "30 patients had pretreatment plasma samples available for analysis of cell-free DNA."
+      }
+    },
+    {
+      "id": "28223062-cfdna-tp53-or",
+      "cohort": "p416-nci9673-cfdna",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Radiographic response by pretreatment cell-free DNA TP53 mutation status",
+      "endpointType": "biomarker",
+      "population": "Patients in NCI9673 with pretreatment plasma samples analysed by targeted cell-free DNA sequencing",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "biomarker": "TP53 mutation",
+      "nAnalysed": 30,
+      "group": "TP53 mutated",
+      "referenceGroup": "TP53 wild-type",
+      "estimate": 0.42,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.07,
+        "upper": 2.6
+      },
+      "hypothesisTest": {
+        "pValue": 0.36,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "We noted no significant association with radiographic response for mutations either in TP53 (OR 0.42 [95% CI 0.07–2.60], p=0.36) or in PIK3CA (10.00 [0.87–110.00], p=0.064)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "30 patients had pretreatment plasma samples available for analysis of cell-free DNA."
+      }
+    },
+    {
+      "id": "28223062-cfdna-pik3ca-or",
+      "cohort": "p416-nci9673-cfdna",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Radiographic response by pretreatment cell-free DNA PIK3CA mutation status",
+      "endpointType": "biomarker",
+      "population": "Patients in NCI9673 with pretreatment plasma samples analysed by targeted cell-free DNA sequencing",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "biomarker": "PIK3CA mutation",
+      "nAnalysed": 30,
+      "group": "PIK3CA mutated",
+      "referenceGroup": "PIK3CA wild-type",
+      "estimate": 10,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.87,
+        "upper": 110
+      },
+      "hypothesisTest": {
+        "pValue": 0.064,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "We noted no significant association with radiographic response for mutations either in TP53 (OR 0.42 [95% CI 0.07–2.60], p=0.36) or in PIK3CA (10.00 [0.87–110.00], p=0.064)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "30 patients had pretreatment plasma samples available for analysis of cell-free DNA."
+      }
+    },
+    {
+      "id": "28223062-or-sex",
+      "cohort": "anal-scc-nci",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Radiographic response by sex",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 37,
+      "group": "Sex (coded category not stated in report)",
+      "referenceGroup": "Sex (reference category not stated in report)",
+      "estimate": 0.26,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.03,
+        "upper": 2.5
+      },
+      "hypothesisTest": {
+        "pValue": 0.25,
+        "relation": "equal"
+      },
+      "multiplicity": {
+        "adjusted": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "In a post-hoc analysis, we recorded no effect on response according to sex (odds ratio [OR] 0.26 [95% CI 0.03–2.50], p=0.25), previous exposure to platinum chemotherapy for management of systemic disease (1.30 [0.13–14.00], p=0.81), or previous radiotherapy treatment (0.24 [0.04–1.50], p=0.13)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were ineligible and 37 patients were enrolled, received at least one dose of nivolumab, and were included in the analyses."
+      }
+    },
+    {
+      "id": "28223062-or-prior-platinum",
+      "cohort": "anal-scc-nci",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Radiographic response by previous platinum chemotherapy exposure",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 37,
+      "group": "Previous platinum chemotherapy for systemic disease",
+      "referenceGroup": "No previous platinum chemotherapy for systemic disease",
+      "estimate": 1.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.13,
+        "upper": 14
+      },
+      "hypothesisTest": {
+        "pValue": 0.81,
+        "relation": "equal"
+      },
+      "multiplicity": {
+        "adjusted": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "In a post-hoc analysis, we recorded no effect on response according to sex (odds ratio [OR] 0.26 [95% CI 0.03–2.50], p=0.25), previous exposure to platinum chemotherapy for management of systemic disease (1.30 [0.13–14.00], p=0.81), or previous radiotherapy treatment (0.24 [0.04–1.50], p=0.13)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were ineligible and 37 patients were enrolled, received at least one dose of nivolumab, and were included in the analyses."
+      }
+    },
+    {
+      "id": "28223062-or-prior-rt",
+      "cohort": "anal-scc-nci",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Radiographic response by previous radiotherapy treatment",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 37,
+      "group": "Previous radiotherapy treatment",
+      "referenceGroup": "No previous radiotherapy treatment",
+      "estimate": 0.24,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.04,
+        "upper": 1.5
+      },
+      "hypothesisTest": {
+        "pValue": 0.13,
+        "relation": "equal"
+      },
+      "multiplicity": {
+        "adjusted": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "In a post-hoc analysis, we recorded no effect on response according to sex (odds ratio [OR] 0.26 [95% CI 0.03–2.50], p=0.25), previous exposure to platinum chemotherapy for management of systemic disease (1.30 [0.13–14.00], p=0.81), or previous radiotherapy treatment (0.24 [0.04–1.50], p=0.13)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were ineligible and 37 patients were enrolled, received at least one dose of nivolumab, and were included in the analyses."
+      }
+    },
+    {
+      "id": "28223062-or-met-liver",
+      "cohort": "anal-scc-nci",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Radiographic response by presence of liver metastases",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 37,
+      "group": "Liver metastases",
+      "referenceGroup": "No liver metastases",
+      "estimate": 1.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 5.2
+      },
+      "hypothesisTest": {
+        "pValue": 0.88,
+        "relation": "equal"
+      },
+      "multiplicity": {
+        "adjusted": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "After correction for multiple comparisons, we recorded no association between treatment and sites of distant metastases, including the liver (1.10 [0.25–5.20], p=0.88), lung (0.96 [0.24–3.80], p=0.96), lymph node (8.30 [1.30–53.00], p=0.03), or soft tissue (0.18 [0.01–3.50], p=0.26)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were ineligible and 37 patients were enrolled, received at least one dose of nivolumab, and were included in the analyses."
+      }
+    },
+    {
+      "id": "28223062-or-met-lung",
+      "cohort": "anal-scc-nci",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Radiographic response by presence of lung metastases",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 37,
+      "group": "Lung metastases",
+      "referenceGroup": "No lung metastases",
+      "estimate": 0.96,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.24,
+        "upper": 3.8
+      },
+      "hypothesisTest": {
+        "pValue": 0.96,
+        "relation": "equal"
+      },
+      "multiplicity": {
+        "adjusted": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "After correction for multiple comparisons, we recorded no association between treatment and sites of distant metastases, including the liver (1.10 [0.25–5.20], p=0.88), lung (0.96 [0.24–3.80], p=0.96), lymph node (8.30 [1.30–53.00], p=0.03), or soft tissue (0.18 [0.01–3.50], p=0.26)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were ineligible and 37 patients were enrolled, received at least one dose of nivolumab, and were included in the analyses."
+      }
+    },
+    {
+      "id": "28223062-or-met-ln",
+      "cohort": "anal-scc-nci",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Radiographic response by presence of lymph node metastases",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 37,
+      "group": "Lymph node metastases",
+      "referenceGroup": "No lymph node metastases",
+      "estimate": 8.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.3,
+        "upper": 53
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "multiplicity": {
+        "adjusted": true,
+        "threshold": "Authors reported no statistically significant association after correction for multiple comparisons"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "After correction for multiple comparisons, we recorded no association between treatment and sites of distant metastases, including the liver (1.10 [0.25–5.20], p=0.88), lung (0.96 [0.24–3.80], p=0.96), lymph node (8.30 [1.30–53.00], p=0.03), or soft tissue (0.18 [0.01–3.50], p=0.26)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were ineligible and 37 patients were enrolled, received at least one dose of nivolumab, and were included in the analyses."
+      }
+    },
+    {
+      "id": "28223062-or-met-soft-tissue",
+      "cohort": "anal-scc-nci",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Radiographic response by presence of soft tissue metastases",
+      "endpointType": "surrogate",
+      "population": "Patients with previously treated unresectable metastatic anal squamous cell carcinoma receiving nivolumab in NCI9673",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 37,
+      "group": "Soft tissue metastases",
+      "referenceGroup": "No soft tissue metastases",
+      "estimate": 0.18,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.01,
+        "upper": 3.5
+      },
+      "hypothesisTest": {
+        "pValue": 0.26,
+        "relation": "equal"
+      },
+      "multiplicity": {
+        "adjusted": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "After correction for multiple comparisons, we recorded no association between treatment and sites of distant metastases, including the liver (1.10 [0.25–5.20], p=0.88), lung (0.96 [0.24–3.80], p=0.96), lymph node (8.30 [1.30–53.00], p=0.03), or soft tissue (0.18 [0.01–3.50], p=0.26)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Two patients were ineligible and 37 patients were enrolled, received at least one dose of nivolumab, and were included in the analyses."
+      }
+    },
+    {
+      "id": "28223062-ihc-immune-infiltrate",
+      "cohort": "p416-nci9673-ihc",
+      "kind": "stated-comparison",
+      "endpoint": "Baseline tumour immunohistochemistry expression of CD8, granzyme B, PD-1, and PD-L1",
+      "endpointType": "biomarker",
+      "population": "MD Anderson patients in NCI9673 with pretreatment tumour biopsies assessed by immunohistochemistry (four responders, nine non-responders)",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 13,
+      "groups": [
+        { "group": "Responders", "n": 4 },
+        { "group": "Non-responders", "n": 9 }
+      ],
+      "direction": "Responders had higher baseline percentages of T cells expressing CD8 and granzyme B, higher immune-cell PD-1 concentrations, and higher tumour-cell PD-L1 expression (more than 40% of tumour cells) than non-responders",
+      "numbersIn": "Figure 3A-D",
+      "testNamed": "Mann-Whitney test",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "By immunohistochemistry, responders had higher baseline percentages of T cells expressing CD8 (figure 3A) and granzyme B (figure 3B), than did non-responders. Immune cells in the tumour microenvironment of responders had higher concentrations of PD-1 relative to the non-responders (figure 3C). Similarly, PD-L1 was expressed on more than 40% of tumour cells analysed from the patients who responded to nivolumab, higher than that in the non-responders (figure 3D)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "13 patients (four responders, nine non-responders) treated at MD Anderson Cancer Center consented to tumour biopsies and had pretreatment tumour samples collected for assessment by immunohistochemistry."
+      }
+    },
+    {
+      "id": "28223062-flow-tcell-checkpoints",
+      "cohort": "p416-nci9673-flow",
+      "kind": "stated-comparison",
+      "endpoint": "Baseline flow cytometry expression of PD-1, LAG-3, TIM-3 on CD8 T cells and PD-L1 on CD45 leucocytes",
+      "endpointType": "biomarker",
+      "population": "Patients in NCI9673 with adequate fresh pretreatment tumour tissue analysed by flow cytometry (four responders, five non-responders)",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 9,
+      "groups": [
+        { "group": "Responders", "n": 4 },
+        { "group": "Non-responders", "n": 5 }
+      ],
+      "direction": "Responders had higher baseline PD-1, LAG-3, TIM-3, dual PD-1/LAG-3, and dual PD-1/TIM-3 expression on CD8+ T cells and higher PD-L1 expression on CD45+ leucocytes than non-responders",
+      "numbersIn": "Figure 3E-H and appendix pp 1-2",
+      "testNamed": "Mann-Whitney test",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809128/",
+        "location": "Results",
+        "text": "Flow cytometry analysis of fresh tumours specimens showed that PD-1 expression on CD8+ T cells was higher for responders than for non-responders at baseline (figure 3E), as were LAG-3 and TIM-3 (appendix p 2). CD45+ leucocytes had higher baseline expression of PD-L1 in responding patients than in non-responding patients (figure 3F, appendix p 1). Among the CD8+ T cells, responders had higher dual expression of PD-1 and LAG-3 and of PD-1 and TIM-3 compared with non-responders (figure 3G, 3H)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Nine patients (four responders, five non-responders) had adequate fresh tissue from the pretreatment biopsy to analyse by flow cytometry."
+      }
+    }
+  ],
+  "28472234": [
+    {
+      "id": "28472234-bcfi-unadj",
+      "cohort": "p416-tcga-brca-bcfi",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-free interval",
+      "endpointDefinition": "Time from initial pathological diagnosis to locoregional recurrence, distant metastasis, new primary tumour in the breast, or death from breast cancer",
+      "endpointType": "clinical",
+      "population": "TCGA invasive breast cancer patients included in breast cancer-free interval analysis (excluding stage IV at diagnosis and deaths with tumour without defined new tumour event)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "analysis": "primary",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 896,
+      "nEvents": 81,
+      "followUp": {
+        "statistic": "median",
+        "value": 29,
+        "unit": "months"
+      },
+      "group": "Black (African ancestry)",
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "estimate": 1.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.02,
+        "upper": 2.74
+      },
+      "hypothesisTest": {
+        "pValue": 0.043,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "During a median follow-up of 29 months, 81 BCFI recurrence events occurred. There was a significant difference in BCFI between blacks and whites (hazard ratio [HR], 1.67; 95 CI, 1.02–2.74; P = .043), with the difference most pronounced in basal-like cancers or TNBCs (Figure 2, A–C)."
+      },
+      "context": {
+        "location": "Methods › Survival Analysis",
+        "text": "For BCFI analysis, 17 patients with stage IV cancer at diagnosis were excluded. Another 17 patients who died with tumor but without an indication of a defined new tumor event were excluded for lack of information, resulting in 896 patients for BCFI analysis."
+      }
+    },
+    {
+      "id": "28472234-bcfi-adj-age-stage",
+      "cohort": "p416-tcga-brca-bcfi",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-free interval adjusted for age and stage",
+      "endpointType": "clinical",
+      "population": "TCGA invasive breast cancer patients included in breast cancer-free interval analysis",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "analysis": "primary",
+      "timeOrigin": "diagnosis",
+      "nEvents": 81,
+      "followUp": {
+        "statistic": "median",
+        "value": 29,
+        "unit": "months"
+      },
+      "group": "Black (African ancestry)",
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": ["age", "AJCC stage"]
+      },
+      "estimate": 1.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.14,
+        "upper": 3.16
+      },
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "In the multivariable Cox proportional hazards regression model adjusting for age and American Joint Committee on Cancer stage, blacks exhibited a significantly worse outcome (HR, 1.90; 95% CI, 1.14–3.16; P = .014)."
+      },
+      "context": {
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "During a median follow-up of 29 months, 81 BCFI recurrence events occurred."
+      }
+    },
+    {
+      "id": "28472234-bcfi-adj-subtype",
+      "cohort": "p416-tcga-brca-bcfi",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-free interval adjusted for age, stage, and intrinsic subtype",
+      "endpointType": "clinical",
+      "population": "TCGA invasive breast cancer patients included in breast cancer-free interval analysis",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "analysis": "primary",
+      "timeOrigin": "diagnosis",
+      "nEvents": 81,
+      "followUp": {
+        "statistic": "median",
+        "value": 29,
+        "unit": "months"
+      },
+      "group": "Black (African ancestry)",
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": ["age", "AJCC stage", "intrinsic subtype"]
+      },
+      "estimate": 1.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.02,
+        "upper": 2.95
+      },
+      "hypothesisTest": {
+        "pValue": 0.043,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "Further adjusting for subtype, the HR for race was reduced slightly (HR, 1.73; 95% CI, 1.02–2.95; P = .043)."
+      },
+      "context": {
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "During a median follow-up of 29 months, 81 BCFI recurrence events occurred."
+      }
+    },
+    {
+      "id": "28472234-bcfi-basal",
+      "cohort": "p416-tcga-brca-bcfi-basal",
+      "kind": "stated-comparison",
+      "endpoint": "Breast cancer-free interval in basal-like breast cancer",
+      "endpointType": "clinical",
+      "population": "TCGA breast cancer-free interval cohort, basal-like subtype subgroup",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "timeOrigin": "diagnosis",
+      "subgroup": {
+        "definition": "Basal-like breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "TCGA breast cancer-free interval cohort (n = 896)"
+      },
+      "groups": [
+        { "group": "Black (African ancestry)" },
+        { "group": "White (European ancestry)" }
+      ],
+      "direction": "Point estimate HR 2.36 for Black versus White patients in basal-like breast cancer; did not reach statistical significance due to limited events",
+      "statedSignificance": "not-significant",
+      "numbersIn": "eTable 6 in Supplement 1",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "We found more racial differences in BCFI outcomes in basal-like breast cancer (HR, 2.36) than in nonbasal subtypes (HR, 1.28), although none reached statistical significance due to limited events within each subgroup (eTable 6 in Supplement 1)."
+      }
+    },
+    {
+      "id": "28472234-bcfi-nonbasal",
+      "cohort": "p416-tcga-brca-bcfi-nonbasal",
+      "kind": "stated-comparison",
+      "endpoint": "Breast cancer-free interval in non-basal breast cancer",
+      "endpointType": "clinical",
+      "population": "TCGA breast cancer-free interval cohort, non-basal subtypes subgroup",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "timeOrigin": "diagnosis",
+      "subgroup": {
+        "definition": "Non-basal breast cancer subtypes",
+        "basis": "measured-characteristic",
+        "containedIn": "TCGA breast cancer-free interval cohort (n = 896)"
+      },
+      "groups": [
+        { "group": "Black (African ancestry)" },
+        { "group": "White (European ancestry)" }
+      ],
+      "direction": "Point estimate HR 1.28 for Black versus White patients in non-basal breast cancer subtypes; did not reach statistical significance due to limited events",
+      "statedSignificance": "not-significant",
+      "numbersIn": "eTable 6 in Supplement 1",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "We found more racial differences in BCFI outcomes in basal-like breast cancer (HR, 2.36) than in nonbasal subtypes (HR, 1.28), although none reached statistical significance due to limited events within each subgroup (eTable 6 in Supplement 1)."
+      }
+    },
+    {
+      "id": "28472234-bcfi-tp53-prognostic",
+      "cohort": "p416-tcga-brca-bcfi",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-free interval by TP53 mutation status",
+      "endpointType": "clinical",
+      "population": "TCGA breast cancer-free interval cohort with somatic mutation data",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "TP53 mutation",
+      "timeOrigin": "diagnosis",
+      "group": "TP53 mutated",
+      "referenceGroup": "TP53 wild-type",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": ["age", "AJCC stage"]
+      },
+      "estimate": 2.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.29,
+        "upper": 3.22
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "The TP53 mutation was a positive predictor for recurrence (age- and stage–adjusted HR, 2.04; 95% CI, 1.29–3.22; P = .002), and TP53 mutation frequency varied between blacks and whites."
+      }
+    },
+    {
+      "id": "28472234-bcfi-adj-tp53",
+      "cohort": "p416-tcga-brca-bcfi",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-free interval adjusted for age, stage, and TP53 mutation status",
+      "endpointType": "clinical",
+      "population": "TCGA breast cancer-free interval cohort with somatic mutation data",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "timeOrigin": "diagnosis",
+      "group": "Black (African ancestry)",
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": ["age", "AJCC stage", "TP53 mutation status"]
+      },
+      "estimate": 2.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.22,
+        "upper": 3.61
+      },
+      "hypothesisTest": {
+        "pValue": 0.007,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "The racial difference in BCFI remained statistically significant after adjusting for TP53 mutation status (HR, 2.10; 95% CI, 1.22–3.61; P = .007)."
+      }
+    },
+    {
+      "id": "28472234-bcfi-sig-prognostic",
+      "cohort": "p416-tcga-brca-bcfi",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-free interval by race-enriched gene expression signature",
+      "endpointType": "clinical",
+      "population": "TCGA breast cancer-free interval cohort",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "Race-enriched 142-gene expression signature",
+      "timeOrigin": "diagnosis",
+      "perUnit": "unit of race-enriched gene expression signature",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": ["age", "AJCC stage"]
+      },
+      "estimate": 2.06,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.95,
+        "upper": 4.46
+      },
+      "hypothesisTest": {
+        "pValue": 0.066,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "The racial-enriched gene expression signature was prognostic across all patients (age and stage–adjusted HR, 2.06; 95% CI, 0.95–4.46; P = .066); after adding it to the model, the HR for race was reduced to 1.56 (95% CI, 0.60–4.02; P = .36)."
+      }
+    },
+    {
+      "id": "28472234-bcfi-adj-sig",
+      "cohort": "p416-tcga-brca-bcfi",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Breast cancer-free interval adjusted for age, stage, and race-enriched gene expression signature",
+      "endpointType": "clinical",
+      "population": "TCGA breast cancer-free interval cohort",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "timeOrigin": "diagnosis",
+      "group": "Black (African ancestry)",
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": ["age", "AJCC stage", "race-enriched gene expression signature"]
+      },
+      "estimate": 1.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 4.02
+      },
+      "hypothesisTest": {
+        "pValue": 0.36,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "The racial-enriched gene expression signature was prognostic across all patients (age and stage–adjusted HR, 2.06; 95% CI, 0.95–4.46; P = .066); after adding it to the model, the HR for race was reduced to 1.56 (95% CI, 0.60–4.02; P = .36)."
+      }
+    },
+    {
+      "id": "28472234-os-null",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival by genetic ancestry",
+      "endpointDefinition": "Time from date of diagnosis to date of last contact or death",
+      "endpointType": "clinical",
+      "population": "TCGA invasive breast cancer cohort (154 Black of African ancestry, 776 White of European ancestry)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 930,
+      "groups": [
+        { "group": "Black (African ancestry)" },
+        { "group": "White (European ancestry)" }
+      ],
+      "direction": "No association between race and overall survival across all patients",
+      "statedSignificance": "not-significant",
+      "numbersIn": "eFigure 6 in Supplement 2",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "Race was not associated with overall survival (eFigure 6 in Supplement 2)."
+      },
+      "context": {
+        "location": "Methods › Survival Analysis",
+        "text": "Overall survival was defined as the date of diagnosis to the date of last contact or death (in 930 patients)."
+      }
+    },
+    {
+      "id": "28472234-os-basal-trend",
+      "cohort": "p416-tcga-brca-basal",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival by genetic ancestry in basal-like or triple-negative breast cancer",
+      "endpointType": "clinical",
+      "population": "TCGA invasive breast cancer cohort, basal-like subtype or triple-negative breast cancer subgroup",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "timeOrigin": "diagnosis",
+      "subgroup": {
+        "definition": "Basal-like subtype or triple-negative breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "TCGA invasive breast cancer cohort (n = 930)"
+      },
+      "groups": [
+        { "group": "Black (African ancestry)" },
+        { "group": "White (European ancestry)" }
+      ],
+      "direction": "Black patients with basal-like subtype or TNBC trended toward worse overall survival compared with White patients",
+      "statedSignificance": "trend",
+      "numbersIn": "eFigure 6 in Supplement 2",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "However, blacks with basal-like subtype or TNBCs trended toward worse overall survival compared with whites in subgroup analyses."
+      }
+    },
+    {
+      "id": "28472234-ror-comparison",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "stated-comparison",
+      "endpoint": "PAM50 risk of recurrence score by genetic ancestry",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (154 Black of African ancestry, 776 White of European ancestry)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "groups": [
+        { "group": "Black (African ancestry)" },
+        { "group": "White (European ancestry)" }
+      ],
+      "direction": "Black patients had a higher PAM50 risk of recurrence score than White patients, most pronounced in non-basal-like or non-TNBC subtypes",
+      "numbersIn": "Figure 2, D-F",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "By contrast, blacks had a higher PAM50 risk of recurrence score than whites, with the difference most pronounced in non–basal-like cancers or non-TNBCs (Figure 2, D–F)."
+      }
+    },
+    {
+      "id": "28472234-nonprognostic-biomarkers",
+      "cohort": "p416-tcga-brca-bcfi",
+      "kind": "stated-comparison",
+      "endpoint": "Prognostic association of caspase-8, Src, PIK3CA mutation, MYC amplification, and four race-differing CNAs with breast cancer-free interval",
+      "endpointType": "clinical",
+      "population": "TCGA breast cancer-free interval cohort",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "groups": [
+        { "group": "Altered or higher biomarker level" },
+        { "group": "Unaltered or lower biomarker level" }
+      ],
+      "direction": "Caspase-8, Src, PIK3CA mutation, MYC amplification, and the four race-differing CNAs were not prognostic factors for BCFI",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Breast Cancer Recurrence and Survival by Race",
+        "text": "The 2 most significantly differentially expressed proteins (caspase-8 and Src), the PIK3CA mutation, MYC amplification, and the 4 CNAs with different frequencies between racial groups were not prognostic factors for BCFI."
+      }
+    },
+    {
+      "id": "28472234-or-basal-vs-luma",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Odds of basal-like versus luminal A intrinsic subtype",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (154 Black of African ancestry, 776 White of European ancestry)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "analysis": "primary",
+      "group": "Black (African ancestry)",
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["age"]
+      },
+      "estimate": 3.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.46,
+        "upper": 5.87
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Molecular Portraits of Breast Tumors by Race",
+        "text": "After adjusting for age, black patients had a higher odds of basal-like (odds ratio, 3.80; 95% CI, 2.46–5.87; P < .001) and HER2-enriched (odds ratio, 2.22; 95% CI, 1.10–4.47; P = .027) breast cancer subtypes than white patients, with the luminal A subtype as the reference."
+      }
+    },
+    {
+      "id": "28472234-or-her2-vs-luma",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Odds of HER2-enriched versus luminal A intrinsic subtype",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (154 Black of African ancestry, 776 White of European ancestry)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "analysis": "primary",
+      "group": "Black (African ancestry)",
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["age"]
+      },
+      "estimate": 2.22,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.1,
+        "upper": 4.47
+      },
+      "hypothesisTest": {
+        "pValue": 0.027,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Molecular Portraits of Breast Tumors by Race",
+        "text": "After adjusting for age, black patients had a higher odds of basal-like (odds ratio, 3.80; 95% CI, 2.46–5.87; P < .001) and HER2-enriched (odds ratio, 2.22; 95% CI, 1.10–4.47; P = .027) breast cancer subtypes than white patients, with the luminal A subtype as the reference."
+      }
+    },
+    {
+      "id": "28472234-t1-age",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "continuous-summary",
+      "endpoint": "Age at breast cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "TCGA invasive breast cancer cohort (White n = 776, Black n = 154)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "measure": "Age at diagnosis",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "White (European ancestry)",
+          "n": 776,
+          "summary": {
+            "statistic": "mean",
+            "value": 59.51,
+            "spread": { "type": "sd", "value": 13.11 }
+          }
+        },
+        {
+          "group": "Black (African ancestry)",
+          "n": 154,
+          "summary": {
+            "statistic": "mean",
+            "value": 55.66,
+            "spread": { "type": "sd", "value": 13.01 }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0009,
+        "relation": "equal",
+        "test": "Wilcoxon rank sum test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 1, Age at diagnosis",
+        "text": "Age at diagnosis, mean (SD), y | 59.51 (13.11) | 55.66 (13.01) | .0009b"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | White (n = 776) | Black (n = 154) | P Value"
+      },
+      "context": {
+        "location": "Table 1 footnote b",
+        "text": "b Wilcoxon rank sum test. All other comparisons are by Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t1-pam50-luma",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "reported-percentage",
+      "endpoint": "PAM50 luminal A subtype prevalence",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (White n = 776 with one missing PAM50, Black n = 154)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "assessment": "RNA-sequencing PAM50 intrinsic subtype classification",
+      "groups": [
+        { "group": "White (European ancestry)", "numerator": 432, "denominator": 776, "percent": 55.7 },
+        { "group": "Black (African ancestry)", "numerator": 52, "denominator": 154, "percent": 33.8 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Fisher exact test across all PAM50 subtypes"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 1, PAM50 subtype, Luminal A",
+        "text": "Luminal A | 432 (55.7) | 52 (33.8) | <.0001"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | White (n = 776) | Black (n = 154) | P Value"
+      },
+      "context": {
+        "location": "Table 1 footnote b",
+        "text": "b Wilcoxon rank sum test. All other comparisons are by Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t1-pam50-lumb",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "reported-percentage",
+      "endpoint": "PAM50 luminal B subtype prevalence",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (White n = 776 with one missing PAM50, Black n = 154)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "assessment": "RNA-sequencing PAM50 intrinsic subtype classification",
+      "groups": [
+        { "group": "White (European ancestry)", "numerator": 161, "denominator": 776, "percent": 20.7 },
+        { "group": "Black (African ancestry)", "numerator": 27, "denominator": 154, "percent": 17.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 1, PAM50 subtype, Luminal B",
+        "text": "Luminal B | 161 (20.7) | 27 (17.5)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | White (n = 776) | Black (n = 154) | P Value"
+      }
+    },
+    {
+      "id": "28472234-t1-pam50-her2",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "reported-percentage",
+      "endpoint": "PAM50 HER2-enriched subtype prevalence",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (White n = 776 with one missing PAM50, Black n = 154)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "assessment": "RNA-sequencing PAM50 intrinsic subtype classification",
+      "groups": [
+        { "group": "White (European ancestry)", "numerator": 44, "denominator": 776, "percent": 5.7 },
+        { "group": "Black (African ancestry)", "numerator": 12, "denominator": 154, "percent": 7.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 1, PAM50 subtype, HER2",
+        "text": "HER2 | 44 (5.7) | 12 (7.8)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | White (n = 776) | Black (n = 154) | P Value"
+      }
+    },
+    {
+      "id": "28472234-t1-pam50-basal",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "reported-percentage",
+      "endpoint": "PAM50 basal-like subtype prevalence",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (White n = 776 with one missing PAM50, Black n = 154)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "assessment": "RNA-sequencing PAM50 intrinsic subtype classification",
+      "groups": [
+        { "group": "White (European ancestry)", "numerator": 114, "denominator": 776, "percent": 14.7 },
+        { "group": "Black (African ancestry)", "numerator": 56, "denominator": 154, "percent": 36.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 1, PAM50 subtype, Basal",
+        "text": "Basal | 114 (14.7) | 56 (36.4)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | White (n = 776) | Black (n = 154) | P Value"
+      }
+    },
+    {
+      "id": "28472234-t1-pam50-normal",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "reported-percentage",
+      "endpoint": "PAM50 normal-like subtype prevalence",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (White n = 776 with one missing PAM50, Black n = 154)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "assessment": "RNA-sequencing PAM50 intrinsic subtype classification",
+      "groups": [
+        { "group": "White (European ancestry)", "numerator": 24, "denominator": 776, "percent": 3.1 },
+        { "group": "Black (African ancestry)", "numerator": 7, "denominator": 154, "percent": 4.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 1, PAM50 subtype, Normal",
+        "text": "Normal | 24 (3.1) | 7 (4.5)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | White (n = 776) | Black (n = 154) | P Value"
+      }
+    },
+    {
+      "id": "28472234-t1-er-pos",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "reported-percentage",
+      "endpoint": "Estrogen receptor positivity",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (White n = 776, Black n = 154)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "ER",
+      "assessment": "Clinical estrogen receptor status in TCGA (Fisher exact test comparing positive and negative cases only)",
+      "groups": [
+        { "group": "White (European ancestry)", "numerator": 597, "denominator": 776, "percent": 76.9 },
+        { "group": "Black (African ancestry)", "numerator": 94, "denominator": 154, "percent": 61.0 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Fisher exact test (positive and negative cases only)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 1, ER, Positive",
+        "text": "Positive | 597 (76.9) | 94 (61.0) | <.0001c"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | White (n = 776) | Black (n = 154) | P Value"
+      },
+      "context": {
+        "location": "Table 1 footnote c",
+        "text": "c Statistical tests were performed using counts of positive and negative cases only."
+      }
+    },
+    {
+      "id": "28472234-t1-er-neg",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "reported-percentage",
+      "endpoint": "Estrogen receptor negativity",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (White n = 776, Black n = 154)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "ER",
+      "assessment": "Clinical estrogen receptor status in TCGA",
+      "groups": [
+        { "group": "White (European ancestry)", "numerator": 138, "denominator": 776, "percent": 17.8 },
+        { "group": "Black (African ancestry)", "numerator": 60, "denominator": 154, "percent": 39.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 1, ER, Negative",
+        "text": "Negative | 138 (17.8) | 60 (39.0)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | White (n = 776) | Black (n = 154) | P Value"
+      }
+    },
+    {
+      "id": "28472234-t1-pr-pos",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "reported-percentage",
+      "endpoint": "Progesterone receptor positivity",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (White n = 776, Black n = 154)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "PR",
+      "assessment": "Clinical progesterone receptor status in TCGA (Fisher exact test comparing positive and negative cases only)",
+      "groups": [
+        { "group": "White (European ancestry)", "numerator": 519, "denominator": 776, "percent": 66.9 },
+        { "group": "Black (African ancestry)", "numerator": 79, "denominator": 154, "percent": 51.3 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Fisher exact test (positive and negative cases only)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 1, PR, Positive",
+        "text": "Positive | 519 (66.9) | 79 (51.3) | <.0001c"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | White (n = 776) | Black (n = 154) | P Value"
+      },
+      "context": {
+        "location": "Table 1 footnote c",
+        "text": "c Statistical tests were performed using counts of positive and negative cases only."
+      }
+    },
+    {
+      "id": "28472234-t1-pr-neg",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "reported-percentage",
+      "endpoint": "Progesterone receptor negativity",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (White n = 776, Black n = 154)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "PR",
+      "assessment": "Clinical progesterone receptor status in TCGA",
+      "groups": [
+        { "group": "White (European ancestry)", "numerator": 213, "denominator": 776, "percent": 27.4 },
+        { "group": "Black (African ancestry)", "numerator": 75, "denominator": 154, "percent": 48.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 1, PR, Negative",
+        "text": "Negative | 213 (27.4) | 75 (48.7)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | White (n = 776) | Black (n = 154) | P Value"
+      }
+    },
+    {
+      "id": "28472234-t1-her2-pos",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "reported-percentage",
+      "endpoint": "Clinical HER2 positivity",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (White n = 776, Black n = 154)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "HER2",
+      "assessment": "Clinical HER2 status in TCGA (Fisher exact test comparing positive and negative cases only)",
+      "groups": [
+        { "group": "White (European ancestry)", "numerator": 110, "denominator": 776, "percent": 14.2 },
+        { "group": "Black (African ancestry)", "numerator": 20, "denominator": 154, "percent": 13.0 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.8,
+        "relation": "equal",
+        "test": "Fisher exact test (positive and negative cases only)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 1, HER2, Positive",
+        "text": "Positive | 110 (14.2) | 20 (13.0) | .80c"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | White (n = 776) | Black (n = 154) | P Value"
+      },
+      "context": {
+        "location": "Table 1 footnote c",
+        "text": "c Statistical tests were performed using counts of positive and negative cases only."
+      }
+    },
+    {
+      "id": "28472234-t1-her2-neg",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "reported-percentage",
+      "endpoint": "Clinical HER2 negativity",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (White n = 776, Black n = 154)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "HER2",
+      "assessment": "Clinical HER2 status in TCGA",
+      "groups": [
+        { "group": "White (European ancestry)", "numerator": 648, "denominator": 776, "percent": 83.5 },
+        { "group": "Black (African ancestry)", "numerator": 129, "denominator": 154, "percent": 83.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 1, HER2, Negative",
+        "text": "Negative | 648 (83.5) | 129 (83.8)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | White (n = 776) | Black (n = 154) | P Value"
+      }
+    },
+    {
+      "id": "28472234-t2-tp53",
+      "cohort": "p416-tcga-brca-mut",
+      "kind": "reported-percentage",
+      "endpoint": "Somatic TP53 mutation frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer somatic mutation cohort (Black n = 118, White n = 748)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "TP53 mutation",
+      "assessment": "Coding somatic mutation frequency (unadjusted Fisher exact test; PAM50-adjusted P = .85)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 61, "denominator": 118, "percent": 51.7 },
+        { "group": "White (European ancestry)", "numerator": 234, "denominator": 748, "percent": 31.3 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.000025,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Mutation, TP53",
+        "text": "TP53 | 61/118 (51.7) | 234/748 (31.3) | 2.5 × 10−5 | .85"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-tp53-adj",
+      "cohort": "p416-tcga-brca-mut",
+      "kind": "comparison-test",
+      "endpoint": "Somatic TP53 mutation frequency adjusted for PAM50 subtype",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer somatic mutation cohort (Black n = 118, White n = 748)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "TP53 mutation",
+      "groups": ["Black (African ancestry)", "White (European ancestry)"],
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["PAM50 subtype"]
+      },
+      "hypothesisTest": {
+        "pValue": 0.85,
+        "relation": "equal",
+        "test": "Logistic regression adjusted for PAM50 subtype"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Mutation, TP53",
+        "text": "TP53 | 61/118 (51.7) | 234/748 (31.3) | 2.5 × 10−5 | .85"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote c",
+        "text": "c Adjusted for PAM50 subtype."
+      }
+    },
+    {
+      "id": "28472234-t2-pik3ca",
+      "cohort": "p416-tcga-brca-mut",
+      "kind": "reported-percentage",
+      "endpoint": "Somatic PIK3CA mutation frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer somatic mutation cohort (Black n = 118, White n = 748)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "PIK3CA mutation",
+      "assessment": "Coding somatic mutation frequency (unadjusted Fisher exact test; PAM50-adjusted P = .60)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 28, "denominator": 118, "percent": 23.7 },
+        { "group": "White (European ancestry)", "numerator": 266, "denominator": 748, "percent": 35.6 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Mutation, PIK3CA",
+        "text": "PIK3CA | 28/118 (23.7) | 266/748 (35.6) | .012 | .60"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-pik3ca-adj",
+      "cohort": "p416-tcga-brca-mut",
+      "kind": "comparison-test",
+      "endpoint": "Somatic PIK3CA mutation frequency adjusted for PAM50 subtype",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer somatic mutation cohort (Black n = 118, White n = 748)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "PIK3CA mutation",
+      "groups": ["Black (African ancestry)", "White (European ancestry)"],
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["PAM50 subtype"]
+      },
+      "hypothesisTest": {
+        "pValue": 0.6,
+        "relation": "equal",
+        "test": "Logistic regression adjusted for PAM50 subtype"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Mutation, PIK3CA",
+        "text": "PIK3CA | 28/118 (23.7) | 266/748 (35.6) | .012 | .60"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote c",
+        "text": "c Adjusted for PAM50 subtype."
+      }
+    },
+    {
+      "id": "28472234-t2-fbxw7",
+      "cohort": "p416-tcga-brca-mut",
+      "kind": "reported-percentage",
+      "endpoint": "Somatic FBXW7 mutation frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer somatic mutation cohort (Black n = 118, White n = 748)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "FBXW7 mutation",
+      "assessment": "Coding somatic mutation frequency (unadjusted Fisher exact test; PAM50-adjusted P = .10)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 5, "denominator": 118, "percent": 4.2 },
+        { "group": "White (European ancestry)", "numerator": 9, "denominator": 748, "percent": 1.2 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Mutation, FBXW7",
+        "text": "FBXW7 | 5/118 (4.2) | 9/748 (1.2) | .031 | .10"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-fbxw7-adj",
+      "cohort": "p416-tcga-brca-mut",
+      "kind": "comparison-test",
+      "endpoint": "Somatic FBXW7 mutation frequency adjusted for PAM50 subtype",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer somatic mutation cohort (Black n = 118, White n = 748)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "FBXW7 mutation",
+      "groups": ["Black (African ancestry)", "White (European ancestry)"],
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["PAM50 subtype"]
+      },
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "equal",
+        "test": "Logistic regression adjusted for PAM50 subtype"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Mutation, FBXW7",
+        "text": "FBXW7 | 5/118 (4.2) | 9/748 (1.2) | .031 | .10"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote c",
+        "text": "c Adjusted for PAM50 subtype."
+      }
+    },
+    {
+      "id": "28472234-t2-del-8p23",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "reported-percentage",
+      "endpoint": "8p23/CSMD1 DNA deletion frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "8p23/CSMD1 deletion",
+      "assessment": "GISTIC recurrent DNA deletion frequency (unadjusted Fisher exact test; PAM50-adjusted P = .41)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 22, "denominator": 152, "percent": 14.5 },
+        { "group": "White (European ancestry)", "numerator": 66, "denominator": 759, "percent": 8.7 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.035,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Deletion, 8p23/CSMD1",
+        "text": "8p23/CSMD1 | 22/152 (14.5) | 66/759 (8.7) | .035 | .41"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-del-13q14",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "reported-percentage",
+      "endpoint": "13q14/RB1 DNA deletion frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "13q14/RB1 deletion",
+      "assessment": "GISTIC recurrent DNA deletion frequency (unadjusted Fisher exact test; PAM50-adjusted P = .37)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 13, "denominator": 152, "percent": 8.6 },
+        { "group": "White (European ancestry)", "numerator": 31, "denominator": 759, "percent": 4.1 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.035,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Deletion, 13q14/RB1",
+        "text": "13q14/RB1 | 13/152 (8.6) | 31/759 (4.1) | .035 | .37"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-del-11q23",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "reported-percentage",
+      "endpoint": "11q23.1 DNA deletion frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "11q23.1 deletion",
+      "assessment": "GISTIC recurrent DNA deletion frequency (unadjusted Fisher exact test; PAM50-adjusted P = .023)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 6, "denominator": 152, "percent": 3.9 },
+        { "group": "White (European ancestry)", "numerator": 10, "denominator": 759, "percent": 1.3 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.037,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Deletion, 11q23.1",
+        "text": "11q23.1 | 6/152 (3.9) | 10/759 (1.3) | .037 | .023"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-del-11q23-adj",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "comparison-test",
+      "endpoint": "11q23.1 DNA deletion frequency adjusted for PAM50 subtype",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "11q23.1 deletion",
+      "groups": ["Black (African ancestry)", "White (European ancestry)"],
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["PAM50 subtype"]
+      },
+      "hypothesisTest": {
+        "pValue": 0.023,
+        "relation": "equal",
+        "test": "Logistic regression adjusted for PAM50 subtype"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Deletion, 11q23.1",
+        "text": "11q23.1 | 6/152 (3.9) | 10/759 (1.3) | .037 | .023"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote c",
+        "text": "c Adjusted for PAM50 subtype."
+      }
+    },
+    {
+      "id": "28472234-t2-del-21q21",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "reported-percentage",
+      "endpoint": "21q21.1 DNA deletion frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "21q21.1 deletion",
+      "assessment": "GISTIC recurrent DNA deletion frequency (unadjusted Fisher exact test; PAM50-adjusted P = .031)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 5, "denominator": 152, "percent": 3.3 },
+        { "group": "White (European ancestry)", "numerator": 8, "denominator": 759, "percent": 1.1 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Deletion, 21q21.1",
+        "text": "21q21.1 | 5/152 (3.3) | 8/759 (1.1) | .050 | .031"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-del-21q21-adj",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "comparison-test",
+      "endpoint": "21q21.1 DNA deletion frequency adjusted for PAM50 subtype",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "21q21.1 deletion",
+      "groups": ["Black (African ancestry)", "White (European ancestry)"],
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["PAM50 subtype"]
+      },
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal",
+        "test": "Logistic regression adjusted for PAM50 subtype"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Deletion, 21q21.1",
+        "text": "21q21.1 | 5/152 (3.3) | 8/759 (1.1) | .050 | .031"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote c",
+        "text": "c Adjusted for PAM50 subtype."
+      }
+    },
+    {
+      "id": "28472234-t2-amp-8q24-myc",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "reported-percentage",
+      "endpoint": "8q24.21/MYC DNA amplification frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "8q24.21/MYC amplification",
+      "assessment": "GISTIC recurrent DNA amplification frequency (unadjusted Fisher exact test; PAM50-adjusted P = .44)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 47, "denominator": 152, "percent": 30.9 },
+        { "group": "White (European ancestry)", "numerator": 155, "denominator": 759, "percent": 20.4 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0072,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Amplification, 8q24.21/MYC",
+        "text": "8q24.21/MYC | 47/152 (30.9) | 155/759 (20.4) | .0072 | .44"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-amp-8p12",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "reported-percentage",
+      "endpoint": "8p12 DNA amplification frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "8p12 amplification",
+      "assessment": "GISTIC recurrent DNA amplification frequency (unadjusted Fisher exact test; PAM50-adjusted P = 6.4e-4)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 20, "denominator": 152, "percent": 13.2 },
+        { "group": "White (European ancestry)", "numerator": 43, "denominator": 759, "percent": 5.7 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0024,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Amplification, 8p12",
+        "text": "8p12 | 20/152 (13.2) | 43/759 (5.7) | .0024 | 6.4 × 10−4"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-amp-8p12-adj",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "comparison-test",
+      "endpoint": "8p12 DNA amplification frequency adjusted for PAM50 subtype",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "8p12 amplification",
+      "groups": ["Black (African ancestry)", "White (European ancestry)"],
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["PAM50 subtype"]
+      },
+      "hypothesisTest": {
+        "pValue": 0.00064,
+        "relation": "equal",
+        "test": "Logistic regression adjusted for PAM50 subtype"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Amplification, 8p12",
+        "text": "8p12 | 20/152 (13.2) | 43/759 (5.7) | .0024 | 6.4 × 10−4"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote c",
+        "text": "c Adjusted for PAM50 subtype."
+      }
+    },
+    {
+      "id": "28472234-t2-amp-8q11",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "reported-percentage",
+      "endpoint": "8q11 DNA amplification frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "8q11 amplification",
+      "assessment": "GISTIC recurrent DNA amplification frequency (unadjusted Fisher exact test; PAM50-adjusted P = .14)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 16, "denominator": 152, "percent": 10.5 },
+        { "group": "White (European ancestry)", "numerator": 45, "denominator": 759, "percent": 5.9 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.049,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Amplification, 8q11",
+        "text": "8q11 | 16/152 (10.5) | 45/759 (5.9) | .049 | .14"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-amp-19q12-ccne1",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "reported-percentage",
+      "endpoint": "19q12/CCNE1 DNA amplification frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "19q12/CCNE1 amplification",
+      "assessment": "GISTIC recurrent DNA amplification frequency (unadjusted Fisher exact test; PAM50-adjusted P = .25)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 14, "denominator": 152, "percent": 9.2 },
+        { "group": "White (European ancestry)", "numerator": 27, "denominator": 759, "percent": 3.6 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0046,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Amplification, 19q12/CCNE1",
+        "text": "19q12/CCNE1 | 14/152 (9.2) | 27/759 (3.6) | .0046 | .25"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-amp-5p15-tert",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "reported-percentage",
+      "endpoint": "5p15/TERT DNA amplification frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "5p15/TERT amplification",
+      "assessment": "GISTIC recurrent DNA amplification frequency (unadjusted Fisher exact test; PAM50-adjusted P = .46)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 10, "denominator": 152, "percent": 6.6 },
+        { "group": "White (European ancestry)", "numerator": 22, "denominator": 759, "percent": 2.9 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.049,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Amplification, 5p15/TERT",
+        "text": "5p15/TERT | 10/152 (6.6) | 22/759 (2.9) | .049 | .46"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-amp-12q15-mdm2",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "reported-percentage",
+      "endpoint": "12q15/MDM2 DNA amplification frequency",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "12q15/MDM2 amplification",
+      "assessment": "GISTIC recurrent DNA amplification frequency (unadjusted Fisher exact test; PAM50-adjusted P = .011)",
+      "groups": [
+        { "group": "Black (African ancestry)", "numerator": 10, "denominator": 152, "percent": 6.6 },
+        { "group": "White (European ancestry)", "numerator": 21, "denominator": 759, "percent": 2.8 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.026,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Amplification, 12q15/MDM2",
+        "text": "12q15/MDM2 | 10/152 (6.6) | 21/759 (2.8) | .026 | .011"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote b",
+        "text": "b Fisher exact test."
+      }
+    },
+    {
+      "id": "28472234-t2-amp-12q15-mdm2-adj",
+      "cohort": "p416-tcga-brca-cna",
+      "kind": "comparison-test",
+      "endpoint": "12q15/MDM2 DNA amplification frequency adjusted for PAM50 subtype",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer DNA copy number cohort (Black n = 152, White n = 759)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "biomarker": "12q15/MDM2 amplification",
+      "groups": ["Black (African ancestry)", "White (European ancestry)"],
+      "referenceGroup": "White (European ancestry)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["PAM50 subtype"]
+      },
+      "hypothesisTest": {
+        "pValue": 0.011,
+        "relation": "equal",
+        "test": "Logistic regression adjusted for PAM50 subtype"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Table 2, Amplification, 12q15/MDM2",
+        "text": "12q15/MDM2 | 10/152 (6.6) | 21/759 (2.8) | .026 | .011"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Black | White"
+      },
+      "context": {
+        "location": "Table 2 footnote c",
+        "text": "c Adjusted for PAM50 subtype."
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "rna-seq",
+      "comparison": "Breast tumours from Black (African ancestry) versus White (European ancestry) patients adjusted for age, batch, and intrinsic subtype",
+      "population": "TCGA invasive breast cancer cohort (154 Black, 776 White)",
+      "groupBasis": "measured-characteristic",
+      "totalSignificant": 142,
+      "thresholds": "Bonferroni-adjusted P < 0.05",
+      "highlightedFeatures": [
+        { "feature": "CRYBB2", "direction": "up" }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Molecular Portraits of Breast Tumors by Race",
+        "text": "After adjusting for subtype, 142 genes had Bonferroni-adjusted P < .05 (eTable 2 in Supplement 1). The top 2 differentially expressed genes were LOC90784 (no OMIM accession number to date) and CRYBB2 (OMIM 123620) (Figure 1)."
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "We showed that CRYBB2 expression was higher in black patients than in white patients within each breast cancer subtype."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Elastic net penalized logistic regression 142-gene expression signature",
+      "predictionTask": "Distinguishing breast tumour samples from Black versus White patients",
+      "evaluationPopulation": "TCGA invasive breast cancer cohort (154 Black, 776 White)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.878,
+      "validation": "cross-validated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Molecular Portraits of Breast Tumors by Race",
+        "text": "Using penalized logistic regression, we developed a gene expression signature from the 142 genes distinguishing breast tumor samples from blacks and whites, with a cross-validation AUROC of 0.878."
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "proteomics",
+      "comparison": "Reverse-phase protein array expression in Black versus White patients adjusted for age, batch, and subtype",
+      "population": "TCGA invasive breast cancer RPPA cohort (114 Black, 631 White)",
+      "groupBasis": "measured-characteristic",
+      "featuresTested": 215,
+      "totalSignificant": 2,
+      "thresholds": "FDR < 0.05 (25 nominally significant; only caspase-8 had Bonferroni-adjusted P < 0.05)",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Molecular Portraits of Breast Tumors by Race",
+        "text": "We found 25 proteins differentially expressed between tumors from blacks and whites after adjusting for age, batch, and subtype (eTable 3 in Supplement 1). Expression of these proteins can moderately distinguish black and white patients (eFigure 2 in Supplement 2). Two proteins (caspase-8 and Src) had FDRs less than 0.05, but onlycaspase-8 had P < .05 after Bonferroni adjustment."
+      },
+      "context": {
+        "location": "Methods › Protein Expression",
+        "text": "Reverse phase protein array data contain expression levels for 215 proteins and phosphorylated proteins for 745 patients (114 black and 631 white)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Two-protein (caspase-8 and Src) multivariable logistic regression model",
+      "predictionTask": "Distinguishing breast tumour samples from Black versus White patients",
+      "evaluationPopulation": "TCGA invasive breast cancer RPPA cohort (114 Black, 631 White)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.629,
+      "n": 745,
+      "validation": "cross-validated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Molecular Portraits of Breast Tumors by Race",
+        "text": "A logistic regression model that included the 2 proteins yielded an AUROC of 0.629 in the cross-validation analysis."
+      },
+      "context": {
+        "location": "Methods › Protein Expression",
+        "text": "Reverse phase protein array data contain expression levels for 215 proteins and phosphorylated proteins for 745 patients (114 black and 631 white)."
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "Cancer-associated hypermethylation TSS DNA methylation probes (13,811 tested) in Black versus White patients adjusted for age, tumour purity, and subtype",
+      "population": "TCGA invasive breast cancer DNA methylation cohort (124 Black, 517 White)",
+      "groupBasis": "measured-characteristic",
+      "totalSignificant": 9,
+      "upregulated": 9,
+      "thresholds": "Multiple testing adjusted P < 0.001",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Molecular Portraits of Breast Tumors by Race",
+        "text": "We identified 9 hypermethylated DNA methylation probes significantly associated with race after adjusting for age, tumor purity, and subtype (multiple testing adjusted P < .001). The DNA methylation levels of all 9 probes were higher in blacks (eFigure 4 in Supplement 2)."
+      },
+      "context": {
+        "location": "Methods › DNA Methylation",
+        "text": "Of 480 721 probes, we identified 13 811 cancer-associated hypermethylation probes located within 1500 base pairs of a transcription start site and 9436 cancer-associated hypomethylation probes that overlapped with putative enhancer regions (eMethods in Supplement 2)."
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "Cancer-associated hypomethylated enhancer DNA methylation probes in Black versus White patients adjusted for age, tumour purity, and subtype",
+      "population": "TCGA invasive breast cancer DNA methylation cohort (124 Black, 517 White)",
+      "groupBasis": "measured-characteristic",
+      "featuresTested": 9436,
+      "totalSignificant": 7,
+      "downregulated": 7,
+      "thresholds": "Multiple testing adjusted P < 0.001",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Molecular Portraits of Breast Tumors by Race",
+        "text": "Of the hypomethylated enhancer probes, 7 were significantly associated with race after adjusting for age, tumor purity, and subtype (multiple testing adjusted P < .001). The DNA methylation levels were lower in black patients than in white patients, suggesting that enhancers at these loci maybe more active in black patients (eFigure 5 in Supplement 2)."
+      },
+      "context": {
+        "location": "Methods › DNA Methylation",
+        "text": "Of 480 721 probes, we identified 13 811 cancer-associated hypermethylation probes located within 1500 base pairs of a transcription start site and 9436 cancer-associated hypomethylation probes that overlapped with putative enhancer regions (eMethods in Supplement 2)."
+      }
+    },
+    {
+      "kind": "pathway-enrichment",
+      "assay": "rna-seq",
+      "database": "KEGG",
+      "comparison": "142 genes differentially expressed between Black and White breast cancer patients after subtype adjustment",
+      "population": "TCGA invasive breast cancer cohort (154 Black, 776 White)",
+      "groupBasis": "measured-characteristic",
+      "geneSetSize": 142,
+      "pathways": [
+        { "name": "Ether lipid metabolism", "direction": "enriched", "adjustedP": 0.023, "adjustedPRelation": "equal" },
+        { "name": "Alpha-linolenic acid metabolism", "direction": "enriched", "adjustedP": 0.049, "adjustedPRelation": "equal" }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Discussion",
+        "text": "We conducted Kyoto Encyclopedia of Genes and Genomes (KEGG) pathway analysis of the 142 genes differentially expressed between blacks and whites and found an enrichment in ether lipid (P = .023) and alpha-linolenic acid (P = .049) metabolic pathways."
+      }
+    },
+    {
+      "id": "28472234-heritability-subtype",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "continuous-summary",
+      "endpoint": "Genome-wide germline heritability of basal versus non-basal breast cancer subtype",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort with Affymetrix germline genotype data",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Proportion of intrinsic breast cancer subtype variation explained by genome-wide germline variants (GCTA mixed-effects model)",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "TCGA breast cancer cohort",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 43.6,
+            "spread": { "type": "sem", "value": 24.5 }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 1.5e-14,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Germline Variants and the Heritability of Breast Cancer Subtypes",
+        "text": "In a heritability analysis of breast cancer subtype, we found that 43.6% (SE, 24.5%; P = 1.5 × 10−14) of subtype variation can be explained by genome-wide germline variants."
+      }
+    },
+    {
+      "id": "28472234-heritability-esr1",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "continuous-summary",
+      "endpoint": "Genome-wide germline heritability of ESR1 tumour gene expression",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort with Affymetrix germline genotype data",
+      "groupBasis": "single-group",
+      "biomarker": "ESR1",
+      "measure": "Heritability of continuous ESR1 gene expression (GCTA mixed-effects model)",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "TCGA breast cancer cohort",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 39.8,
+            "spread": { "type": "sem", "value": 16.0 }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 1.3e-14,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Germline Variants and the Heritability of Breast Cancer Subtypes",
+        "text": "We estimated the heritability of ESR1 (OMIM 133430) and ERBB2/HER2 (OMIM 164870) gene expression as continuous variables and found the heritability of ESR1 to be 39.8% (SE, 16.0%; P = 1.3 × 10−14) and the heritability of ERBB2/HER2 to be 17.3% (SE, 16.1%; P = .098)."
+      }
+    },
+    {
+      "id": "28472234-heritability-erbb2",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "continuous-summary",
+      "endpoint": "Genome-wide germline heritability of ERBB2/HER2 tumour gene expression",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort with Affymetrix germline genotype data",
+      "groupBasis": "single-group",
+      "biomarker": "ERBB2/HER2",
+      "measure": "Heritability of continuous ERBB2/HER2 gene expression (GCTA mixed-effects model)",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "TCGA breast cancer cohort",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 17.3,
+            "spread": { "type": "sem", "value": 16.1 }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.098,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Germline Variants and the Heritability of Breast Cancer Subtypes",
+        "text": "We estimated the heritability of ESR1 (OMIM 133430) and ERBB2/HER2 (OMIM 164870) gene expression as continuous variables and found the heritability of ESR1 to be 39.8% (SE, 16.0%; P = 1.3 × 10−14) and the heritability of ERBB2/HER2 to be 17.3% (SE, 16.1%; P = .098)."
+      }
+    },
+    {
+      "id": "28472234-prs-er-pos",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "score-difference",
+      "endpoint": "Estrogen receptor-positive polygenic risk score difference by ancestry",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (154 Black of African ancestry, 776 White of European ancestry)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "instrument": "89-SNP ER-positive breast cancer polygenic risk score",
+      "group": "Black (African ancestry)",
+      "referenceGroup": "White (European ancestry)",
+      "difference": 0.24,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 2.3e-5,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Germline Variants and the Heritability of Breast Cancer Subtypes",
+        "text": "The ER-positive PRS built from 89 known susceptibility variants was higher in blacks than in whites (difference, 0.24; P = 2.3 × 10−5), while the ER-negative PRS was much higher in blacks than in whites (difference, 0.48; P = 2.8 × 10−11)."
+      }
+    },
+    {
+      "id": "28472234-prs-er-neg",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "score-difference",
+      "endpoint": "Estrogen receptor-negative polygenic risk score difference by ancestry",
+      "endpointType": "biomarker",
+      "population": "TCGA invasive breast cancer cohort (154 Black of African ancestry, 776 White of European ancestry)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "genetic-ancestry",
+      "instrument": "89-SNP ER-negative breast cancer polygenic risk score",
+      "group": "Black (African ancestry)",
+      "referenceGroup": "White (European ancestry)",
+      "difference": 0.48,
+      "direction": "higher",
+      "hypothesisTest": {
+        "pValue": 2.8e-11,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Germline Variants and the Heritability of Breast Cancer Subtypes",
+        "text": "The ER-positive PRS built from 89 known susceptibility variants was higher in blacks than in whites (difference, 0.24; P = 2.3 × 10−5), while the ER-negative PRS was much higher in blacks than in whites (difference, 0.48; P = 2.8 × 10−11)."
+      }
+    },
+    {
+      "id": "28472234-snps-race-diff",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "observed-proportion",
+      "endpoint": "Breast cancer susceptibility SNPs differing in allele frequency by race",
+      "endpointType": "biomarker",
+      "population": "Known breast cancer susceptibility loci analysed in TCGA invasive breast cancer cohort",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "Case-only Fisher exact test comparing allele frequencies between Black and White patients",
+      "groups": [
+        {
+          "group": "Known breast cancer susceptibility SNPs",
+          "numerator": 76,
+          "denominator": 89
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Germline Variants and the Heritability of Breast Cancer Subtypes",
+        "text": "We found significant allele frequency differences between blacks and whites for 76 of 89 breast cancer susceptibility SNPs in case-only analyses (eTable 7 in Supplement 1)."
+      }
+    },
+    {
+      "id": "28472234-snps-subtype-assoc",
+      "cohort": "p416-tcga-brca-all",
+      "kind": "observed-proportion",
+      "endpoint": "Breast cancer susceptibility SNPs associated with intrinsic subtype after race adjustment",
+      "endpointType": "biomarker",
+      "population": "Known breast cancer susceptibility loci analysed in TCGA invasive breast cancer cohort",
+      "analysisUnit": "variants",
+      "groupBasis": "single-group",
+      "assessment": "Logistic regression of intrinsic subtype adjusted for genetic ancestry",
+      "groups": [
+        {
+          "group": "Known breast cancer susceptibility SNPs",
+          "numerator": 4,
+          "denominator": 89
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5671371/",
+        "location": "Results › Germline Variants and the Heritability of Breast Cancer Subtypes",
+        "text": "After adjusting for race, 4 SNPs were significantly associated with intrinsic subtype (eTable 8 in Supplement 1)."
+      },
+      "context": {
+        "location": "Results › Germline Variants and the Heritability of Breast Cancer Subtypes",
+        "text": "We found significant allele frequency differences between blacks and whites for 76 of 89 breast cancer susceptibility SNPs in case-only analyses (eTable 7 in Supplement 1)."
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
  * The ingestion ledger: who was given which papers, what each pool cost, and what it yielded.
  *
  *   npx tsx scripts/reasoning/ingestion-ledger.ts plan --wave 2026-12-w30 --pools 188,189 --per 4 \
- *       (--candidates top-backfill.json | --pmids 1,2,3) [--base <sha>] [--claim convex] [--lease-until <ISO time>] [--write]
+ *       (--candidates top-backfill.json | --pmids 1,2,3) [--base <sha>] [--baseline-json base.json] [--claim convex] [--lease-until <ISO time>] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts record --pool 188 --branch t3/pool-188 [--commit <sha>] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts merge --pool 188 --commit <sha> [--dropped 123,456] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts replay [--write]
@@ -39,7 +39,8 @@ import holdout from "../../docs/ingestion/cohort-holdout.json";
 import { parseArgs } from "node:util";
 import { splitAntigravityModel, trajectory, type Trajectory } from "./worker-trajectory";
 import { appendEvent, drain, exportLedger, importLedger, mirror, reserve, spanDirectory } from "./ledger-mirror";
-import { resultLocator } from "./result-locator";
+import { readWaveBaseline } from "./wave-baseline";
+import { resultLocator, resultQuotes, type HeaderQuote } from "./result-locator";
 import { diagnose, formatDiagnosis, parseTranscript } from "./agent-diagnose";
 
 export const LEDGER = resolve("docs/ingestion/ledger.jsonl");
@@ -430,9 +431,10 @@ export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "
   return { runs, seconds, gateStart, worktree, gateJobs, firstBatchPassed, firstBatchFailures, spans };
 }
 
-type ResultRow = { id?: string; source?: { section?: string; location?: string; text?: string } };
+type ResultRow = { id?: string; contextHeader?: HeaderQuote; source?: { section?: string; location?: string; text?: string } };
 export type SpanCheck = { pmid: string; pmcid: string; result: string; status: string; sha256?: string; location?: string; quoteHash?: string };
-type ChangedSpan = { pmid: string; id: string; location?: string; quoteHash: string };
+type Quote = { id: string; location?: string; quoteHash: string };
+type ChangedSpan = Quote & { pmid: string; header?: Quote };
 
 export function spanReceipt(checks: SpanCheck[], options?: {strict?: boolean; supplements?: boolean}) {
   const statuses: Record<string,number> = {};
@@ -453,10 +455,15 @@ export function verificationYield(changes: ChangedSpan[], assignment: Assign, ch
   const byPmid: Record<string, number> = {};
   for (const row of changes) {
     const source = assignment.sources?.[row.pmid];
-    const matches = checks.filter(c => c.pmid === row.pmid && c.result === row.id);
-    const c = matches[0];
-    if (!source || matches.length !== 1 || c.pmcid !== source.pmcid || c.sha256 !== source.sha256 ||
-        c.location !== row.location || c.quoteHash !== row.quoteHash || !/^matched-(body|table|footnote|supplement)$/.test(c.status)) continue;
+    if (!source) continue;
+    const verified = (quote: Quote) => {
+      const matches = checks.filter(c => c.pmid === row.pmid && c.result === quote.id);
+      const c = matches[0];
+      return matches.length === 1 && c.pmcid === source.pmcid && c.sha256 === source.sha256 &&
+        c.location === quote.location && c.quoteHash === quote.quoteHash &&
+        (quote === row.header ? c.status === "matched-table" : /^matched-(body|table|footnote|supplement)$/.test(c.status));
+    };
+    if (!verified(row) || (row.header && !verified(row.header))) continue;
     byPmid[row.pmid] = (byPmid[row.pmid] ?? 0) + 1;
   }
   return { byPmid, checked: changes.length };
@@ -474,8 +481,11 @@ export function resultDelta(before: Record<string, ResultRow[]>, after: Record<s
       if (old.has(id)) changed++;
       else added++;
       pmids.add(pmid);
-      if (r.source?.text && r.source.section === "full-text")
-        changes?.push({ pmid, id, location: r.source.location, quoteHash: createHash("sha256").update(r.source.text).digest("hex") });
+      if (changes && r.source?.text && r.source.section === "full-text") {
+        const [primary, header] = resultQuotes(id, { text: r.source.text, location: r.source.location }, r.contextHeader)
+          .map(q => ({ id: q.id, location: q.location, quoteHash: createHash("sha256").update(q.text).digest("hex") }));
+        changes.push({ pmid, ...primary, header });
+      }
     }
   }
   return { added, changed, pmids: [...pmids] };
@@ -675,7 +685,7 @@ async function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   const { values: v } = parseArgs({ args: rest, options: {
     reason: { type: "string" }, model: { type: "string" }, effort: { type: "string" },
-    wave: { type: "string" }, pools: { type: "string" }, per: { type: "string" }, candidates: { type: "string" },
+    "baseline-json": { type: "string" }, wave: { type: "string" }, pools: { type: "string" }, per: { type: "string" }, candidates: { type: "string" },
     pmids: { type: "string" }, base: { type: "string" }, write: { type: "boolean" }, pool: { type: "string" },
     kind: { type: "string" }, verification: { type: "string" }, transcript: { type: "string", multiple: true }, top: { type: "string" },
     hypothesis: { type: "string" }, change: { type: "string" }, metric: { type: "string" },
@@ -719,6 +729,9 @@ async function main() {
       (!requested || !/^[a-z0-9][a-z0-9._-]{0,79}$/i.test(requested.model) || !/^(none|minimal|low|medium|high|very_high|xhigh|max|adaptive)$/.test(requested.effort)))
       throw Error("Provide both --model and --effort");
     if (!v.wave || !v.pools) throw new Error("plan needs --wave and --pools");
+    const base = v.base ? git("rev-parse", v.base) : git("rev-parse", "HEAD");
+    const baseline = v["baseline-json"] && resolve(v["baseline-json"]);
+    if (baseline) readWaveBaseline(baseline, base);
     const pools = list(v.pools);
     const fromFile = v.candidates
       ? (JSON.parse(readFileSync(v.candidates, "utf8")) as { pmid: string }[]).map(p => String(p.pmid)) : [];
@@ -732,7 +745,6 @@ async function main() {
       pools.length * per, await import("./fulltext-digest"));
     console.error(JSON.stringify(stats));
     const plan = deal([...sources.keys()], pools, per);
-    const base = v.base ? git("rev-parse", v.base) : git("rev-parse", "HEAD");
     const template = readFileSync(BRIEF, "utf8");
     for (const s of skipped) console.error(`skip ${s.pmid}: ${s.reason}`);
     const assignments: Assign[] = pools.filter(pool => plan[pool].length).map(pool => ({
@@ -749,6 +761,7 @@ async function main() {
       const pmids = plan[pool];
       if (pmids.length < per) console.error(`pool ${pool} has ${pmids.length} of ${per} papers: too few candidates`);
       console.log(`\n===== POOL ${pool} =====\n` + brief(template, { POOL: pool, WAVE: v.wave, BASE: base.slice(0, 9),
+        BASELINE: baseline ? `Shared wave baseline: \`${baseline}\`.` : "No wave baseline supplied. Report the current score only.",
         PMIDS: pmids.map(p => `${p} (${sources.get(p)!.pmcid})`).join(", ") }));
     }
     return;

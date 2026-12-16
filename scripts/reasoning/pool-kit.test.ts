@@ -24,6 +24,8 @@ it("prints live enums, the lineage rule and both table shapes within eight examp
   expect(output).toContain("analysis (if stated): " + JSON.parse(describeKind("relative-effect", "analysis")).enum.join("|"));
   expect(output).toContain("inference: " + EvidenceLineSchema.shape.inference.options.join("|"));
   expect(output).toContain("crosses no effect");
+  expect(output).toContain('contextHeader: { location: "Table 1", text:');
+  expect(output).toContain("No matching oncology slice? Keep results unbound with additions: {}, readings: [].");
   const rows = output.split("\n").filter(line => line.startsWith("- {")).map(line => PaperResultSchema.parse(JSON.parse(line.slice(2))));
   expect(rows).toHaveLength(8);
   for (const row of rows) expect(resultProblems(row)).toEqual([]);

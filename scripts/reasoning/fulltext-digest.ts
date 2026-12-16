@@ -35,6 +35,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
+import { resultQuotes } from "./result-locator";
 import { inventory, digestOf } from "./region-inventory";
 import { JSDOM } from "jsdom";
 import { checkedArticle, classify, type Span, fetchArticle, findInSupplement, normalize } from "./verify-fulltext-spans";
@@ -363,10 +364,12 @@ export function checkBatch(batch: Record<string, Span[]>, cache = CACHE) {
         doc = checkedArticle(readFileSync(path, "utf8"), { pmid, pmcid }, "cache");
         docs.set(pmcid, doc);
       }
-      const status = classify(source, doc.article);
-      if (status === "in-supplementary-appendix") appendices++;
-      else if (status.startsWith("matched-")) matched++;
-      else problems.push(`${id}: ${status} at ${source.location ?? "unspecified location"}`);
+      for (const quote of resultQuotes(id, source, row.contextHeader)) {
+        const status = classify({ ...source, text: quote.text, location: quote.location }, doc.article, quote.header);
+        if (status === "in-supplementary-appendix") appendices++;
+        else if (status.startsWith("matched-")) matched++;
+        else problems.push(`${quote.id}: ${status} at ${quote.location ?? "unspecified location"}`);
+      }
     }
   }
   return { matched, appendices, problems };

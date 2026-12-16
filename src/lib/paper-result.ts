@@ -12,7 +12,7 @@ const notReached = z.literal("not-reached");
 const notEstimable = z.literal("not-estimable");
 
 /**
- * The sentence(s) a result was read from, verbatim. Every number in the result must appear here.
+ * The result verbatim. Every number must appear here or in a quoted context.
  * `location` names where in the article the text sits when that is not plain prose: "Table 2", "Figure 3 legend",
  * "Supplementary Table S4". A result read from a figure's bars or curves, not its printed numbers, has no source.
  */
@@ -28,6 +28,15 @@ const source = z.strictObject({
   /** Up to 700 characters of prose; a table row block may run to 4,000 when `location` names the table. */
   text: label.max(4000),
 }).refine(s => s.text.length <= 700 || s.location !== undefined, "Text over 700 characters must name its table in location");
+
+const quotedSource = {
+  source,
+  /** A separately checked run of column headings, even when the result itself is in prose. */
+  contextHeader: z.strictObject({
+    location: label.regex(/^table\s+\d+[a-z]?\b/i, "Name the numbered table"),
+    text: label.max(700).regex(/[^|\s]/, "Quote the header cells"),
+  }).optional(),
+};
 
 /**
  * A second verbatim span for the numbers that describe the analysis rather than the result: follow-up, doses, the
@@ -450,7 +459,7 @@ const clinical = {
   replicates: replicates.optional(),
   ...assayContext,
   perturbation: z.array(perturbation).min(1).optional(),
-  source,
+  ...quotedSource,
   context: context.optional(),
   sourceConflict: sourceConflict.optional(),
   /** The authors’ significance wording when a numeric test result is unavailable. */
@@ -823,7 +832,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     ...assayContext,
     /** Adjustment for multiple association tests, when reported. */
     multiplicity: multiplicity.optional(),
-    source,
+    ...quotedSource,
     context: context.optional(),
     sourceConflict: sourceConflict.optional(),
   })
@@ -878,7 +887,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       .min(1).refine(ms => new Set(ms.map(m => m.measure)).size === ms.length, "Each measure appears once"),
     ...assayContext,
     multiplicity: multiplicity.optional(),
-    source,
+    ...quotedSource,
     context: context.optional(),
     sourceConflict: sourceConflict.optional(),
   }),
@@ -924,7 +933,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     hypothesisTest: hypothesisTest.optional(),
     ...assayContext,
     multiplicity: multiplicity.optional(),
-    source,
+    ...quotedSource,
     context: context.optional(),
     sourceConflict: sourceConflict.optional(),
   }).refine(r => r.metric === "auprc" || (r.auroc === undefined) !== (r.aurocPercent === undefined), "Give the discrimination as a proportion or a percent, as printed")
@@ -951,7 +960,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     }).refine(m => m.measure !== "observed-to-expected-ratio" || m.estimate >= 0,
       "An observed-to-expected ratio cannot be negative"))
       .min(1).refine(ms => new Set(ms.map(m => m.measure)).size === ms.length, "Each calibration measure appears once"),
-    source,
+    ...quotedSource,
     context: context.optional(),
   }),
   /**
@@ -983,7 +992,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       })
         .refine(c => c.n !== undefined || c.percent !== undefined, "A cell needs a count or a percent")).min(1),
     })).min(1),
-    source,
+    ...quotedSource,
     context: context.optional(),
     sourceConflict: sourceConflict.optional(),
   }).refine(r => r.events.every(e => e.counts.every(c => r.groups.some(g => g.group === c.group))), "Every count names one of the table's groups"),
@@ -1017,7 +1026,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     unit: label,
     confidenceInterval: numericInterval.optional(),
     replicates: replicates.optional(),
-    source,
+    ...quotedSource,
     context: context.optional(),
   }),
   z.strictObject({
@@ -1029,7 +1038,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     metric: z.enum(["lowest-observed", "mean-detection-threshold", "lod95", "limit-of-detection", "analytical-specificity"]),
     value: z.number().nonnegative(),
     unit: z.enum(["ppm", "percent"]),
-    source,
+    ...quotedSource,
   }),
   /**
    * Qualitative or semiquantitative assay readings by subject, sample or timepoint when a publication reports
@@ -1050,7 +1059,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       timepoint: label.optional(),
       value: label,
     })).min(1),
-    source,
+    ...quotedSource,
     context: context.optional(),
     sourceConflict: sourceConflict.optional(),
   }).refine(r => r.observations.every(o => r.scale.includes(o.value)), "Every observation value must appear in scale"),
@@ -1188,7 +1197,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       /** Direction of association if the authors report one. */
       direction: label.optional(),
     }).refine(f => f.value !== undefined || f.rank !== undefined, "Give a printed value or rank for each feature")).min(1),
-    source,
+    ...quotedSource,
     context: context.optional(),
     sourceConflict: sourceConflict.optional(),
   }),
@@ -1227,7 +1236,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       /** Whether the authors confirmed this feature in a follow-up assay. */
       validated: z.boolean().optional(),
     })).min(1).optional(),
-    source,
+    ...quotedSource,
     context: context.optional(),
     sourceConflict: sourceConflict.optional(),
   })
@@ -1265,7 +1274,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       /** Inequality for the adjusted p-value, when reported as a bound. */
       adjustedPRelation: z.enum(["equal", "less-than"]).optional(),
     })).min(1),
-    source,
+    ...quotedSource,
     context: context.optional(),
   }),
   /**
@@ -1322,7 +1331,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       .refine(p => p.detectable === undefined || p.evaluable === undefined || p.detectable <= p.evaluable,
         "Detectable count exceeds evaluable count")).min(1).optional(),
     intervention: z.array(intervention).min(1).optional(),
-    source,
+    ...quotedSource,
     context: context.optional(),
     sourceConflict: sourceConflict.optional(),
   })
@@ -1383,8 +1392,9 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
   })
     .refine(r => r.groupBasis !== "single-group", "An effect compares groups")
     .refine(r => r.hypothesisTest === undefined, "A claim backed by an interaction test is an interaction-test"),
-]).refine(r => !("statedSignificance" in r && r.statedSignificance && "hypothesisTest" in r && r.hypothesisTest),
-  "Use stated significance only when a numeric test result is unavailable")
+]).refine(r => !r.contextHeader || r.source.section === "full-text", "A table heading requires a full-text source")
+  .refine(r => !("statedSignificance" in r && r.statedSignificance && "hypothesisTest" in r && r.hypothesisTest),
+    "Use stated significance only when a numeric test result is unavailable")
   .refine(r => r.kind !== "effect-modification-claim" || r.statedSignificance === undefined,
     "Significance within a stratum belongs on the stratum result")
   .refine(r => r.kind !== "number-needed" || r.horizon !== undefined || r.followUp !== undefined,
@@ -1401,7 +1411,7 @@ function visitNumbers(value: unknown, visit: NumberVisitor, key = "", parent = "
   else if (Array.isArray(value)) value.forEach(v => visitNumbers(v, visit, key, parent, row));
   else if (value && typeof value === "object") {
     for (const [field, v] of Object.entries(value)) {
-      if (field === "source" || field === "context" || field === "sourceConflict" || field === "levelPercent") continue;
+      if (field === "source" || field === "context" || field === "contextHeader" || field === "sourceConflict" || field === "levelPercent") continue;
       visitNumbers(v, visit, field, key, value as Record<string, unknown>);
     }
   }
@@ -1470,7 +1480,8 @@ function exchangedArms(result: PaperResult | PaperResultInput): boolean {
   if (values.some(v => typeof v !== "number") || new Set(values).size !== values.length) return false;
 
   const rows = source.text.split(/[⏎\n]/);
-  const headings = source.tableHeader ? [source.tableHeader] : [...rows, ...(result.context?.text.split(/[⏎\n]/) ?? [])];
+  const quotedHeader = result.contextHeader?.text ?? source.tableHeader;
+  const headings = quotedHeader ? [quotedHeader] : [...rows, ...(result.context?.text.split(/[⏎\n]/) ?? [])];
   const leading = /^(\d+(?:\.\d+)?)(?=\s|%|$|\()/;
   let exchanged = false;
   for (const header of headings) {
@@ -1539,7 +1550,8 @@ function resultConflicts(result: PaperResult | PaperResultInput): string[] {
  * a fuller excerpt before their source can be checked at token boundaries. */
 export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
   const ctx = "context" in result && result.context ? ` ${result.context.text}` : "";
-  const text = numericText(result.source.text + ctx, result.source.decimalSeparator);
+  const text = numericText(result.source.text + ctx, result.source.decimalSeparator)
+    + (result.contextHeader ? " " + numericText(result.contextHeader.text, result.source.decimalSeparator) : "");
   // Read whole tokens at the precision printed. Numeric equality admits .650
   // for 0.65 without accepting 0.7 (or its prefix in 0.72) for that estimate.
   const printed = new Set<number>();

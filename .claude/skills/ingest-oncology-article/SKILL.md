@@ -22,11 +22,11 @@ Its readers include patients.
   the host out of memory. Every script and test goes to Modal (below); the laptop keeps `git`, `grep`, `curl`, small
   `python3` and file edits. Four small reading tools are the exception and run locally, because they load no corpus
   build: `scripts/reasoning/pool-kit.ts`, `fulltext-digest.ts`, `ingestion-ledger.ts` and `check-results.ts` on one
-  file. A Modal round trip for each paper lookup would cost more than it saves.
+  file. For supplement quotes also run the complete strict verifier locally with pdftotext as the pool brief directs.
 
 ## Procedure
 
-1. **Pick the paper.** For a backfill: `ingestion-audit.ts --top-backfill 30`, or `--slice <name>` (on Modal). For a
+1. **Pick the paper.** Pool workers use only the assigned PMIDs. For standalone backfill: `ingestion-audit.ts --top-backfill 30`, or `--slice <name>` (on Modal). For a
    new paper: you have a PMID or DOI.
 2. **Resolve and read, through the digest.** `scripts/reasoning/fulltext-digest.ts` fetches the JATS once, caches it
    under `~/.cache/onco-jats`, and prints only what you ask for. Do not read raw XML into context and do not write
@@ -63,8 +63,8 @@ Its readers include patients.
 3. **Check what exists.** `--available` above names every corpus file that already keys the PMID. A paper another
    pool already took this round is not yours: CheckMate 9ER and TOWER each went into three pools in one wave. `--available` sees only merged files, not
    pools still running, so in a parallel round take only the PMIDs your brief assigns.
-   Search for the DOI and NCT id with `grep -n` (or `rg -n`). Run `npm run dedupe` and, for a
-   known paper, `ingestion-audit.ts --paper <pmid>`, both on Modal. Supplement the record that exists; do not write a second one.
+   Search for the DOI and NCT id with `grep -n` (or `rg -n`). The coordinator runs `npm run dedupe` and provides the wave baseline.
+   For standalone work run dedupe and `ingestion-audit.ts --paper <pmid>` on Modal. Supplement the record that exists; do not write a second one.
 4. **Extract down the checklist**: primary efficacy with interval and test; overall survival and its maturity;
    grade 3 or higher harms and discontinuations; subgroups and any interaction test; `timeOrigin` (write
    `not-stated` when the paper does not say); cohorts with sample sizes; supersession of an earlier cut.
@@ -80,10 +80,8 @@ Its readers include patients.
    never copy a loop. Register it with one line appended to `src/data/reasoning/ingestion-pools.ts`, and touch neither
    `paper-results.ts` nor `reasoning/index.ts`. Write a defeater wherever the analysis limits the claim
    (docs/INGESTION-WORKFLOW.md, stage 4).
-7. **Gate it, on Modal.** Every command below runs in a Modal sandbox through the `onco-modal-runner` skill; the
-   recipes are under "Run the gates on Modal". Then work down the pre-commit checklist below.
-8. **Measure.** Re-run `ingestion-audit.ts --paper <pmid>` and report the before and after score and the items still
-   below full credit, with the reason.
+7. **Gate it.** Run `check-results.ts <file>` and `fulltext-digest.ts --check-batch <file>` locally before the Modal batch.
+8. **Measure.** Use the batch’s paper audit for before and after scores. Report remaining gaps and their reasons.
 
 ## Coordinating a wave
 
@@ -91,6 +89,11 @@ A coordinator plans, briefs, records and reports through `scripts/reasoning/inge
 ingestion in parallel" in `docs/INGESTION-WORKFLOW.md`). Brief pools with the text `plan` prints, `record` each pool
 when it finishes, `merge` when it lands, and put the `report` table in the milestone changelog. Do not hand-write a pool
 brief or let a pool choose its own papers.
+
+Before `plan`, run `wave-baseline.ts --base <full-sha> --out base.json --queue-out queue.json` once on the clean
+base in Modal. Include known counts or failures with `--known-json <file>` when available. Pull both outputs
+and pass `--candidates <queue-path> --baseline-json <base-path>` to `ingestion-ledger.ts plan`.
+The workflow gives the commands. Keep the shared baseline accessible for the wave.
 
 After each task finishes, `record` it (with `--kind` when it is not a pool) and run `diagnose` on its branch; once per
 milestone, make one change to the process that the diagnoses point at and log it with `improve`, so the next `report`
@@ -113,8 +116,8 @@ shows whether it helped. A worker writing a pool reads `scripts/reasoning/pool-k
 - A pattern fragment needs word boundaries.
 - A record named as a question outranks the right answer in Ask; name it for its subject.
 - Omit a number if neither the source quote nor its relevant context supports it. Keep quotes focused on the result.
-- `check-results` does not count numbers in `source.tableHeader`. When an arm size is printed only in the column headings,
-  quote the headings as `context` too (pool 361).
+- For arm sizes printed only in full-text headings use `contextHeader: { location: "Table 1", text: "A (n=12) | B (n=15)" }`.
+  Keep `context` for Methods. Both XML checks verify the header independently. `source.tableHeader` alone supplies no numbers.
 - Two endpoints in one result must be two results.
 - Cohort ids are unique across every slice.
 - Never resolve contributor changes by union; read each hunk.
@@ -159,38 +162,21 @@ shows whether it helped. A worker writing a pool reads `scripts/reasoning/pool-k
 
 ## Run the gates on Modal
 
-For an assigned pool, use the commands in the pool brief. The coordinator runs the corpus evaluation
-and strict vignettes once on the combined wave. Keep the pre-commit checklist below, including the
-identity and style checks for new records and edited prose. The example below is for standalone work.
+**Assigned pools** use only the following gates in the pool brief, in one batch with at most one retry for fixes.
 
-`R=~/.claude/skills/onco-modal-runner/scripts/onco_modal.py`, run from the worktree. Call it as `uv run --script $R`;
-`python3 $R` fails with "No module named 'modal'". Each `--cmd` is `name=command` in its own sandbox; repeat it to run
-several at once, and `--pull` copies a file back into the trace, never into the worktree.
+- `npm run validate && npm run typecheck`
+- `spans` runs `verify-fulltext-spans.ts --pmid <ids> --cloud-first --strict --json --no-supplement`.
+  Follow the pool brief for supplement quotes, including the full local strict receipt.
+- `ingestion-audit.ts --paper <pmid> [--baseline-json <file>]` once per assigned paper after editing.
+  Copy the supplied file to an untracked path under `scripts/` for Modal and remove it before committing.
+- `npx vitest run src/lib/reasoning/gates.test.ts src/lib/paper-result.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts`
 
-```sh
-uv run --script $R run --worktree "$PWD" --label "ingest <pmid>" \
-  --cmd "results=npx tsx scripts/reasoning/check-results.ts src/data/<file>.json" \
-  --cmd "lint=npx tsx scripts/reasoning/lint.ts" \
-  --cmd "lineage=npx tsx scripts/reasoning/trace-lineage.ts --audit" \
-  --cmd "fresh=npx tsx scripts/reasoning/check-freshness-ratchet.ts --strict-all-fields" \
-  --cmd "spans=npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid>" \
-  --cmd "eval=npx tsx scripts/reasoning/eval.ts && npx tsx scripts/reasoning/eval-vignettes.ts --strict"
-uv run --script $R run --worktree "$PWD" --gates validate,typecheck,lint
-uv run --script $R run --worktree "$PWD" --cmd "t=npx vitest run src/lib/reasoning/gates.test.ts src/lib/paper-result.test.ts \
-  src/lib/tone.test.ts src/lib/corpus-rules.test.ts src/data/paper-identity.test.ts src/data/orphans.test.ts \
-  src/lib/reasoning/eval-v4-surfaces-stress.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts \
-  src/lib/reasoning/eval-v<newest>.test.ts"
-uv run --script $R run --worktree "$PWD" --cmd "audit=npx tsx scripts/reasoning/ingestion-audit.ts --paper <pmid>"
-```
+Compare failures to recorded findings. Report unknowns with trace paths. Never run gates on the base as a worker.
 
-Script names drift in briefs. These are the real ones: `trace-lineage.ts --audit` (not lineage-audit),
-`audit-contradictions.ts`, `check-freshness-ratchet.ts --strict-all-fields` (not freshness-audit), and
-`eval-multicancer-specialty.ts`. `ls scripts/reasoning` before running a name a brief gave you.
-`ask-reasoning.test.ts` is in the list because a new result can change which claim Ask puts first.
-
-`lint.ts` wants "0 owed"; `trace-lineage.ts --audit` exits 1 on any broken hop; the freshness ratchet exits 0 only at
-0 stale and 0 mixed; `eval-vignettes.ts --strict` fails on known gaps too. A remote failure is real until shown
-otherwise; read `~/.onco-modal/traces/<run>/jobs/<job>.log`.
+**Coordinator** runs `lint.ts`, `trace-lineage.ts --audit`, `check-freshness-ratchet.ts --strict-all-fields`,
+`eval.ts --strict --trace`, strict vignettes and the remaining repository checks once per integrated wave.
+For standalone work run both sets. See stage 5 of `docs/INGESTION-WORKFLOW.md` for the Modal commands and
+pass criteria. Read failures in `~/.onco-modal/traces/<run>/jobs/<job>.log`.
 
 ## Sources the abstract leaves out
 
@@ -227,7 +213,9 @@ otherwise; read `~/.onco-modal/traces/<run>/jobs/<job>.log`.
 - A record written from an abstract can carry the abstract's mistake. On backfill, compare its findings with the Results
   and the counts: in pool 365 (PMID 39950102) the abstract reversed the direction of one change.
 
-## Pre-commit checklist
+## Coordinator and standalone pre-commit checklist
+
+Pool workers flag new IDs, prose edits and unresolved issues in the handoff. The coordinator checks these across the wave.
 
 - [ ] No orphan paper: every new paper record has an inbound link (the trial's or cancer's `keyPapers`, or a result
       that cites it); `src/data/orphans.test.ts` holds the floor.

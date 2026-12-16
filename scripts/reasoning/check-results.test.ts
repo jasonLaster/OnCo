@@ -46,3 +46,20 @@ it("explains counts, perUnit and followUp while refusing unsourced numbers inclu
   expect(result.stdout).toContain("perUnit and omit both group fields");
   expect(result.stdout).toContain("4 problem(s)");
 });
+
+it("keeps the Methods context and grounds both comparison denominators in a separate heading", () => {
+  const comparison = {
+    id: "by-arm", cohort: "trial", kind: "comparison-test", groupBasis: "assigned-treatment",
+    population: "Participants", endpoint: "Response", groups: ["A", "B"],
+    groupSizes: [{ group: "A", n: 12 }, { group: "B", n: 15 }],
+    hypothesisTest: { pValue: 0.04 }, followUp: { statistic: "median", value: 8, unit: "months" },
+    source: { section: "full-text", text: "Response differed (P = .04)." },
+    context: { text: "Median follow-up 8 months." },
+  };
+  const contextHeader = { location: "Table 1", text: "A (n=12) | B (n=15)" };
+  expect(check([{ ...comparison, contextHeader }]).status).toBe(0);
+  const failed = check([comparison, { ...comparison, id: "wrong", contextHeader: { ...contextHeader, text: "A (n=120) | B (n=15)" } }]);
+  expect(failed.status).toBe(1);
+  expect(failed.stdout).toContain("numbers not in source text: 12, 15.");
+  expect(failed.stdout).toContain("numbers not in source text: 12.");
+});

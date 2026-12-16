@@ -89,6 +89,9 @@ describe("corpus cross-surface consistency", () => {
 
   it.each([
     { caveats: ["OnCo read the abstract, not the full text."] },
+    { caveats: ["The abstract does not say how cases were collected."] },
+    { limitations: ["The indexed abstract does not report follow-up."] },
+    { summary: "The figures were transcribed from the abstract." },
     { summary: "Only the abstract was available." },
     { limitations: ["Full text was unavailable."] },
   ])("detects stale access statements only after body extraction in %o", patch => {
@@ -187,7 +190,9 @@ describe("matching a named analysis independently of its numbers", () => {
       expect(compare(o, [{ ...effect, ...patch }]).counts.fields).toBe(0);
     }
     expect(compare(o, [effect, effect]).counts.fields).toBe(0);
-    expect(compare(o, [{ ...effect, hypothesisTest: { pValue: 0.017, relation: "less-than" } }]).counts.fields).toBe(3);
+    for (const relation of ["less-than", "less-than-or-equal", "greater-than", "greater-than-or-equal"]) {
+      expect(compare(o, [{ ...effect, hypothesisTest: { pValue: 0.017, relation } }]).counts.fields).toBe(3);
+    }
   });
 
   it("compares only the same landmark, including calendar conversions and day-first labels", () => {

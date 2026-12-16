@@ -166,7 +166,7 @@ const papers: PaperInput[] = [
       "Adjuvant chemotherapy reached 82% of patients with stage III colon cancer; neoadjuvant chemoradiotherapy reached only 50% of patients with stage III rectal cancer for whom it was indicated.",
     ],
     whatItMeans: "Late stage at diagnosis and gaps in rectal cancer treatment are the main problems the authors identify; the National Cancer Control Programme's 2024 report calls colorectal cancer the third most prevalent cancer in Sri Lanka since 2021.",
-    caveats: ["One hospital's registry.", "The abstract does not give the reasons for non-concordance."],
+    caveats: ["One hospital's registry.", "The registry lacked information on patients' general fitness and other illnesses. The study did not examine in detail why some patients went without treatment."],
     institutions: ["apeksha-hospital-maharagama"], cancers: ["colorectal"],
     links: [doi("10.1200/GO.22.00004", "JCO Glob Oncol 2022"), pubmed("35623022")] }),
 

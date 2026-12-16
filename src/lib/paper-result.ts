@@ -118,8 +118,8 @@ const probabilityInterval = interval(probability).refine(ci => ci.lower >= 0 && 
 const hypothesisTestFields = z.strictObject({
   /** Omit when the publication reports a false discovery rate or evaluates non-inferiority using a confidence bound. */
   pValue: probability.optional(),
-  /** Preserve the direction of a printed bound, such as P < 0.001 or P > 0.1. */
-  relation: z.enum(["equal", "less-than", "greater-than"]).optional(),
+  /** Preserve both the direction and inclusivity of a printed bound. */
+  relation: z.enum(["equal", "less-than", "less-than-or-equal", "greater-than", "greater-than-or-equal"]).optional(),
   /** The prespecified significance boundary, when the publication states one. */
   prespecifiedAlpha: probability.optional(),
   sidedness: z.enum(["one-sided", "two-sided"]).optional(),
@@ -134,6 +134,10 @@ const hypothesisTestFields = z.strictObject({
   /** Scale of the non-inferiority or equivalence margin. */
   marginScale: z.enum(["percentage-points", "hazard-ratio", "odds-ratio", "risk-difference", "ratio", "difference"]).optional(),
 });
+export const pValueOperator = {
+  equal: "=", "less-than": "<", "less-than-or-equal": "≤", "greater-than": ">", "greater-than-or-equal": "≥",
+} as const satisfies Record<NonNullable<z.infer<typeof hypothesisTestFields>["relation"]>, string>;
+
 const hasTestProbability = (test: z.infer<typeof hypothesisTestFields>) =>
   test.pValue !== undefined || test.falseDiscoveryRate !== undefined;
 const hypothesisTest = hypothesisTestFields.refine(hasTestProbability, "A test needs a p-value or a false discovery rate");

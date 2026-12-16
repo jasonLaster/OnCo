@@ -1,4 +1,4 @@
-import { numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
+import { numericText, pValueOperator, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionTool } from "@/lib/decision-tool-core";
 import type { RegulatoryRecord } from "@/data/reasoning/regulatory";
 import { resultEstimateNumbers, statementNumbers, type ArgumentGraph, type Claim, type Defeater, type EvidenceLine, type ModelInput } from "./argument";
@@ -65,6 +65,7 @@ export type ResultFigures = {
   value?: number;
   ci?: { lower: number; upper: number; levelPercent?: number };
   pValue?: number;
+  pOperator?: (typeof pValueOperator)[keyof typeof pValueOperator];
   /** Each group's figures as the record holds them: `Pembrolizumab: 64.8%`. */
   groups: string[];
   /** Every figure the result estimates (`resultEstimateNumbers`). */
@@ -235,7 +236,7 @@ export function resultFigures(r: PaperResult): ResultFigures {
   const measure = typeof x.measure === "string" ? `:${x.measure}` : typeof x.estimand === "string" ? `:${x.estimand}` : "";
   const ciRaw = (x.confidenceInterval ?? x.credibleInterval) as { lower?: unknown; upper?: unknown; levelPercent?: unknown } | undefined;
   const lower = num(ciRaw?.lower), upper = num(ciRaw?.upper), level = num(ciRaw?.levelPercent);
-  const test = x.hypothesisTest as { pValue?: unknown } | undefined;
+  const test = "hypothesisTest" in r ? r.hypothesisTest : undefined;
   const groups: string[] = [];
   for (const gr of (Array.isArray(x.groups) ? x.groups : []) as Record<string, unknown>[]) {
     if (!gr || typeof gr !== "object") continue;
@@ -255,7 +256,7 @@ export function resultFigures(r: PaperResult): ResultFigures {
     metric: `${r.kind}${measure}`,
     ...(num(x.estimate) !== undefined ? { value: num(x.estimate) } : num(x.value) !== undefined ? { value: num(x.value) } : {}),
     ...(lower !== undefined && upper !== undefined ? { ci: { lower, upper, ...(level !== undefined ? { levelPercent: level } : {}) } } : {}),
-    ...(num(test?.pValue) !== undefined ? { pValue: num(test?.pValue) } : {}),
+    ...(test?.pValue !== undefined ? { pValue: test.pValue, pOperator: pValueOperator[test.relation ?? "equal"] } : {}),
     groups,
     numbers: resultEstimateNumbers(r),
   };

@@ -272,9 +272,8 @@ export const dipgTrialPapersB: PaperInput[] = [
     ],
     whatItMeans: "Children tolerated crenolanib, but adding it to radiotherapy did not change survival in newly diagnosed diffuse intrinsic pontine glioma compared with historical controls, including in tumours carrying the alteration the drug targets. The authors say studies that measure whether the drug blocks its target inside the tumour are needed.",
     caveats: [
-      "Phase 1, no randomised comparison; the survival comparison is with historical controls and the abstract gives no survival figures.",
-      "The abstract does not say how the 50 patients were divided between the two strata.",
-      "The abstract gives no registry number; the link to the trial record is by protocol.",
+      "The phase 1 study compared survival in stratum A with that of patients treated at the same centre in earlier years.",
+      "The researchers could assess the maximum tolerated dose in 30 of 32 patients in stratum A and 20 of 23 in stratum B. The other five stopped treatment early for reasons unrelated to toxicity.",
     ],
     links: [doi("10.1093/noajnl/vdab179", "Neuro-Oncology Advances 2021"), pubmed("34993482"), epmc("34993482")],
     cancers: [CX.dipg, CX.phgg], targets: ["pdgfra"], technologies: ["kinase-inhibitors"], terms: ["radiotherapy"],
@@ -318,7 +317,7 @@ export const dipgTrialPapersB: PaperInput[] = [
     caveats: [
       "Single arm, phase 1, across several tumour types; only 13 patients had diffuse intrinsic pontine glioma.",
       "Comparing responders with non-responders is not a controlled comparison: the two groups may differ in ways other than the treatment.",
-      "The responder and non-responder groups add up to 63 of the 81 patients; the abstract does not account for the rest.",
+      "Of 81 participants, 13 had newly diagnosed diffuse intrinsic pontine glioma and 68 had recurrent tumours. The response comparison included the 63 with recurrent tumours whose disease was measurable and whose response could be assessed.",
     ],
     links: [doi("10.1093/neuonc/noad174", "Neuro-Oncology 2024"), pubmed("37715730"), epmc("37715730")],
     cancers: [CX.dipg, CX.brain], drugs: ["temozolomide"], targets: ["ido1"], terms: ["median-survival"],
@@ -387,7 +386,7 @@ export const dipgTrialPapersB: PaperInput[] = [
     caveats: [
       "Eight adults, compassionate use, no control group; the patients were adults, not children.",
       "Five patients also received anti-PD-1 treatment, so effects cannot be attributed to the vaccine alone.",
-      "The abstract does not say from which point overall survival was measured.",
+      "The researchers measured overall survival from the start of vaccination.",
     ],
     links: [doi("10.1038/s41591-023-02555-6", "Nature Medicine 2023"), pubmed("37735561"), epmc("37735561")],
     cancers: [CX.dipg], technologies: ["shared-antigen-vaccine", "checkpoint-inhibitor"], terms: ["h3k27m", "neoantigen", "expanded-access"],

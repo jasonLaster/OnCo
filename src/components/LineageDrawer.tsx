@@ -74,7 +74,7 @@ function Result({ r, b }: { r: ApiLineageResult; b: ApiLineageBundle }) {
           <code>{r.id}</code> · {f.metric.replace(/-/g, " ").replace(":", ", ")}
           {f.value !== undefined && <> {f.value}</>}
           {f.ci && <> ({f.ci.levelPercent ? `${f.ci.levelPercent}% CI ` : ""}{f.ci.lower} to {f.ci.upper})</>}
-          {f.pValue !== undefined && <>, p = {f.pValue}</>}
+          {f.pValue !== undefined && <>, p {f.pOperator ?? "="} {f.pValue}</>}
         </p>
         {f.groups.length > 0 && <ul className="text-xs text-muted">{f.groups.map((g, i) => <li key={i}>{g}</li>)}</ul>}
       </Step>

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { graph } from "./graph";
 import { PaperResultSchema, numericText, unsourcedNumbers, type PaperResult } from "./paper-result";
+import { interactionSignificant } from "./reasoning/argument";
+import { resultFigures } from "./reasoning/lineage";
 import { PaperSchema, TrialSchema } from "./schema";
 import { paperResults } from "../data/paper-results";
 import { applyFulltextReview, lungReviews } from "../data/fulltext-reviews-lung";
@@ -181,6 +183,26 @@ describe("publication results", () => {
     expect(missing(0.7, "0.72")).toBe(true);
     expect(missing(65, "0.65")).toBe(true);
     for (const text of ["0.65", ".650", "0·65", "0.31–0.65.", "6.5 × 10^-1"]) expect(missing(0.65, text), text).toBe(false);
+  });
+
+  it.each([
+    ["less-than", "<", 0.05, true],
+    ["less-than-or-equal", "≤", 0.05, false],
+    ["less-than-or-equal", "≤", 0.01, true],
+    ["greater-than-or-equal", "≥", 0.01, false],
+    ["greater-than", ">", 0.01, false],
+    ["equal", "=", 0.05, false],
+  ] as const)("preserves %s for an interaction reported as P%s%s", (relation, operator, pValue, significant) => {
+    const row = {
+      kind: "interaction-test", endpoint: "Response", population: "All participants",
+      groupBasis: "assigned-treatment", contrast: "A versus B", modifier: "Age",
+      hypothesisTest: { relation, pValue }, source: { section: "full-text", text: `P${operator}${pValue}` },
+    };
+    const result = PaperResultSchema.parse(row);
+    expect(result).toMatchObject({ hypothesisTest: { relation, pValue } });
+    expect(resultFigures(result)).toMatchObject({ pValue, pOperator: operator });
+    expect(interactionSignificant(result)).toBe(significant);
+    expect(PaperResultSchema.safeParse({ ...row, hypothesisTest: { relation, pValue: 1.1 } }).success).toBe(false);
   });
 
   it("keeps probability-to-percent conversion and rounded table thresholds specific to their fields", () => {

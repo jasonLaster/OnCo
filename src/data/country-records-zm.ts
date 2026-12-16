@@ -105,7 +105,7 @@ const papers: PaperInput[] = [
       "The seven districts with the most cancers were Luangwa, Kabwe, Lusaka, Monze, Mongu, Katete and Chipata; the authors report an association between cancer and HIV.",
     ],
     whatItMeans: "One of the few published analyses of the national registry's data, showing the same leading cancers that IARC estimates, though at different rates.",
-    caveats: ["The abstract does not say what population the rates are per or how the catchment denominators were built; the cervical rate is more than twice IARC's estimate.", "Before 2015 the registry relied on notification forms from hospitals, and a later study found many cases missing."],
+    caveats: ["The authors report cervical cancer incidence per 100,000 women. They used population figures from Zambia's Central Statistics Office and kept the original district populations where figures for new districts were unavailable.", "Before 2015 the registry relied on notification forms from hospitals, and a later study found many cases missing."],
     institutions: ["zambia-national-cancer-registry"], cancers: ["cervical", "prostate", "breast-cancer", "kaposi-sarcoma"],
     links: [doi("10.4314/mmj.v33i3.6", "Malawi Med J 2021"), pubmed("35233276")] }),
 

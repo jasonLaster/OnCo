@@ -129,7 +129,7 @@ const papers: PaperInput[] = [
       "Colorectal cancer and non-Hodgkin lymphoma were the commonest cancers in men; leukaemia was the leading diagnosis in children aged 0 to 14.",
     ],
     whatItMeans: "An early national estimate built from Ethiopian data rather than regional models, which the Ministry of Health's cancer plan cites.",
-    caveats: ["The abstract does not say how the 1,648 cases from the six regions were collected or how they were weighted against the Addis Ababa registry data."],
+    caveats: ["Hospital pathology units in six regions identified 1,648 cases in 2015, all confirmed under a microscope. The authors used these cases to compare which cancers were most common across regions. The national estimates for 2015 used only the average incidence rates from the Addis Ababa Cancer Registry for 2012 to 2015."],
     institutions: ["addis-ababa-city-cancer-registry"], cancers: ["breast-cancer", "colorectal"],
     links: [doi("10.1200/JGO.17.00175", "J Glob Oncol 2018"), pubmed("30241262")] }),
 

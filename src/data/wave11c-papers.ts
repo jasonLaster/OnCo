@@ -16,7 +16,7 @@ export const wave11cPapers: PaperInput[] = [{
   whatItMeans: "The shorter course reduced the chance of lasting nerve symptoms. The survival estimate leaves uncertainty about how the two durations compare for cancer control.",
   caveats: [
     "The treating physician chose the drug combination. Random assignment applied only to duration.",
-    "Neuropathy was a secondary outcome in an open-label study. The abstract does not give the number assessed at three years.",
+    "Neuropathy was a secondary outcome in an open-label study. At three years, the researchers assessed 380 people in the three-month group and 363 in the six-month group.",
   ],
   cancers: ["colorectal"], drugs: ["oxaliplatin", "capecitabine", "fluorouracil"], trials: ["idea-collaboration"],
   links: [

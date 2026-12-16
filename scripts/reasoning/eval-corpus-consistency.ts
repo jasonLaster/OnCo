@@ -293,7 +293,8 @@ function endpointKey(s: string) {
 
 function stale(s: string) {
   return /^(?:abstract[ -]only|only (?:the )?abstract)[.!]?$/i.test(s.trim())
-    || /\bread (?:here )?from (?:the )?(?:indexed )?abstract only\b/i.test(s)
+    || /\babstract does not\b/i.test(s)
+    || /\bfrom (?:the )?(?:indexed )?abstract\b/i.test(s)
     || /\bread (?:the )?abstract,? (?:but )?not (?:the )?full[ -]text\b/i.test(s)
     || /(?<!not )\bonly (?:the |an )?(?:indexed )?abstract (?:was |is )?(?:read|available|accessed|reviewed)\b/i.test(s)
     || /\babstract[ -]only (?:reading|review|extraction|summary)\b/i.test(s)

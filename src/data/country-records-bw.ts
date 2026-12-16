@@ -33,7 +33,7 @@ const papers: PaperInput[] = [
       "People living with HIV had raised standardised incidence ratios for cervical cancer, for Kaposi sarcoma in men and for some cancers that do not define AIDS.",
     ],
     whatItMeans: "The authors conclude that cancers rose among people living with HIV during the years in which HIV treatment expanded, and call for prevention and screening aimed at them together with timely HIV and cancer treatment.",
-    caveats: ["HIV status was unknown for more than a third of cases.", "Rising incidence in a registry can reflect better case finding as well as more cancer; the abstract does not separate the two."],
+    caveats: ["HIV status was unknown for more than a third of cases.", "The authors say better diagnosis and more complete reporting to the registry may explain part of the rise in recorded cases."],
     institutions: ["botswana-national-cancer-registry", "botswana-ministry-of-health"], cancers: ["cervical"], related: [DRYDEN, GROVER, "cancer-registries-surveillance"],
     links: [doi("10.3390/cancers17142374", "Cancers 2025"), pubmed("40723257")] }),
 
@@ -63,7 +63,7 @@ const papers: PaperInput[] = [
       "Two-year overall survival was 67%; later stage was associated with worse survival and a haemoglobin above 10 g/dL with better survival.",
     ],
     whatItMeans: "Most women needed radiotherapy or chemoradiation because of the stage at which they were diagnosed, and women living with HIV, almost all on antiretroviral therapy, did as well as other women.",
-    caveats: ["An observational cohort of enrolled patients, not every woman with cervical cancer in Botswana.", "The abstract does not say where patients were treated."],
+    caveats: ["An observational cohort of enrolled patients, not every woman with cervical cancer in Botswana.", "The study enrolled patients at Princess Marina Hospital and Gaborone Private Hospital. Patients who needed radiotherapy or chemoradiotherapy were referred to Gaborone Private Hospital."],
     institutions: ["botswana-ministry-of-health"], cancers: ["cervical"], related: [RAMOGOLA, MATHOMA],
     links: [doi("10.1016/j.gore.2022.101094", "Gynecologic Oncology Reports 2022"), pubmed("36337265")] }),
 

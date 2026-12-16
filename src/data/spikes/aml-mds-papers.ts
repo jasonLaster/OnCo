@@ -88,7 +88,7 @@ const papers: PaperInput[] = [
     tldr: "In a single-arm study of older, heavily treated people with NPM1-mutated leukaemia, about one in four reached remission with revumenib, and the remissions were short.",
     summary: "By 18 September 2024, 84 patients had received at least one dose; the protocol-defined efficacy population was 64 adults, 75.0% of whom had previously received venetoclax. The CR + CRh rate was 23.4% (1-sided P = .0014) and the overall response rate 46.9%. Median duration of CR + CRh was 4.7 months. Treatment-related adverse events led to discontinuation in 4 patients (4.8%).",
     whatItMeans: "Remissions enabled stem-cell transplantation in some responders, but the study had no comparison group and the median remission was short.",
-    caveats: ["Single-arm study.", "The abstract does not report differentiation syndrome or QTc prolongation rates for this cohort."],
+    caveats: ["Single-arm study.", "Among the 84 patients who received revumenib, 16 developed differentiation syndrome and 36 had a prolonged QTcF interval on an electrocardiogram. These counts include events of any grade, regardless of whether the drug was judged to be the cause."],
   }),
   paper({
     id: "paper-paradigm-azacitidine-venetoclax-nejm-2026", name: "Azacitidine-venetoclax or induction chemotherapy for acute myeloid leukemia (PARADIGM)",

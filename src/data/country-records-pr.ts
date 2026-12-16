@@ -150,7 +150,7 @@ const papers: PaperInput[] = [
       "In the most deprived neighbourhoods the differences narrowed for diagnostic delay and disappeared for risk of death.",
     ],
     whatItMeans: "Where a woman lives shapes how quickly and how well breast cancer is diagnosed and treated, alongside the kind of insurance she has.",
-    caveats: ["The abstract does not give the size of the cohort or effect sizes."],
+    caveats: ["The study included 3,654 women. It measured delay from the last mammogram to diagnosis by biopsy, so it missed cancers detected in other ways."],
     institutions: ["puerto-rico-central-cancer-registry"], cancers: ["breast-cancer"],
     links: [doi("10.3390/healthcare14050676", "Healthcare (Basel) 2026"), pubmed("41827629")] }),
 

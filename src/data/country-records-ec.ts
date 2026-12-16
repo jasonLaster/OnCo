@@ -130,7 +130,8 @@ const papers: PaperInput[] = [
     tldr: "Quito's registry data for 1985 to 2013 show cervical and stomach cancer falling while breast, colorectal and especially thyroid cancer in women rose; lung cancer rose in women and stayed stable in men.",
     summary: "Published as \"Trends in cancer incidence and mortality over three decades in Quito - Ecuador\". The authors analysed age-standardised incidence and mortality rates (world standard population) from the Registro Nacional de Tumores for six periods from 1985 to 2013, using joinpoint regression for trends at selected sites.",
     findings: [
-      "Incidence and mortality of cervical and stomach cancer decreased over the period.",
+      "In Quito, the rate of new cervical cancer cases fell significantly. The abstract also describes a fall in deaths, but the Results and Table 2 show no statistically significant decrease in the cervical cancer death rate over the full period.",
+      "Stomach cancer death rates fell significantly in both sexes. The fall in new cases over the full period was statistically significant only in women.",
       "Breast and colorectal cancer rates increased, and the rise in thyroid cancer incidence in women was marked.",
       "Lung cancer increased in women while it remained stable in men.",
     ],

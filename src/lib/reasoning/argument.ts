@@ -4,7 +4,7 @@ import {
   type Defeater, type Endpoint, type EvidenceLine, type ModelInput, type ResultBinding,
 } from "./argument-schema";
 import { effectTimeText } from "@/lib/effect-time";
-import { numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
+import { numericText, pValueOperator, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionModel, EvaluationContext } from "./decision";
 import { interventionKey, interventionKind, type InterventionItem } from "./intervention";
 import { INFERENCES } from "./inferences";
@@ -1122,15 +1122,20 @@ function significantWords(text: string): Set<string> {
   return new Set(text.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !STOP_WORDS.has(w)).map(w => w.replace(/(?:ation|ated|ed|s)$/, "")));
 }
 
-const testOf = (r: PaperResult | undefined) => (r as { hypothesisTest?: { pValue?: number; relation?: string; prespecifiedAlpha?: number; testType?: string; margin?: number; marginScale?: string } } | undefined)?.hypothesisTest;
-const fmtP = (r: PaperResult) => { const t = testOf(r); return t?.pValue === undefined ? "no P" : `P${t.relation === "less-than" ? "<" : t.relation === "greater-than" ? ">" : "="}${t.pValue}`; };
+const testOf = (r: PaperResult | undefined) => r && "hypothesisTest" in r ? r.hypothesisTest : undefined;
+const fmtP = (r: PaperResult) => {
+  const t = testOf(r);
+  return t?.pValue === undefined ? "no P" : `P${pValueOperator[t.relation ?? "equal"]}${t.pValue}`;
+};
 
 /** Whether an interaction test found that the effect differs: P below its stated alpha, or 0.05. */
 export function interactionSignificant(r: PaperResult): boolean {
   const t = testOf(r);
   if (t?.pValue === undefined) return false;
   const alpha = t.prespecifiedAlpha ?? 0.05;
-  return t.relation === "greater-than" ? false : t.relation === "less-than" ? t.pValue <= alpha : t.pValue < alpha;
+  if (t.relation === "greater-than" || t.relation === "greater-than-or-equal") return false;
+  // P < alpha establishes significance. P ≤ alpha still allows equality.
+  return t.relation === "less-than" ? t.pValue <= alpha : t.pValue < alpha;
 }
 
 const RATIO_SCALES = new Set(["hazard-ratio", "odds-ratio", "ratio"]);

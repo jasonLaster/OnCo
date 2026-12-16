@@ -32,6 +32,11 @@ import { paediatricFronts } from "@/data/paediatric-fronts";
 import { trialsSocWave } from "@/data/trials-soc-wave";
 import aml from "@/data/paper-results-fulltext-pool05-heme-2026-12.json";
 import firefly from "@/data/paper-results-fulltext-pool28-cns-rare-2026-12.json";
+import { issuesWaveB } from "@/data/issues-2026-09-wave-b";
+import { prostateTrialsLocalised } from "@/data/spikes/prostate-treatment-trials-localised";
+import erspc from "@/data/paper-results-fulltext-pool202-screening-2026-12.json";
+import colorectal from "@/data/paper-results-colorectal.json";
+import madagascar from "@/data/paper-results-fulltext-pool423-w70-2026-12.json";
 import ifm from "@/data/paper-results-fulltext-pool08-heme-2026-12.json";
 import type { Trial } from "@/lib/schema";
 import { PaperResultSchema } from "@/lib/paper-result";
@@ -156,6 +161,76 @@ const compare = (outcome: Outcome, raw: unknown[], metadata: Partial<Parameters<
   return evaluateConsistency([{ id: "test", outcomes: [outcome], keyPapers: [paper.id], links: [] }],
     [{ ...paper, trials: ["test"], reportedResults: rows, ...metadata }], { [pmid]: rows });
 };
+
+describe("Check D: reader-facing paper prose", () => {
+  const nala = breast["32678716"].find(r => r.id === "b25-nala-os")!;
+  const cr = ifm["28379796"].find(r => r.id === "p08-heme-ifm2009-cr")!;
+  const testPaper = (metadata: Partial<Parameters<typeof evaluateConsistency>[1][number]>, raw: unknown[] = [nala]) => {
+    const rows = raw.map(r => PaperResultSchema.parse(r));
+    const article = { ...paper, pmid: "32678716", reportedResults: rows, ...metadata };
+    return evaluateConsistency([], [article], { [article.pmid]: rows });
+  };
+
+  it("detects a repeated abstract P, including broken decimal spacing, without accepting the baseline for a changed summary", () => {
+    const id = "paper-nala-j-clin-oncol-2020";
+    const summary = "The OS HR was 0.88 (95% CI, 0.72 to 1.07; P =. 2098).";
+    const report = testPaper({ id, summary });
+    expect(report.newPaperDifferences).toMatchObject([{ field: "summary", row: nala.id, statistic: "P", reported: "0.2098", verified: "0.2086" }]);
+    expect(report.belowFloor).toContain("New paper differences");
+    expect(testPaper({ summary, caveats: ["The abstract gives P = .2098 but the Results give P = .2086."] }).paperDifferences).toEqual([]);
+    expect(testPaper({ summary, findings: ["Overall survival P = 0.2086 in the paper."] }).paperDifferences).toEqual([]);
+    expect(testPaper({ summary, caveats: ["The summary reproduces the abstract."] }).newPaperDifferences).toHaveLength(1);
+  });
+
+  it("binds the P to the response endpoint and accepts disclosure anywhere in the paper", () => {
+    const findings = ["Complete response was more frequent (P = 0.03)."];
+    expect(testPaper({ findings }, [cr]).paperDifferences).toMatchObject([{ field: "findings", reported: "0.03", verified: "0.006" }]);
+    expect(testPaper({ findings, caveats: ["The abstract and Table 2 disagree on complete response."] }, [cr]).paperDifferences).toEqual([]);
+    expect(testPaper({ findings: ["Complete response P = 0.03 in the abstract, 0.006 in Table 2."] }, [cr]).paperDifferences).toEqual([]);
+  });
+
+  it.each(["Progression-free survival P = .2098.", "OS P < 0.2098.", "OS HR 0.2098.", "OS P = 0.20981.",
+    "OS was similar. PFS P = 0.2098.", "OS in the subgroup P = 0.2098.", "OS was unchanged but PFS P = 0.2098."])(
+    "ignores bounds, different endpoints, statistics, and subgroups: %s", tldr => {
+      expect(testPaper({ tldr }).paperDifferences).toEqual([]);
+    });
+
+  it("requires a unique analysis and independently verified body text", () => {
+    const tldr = "Overall survival P = 0.2098.";
+    expect(testPaper({ tldr }, [nala, { ...nala, id: "other", source: single.source }]).paperDifferences).toEqual([]);
+    expect(testPaper({ tldr }, [{ ...nala, source: { ...nala.source, section: "abstract" } }, response]).paperDifferences).toEqual([]);
+    expect(testPaper({ tldr }, [{ ...nala, hypothesisTest: { pValue: 0.2086, relation: "less-than" } }]).paperDifferences).toEqual([]);
+  });
+
+  it("requires the matching statistic for a ratio and compares a confidence interval as a pair", () => {
+    const row = { ...nala, sourceConflict: { location: "Abstract", text: "OS HR 0.82, 95% CI 0.71 to 1.07.", note: "Different HR and interval." } };
+    expect(testPaper({ tldr: "Overall survival hazard ratio 0.82 (95% CI 0.71–1.07)." }, [row]).paperDifferences
+      .map(d => d.statistic)).toEqual(["HR", "95% CI"]);
+    expect(testPaper({ tldr: "Overall survival odds ratio 0.82 (95% CI 0.71–1.17)." }, [row]).paperDifferences).toEqual([]);
+    const odds = { ...row, measure: "odds-ratio", sourceConflict: { ...row.sourceConflict, text: "OS odds ratio 0.82." } };
+    expect(testPaper({ tldr: "Overall survival OR 0.82." }, [odds]).paperDifferences).toMatchObject([{ statistic: "OR" }]);
+  });
+
+  it("checks the conflicting percentage without confusing the two biopsy populations", () => {
+    const row = madagascar["31408474"].find(r => r.id === "31408474-t2-biopsy-cin2plus")!;
+    const summary = "CIN2+ prevalence in HPV-positive women was 6.8% for Groups II/III.";
+    expect(testPaper({ summary }, [row]).paperDifferences).toMatchObject([{ statistic: "%", reported: "6.8", verified: "7.3" }]);
+    expect(testPaper({ summary, caveats: ["Table 2 shows 7.3% of biopsied women."] }, [row]).paperDifferences).toEqual([]);
+    expect(testPaper({ summary: "CIN2+ prevalence in Group I was 6.8%." }, [row]).paperDifferences).toEqual([]);
+  });
+
+  it("checks gross participant errors only against one explicit patient total", () => {
+    expect(testPaper({ participants: 80 }, [response]).newPaperDifferences).toMatchObject([{ field: "participants", verified: "8" }]);
+    expect(testPaper({ participants: 80 }, [{ ...median, nAnalysed: 8 }]).counts.participantChecks).toBe(1);
+    expect(testPaper({ participants: 9 }, [response]).paperDifferences).toEqual([]);
+    for (const patch of [{ analysisUnit: "lesions" }, { population: "Patients evaluable at week 2" }, { analysisSet: "safety" },
+      { subgroup: { definition: "Responders", basis: "measured-characteristic" } }]) {
+      expect(testPaper({ participants: 80 }, [{ ...response, ...patch }]).counts.participantChecks).toBe(0);
+    }
+    expect(testPaper({ participants: 80 }, [{ ...response, cohort: "one" }, { ...response, cohort: "two" }]).counts.participantChecks).toBe(0);
+    expect(testPaper({ participants: 80 }, [{ ...response, nAnalysed: 10 }]).counts.participantChecks).toBe(0);
+  });
+});
 
 describe("matching a named analysis independently of its numbers", () => {
   it.each([
@@ -302,7 +377,7 @@ describe("reviewed report vocabulary and baseline", () => {
     const evaluate = () => evaluateConsistency([{ id, outcomes, keyPapers: [], links: [] }], [article], { [pmid]: rows });
     const report = evaluate();
     expect(report.counts).toMatchObject({ compared: selected.length, differences: 0, stale: 0, unreferenced: 0 });
-    expect(report.floors).toMatchObject({ compared: 425, fields: 1413, differences: 0, stale: 0, unreferenced: 0 });
+    expect(report.floors).toMatchObject({ compared: 451, fields: 1483, differences: 0, stale: 0, unreferenced: 0 });
     expect(report.belowFloor).not.toContain("New trial differences");
 
     if (id === "aaml1031") {
@@ -449,6 +524,42 @@ describe("body-reviewed comparisons", () => {
     return evaluateConsistency([{ id, outcomes: [{ ...outcome, source: undefined }], keyPapers: [paper.id], links: [] }],
       [{ ...paper, pmid, trials: [id], reportedResults: rows }], { [pmid]: rows });
   }
+
+  it("binds the rate ratio to its direction and exact screening horizon", () => {
+    const o = structuredClone(prostateTrialsLocalised.find(t => t.id === "erspc")!.outcomes!.find(o => o.endpoint.endsWith(", 16 years"))!);
+    const row = erspc["30824296"].find(r => r.id === "30824296-mortality-rate-ratio-16")!;
+    const run = (patch = {}) => check("erspc", "30824296", o, [{ ...row, ...patch }]);
+    expect(run().counts).toMatchObject({ fields: 3, differences: 0 });
+    o.arms[0].value = 0.6;
+    expect(run().differences).toMatchObject([{ field: "value", verified: 0.8 }]);
+    expect(run({ group: row.referenceGroup, referenceGroup: row.group }).counts.compared).toBe(0);
+    expect(run({ measure: "risk-ratio" }).counts.compared).toBe(0);
+    expect(run({ endpoint: "Prostate cancer mortality at 13 years" }).counts.compared).toBe(0);
+  });
+
+  it("checks the sensitivity denominator from the note and excludes the abstract and imputed populations", () => {
+    const trial = issuesWaveB.find(t => t.id === "preempt-crc")!;
+    if (trial.kind !== "trial") throw new Error(trial.id);
+    const [crc, specificity, lesions] = structuredClone(trial.outcomes!);
+    const run = (o: Outcome) => check(trial.id, "40455622", o, colorectal["40455622"]);
+    expect(run(crc).counts).toMatchObject({ fields: 5, differences: 0 });
+    expect(run(specificity).counts.compared).toBe(0);
+    expect(run(lesions).counts).toMatchObject({ fields: 5, differences: 0 });
+    lesions.arms[0].note = "321 of 27,010; 95% CI 11.3 to 13.8";
+    expect(run(lesions).differences).toMatchObject([{ field: "n", card: 27010, verified: 2567 }]);
+  });
+
+  it("takes extrema over all three rounds only, independent of order", () => {
+    const raw = screening["42773209"].filter(r => r.id?.startsWith("p67-p-specificity-")).reverse();
+    const o = structuredClone(trials.find(t => t.id === "nhs-galleri")!.outcomes!.find(o => o.endpoint.startsWith("Specificity, range"))!);
+    const run = (rows: unknown[] = raw) => check("nhs-galleri", "42773209", o, rows);
+    expect(run().counts).toMatchObject({ fields: 2, differences: 0 });
+    o.arms.reverse();
+    o.arms[0].value = 98;
+    expect(run().differences).toMatchObject([{ arm: "Highest round", verified: 99.6 }]);
+    expect(run(raw.filter(r => r.id !== "p67-p-specificity-first")).counts.fields).toBe(0);
+    expect(run([...raw, raw.find(r => r.id === "p67-p-specificity-third")]).counts.fields).toBe(0);
+  });
 
   it("keeps cases per person-time, counts and percentages separate", () => {
     const trial = trialsSocWave.find(t => t.id === "anchor")!;

@@ -140,7 +140,7 @@ const papers: PaperInput[] = [
       "Breast cancer, the leading cancer in Kathmandu women, was eight times commoner than in Rukum, while cervical cancer was 30% less common in Kathmandu.",
     ],
     whatItMeans: "Nepal's cancer pattern differs by setting, and the authors say cancer control needs different policy priorities for urban and rural regions.",
-    caveats: ["One year of data from two registries; Rukum is small (87 cancers in 2018), so its rates are imprecise.", "Lower rural rates may partly reflect less diagnosis."],
+    caveats: ["The registries may have missed cases in their first year, especially in rural areas.", "In 2018, microscopic examination confirmed 56.3% of recorded cases in Rukum and 90.5% in Kathmandu Valley."],
     institutions: ["nepal-population-based-cancer-registry", "nhrc-nepal"], cancers: ["breast-cancer", "cervical", "nsclc", "gastric"],
     links: [doi("10.3332/ecancer.2021.1229", "ecancermedicalscience 2021"), pubmed("34158833")] }),
 

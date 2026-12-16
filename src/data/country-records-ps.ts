@@ -88,7 +88,7 @@ const papers: PaperInput[] = [
       "The abstract gives the approval rate for patient permits to exit Gaza as 94% in 2012 and 54% in 2017.",
     ],
     whatItMeans: "A cohort study of mortality by the outcome of a first travel permit application, for people from Gaza referred for chemotherapy or radiotherapy elsewhere. It found a difference for 2015 to 2017 and none for 2008 to 2014. WHO's 2023 report on 2019 to 2021 cites it.",
-    caveats: ["An observational cohort: it compares groups and cannot rule out other differences between them.", "The data end in 2018. WHO's summary to 31 October 2026 describes a different route since October 2023, medical evacuation abroad.", "OnCo read the abstract, not the full text."],
+    caveats: ["An observational cohort: it compares groups and cannot rule out other differences between them.", "The data end in 2018. WHO's summary to 31 October 2026 describes a different route since October 2023, medical evacuation abroad.", "The researchers did not know whether patients received the chemotherapy or radiotherapy they were referred for."],
     institutions: ["who", "palestinian-ministry-of-health"],
     links: [doi(BOUQUET, "PLoS One 2021"), pubmed("34077436")], related: ["paper-alwaheidi-breast-cancer-gaza-jco-go-2024"] }),
 

@@ -1,0 +1,535 @@
+{
+  "version": 1,
+  "builtOn": "2026-12-15",
+  "base": "33e80e436",
+  "about": "Gold-standard extraction cases for scripts/reasoning/eval-extraction-gold.ts. Every expected value and every `raw` string was read from the paper's own PMC JATS (cached under ~/.cache/onco-jats by fulltext-digest.ts) on 15 December 2026, never from the corpus rows being scored. `raw` is the verbatim source passage; `quote` is the shortest substring a corpus row's source.text must contain. Where a gold value is not printed as such but follows from the paper's own arithmetic (a transposed table), the endpoint says so in `derived`.",
+  "floors": {
+    "note": "Ratchet. Raise these when the corpus improves; never lower them to make a run pass (AGENTS.md).",
+    "composite": 0.9366,
+    "silentArmSwaps": 0
+  },
+  "cases": [
+    {
+      "pmid": "27979383",
+      "pmcid": "PMC6886121",
+      "label": "OAK: atezolizumab versus docetaxel in previously treated NSCLC (Lancet 2017)",
+      "design": "phase-3-rct",
+      "traps": [
+        "The primary ITT overall-survival hazard ratio sits beside four PD-L1 subgroup hazard ratios of similar size (0.73, 0.74, 0.75, 0.73).",
+        "Safety denominators (609 vs 578 treated) differ from efficacy denominators (425 vs 425 randomised).",
+        "EGFR-mutant subgroup HR is above 1 (favours docetaxel)."
+      ],
+      "endpoints": [
+        {
+          "id": "oak-os-itt-hr", "primary": true,
+          "description": "Primary endpoint: OS hazard ratio, ITT (first 850 randomised)",
+          "match": { "endpoint": "^overall survival$", "kind": ["relative-effect"], "noSubgroup": true },
+          "expect": { "effect": { "group": "atezolizumab", "reference": "docetaxel", "measure": "hazard-ratio", "estimate": 0.73, "lower": 0.62, "upper": 0.87, "pValue": 0.0003 } },
+          "span": { "quote": "0·62–0·87" },
+          "raw": "Overall survival was improved in the ITT population with atezolizumab (median 13·8 months [95% CI 11·8–15·7]) versus docetaxel (median 9·6 months [8·6–11·2]; HR 0·73 [95% CI 0·62–0·87], p=0·0003; figure 2A)."
+        },
+        {
+          "id": "oak-os-itt-median", "primary": true,
+          "description": "Primary endpoint: median OS by arm, ITT",
+          "match": { "endpoint": "^overall survival$", "kind": ["median-time-to-event"], "noSubgroup": true },
+          "expect": { "groups": [
+            { "group": "atezolizumab", "values": { "median": 13.8, "lower": 11.8, "upper": 15.7 } },
+            { "group": "docetaxel", "values": { "median": 9.6, "lower": 8.6, "upper": 11.2 } } ] },
+          "span": { "quote": "13·8 months" },
+          "raw": "Overall survival was improved in the ITT population with atezolizumab (median 13·8 months [95% CI 11·8–15·7]) versus docetaxel (median 9·6 months [8·6–11·2]; HR 0·73 [95% CI 0·62–0·87], p=0·0003; figure 2A)."
+        },
+        {
+          "id": "oak-os-pdl1-hr", "primary": true,
+          "description": "Co-primary endpoint: OS hazard ratio, TC1/2/3 or IC1/2/3 population",
+          "match": { "endpoint": "^overall survival$", "kind": ["relative-effect"], "subgroup": "TC1/2/3 or IC1/2/3|at least 1%" },
+          "expect": { "effect": { "group": "atezolizumab", "reference": "docetaxel", "estimate": 0.74, "lower": 0.58, "upper": 0.93, "pValue": 0.0102 } },
+          "span": { "quote": "0·58–0·93" },
+          "raw": "Overall survival was significantly longer with atezolizumab than with docetaxel (median 15·7 months [95% CI 12·6–18·0] with atezolizumab vs 10·3 months [8·8–12·0] with docetaxel; HR 0·74 [95% CI 0·58–0·93], p=0·0102; figure 2B)."
+        },
+        {
+          "id": "oak-os-tc3ic3-hr",
+          "description": "OS hazard ratio, TC3 or IC3 (high PD-L1)",
+          "match": { "endpoint": "^overall survival$", "kind": ["relative-effect"], "subgroup": "TC3 or IC3" },
+          "expect": { "effect": { "group": "atezolizumab", "reference": "docetaxel", "estimate": 0.41, "lower": 0.27, "upper": 0.64 } },
+          "span": { "location": "Results", "quote": "HR 0·41 [95% CI 0·27–0·64]" },
+          "raw": "Patients with high PD-L1 expression (TC3 or IC3 subgroup) derived the greatest benefit from atezolizumab (median overall survival 20·5 months [95% CI 17·5–not evaluable] vs 8·9 months [5·6–11·6]; HR 0·41 [95% CI 0·27–0·64]; figure 2D)."
+        },
+        {
+          "id": "oak-os-egfr-hr",
+          "description": "OS hazard ratio, EGFR-mutant subgroup (above 1: favours docetaxel)",
+          "match": { "endpoint": "^overall survival$", "kind": ["relative-effect"], "subgroup": "EGFR" },
+          "expect": { "effect": { "group": "atezolizumab", "reference": "docetaxel", "estimate": 1.24, "lower": 0.71, "upper": 2.18 } },
+          "span": { "location": "Results", "quote": "HR 1·24 [95% CI 0·71–2·18]" },
+          "raw": "The exception was patients with EGFR mutation-positive status (HR 1·24 [95% CI 0·71–2·18]; figure 3)."
+        },
+        {
+          "id": "oak-orr-itt",
+          "description": "Objective response, ITT, Table 2",
+          "match": { "endpoint": "^objective response$", "kind": ["observed-proportion", "reported-percentage"], "noSubgroup": true },
+          "expect": { "groups": [
+            { "group": "atezolizumab", "values": { "numerator": 58, "denominator": 425 } },
+            { "group": "docetaxel", "values": { "numerator": 57, "denominator": 425 } } ] },
+          "span": { "location": "Table 2", "quote": "58 (14%) | 57 (13%)" },
+          "raw": "Objective response (%) | 58 (14%) | 57 (13%) | .. | .."
+        },
+        {
+          "id": "oak-trae-any",
+          "description": "Treatment-related adverse events, safety population (609 vs 578)",
+          "match": { "endpoint": "^treatment-related adverse events$", "kind": ["observed-proportion", "reported-percentage"] },
+          "expect": { "groups": [
+            { "group": "atezolizumab", "values": { "numerator": 390, "denominator": 609 } },
+            { "group": "docetaxel", "values": { "numerator": 496, "denominator": 578 } } ] },
+          "span": { "location": "Table 3", "quote": "390 (64%) | 496 (86%)" },
+          "raw": "Treatment-related adverse events | 390 (64%) | 496 (86%)"
+        },
+        {
+          "id": "oak-trae-g34",
+          "description": "Treatment-related grade 3 or 4 adverse events, safety population",
+          "match": { "endpoint": "treatment-related grade 3 or 4|grade 3 or 4 treatment-related", "kind": ["observed-proportion", "reported-percentage"] },
+          "expect": { "groups": [
+            { "group": "atezolizumab", "values": { "numerator": 90, "denominator": 609 } },
+            { "group": "docetaxel", "values": { "numerator": 247, "denominator": 578 } } ] },
+          "span": { "quote": "90 (15%) | 247 (43%)" },
+          "raw": "Treatment-related grade 3 or 4 adverse events | 90 (15%) | 247 (43%)"
+        }
+      ]
+    },
+    {
+      "pmid": "28898379",
+      "pmcid": "PMC5672806",
+      "label": "ACOSOG Z0011 10-year overall survival: sentinel node biopsy alone versus axillary dissection (JAMA 2017)",
+      "design": "phase-3-rct",
+      "traps": [
+        "Non-inferiority analysis with a one-sided 95% upper bound (0–1.16), not a two-sided interval.",
+        "Unadjusted and adjusted hazard ratios printed side by side in Table 2.",
+        "Event denominators (435 vs 418) differ from the randomised arms."
+      ],
+      "endpoints": [
+        {
+          "id": "z-os-hr", "primary": true,
+          "description": "Primary endpoint: OS hazard ratio, unadjusted, one-sided upper bound, non-inferiority P",
+          "match": { "endpoint": "^overall survival$", "kind": ["relative-effect"], "adjustment": "unadjusted" },
+          "expect": { "effect": { "group": "sentinel|SLND", "reference": "axillary dissection|ALND", "estimate": 0.85, "upper": 1.16, "pValue": 0.02 } },
+          "span": { "quote": "0.85" },
+          "raw": "the 10-year overall survival was 86.3% in the SLND alone group and 83.6% in the ALND group (HR, 0.85 [1-sided 95%CI, 0–1.16]; noninferiority P = .02)."
+        },
+        {
+          "id": "z-os-10y", "primary": true,
+          "description": "Primary endpoint: 10-year overall survival by arm",
+          "match": { "endpoint": "^overall survival$", "kind": ["landmark-rate"] },
+          "expect": { "groups": [
+            { "group": "sentinel|SLND", "values": { "percent": 86.3 } },
+            { "group": "axillary dissection|ALND", "values": { "percent": 83.6 } } ] },
+          "span": { "quote": "86.3%" },
+          "raw": "the 10-year overall survival was 86.3% in the SLND alone group and 83.6% in the ALND group"
+        },
+        {
+          "id": "z-os-deaths",
+          "description": "Deaths by arm at median 9.3 years",
+          "match": { "endpoint": "^overall survival$", "kind": ["event-count"] },
+          "expect": { "groups": [
+            { "group": "sentinel|SLND", "values": { "events": 51 } },
+            { "group": "axillary dissection|ALND", "values": { "events": 59 } } ] },
+          "span": { "quote": "51 in the SLND alone group and 59 in the ALND group" },
+          "raw": "there were 110 deaths (51 in the SLND alone group and 59 in the ALND group)."
+        },
+        {
+          "id": "z-dfs-hr",
+          "description": "Disease-free survival hazard ratio, unadjusted (Table 2)",
+          "match": { "endpoint": "^disease-free survival$", "kind": ["relative-effect"], "adjustment": "unadjusted" },
+          "expect": { "effect": { "group": "sentinel|SLND", "reference": "axillary dissection|ALND", "estimate": 0.85, "lower": 0.62, "upper": 1.17, "pValue": 0.32 } },
+          "span": { "location": "Table 2", "quote": "0.85 (0.62–1.17)" },
+          "raw": "Unadjusted HR (95% CI) | 0.85 (0.62–1.17) | 1 [Reference] | .32"
+        },
+        {
+          "id": "z-dfs-10y",
+          "description": "10-year disease-free survival by arm",
+          "match": { "endpoint": "^disease-free survival$", "kind": ["landmark-rate"] },
+          "expect": { "groups": [
+            { "group": "sentinel|SLND", "values": { "percent": 80.2, "lower": 75.6, "upper": 84.1 } },
+            { "group": "axillary dissection|ALND", "values": { "percent": 78.2, "lower": 73.5, "upper": 82.2 } } ] },
+          "span": { "quote": "80.2" },
+          "raw": "10-y Kaplan-Meier estimate (95% CI) | 80.2 (75.6–84.1) | 78.2 (73.5–82.2)"
+        },
+        {
+          "id": "z-dfs-events",
+          "description": "Disease-free survival events over patients by arm (Table 2)",
+          "match": { "endpoint": "^disease-free survival$", "kind": ["event-count", "observed-proportion"] },
+          "expect": { "groups": [
+            { "group": "sentinel|SLND", "values": { "events": 73, "denominator": 435 } },
+            { "group": "axillary dissection|ALND", "values": { "events": 82, "denominator": 418 } } ] },
+          "span": { "location": "Table 2", "quote": "73/435 | 82/418" },
+          "raw": "No. of events/No. of patients | 73/435 | 82/418"
+        }
+      ]
+    },
+    {
+      "pmid": "39098455",
+      "pmcid": "PMC11907766",
+      "label": "CheckMate 214 8-year follow-up: nivolumab plus ipilimumab versus sunitinib in advanced RCC (Ann Oncol 2024)",
+      "design": "phase-3-rct",
+      "traps": [
+        "Co-primary endpoints are in intermediate/poor-risk patients; ITT and favourable-risk figures sit in the same sentences.",
+        "Table 2 prints Any grade and Grade 3-4 columns per arm: the grade 3-4 count is the second and fourth cell, not the first.",
+        "Favourable-risk PFS hazard ratio is above 1 (favours sunitinib)."
+      ],
+      "endpoints": [
+        {
+          "id": "cm-os-ip-hr", "primary": true,
+          "description": "Co-primary: OS hazard ratio, intermediate/poor risk",
+          "match": { "endpoint": "^overall survival$", "kind": ["relative-effect"], "subgroup": "intermediate|poor" },
+          "expect": { "effect": { "group": "nivolumab", "reference": "sunitinib", "estimate": 0.69, "lower": 0.59, "upper": 0.81 } },
+          "span": { "quote": "0.69 (0.59-0.81)" },
+          "raw": "the HR (95% CI) for OS with NIVO+IPI versus SUN was 0.72 (0.62-0.83) in ITT patients, 0.69 (0.59-0.81) in I/P patients"
+        },
+        {
+          "id": "cm-orr-ip", "primary": true,
+          "description": "Co-primary: objective response by independent review, intermediate/poor risk",
+          "match": { "endpoint": "objective response", "subgroup": "intermediate|poor" },
+          "expect": { "groups": [
+            { "group": "nivolumab", "values": { "percent": 42.4 } },
+            { "group": "sunitinib", "values": { "percent": 27.5 } } ] },
+          "span": { "quote": "42.4%" },
+          "raw": "ORR (95% CI) was 42.4% (37.6-47.2) versus 27.5% (23.3-32.0) with the combination versus SUN"
+        },
+        {
+          "id": "cm-pfs-ip-hr", "primary": true,
+          "description": "Co-primary: PFS by independent review hazard ratio, intermediate/poor risk",
+          "match": { "endpoint": "progression-free survival.*independent", "kind": ["relative-effect"], "subgroup": "intermediate|poor" },
+          "expect": { "effect": { "group": "nivolumab", "reference": "sunitinib", "estimate": 0.73, "lower": 0.61, "upper": 0.87 } },
+          "span": { "quote": "HR 0.73; 95% CI 0.61-0.87" },
+          "raw": "An improvement in PFS benefit per IRRC assessment was sustained with NIVO+IPI versus SUN (HR 0.73; 95% CI 0.61-0.87)"
+        },
+        {
+          "id": "cm-os-itt-hr",
+          "description": "OS hazard ratio, all randomised patients",
+          "match": { "endpoint": "^overall survival$", "kind": ["relative-effect"], "noSubgroup": true },
+          "expect": { "effect": { "group": "nivolumab", "reference": "sunitinib", "estimate": 0.72, "lower": 0.62, "upper": 0.83 } },
+          "span": { "quote": "0.72 (0.62-0.83)" },
+          "raw": "the HR (95% CI) for OS with NIVO+IPI versus SUN was 0.72 (0.62-0.83) in ITT patients"
+        },
+        {
+          "id": "cm-g34-allcause",
+          "description": "Grade 3-4 all-cause adverse events (Table 2, second and fourth cells)",
+          "match": { "endpoint": "grade 3 or 4 adverse events from any cause|grade 3-4 all-cause" },
+          "expect": { "groups": [
+            { "group": "nivolumab", "values": { "numerator": 376, "denominator": 547, "percent": 68.7 } },
+            { "group": "sunitinib", "values": { "numerator": 416, "denominator": 535, "percent": 77.8 } } ] },
+          "span": { "location": "Table 2", "quote": "544 (99.5) | 376 (68.7) | 533 (99.6) | 416 (77.8)" },
+          "raw": "All-cause AEs a,b | 544 (99.5) | 376 (68.7) | 533 (99.6) | 416 (77.8)"
+        },
+        {
+          "id": "cm-pfs-fav-hr",
+          "description": "PFS by independent review hazard ratio, favourable risk (favours sunitinib)",
+          "match": { "endpoint": "progression-free survival.*independent", "kind": ["relative-effect"], "subgroup": "favou?rable" },
+          "expect": { "effect": { "group": "nivolumab", "reference": "sunitinib", "estimate": 1.76, "lower": 1.25, "upper": 2.48 } },
+          "span": { "quote": "HR 1.76; 95% CI 1.25-2.48" },
+          "raw": "The HR for PFS per IRRC favored SUN (HR 1.76; 95% CI 1.25-2.48)"
+        }
+      ]
+    },
+    {
+      "pmid": "36447540",
+      "pmcid": "PMC9700411",
+      "label": "Iran national colorectal cancer FIT screening programme, 2018-2019 (Med J Islam Repub Iran 2022)",
+      "design": "observational-screening-programme",
+      "traps": [
+        "Table 2 prints the 2018 and 2019 column headers the other way round from the Results prose.",
+        "Results prose sex counts sum to 2,781,041, not the stated 2,669,625.",
+        "Results prints an unlabelled third FIT figure of 1.16% that the Discussion gives as 1.6%."
+      ],
+      "endpoints": [
+        {
+          "id": "ir-evaluated", "primary": true,
+          "description": "People evaluated (screening coverage) by year, Results prose",
+          "match": { "endpoint": "people evaluated by behvarz" },
+          "expect": { "groups": [
+            { "group": "^2018$", "values": { "numerator": 1365248, "percent": 14.23 } },
+            { "group": "^2019$", "values": { "numerator": 1304377, "percent": 12.89 } } ] },
+          "conflict": { "required": true, "why": "Table 2 reverses the year columns relative to Results." },
+          "span": { "location": "Results", "quote": "1,365,248 (14.23%) and 1,304,377 (12.89%)" },
+          "raw": "The number of people evaluated by Behvarz and community health workers for the CRC program in 2018 and 2019 were 1,365,248 (14.23%) and 1,304,377 (12.89%), respectively."
+        },
+        {
+          "id": "ir-fit-positive", "primary": true,
+          "description": "Positive FIT by year",
+          "match": { "endpoint": "^people with positive (fecal immunochemical|FIT)" },
+          "expect": { "groups": [
+            { "group": "^2018$", "values": { "numerator": 33299, "percent": 3.09 } },
+            { "group": "^2019$", "values": { "numerator": 33583, "percent": 2.57 } } ] },
+          "conflict": { "required": true, "why": "Results prints 1,290 (1.16%) for a third period; Discussion prints 1.6%." },
+          "span": { "quote": "33,299 (3.09%)" },
+          "raw": "The number of people with positive FIT evaluated for CRC screening programs in 2018 and 2019 by provinces were 33,299 (3.09%), 33,583 (2.57%), and 1,290 (1.16%), respectively."
+        },
+        {
+          "id": "ir-fit-tested",
+          "description": "People tested with FIT by year (Table 2, transposed columns)",
+          "derived": "Table 2 prints 1,304,351 (99.99) under 2018 and 1,078,967 (79.03) under 2019. Results prose gives 1,365,248 evaluated in 2018 and 1,304,377 in 2019: 1,078,967 / 1,365,248 = 79.03% and 1,304,351 / 1,304,377 = 99.99%, and the 2018 positive-FIT count 33,299 is 3.09% of 1,078,967. The printed headers are reversed; gold assigns by the paper's own arithmetic.",
+          "match": { "endpoint": "tested with FIT" },
+          "expect": { "groups": [
+            { "group": "^(?!.*(female|male)).*2018", "values": { "numerator": 1078967, "percent": 79.03 } },
+            { "group": "^(?!.*(female|male)).*2019", "values": { "numerator": 1304351, "percent": 99.99 } } ] },
+          "conflict": { "required": true, "why": "Printed Table 2 year headers are reversed; a row that keeps them must say so." },
+          "span": { "location": "Table 2", "quote": "1,304,351 (99.99)" },
+          "raw": "Number of people tested with FIT | 1,304,351 (99.99) | 719,230(99.99) | 585,121(99.99) | 1,078,967 (79.03) | 618,194(78.85) | 460,773(79.26)"
+        },
+        {
+          "id": "ir-sex",
+          "description": "Sex distribution of participants, Results prose",
+          "match": { "endpoint": "sex distribution" },
+          "expect": { "groups": [
+            { "group": "^female", "values": { "numerator": 1566442, "percent": 56.33 } },
+            { "group": "^male", "values": { "numerator": 1214599, "percent": 43.67 } } ] },
+          "conflict": { "required": true, "why": "1,566,442 + 1,214,599 = 2,781,041, not the stated 2,669,625." },
+          "span": { "quote": "(n=1,566,442)" },
+          "raw": "This study was performed on 2,669,625 people who were referred to health centers covered by the Ministry of Health of Iran, in which 56.33% of the participants (n=1,566,442) were female and 43.67% of the participants (n=1,214,599) were male."
+        }
+      ]
+    },
+    {
+      "pmid": "36497991",
+      "pmcid": "PMC9736365",
+      "label": "Knowledge and attitudes of Guam residents towards cancer clinical trial participation (telephone survey, 2022)",
+      "design": "observational-survey",
+      "traps": [
+        "Table 2 prints No/Not Sure before Yes.",
+        "Abstract says 53% had heard the term 'clinical trial'; Results and Table 2 give 89 of 152 (58.6%).",
+        "Attitude 28 prints 12 (15.1%) Yes and 129 (84.9%) No: 12 of 152 is 7.9%, and 15.1% is only 100 minus 84.9."
+      ],
+      "endpoints": [
+        {
+          "id": "gu-response-rate", "primary": true,
+          "description": "Survey completion and response rate",
+          "match": { "endpoint": "response rate" },
+          "expect": { "groups": [ { "group": ".", "values": { "numerator": 152, "percent": 11.4 } } ] },
+          "span": { "quote": "152 interviews with a total response rate of 11.4%" },
+          "raw": "Fieldwork resulted in the completion of 152 interviews with a total response rate of 11.4%."
+        },
+        {
+          "id": "gu-k1", "primary": true,
+          "description": "Knowledge 1: heard of the term 'clinical trial'",
+          "match": { "endpoint": "knowledge 1\\b" },
+          "expect": { "groups": [
+            { "group": "^yes", "values": { "numerator": 89, "denominator": 152, "percent": 58.6 } },
+            { "group": "^no", "values": { "numerator": 63, "denominator": 152, "percent": 41.5 } } ] },
+          "conflict": { "required": true, "why": "Abstract says 53%." },
+          "span": { "location": "Table 2", "quote": "63 (41.5%) | 89 (58.6%)", "header": "No/Not Sure \\| Yes" },
+          "raw": "Knowledge 1 * | Have you heard of the term ‘clinical trial’? | 63 (41.5%) | 89 (58.6%)"
+        },
+        {
+          "id": "gu-a7",
+          "description": "Attitude 7: would take part in a cancer trial if asked",
+          "match": { "endpoint": "attitude 7\\b" },
+          "expect": { "groups": [
+            { "group": "^yes", "values": { "numerator": 112, "denominator": 152, "percent": 73.7 } },
+            { "group": "^no", "values": { "numerator": 40, "denominator": 152, "percent": 26.3 } } ] },
+          "span": { "location": "Table 2", "quote": "40 (26.3%) | 112 (73.7%)", "header": "No/Not Sure \\| Yes" },
+          "raw": "If you had cancer and were asked to be in a cancer clinical trial, would you take part? | 40 (26.3%) | 112 (73.7%)"
+        },
+        {
+          "id": "gu-a28",
+          "description": "Attitude 28: can a suruhano treat cancer (internally inconsistent row)",
+          "match": { "endpoint": "attitude 28\\b" },
+          "expect": { "groups": [
+            { "group": "^yes", "values": { "numerator": 12, "percent": 15.1 } },
+            { "group": "^no", "values": { "numerator": 129, "percent": 84.9 } } ] },
+          "conflict": { "required": true, "why": "12 of 152 respondents is 7.9%, not the printed 15.1%." },
+          "span": { "location": "Table 2", "quote": "129 (84.9%) | 12 (15.1%)" },
+          "raw": "Attitude 28 | Can a suruhano treat cancer? | 129 (84.9%) | 12 (15.1%)"
+        }
+      ]
+    },
+    {
+      "pmid": "36185725",
+      "pmcid": "PMC9521454",
+      "label": "Decrease in liver cancer incidence in Bamako, Mali over 28 years of population-based registration (World J Hepatol 2022)",
+      "design": "observational-registry",
+      "traps": [
+        "Results prose swaps the prostate (2.99) and breast (2.57) fold increases relative to Table 2.",
+        "Results prose prints 8553 male cases where Table 1 prints 8603 (the sum of the period counts).",
+        "Table 2 packs three periods x (cases, ASR, %) plus two IRR columns into one row."
+      ],
+      "endpoints": [
+        {
+          "id": "ml-male-liver-asr", "primary": true,
+          "description": "Male liver cancer world ASR by period",
+          "match": { "endpoint": "liver cancer world age-standardi[sz]ed incidence rate in males" },
+          "expect": { "groups": [
+            { "group": "1987-1996", "values": { "rate": 19.41, "events": 426 } },
+            { "group": "1997-2006", "values": { "rate": 13.12, "events": 378 } },
+            { "group": "2007-2015", "values": { "rate": 8.15, "events": 405 } } ] },
+          "span": { "location": "Table 2", "quote": "Liver | 426 | 19.41", "header": "IRR" },
+          "raw": "Liver | 426 | 19.41 | 21.93 | 378 | 13.12 | 17.69 | 405 | 8.15 | 8.95 | 0.67 (0.59-0.76) | 0.42 (0.34-0.50)"
+        },
+        {
+          "id": "ml-male-liver-irr", "primary": true,
+          "description": "Male liver cancer IRR, 2007-2015 vs 1987-1996",
+          "match": { "endpoint": "liver cancer incidence rate ratio in males, 2007" },
+          "expect": { "effect": { "group": "2007-2015", "reference": "1987-1996", "estimate": 0.42, "lower": 0.34, "upper": 0.5 } },
+          "span": { "location": "Table 2", "quote": "0.42 (0.34-0.50)" },
+          "raw": "Liver | 426 | 19.41 | 21.93 | 378 | 13.12 | 17.69 | 405 | 8.15 | 8.95 | 0.67 (0.59-0.76) | 0.42 (0.34-0.50)"
+        },
+        {
+          "id": "ml-female-liver-irr", "primary": true,
+          "description": "Female liver cancer IRR, 2007-2015 vs 1987-1996",
+          "match": { "endpoint": "liver cancer incidence rate ratio in females, 2007" },
+          "expect": { "effect": { "group": "2007-2015", "reference": "1987-1996", "estimate": 0.37, "lower": 0.28, "upper": 0.45 } },
+          "span": { "location": "Table 2", "quote": "0.37 (0.28-0.45)" },
+          "raw": "Liver | 151 | 7.02 | 7.96 | 144 | 5.15 | 5.66 | 129 | 2.57 | 1.98 | 0.73 (0.56-0.91) | 0.37 (0.28-0.45)"
+        },
+        {
+          "id": "ml-male-liver-apc",
+          "description": "Annual percentage change in male liver cancer incidence, 1987-2015",
+          "match": { "endpoint": "annual percentage change in male liver" },
+          "expect": { "groups": [ { "group": "^males", "values": { "value": -4.59, "lower": -6.4, "upper": -2.7 } } ] },
+          "span": { "quote": "-4.59" },
+          "raw": "was -4.59 [95%CI: (-6.4)-(-2.7)] in males (Figure 2A) and -5.63 [95%CI: (-8.9)-(-2.3)] in females (Figure 2B)."
+        },
+        {
+          "id": "ml-prostate-irr",
+          "description": "Prostate cancer IRR, 2007-2015 vs 1987-1996 (prose swaps it with breast)",
+          "match": { "endpoint": "prostate cancer incidence rate ratio in males, 2007" },
+          "expect": { "effect": { "group": "2007-2015", "reference": "1987-1996", "estimate": 2.99, "lower": 1.99, "upper": 4.0 } },
+          "conflict": { "required": true, "why": "Results prose says prostate 2.57-fold and breast 2.99-fold." },
+          "span": { "location": "Table 2", "quote": "2.99 (1.99-4.00)" },
+          "raw": "Prostate | 71 | 4.81 | 3.66 | 189 | 9.54 | 8.84 | 479 | 14.41 | 10.59 | 1.98 (1.30-2.67) | 2.99 (1.99-4.00)"
+        },
+        {
+          "id": "ml-breast-irr",
+          "description": "Breast cancer IRR, 2007-2015 vs 1987-1996 (prose swaps it with prostate)",
+          "match": { "endpoint": "breast cancer incidence rate ratio in females, 2007" },
+          "expect": { "effect": { "group": "2007-2015", "reference": "1987-1996", "estimate": 2.57, "lower": 2.1, "upper": 3.05 } },
+          "conflict": { "required": true, "why": "Results prose says prostate 2.57-fold and breast 2.99-fold." },
+          "span": { "location": "Table 2", "quote": "2.57 (2.10-3.05)" },
+          "raw": "Breast | 236 | 10.16 | 12.45 | 421 | 13.03 | 16.55 | 1408 | 26.14 | 21.63 | 1.28 (1.01-1.56) | 2.57 (2.10-3.05)"
+        },
+        {
+          "id": "ml-males-share",
+          "description": "Male cases overall (Table 1 8603 vs prose 8553)",
+          "match": { "endpoint": "male share of all registered" },
+          "expect": { "groups": [ { "group": "^overall", "values": { "numerator": 8603, "percent": 44.0 } } ] },
+          "conflict": { "required": true, "why": "Results prose prints 8553." },
+          "span": { "location": "Table 1", "quote": "Males | 8603 (44.0)" },
+          "raw": "Males | 8603 (44.0) | 1942 (50.6) | 2137 (45.6) | 4524 (41.0)"
+        }
+      ]
+    },
+    {
+      "pmid": "35817480",
+      "pmcid": "PMC9274542",
+      "label": "TransCon IL-2 beta/gamma: preclinical mouse and cynomolgus pharmacology (J Immunother Cancer 2022)",
+      "design": "preclinical",
+      "traps": [
+        "The Day 25 CT26 sentence names the combination first but prints the TLR7/8-alone volume first (2226 vs 1032).",
+        "EC50 comparisons list the variant before the control in one parenthesis for three cell types."
+      ],
+      "endpoints": [
+        {
+          "id": "tc-ct26-d18", "primary": true,
+          "description": "CT26 mean tumour volume at Day 18, monotherapy vs control",
+          "match": { "endpoint": "CT26.*day 18" },
+          "expect": { "pValue": 0.011, "groups": [
+            { "group": "^transcon il-2", "values": { "value": 1948 } },
+            { "group": "^control", "values": { "value": 2653 } } ] },
+          "span": { "quote": "1948 mm3 vs 2653 mm3" },
+          "raw": "Treatment with TransCon IL-2 β/γ alone reduced tumor volumes compared with control animals at Day 18 (1948 mm3 vs 2653 mm3, t-test p value: 0.011, figure 2A–C)."
+        },
+        {
+          "id": "tc-ct26-d25", "primary": true,
+          "description": "CT26 mean tumour volume at Day 25, combination vs TLR7/8 agonist alone (printed in reverse order)",
+          "match": { "endpoint": "CT26.*day 25" },
+          "expect": { "pValue": 0.003, "groups": [
+            { "group": "plus", "values": { "value": 1032 } },
+            { "group": "alone", "values": { "value": 2226 } } ] },
+          "span": { "quote": "Day 25: 2226 mm3 vs 1032 mm3" },
+          "raw": "At later time points the combination with TransCon IL-2 β/γ demonstrated superior efficacy compared with TransCon TLR7/8 Agonist alone (Day 25: 2226 mm3 vs 1032 mm3, t-test p value: 0.003)."
+        },
+        {
+          "id": "tc-ct26-cr",
+          "description": "Complete responses in CT26 mice",
+          "match": { "endpoint": "complete tumou?r response" },
+          "expect": { "groups": [
+            { "group": "plus", "values": { "numerator": 8, "denominator": 18 } },
+            { "group": "alone", "values": { "numerator": 3, "denominator": 18 } } ] },
+          "span": { "quote": "(8/18)" },
+          "raw": "treatment with the combination of TransCon IL-2 β/γ and TransCon TLR7/8 Agonist more than doubled the number of CRs (8/18) compared with TransCon TLR7/8 Agonist alone (3/18)."
+        },
+        {
+          "id": "tc-treg-ec50",
+          "description": "pSTAT5 EC50 in human Tregs, IL-2 beta/gamma vs control IL-2",
+          "match": { "endpoint": "EC50 in primary human .*regulatory T" },
+          "expect": { "groups": [
+            { "group": "^IL-2 β/γ", "values": { "value": 34.5 } },
+            { "group": "control", "values": { "value": 0.1 } } ] },
+          "span": { "quote": "Treg EC50 of 34.5 vs 0.1 ng/mL" },
+          "raw": "(Treg EC50 of 34.5 vs 0.1 ng/mL; CD8+ EC50 of 62.2 vs 25.7 ng/mL; and NK cell EC50 of 11.8 vs 6.0 ng/mL for IL-2 β/γ vs control IL-2)"
+        },
+        {
+          "id": "tc-mc38-d20",
+          "description": "MC38 mean tumour volume at Day 20, TransCon IL-2 beta/gamma vs control",
+          "match": { "endpoint": "MC38.*day 20" },
+          "expect": { "pValue": 0.0099, "groups": [
+            { "group": "^transcon", "values": { "value": 1678 } },
+            { "group": "^control", "values": { "value": 2562 } } ] },
+          "span": { "quote": "1678 mm3 vs 2562 mm3" },
+          "raw": "a significant reduction in tumor growth was observed following treatment with TransCon IL-2 β/γ compared with control (Day 20: 1678 mm3 vs 2562 mm3, t-test p value: 0.0099"
+        }
+      ]
+    },
+    {
+      "pmid": "35963179",
+      "pmcid": "PMC9434416",
+      "label": "Pooled drug-related ILD/pneumonitis across nine trastuzumab deruxtecan monotherapy studies (ESMO Open 2022)",
+      "design": "pooled-safety",
+      "traps": [
+        "Low-grade share is printed against two denominators: 137/177 (77.4%) of cases and 137/1150 (11.9%) of all patients.",
+        "Table 3 repeats the same endpoint for the whole pool, each tumour type and the HER2-positive breast subset at 5.4 mg/kg.",
+        "Prior-ICI comparison prints the no-ICI group first."
+      ],
+      "endpoints": [
+        {
+          "id": "td-ild-any", "primary": true,
+          "description": "Any-grade adjudicated drug-related ILD/pneumonitis, all 1150 patients",
+          "match": { "endpoint": "^adjudicated drug-related ILD/pneumonitis, any grade", "context": "all patients" },
+          "expect": { "groups": [ { "group": ".", "values": { "numerator": 177, "denominator": 1150, "percent": 15.4 } } ] },
+          "span": { "location": "Table 3", "quote": "177 (15.4)" },
+          "raw": "Overall, 177 patients (15.4%) experienced adjudicated drug-related ILD/pneumonitis, with most (77.4%) experiencing grade 1 or 2 events."
+        },
+        {
+          "id": "td-ild-g5", "primary": true,
+          "description": "Grade 5 adjudicated drug-related ILD/pneumonitis, all patients",
+          "match": { "endpoint": "grade 5$", "context": "all patients" },
+          "expect": { "groups": [ { "group": ".", "values": { "numerator": 25, "denominator": 1150, "percent": 2.2 } } ] },
+          "span": { "location": "Table 3" },
+          "raw": "15 patients (1.3%) had a grade 3 or 4 event, and 25 (2.2%) had a grade 5 event (Table 3)."
+        },
+        {
+          "id": "td-lowgrade-of-cases",
+          "description": "Low-grade share among patients with ILD (denominator 177, not 1150)",
+          "match": { "endpoint": "low-grade.*among patients" },
+          "expect": { "groups": [ { "group": ".", "values": { "numerator": 137, "denominator": 177, "percent": 77.4 } } ] },
+          "span": { "quote": "137/177 (77.4%)" },
+          "raw": "Most of these patients with ILD/pneumonitis [137/177 (77.4%); 11.9% (137/1150) of patients overall] had low-grade (worst grade of 1 or 2) ILD/pneumonitis"
+        },
+        {
+          "id": "td-her2bc54-any",
+          "description": "Any-grade ILD in HER2-positive breast cancer at 5.4 mg/kg (n = 245)",
+          "match": { "endpoint": "^adjudicated drug-related ILD/pneumonitis, any grade", "context": "HER2-positive breast" },
+          "expect": { "groups": [ { "group": ".", "values": { "numerator": 40, "denominator": 245, "percent": 16.3 } } ] },
+          "span": { "location": "Table 3", "quote": "40 (16.3)" },
+          "raw": "HER2-positive breast cancer treated with T-DXd 5.4 mg/kg q3w (n = 245)b | 9 (3.7) | 22 (9.0) | 2 (0.8) | 0 | 7 (2.9) | 40 (16.3)"
+        },
+        {
+          "id": "td-prior-ici",
+          "description": "Any-grade ILD by prior immune checkpoint inhibitor use",
+          "match": { "endpoint": "any grade\\) by prior immune checkpoint" },
+          "expect": { "groups": [
+            { "group": "^no prior", "values": { "numerator": 147, "denominator": 924, "percent": 15.9 } },
+            { "group": "^prior", "values": { "numerator": 30, "denominator": 225, "percent": 13.3 } } ] },
+          "span": { "quote": "15.9% (147/924)" },
+          "raw": "The rate of any-grade adjudicated drug-related ILD/pneumonitis was 15.9% (147/924) in patients without prior ICI use [grade ≥3 in 3.6% (33/924)] and 13.3% (30/225) in patients with prior ICI use [grade ≥3 in 3.1% (7/225)]."
+        }
+      ]
+    }
+  ]
+}

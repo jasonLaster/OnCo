@@ -1,5 +1,7 @@
 # Wiring for Ask OnCo (intents, entity resolution, templated cited answers)
 
+> Historical record, 10 September 2026. Current reference: [How Ask answers a question](../ASK.md).
+
 Ask OnCo now resolves the records a question names, classifies the question into an intent, and fills a
 template from those records' structured fields, every sentence cited. It runs entirely in the browser from
 precomputed JSON; the extractive sentence-retrieval path in `src/lib/ask.ts` remains the fallback and its

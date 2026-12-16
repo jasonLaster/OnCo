@@ -10,6 +10,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { recordFromEntity, sentences, type EntityLike } from "@/lib/ask";
+import { resultConflicts } from "@/lib/ask-paper-results";
 import type { PaperResult } from "@/lib/paper-result";
 import type { Paper, Trial } from "@/lib/schema";
 import { jatsGroupFields, reviewedAnalyses, reviewedSeries, type ReviewedAnalysis } from "./trial-card-analyses";
@@ -1070,8 +1071,14 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
     conflictPmids++;
     conflictRows += conflicts.length;
     const paper = owners.get(pmid);
-    const ask = paper && recordFromEntity(paper, "").conflicts;
-    if (ask?.length) askPmids++;
+    const record = paper && recordFromEntity(paper, "");
+    // Ask v4 moved structured paper-result disclosures from legacy sentence-level `record.conflicts`
+    // into `resultConflicts(record.rows, spoken, ...)`; count both channels here so Check C measures
+    // what Ask actually surfaces when composing from the paper's prose and structured rows.
+    const spoken = record ? record.passages.map(p => p.text).join(" ") : "";
+    const structuredConflicts = record?.rows?.length ? resultConflicts(record.rows, spoken, true, false, "") : [];
+    const ask = record ? [...(record.conflicts ?? []).map(c => c.text), ...structuredConflicts] : [];
+    if (ask.length) askPmids++;
     else withoutAsk.push(pmid);
     let attached = 0;
     for (const row of conflicts) {
@@ -1082,7 +1089,7 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
         && r.sourceConflict.text === notice.text && !!notice.note.trim());
       if (onRecord) attached++;
       const first = sentences(notice.note)[0];
-      const inAsk = ask?.some(c => c.text === first);
+      const inAsk = ask.some(c => c === first || c === notice.note);
       if (!onRecord && !inAsk) unreferenced.push({ pmid, row: rowId(row) });
     }
     if (attached === conflicts.length) paperPmids++;

@@ -738,9 +738,12 @@ class Live(unittest.TestCase):
             refused(client, "admin", "validate", rows=[])
         refused(author, "promote", "publish", seq=edition["seq"], manifestSha256=edition["manifestSha256"])
         # A token the deployment does not know opens nothing, whatever it asks for, and neither does no token.
-        for token in ("0" * 64, self.tokens["stage"][:-1] + "0"):
+        known = self.tokens["stage"]
+        for token in ("0" * 64, known[:-1] + ("1" if known[-1] == "0" else "0")):
+            stranger = Client(self.site, token)
+            self.addCleanup(stranger.close)
             with self.assertRaisesRegex(Refused, "HTTP 401"):
-                Client(self.site, token)("tip")
+                stranger("tip")
         with self.assertRaisesRegex(Refused, "HTTP 400"):
             self.client("everything")
 

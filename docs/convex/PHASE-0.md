@@ -294,7 +294,8 @@ An independent review of the code after the measured run found these.
   one as equal. The export order crashed on a group that Python calls a digit but cannot parse as a number.
   Staging now refuses an ordinal that is not a whole number. Each has a test. None of the four touched a row of
   the measured run, which is why run 3 reproduces every hash.
-- **Not fixed; each needs a decision before Phase 3.**
+- **Not fixed; each needs a decision before Phase 3.** All five were fixed in Phase 3A; see
+  [PHASE-3.md](PHASE-3.md#1-the-five-limits).
   - Two changesets planned at the same time that both append rows with ids to one paper can take the same
     ordinal, and both land; order within the paper then falls back to the key. The server should assign the
     position at promotion, or the changeset should name the tail it expects.

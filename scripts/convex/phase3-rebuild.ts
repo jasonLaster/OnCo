@@ -9,7 +9,8 @@
  * This script never imports src/data/reasoning or src/data/paper-results: the slices and the results come from
  * the files. It does read the entity corpus, for the cancer hierarchy the graph compares cancers through.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { graph } from "@/lib/graph";
 import { cancerParentsFrom } from "@/lib/reasoning/argument";
 import { rebuild } from "./phase0-lib";
@@ -44,5 +45,9 @@ const counts = {
 console.log("counts: " + Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(", "));
 const matched = lines.filter(l => l.match).length;
 if (expected) console.log(`${matched} of ${lines.length} lines match git's corpus as the schemas return it`);
-if (option("--out")) writeFileSync(option("--out")!, JSON.stringify({ lines, counts, matched, ms: Date.now() - started, rssMB: Math.round(process.memoryUsage().rss / 1e6) }, null, 1));
+const out = option("--out");
+if (out) {
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, JSON.stringify({ lines, counts, matched, ms: Date.now() - started, rssMB: Math.round(process.memoryUsage().rss / 1e6) }, null, 1));
+}
 if (expected && matched !== lines.length) process.exitCode = 1;

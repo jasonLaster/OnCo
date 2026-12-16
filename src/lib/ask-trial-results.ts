@@ -8,7 +8,7 @@ import { tokenize } from "./semantic";
 import { duration, endpointMatches, formatResult, populationLabel, requestedRatio, resultWords as words, sameDuration, subgroupHits } from "./ask-paper-results";
 
 export function asksForTrialFigure(q: string): boolean {
-  return asksForSafety(q) || !!requestedRatio(q) || /\b(?:how many|percent|percentages?|how frequent|incidence|frequency|how likely|numbers?|functional|deterioration|proportions?|rates?|responded|evaluable|denominators?|survival|median|(?:hazard|risk|odds) ratio|p[- ]values?|ORR|PFS|OS|EFS|i?DFS|RFS|p?CR|complete response|organ preservation|TME[- ]free|subgroups?|stratif(?:ied|ication)|follow[- ]?up|how common|how often|fraction|counts?)\b/i.test(q);
+  return asksForSafety(q) || !!requestedRatio(q) || /\b(?:how many|percent|percentages?|how frequent|incidence|frequency|how likely|numbers?|functional|deterioration|proportions?|rates?|responded|evaluable|denominators?|survival|median|(?:hazard|risk|odds) ratio|p[- ]values?|ORR|PFS|OS|EFS|i?DFS|RFS|p?CR|(?:complete|objective|overall) response|mortality|organ preservation|TME[- ]free|subgroups?|stratif(?:ied|ication)|follow[- ]?up|how common|how often|fraction|counts?)\b/i.test(q);
 }
 
 // Keep the safety report ranking independent of efficacy synonyms and landmark conversions.
@@ -149,16 +149,11 @@ export function matchingOutcomes(question: string, trial: AskEntityRecord) {
     .sort((a, b) => b.hits.length - a.hits.length).slice(0, 3);
 }
 
-/** When only the trial's summary or outcome is being quoted, require a shared endpoint and
- * figure before carrying a paper's conflict. An arm-order note can itself contain no numbers. */
-export function trialConflict(record: AskEntityRecord, text: string, checkRows = true) {
+/** Prose caveats on the record itself. The final source pass handles every
+ * structured conflict, including those with no shared headline figure. */
+export function trialConflict(record: AskEntityRecord, text: string) {
   const said = new Set(figuresOf(text));
   if (!said.size) return;
-  const tokens = new Set(words(text));
-  if (checkRows) for (const row of record.entity.reportedResults ?? []) {
-    if (!("sourceConflict" in row) || !row.sourceConflict || !("endpoint" in row) || !row.endpoint || !words(row.endpoint).every(t => tokens.has(t))) continue;
-    if (figuresOf(row.source?.text ?? "").some(f => said.has(f))) return row.sourceConflict.note;
-  }
   return record.entity.caveats?.find(note =>
     /\b(?:abstract|arm order|order of (?:the )?arms|disagree\w*|conflict\w*)\b/i.test(note) &&
     figuresOf(note).some(f => said.has(f)));

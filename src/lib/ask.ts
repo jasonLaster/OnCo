@@ -158,12 +158,15 @@ const FINDING_FIELDS = new Set(["TL;DR", "summary", "result", "outcome", "findin
  * a figure from any conflict restates the disagreement for the paper as a whole. Notes repeated across rows are kept once.
  */
 function sourceConflicts(e: EntityLike, passages: Passage[]): Conflict[] {
-  const rows = (e.reportedResults ?? []).flatMap(r => "sourceConflict" in r && r.sourceConflict?.note ? [{ source: r.source, sourceConflict: r.sourceConflict }] : []);
+  const rows = (e.reportedResults ?? []).flatMap(r => "sourceConflict" in r && r.sourceConflict?.note ? [{ structured: "population" in r, source: r.source, sourceConflict: r.sourceConflict }] : []);
   if (!rows.length) return [];
   const out: Conflict[] = [], seen = new Set<string>(), conflictFigures = new Set<string>();
   for (const r of rows) {
     const c = r.sourceConflict!;
     for (const f of [...figuresOf(c.note), ...figuresOf(c.text)]) conflictFigures.add(f);
+    // Full rows are handled after composition with endpoint and grade checks.
+    // Only legacy quote-only records need this sentence-level fallback.
+    if (r.structured) continue;
     const kept = new Set(figuresOf(r.source?.text ?? ""));
     const text = sentences(c.note)[0];
     const figures = figuresOf(text ?? "").filter((f) => kept.has(f));
@@ -284,7 +287,7 @@ export function supplementResults(question: string, answer: Answer, records: Res
   };
   const selected = new Map<string, string[]>();
   const papers = records.filter(r => r.kind === "paper" && r.rows?.length);
-  if (allowFigures && (asksForFigure(question) || asksForPaperResult(question))) {
+  if (allowFigures && (asksForFigure(question) || asksForPaperResult(question) || asksForSafety(question))) {
     const asked = new Set(resultWords(question));
     const reports = papers.flatMap(record => {
       const rows = paperFigures(question, record.rows!);
@@ -292,7 +295,7 @@ export function supplementResults(question: string, answer: Answer, records: Res
         ...item, hits: resultWords(item.endpoint).filter(t => asked.has(t)),
         context: resultWords(item.row.population).filter(t => asked.has(t)),
       }));
-      const matches = [...events, ...rows];
+      const matches = [...events, ...rows].sort((a, b) => b.score - a.score);
       if (!matches.length) return [];
       const title = resultWords(record.name).filter(t => asked.has(t)).length;
       const cited = lines(record.id).length > 0;
@@ -327,15 +330,17 @@ export function supplementResults(question: string, answer: Answer, records: Res
     if (record.kind !== "paper" && record.kind !== "trial") continue;
     const spoken = lines(record.id).filter(s => s.field !== "source conflict").map(s => s.text).join(" ");
     if (!spoken) continue;
-    const linked = papers.filter(p => record.reports?.includes(p.id));
+    const linked = record.kind === "trial" ? papers.filter(p => record.reports?.includes(p.id)) :
+      records.filter(t => t.kind === "trial" && t.rows?.length && t.reports?.includes(record.id));
     for (const source of [record, ...linked]) {
       const direct = selected.get(source.id) ?? [];
-      const targeted = !allowFigures && lines(record.id).some(s => s.field === "reported result");
+      const targeted = lines(record.id).some(s => s.field === "reported result") ||
+        asksForSafety(question) || asksForFigure(question) || asksForPaperResult(question);
       const disclosures = new Set([...direct, ...resultConflicts(source.rows ?? [], spoken,
-        source === record || linked.length === 1, targeted)]);
+        source === record || (record.kind === "trial" && linked.length === 1), targeted, question)]);
       for (const disclosure of disclosures) {
         const existing = lines(source.id);
-        if (existing.some(s => s.text.includes(disclosure) || disclosure.startsWith(s.text))) continue;
+        if (existing.some(s => s.text.includes(disclosure))) continue;
         // Prose may already give both readings even when it phrases the note differently.
         const figures = distinctiveFigures(disclosure);
         if (figures.length >= 2 && existing.some(s => /\b(?:abstract|table|disagree\w*|conflict\w*)\b/i.test(s.text)
@@ -651,7 +656,30 @@ export function retrieveIds(lexical: Array<{ id: string }>, semantic: Array<{ id
   const drugs = namedDrugs(named.question, lexical, named.lookup);
   const concepts = [...new Set([...namedConcepts(named.question, lexical, named.lookup), ...namedAbbreviations(named.question, lexical, named.lookup)])];
   if (drugs.length) return [...new Set([...drugs, ...concepts, ...namedTarget(drugs, semantic, named.lookup), ...fused])].slice(0, k);
+  // Fusion can bury a paper ranked first or second by word search beneath
+  // generic records present in both lists. Reserve the last place only for
+  // a long title phrase and an independent topic match in a quantity question.
   const checked = approvedFirst(named.question, fused, named.lookup);
+  if (k >= 6 && !concepts.length && !APPROVAL_SENSE.test(named.question) && asksForFigure(named.question)) {
+    const query = normaliseName(named.question).split(" ");
+    for (const { id } of lexical.slice(0, 2)) {
+      const index = checked.indexOf(id);
+      const record = named.lookup(id);
+      if (index < k || record?.kind !== "paper" || !record.names[0]) continue;
+      const title = " " + normaliseName(record.names[0]) + " ";
+      const terms = new Set(title.split(" "));
+      if (query.some((_, i) => {
+        const phrase = query.slice(i, i + 4);
+        return phrase.length === 4 && title.includes(" " + phrase.join(" ") + " ") &&
+          phrase.filter(w => w.length > 3).length >= 3 &&
+          query.some(w => !phrase.includes(w) && w.length > 3 && !GENERIC.has(w) && terms.has(w));
+      })) {
+        checked.splice(index, 1);
+        checked.splice(k - 1, 0, id);
+        break;
+      }
+    }
+  }
   return [...new Set([...concepts, ...approvedThen(named.question, checked, named.lookup), ...checked])].slice(0, k);
 }
 

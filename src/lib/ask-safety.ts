@@ -94,7 +94,7 @@ function grades(s: string) {
 
 // A printed n (%) may be preserved only in the source table. Require column order,
 // matching counts and compatible rounding. A grade subcolumn also needs its own heading.
-function printedPercent(r: Extract<PaperResult, { kind: "observed-proportion" }>, i: number) {
+export function printedPercent(r: Extract<PaperResult, { kind: "observed-proportion" }>, i: number) {
   const cells = r.source.text.split("|").map(x => x.trim());
   const headers = r.contextHeader?.text.split("|");
   const g = r.groups[i];

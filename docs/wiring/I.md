@@ -1,5 +1,7 @@
 # Wiring for batch I: AI, search and graph power
 
+> Historical record, 9 September 2026. Current reference: [documentation index](../README.md).
+
 Everything in this batch ships standalone and is testable now. The lines below connect it to the shared files that batch I may not edit. Apply after merge, in the main session.
 
 ## 1. `package.json`

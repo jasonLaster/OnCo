@@ -1,5 +1,7 @@
 # Wiring for batch B: clinician power tools
 
+> Historical record, 10 September 2026. Current reference: [documentation index](../README.md).
+
 Everything in batch B ships as standalone routes and side data; nothing below is required for the pages to build. These are the exact lines to add to the shared files (owned by the main session) so the new tools are reachable from navigation, object pages and the sitemap.
 
 ## 1. `src/lib/nav.ts`: navigation entries

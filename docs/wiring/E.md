@@ -1,5 +1,7 @@
 # Wiring for batch E: data quality and currency checks
 
+> Historical record, 9 September 2026. Current reference: [documentation index](../README.md).
+
 Batch E ships standalone routes, scripts and workflows. The lines below are the edits to shared files (owned by the main session) that connect them. Nothing in batch E breaks without them; with them the pages appear in navigation and the scripts get `npm run` aliases.
 
 ## `src/lib/nav.ts`

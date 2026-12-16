@@ -1,5 +1,7 @@
 # Launch checklist (owner away 10 to 15 September 2026)
 
+> Historical record, September 2026. Current reference: [documentation index](README.md).
+
 The owner returns in five days and expects the site ready to launch and maximised. Every improvement tick
 (30-minute cron) should pick the next unchecked item, ship it through the gated chain, and tick it here.
 

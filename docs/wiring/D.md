@@ -1,5 +1,7 @@
 # Wiring for batch D: Builders and investors
 
+> Historical record, 9 September 2026. Current reference: [documentation index](../README.md).
+
 Everything in this batch ships as standalone routes, side data and components, testable before wiring. The
 lines below are the only edits needed in the shared files, which batch D did not touch.
 

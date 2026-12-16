@@ -1,5 +1,7 @@
 # The cancer page: a plan, not another patch (28 September 2026)
 
+> Historical record, 28 September 2026. Current reference: [cancer page rules](CANCER-PAGES.md).
+
 The owner: "the cancer pages have become very poor info arch. i want to see an amazing plan on how to improve
 them."
 

@@ -1,5 +1,7 @@
 # Content roadmap: pages still to write and cross-connections still to make
 
+> Historical record, 22 September 2026. Current reference: [documentation index](README.md).
+
 Measured on 22 September 2026 with `npm run content:gaps` (scripts/content-gaps.ts). Every number below comes from that script, which reads the graph, the FDA and EMA snapshots in `public/`, and the GLOBOCAN 2022 snapshot. Rerun it after each wave; the tables in it are the source of truth and this document is the reading of them.
 
 Rates used for effort: about 350 records or links an agent-hour for mechanical linking (a fetcher or a corpus join plus a review pass) and about 32 an agent-hour for written pages, which are this week's measured rates (300 to 400 and 25 to 40).

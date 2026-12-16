@@ -1,5 +1,7 @@
 # Wiring for batch H (Community)
 
+> Historical record, 9 September 2026. Current reference: [documentation index](../README.md).
+
 Exact edits to shared files that batch H could not touch. Everything below is additive except the removals in section 4, which enforce the owner rule: **no direct "edit the record on GitHub" links anywhere; every correction and improvement goes through the suggest-an-edit issue gate.**
 
 ## 1. `src/lib/nav.ts`

@@ -1,5 +1,7 @@
 # Wiring for batch G (Visuals)
 
+> Historical record, 10 September 2026. Current reference: [documentation index](../README.md).
+
 Everything in batch G ships as standalone routes, components and side data and is already testable. The
 edits below touch shared files the batch does not own; apply them after merge.
 

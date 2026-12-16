@@ -1,5 +1,7 @@
 # 100 improvements: making OnCo exhaustively useful
 
+> Historical record, 9 September 2026. Current reference: [documentation index](README.md).
+
 Written 2026-09-09 against the corpus at `npm run validate` = 3,948 entities in 18 kinds (64 cancers, 377 products, 92 targets, 348 technologies, 401 trials, 295 companies, 415 people, 1,107 ideas, 146 key papers) and roughly 8,000 static pages. Everything below is checked against `src/data/hub-ideas.ts` (all three waves), `docs/GAPS.md`, `src/lib/nav.ts`, `CHANGELOG.md` and the code: nothing here is already built or marked `shipped`. Where an item realises a `planned` or `proposed` hub idea, the row says so.
 
 ## How to read and execute this

@@ -1,5 +1,7 @@
 # Wiring for batch C (Scientist tools)
 
+> Historical record, 10 September 2026. Current reference: [documentation index](../README.md).
+
 Everything in batch C ships as standalone routes, components, data and scripts. The lines below are the only edits to shared files needed to surface the work; apply them in the main session after merge.
 
 ## 1. `src/lib/nav.ts`

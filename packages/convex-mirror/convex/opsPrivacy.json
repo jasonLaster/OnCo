@@ -1,14 +1,64 @@
 {
   "private": [
-    "[/\\\\~@=_\u0060|<>;&{}\\[\\]#\\r\\n]|--|\\$[^0-9]|[^0-9]\\.[a-z0-9]|\\d\\.[a-z]|\\d+\\.\\d+\\.\\d+",
+    "[/\\\\~@=_`|<>;&{}\\[\\]#\\r\\n]|--|\\$[^0-9]|[^0-9]\\.[a-z0-9]|\\d\\.[a-z]|\\d+\\.\\d+\\.\\d+",
     "\\b(?:host(?:name)?|localhost|mail|email|account|user(?:name)?|session|thread|machine|address|login|password|passwd|secret|bearer|authorization|credential|api[ -]?key|access[ -]?token|private[ -]?key)\\b",
     "\\b(?:(?:sk|pk|sb|t3|sess|xox[baprs])-|ghp|AKIA|ASIA|AIza|eyJ)[-a-z0-9]{3,}|[a-z0-9-]{24,}|\\d{7,}",
     "\\b(?:macbook|imac|desktop|laptop|workstation|localhost|pc-)[a-z0-9-]*\\b|\\b[a-z0-9-]+-(?:host|server|box|pc|mbp|air)\\b|\\b(?:user|account|host|session|thread)\\d+|\\b(?:key|token)\\s+[a-z0-9-]*\\d[a-z0-9-]+",
     "\\b(?:npm|npx|pnpm|yarn|bun|sudo|python[0-9]*|node|tsx|uv|curl|wget|ssh|scp|bash|zsh|sh|git|ls|rm|cat|echo|env|export|cd|grep|chmod|docker|kubectl|helm|terraform|aws|gcloud|deno|pip|cargo|rsync|brew|whoami|pwd|touch|kill|mkdir|rmdir|cp|mv|tail|head|awk|sed|printenv|find|printf|uname|id|date|ps)(?:\\s+\\S|$)|\\b(?:modal (?:billing|app|run|token|deploy)|vitest run|convex (?:dev|deploy|env|run))\\b",
     "[^a-z0-9 .,%+$()'!?-]"
   ],
-  "kind": ["validate", "typecheck", "lint", "vitest", "lineage", "spans", "freshness", "audit", "eval", "yield", "dedupe", "render", "build", "other"],
-  "taskKind": ["pool", "fix", "research", "review", "rescue", "coordinator", "worker", "gate", "brief", "tooling", "data", "other"],
-  "provider": ["codex", "claude", "antigravity", "openai", "anthropic", "google", "mixed", "unknown"],
-  "model": ["gpt-6.3-astra", "gpt-6.3", "gpt-6.2", "gpt-6", "claude-sonnet-5-5", "claude-opus-5-5", "mixed", "unknown"]
+  "kind": [
+    "validate",
+    "typecheck",
+    "lint",
+    "vitest",
+    "lineage",
+    "spans",
+    "freshness",
+    "audit",
+    "eval",
+    "yield",
+    "dedupe",
+    "render",
+    "build",
+    "other"
+  ],
+  "taskKind": [
+    "pool",
+    "fix",
+    "research",
+    "review",
+    "rescue",
+    "coordinator",
+    "worker",
+    "gate",
+    "brief",
+    "tooling",
+    "data",
+    "other"
+  ],
+  "provider": [
+    "codex",
+    "claude",
+    "antigravity",
+    "openai",
+    "anthropic",
+    "google",
+    "mixed",
+    "unknown"
+  ],
+  "model": [
+    "gpt-6.3-astra",
+    "gpt-6.3",
+    "gpt-6.2",
+    "gpt-6",
+    "claude-sonnet-5-5",
+    "claude-opus-5-5",
+    "claude-fable-5-2",
+    "gemini-4-neon",
+    "gemini-4-hydrogen",
+    "gemini-4-carbon",
+    "mixed",
+    "unknown"
+  ]
 }

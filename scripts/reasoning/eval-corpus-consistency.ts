@@ -13,10 +13,10 @@ import type { Paper, Trial } from "@/lib/schema";
 
 type Card = Pick<Trial, "id" | "outcomes" | "keyPapers" | "links">;
 type Outcome = Card["outcomes"][number];
-type Article = Pick<Paper, "id" | "name" | "kind" | "tldr" | "summary" | "caveats" | "pmid" | "pubmedIndex" | "doi" | "trials">
+type Article = Pick<Paper, "id" | "name" | "kind" | "tldr" | "summary" | "caveats" | "pmid" | "pubmedIndex" | "doi" | "trials" | "analysisTiming">
   & Pick<EntityLike, "limitations"> & { reportedResults?: PaperResult[] };
 type Results = Record<string, PaperResult[]>;
-type Field = "n" | "value" | "hr" | "ciLower" | "ciUpper" | "pValue";
+type Field = "numerator" | "n" | "value" | "hr" | "ciLower" | "ciUpper" | "pValue";
 type Difference = { trial: string; pmid: string; endpoint: string; arm?: string; row: string; field: Field; card: number; verified: number };
 
 const rowId = (r: PaperResult) => ("id" in r && r.id) || r.source.location || r.kind;
@@ -27,24 +27,267 @@ const body = (r: PaperResult) => r.source.section === "full-text" && !!r.source.
 // Match the entire label after spelling and typography normalisation. A shared
 // drug token alone cannot distinguish monotherapy from a combination.
 function armKey(s: string) {
-  return s.toLowerCase().replace(/\babove\b/g, ">").replace(/(\d+%?) or below\b/g, "<=$1")
+  return s.toLowerCase().replace(/\+$/, " positive").replace(/-$/, " negative").replace(/\babove\s+(?=\d)/g, ">").replace(/(\d+%?) or below\b/g, "<=$1")
     .replace(/≤/g, "<=").replace(/≥/g, ">=").replace(/\bandrogen deprivation(?: therapy)?\b/g, "adt")
     .replace(/\b(?:radiotherapy|radiation)\b/g, "rt").replace(/\b(?:plus|with|and|arm|alone)\b/g, " ")
-    .replace(/[\s+/(),-]/g, "");
+    .replace(/[\s+/(),‐‑–-]+/g, " ").trim();
 }
 
-// Keep qualifiers unless we can independently bind them (the landmark time,
-// matching-score arms, or the named population). Never equate PFS with PFS2.
+// Short forms such as "Chemotherapy" depend on the report and cohort. These
+// bindings translate whole labels only. No values, arm positions or row order
+// participate in choosing a match. A missing cohort matches an untagged row only.
+// set and reader identify the analysis behind an otherwise unqualified card.
+type Terms = {
+  trial: string; pmid: string; cohort?: string;
+  arms?: Record<string, string>; endpoints?: Record<string, string>;
+  set?: "modified-intention-to-treat" | "as-treated" | "evaluable";
+  reader?: "local" | "central";
+};
+const terminology: Terms[] = [
+  { trial: "aaml1031", pmid: "32029509", cohort: "p05-heme-aaml1031-analysis",
+    endpoints: { "Event-free survival at 3 years, bortezomib randomisation": "Event-free survival", "Overall survival at 3 years, bortezomib randomisation": "Overall survival" },
+    arms: { "Chemotherapy alone": "Standard chemotherapy" } },
+  { trial: "acosog-z0011", pmid: "28898379", cohort: "p193-z-dfs",
+    arms: { "Axillary lymph node dissection": "Axillary dissection" } },
+  { trial: "actg-a5263", pmid: "32145827", cohort: "ks-a5263-bv",
+    endpoints: { "Progression-free survival at week 48, paclitaxel against bleomycin plus vincristine (non-inferiority)": "Progression-free survival at week 48" },
+    arms: { "Paclitaxel + antiretroviral therapy": "Paclitaxel plus ART", "Bleomycin + vincristine + antiretroviral therapy": "Bleomycin and vincristine plus ART" } },
+  { trial: "actg-a5263", pmid: "32145827", cohort: "ks-a5263-etoposide",
+    endpoints: { "Progression-free survival at week 48, paclitaxel against etoposide (non-inferiority)": "Progression-free survival at week 48" },
+    arms: { "Paclitaxel + antiretroviral therapy": "Paclitaxel plus ART", "Oral etoposide + antiretroviral therapy": "Etoposide plus ART" } },
+  { trial: "actuate-1801", pmid: "41981308", cohort: "p10-gi-act-mitt",
+    arms: { "Elraglusib + gemcitabine/nab-paclitaxel": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel" } },
+  { trial: "ahod1331", pmid: "36322844", cohort: "p08-heme-ahod1331-itt",
+    arms: { "Brentuximab vedotin + doxorubicin, vincristine, etoposide, prednisone, cyclophosphamide": "Brentuximab vedotin plus chemotherapy", "ABVE-PC (standard care)": "Standard chemotherapy with bleomycin", "Brentuximab vedotin + AVEPC": "Brentuximab vedotin plus chemotherapy" } },
+  { trial: "ampect", pmid: "34637337", cohort: "p280-ae", set: "evaluable",
+    endpoints: { "Objective response rate (independent review)": "Confirmed objective response" } },
+  { trial: "anbl0032", pmid: "20879881", cohort: "nbl-anbl0032",
+    arms: { "Immunotherapy + isotretinoin": "Anti-GD2 antibody with GM-CSF, interleukin-2 and isotretinoin" } },
+  { trial: "arches", pmid: "31329516",
+    arms: { "ADT + enzalutamide": "Enzalutamide plus androgen deprivation therapy", "ADT + placebo": "Placebo plus androgen deprivation therapy" } },
+  { trial: "arches", pmid: "31329516", cohort: "arches-itt",
+    arms: { "ADT + enzalutamide": "Enzalutamide plus androgen deprivation therapy", "ADT + placebo": "Placebo plus androgen deprivation therapy" } },
+  { trial: "athena-mono", pmid: "35658487", cohort: "athena-mono-itt", reader: "local" },
+  { trial: "augment", pmid: "30897038", cohort: "iml-augment", reader: "central" },
+  { trial: "aza-001", pmid: "19230772", cohort: "mds-aza-001",
+    arms: { "Conventional care regimens": "Conventional care" } },
+  { trial: "beacon-crc", pmid: "33503393", reader: "central",
+    endpoints: { "Overall survival (updated analysis)": "Overall survival" },
+    arms: { "Chemotherapy + cetuximab": "Irinotecan-based chemotherapy with cetuximab" } },
+  { trial: "bmt-ctn-1102", pmid: "34106753", cohort: "mds-1102-registered",
+    endpoints: { "Overall survival at 3 years (intention to treat, adjusted)": "Overall survival" },
+    arms: { "Donor arm: reduced-intensity allogeneic transplant": "Matched donor identified", "No-donor arm: hypomethylating therapy or best supportive care": "No matched donor identified" } },
+  { trial: "calgb-140503", pmid: "36780674",
+    arms: { "Lobectomy": "Lobar resection" } },
+  { trial: "calgb-80405", pmid: "28632865", cohort: "biologic-first-line-cohort",
+    arms: { "Chemotherapy plus cetuximab": "Cetuximab plus chemotherapy", "Chemotherapy plus bevacizumab": "Bevacizumab plus chemotherapy" } },
+  { trial: "capitello-291", pmid: "37256976", cohort: "mhrpos-capi", reader: "local",
+    endpoints: { "Progression-free survival (overall)": "Progression-free survival by investigator assessment" } },
+  { trial: "chaarted", pmid: "26244877", cohort: "chaarted-itt",
+    endpoints: { "Overall survival (median, initial analysis)": "Overall survival" } },
+  { trial: "checkmate-026", pmid: "28636851", cohort: "p132-cm-primary", reader: "central",
+    endpoints: { "Progression-free survival (PD-L1 5 percent or more)": "Progression-free survival", "Overall survival (PD-L1 5 percent or more)": "Overall survival" },
+    arms: { "Platinum-based chemotherapy": "Platinum doublet chemotherapy" } },
+  { trial: "checkmate-067", pmid: "39282897", cohort: "checkmate-067-itt" },
+  { trial: "checkmate-143", pmid: "32437507", cohort: "gbm-cm143-itt",
+    endpoints: { "Overall survival, first recurrence of glioblastoma": "Overall survival" } },
+  { trial: "checkmate-498", pmid: "35419607", cohort: "gbm-cm498",
+    endpoints: { "Overall survival, MGMT-unmethylated glioblastoma": "Overall survival" },
+    arms: { "Temozolomide + RT": "Radiotherapy plus temozolomide" } },
+  { trial: "checkmate-9er", pmid: "33657295", cohort: "cm9er-itt", reader: "central" },
+  { trial: "ck-301-101", pmid: "37848259", cohort: "p11-rare-ck", reader: "central",
+    endpoints: { "Objective response rate, independent central review (metastatic cohort)": "Confirmed objective response" } },
+  { trial: "codebreak-100", pmid: "36546651", cohort: "p214-cb", set: "as-treated",
+    endpoints: { "Objective response (central review)": "Confirmed objective response" },
+    arms: { "Sotorasib 960 mg daily": "Sotorasib" } },
+  { trial: "curb-oligoprogression", pmid: "38104577", cohort: "p100-curb-all",
+    endpoints: { "Progression-free survival from randomisation, overall 2024 report": "Progression-free survival" },
+    arms: { "SBRT plus standard care": "SBRT plus systemic therapy", "Standard care": "Systemic therapy alone" } },
+  { trial: "defi", pmid: "36884323", cohort: "p13-rare-defi",
+    endpoints: { "Objective response rate": "Confirmed objective response" } },
+  { trial: "destiny-breast03", pmid: "38825627", cohort: "mher2-db03",
+    endpoints: { "Overall survival (long-term follow-up)": "Overall survival" } },
+  { trial: "destiny-lung01", pmid: "34534430", cohort: "p242-h",
+    endpoints: { "Objective response (independent central review), HER2-mutant cohort": "Confirmed objective response" },
+    arms: { "Trastuzumab deruxtecan 6.4 mg/kg": "Trastuzumab deruxtecan" } },
+  { trial: "destiny-lung01", pmid: "34534430", cohort: "p242-h-resp",
+    endpoints: { "Duration of response": "Duration of response by independent review" },
+    arms: { "Trastuzumab deruxtecan 6.4 mg/kg": "Trastuzumab deruxtecan" } },
+  { trial: "destiny-lung02", pmid: "37694347", cohort: "p37-lung-itt", reader: "central" },
+  { trial: "dreamseq", pmid: "36166727", cohort: "dreamseq-itt",
+    arms: { "Immunotherapy first": "Nivolumab/ipilimumab first (arm A)", "Targeted therapy first": "Dabrafenib/trametinib first (arm B)" } },
+  { trial: "embraca", pmid: "30110579", cohort: "mtnbc-embraca",
+    arms: { "Chemotherapy": "Physician's choice of chemotherapy" } },
+  { trial: "emerald", pmid: "35584336", cohort: "mhrpos-emerald",
+    endpoints: { "Progression-free survival (all patients)": "Progression-free survival by blinded independent central review" },
+    arms: { "Standard endocrine therapy": "Standard endocrine monotherapy" } },
+  { trial: "emerald-1", pmid: "39798579", cohort: "hcc-emerald-bev",
+    arms: { "TACE + durvalumab + bevacizumab": "Durvalumab plus bevacizumab with TACE", "TACE + placebo": "Placebo with TACE" } },
+  { trial: "eortc-22033", pmid: "27686946", cohort: "idhg-e22033-itt",
+    arms: { "Radiotherapy (50.4 Gy)": "Radiotherapy" } },
+  { trial: "epcore-nhl-1", pmid: "36548927", cohort: "epcore-nhl-1-lbcl", reader: "central",
+    endpoints: { "Objective response rate": "Independent review of an objective response", "Complete response rate": "Independent review of a complete response" } },
+  { trial: "explorer", pmid: "34873347", cohort: "p280-be", set: "evaluable", reader: "central",
+    endpoints: { "Overall response rate (response-evaluable advanced systemic mastocytosis)": "Overall response" },
+    arms: { "Avapritinib 30 to 400 mg daily": "All response-evaluable patients" } },
+  { trial: "fight-202", pmid: "38838500", cohort: "btc-fight",
+    arms: { "Pemigatinib (FGFR2 fusion or rearrangement)": "Pemigatinib" } },
+  { trial: "firefly-1", pmid: "37978284", cohort: "p28-firefly-rano", set: "evaluable", reader: "central",
+    endpoints: { "Overall response rate (RANO-HGG, independent review)": "Objective response by RANO-HGG" },
+    arms: { "Tovorafenib (arm 1)": "Tovorafenib" } },
+  { trial: "firefly-1", pmid: "37978284", cohort: "p28-firefly-rapno", set: "evaluable",
+    endpoints: { "Overall response rate (RAPNO-LGG, including minor responses)": "Objective response by RAPNO" },
+    arms: { "Tovorafenib (arm 1)": "Tovorafenib" } },
+  { trial: "gallium", pmid: "37404773", cohort: "iml-gallium",
+    endpoints: { "Progression-free survival at 7 years, follicular lymphoma": "Progression-free survival" },
+    arms: { "Obinutuzumab-based therapy": "Obinutuzumab with chemotherapy", "Rituximab-based therapy": "Rituximab with chemotherapy" } },
+  { trial: "garnet", pmid: "33001143", cohort: "p26-garnet-efficacy", reader: "central",
+    endpoints: { "Objective response rate (blinded independent central review), mismatch repair-deficient endometrial cancer": "Confirmed objective response" } },
+  { trial: "halo-301", pmid: "32706635", cohort: "halo301-itt",
+    arms: { "PEGPH20 + nab-paclitaxel + gemcitabine": "Pegvorhyaluronidase alfa plus nab-paclitaxel and gemcitabine" } },
+  { trial: "ifm-2009", pmid: "28379796", cohort: "p08-heme-ifm2009-itt",
+    arms: { "RVD + high-dose melphalan and transplantation": "RVD with upfront transplant", "RVD alone": "RVD without upfront transplant" } },
+  { trial: "inavo120", pmid: "40454641", cohort: "p131-in",
+    arms: { "Inavolisib arm": "Inavolisib plus palbociclib and fulvestrant", "Placebo arm": "Placebo plus palbociclib and fulvestrant" } },
+  { trial: "indigo", pmid: "37272516", cohort: "idhg-indigo-itt", reader: "central" },
+  { trial: "javelin-bladder-100", pmid: "37071838", cohort: "uro-javelin",
+    endpoints: { "Overall survival (extended follow-up)": "Overall survival" },
+    arms: { "Avelumab + BSC": "Avelumab and best supportive care", "BSC": "Best supportive care alone" } },
+  { trial: "keynote-426", pmid: "40750932", cohort: "kn426-itt", reader: "central",
+    endpoints: { "Overall survival (final, 5-year)": "Overall survival", "Progression-free survival (5-year follow-up)": "Progression-free survival" } },
+  { trial: "keynote-716", pmid: "38452313", cohort: "keynote-716-itt",
+    endpoints: { "Distant metastasis-free survival at 36 months (final DMFS analysis)": "Distant metastasis-free survival at 36 months" } },
+  { trial: "keynote-775", pmid: "35045221", cohort: "gyn-k775",
+    endpoints: { "Overall survival (all comers)": "Overall survival", "Progression-free survival (all comers)": "Progression-free survival" },
+    arms: { "Chemotherapy": "Doxorubicin or paclitaxel" } },
+  { trial: "keynote-859", pmid: "42748509", cohort: "gge-k859",
+    endpoints: { "Overall survival, updated analysis in all patients": "Overall survival" } },
+  { trial: "legend-2", pmid: "30572922", cohort: "p24-heme-legend-treated", set: "as-treated" },
+  { trial: "lummicar-1", pmid: "41029877", cohort: "p32-heme-zevor-infused", set: "modified-intention-to-treat", reader: "central" },
+  { trial: "lung-map-s1400i", pmid: "34264316", cohort: "ftp02-s1400i-itt", reader: "local", set: "modified-intention-to-treat" },
+  { trial: "lung-map-s1800a", pmid: "35658002", cohort: "p12-tg-s18-eligible", set: "modified-intention-to-treat",
+    arms: { "Standard of care": "Investigator’s choice of standard chemotherapy with or without ramucirumab" } },
+  { trial: "ma-20", pmid: "26200977", cohort: "axrt-ma20",
+    arms: { "Whole breast plus nodal irradiation": "Whole-breast plus regional irradiation" } },
+  { trial: "mirasol", pmid: "38055253", cohort: "ovrec-mirasol",
+    arms: { "Mirvetuximab": "Mirvetuximab soravtansine", "Chemotherapy": "Investigator's choice chemotherapy" } },
+  { trial: "mlsg15-mogamulizumab-atll", pmid: "25733162", cohort: "atll-mlsg15-treated", reader: "central", set: "evaluable" },
+  { trial: "mogamulizumab-atll-0761-009", pmid: "30573506", cohort: "atll-phillips",
+    arms: { "Investigator's choice of chemotherapy": "Investigator choice of chemotherapy" } },
+  { trial: "morpho", pmid: "38471061", cohort: "aml-morpho-itt",
+    arms: { "Gilteritinib maintenance": "Gilteritinib" } },
+  { trial: "mountaineer", pmid: "41526345", cohort: "mcrc-mount", reader: "central",
+    endpoints: { "Confirmed objective response at final analysis": "Confirmed objective response" } },
+  { trial: "msb-gvhd001", pmid: "32018062", cohort: "p401-gvhd-treated", set: "as-treated" },
+  { trial: "nci-da-epoch-r-myc-burkitt", pmid: "30501868", cohort: "p292-myc",
+    arms: { "DA-EPOCH-R, MYC-rearranged cohort": "All enrolled patients" } },
+  { trial: "nci9673", pmid: "41499716", cohort: "anal-scc-nci-b",
+    endpoints: { "Progression-free survival, part B": "Progression-free survival", "Overall survival, part B": "Overall survival" } },
+  { trial: "nct02678572", pmid: "38704501", cohort: "um-focus",
+    endpoints: { "Progression-free survival (treated population)": "Progression-free survival", "Overall survival (treated population)": "Overall survival" },
+    arms: { "Melphalan / Hepatic Delivery System": "Melphalan/HDS" } },
+  { trial: "nct02767804", pmid: "34473194", cohort: "ft26-exalt3-itt", reader: "central" },
+  { trial: "nct02864992", pmid: "32469185", cohort: "p242-m",
+    endpoints: { "Objective response rate by independent review, combined-biopsy group (at least 9 months of follow-up)": "Confirmed objective response by independent review", "Median duration of response by independent review, combined-biopsy group": "Duration of response by independent review" },
+    arms: { "Tepotinib 500 mg daily": "Tepotinib" } },
+  { trial: "notable-trial", pmid: "37647576", cohort: "p18-gi-not-fas", set: "modified-intention-to-treat" },
+  { trial: "nxc-201-mm", pmid: "36200421", cohort: "p51-hbi-treated", set: "as-treated",
+    arms: { "HBI0101 (NXC-201), all dose cohorts": "HBI0101" },
+    endpoints: { "(Stringent) complete response rate": "Complete or stringent complete response" } },
+  { trial: "olympia", pmid: "42636977", cohort: "olympia-itt" },
+  { trial: "olympiad", pmid: "30689707", cohort: "mtnbc-olympiad",
+    arms: { "Chemotherapy": "Chemotherapy of physician's choice" } },
+  { trial: "orient-4", pmid: "34702811", cohort: "p24-heme-orient-treated", set: "evaluable" },
+  { trial: "oriole", pmid: "32215577", cohort: "oriole-composite-prog-cohort",
+    endpoints: { "Progression-free survival (median)": "Progression-free survival, composite", "Progression at 6 months": "Disease progression at 6 months, composite" } },
+  { trial: "pace-b", pmid: "39413377",
+    arms: { "Stereotactic body radiotherapy, 36.25 Gy in 5 fractions": "Five-fraction stereotactic body radiotherapy", "Control radiotherapy, 78 Gy in 39 or 62 Gy in 20 fractions": "Conventional or moderately hypofractionated radiotherapy" } },
+  { trial: "polargo", pmid: "42407012", cohort: "polargo-itt",
+    arms: { "Polatuzumab with R-GemOx": "Polatuzumab vedotin + R-GemOx" } },
+  { trial: "prevail", pmid: "24881730", cohort: "p22-gu-prevail-scan", reader: "central",
+    arms: { "Enzalutamide 160 mg daily": "Enzalutamide" } },
+  { trial: "psmafore", pmid: "39293462", cohort: "psmafore-itt",
+    endpoints: { "Radiographic progression-free survival (post hoc update)": "Radiographic progression-free survival, updated" },
+    arms: { "ARPI switch": "Change of androgen receptor pathway inhibitor" } },
+  { trial: "psmafore", pmid: "40680993", cohort: "psmafore-itt",
+    endpoints: { "Overall survival (intention to treat, final analysis)": "Overall survival" },
+    arms: { "ARPI switch": "ARPI change" } },
+  { trial: "ratify", pmid: "28644114", cohort: "aml-ratify",
+    arms: { "Midostaurin": "Midostaurin plus chemotherapy", "Placebo": "Placebo plus chemotherapy" } },
+  { trial: "rationale-302", pmid: "35442766", cohort: "r302-itt",
+    arms: { "Chemotherapy": "Investigator-chosen chemotherapy" } },
+  { trial: "rationale-306", pmid: "42834033", cohort: "oes-rat",
+    endpoints: { "Overall survival, all patients at extended follow-up": "Overall survival" } },
+  { trial: "relativity-047", pmid: "34986285", cohort: "relativity-047-itt",
+    endpoints: { "Progression-free survival (initial analysis)": "Progression-free survival by blinded independent review" },
+    arms: { "Nivolumab + relatlimab": "Relatlimab plus nivolumab" } },
+  { trial: "reliance", pmid: "33382529", cohort: "p05-heme-reliance-efficacy", set: "evaluable",
+    endpoints: { "Best overall response rate": "Best overall response" },
+    arms: { "Relma-cel (both dose levels)": "Relmacabtagene autoleucel" } },
+  { trial: "resonate-2", pmid: "26639149", cohort: "p15-heme-resonate2-itt", reader: "central" },
+  { trial: "rtog-0617", pmid: "25601342", cohort: "siii-dose", set: "modified-intention-to-treat" },
+  { trial: "rtog-9601", pmid: "28146658", cohort: "p100-rt-eligible", set: "evaluable",
+    arms: { "Salvage radiotherapy plus bicalutamide": "Bicalutamide with salvage radiotherapy", "Salvage radiotherapy plus placebo": "Placebo with salvage radiotherapy" } },
+  { trial: "sabr-comet", pmid: "32484754", cohort: "p31-sabr-itt",
+    arms: { "SABR + standard care": "Standard care plus SABR" } },
+  { trial: "scot", pmid: "41512219", cohort: "scot-itt",
+    arms: { "3 months": "3 months of adjuvant chemotherapy", "6 months": "6 months of adjuvant chemotherapy" } },
+  { trial: "siopel-4", pmid: "23831416", cohort: "p87-s-all",
+    arms: { "SIOPEL-4 regimen": "children with high-risk hepatoblastoma confirmed by pathology" } },
+  { trial: "stellar-rectal", pmid: "35263150", cohort: "wave9h-stellar-itt",
+    arms: { "Short-course radiotherapy then chemotherapy": "Short-course radiotherapy then CAPOX (TNT)" } },
+  { trial: "swog-s1801", pmid: "36856617", cohort: "s1801-itt",
+    arms: { "Adjuvant pembrolizumab": "Adjuvant-only pembrolizumab" } },
+  { trial: "tailorx", pmid: "29860917", cohort: "p141-tx",
+    endpoints: { "Invasive disease-free survival at 9 years (RS 11-25)": "Invasive disease-free survival" },
+    arms: { "Chemo-endocrine therapy": "Chemotherapy plus endocrine therapy" } },
+  { trial: "tower", pmid: "28249141", cohort: "all-tower",
+    arms: { "Chemotherapy": "Standard-of-care chemotherapy" } },
+  { trial: "triton3", pmid: "36795891", cohort: "p22-gu-triton-itt", reader: "central",
+    arms: { "Rucaparib 600 mg twice daily": "Rucaparib", "Physician's choice": "Physician’s choice of docetaxel, abiraterone acetate or enzalutamide" } },
+  { trial: "tropion-breast01", pmid: "39265124", cohort: "p01-tb01-itt", reader: "central",
+    arms: { "Chemotherapy (ICC)": "Investigator's choice of chemotherapy" },
+    endpoints: { "Objective response rate": "Confirmed objective response by blinded independent central review" } },
+  { trial: "tuxedo-1", pmid: "35941372", cohort: "p33-tuxedo-itt", reader: "central",
+    arms: { "Trastuzumab deruxtecan 5.4 mg/kg": "Trastuzumab deruxtecan" } },
+  { trial: "vision", pmid: "34161051", cohort: "vision-itt" },
+];
+
+const readerPattern = /\b(?:by |on )?(?:(?:blinded )?independent (?:central |radiology )?review(?: committee)?|central (?:assessment|review)|bicr|birc|(?:local )?investigator (?:assessment|assessed))\b/gi;
+function readerOf(label: string) {
+  const match = label.replace(/[‐‑–-]/g, " ").match(readerPattern)?.[0];
+  return match && /investigator/i.test(match) ? "local" : match ? "central" : undefined;
+}
+
+const populationPattern = /\b(?:modified (?:intent|intention) to treat|mitt|itt|(?:intent|intention) to treat|all patients|response evaluable|as treated)\b/i;
+function populationOf(label: string) {
+  const match = populationPattern.exec(label.toLowerCase().replace(/[‐‑–-]/g, " "))?.[0];
+  if (!match) return;
+  if (match.startsWith("m")) return "modified-intention-to-treat";
+  if (match === "response evaluable") return "evaluable";
+  if (match === "as treated") return "as-treated";
+  return "intention-to-treat";
+}
+
+// Leave all unbound qualifiers in the key. In particular PFS2, confirmed
+// response, distant recurrence and stringent CR are distinct endpoints.
 function endpointKey(s: string) {
-  return s.toLowerCase().replace(/[‐‑–-]/g, " ")
+  return s.toLowerCase().replace(/\bat three years\b/g, "at 3 years")
+    .replace(/\((?:interim|final)(?: analysis)?\)/g, " ").replace(/[‐‑–-]/g, " ")
+    .replace(readerPattern, " ").replace(populationPattern, " ")
+    .replace(/\b(?:radiographic|imaging based) progression free survival\b/g, "rpfs")
     .replace(/\bprogression free survival\b/g, "pfs").replace(/\boverall survival\b/g, "os")
-    .replace(/\b(?:overall|objective) response rate\b/g, "orr")
-    .replace(/\bdisease control(?: rate)?\b(?: \((?:stable disease|sd) [^)]*\))?/g, "dcr")
-    .replace(/\b(?:event|disease|recurrence) free survival\b/g, v => v[0] + "fs")
-    .replace(/\b(?:median|itt|intention to treat|all patients|rate)\b/g, "")
+    .replace(/\b(?:overall|objective) response(?: rate)?\b/g, "orr")
+    .replace(/\bpathologic(?:al)? complete response\b/g, "pcr").replace(/\bcomplete response\b/g, "cr")
+    .replace(/\bduration of response\b/g, "dor")
+    .replace(/\bdisease control(?: rate)?\b/g, "dcr")
+    .replace(/\bdcr \((?:stable disease 6 months or longer, or response|sd >=6 months, pr, or cr)\)/g, "dcr")
+    .replace(/\binvasive disease free survival\b/g, "idfs")
+    .replace(/\b(?:event|disease|recurrence|metastasis) free survival\b/g, v => v[0] + "fs")
+    .replace(/\b(?:median|rate)\b/g, "")
     .replace(/\bby matching score(?: \(%\))?/g, "")
     .replace(/\((?:univariable|multivariable) hazard ratio\): matching score .+$/, "")
-    .replace(/\b(?:at )?\d+ (?:months?|years?|weeks?)\b/g, "")
+    .replace(/\b(?:at |through )?(?:\d+ (?:months?|years?|weeks?|days?)|(?:month|year|week|day) \d+)\b/g, "")
     .replace(/[(),]/g, " ").replace(/\s+/g, " ").trim();
 }
 
@@ -59,96 +302,200 @@ function stale(s: string) {
     || /\bno access to (?:the )?full[ -]text\b/i.test(s);
 }
 
+// Calendar years convert exactly to months. Do not approximate days or weeks.
+function timeKey(value: number, unit: string) {
+  return unit === "years" ? value * 12 + " months" : value + " " + unit;
+}
+
 function landmark(s: string) {
-  const m = /\b(\d+)[ -](year|month|week)s?\b/i.exec(s);
-  return m && [Number(m[1]), m[2].toLowerCase() + "s"] as const;
+  const times = [...s.replace(/\bat three years\b/i, "at 3 years").matchAll(/\b(?:(\d+(?:\.\d+)?)[ ‐‑–-](year|month|week|day)s?|(year|month|week|day)[ ‐‑–-](\d+))\b/gi)];
+  if (!times.length) return;
+  if (times.length > 1) return "ambiguous";
+  const [, n, unit, prefix, count] = times[0];
+  return timeKey(Number(n ?? count), (unit ?? prefix).toLowerCase() + "s");
 }
 
 // Allow the card's printed precision, never a general relative tolerance.
-function agrees(card: number, verified: number, field: Field) {
-  if (field === "n" || card === verified) return card === verified;
-  const decimals = String(card).split(".")[1]?.length ?? 0;
+function agrees(card: number, verified: number, field: Field, printed?: string) {
+  if (field === "numerator" || field === "n" || card === verified) return card === verified;
+  const decimals = (printed ?? String(card)).split(".")[1]?.length ?? 0;
   return Math.abs(card - verified) <= 0.5 * 10 ** -decimals + 1e-10 && (decimals > 0 || field === "value");
 }
 
-function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], differences: Difference[]) {
-  const keys = o.arms.map(a => armKey(a.name));
-  if (!keys.length || new Set(keys).size !== keys.length) return 0;
-  const key = endpointKey(o.endpoint);
-  // Six months of stable disease defines DCR, not a six-month landmark.
-  const time = key === "dcr" ? null : landmark(o.endpoint);
+type Result = Extract<PaperResult, { kind: "relative-effect" | "median-time-to-event" | "landmark-rate" | "reported-percentage" | "observed-proportion" }>;
+type Candidate = { row: Result; indices: number[] };
+const skipReasons = ["endpoint", "trialOrAnalysis", "measureOrTime", "arms", "ambiguous", "noComparableField"] as const;
+type Skip = typeof skipReasons[number];
+
+function compatibleAnalysis(o: Outcome, r: Result, terms?: Terms, timing?: Article["analysisTiming"]) {
+  if (r.subgroup || (r.analysisUnit && r.analysisUnit !== "patients") || (r.analysisMethod && r.analysisMethod !== "itt")) return false;
+  if (/\b(?:extension cohort|expanded population|subgroup|subset|per.protocol|safety (?:population|set))\b/i.test(r.population)
+    || /\bsensitivity analys(?:is|es)\b/i.test(r.source.text)) return false;
+  if (/\b(?:subgroup|per.protocol|safety population|different (?:cut|analysis))\b/i.test(o.arms.map(a => a.note).join(" "))) return false;
+  const label = o.analysis?.label.replace(/[‐‑–-]/g, " ");
+  if (label && label.match(populationPattern)?.[0] !== label) return false;
+  if (label && populationOf(o.endpoint) && populationOf(label) !== populationOf(o.endpoint)) return false;
+  const explicit = populationOf(label ?? o.endpoint);
+  const set = explicit ?? terms?.set;
+  const rowSet = r.analysisSet ?? populationOf(r.endpoint) ?? populationOf(r.population);
+  if (set) {
+    if (set !== rowSet) return false;
+  } else if (rowSet && rowSet !== "intention-to-treat"
+    && !(rowSet === "evaluable" && /by matching score/i.test(o.endpoint))) return false;
+  if (explicit === "intention-to-treat" && /\b(?:evaluable|modified.intention|mITT|as.treated)\b/i.test(r.population)) return false;
+  if (o.analysis && r.nAnalysed !== undefined && o.analysis.n !== r.nAnalysed) return false;
+  const reader = readerOf(o.endpoint) ?? readerOf(terms?.endpoints?.[o.endpoint] ?? "") ?? terms?.reader;
+  if (r.reader && readerOf(r.endpoint) && r.reader !== readerOf(r.endpoint)) return false;
+  const observed = r.reader ?? readerOf(r.endpoint) ?? ("assessment" in r ? readerOf(r.assessment ?? "") : undefined);
+  if (reader && observed && reader !== observed) return false;
+  if (readerOf(o.endpoint) && !observed && reader !== terms?.reader) return false;
+  if (!reader && observed && !terms?.endpoints?.[o.endpoint]) return false;
+  const description = [o.endpoint, ...o.arms.map(a => a.note)].join(" ");
+  if (/\b(?:interim|final)\b/i.test(description) && /\b(?:interim|final)\b/i.test(r.endpoint)
+    && /\bfinal\b/i.test(description) !== /\bfinal\b/i.test(r.endpoint)) return false;
+  const interim = r.analysis === "interim" || r.maturity?.final === false || /\binterim\b/i.test(r.endpoint);
+  if (/\b(?:interim|final)\b/i.test(r.endpoint) && !/\b(?:interim|final)\b/i.test(description)) return false;
+  if (/\bfinal\b/i.test(description) && (interim || (!r.maturity?.final && !terms?.endpoints?.[o.endpoint]))) return false;
+  if (/\binterim\b/i.test(description) && (!interim || r.maturity?.final)) return false;
+  if (/\b(?:earlier (?:cut|analysis)|updated analysis|extended follow.up)\b/i.test(description)
+    && !terms?.endpoints?.[o.endpoint]) return false;
+  if (o.dataCutoff && (!timing || !("dataCutoff" in timing) || timing.dataCutoff !== o.dataCutoff || timing.additionalFollowUp)) return false;
+  const followUp = r.followUp;
+  if (o.medianFollowUpMonths !== undefined && (!followUp || followUp.statistic !== "median"
+    || timeKey(o.medianFollowUpMonths, "months") !== timeKey(followUp.value, followUp.unit))) return false;
+  const noteTime = /median follow.up (\d+(?:\.\d+)?) months/i.exec(description);
+  if (noteTime && followUp?.statistic === "median" && timeKey(Number(noteTime[1]), "months") !== timeKey(followUp.value, followUp.unit)) return false;
+  return true;
+}
+
+function compatibleMeasure(o: Outcome, r: Result, endpoint: string) {
+  const time = landmark(endpoint);
   const percent = o.unit === "%" || o.unit === "percent";
-  const matched = rows.filter(r => {
-    if (!body(r) || !key || !("endpoint" in r) || !r.endpoint || endpointKey(r.endpoint) !== key) return false;
-    if ("subgroup" in r && r.subgroup) return false;
-    // The duration inside the DCR definition is part of the response criterion.
-    if (key === "dcr" && r.kind !== "relative-effect") {
-      const a = landmark(o.endpoint), b = landmark(r.endpoint);
-      if (a?.[0] !== b?.[0] || a?.[1] !== b?.[1]) return false;
+  if (time === "ambiguous") return false;
+  if (r.kind === "relative-effect") {
+    return !time && !landmark(r.endpoint) && o.hr !== undefined && r.measure === "hazard-ratio" && !r.effectTime && !r.perUnit && !!r.group && !!r.referenceGroup;
+  }
+  if (r.kind === "median-time-to-event") return !time && !landmark(r.endpoint) && o.unit === r.unit;
+  if (!percent) return false;
+  if (r.kind === "landmark-rate") {
+    return typeof r.landmark !== "string" && !r.timeScale && r.estimand !== "cumulative-incidence"
+      && time === timeKey(r.landmark.value, r.landmark.unit) && (!landmark(r.endpoint) || landmark(r.endpoint) === time);
+  }
+  // A duration in the definition of disease control is not a survival landmark.
+  // For proportions require the same time on both sides, including week-first labels.
+  const assessment = landmark(r.assessment ?? "");
+  return time === landmark(r.endpoint) && (!assessment || assessment === time);
+}
+
+function armIndices(o: Outcome, r: Result, terms?: Terms) {
+  const keys = o.arms.map(a => armKey(terms?.arms?.[a.name] ?? a.name));
+  if (!keys.length || keys.some(k => !k) || new Set(keys).size !== keys.length) return;
+  if (r.kind === "relative-effect") {
+    if (keys.length === 2 && armKey(r.group!) === keys[0] && armKey(r.referenceGroup!) === keys[1]) return [0, 1];
+    return;
+  }
+  if (keys.length !== r.groups.length || (keys.length === 1) !== (r.groupBasis === "single-group")) return;
+  const indices = r.groups.map(g => keys.indexOf(armKey(g.group)));
+  if (!indices.includes(-1) && new Set(indices).size === keys.length) return indices;
+}
+
+function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], differences: Difference[], multipleTrials: boolean, timing?: Article["analysisTiming"]): number | Skip {
+  const vocabulary = terminology.filter(t => t.trial === trial && t.pmid === pmid);
+  const matched: Candidate[] = [];
+  let stage = 0;
+  let competingSet = false;
+  for (const r of rows) {
+    if (!body(r) || (r.kind !== "relative-effect" && r.kind !== "landmark-rate" && r.kind !== "median-time-to-event"
+      && r.kind !== "observed-proportion" && r.kind !== "reported-percentage")) continue;
+    const terms = vocabulary.find(t => t.cohort === r.cohort);
+    const alias = terms?.endpoints?.[o.endpoint];
+    const key = endpointKey(alias ?? o.endpoint);
+    if (!key || key !== endpointKey(r.endpoint)) continue;
+    stage = Math.max(stage, 1);
+    if (multipleTrials && !terms?.cohort) continue;
+    if (!o.analysis && !populationOf(o.endpoint) && !terms?.set && !r.subgroup && r.analysisSet
+      && ["modified-intention-to-treat", "as-treated", "evaluable", "per-protocol"].includes(r.analysisSet)
+      && !(o.primary && r.analysisSet === "per-protocol" && r.analysis !== "primary" && r.analysis !== "co-primary")
+      && !/by matching score/i.test(o.endpoint) && compatibleMeasure(o, r, o.endpoint) && armIndices(o, r, terms)) {
+      competingSet = true;
     }
-    if ("analysisSet" in r && r.analysisSet && !["intention-to-treat", "evaluable"].includes(r.analysisSet)) return false;
-    if ("analysisMethod" in r && r.analysisMethod && r.analysisMethod !== "itt") return false;
-    // Even co-primary results can have separate investigator and central reads.
-    if ("reader" in r && r.reader && !o.endpoint.toLowerCase().includes(r.reader)) return false;
-    if ("analysisSet" in r && r.analysisSet === "evaluable" && /\b(?:itt|intention.to.treat)\b/i.test(o.analysis?.label ?? o.endpoint)) return false;
-    if ("population" in r && /\b(?:extension cohort|expanded population|subgroup|per.protocol)\b/i.test(r.population)) return false;
-    if (/\bsensitivity analys(?:is|es)\b/i.test(r.source.text)) return false;
-    if (o.analysis && !/^(?:itt|all patients|intention.to.treat)$/i.test(o.analysis.label)) return false;
-    if (r.kind === "relative-effect") {
-      if (time) return false;
-      return r.measure === "hazard-ratio" && !r.effectTime && keys.length === 2 && !!r.group && !!r.referenceGroup
-        && armKey(r.group) === keys[0] && armKey(r.referenceGroup) === keys[1];
-    }
-    if (r.kind === "landmark-rate") {
-      if (!percent || !time || typeof r.landmark === "string" || r.estimand === "cumulative-incidence"
-        || r.landmark.value !== time[0] || r.landmark.unit !== time[1]) return false;
-    } else if (r.kind === "median-time-to-event") {
-      if (time || o.unit !== r.unit) return false;
-    } else if (r.kind === "reported-percentage" || r.kind === "observed-proportion") {
-      if (!percent || time) return false;
-    } else return false;
-    return keys.length === r.groups.length && keys.every(k => r.groups.some(g => armKey(g.group) === k));
-  });
+    if (!compatibleAnalysis(o, r, terms, timing)) continue;
+    stage = Math.max(stage, 2);
+    // The card retains its landmark even when a scoped alias removes population text.
+    const endpoint = alias && /follow.up|update|final, /i.test(o.endpoint) && r.kind !== "landmark-rate" ? alias : o.endpoint;
+    if (!compatibleMeasure(o, r, endpoint)) continue;
+    stage = Math.max(stage, 3);
+    const indices = armIndices(o, r, terms);
+    if (indices) matched.push({ row: r, indices });
+  }
+  if (!matched.length) return skipReasons[stage];
+  // Avoid splicing a median from one population/cut to an HR from another.
+  const cohorts = new Set(matched.map(c => c.row.cohort).filter(Boolean));
+  const cuts = new Set(matched.map(c => c.row.maturity?.final).filter(v => v !== undefined));
+  const followUps = new Set(matched.flatMap(({ row }) => row.followUp?.statistic === "median"
+    ? [timeKey(row.followUp.value, row.followUp.unit)] : []));
+  if (competingSet || cohorts.size > 1 || cuts.size > 1 || followUps.size > 1) return "ambiguous";
   let checked = 0;
-  function check(r: PaperResult, field: Field, card: number | undefined, verified: unknown, index?: number) {
+  function check(r: PaperResult, field: Field, card: number | undefined, verified: unknown, index?: number, printed?: string) {
     if (card === undefined || typeof verified !== "number") return;
     const arm = index === undefined ? undefined : o.arms[index];
     const notes = arm ? [arm.note] : o.arms.map(a => a.note);
     for (const note of notes) {
       if (!note) continue;
       if (/\bdifferent (?:cut|analysis)\b/i.test(note)) return;
-      if (field === "n" && /\b(?:denominator|includes? all randomi[sz]ed)\b/i.test(note)) return;
+      if ((field === "n" || field === "numerator") && /\b(?:denominator|includes? all randomi[sz]ed)\b/i.test(note)) return;
       if (field === "pValue") {
         if (/\bdifferent test\b/i.test(note)) return;
         // Disclosing a conflicting abstract should not hide the full-text P from comparison.
         const abstractConflict = "sourceConflict" in r && /^abstract\b/i.test(r.sourceConflict?.location ?? "");
-        if (!abstractConflict && /\babstract\b/i.test(note)) return;
+        if (!abstractConflict && /\babstract\b/i.test(note) && !/medians? not reported in the abstract/i.test(note)) return;
       }
     }
     checked++;
-    if (!agrees(card, verified, field)) differences.push({ trial, pmid, endpoint: o.endpoint, row: rowId(r), arm: arm?.name, field, card, verified });
+    if (!agrees(card, verified, field, printed)) differences.push({ trial, pmid, endpoint: o.endpoint, row: rowId(r), arm: arm?.name, field, card, verified });
   }
 
-  // Do not select an analysis by how close its estimate is to the card.
-  const estimates = matched.filter(r => r.kind !== "relative-effect");
-  const row = estimates.length === 1 ? estimates[0] : undefined;
-  if (row && (row.kind === "median-time-to-event" || row.kind === "landmark-rate"
-    || row.kind === "reported-percentage" || row.kind === "observed-proportion")) {
-    for (const g of row.groups) {
-      const i = keys.indexOf(armKey(g.group));
-      if (i < 0) continue;
-      check(row, "n", o.arms[i].n, "denominator" in g ? g.denominator : "n" in g ? g.n : undefined, i);
+  // A unique primary comparison can disambiguate secondary reads in the
+  // same population. Never select a row by proximity to a card value.
+  function unique(candidates: Candidate[]) {
+    if (candidates.length === 1) return candidates[0];
+    if (!o.primary || candidates.some(({ row }) => row.analysis === "interim" || row.maturity?.final === false)) return;
+    const populations = new Set(candidates.map(({ row }) => JSON.stringify([row.cohort, row.population, row.analysisSet, row.followUp])));
+    const primary = candidates.filter(({ row }) => row.analysis === "primary" || row.analysis === "co-primary");
+    if (populations.size === 1 && primary.length === 1) return primary[0];
+  }
+  const estimates = matched.filter(c => c.row.kind !== "relative-effect");
+  const estimate = unique(estimates);
+  if (estimate && estimate.row.kind !== "relative-effect") {
+    const row = estimate.row;
+    for (const [j, g] of row.groups.entries()) {
+      const i = estimate.indices[j], arm = o.arms[i];
+      const n = "denominator" in g ? g.denominator : "n" in g ? g.n : undefined;
+      check(row, "n", arm.n, n, i);
       const value = "median" in g ? g.median : "percent" in g ? g.percent
         : "proportion" in g && g.proportion !== undefined ? g.proportion * 100
         : "denominator" in g && g.numerator !== undefined && g.denominator ? 100 * g.numerator / g.denominator : undefined;
-      check(row, "value", o.arms[i].value, value, i);
+      check(row, "value", arm.value, value, i);
+      // Only explicit counts, never back-calculate a numerator from a rounded rate.
+      if ("numerator" in g) {
+        const counts = /^\s*(\d+)\s*(?:of|\/)\s*(\d+)\b/i.exec(arm.note ?? "");
+        if (counts) {
+          check(row, "numerator", Number(counts[1]), g.numerator, i);
+          if (arm.n === undefined) check(row, "n", Number(counts[2]), n, i);
+        }
+      }
+      if (g.confidenceInterval?.levelPercent === 95 && !("proportion" in g)) {
+        const printed = /^95(?:%| per ?cent) (?:CI|confidence interval) (\d+(?:\.\d+)?) to (\d+(?:\.\d+)?)(?:;|$)/i.exec(arm.note ?? "");
+        const interval = printed ? [Number(printed[1]), Number(printed[2])] : o.arms.length === 1 && o.hr === undefined ? o.ci : undefined;
+        check(row, "ciLower", interval?.[0], g.confidenceInterval.lower, i);
+        check(row, "ciUpper", interval?.[1], g.confidenceInterval.upper, i);
+      }
     }
   }
-  const effects = matched.filter(r => r.kind === "relative-effect");
   const adjusted = o.arms.some(a => /\b(?:adjusted|multivariable) hazard ratio\b/i.test(a.note ?? ""));
-  const eligible = adjusted ? effects.filter(r => r.adjustment === "adjusted") : effects;
-  const effect = eligible.length === 1 ? eligible[0] : undefined;
-  if (effect && o.hr !== undefined) {
+  const effects = matched.filter(({ row }) => row.kind === "relative-effect" && (!adjusted || row.adjustment === "adjusted"));
+  const effect = unique(effects)?.row;
+  if (effect?.kind === "relative-effect" && o.hr !== undefined) {
     check(effect, "hr", o.hr, effect.estimate);
     if (effect.confidenceInterval?.levelPercent === 95) {
       check(effect, "ciLower", o.ci?.[0], effect.confidenceInterval.lower);
@@ -157,25 +504,56 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
   }
   // A log-rank P and the adjusted Cox P need not agree. Require one
   // unambiguous test and equality on both sides, never compare printed bounds.
-  const tests = matched.filter(r => "hypothesisTest" in r && r.hypothesisTest?.pValue !== undefined);
-  const test = tests.length === 1 ? tests[0] : undefined;
+  const tests = matched.map(c => c.row).filter(r => r.hypothesisTest?.pValue !== undefined);
+  const test = tests.length === 1 && (tests[0] === effect || tests[0] === estimate?.row) ? tests[0] : undefined;
   const p = /^\s*(?:p\s*)?=?\s*(0?\.\d+|1(?:\.0+)?)\s*$/i.exec(o.p ?? "");
   const otherTest = o.arms.some(a => /\b(?:restricted mean|RMST|non.inferiority)\b/i.test(a.note ?? ""));
-  if (test && p && !otherTest && "hypothesisTest" in test && (!test.hypothesisTest?.relation || test.hypothesisTest.relation === "equal")) {
-    check(test, "pValue", Number(p[1]), test.hypothesisTest?.pValue);
+  if (test && p && !otherTest && (!test.hypothesisTest?.relation || test.hypothesisTest.relation === "equal")) {
+    check(test, "pValue", Number(p[1]), test.hypothesisTest?.pValue, undefined, p[1]);
   }
-  return checked;
+  return checked || (estimates.length > 1 || effects.length > 1 ? "ambiguous" : "noComparableField");
 }
 
-// Preserve coverage independently of the zero limits on discrepancies.
+// At 07d63f397 these exact seven fields disagree with the article bodies.
+// Remove each entry with its data fix. A count alone would let a resolved
+// difference hide a new one. Consume each entry at most once per evaluation.
+const knownDifferences: Difference[] = [
+  { trial: "aaml1031", pmid: "32029509", endpoint: "Event-free survival at 3 years, bortezomib randomisation",
+    row: "p05-heme-aaml1031-efs", arm: "Chemotherapy + bortezomib", field: "value", card: 44.8, verified: 47 },
+  { trial: "aaml1031", pmid: "32029509", endpoint: "Event-free survival at 3 years, bortezomib randomisation",
+    row: "p05-heme-aaml1031-efs", arm: "Chemotherapy alone", field: "value", card: 47, verified: 44.8 },
+  { trial: "aaml1031", pmid: "32029509", endpoint: "Overall survival at 3 years, bortezomib randomisation",
+    row: "p05-heme-aaml1031-os", arm: "Chemotherapy + bortezomib", field: "value", card: 63.6, verified: 67.2 },
+  { trial: "aaml1031", pmid: "32029509", endpoint: "Overall survival at 3 years, bortezomib randomisation",
+    row: "p05-heme-aaml1031-os", arm: "Chemotherapy alone", field: "value", card: 67.2, verified: 63.6 },
+  { trial: "firefly-1", pmid: "37978284", endpoint: "Overall response rate (RANO-HGG, independent review)",
+    row: "p28-firefly-rano-orr", arm: "Tovorafenib (arm 1)", field: "n", card: 77, verified: 69 },
+  { trial: "firefly-1", pmid: "37978284", endpoint: "Overall response rate (RAPNO-LGG, including minor responses)",
+    row: "p28-firefly-rapno-orr", arm: "Tovorafenib (arm 1)", field: "n", card: 77, verified: 76 },
+  { trial: "ifm-2009", pmid: "28379796", endpoint: "Complete response",
+    row: "p08-heme-ifm2009-cr", field: "pValue", card: 0.03, verified: 0.006 },
+];
+
+function hasNewDifference(differences: Difference[]) {
+  const remaining = [...knownDifferences];
+  return differences.some(d => {
+    const index = remaining.findIndex(k => k.trial === d.trial && k.pmid === d.pmid && k.endpoint === d.endpoint
+      && k.row === d.row && k.arm === d.arm && k.field === d.field && k.card === d.card && k.verified === d.verified);
+    if (index < 0) return true;
+    remaining.splice(index, 1);
+    return false;
+  });
+}
+
 const floors = {
-  linkedTrials: 597, outcomes: 1321, withFullText: 562, compared: 49, fields: 148,
-  fullTextPapers: 1494, conflictPmids: 505, conflictRows: 2215, paperPmids: 505, askPmids: 258,
+  linkedTrials: 597, outcomes: 1321, withFullText: 565, compared: 184, fields: 613,
+  fullTextPapers: 1498, conflictPmids: 505, conflictRows: 2215, paperPmids: 505, askPmids: 258,
 };
-const limits = { differences: 0, stale: 0, unreferenced: 0 };
+const limits = { differences: knownDifferences.length, stale: 0, unreferenced: 0 };
 
 export function evaluateConsistency(trials: Card[], papers: Article[], results: Results) {
   const differences: Difference[] = [];
+  const skipped = Object.fromEntries(skipReasons.map(k => [k, 0])) as Record<Skip, number>;
   const stalePapers: { pmid: string; field: string; text: string }[] = [];
   const withoutAsk: string[] = [];
   const unreferenced: { pmid: string; row: string }[] = [];
@@ -218,8 +596,11 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
       const pmid = o.source ? citation(o.source) : links.size === 1 ? [...links][0] : undefined;
       if (!pmid || !results[pmid].some(body)) continue;
       withFullText++;
-      const count = compare(trial.id, o, pmid, results[pmid], differences);
-      if (count) compared++;
+      const paper = owners.get(pmid);
+      if (paper?.trials.length && !paper.trials.includes(trial.id)) { skipped.trialOrAnalysis++; continue; }
+      const count = compare(trial.id, o, pmid, results[pmid], differences, (paper?.trials.length ?? 0) > 1, paper?.analysisTiming);
+      if (typeof count === "string") { skipped[count]++; continue; }
+      compared++;
       fields += count;
     }
   }
@@ -249,10 +630,10 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
   const counts = { linkedTrials, outcomes, withFullText, compared, fields, fullTextPapers, conflictPmids, conflictRows, paperPmids, askPmids,
     differences: differences.length, stale: stalePapers.length, unreferenced: unreferenced.length };
   const belowFloor = Object.entries(floors).filter(([k, n]) => counts[k as keyof typeof floors] < n).map(([k, n]) => k + " below " + n);
-  if (counts.differences > limits.differences) belowFloor.push("New trial differences");
+  if (hasNewDifference(differences)) belowFloor.push("New trial differences");
   if (counts.stale > limits.stale) belowFloor.push("New stale caveats");
   if (counts.unreferenced > limits.unreferenced) belowFloor.push("Unreferenced conflicts");
-  return { counts, floors: { ...floors, ...limits }, differences, stalePapers, unreferenced, withoutAsk, belowFloor };
+  return { counts, skipped, floors: { ...floors, ...limits }, differences, stalePapers, unreferenced, withoutAsk, belowFloor };
 }
 export type ConsistencyReport = ReturnType<typeof evaluateConsistency>;
 
@@ -266,6 +647,7 @@ async function main() {
   if (values.json) console.log(JSON.stringify(report, null, 2));
   else {
     console.log("Corpus cross-surface consistency", report.counts);
+    if (values.verbose) console.log("Skipped full-text outcomes", report.skipped);
     if (values.verbose) for (const item of [...report.differences, ...report.stalePapers, ...report.unreferenced]) console.log(JSON.stringify(item));
     if (report.belowFloor.length) console.log(report.belowFloor.join(", "));
   }

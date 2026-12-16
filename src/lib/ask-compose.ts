@@ -10,6 +10,8 @@
  * Pure and browser-safe. Reads regional approvals from src/data/regional-approvals.ts (already in the client
  * bundle through the region switcher).
  */
+import type { PaperResult } from "./paper-result";
+import { trialFigures, trialConflict, asksForTrialFigure, matchingOutcomes } from "./ask-trial-results";
 import { composeAnswer, recordFromEntity, sentences, type Answer, type AskRecord, type Cited, type EntityLike, type Source } from "./ask";
 import { regionCode, regionFromQuestion, shortName, type AskIndexEntry } from "./ask-index";
 import { INTENT_LABEL, type Intent } from "./ask-intent";
@@ -28,6 +30,7 @@ export type Neighbour = { id: string; kind: Kind; name: string; route: string };
 
 /** The entity JSON from /api/v1/entities/<id>.json, typed loosely: every kind-specific field is optional. */
 export type AskEntity = EntityLike & {
+  reportedResults?: readonly PaperResult[];
   aka?: string[]; status?: string; tags?: string[];
   brand?: string; code?: string; modality?: string; payload?: string; linker?: string; mechanismSteps?: string[];
   toxicity?: Array<{ event: string; anyGradePct?: number; grade3PlusPct?: number; note?: string }>;
@@ -114,7 +117,7 @@ export function hasSurvivalFigure(text: string): boolean {
 }
 
 /** Fields whose sentences may carry a survival figure: a trial's own results, and the survival disclosure itself. */
-const FIGURE_FIELDS = new Set(["result", "outcome", "replication", "findings", "survival disclosure"]);
+const FIGURE_FIELDS = new Set(["result", "outcome", "replication", "findings", "reported result", "source conflict", "survival disclosure"]);
 
 const toSource = (r: { entity: { id: string; kind: Kind; name: string }; route: string }): Source => ({ id: r.entity.id, kind: r.entity.kind, name: r.entity.name, route: r.route });
 const entrySource = (e: AskIndexEntry): Source => ({ id: e.id, kind: e.kind, name: e.name, route: e.route });
@@ -140,7 +143,9 @@ class Builder {
   add(src: Source, text: string | undefined, field: string, score = 1): boolean {
     if (!text) return false;
     const t = text.replace(/\s+/g, " ").trim();
-    if (!t || (isScopedEvidenceField(field) ? this.seen.has(t) : this.has(t))) return false;
+    // Distinct criteria or analysis populations can otherwise look like duplicate sentences.
+    const exact = isScopedEvidenceField(field) || field === "reported result" || field === "source conflict";
+    if (!t || (exact ? this.seen.has(t) : this.has(t))) return false;
     if (!FIGURE_FIELDS.has(field) && hasSurvivalFigure(t)) return false;
     this.seen.add(t);
     this.tokens.push(new Set(tokenize(t)));
@@ -514,6 +519,33 @@ function tTrials(c: Ctx, r: AskEntityRecord): boolean {
 
 function tResults(c: Ctx, r: AskEntityRecord): boolean {
   const s = toSource(r), e = r.entity;
+  const reports = e.kind === "paper" ? [r] : c.related.filter(x => x.entity.kind === "paper");
+  if ((e.kind === "trial" || e.kind === "paper") && asksForTrialFigure(c.question)) {
+    const rows = trialFigures(c.question, reports, e.kind === "trial" ? e.name : "");
+    if (rows.length) {
+      const report = rows[0].report;
+      const src = toSource(report);
+      const label = e.kind === "trial" ? short(r) : report.entity.authors?.split(",")[0];
+      const followUp = report.entity.name.match(/\b\d+[- ](?:year|month)s? (?:of )?follow[- ]?up\b/i)?.[0];
+      const title = [label, report.entity.year, followUp].filter(Boolean).join(", ");
+      let population = "";
+      for (const { row, text } of rows) {
+        if (population !== row.population) {
+          const analysis = row.analysisSet === "intention-to-treat" ? " (intention-to-treat analysis)" : "";
+          c.b.add(src, (population ? "" : title + ". ") + row.population + analysis, "reported result");
+          population = row.population;
+        }
+        c.b.add(src, text, "reported result");
+        c.b.add(src, row.sourceConflict?.note, "source conflict");
+      }
+      if (!rows.some(x => x.row.sourceConflict)) {
+        for (const record of [report, r]) {
+          if (c.b.add(toSource(record), trialConflict(record, rows.map(x => x.text).join(" "), false), "source conflict")) break;
+        }
+      }
+      return true;
+    }
+  }
   if (e.kind === "trial") {
     c.b.add(s, e.tldr, "TL;DR");
     if (e.phase || e.setting) c.b.add(s, `${e.name} is a phase ${e.phase ?? "?"} trial${e.sponsor ? ` run by ${e.sponsor}` : ""}${e.enrolled ? ` with ${e.enrolled.toLocaleString()} participants` : ""}${e.setting ? `: ${e.setting}` : ""}.`, "setting");
@@ -526,8 +558,14 @@ function tResults(c: Ctx, r: AskEntityRecord): boolean {
         : `It opened in ${e.started}${e.startedType === "estimated" ? ", a date the registry still marks as estimated" : ""}.`, "start date");
     }
     c.b.add(s, e.result ? `Headline result: ${e.result}` : undefined, "result");
-    const rec = recordFromEntity(e, r.route);
-    for (const p of rec.passages.filter((x) => x.field === "outcome").slice(0, 3)) c.b.add(s, p.text, "outcome");
+    const matched = asksForTrialFigure(c.question) ? matchingOutcomes(c.question, r) : [];
+    const outcomes = matched.length ? matched : recordFromEntity(e, r.route).passages.filter(x => x.field === "outcome").slice(0, 3);
+    for (const p of outcomes) c.b.add(s, p.text, "outcome");
+    for (const line of c.b.sentences.filter(x => x.field === "result" || x.field === "outcome")) {
+      for (const record of [r, ...reports]) {
+        if (c.b.add(toSource(record), trialConflict(record, line.text), "source conflict")) break;
+      }
+    }
     for (const x of first(e.summary, 2)) c.b.add(s, x, "summary");
     c.b.add(s, e.replication ? `Replication: ${e.replication}` : undefined, "replication");
     for (const d of c.related.filter((x) => x.entity.kind === "drug").slice(0, 2)) c.b.add(toSource(d), d.entity.tldr, "TL;DR");
@@ -1028,8 +1066,8 @@ export function composeTemplated(input: ComposeInput): AskAnswer {
     if (!applied && intent === "general") { if (b.add(toSource(primary), primary.entity.tldr, "TL;DR")) { template = "orientation"; applied = true; } }
   }
 
-  // Unscoped summaries and search snippets can reintroduce the very approval we just excluded.
-  const scoped = template === "indication-status";
+  // Extra snippets could reintroduce an excluded approval or a different cohort or follow-up.
+  const scoped = template === "indication-status" || b.sentences.some(s => s.field === "reported result");
   if (!scoped) for (const r of input.secondary.slice(0, 2)) if (b.sentences.length < 9 && r.entity.id !== primary?.entity.id) b.add(toSource(r), r.entity.tldr, "TL;DR");
 
   let answer: Answer;

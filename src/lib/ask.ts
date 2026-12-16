@@ -54,6 +54,14 @@ export function sentences(text: string): string[] {
   return text.replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+(?=["(A-Z0-9])/).map((s) => s.trim()).filter((s) => s.length >= 25);
 }
 
+/** An arm size belongs to this endpoint, never to a different outcome or to the trial as a whole. */
+export function trialOutcome(name: string, o: NonNullable<EntityLike["outcomes"]>[number], includeSizes = false) {
+  const unit = o.unit === "%" ? "%" : o.unit ? ` ${o.unit}` : "";
+  const arms = o.arms.filter(a => a.value !== undefined).map(a =>
+    `${a.name} ${a.value}${unit}${includeSizes && a.n !== undefined ? ` (n = ${a.n})` : ""}`).join(" versus ");
+  if (arms) return `${name}, ${o.endpoint}: ${arms}${o.hr !== undefined ? `, hazard ratio ${o.hr}` : ""}${o.p ? `, p ${o.p}` : ""}.`;
+}
+
 /** Turn an entity record into passages, each labelled with the field it came from. */
 export function recordFromEntity(e: EntityLike, route: string): AskRecord {
   const p: Passage[] = [];
@@ -64,10 +72,7 @@ export function recordFromEntity(e: EntityLike, route: string): AskRecord {
   add("result", e.result);
   addAll("state of the art", e.stateOfArt);
   e.standardOfCare?.forEach((s) => add("standard of care", `${s.setting}: ${s.approach}`));
-  for (const o of e.outcomes ?? []) {
-    const arms = o.arms.filter((a) => a.value !== undefined).map((a) => `${a.name} ${a.value}${o.unit === "%" ? "%" : o.unit ? ` ${o.unit}` : ""}`).join(" versus ");
-    if (arms) add("outcome", `${e.name}, ${o.endpoint}: ${arms}${o.hr !== undefined ? `, hazard ratio ${o.hr}` : ""}${o.p ? `, p ${o.p}` : ""}.`);
-  }
+  for (const o of e.outcomes ?? []) add("outcome", trialOutcome(e.name, o));
   if (e.approvals?.length) add("approvals", `${e.name} approvals: ${e.approvals.map((a) => `${a.region} ${a.year} for ${a.indication}`).join("; ")}.`);
   add("mechanism", e.mechanism);
   add("principle", e.principle);

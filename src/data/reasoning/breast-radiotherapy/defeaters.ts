@@ -33,4 +33,14 @@ export const defeaters: Defeater[] = [
     statement: "A trial of adding olaparib to radiotherapy can identify toxicity even though it cannot compare two schedules of olaparib. A search gap does not establish that overlap is safe.",
     basis: { claim: "olaparib-with-radiotherapy-skin" },
   },
+  {
+    id: "brt-capecitabine-timing-no-io-cohort", target: { claim: "brt-capecitabine-timing" }, kind: "undercutting", status: "open",
+    statement: "Neither the Turkish TROD cohort nor the Korean KROG cohort established skin toxicity or survival after neoadjuvant pembrolizumab, and treatment timing was non-randomized.",
+    basis: { claim: "capecitabine-with-radiotherapy" },
+  },
+  {
+    id: "brt-olaparib-timing-subadjuvant-dose", target: { claim: "brt-olaparib-timing" }, kind: "undercutting", status: "open",
+    statement: "SWOG S1706 tested 25 mg twice daily and RadioPARP tested 50 to 200 mg twice daily, well below standard 300 mg twice-daily adjuvant olaparib monotherapy, and RadioPARP carries a toxicity reporting conflict between its abstract and body.",
+    basis: { claim: "olaparib-with-radiotherapy-skin" },
+  },
 ];

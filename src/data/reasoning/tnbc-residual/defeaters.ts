@@ -56,4 +56,28 @@ export const defeaters: Defeater[] = [
     basis: { result: "a-brave-ddfs-hr-high-baseline-til-both-strata" },
     status: "open",
   },
+  {
+    id: "lee-lvi-rcb3-observational-confounding",
+    target: { claim: "capecitabine-association-by-lvi-rcb3-risk" },
+    kind: "undercutting",
+    statement: "Treatment with capecitabine in the Lee et al. cohort was non-randomized and unadjusted, the risk groups were derived on the same dataset, and the 2-factor difference did not reach statistical significance (P = 0.066).",
+    basis: { result: "lee-dfs-5y-capecitabine-2-factor-residual-tnbc" },
+    status: "open",
+  },
+  {
+    id: "capecitabine-os-early-tnbc-pooled-subtypes",
+    target: { claim: "capecitabine-os-early-tnbc" },
+    kind: "undercutting",
+    statement: "The individual-patient meta-analysis hazard ratio (0.837) pools capecitabine-addition trials across all breast cancer subtypes and both neoadjuvant and adjuvant settings; SYSUCC-001's 10-year overall survival interval crosses no difference (0.45 to 1.01) in a post-hoc update.",
+    basis: { result: "gbg-ipd-capecitabine-os-hr-addition" },
+    status: "residual",
+  },
+  {
+    id: "capecitabine-after-io-extrapolation-untested",
+    target: { claim: "capecitabine-effect-carries-over-after-io" },
+    kind: "undercutting",
+    statement: "No randomized trial has tested adjuvant capecitabine after neoadjuvant pembrolizumab; observational cohorts from the pre-immunotherapy era show conflicting overall survival estimates across settings.",
+    basis: { claim: "no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab" },
+    status: "open",
+  },
 ];

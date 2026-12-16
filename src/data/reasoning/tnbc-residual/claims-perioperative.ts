@@ -30,7 +30,7 @@ const pubmed = (term: string) => `https://pubmed.ncbi.nlm.nih.gov/?term=${encode
 const KN522_PHASE = "KEYNOTE-522 randomized before neoadjuvant treatment; the complete response was assessed at surgery.";
 const KN522_IO = "Both arms are counted: pembrolizumab is the comparison, not a condition of the population.";
 const POST_RAND = "A complete response is an outcome of the neoadjuvant phase, and the treatment changed who reached it; the arms within it are not randomized groups.";
-const NOT_PRESPEC = "The complete-response subgroup analysis is exploratory and not stated as prespecified.";
+const EXPLORATORY_NO_ALPHA = "The RCB-0/complete-response analysis is a prespecified exploratory endpoint without alpha control; response is determined after randomization.";
 const WIDE = "The interval includes no effect: no difference is shown, and neither harm nor a sizeable benefit is excluded.";
 const IPD = {
   receptorStatus: "All breast cancer subtypes are pooled, not only triple-negative disease.",
@@ -57,8 +57,8 @@ export const perioperativeClaims: ClaimInput[] = [
     outcome: { endpoint: "event-free-survival" },
     intervention: ["pembrolizumab"],
     evidence: [
-      { result: "keynote-522-efs-hr-rcb0", direction: "supports", inference: "randomized-subgroup", applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, imprecise: WIDE, subgroup: NOT_PRESPEC, "post-randomization": POST_RAND, analysis: NOT_PRESPEC } },
-      { result: "keynote-522-efs-36m-rcb0", direction: "supports", inference: "randomized-subgroup", applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, subgroup: NOT_PRESPEC, "post-randomization": POST_RAND, analysis: NOT_PRESPEC },
+      { result: "keynote-522-efs-hr-rcb0", direction: "supports", inference: "randomized-subgroup", applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, imprecise: WIDE, "post-randomization": POST_RAND, analysis: EXPLORATORY_NO_ALPHA } },
+      { result: "keynote-522-efs-36m-rcb0", direction: "supports", inference: "randomized-subgroup", applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, "post-randomization": POST_RAND, analysis: EXPLORATORY_NO_ALPHA },
         overlapNote: "The landmark rates behind the same hazard ratio; cited for the absolute rates." },
       abstract("Schmid et al., KEYNOTE-522 (NEJM 2020)", "32101663",
         "Whether the addition of pembrolizumab to neoadjuvant chemotherapy would significantly increase the percentage of patients with early triple-negative breast cancer who have a pathological complete response (defined as no invasive cancer in the breast and negative nodes) at definitive surgery is unclear."),
@@ -164,7 +164,7 @@ export const perioperativeClaims: ClaimInput[] = [
   /* ---------------------------------------------------------------- Capecitabine in early triple-negative disease. */
   {
     id: "capecitabine-dfs-early-tnbc",
-    statement: "Capecitabine disease-free survival hazard ratio: 0.61 (SYSUCC-001, 10 years), 0.66 (CBCSG010), 0.82 (95% CI 0.63 to 1.06, GEICAM/CIBOMA), 0.888 (meta-analysis).",
+    statement: "In early triple-negative breast cancer without neoadjuvant immunotherapy, adjuvant capecitabine disease-free survival hazard ratios were 0.61 in the post-hoc 10-year SYSUCC-001 update, 0.66 in CBCSG010, and 0.82 (95% CI 0.63 to 1.06) in GEICAM/CIBOMA; an individual-patient meta-analysis pooling capecitabine-addition trials across all breast cancer subtypes reported a hazard ratio of 0.888.",
     kind: "effect",
     situation: EARLY_TNBC_CAPECITABINE_ERA,
     outcome: { endpoint: "disease-free-survival" },
@@ -178,7 +178,7 @@ export const perioperativeClaims: ClaimInput[] = [
   },
   {
     id: "capecitabine-os-early-tnbc",
-    statement: "Capecitabine overall survival: SYSUCC-001 at 10 years hazard ratio 0.67 (95% CI 0.45 to 1.01), CBCSG010 at 5 years 93.3% against 90.7%, meta-analysis 0.837 (95% CI 0.751 to 0.933).",
+    statement: "In early triple-negative breast cancer without neoadjuvant immunotherapy, adjuvant capecitabine overall survival estimates were hazard ratio 0.67 (95% CI 0.45 to 1.01) in the post-hoc 10-year SYSUCC-001 update and 5-year survival 93.3% versus 90.7% in CBCSG010; an individual-patient meta-analysis pooling capecitabine-addition trials across all breast cancer subtypes reported an overall survival hazard ratio of 0.837 (95% CI 0.751 to 0.933).",
     kind: "effect",
     situation: EARLY_TNBC_CAPECITABINE_ERA,
     outcome: { endpoint: "overall-survival" },
@@ -268,7 +268,7 @@ export const perioperativeClaims: ClaimInput[] = [
   /* ---------------------------------------------------------------- ctDNA. */
   {
     id: "ctdna-prognosis-bre12-158",
-    statement: "In a post-neoadjuvant trial for residual triple-negative disease, ctDNA at assignment was linked to shorter distant disease-free survival (hazard ratio 2.99, 95% CI 1.38 to 6.48) and overall survival (4.16, 1.66 to 10.42).",
+    statement: "In the BRE post-neoadjuvant trial for residual triple-negative breast cancer, detectable ctDNA at assignment was linked to shorter distant disease-free survival (hazard ratio 2.99, 95% CI 1.38 to 6.48) and overall survival (hazard ratio 4.16, 95% CI 1.66 to 10.42).",
     kind: "prognosis",
     situation: CTDNA_TNBC,
     outcome: { endpoint: "distant-disease-free-survival" },
@@ -345,7 +345,7 @@ export const perioperativeClaims: ClaimInput[] = [
   },
   {
     id: "irae-rates-real-world",
-    statement: "Real-world cohorts of early triple-negative disease given pembrolizumab report any-grade immune-related events in 34%, 31% and 57.5%, grade 3 or higher in 13.6% and 26.1%; 67 events were unresolved at last follow-up; two patients with colitis died.",
+    statement: "Real-world cohorts of early triple-negative breast cancer treated with pembrolizumab plus chemotherapy (Jayan et al., Neo-Real, and a US multicentre cohort) report any-grade immune-related adverse events in 34%, 31% and 57.5%, and grade 3 or higher in 13.6% and 26.1%; in Jayan et al., 67 events remained unresolved at last follow-up and two patients died after colitis.",
     kind: "safety",
     situation: EARLY_PEMBROLIZUMAB,
     outcome: { endpoint: "adverse-event" },

@@ -10,6 +10,7 @@ import {
   Scale,
   SearchCheck,
   ShieldAlert,
+  SlidersHorizontal,
   TriangleAlert,
   X,
 } from "lucide-react";
@@ -137,34 +138,61 @@ function EvidenceBlock({
   const evSource = ev ? object(ev.source) : {};
   const evConflict = ev ? object(ev.sourceConflict) : {};
   const hasQuote = Boolean(text(evSource.text));
+  const isQuoteOnly = !ev && Boolean(item.quoteText);
   const hasConflict = Boolean(item.hasConflict || text(evConflict.note) || text(evConflict.text));
-  const sourceUrl = text(evSource.url);
+  const sourceUrl = text(evSource.url) || item.quoteUrl || "";
   const appEntries = item.applicability ? Object.entries(item.applicability) : [];
+  const isDisputes = item.direction === "disputes";
 
   return (
-    <div className="evidence-item">
-      {showStudyHeader && (item.paperTitle || item.pmid) && (
-        <div className="claim-study">
+    <div className={"evidence-item" + (isDisputes ? " is-disputes" : "")}>
+      {isQuoteOnly ? (
+        <div className="claim-study quote-only-head">
           <FileText size={14} />
-          {item.paperId ? (
-            <a href={buildHash("entity", item.paperId)}>
-              {item.paperTitle || `PMID ${item.pmid}`}
-              {item.paperYear ? ` (${item.paperYear})` : ""}
-            </a>
-          ) : (
-            <span>
-              {item.paperTitle || `PMID ${item.pmid}`}
-              {item.paperYear ? ` (${item.paperYear})` : ""}
+          {item.direction && (
+            <span className={"evidence-dir " + (isDisputes ? "disputes" : "supports")}>
+              {label(item.direction)}
             </span>
           )}
-          {item.pmid && <span className="meta">PMID {item.pmid}</span>}
+          <span>{item.quoteLabel || "Quoted source"}</span>
           {item.inference && <span className="meta">· {label(item.inference)}</span>}
+          {item.quoteCheckedOn && <span className="meta">· Checked {item.quoteCheckedOn}</span>}
           {/^https?:\/\//i.test(sourceUrl) && (
             <a className="meta" target="_blank" rel="noreferrer" href={sourceUrl}>
-              PMC / Source ↗
+              Source ↗
             </a>
           )}
         </div>
+      ) : (
+        (showStudyHeader || isDisputes) &&
+        (item.paperTitle || item.pmid || isDisputes) && (
+          <div className="claim-study">
+            <FileText size={14} />
+            {item.direction && (
+              <span className={"evidence-dir " + (isDisputes ? "disputes" : "supports")}>
+                {label(item.direction)}
+              </span>
+            )}
+            {item.paperId ? (
+              <a href={buildHash("entity", item.paperId)}>
+                {item.paperTitle || `PMID ${item.pmid}`}
+                {item.paperYear ? ` (${item.paperYear})` : ""}
+              </a>
+            ) : (
+              <span>
+                {item.paperTitle || (item.pmid ? `PMID ${item.pmid}` : item.resultId)}
+                {item.paperYear ? ` (${item.paperYear})` : ""}
+              </span>
+            )}
+            {item.pmid && <span className="meta">PMID {item.pmid}</span>}
+            {item.inference && <span className="meta">· {label(item.inference)}</span>}
+            {/^https?:\/\//i.test(sourceUrl) && (
+              <a className="meta" target="_blank" rel="noreferrer" href={sourceUrl}>
+                PMC / Source ↗
+              </a>
+            )}
+          </div>
+        )
       )}
 
       {estimate && (
@@ -172,6 +200,15 @@ function EvidenceBlock({
           {estimate}
           {ev && text(ev.population) && <span className="meta"> · {text(ev.population)}</span>}
         </div>
+      )}
+
+      {isQuoteOnly && item.quoteText && (
+        <details className="claim-quote">
+          <summary>Verbatim source quote · {item.quoteLabel || "Quoted passage"}</summary>
+          <div className="passage">
+            <blockquote>{item.quoteText}</blockquote>
+          </div>
+        </details>
       )}
 
       {appEntries.length > 0 && (
@@ -260,17 +297,23 @@ export function ClaimCard({
       <div className="spread">
         <div className="line">
           <Tag>{label(row.claimKind)}</Tag>
-          {row.inDecision && row.decisions[0] && (
-            <a
-              className="signal-pill decision"
-              href={buildHash("slices", row.decisions[0].sliceId, { kind: "decision-model" })}
-              title={"Used in decision model: " + row.decisions.map(d => d.title).join("; ")}
-            >
-              <Scale size={13} /> Decision model
-              {row.decisions.length > 1 ? ` (${row.decisions.length})` : `: ${row.decisions[0].title}`} →
-            </a>
-          )}
+          {row.inDecision &&
+            row.decisions.map(dec => (
+              <a
+                key={dec.sliceId + "/" + dec.id}
+                className="signal-pill decision"
+                href={buildHash("slices", dec.sliceId, { kind: "decision-model" })}
+                title={`Used in decision model: ${dec.title}`}
+              >
+                <Scale size={13} /> Decision: {dec.title} →
+              </a>
+            ))}
           {row.signal === "conduct" && <span className="signal-pill conduct">Trial conduct</span>}
+          {row.isExtrapolated && (
+            <span className="signal-pill extrapolated" title={row.extrapolatedFrom || "Cross-trial or cross-cancer extrapolation"}>
+              Extrapolated{row.extrapolatedFrom ? ` · ${row.extrapolatedFrom}` : ""}
+            </span>
+          )}
           {row.endpoint && (
             <button
               type="button"
@@ -286,6 +329,11 @@ export function ClaimCard({
               <TriangleAlert size={13} /> Source conflict
             </span>
           )}
+          {!hasConflict && row.premiseHasConflict && (
+            <span className="signal-pill premise-conflict" title="One or more supporting premises cite a study with a documented source conflict">
+              <TriangleAlert size={13} /> Premise source conflict
+            </span>
+          )}
           {openDefs.length > 0 && (
             <span className="signal-pill defeater">
               <ShieldAlert size={13} /> {openDefs.length} open {openDefs.length === 1 ? "defeater" : "defeaters"}
@@ -296,7 +344,7 @@ export function ClaimCard({
         <HistoryButton row={row} />
       </div>
 
-      {!compactStudy && evItems.length === 1 && primaryItem && (primaryItem.paperTitle || primaryItem.pmid) && (
+      {!compactStudy && evItems.length === 1 && primaryItem && primaryItem.direction !== "disputes" && (primaryItem.paperTitle || primaryItem.pmid) && (
         <div className="claim-study">
           <FileText size={14} />
           {primaryItem.paperId ? (
@@ -403,14 +451,20 @@ export function ClaimCard({
               <div className="spread">
                 <div className="line">
                   <Tag>{label(p.kind)}</Tag>
-                  <a href={buildHash("claims", "", { q: p.id })}>{p.id}</a>
+                  <a href={buildHash("claims", "", { claimId: p.id })}>{p.id}</a>
                   {p.sliceId !== row.sliceId && <span className="meta">cross-slice · {p.sliceId}</span>}
+                  {p.hasConflict && (
+                    <span className="signal-pill premise-conflict">
+                      <TriangleAlert size={12} /> Source conflict
+                    </span>
+                  )}
                 </div>
                 <span className="meta">
                   {[
                     p.evidenceCount > 0 && `${p.evidenceCount} ${p.evidenceCount === 1 ? "result" : "results"}`,
                     p.searchesCount > 0 && `${p.searchesCount} ${p.searchesCount === 1 ? "search" : "searches"}`,
-                    p.openDefeatersCount > 0 && `${p.openDefeatersCount} open defeater`,
+                    p.openDefeatersCount > 0 &&
+                      `${p.openDefeatersCount} open ${p.openDefeatersCount === 1 ? "defeater" : "defeaters"}`,
                   ]
                     .filter(Boolean)
                     .join(" · ")}
@@ -569,15 +623,21 @@ function StudyAccordion({
 
 export function Claims({ stats, params }: { stats: Stats; params: URLSearchParams }) {
   const facets = stats.claimFacets;
+  const PAGE_SIZE = 60;
   const q = params.get("q") ?? "";
+  const claimId = params.get("claimId") ?? "";
+  const claimKey = params.get("claimKey") ?? "";
   const signal = params.get("signal") ?? "";
   const hasConflict = params.get("conflict") === "1";
   const hideZero = params.get("hideZero") === "1";
   const inDecision = params.get("inDecision") === "1";
   const groupByStudy = params.get("view") === "study";
+  const offsetRaw = Number(params.get("offset") ?? "0");
+  const offset = Number.isFinite(offsetRaw) && offsetRaw > 0 ? Math.floor(offsetRaw) : 0;
   const sortParam = params.get("sort");
   const sort: ClaimSort | undefined =
     sortParam === "priority" || sortParam === "relevance" || sortParam === "newest" ? sortParam : undefined;
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const active: Record<FilterKey, string> = {
     cancer: params.get("cancer") ?? "",
@@ -595,6 +655,8 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
 
   const data = useQuery(api.searchClaims, {
     q: q.trim() || undefined,
+    claimId: claimId.trim() || undefined,
+    claimKey: claimKey.trim() || undefined,
     cancer: active.cancer || undefined,
     subtype: active.subtype || undefined,
     setting: active.setting || undefined,
@@ -611,18 +673,23 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     hideZero: hideZero || undefined,
     inDecision: inDecision || undefined,
     sort,
-    limit: 60,
+    offset: offset || undefined,
+    limit: PAGE_SIZE,
   });
 
-  const applyFilter = (key: FilterKey, value: string) => setParams({ [key]: value || undefined });
+  const applyFilter = (key: FilterKey, value: string) =>
+    setParams({ [key]: value || undefined, offset: undefined, claimId: undefined, claimKey: undefined });
   const clearAll = () => {
     const reset: Record<string, undefined> = {
       q: undefined,
+      claimId: undefined,
+      claimKey: undefined,
       signal: undefined,
       conflict: undefined,
       hideZero: undefined,
       inDecision: undefined,
       sort: undefined,
+      offset: undefined,
     };
     for (const k of FILTER_KEYS) reset[k] = undefined;
     setParams(reset);
@@ -630,10 +697,13 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
   const applyPreset = (preset: Partial<Record<FilterKey | "q" | "signal" | "inDecision", string>>) => {
     const next: Record<string, string | undefined> = {
       q: undefined,
+      claimId: undefined,
+      claimKey: undefined,
       signal: undefined,
       conflict: undefined,
       hideZero: undefined,
       inDecision: undefined,
+      offset: undefined,
     };
     for (const k of FILTER_KEYS) next[k] = undefined;
     for (const [k, v] of Object.entries(preset)) next[k] = v;
@@ -659,26 +729,41 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     return { key: k, dimLabel, text: optionLabel(opts, val) };
   });
 
+  const activeFilterCount =
+    activeEntries.length +
+    (signal ? 1 : 0) +
+    (hasConflict ? 1 : 0) +
+    (hideZero ? 1 : 0) +
+    (inDecision ? 1 : 0);
   const hasAnyFilter =
-    Boolean(q.trim()) || activeEntries.length > 0 || Boolean(signal) || hasConflict || hideZero || inDecision;
+    Boolean(q.trim()) || Boolean(claimId.trim()) || Boolean(claimKey.trim()) || activeFilterCount > 0;
 
   const items = data?.items ?? [];
+  const totalMatched = data?.totalMatched ?? items.length;
+  const pageStart = items.length > 0 ? offset + 1 : 0;
+  const pageEnd = offset + items.length;
+  const totalPages = totalMatched > 0 ? Math.ceil(totalMatched / PAGE_SIZE) : 1;
+  const currentPage = Math.floor(offset / PAGE_SIZE) + 1;
+
   const groups: StudyGroup[] = [];
   const groupMap = new Map<string, StudyGroup>();
   for (const item of items) {
-    const gid = item.pmid || item.paperId || `slice:${item.sliceId}:${item.claimKind}`;
+    const distinctPmids = new Set(item.evidenceItems.map(e => e.pmid).filter((p): p is string => Boolean(p)));
+    const isMultiStudy = distinctPmids.size > 1;
+    const gid = isMultiStudy
+      ? `multi:${item.sliceId}`
+      : item.pmid || item.paperId || `slice:${item.sliceId}:${item.claimKind}`;
     let g = groupMap.get(gid);
     if (!g) {
       g = {
         id: gid,
-        title:
-          item.paperTitle ||
-          (item.pmid
-            ? `PMID ${item.pmid}`
-            : `${label(item.claimKind)} syntheses · ${item.sliceId}`),
-        year: item.paperYear,
-        pmid: item.pmid,
-        paperId: item.paperId,
+        title: isMultiStudy
+          ? `Multi-study syntheses · ${item.sliceId}`
+          : item.paperTitle ||
+            (item.pmid ? `PMID ${item.pmid}` : `${label(item.claimKind)} syntheses · ${item.sliceId}`),
+        year: isMultiStudy ? null : item.paperYear,
+        pmid: isMultiStudy ? null : item.pmid,
+        paperId: isMultiStudy ? null : item.paperId,
         claims: [],
         conflicts: 0,
         openDefeaters: 0,
@@ -699,22 +784,47 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
   return (
     <>
       <Heading aside={count(stats.totalClaims) + " structured claims"}>Claims viewer</Heading>
+
+      {(claimId || claimKey) && (
+        <div className="panel pad focus-banner">
+          <span>
+            Focused on claim <code>{claimKey || claimId}</code>
+          </span>
+          <button
+            type="button"
+            className="subtle"
+            onClick={() => setParams({ claimId: undefined, claimKey: undefined, offset: undefined })}
+          >
+            <X size={14} /> Show all claims
+          </button>
+        </div>
+      )}
+
       <div className="panel pad filters claims-filters">
         <div className="line">
           <SearchBox
             placeholder="Search claims, trials, papers, drugs, targets, payloads or biomarkers"
             value={q}
-            onChange={next => setParams({ q: next })}
+            onChange={next => setParams({ q: next, offset: undefined, claimId: undefined, claimKey: undefined })}
           />
           <select
             aria-label="Sort claims"
             value={sort ?? (q.trim() ? "relevance" : "priority")}
-            onChange={e => setParams({ sort: e.target.value })}
+            onChange={e => setParams({ sort: e.target.value, offset: undefined })}
           >
             <option value="priority">Sort: Decision-cited first</option>
             <option value="relevance">Sort: Search relevance</option>
             <option value="newest">Sort: Newest study</option>
           </select>
+          <button
+            type="button"
+            className="subtle mobile-filter-toggle"
+            aria-expanded={mobileFiltersOpen}
+            onClick={() => setMobileFiltersOpen(v => !v)}
+          >
+            <SlidersHorizontal size={14} />
+            {mobileFiltersOpen ? "Hide filters" : `Filters${activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}`}
+          </button>
           {hasAnyFilter && (
             <button type="button" className="subtle" onClick={clearAll}>
               <X size={14} /> Clear all
@@ -722,128 +832,130 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
           )}
         </div>
 
-        <div className="pills presets" aria-label="Quick clinical filters">
-          {PRESETS.map(p => {
-            const isPressed = Object.entries(p.params).every(([k, v]) => params.get(k) === v);
-            return (
-              <button key={p.title} type="button" aria-pressed={isPressed} onClick={() => applyPreset(p.params)}>
-                {p.title}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="facet-grid">
-          <FacetSelect
-            title="Cancer"
-            value={active.cancer}
-            options={facets?.cancers ?? []}
-            allLabel="All cancers"
-            onChange={v => applyFilter("cancer", v)}
-          />
-          <FacetSelect
-            title="Subtype / biomarker"
-            value={active.subtype}
-            options={facets?.subtypes ?? []}
-            allLabel="All subtypes"
-            onChange={v => applyFilter("subtype", v)}
-          />
-          <FacetSelect
-            title="Setting / line"
-            value={active.setting}
-            options={facets?.settings ?? []}
-            allLabel="All settings"
-            onChange={v => applyFilter("setting", v)}
-          />
-          <FacetSelect
-            title="Stage"
-            value={active.stage}
-            options={facets?.stages ?? []}
-            allLabel="All stages"
-            onChange={v => applyFilter("stage", v)}
-          />
-          <FacetSelect
-            title="RCB / pCR"
-            value={active.rcb}
-            options={facets?.rcb ?? []}
-            allLabel="All responses"
-            onChange={v => applyFilter("rcb", v)}
-          />
-          <FacetSelect
-            title="Drug"
-            value={active.drug}
-            options={facets?.drugs ?? []}
-            allLabel="All drugs"
-            onChange={v => applyFilter("drug", v)}
-          />
-          <FacetSelect
-            title="Target"
-            value={active.target}
-            options={facets?.targets ?? []}
-            allLabel="All targets"
-            onChange={v => applyFilter("target", v)}
-          />
-          <FacetSelect
-            title="ADC payload"
-            value={active.payload}
-            options={facets?.payloads ?? []}
-            allLabel="All payloads"
-            onChange={v => applyFilter("payload", v)}
-          />
-          <FacetSelect
-            title="Endpoint"
-            value={active.endpoint}
-            options={facets?.endpoints ?? []}
-            allLabel="All endpoints"
-            onChange={v => applyFilter("endpoint", v)}
-          />
-          <FacetSelect
-            title="Claim kind"
-            value={active.claimKind}
-            options={facets?.claimKinds ?? []}
-            allLabel="All kinds"
-            onChange={v => applyFilter("claimKind", v)}
-          />
-        </div>
-
-        <div className="signal-toolbar">
-          <div className="pills" aria-label="Clinical signal">
-            {SIGNALS.map(([val, title]) => (
-              <button
-                key={val || "all"}
-                type="button"
-                aria-pressed={signal === val}
-                onClick={() => setParams({ signal: val || undefined })}
-              >
-                {title}
-              </button>
-            ))}
+        <div className={"filters-body" + (mobileFiltersOpen ? " is-open" : "")}>
+          <div className="pills presets" aria-label="Quick clinical filters">
+            {PRESETS.map(p => {
+              const isPressed = Object.entries(p.params).every(([k, v]) => params.get(k) === v);
+              return (
+                <button key={p.title} type="button" aria-pressed={isPressed} onClick={() => applyPreset(p.params)}>
+                  {p.title}
+                </button>
+              );
+            })}
           </div>
-          <div className="line toggles">
-            <label>
-              <input
-                type="checkbox"
-                checked={inDecision}
-                onChange={e => setParams({ inDecision: e.target.checked ? "1" : undefined })}
-              />
-              In decision models only
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                checked={hasConflict}
-                onChange={e => setParams({ conflict: e.target.checked ? "1" : undefined })}
-              />
-              Source conflicts only
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                checked={hideZero}
-                onChange={e => setParams({ hideZero: e.target.checked ? "1" : undefined })}
-              />
-              Hide 0-event rows
-            </label>
+
+          <div className="facet-grid">
+            <FacetSelect
+              title="Cancer"
+              value={active.cancer}
+              options={facets?.cancers ?? []}
+              allLabel="All cancers"
+              onChange={v => applyFilter("cancer", v)}
+            />
+            <FacetSelect
+              title="Subtype / biomarker"
+              value={active.subtype}
+              options={facets?.subtypes ?? []}
+              allLabel="All subtypes"
+              onChange={v => applyFilter("subtype", v)}
+            />
+            <FacetSelect
+              title="Setting / line"
+              value={active.setting}
+              options={facets?.settings ?? []}
+              allLabel="All settings"
+              onChange={v => applyFilter("setting", v)}
+            />
+            <FacetSelect
+              title="Stage"
+              value={active.stage}
+              options={facets?.stages ?? []}
+              allLabel="All stages"
+              onChange={v => applyFilter("stage", v)}
+            />
+            <FacetSelect
+              title="RCB / pCR"
+              value={active.rcb}
+              options={facets?.rcb ?? []}
+              allLabel="All responses"
+              onChange={v => applyFilter("rcb", v)}
+            />
+            <FacetSelect
+              title="Drug"
+              value={active.drug}
+              options={facets?.drugs ?? []}
+              allLabel="All drugs"
+              onChange={v => applyFilter("drug", v)}
+            />
+            <FacetSelect
+              title="Target"
+              value={active.target}
+              options={facets?.targets ?? []}
+              allLabel="All targets"
+              onChange={v => applyFilter("target", v)}
+            />
+            <FacetSelect
+              title="ADC payload"
+              value={active.payload}
+              options={facets?.payloads ?? []}
+              allLabel="All payloads"
+              onChange={v => applyFilter("payload", v)}
+            />
+            <FacetSelect
+              title="Endpoint"
+              value={active.endpoint}
+              options={facets?.endpoints ?? []}
+              allLabel="All endpoints"
+              onChange={v => applyFilter("endpoint", v)}
+            />
+            <FacetSelect
+              title="Claim kind"
+              value={active.claimKind}
+              options={facets?.claimKinds ?? []}
+              allLabel="All kinds"
+              onChange={v => applyFilter("claimKind", v)}
+            />
+          </div>
+
+          <div className="signal-toolbar">
+            <div className="pills" aria-label="Clinical signal">
+              {SIGNALS.map(([val, title]) => (
+                <button
+                  key={val || "all"}
+                  type="button"
+                  aria-pressed={signal === val}
+                  onClick={() => setParams({ signal: val || undefined, offset: undefined })}
+                >
+                  {title}
+                </button>
+              ))}
+            </div>
+            <div className="line toggles">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={inDecision}
+                  onChange={e => setParams({ inDecision: e.target.checked ? "1" : undefined, offset: undefined })}
+                />
+                In decision models only
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={hasConflict}
+                  onChange={e => setParams({ conflict: e.target.checked ? "1" : undefined, offset: undefined })}
+                />
+                Source conflicts only
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={hideZero}
+                  onChange={e => setParams({ hideZero: e.target.checked ? "1" : undefined, offset: undefined })}
+                />
+                Hide 0-event rows
+              </label>
+            </div>
           </div>
         </div>
 
@@ -879,11 +991,13 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
         <>
           <div className="spread results-bar">
             <p className="meta">
-              {items.length} shown across {groups.length} {groups.length === 1 ? "group" : "groups"}
+              Showing {count(pageStart)}–{count(pageEnd)} of {count(totalMatched)}
+              {data.truncated ? "+" : ""} matching {totalMatched === 1 ? "claim" : "claims"} across {groups.length}{" "}
+              {groups.length === 1 ? "group" : "groups"}
               {decisionClaimCount > 0 && ` · ${decisionClaimCount} in decision models`}
               {conflictCount > 0 && ` · ${conflictCount} source ${conflictCount === 1 ? "conflict" : "conflicts"}`}
               {openDefeaterClaims > 0 && ` · ${openDefeaterClaims} with open defeaters`}
-              {data.hasMore ? " · More matches available" : ""}
+              {data.truncated && " · Narrow filters for complete ranking"}
             </p>
             <div className="view-switch" role="group" aria-label="Display mode">
               <button type="button" aria-pressed={!groupByStudy} onClick={() => setParams({ view: undefined })}>
@@ -907,6 +1021,40 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
             ))
           ) : (
             items.map(row => <ClaimCard key={row.key} row={row} facets={facets} onFilter={applyFilter} />)
+          )}
+
+          {(offset > 0 || data.hasMore) && (
+            <nav className="pagination-bar" aria-label="Claims pagination">
+              <button
+                type="button"
+                className="subtle"
+                disabled={offset <= 0}
+                onClick={() => {
+                  const nextOffset = Math.max(0, offset - PAGE_SIZE);
+                  setParams({ offset: nextOffset > 0 ? String(nextOffset) : undefined });
+                  window.scrollTo?.({ top: 0, behavior: "smooth" });
+                }}
+              >
+                ← Previous {PAGE_SIZE}
+              </button>
+              <span className="meta">
+                Page {count(currentPage)}
+                {!data.truncated && totalPages > 1 ? ` of ${count(totalPages)}` : ""} · Showing {count(pageStart)}–
+                {count(pageEnd)} of {count(totalMatched)}
+                {data.truncated ? "+" : ""}
+              </span>
+              <button
+                type="button"
+                className="subtle"
+                disabled={!data.hasMore}
+                onClick={() => {
+                  setParams({ offset: String(offset + PAGE_SIZE) });
+                  window.scrollTo?.({ top: 0, behavior: "smooth" });
+                }}
+              >
+                Next {PAGE_SIZE} →
+              </button>
+            </nav>
           )}
         </>
       )}

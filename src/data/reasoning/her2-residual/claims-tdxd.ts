@@ -43,7 +43,7 @@ export const tdxdClaims: ClaimInput[] = [
   },
   {
     id: "her2-tdxd-toxicity",
-    statement: "Drug-related interstitial lung disease was more frequent with T-DXd than with T-DM1 (9.6% against 1.6%) and two patients with it died on T-DXd, and 18% stopped T-DXd for an adverse reaction.",
+    statement: "In DESTINY-Breast05 (residual HER2-positive early breast cancer), adjudicated drug-related interstitial lung disease was more frequent with T-DXd than with T-DM1 (9.6% versus 1.6%), two patients with it died on T-DXd, and 18% stopped T-DXd for an adverse reaction.",
     kind: "safety",
     situation: RESIDUAL_HER2,
     intervention: ["trastuzumab-deruxtecan"],

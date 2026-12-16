@@ -81,17 +81,17 @@ export const olaparibClaims: ClaimInput[] = [
   },
   {
     id: "olaparib-with-radiotherapy-skin",
-    statement: "Olaparib given during radiotherapy raised grade 3 radiation dermatitis in SWOG S1706 (18 of 73 against 4 of 73, in inflammatory breast cancer), while a dose-finding trial in residual triple-negative disease saw it in 2 of 24.",
+    statement: "Adding olaparib during radiotherapy raised grade 3 radiation dermatitis in SWOG S1706 (18 of 73 versus 4 of 73 in inflammatory breast cancer), while the RadioPARP dose-finding trial in residual triple-negative disease reported acute grade 3 radiodermatitis in 2 of 24 patients.",
     kind: "safety",
     situation: RESIDUAL_AFTER_IO_BRCA,
     intervention: ["olaparib", BREAST_RT],
     evidence: [
       { result: "s1706-grade-3-radiation-dermatitis", direction: "supports", inference: "randomized-comparison",
-        applicability: { receptorStatus: "Inflammatory breast cancer of any subtype; 18 and 21 patients per arm were triple-negative.",
-          germlineBrca: "Not selected for BRCA status.", neoadjuvantImmunotherapy: "Not stated.",
+        applicability: { receptorStatus: "Inflammatory breast cancer of any subtype; 18 and 21 patients per arm were triple-negative; tested olaparib at 25 mg twice daily (well below standard 300 mg twice-daily adjuvant dosing).",
+          germlineBrca: "Not selected for pathogenic germline BRCA status.", neoadjuvantImmunotherapy: "Not stated.",
           pathologicResponse: "Randomized after neoadjuvant therapy and mastectomy; the result does not restrict response." } },
       { result: "radioparp-acute-grade-3-radiodermatitis", direction: "supports", inference: "single-arm",
-        applicability: { germlineBrca: "Not selected for BRCA status.", neoadjuvantImmunotherapy: "Not stated.", clinicalStage: "Not restricted in the result." } },
+        applicability: { germlineBrca: "Not selected for pathogenic germline BRCA status; tested escalating doses of 50 to 200 mg twice daily (below 300 mg twice-daily adjuvant monotherapy).", neoadjuvantImmunotherapy: "Not stated.", clinicalStage: "Not restricted in the result." } },
     ],
   },
 ];

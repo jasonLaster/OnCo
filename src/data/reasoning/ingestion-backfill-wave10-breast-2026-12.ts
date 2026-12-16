@@ -34,7 +34,7 @@ const surgeryFirstTnbc: Situation = {
 tnbc.claims.push({
   id: "wave10h-sysucc-maintenance-dfs", kind: "effect", situation: surgeryFirstTnbc,
   intervention: ["capecitabine"], outcome: { endpoint: "disease-free-survival" },
-  statement: "In the long-term SYSUCC-001 analysis, a year of low-dose capecitabine after standard treatment improved disease-free survival compared with observation.",
+  statement: "In the post-hoc 10-year SYSUCC-001 analysis (early triple-negative breast cancer after standard treatment), low-dose maintenance capecitabine improved disease-free survival versus observation (78.1% versus 66.6%; hazard ratio 0.61, 95% CI 0.43 to 0.88; P = 0.0074).",
   evidence: [supports("sysucc-001-dfs-hr-fas-10y", "randomized-comparison", {
     phase: "The existing binding includes both treatment paths, while this claim concerns maintenance after surgery first.",
     analysis: "The extended follow-up of the randomized comparison was a post hoc analysis.",
@@ -100,7 +100,7 @@ tnbc.cohorts.push(
 
 const patternEndpoints = [
   ["dfs", "disease-free-survival", "In the PATTERN trial after upfront surgery, paclitaxel plus carboplatin improved five-year disease-free survival to 86.5% compared with 80.3% on cyclophosphamide, epirubicin and fluorouracil followed by docetaxel."],
-  ["os", "overall-survival", "PATTERN did not establish an overall survival difference between the two postoperative regimens."],
+  ["os", "overall-survival", "In PATTERN (early triple-negative breast cancer after upfront surgery), overall survival did not differ significantly between adjuvant paclitaxel plus carboplatin and cyclophosphamide, epirubicin and fluorouracil followed by docetaxel (hazard ratio 0.71, 95% CI 0.42 to 1.22; P = 0.22)."],
 ] as const;
 for (const [suffix, endpoint, statement] of patternEndpoints) {
   const result = "wave10h-pattern-" + suffix;

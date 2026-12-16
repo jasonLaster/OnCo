@@ -104,13 +104,26 @@ export const explorerTables = {
     premisesJson: v.optional(v.string()),
     decisionsJson: v.optional(v.string()),
     inDecision: v.optional(v.boolean()),
+    premiseHasConflict: v.optional(v.boolean()),
+    isExtrapolated: v.optional(v.boolean()),
+    extrapolatedFrom: v.optional(v.string()),
+    rcbDirect: v.optional(v.boolean()),
+    priorityScore: v.optional(v.number()),
     searchText: v.string(),
   })
     .index("by_claim_key", ["claimKey"])
-    .index("by_cancer_kind", ["cancer", "claimKind"])
-    .index("by_slice_kind", ["sliceId", "claimKind"])
-    .index("by_kind", ["claimKind"])
-    .index("by_endpoint", ["endpoint"])
+    .index("by_claim_id", ["claimId"])
+    .index("by_cancer_priority", ["cancer", "priorityScore"])
+    .index("by_cancer_decision_priority", ["cancer", "inDecision", "priorityScore"])
+    .index("by_cancer_conflict_priority", ["cancer", "hasConflict", "priorityScore"])
+    .index("by_cancer_signal_priority", ["cancer", "signal", "priorityScore"])
+    .index("by_cancer_kind_priority", ["cancer", "claimKind", "priorityScore"])
+    .index("by_slice_priority", ["sliceId", "priorityScore"])
+    .index("by_decision_priority", ["inDecision", "priorityScore"])
+    .index("by_conflict_priority", ["hasConflict", "priorityScore"])
+    .index("by_endpoint_priority", ["endpoint", "priorityScore"])
+    .index("by_kind_priority", ["claimKind", "priorityScore"])
+    .index("by_priority", ["priorityScore"])
     .searchIndex("search_claims", {
       searchField: "searchText",
       filterFields: ["cancer", "claimKind", "endpoint", "sliceId", "signal", "hasConflict", "inDecision"],

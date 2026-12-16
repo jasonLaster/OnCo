@@ -9,7 +9,7 @@ import { RESIDUAL_AFTER_IO, STAGE_II_III_TNBC } from "./situations";
 const KN522_PHASE = "KEYNOTE-522 randomized before neoadjuvant treatment; the class was assigned at surgery.";
 const KN522_IO = "Both arms are counted: pembrolizumab is the comparison, not a condition of the population.";
 const POST_RANDOMIZATION = "RCB class is an outcome of the neoadjuvant phase, and pembrolizumab moved people between classes; the arms within a class are not randomized groups.";
-const NOT_PRESPECIFIED = "The RCB analysis is exploratory and not prespecified.";
+const EXPLORATORY_NO_ALPHA = "The RCB analysis is a prespecified exploratory endpoint without alpha control; RCB is determined after randomization and cannot isolate the adjuvant pembrolizumab phase.";
 const FROM_RANDOMIZATION = "Measured from randomization, before about 24 weeks of neoadjuvant treatment and surgery; a planner standing at surgery must discount the events already past.";
 // A sentence of a trial's abstract that no result holds, quoted whole as the aid for triple-negative disease after
 // chemotherapy quotes it (read on PubMed on 12 December 2026). It carries no estimate of its own and does not change
@@ -45,9 +45,9 @@ export const pembrolizumabClaims: ClaimInput[] = [
     intervention: ["pembrolizumab"],
     evidence: [
       { result: "keynote-522-efs-hr-rcb2", direction: "supports", inference: "randomized-subgroup",
-        applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, "post-randomization": POST_RANDOMIZATION, subgroup: NOT_PRESPECIFIED, analysis: NOT_PRESPECIFIED } },
+        applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, "post-randomization": POST_RANDOMIZATION, analysis: EXPLORATORY_NO_ALPHA } },
       { result: "keynote-522-efs-36m-rcb2", direction: "supports", inference: "randomized-subgroup",
-        applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, "post-randomization": POST_RANDOMIZATION, subgroup: NOT_PRESPECIFIED, analysis: NOT_PRESPECIFIED },
+        applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, "post-randomization": POST_RANDOMIZATION, analysis: EXPLORATORY_NO_ALPHA },
         overlapNote: "The landmark rates behind the same hazard ratio; cited for the absolute difference." },
     ],
   },
@@ -60,10 +60,10 @@ export const pembrolizumabClaims: ClaimInput[] = [
     intervention: ["pembrolizumab"],
     evidence: [
       { result: "keynote-522-efs-hr-rcb3", direction: "supports", inference: "randomized-subgroup",
-        applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, "post-randomization": POST_RANDOMIZATION, subgroup: NOT_PRESPECIFIED, analysis: NOT_PRESPECIFIED,
+        applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, "post-randomization": POST_RANDOMIZATION, analysis: EXPLORATORY_NO_ALPHA,
           imprecise: "Few patients (66) and a wide interval: no advantage is shown, and neither harm nor a modest benefit is excluded." } },
       { result: "keynote-522-efs-36m-rcb3", direction: "supports", inference: "randomized-subgroup",
-        applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, "post-randomization": POST_RANDOMIZATION, subgroup: NOT_PRESPECIFIED, analysis: NOT_PRESPECIFIED },
+        applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: KN522_IO, "post-randomization": POST_RANDOMIZATION, analysis: EXPLORATORY_NO_ALPHA },
         overlapNote: "The landmark rates behind the same hazard ratio." },
     ],
   },
@@ -76,10 +76,10 @@ export const pembrolizumabClaims: ClaimInput[] = [
     evidence: [
       { result: "keynote-522-efs-36m-rcb2", direction: "supports", inference: "rate-description",
         applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: "The rate cited is the pembrolizumab arm's; the result holds both arms.",
-          timeOrigin: FROM_RANDOMIZATION, subgroup: NOT_PRESPECIFIED, analysis: NOT_PRESPECIFIED } },
+          timeOrigin: FROM_RANDOMIZATION, analysis: EXPLORATORY_NO_ALPHA } },
       { result: "keynote-522-efs-36m-rcb3", direction: "supports", inference: "rate-description",
         applicability: { phase: KN522_PHASE, neoadjuvantImmunotherapy: "The rate cited is the pembrolizumab arm's; the result holds both arms.",
-          timeOrigin: FROM_RANDOMIZATION, subgroup: NOT_PRESPECIFIED, analysis: NOT_PRESPECIFIED } },
+          timeOrigin: FROM_RANDOMIZATION, analysis: EXPLORATORY_NO_ALPHA } },
       { result: "licata-keynote-522-early-share-of-48m-events-rd", direction: "supports", inference: "rate-description",
         applicability: { timeOrigin: FROM_RANDOMIZATION, analysis: "Read by the authors from published Kaplan-Meier curves, not from patient data.",
           subgroup: "Residual disease in the pembrolizumab arm: a group formed by response." } },

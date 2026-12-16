@@ -112,6 +112,7 @@ export type ClaimPremiseSummary = {
   evidenceCount: number;
   searchesCount: number;
   openDefeatersCount: number;
+  hasConflict?: boolean;
   applicabilityNotes: string[];
 };
 
@@ -134,6 +135,10 @@ export type ClaimEvidenceRef = {
   inference?: string;
   applicability?: Record<string, string>;
   overlapNote?: string;
+  quoteLabel?: string;
+  quoteUrl?: string;
+  quoteCheckedOn?: string;
+  quoteText?: string;
 };
 
 export type ExplorerClaimDoc = {
@@ -157,6 +162,11 @@ export type ExplorerClaimDoc = {
   signal: string;
   isZeroCount: boolean;
   hasConflict: boolean;
+  premiseHasConflict: boolean;
+  isExtrapolated: boolean;
+  extrapolatedFrom?: string;
+  rcbDirect: boolean;
+  priorityScore: number;
   evidenceKey?: string;
   evidenceRev?: string;
   pmid?: string;
@@ -187,7 +197,28 @@ export type ClaimFacets = {
 };
 
 export function facetToken(dim: string, value: string): string {
-  return "fx" + dim + value.toLowerCase().replace(/[^a-z0-9]+/g, "");
+  return "fx" + dim + value.toLowerCase().replace(/[^a-z0-9]+/g, "") + "x";
+}
+
+export function computeClaimPriority(d: {
+  inDecision?: boolean;
+  claimKind: string;
+  hasConflict?: boolean;
+  premiseHasConflict?: boolean;
+  signal?: string;
+  isZeroCount?: boolean;
+  paperYear?: number;
+}): number {
+  const yearBonus = d.paperYear ? Math.min(Math.max(d.paperYear - 1990, 0), 50) : 0;
+  return (
+    (d.inDecision ? 10000 : 0) +
+    (d.claimKind === "effect" || d.claimKind === "translation" || d.claimKind === "absence" ? 2000 : 0) +
+    (d.hasConflict ? 1000 : d.premiseHasConflict ? 500 : 0) +
+    (d.signal === "efficacy" ? 500 : d.signal === "safety" ? 300 : 0) -
+    (d.signal === "conduct" ? 1000 : 0) -
+    (d.isZeroCount ? 1500 : 0) +
+    yearBonus
+  );
 }
 
 const PAYLOAD_FAMILIES: Array<[RegExp, string, string]> = [
@@ -287,9 +318,21 @@ const ENDPOINT_LABELS: Record<string, string> = {
 
 function humanizeSlug(slug: string): string {
   return slug
-    .split(/[-_]+/)
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .split(/[-_\s]+/)
     .filter(Boolean)
-    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .map((w, i) => {
+      const lower = w.toLowerCase();
+      if (lower === "brca") return "BRCA";
+      if (lower === "tnbc") return "TNBC";
+      if (lower === "her2") return "HER2";
+      if (lower === "pdl1") return "PD-L1";
+      if (lower === "rcb") return "RCB";
+      if (lower === "pcr") return "pCR";
+      if (lower === "ctdna") return "ctDNA";
+      if (lower === "io") return "IO";
+      return i === 0 ? lower.charAt(0).toUpperCase() + lower.slice(1) : lower;
+    })
     .join(" ");
 }
 
@@ -328,6 +371,7 @@ export type ClaimEvidenceMeta = {
   paperYear?: number;
   hasConflict: boolean;
   isZeroCount: boolean;
+  isSafetyResult?: boolean;
 };
 
 /** Pure helper: extract all structured clinical, therapeutic & proof-chain facets from a claim record. */
@@ -347,7 +391,7 @@ export function buildClaimFacetDoc(
 ): ExplorerClaimDoc {
   const sit = (claim.situation && typeof claim.situation === "object" ? claim.situation : {}) as Record<string, unknown>;
   const cancer = typeof sit.cancer === "string" ? sit.cancer.trim() : "";
-  const statement = clip(String(claim.statement ?? claim.title ?? claimId), 500);
+  const statement = clip(String(claim.statement ?? claim.title ?? claimId), 1000);
   const claimKind = typeof claim.kind === "string" ? claim.kind : "other";
   const outcome = (claim.outcome && typeof claim.outcome === "object" ? claim.outcome : {}) as Record<string, unknown>;
   const endpoint = typeof outcome.endpoint === "string" && outcome.endpoint.trim() ? outcome.endpoint.trim() : undefined;
@@ -439,19 +483,33 @@ export function buildClaimFacetDoc(
   const evList = Array.isArray(claim.evidence) ? (claim.evidence as Array<Record<string, unknown>>) : [];
   let primaryEv: ClaimEvidenceMeta | undefined;
   let anyConflict = false;
+  let isExtrapolated = false;
+  let extrapolatedFrom: string | undefined;
+  const resultEvMetas: ClaimEvidenceMeta[] = [];
   const evidenceRefs: ClaimEvidenceRef[] = [];
   for (const ev of evList) {
+    const appRaw =
+      ev?.applicability && typeof ev.applicability === "object"
+        ? (ev.applicability as Record<string, unknown>)
+        : undefined;
+    const appEntries = appRaw
+      ? Object.entries(appRaw).filter(([, v]) => typeof v === "string" && v.trim())
+      : [];
+    const applicability = appEntries.length > 0 ? (Object.fromEntries(appEntries) as Record<string, string>) : undefined;
+    if (applicability?.cancer && !isExtrapolated) {
+      isExtrapolated = true;
+      extrapolatedFrom = clip(applicability.cancer.trim(), 120);
+    } else if (ev?.inference === "cross-trial" && !isExtrapolated) {
+      isExtrapolated = true;
+      extrapolatedFrom = "Cross-trial extrapolation";
+    }
     const rid = typeof ev?.result === "string" ? ev.result : undefined;
-    if (!rid) continue;
-    const meta = lookups.evidenceMeta?.(rid);
-    if (meta) {
-      if (!primaryEv) primaryEv = meta;
-      if (meta.hasConflict) anyConflict = true;
-      if (evidenceRefs.length < 6) {
-        const appRaw = ev.applicability && typeof ev.applicability === "object" ? (ev.applicability as Record<string, unknown>) : undefined;
-        const appEntries = appRaw
-          ? Object.entries(appRaw).filter(([, v]) => typeof v === "string" && v.trim())
-          : [];
+    if (rid) {
+      const meta = lookups.evidenceMeta?.(rid);
+      if (meta) {
+        if (!primaryEv) primaryEv = meta;
+        if (meta.hasConflict) anyConflict = true;
+        resultEvMetas.push(meta);
         evidenceRefs.push({
           resultId: rid,
           key: meta.key,
@@ -463,10 +521,28 @@ export function buildClaimFacetDoc(
           hasConflict: meta.hasConflict,
           ...(typeof ev.direction === "string" ? { direction: ev.direction } : {}),
           ...(typeof ev.inference === "string" ? { inference: ev.inference } : {}),
-          ...(appEntries.length > 0 ? { applicability: Object.fromEntries(appEntries) as Record<string, string> } : {}),
-          ...(typeof ev.overlapNote === "string" && ev.overlapNote.trim() ? { overlapNote: clip(ev.overlapNote, 280) } : {}),
+          ...(applicability ? { applicability } : {}),
+          ...(typeof ev.overlapNote === "string" && ev.overlapNote.trim() ? { overlapNote: clip(ev.overlapNote, 400) } : {}),
         });
       }
+      continue;
+    }
+    const qObj = ev?.quote && typeof ev.quote === "object" ? (ev.quote as Record<string, unknown>) : undefined;
+    if (qObj && typeof qObj.text === "string" && qObj.text.trim()) {
+      evidenceRefs.push({
+        resultId: "",
+        key: "",
+        rev: "",
+        hasConflict: false,
+        quoteLabel: typeof qObj.label === "string" ? clip(qObj.label.trim(), 180) : "Quoted source",
+        ...(typeof qObj.url === "string" && qObj.url.trim() ? { quoteUrl: qObj.url.trim() } : {}),
+        ...(typeof qObj.checkedOn === "string" && qObj.checkedOn.trim() ? { quoteCheckedOn: qObj.checkedOn.trim() } : {}),
+        quoteText: clip(qObj.text.trim(), 1200),
+        ...(typeof ev.direction === "string" ? { direction: ev.direction } : {}),
+        ...(typeof ev.inference === "string" ? { inference: ev.inference } : {}),
+        ...(applicability ? { applicability } : {}),
+        ...(typeof ev.overlapNote === "string" && ev.overlapNote.trim() ? { overlapNote: clip(ev.overlapNote, 400) } : {}),
+      });
     }
   }
 
@@ -478,19 +554,39 @@ export function buildClaimFacetDoc(
     const sum = lookups.premiseSummary?.(pid);
     if (sum) premises.push(sum);
   }
+  const premiseHasConflict = premises.some(p => Boolean(p.hasConflict));
 
   const decisions = lookups.decisionsForClaim?.(claimId) ?? [];
   const inDecision = decisions.length > 0;
 
   const defeaters = lookups.defeatersForClaim?.(claimId) ?? [];
   const openDefeatersCount = defeaters.filter(d => d.status === "open").length;
+  const nonAbsencePremises = premises.filter(p => p.kind !== "absence");
+  const isSafetyTranslation =
+    claimKind === "translation" &&
+    nonAbsencePremises.length > 0 &&
+    nonAbsencePremises.every(p => p.kind === "safety");
   const signal =
     endpoint && CONDUCT_ENDPOINTS.has(endpoint)
       ? "conduct"
-      : claimKind === "safety"
+      : claimKind === "safety" ||
+          endpoint === "adverse-event" ||
+          isSafetyTranslation ||
+          (resultEvMetas.length > 0 && resultEvMetas.every(m => Boolean(m.isSafetyResult)))
         ? "safety"
         : "efficacy";
-  const isZeroCount = Boolean(primaryEv?.isZeroCount);
+  const isZeroCount = resultEvMetas.length > 0 && resultEvMetas.every(m => m.isZeroCount);
+  const specificRcb = rcb.filter(v => v !== "rcb-any" && v !== "residual-class-not-stated");
+  const rcbDirect = specificRcb.length > 0 && specificRcb.length <= 2;
+  const priorityScore = computeClaimPriority({
+    inDecision,
+    claimKind,
+    hasConflict: anyConflict,
+    premiseHasConflict,
+    signal,
+    isZeroCount,
+    paperYear: primaryEv?.paperYear,
+  });
 
   const facetTokens = [
     ...subtypes.map(v => facetToken("subtype", v)),
@@ -551,6 +647,11 @@ export function buildClaimFacetDoc(
     signal,
     isZeroCount,
     hasConflict: anyConflict,
+    premiseHasConflict,
+    isExtrapolated,
+    ...(extrapolatedFrom ? { extrapolatedFrom } : {}),
+    rcbDirect,
+    priorityScore,
     ...(primaryEv
       ? {
           evidenceKey: primaryEv.key,
@@ -562,10 +663,10 @@ export function buildClaimFacetDoc(
         }
       : {}),
     openDefeatersCount,
-    ...(defeaters.length > 0 ? { defeatersJson: JSON.stringify(defeaters.slice(0, 6)) } : {}),
+    ...(defeaters.length > 0 ? { defeatersJson: JSON.stringify(defeaters.slice(0, 20)) } : {}),
     ...(evidenceRefs.length > 0 ? { evidenceRefsJson: JSON.stringify(evidenceRefs) } : {}),
-    ...(premises.length > 0 ? { premisesJson: JSON.stringify(premises.slice(0, 8)) } : {}),
-    ...(decisions.length > 0 ? { decisionsJson: JSON.stringify(decisions.slice(0, 6)) } : {}),
+    ...(premises.length > 0 ? { premisesJson: JSON.stringify(premises.slice(0, 12)) } : {}),
+    ...(decisions.length > 0 ? { decisionsJson: JSON.stringify(decisions.slice(0, 12)) } : {}),
     inDecision,
     searchText,
   };
@@ -844,6 +945,14 @@ async function buildCorpusInMemory() {
         row.kind === "observed-proportion" &&
         groupsArr.length > 0 &&
         groupsArr.every(gr => gr.numerator === 0);
+      const endpoint = typeof row.endpoint === "string" ? row.endpoint : "";
+      const population = typeof row.population === "string" ? row.population : "";
+      const rKind = typeof row.kind === "string" ? row.kind : "";
+      const isSafetyResult =
+        rKind === "adverse-event-table" ||
+        /\b(?:adverse|toxicit|dermatitis|pneumonitis|colitis|neuropathy|neutropenia|diarrh|irae|immune-related|immune-mediated|hypothyroid|adrenal|safety|fatal|grade\s*[345])\b/i.test(
+          endpoint,
+        );
       if (id) {
         resultMetaById.set(id, {
           key,
@@ -854,11 +963,9 @@ async function buildCorpusInMemory() {
           paperYear,
           hasConflict,
           isZeroCount,
+          isSafetyResult,
         });
       }
-      const endpoint = typeof row.endpoint === "string" ? row.endpoint : "";
-      const population = typeof row.population === "string" ? row.population : "";
-      const rKind = typeof row.kind === "string" ? row.kind : "";
       const src = row.source as { text?: string; location?: string } | undefined;
       const srcText = typeof src?.text === "string" ? src.text : "";
       const srcLoc = typeof src?.location === "string" ? src.location : "";
@@ -933,7 +1040,7 @@ async function buildCorpusInMemory() {
     const rec = obj as Record<string, unknown>;
     if (typeof rec.claim === "string") out.add(rec.claim);
     for (const [k, v] of Object.entries(rec)) {
-      if (k === "claims" && Array.isArray(v)) {
+      if ((k === "claims" || k === "uncertainties") && Array.isArray(v)) {
         for (const id of v) if (typeof id === "string") out.add(id);
       } else {
         collectClaimIds(v, out);
@@ -955,13 +1062,17 @@ async function buildCorpusInMemory() {
         const cid = typeof c.id === "string" ? c.id : "";
         if (!cid) continue;
         const evArr = Array.isArray(c.evidence) ? (c.evidence as Array<Record<string, unknown>>) : [];
-        const notes: string[] = [];
+        const noteSet = new Set<string>();
+        let premiseConflict = false;
         for (const ev of evArr) {
+          if (typeof ev.result === "string" && resultMetaById.get(ev.result)?.hasConflict) {
+            premiseConflict = true;
+          }
           const app = ev.applicability && typeof ev.applicability === "object" ? (ev.applicability as Record<string, unknown>) : null;
           if (!app) continue;
           for (const [ak, av] of Object.entries(app)) {
-            if (typeof av === "string" && av.trim() && notes.length < 4) {
-              notes.push(`${humanizeSlug(ak)}: ${clip(av.trim(), 180)}`);
+            if (typeof av === "string" && av.trim() && noteSet.size < 12) {
+              noteSet.add(`${humanizeSlug(ak)}: ${clip(av.trim(), 220)}`);
             }
           }
         }
@@ -969,11 +1080,12 @@ async function buildCorpusInMemory() {
           id: cid,
           sliceId: sid,
           kind: typeof c.kind === "string" ? c.kind : "claim",
-          statement: clip(String(c.statement ?? cid), 340),
+          statement: clip(String(c.statement ?? cid), 420),
           evidenceCount: evArr.length,
           searchesCount: Array.isArray(c.searches) ? c.searches.length : 0,
           openDefeatersCount: openByClaim.get(cid) ?? 0,
-          applicabilityNotes: notes,
+          hasConflict: premiseConflict,
+          applicabilityNotes: [...noteSet],
         });
       }
     }
@@ -1020,7 +1132,7 @@ async function buildCorpusInMemory() {
           id: String(d.id ?? ""),
           kind: String(d.kind ?? "undercutting"),
           status: String(d.status ?? "open"),
-          statement: clip(String(d.statement ?? ""), 360),
+          statement: clip(String(d.statement ?? ""), 1200),
         });
         defeatersByClaim.set(targetClaim, list);
       }

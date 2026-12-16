@@ -1211,7 +1211,7 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
 
 // PMID 34910554
 {
-  const add = study("tnbc-residual", tn, [strategy("genomically-directed-therapy")], [strategy("physician-choice")], "active", [
+  const add = study("tnbc-residual", { ...tn, phase: ["post-neoadjuvant"] }, [strategy("genomically-directed-therapy")], [strategy("physician-choice")], "active", [
     { id: "bre-residual-cohort", description: "Randomly allocated patients with residual triple-negative breast cancer (arms A and B randomized only)", trial: "bre12-158" },
     { id: "bre-residual-os-cohort", description: "Patients with residual triple-negative breast cancer after neoadjuvant chemotherapy, capecitabine received in either arm versus no therapy", trial: "bre12-158" },
     { id: "bre-residual-stop-cohort", description: "Arm A (genomically directed therapy); toxicity was not captured for arm B", trial: "bre12-158" },
@@ -1376,10 +1376,10 @@ study("tnbc-residual", neo, ["pembrolizumab"], [], "none", [])(
   "The curve-based KEYNOTE-522 analysis estimated recurrence in the pembrolizumab arm at 17.5% by four years.",
   "The estimate was read from published curves and this result has no control group.", exploratory);
 bound("tnbc-residual", "strahan-2025-rfs-hr-capecitabine", "observed",
-  "In the weighted cohort analysis, adjuvant capecitabine use was associated with better recurrence-free survival than no adjuvant therapy.",
+  "In the Strahan et al. weighted observational cohort of residual triple-negative breast cancer, adjuvant capecitabine was associated with improved recurrence-free survival versus no adjuvant therapy (hazard ratio 0.70, 95% CI 0.54 to 0.91; P = 0.008).",
   "Weighting cannot remove differences that were never measured.", confounded);
 bound("tnbc-residual", "graciano-colombia-dfs-hr-capecitabine-psm", "observed",
-  "The matched Colombian cohort showed no clear disease-free survival difference with adjuvant capecitabine.",
+  "In the Graciano et al. propensity-matched Colombian cohort of residual triple-negative breast cancer (72 receiving adjuvant capecitabine versus 115 controls), adjuvant capecitabine was not associated with improved disease-free survival (hazard ratio 0.81, 95% CI 0.53 to 1.23; P = 0.321).",
   "Matching cannot remove all treatment selection bias and the interval includes no difference.", { ...uncertain, ...confounded });
 bound("tnbc-residual", "magbanua-drfs-hr-ctdna-neg-t3-rcb-ii", "association",
   "In patients with intermediate residual burden, undetectable circulating tumour DNA before surgery was associated with better distant recurrence-free survival.",
@@ -1389,7 +1389,7 @@ study("tnbc-residual", tn, [observation("lymphovascular-invasion")], [observatio
   "In residual triple-negative disease, lymphovascular invasion was associated with worse disease-free survival in the unadjusted analysis.",
   "The unadjusted estimate may reflect other features of residual disease.");
 bound("tnbc-residual", "tavares-2026-os-hr-capecitabine", "observed",
-  "The Brazilian residual disease cohort showed no clear difference in overall survival with adjuvant capecitabine after platinum-containing chemotherapy.",
+  "In the Tavares et al. Brazilian observational cohort of residual triple-negative breast cancer after platinum neoadjuvant chemotherapy (44 receiving adjuvant capecitabine versus 67 untreated), overall survival showed no clear difference (hazard ratio 0.70, 95% CI 0.33 to 1.46; P = 0.34).",
   "Treatment selection and the wide interval limit any conclusion about benefit.", { ...uncertain, ...confounded });
 study("nsclc-resected", resect, ["durvalumab"], [], "placebo", [])(
   "aegean-dfs-hr-resected-2026", "disease-free-survival", "subgroup",

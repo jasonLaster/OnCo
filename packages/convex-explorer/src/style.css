@@ -932,10 +932,78 @@ dialog::backdrop {
   color: var(--amber);
   border: 1px solid var(--gold);
 }
+.signal-pill.premise-conflict {
+  background: var(--warning);
+  color: var(--amber);
+  border: 1px dashed var(--gold);
+}
+.signal-pill.extrapolated {
+  background: var(--tint);
+  color: var(--blue);
+  border: 1px dashed var(--blue);
+  max-width: 340px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .signal-pill.defeater {
   background: var(--bg);
   color: var(--muted);
   border: 1px solid var(--border);
+}
+.evidence-dir {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.evidence-dir.supports {
+  background: var(--wash);
+  color: var(--accent);
+}
+.evidence-dir.disputes {
+  background: var(--warning);
+  color: var(--amber);
+  border: 1px solid var(--gold);
+}
+.evidence-item.is-disputes {
+  padding-left: 10px;
+  border-left: 3px solid var(--amber);
+}
+.focus-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  border-left: 3px solid var(--accent);
+}
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.pagination-bar button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.mobile-filter-toggle {
+  display: none;
+}
+.filters-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 .signal-pill.conduct {
   background: var(--bg);
@@ -1070,6 +1138,12 @@ dialog::backdrop {
 .defeater-row.open {
   border-left-color: var(--amber);
 }
+.defeater-row.residual {
+  border-left-color: var(--blue);
+}
+.defeater-row.resolved {
+  border-left-color: var(--accent);
+}
 .defeater-status {
   font-size: 11px;
   font-weight: 650;
@@ -1079,6 +1153,12 @@ dialog::backdrop {
 }
 .defeater-row.open .defeater-status {
   color: var(--amber);
+}
+.defeater-row.residual .defeater-status {
+  color: var(--blue);
+}
+.defeater-row.resolved .defeater-status {
+  color: var(--accent);
 }
 .claim-quote {
   margin-top: 10px;
@@ -1199,6 +1279,21 @@ dialog::backdrop {
   }
   .inspector h2 {
     width: 100%;
+  }
+}
+@media (max-width: 720px) {
+  .mobile-filter-toggle {
+    display: inline-flex;
+  }
+  .filters-body {
+    display: none;
+  }
+  .filters-body.is-open {
+    display: flex;
+  }
+  .pagination-bar {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }
 @media (max-width: 580px) {

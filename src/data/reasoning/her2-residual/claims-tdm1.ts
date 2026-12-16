@@ -31,7 +31,7 @@ export const tdm1Claims: ClaimInput[] = [
   },
   {
     id: "her2-tdm1-os-residual",
-    statement: "T-DM1 also lowered the hazard of death against trastuzumab (KATHERINE hazard ratio 0.66, 95% CI 0.51 to 0.87; 7-year overall survival 89.1% against 84.4%) at the second interim analysis of overall survival, after a median follow-up of 8.4 years.",
+    statement: "In KATHERINE (residual HER2-positive early breast cancer), adjuvant T-DM1 lowered the hazard of death versus trastuzumab (hazard ratio 0.66, 95% CI 0.51 to 0.87; 7-year overall survival 89.1% versus 84.4%) at the second interim analysis of overall survival, after a median follow-up of 8.4 years.",
     kind: "effect",
     situation: RESIDUAL_HER2,
     outcome: { endpoint: "overall-survival" },

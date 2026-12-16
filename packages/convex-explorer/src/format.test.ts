@@ -115,6 +115,22 @@ describe("paper result estimates", () => {
       "A 2 per 100 person-years",
     );
   });
+  it("renders mean-difference point estimates with instrument and confidence interval", () => {
+    expect(
+      format({
+        kind: "mean-difference",
+        group: "Pembrolizumab plus chemotherapy",
+        referenceGroup: "Placebo plus chemotherapy",
+        instrument: "EORTC QLQ-C30",
+        scale: "GHS/QoL",
+        difference: -1.04,
+        unit: "points",
+        confidenceInterval: { levelPercent: 95, lower: -3.46, upper: 1.38 },
+      }),
+    ).toBe(
+      "Pembrolizumab plus chemotherapy vs Placebo plus chemotherapy · EORTC QLQ-C30 · GHS/QoL · mean difference -1.04 points · 95% CI -3.46–1.38",
+    );
+  });
   it("retains one-sided bounds and inclusive tests", () => {
     expect(
       format({

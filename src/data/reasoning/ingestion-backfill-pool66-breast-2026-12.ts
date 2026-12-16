@@ -157,7 +157,7 @@ const rows: [string, Endpoint, keyof typeof treatment, keyof typeof limits, stri
   ["p66-rt-regional-lr", "locoregional-recurrence", "regional", "regional", "In node-positive disease, locoregional recurrence before distant recurrence occurred in 6.8% with nodal irradiation alone and 20.9% without radiotherapy."],
   ["p66-rt-regional-rr", "time-to-recurrence", "regional", "regional", "For node-positive disease, the rate ratio for any breast cancer recurrence was 0.88 (95% CI 0.73 to 1.06) with regional nodal irradiation alone versus no radiotherapy."],
   ["p66-rt-regional-bc", "breast-cancer-mortality", "regional", "regional", "For node-positive disease, the rate ratio for breast cancer mortality was 1.00 (95% CI 0.82 to 1.20) with regional nodal irradiation alone versus no radiotherapy."],
-  ["p66-cbc-withdrawal", "treatment-received", "trial", "cbcStart", "In CBCSG010 (early triple-negative breast cancer after primary surgery, adjuvant chemotherapy with or without capecitabine), 25 of 610 randomly assigned women withdrew consent before starting treatment, leaving 585 in the modified intention-to-treat population (control 288, capecitabine 297)."],
+  ["p66-cbc-withdrawal", "treatment-received", "trial", "cbcStart", "In CBCSG010 (early triple-negative breast cancer after primary surgery, adjuvant chemotherapy with or without capecitabine), the full text reports 25 of 610 randomly assigned women withdrew consent before starting treatment, leaving 585 in the modified intention-to-treat population (control 288, capecitabine 297), whereas the abstract describes 585 as randomly assigned."],
   ["p66-cbc-violations", "treatment-received", "trial", "protocol", "In CBCSG010 (early triple-negative breast cancer after primary surgery), major protocol violations occurred in 21 of the 585 women who started adjuvant chemotherapy (12 in the control group and 9 in the capecitabine group)."],
   ["p66-cbc-dfs-events", "disease-free-survival", "cbc", "cbcFollow", "Disease-free survival events were recorded in 13.8% with capecitabine and 19.8% with control treatment."],
   ["p66-cbc-rfs", "recurrence-free-survival", "cbc", "cbc", "After primary surgery, the hazard ratio for recurrence-free survival was 0.59 (95% CI 0.38 to 0.93) with the capecitabine regimen versus the control regimen."],
@@ -174,12 +174,12 @@ const rows: [string, Endpoint, keyof typeof treatment, keyof typeof limits, stri
   ["p66-cbc-later", "treatment-discontinuation", "cbc", "cbcTox", "During the epirubicin and cyclophosphamide phase, 14.5% in the capecitabine group and 12.5% in the control group did not complete treatment."],
   ["p66-cbc-hfs", "adverse-event", "cape", "cbcTox", "Hand-foot syndrome of any grade was reported in 52.5% of patients receiving capecitabine."],
   ["p66-cbc-reduced", "treatment-received", "cape", "cbcDose", "The authors reported capecitabine dose reductions in 113 patients (39.1%). The percentage does not reconcile with the full arm size."],
-  ["p66-cbc-cycle-1", "treatment-received", "cape", "cbcDose", "In cycle 1, the reported capecitabine dose reduction rate was 22.5%."],
-  ["p66-cbc-cycle-2", "treatment-received", "cape", "cbcDose", "In cycle 2, the reported capecitabine dose reduction rate was 24.7%."],
-  ["p66-cbc-cycle-3", "treatment-received", "cape", "cbcDose", "In cycle 3, the reported capecitabine dose reduction rate was 27.3%."],
-  ["p66-cbc-cycle-4", "treatment-received", "cape", "cbcDose", "In cycle 4, the reported capecitabine dose reduction rate was 28.8%."],
-  ["p66-cbc-cycle-5", "treatment-received", "cape", "cbcDose", "In cycle 5, the reported capecitabine dose reduction rate was 31.5%."],
-  ["p66-cbc-cycle-6", "treatment-received", "cape", "cbcDose", "In cycle 6, the reported capecitabine dose reduction rate was 33.3%."],
+  ["p66-cbc-cycle-1", "treatment-received", "cape", "cbcDose", "In CBCSG010 (early triple-negative breast cancer treated with adjuvant capecitabine), the reported capecitabine dose reduction rate in cycle 1 was 22.5%."],
+  ["p66-cbc-cycle-2", "treatment-received", "cape", "cbcDose", "In CBCSG010 (early triple-negative breast cancer treated with adjuvant capecitabine), the reported capecitabine dose reduction rate in cycle 2 was 24.7%."],
+  ["p66-cbc-cycle-3", "treatment-received", "cape", "cbcDose", "In CBCSG010 (early triple-negative breast cancer treated with adjuvant capecitabine), the reported capecitabine dose reduction rate in cycle 3 was 27.3%."],
+  ["p66-cbc-cycle-4", "treatment-received", "cape", "cbcDose", "In CBCSG010 (early triple-negative breast cancer treated with adjuvant capecitabine), the reported capecitabine dose reduction rate in cycle 4 was 28.8%."],
+  ["p66-cbc-cycle-5", "treatment-received", "cape", "cbcDose", "In CBCSG010 (early triple-negative breast cancer treated with adjuvant capecitabine), the reported capecitabine dose reduction rate in cycle 5 was 31.5%."],
+  ["p66-cbc-cycle-6", "treatment-received", "cape", "cbcDose", "In CBCSG010 (early triple-negative breast cancer treated with adjuvant capecitabine), the reported capecitabine dose reduction rate in cycle 6 was 33.3%."],
 ];
 
 const results = new Map(["24656685", "32275467"]
@@ -217,10 +217,11 @@ export function appendPool66(name: string, slice: SliceAddition) {
         inference: single ? "single-arm" : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
       }],
     });
+    const isDisposition = result === "p66-cbc-withdrawal" || result === "p66-cbc-violations";
     slice.defeaters.push({
       id: result + (single ? "-no-control" : "-limit"), target: { claim: result }, basis: { result },
-      kind: "undercutting", status: single ? "open" : "residual",
-      statement: single ? "This estimate has no control group. " + limit : limit,
+      kind: "undercutting", status: single && !isDisposition ? "open" : "residual",
+      statement: single && !isDisposition ? "This estimate has no control group. " + limit : limit,
     });
   }
 }

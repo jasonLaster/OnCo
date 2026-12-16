@@ -42,6 +42,7 @@ export type ClaimPremise = {
   evidenceCount: number;
   searchesCount: number;
   openDefeatersCount: number;
+  hasConflict?: boolean;
   applicabilityNotes: string[];
 };
 export type ClaimDecision = {
@@ -62,6 +63,10 @@ export type ClaimEvidenceItem = {
   inference?: string;
   applicability?: Record<string, string>;
   overlapNote?: string;
+  quoteLabel?: string;
+  quoteUrl?: string;
+  quoteCheckedOn?: string;
+  quoteText?: string;
   body: Fields | null;
 };
 export type ClaimRow = Row & {
@@ -82,6 +87,10 @@ export type ClaimRow = Row & {
   signal: string;
   isZeroCount: boolean;
   hasConflict: boolean;
+  premiseHasConflict?: boolean;
+  isExtrapolated?: boolean;
+  extrapolatedFrom?: string | null;
+  rcbDirect?: boolean;
   inDecision: boolean;
   decisions: ClaimDecision[];
   premises: ClaimPremise[];
@@ -93,11 +102,13 @@ export type ClaimRow = Row & {
   openDefeatersCount: number;
   defeaters: ClaimDefeater[];
   evidenceItems: ClaimEvidenceItem[];
-  evidenceBody: Fields | null;
+  evidenceBody?: Fields | null;
 };
 export type ClaimSort = "priority" | "relevance" | "newest";
 export type ClaimSearchArgs = {
   q?: string;
+  claimId?: string;
+  claimKey?: string;
   cancer?: string;
   subtype?: string;
   setting?: string;
@@ -114,6 +125,7 @@ export type ClaimSearchArgs = {
   hideZero?: boolean;
   inDecision?: boolean;
   sort?: ClaimSort;
+  offset?: number;
   limit?: number;
 };
 export type Stats = {
@@ -244,7 +256,7 @@ export const api = {
   searchClaims: makeFunctionReference<
     "query",
     ClaimSearchArgs,
-    { items: ClaimRow[]; hasMore: boolean }
+    { items: ClaimRow[]; totalMatched: number; offset: number; hasMore: boolean; truncated: boolean }
   >("explorer:searchClaims"),
   getSlice: makeFunctionReference<
     "query",

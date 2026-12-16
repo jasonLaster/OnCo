@@ -96,6 +96,20 @@ export function formatPaperResultEstimate(r: Fields): string {
   const measure = text(r.measure);
   const effect =
     r.estimate != null ? join([text(r.adjustment), ratios[measure] ?? measure, text(r.estimate)]) : "";
+  const diff =
+    r.difference != null
+      ? join([
+          text(r.adjustment),
+          r.kind === "mean-difference"
+            ? "mean difference"
+            : r.kind === "percentage-point-difference"
+              ? "difference"
+              : label(text(r.kind) || "difference"),
+          text(r.difference),
+          text(r.unit),
+        ])
+      : "";
+  const instrument = join([text(r.instrument), text(r.scale)], " · ");
   const test = object(r.hypothesisTest);
   const landmark = object(r.landmark);
   const time = object(r.effectTime);
@@ -117,11 +131,12 @@ export function formatPaperResultEstimate(r: Fields): string {
       r.group && r.referenceGroup
         ? text(r.group) + " vs " + text(r.referenceGroup)
         : text(r.group) || text(r.perUnit),
+      instrument,
       landmark.value != null
         ? join([r.timeScale === "attained-age" ? "Age" : "At", text(landmark.value), text(landmark.unit)])
         : "",
       text(r.estimand),
-      join([effect, window]),
+      join([effect, diff, window]),
       interval(r),
       groups,
       test.pValue != null ? join(["p", operators[text(test.relation)] ?? "=", text(test.pValue)]) : "",

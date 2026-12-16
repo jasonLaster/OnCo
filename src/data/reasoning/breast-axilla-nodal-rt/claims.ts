@@ -70,7 +70,7 @@ export const claims: ClaimInput[] = [
     assumption: "Applying the average effect to a person assumes that the operation, subtype and residual isolated tumour cells do not materially change that effect.",
   },
   finding("tnbc", "effect", "randomized-subgroup",
-    "The exploratory triple-negative subgroup estimate was imprecise (HR 2.30, 95% CI 1.00 to 5.25) and cannot establish harm from irradiation.",
+    "In the exploratory triple-negative subgroup of B-51 (invasive breast cancer recurrence-free interval with versus without regional nodal irradiation after nodal response), the estimate was imprecise (hazard ratio 2.30, 95% CI 1.00 to 5.25) and cannot establish harm from irradiation.",
     { subgroup: "A smaller subtype stratum within the whole trial.", analysis: "Exploratory comparison with wide limits and multiple subgroups." }),
   finding("rapchem", "rate", "single-arm",
     "In RAPCHEM, five-year locoregional recurrence was 2.2% across all risk groups in a prospective registry of risk-adapted radiotherapy."),

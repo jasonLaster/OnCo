@@ -211,4 +211,91 @@ describe("explorer catalog builders", () => {
     expect(doc.searchText).toContain(facetToken("payload", "dxd"));
     expect(doc.searchText).toContain(facetToken("target", "trop2"));
   });
+
+  test("terminates facet tokens so II/III and rcb-ii/rcb-iii never prefix-collide", () => {
+    const s2 = facetToken("stage", "II");
+    const s3 = facetToken("stage", "III");
+    expect(s2).toBe("fxstageiix");
+    expect(s3).toBe("fxstageiiix");
+    expect(s3.startsWith(s2)).toBe(false);
+
+    const r2 = facetToken("rcb", "rcb-ii");
+    const r3 = facetToken("rcb", "rcb-iii");
+    expect(r2).toBe("fxrcbrcbiix");
+    expect(r3).toBe("fxrcbrcbiiix");
+    expect(r3.startsWith(r2)).toBe(false);
+  });
+
+  test("preserves >6 evidence entries, quote-only evidence, premise conflicts, extrapolation, and safety signal", () => {
+    const evidence = [
+      ...Array.from({ length: 7 }, (_, i) => ({
+        result: `res-${i}`,
+        direction: i === 6 ? "disputes" : "supports",
+        inference: "observational",
+        applicability: i === 0 ? { cancer: "Melanoma, not breast cancer." } : undefined,
+      })),
+      {
+        quote: {
+          label: "KEYNOTE-522 abstract",
+          url: "https://pubmed.ncbi.nlm.nih.gov/32101663/",
+          checkedOn: "2026-12-12",
+          text: "Pathological complete response was assessed at surgery.",
+        },
+        direction: "supports",
+        inference: "randomized-comparison",
+      },
+    ];
+    const doc = buildClaimFacetDoc(
+      "tnbc-residual",
+      "multi-ev-claim",
+      "rev-multi",
+      {
+        id: "multi-ev-claim",
+        statement: "Real-world immune toxicity across 7 results plus 1 verbatim abstract quote.",
+        kind: "translation",
+        situation: { cancer: "breast-cancer", pathologicResponse: ["rcb-ii"] },
+        evidence,
+        premises: ["olaparib-with-radiotherapy-skin"],
+      },
+      {
+        drugInfo: () => undefined,
+        entityName: () => "Breast cancer",
+        evidenceMeta: rid => ({
+          key: `999/${rid}`,
+          rev: `r-${rid}`,
+          pmid: "999",
+          paperYear: 2025,
+          hasConflict: false,
+          isZeroCount: rid === "res-0",
+          isSafetyResult: true,
+        }),
+        premiseSummary: () => ({
+          id: "olaparib-with-radiotherapy-skin",
+          sliceId: "tnbc-residual",
+          kind: "safety",
+          statement: "RadioPARP acute dermatitis.",
+          evidenceCount: 2,
+          searchesCount: 0,
+          openDefeatersCount: 0,
+          hasConflict: true,
+          applicabilityNotes: ["Clinical stage: Not restricted."],
+        }),
+        decisionsForClaim: () => [{ sliceId: "tnbc-residual", id: "dec-1", title: "TNBC decision" }],
+      },
+    );
+
+    const refs = JSON.parse(doc.evidenceRefsJson ?? "[]");
+    expect(refs).toHaveLength(8);
+    expect(refs[6].direction).toBe("disputes");
+    expect(refs[7].quoteLabel).toBe("KEYNOTE-522 abstract");
+    expect(refs[7].quoteText).toContain("Pathological complete response");
+    expect(doc.isZeroCount).toBe(false);
+    expect(doc.signal).toBe("safety");
+    expect(doc.premiseHasConflict).toBe(true);
+    expect(doc.isExtrapolated).toBe(true);
+    expect(doc.extrapolatedFrom).toBe("Melanoma, not breast cancer.");
+    expect(doc.rcbDirect).toBe(true);
+    expect(doc.inDecision).toBe(true);
+    expect(doc.priorityScore).toBeGreaterThan(10000);
+  });
 });

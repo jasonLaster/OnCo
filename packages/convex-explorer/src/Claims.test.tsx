@@ -179,15 +179,59 @@ describe("claim card rendering", () => {
     expect(html).toContain("Trial conduct");
   });
 
-  it("renders decision-model link, cross-slice premises, assumption, and verified registry searches", () => {
-    const html = renderToStaticMarkup(<ClaimCard row={synthesisRow} facets={facets} onFilter={() => {}} />);
-    expect(html).toContain("Decision model: Radiotherapy after breast surgery");
+  it("renders decision-model links, exact claimId premises, premise conflict, extrapolation, assumption, and verified registry searches", () => {
+    const richSynthesis: ClaimRow = {
+      ...synthesisRow,
+      premiseHasConflict: true,
+      isExtrapolated: true,
+      extrapolatedFrom: "Cross-trial extrapolation",
+      decisions: [
+        { sliceId: "breast-radiotherapy", id: "breast-radiotherapy-decision", title: "Radiotherapy after breast surgery" },
+        { sliceId: "tnbc-residual", id: "tnbc-residual-decision", title: "Residual TNBC after surgery" },
+      ],
+      evidenceItems: [
+        {
+          resultId: "r-dispute",
+          key: "123/r-dispute",
+          rev: "ev-d",
+          pmid: "123",
+          paperTitle: "Lee et al. Cohort",
+          paperYear: 2025,
+          hasConflict: false,
+          direction: "disputes",
+          inference: "observational",
+          body: { kind: "relative-effect", measure: "hazard-ratio", estimate: 0.91 },
+        },
+        {
+          resultId: "",
+          key: "",
+          rev: "",
+          hasConflict: false,
+          direction: "supports",
+          inference: "randomized-comparison",
+          quoteLabel: "KEYNOTE-522 abstract",
+          quoteUrl: "https://pubmed.ncbi.nlm.nih.gov/32101663/",
+          quoteCheckedOn: "2026-12-12",
+          quoteText: "Pathological complete response was assessed at surgery.",
+          body: null,
+        },
+      ],
+    };
+    const html = renderToStaticMarkup(<ClaimCard row={richSynthesis} facets={facets} onFilter={() => {}} />);
+    expect(html).toContain("Decision: Radiotherapy after breast surgery");
+    expect(html).toContain("Decision: Residual TNBC after surgery");
+    expect(html).toContain("Premise source conflict");
+    expect(html).toContain("Extrapolated · Cross-trial extrapolation");
     expect(html).toContain("Built from 2 premises");
+    expect(html).toContain("claimId=brt-no-randomized-timing-capecitabine");
     expect(html).toContain("cross-slice · tnbc-residual");
     expect(html).toContain("Cohort excluded concurrent pembrolizumab.");
     expect(html).toContain("Key assumption:");
     expect(html).toContain("Verified registry search (1)");
     expect(html).toContain("78 hits");
     expect(html).toContain("Open query ↗");
+    expect(html).toContain("Disputes");
+    expect(html).toContain("KEYNOTE-522 abstract");
+    expect(html).toContain("Pathological complete response was assessed at surgery.");
   });
 });

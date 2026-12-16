@@ -85,11 +85,39 @@ const claimFields = {
   premisesJson: v.optional(v.string()),
   decisionsJson: v.optional(v.string()),
   inDecision: v.optional(v.boolean()),
+  premiseHasConflict: v.optional(v.boolean()),
+  isExtrapolated: v.optional(v.boolean()),
+  extrapolatedFrom: v.optional(v.string()),
+  rcbDirect: v.optional(v.boolean()),
+  priorityScore: v.optional(v.number()),
   searchText: v.string(),
 };
 
 function facetToken(dim, value) {
-  return "fx" + dim + String(value).toLowerCase().replace(/[^a-z0-9]+/g, "");
+  return "fx" + dim + String(value).toLowerCase().replace(/[^a-z0-9]+/g, "") + "x";
+}
+
+function computeFallbackPriority(d) {
+  const yearBonus = d.paperYear ? Math.min(Math.max(d.paperYear - 1990, 0), 50) : 0;
+  return (
+    (d.inDecision ? 10000 : 0) +
+    (d.claimKind === "effect" || d.claimKind === "translation" || d.claimKind === "absence" ? 2000 : 0) +
+    (d.hasConflict ? 1000 : d.premiseHasConflict ? 500 : 0) +
+    (d.signal === "efficacy" ? 500 : d.signal === "safety" ? 300 : 0) -
+    (d.signal === "conduct" ? 1000 : 0) -
+    (d.isZeroCount ? 1500 : 0) +
+    yearBonus
+  );
+}
+
+function matchesFreeText(doc, queryText) {
+  const words = queryText
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+  if (words.length === 0) return true;
+  const plain = doc.searchText.replace(/\bfx[a-z0-9]+x\b/g, " ").toLowerCase();
+  return words.every(w => plain.includes(w));
 }
 
 function summaryOf(doc) {
@@ -430,6 +458,8 @@ export const searchEvidence = query({
 export const searchClaims = query({
   args: {
     q: v.optional(v.string()),
+    claimId: v.optional(v.string()),
+    claimKey: v.optional(v.string()),
     cancer: v.optional(v.string()),
     subtype: v.optional(v.string()),
     setting: v.optional(v.string()),
@@ -446,12 +476,15 @@ export const searchClaims = query({
     hideZero: v.optional(v.boolean()),
     inDecision: v.optional(v.boolean()),
     sort: v.optional(v.union(v.literal("priority"), v.literal("relevance"), v.literal("newest"))),
+    offset: v.optional(v.number()),
     limit: v.optional(v.number()),
   },
   handler: async (
     ctx,
     {
       q,
+      claimId,
+      claimKey,
       cancer,
       subtype,
       setting,
@@ -468,69 +501,141 @@ export const searchClaims = query({
       hideZero,
       inDecision,
       sort,
+      offset,
       limit,
     },
   ) => {
-    const take = Math.min(Math.max(limit ?? 50, 1), 80);
+    const take = Math.min(Math.max(Math.floor(limit ?? 50), 1), 80);
+    const start = Math.max(0, Math.floor(offset ?? 0));
     const text = (q ?? "").trim();
-    const tokens = [];
-    if (subtype) tokens.push(facetToken("subtype", subtype));
-    if (setting) tokens.push(facetToken("setting", setting));
-    if (stage) tokens.push(facetToken("stage", stage));
-    if (rcb) tokens.push(facetToken("rcb", rcb));
-    if (drug) tokens.push(facetToken("drug", drug));
-    if (target) tokens.push(facetToken("target", target));
-    if (payload) tokens.push(facetToken("payload", payload));
-    if (signal === "clinical") tokens.push(facetToken("sig", "clinical"));
-    if (hideZero) tokens.push(facetToken("nz", "1"));
-    if (inDecision) tokens.push(facetToken("dec", "1"));
+    const exactKey = (claimKey ?? "").trim();
+    const exactId = (claimId ?? "").trim();
     const exactSignal = signal && signal !== "clinical" ? signal : undefined;
     const activeSort = sort ?? (text ? "relevance" : "priority");
 
-    const searchQuery = [text, ...tokens].filter(Boolean).join(" ");
-    const candidateLimit = activeSort === "relevance" ? Math.min(take * 4, 300) : 450;
-    let docs;
-    if (searchQuery) {
+    let docs = [];
+    let truncated = false;
+    let usedSearchIndex = false;
+    let totalExactOverride = null;
+
+    if (exactKey) {
+      const one = await ctx.db
+        .query("explorerClaims")
+        .withIndex("by_claim_key", idx => idx.eq("claimKey", exactKey))
+        .unique();
+      docs = one ? [one] : [];
+    } else if (exactId) {
       docs = await ctx.db
         .query("explorerClaims")
-        .withSearchIndex("search_claims", sq => {
-          let builder = sq.search("searchText", searchQuery);
-          if (cancer) builder = builder.eq("cancer", cancer);
-          if (claimKind) builder = builder.eq("claimKind", claimKind);
-          if (endpoint) builder = builder.eq("endpoint", endpoint);
-          if (sliceId) builder = builder.eq("sliceId", sliceId);
-          if (exactSignal) builder = builder.eq("signal", exactSignal);
-          if (hasConflict !== undefined) builder = builder.eq("hasConflict", hasConflict);
-          if (inDecision !== undefined) builder = builder.eq("inDecision", inDecision);
-          return builder;
-        })
-        .take(candidateLimit);
+        .withIndex("by_claim_id", idx => idx.eq("claimId", exactId))
+        .collect();
     } else if (sliceId) {
+      // Every slice has <= 1,800 claims: full B-tree collect guarantees 100% completeness.
       docs = await ctx.db
         .query("explorerClaims")
-        .withIndex("by_slice_kind", idx =>
-          claimKind ? idx.eq("sliceId", sliceId).eq("claimKind", claimKind) : idx.eq("sliceId", sliceId),
-        )
-        .take(candidateLimit);
+        .withIndex("by_slice_priority", idx => idx.eq("sliceId", sliceId))
+        .order("desc")
+        .collect();
+    } else if (cancer && inDecision === true) {
+      docs = await ctx.db
+        .query("explorerClaims")
+        .withIndex("by_cancer_decision_priority", idx => idx.eq("cancer", cancer).eq("inDecision", true))
+        .order("desc")
+        .collect();
+    } else if (cancer && hasConflict === true) {
+      docs = await ctx.db
+        .query("explorerClaims")
+        .withIndex("by_cancer_conflict_priority", idx => idx.eq("cancer", cancer).eq("hasConflict", true))
+        .order("desc")
+        .collect();
+    } else if (cancer && exactSignal) {
+      docs = await ctx.db
+        .query("explorerClaims")
+        .withIndex("by_cancer_signal_priority", idx => idx.eq("cancer", cancer).eq("signal", exactSignal))
+        .order("desc")
+        .collect();
+    } else if (cancer && claimKind) {
+      docs = await ctx.db
+        .query("explorerClaims")
+        .withIndex("by_cancer_kind_priority", idx => idx.eq("cancer", cancer).eq("claimKind", claimKind))
+        .order("desc")
+        .collect();
     } else if (cancer) {
+      // Largest cancer is breast-cancer (~4,300 rows): full B-tree collect guarantees 100% completeness.
       docs = await ctx.db
         .query("explorerClaims")
-        .withIndex("by_cancer_kind", idx =>
-          claimKind ? idx.eq("cancer", cancer).eq("claimKind", claimKind) : idx.eq("cancer", cancer),
-        )
-        .take(candidateLimit);
-    } else if (endpoint) {
+        .withIndex("by_cancer_priority", idx => idx.eq("cancer", cancer))
+        .order("desc")
+        .collect();
+    } else if (inDecision === true) {
       docs = await ctx.db
         .query("explorerClaims")
-        .withIndex("by_endpoint", idx => idx.eq("endpoint", endpoint))
-        .take(candidateLimit);
-    } else if (claimKind) {
+        .withIndex("by_decision_priority", idx => idx.eq("inDecision", true))
+        .order("desc")
+        .collect();
+    } else if (hasConflict === true) {
       docs = await ctx.db
         .query("explorerClaims")
-        .withIndex("by_kind", idx => idx.eq("claimKind", claimKind))
-        .take(candidateLimit);
+        .withIndex("by_conflict_priority", idx => idx.eq("hasConflict", true))
+        .order("desc")
+        .collect();
     } else {
-      docs = await ctx.db.query("explorerClaims").withIndex("by_cancer_kind").take(candidateLimit);
+      const tokens = [];
+      if (subtype) tokens.push(facetToken("subtype", subtype));
+      if (setting) tokens.push(facetToken("setting", setting));
+      if (stage) tokens.push(facetToken("stage", stage));
+      if (rcb) tokens.push(facetToken("rcb", rcb));
+      if (drug) tokens.push(facetToken("drug", drug));
+      if (target) tokens.push(facetToken("target", target));
+      if (payload) tokens.push(facetToken("payload", payload));
+      if (signal === "clinical") tokens.push(facetToken("sig", "clinical"));
+      if (hideZero) tokens.push(facetToken("nz", "1"));
+      const searchQuery = [text, ...tokens].filter(Boolean).join(" ");
+
+      if (searchQuery) {
+        usedSearchIndex = true;
+        docs = await ctx.db
+          .query("explorerClaims")
+          .withSearchIndex("search_claims", sq => {
+            let builder = sq.search("searchText", searchQuery);
+            if (claimKind) builder = builder.eq("claimKind", claimKind);
+            if (endpoint) builder = builder.eq("endpoint", endpoint);
+            if (exactSignal) builder = builder.eq("signal", exactSignal);
+            return builder;
+          })
+          .take(1024);
+        if (docs.length >= 1024) truncated = true;
+      } else {
+        const hasExtraPostFilter =
+          Boolean(exactSignal) ||
+          signal === "clinical" ||
+          hasConflict === false ||
+          inDecision === false ||
+          Boolean(hideZero);
+        const cap = hasExtraPostFilter || activeSort === "newest" ? 4096 : start + take + 1;
+        if (endpoint) {
+          docs = await ctx.db
+            .query("explorerClaims")
+            .withIndex("by_endpoint_priority", idx => idx.eq("endpoint", endpoint))
+            .order("desc")
+            .take(cap);
+        } else if (claimKind) {
+          docs = await ctx.db
+            .query("explorerClaims")
+            .withIndex("by_kind_priority", idx => idx.eq("claimKind", claimKind))
+            .order("desc")
+            .take(cap);
+        } else {
+          docs = await ctx.db.query("explorerClaims").withIndex("by_priority").order("desc").take(cap);
+        }
+        if (docs.length >= cap) {
+          truncated = true;
+          if (!hasExtraPostFilter && !endpoint && !claimKind) {
+            const stats = await ctx.db.query("explorerStats").withIndex("by_key", sq => sq.eq("key", "latest")).unique();
+            if (stats?.totalClaims) totalExactOverride = stats.totalClaims;
+          }
+        }
+      }
     }
 
     const filtered = docs.filter(d => {
@@ -540,9 +645,9 @@ export const searchClaims = query({
       if (sliceId && d.sliceId !== sliceId) return false;
       if (exactSignal && d.signal !== exactSignal) return false;
       if (signal === "clinical" && d.signal === "conduct") return false;
-      if (hasConflict === true && !d.hasConflict) return false;
+      if (hasConflict !== undefined && Boolean(d.hasConflict) !== hasConflict) return false;
       if (hideZero && d.isZeroCount) return false;
-      if (inDecision === true && !d.inDecision) return false;
+      if (inDecision !== undefined && Boolean(d.inDecision) !== inDecision) return false;
       if (subtype && !d.subtypes.includes(subtype)) return false;
       if (setting && !d.settings.includes(setting)) return false;
       if (stage && !d.stages.includes(stage)) return false;
@@ -550,24 +655,24 @@ export const searchClaims = query({
       if (drug && !d.drugs.includes(drug)) return false;
       if (target && !d.targets.includes(target)) return false;
       if (payload && !d.payloads.includes(payload)) return false;
+      if (text && !matchesFreeText(d, text)) return false;
       return true;
     });
 
-    if (activeSort === "priority") {
-      const score = d =>
-        (d.inDecision ? 1000 : 0) +
-        (d.claimKind === "effect" || d.claimKind === "translation" || d.claimKind === "absence" ? 200 : 0) +
-        (d.hasConflict ? 100 : 0) +
-        (d.signal === "efficacy" ? 50 : 0) -
-        (d.signal === "conduct" ? 100 : 0) -
-        (d.isZeroCount ? 150 : 0);
-      filtered.sort((a, b) => score(b) - score(a) || (b.paperYear ?? 0) - (a.paperYear ?? 0));
+    const rankOf = d =>
+      (rcb && d.rcbDirect ? 250 : 0) + (typeof d.priorityScore === "number" ? d.priorityScore : computeFallbackPriority(d));
+
+    if (activeSort === "priority" || (activeSort === "relevance" && !usedSearchIndex)) {
+      filtered.sort((a, b) => rankOf(b) - rankOf(a) || a.claimKey.localeCompare(b.claimKey));
     } else if (activeSort === "newest") {
-      filtered.sort((a, b) => (b.paperYear ?? 0) - (a.paperYear ?? 0) || (b.inDecision ? 1 : 0) - (a.inDecision ? 1 : 0));
+      filtered.sort(
+        (a, b) => (b.paperYear ?? 0) - (a.paperYear ?? 0) || rankOf(b) - rankOf(a) || a.claimKey.localeCompare(b.claimKey),
+      );
     }
 
-    const hasMore = filtered.length > take;
-    const page = filtered.slice(0, take);
+    const totalMatched = totalExactOverride ?? filtered.length;
+    const page = filtered.slice(start, start + take);
+    const hasMore = start + take < filtered.length || (truncated && page.length === take);
 
     const hydrated = await Promise.all(
       page.map(async d => {
@@ -623,6 +728,10 @@ export const searchClaims = query({
           signal: d.signal ?? "efficacy",
           isZeroCount: Boolean(d.isZeroCount),
           hasConflict: Boolean(d.hasConflict),
+          premiseHasConflict: Boolean(d.premiseHasConflict),
+          isExtrapolated: Boolean(d.isExtrapolated),
+          extrapolatedFrom: d.extrapolatedFrom ?? null,
+          rcbDirect: Boolean(d.rcbDirect),
           inDecision: Boolean(d.inDecision),
           decisions: d.decisionsJson ? JSON.parse(d.decisionsJson) : [],
           premises: d.premisesJson ? JSON.parse(d.premisesJson) : [],
@@ -634,13 +743,12 @@ export const searchClaims = query({
           openDefeatersCount: d.openDefeatersCount ?? 0,
           defeaters: d.defeatersJson ? JSON.parse(d.defeatersJson) : [],
           evidenceItems,
-          evidenceBody: evidenceItems[0]?.body ?? null,
           body: body ? JSON.parse(body.json) : null,
         };
       }),
     );
 
-    return { items: hydrated, hasMore };
+    return { items: hydrated, totalMatched, offset: start, hasMore, truncated };
   },
 });
 

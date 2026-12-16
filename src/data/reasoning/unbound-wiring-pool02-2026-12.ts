@@ -1506,7 +1506,7 @@ breastReport("symmans-rfs-hr-per-rcb-unit-tnbc-full-model", "association",
   "A higher residual cancer burden index was associated with shorter recurrence-free survival in the multivariable triple-negative analysis.",
   marker);
 breastReport("ma-henan-dfs-hr-capecitabine-adjusted", "observed",
-  "In the Henan cohort, capecitabine use was associated with longer disease-free survival after adjustment.",
+  "In the Ma et al. Henan observational cohort of residual triple-negative breast cancer, adjuvant capecitabine was associated with longer disease-free survival after multivariable adjustment (adjusted hazard ratio 0.60, 95% CI 0.37 to 0.97; P = 0.036).",
   confounding, { confounded: confounding });
 breastReport("create-x-dfs-hr-itt", "comparison",
   "In CREATE-X, disease-free survival was longer with capecitabine in the full population with residual invasive disease.",
@@ -1524,7 +1524,7 @@ breastReport("create-x-os-rate-tnbc", "description",
   "The reported proportion alive was higher with capecitabine in the triple-negative subgroup of CREATE-X.",
   subset, subgroup);
 breastReport("a-brave-dfs-hr-itt", "comparison",
-  "A-BRAVE did not establish that avelumab improved disease-free survival over observation in the full trial population.",
+  "In A-BRAVE (high-risk early triple-negative breast cancer), adjuvant avelumab did not significantly improve disease-free survival over observation in the intention-to-treat population (hazard ratio 0.81, 95% CI 0.61 to 1.09; P = 0.172; 3-year disease-free survival 68.3%).",
   uncertain, imprecise);
 breastReport("a-brave-dfs-3y-itt", "description",
   "In A-BRAVE the disease-free proportion at the landmark was numerically higher with avelumab than with observation.",

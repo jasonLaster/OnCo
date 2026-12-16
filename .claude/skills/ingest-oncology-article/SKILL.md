@@ -34,7 +34,7 @@ and both gate sets. Coordinators use its parallel ingestion and improvement sect
 
 - Check **every** `source.text` before writing. Script-check abstracts against the fetched abstract. For full text
   run digest `--check "<span>"` (add `--supplement` for appendices). It has no table location, so the final
-  batch check takes precedence. Compare the abstract with Results and counts. Preserve conflicting versions
+  batch check takes precedence. Compare `--abstract` with Results and counts. Preserve conflicting versions
   with `sourceConflict` on the later one. Flag contradictions and withhold unsupported directions.
 - Prefer compact `--grid --table "Table 1"`. Use `--grid --json` only to machine-parse footnote or candidate strings.
   Inspect flags. `?` marks a lead. Use `columns[].contextHeaderRow` to find the arm or unit in `headers`.

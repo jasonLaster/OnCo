@@ -166,6 +166,16 @@ function digest(xml: string, tables: ReturnType<typeof checkedArticle>["article"
   const ids = Object.fromEntries([...(meta?.querySelectorAll(":scope > article-id") ?? [])]
     .map(el => [el.getAttribute("pub-id-type") ?? "?", squash(el.textContent ?? "")]));
 
+  // A teaser or graphical abstract can accompany the main abstract. Keep inline text intact.
+  const abstracts = [...(meta?.querySelectorAll(":scope > abstract") ?? [])];
+  const primary = abstracts.find(a => !a.hasAttribute("abstract-type")) ??
+    abstracts.find(a => !a.matches('[abstract-type="teaser"], [abstract-type="graphical"]'));
+  for (const block of primary?.querySelectorAll("title, p, list-item, break") ?? []) {
+    block.before("\n");
+    block.after("\n");
+  }
+  const abstract = primary?.textContent?.split("\n").map(line => line.trim()).filter(Boolean).join("\n");
+
   const figures = [...article.querySelectorAll("fig")].map(f =>
     clip(squash(`${f.querySelector("label")?.textContent ?? ""} ${f.querySelector("caption")?.textContent ?? ""}`), 140));
   const supplements = [...article.querySelectorAll("supplementary-material")].map(s =>
@@ -185,7 +195,7 @@ function digest(xml: string, tables: ReturnType<typeof checkedArticle>["article"
   };
   if (body) walk(body, []);
   dom.window.close();
-  return { title, journal, year, ids, figures, supplements, tables, sections };
+  return { title, journal, year, ids, abstract, figures, supplements, tables, sections };
 }
 
 // Workbook sheets can contain individual records. Expose only structural counts.
@@ -221,12 +231,24 @@ export function workbookInventory(data: Buffer) {
 
 async function supplementMode(pmid: string, pmcid: string | undefined, values: {
   inventory?: boolean; grep?: string; page?: string; check?: string[]; ocr?: string; wide?: boolean; max: number;
+  "force-supplement"?: boolean;
 }) {
   const id = pmcid ?? (await pmcids([pmid])).get(pmid);
   if (!id) throw new Error(`PMID ${pmid} has no PMC copy: no open-access supplement`);
   let supp;
   try {
-    const { article } = await xmlFor(pmid, id, true);
+    const { article, xml } = await xmlFor(pmid, id, true);
+    // The verifier's manifest includes only links. A label-only listing still warrants a lookup.
+    const listed = article.supplements.length ||
+      (xml.includes("<supplementary-material") && digest(xml, article.tables).supplements.length);
+    if (!values["force-supplement"] && !listed) {
+      const message = "no supplements listed in JATS XML";
+      if (values.inventory) {
+        console.error(message);
+        console.log("[]");
+      } else console.log(message);
+      return;
+    }
     supp = await supplementFiles(id, { archive: article.archive, inventory: values.inventory });
   } catch (e) {
     if (e instanceof MissingToolError) throw e;
@@ -350,6 +372,7 @@ const help = `Usage: npx tsx scripts/reasoning/fulltext-digest.ts --pmid ID [--p
   --check-batch FILE    Check final JSON locations against cached XML
 
 With --pmid (default: outline)
+  --abstract                 Print the main JATS abstract, including section headings
   --grep REGEX [--max N]     Search sentences and rows (default limit 40)
   --section REGEX | --table LABEL    Repeat in order. Use "Table 2" for a label or 2 for document order.
   --inventory | --region ID  Source inventory or one region (e.g. t1.r3)
@@ -358,6 +381,7 @@ With --pmid (default: outline)
   --pdf FILE --grep REGEX    Screen a public PDF (leads only)
 
 With --pmid and --supplement (default: list files and pages)
+  --force-supplement         Try the download even if JATS lists no supplements
   --inventory | --grep REGEX [--max N] | --check TEXT
   --page FILE:N [--wide]     Text layer, one-based PDF page index
   --ocr FILE:N[-M]           Image leads only, never verified quotes
@@ -367,12 +391,13 @@ async function main() {
   const { values, tokens } = parseArgs({ tokens: true, options: {
     help: { type: "boolean", short: "h" },
     grid: { type: "boolean" }, json: { type: "boolean" },
-    inventory: { type: "boolean" }, region: { type: "string" },
+    abstract: { type: "boolean" }, inventory: { type: "boolean" }, region: { type: "string" },
     "check-batch": { type: "string" }, sources: { type: "string" }, pdf: { type: "string" },
     pmid: { type: "string" }, pmcid: { type: "string" }, available: { type: "string" },
     grep: { type: "string" }, section: { type: "string", multiple: true }, table: { type: "string", multiple: true },
     check: { type: "string", multiple: true }, max: { type: "string" },
-    supplement: { type: "boolean" }, page: { type: "string" }, ocr: { type: "string" }, wide: { type: "boolean" },
+    supplement: { type: "boolean" }, "force-supplement": { type: "boolean" },
+    page: { type: "string" }, ocr: { type: "string" }, wide: { type: "boolean" },
   } });
   if (values.help) return console.log(help);
   const max = Number(values.max ?? 40);
@@ -398,6 +423,9 @@ async function main() {
     return;
   }
   if (!values.pmid || !/^[1-9]\d*$/.test(values.pmid)) throw new Error("Expected --pmid <id> or --available <ids>");
+  if (values["force-supplement"] && !values.supplement) throw Error("--force-supplement requires --supplement");
+  if (values.abstract && (values.grid || values.inventory || values.region || values.grep || values.check || values.pdf || values.supplement))
+    throw Error("--abstract can be combined with --section and --table only");
   if (values.grid) {
     if (values.section || values.inventory || values.region || values.grep || values.check || values.pdf || values.supplement)
       throw Error("--grid accepts table selections only");
@@ -434,14 +462,17 @@ async function main() {
     }
     return;
   }
-  if (values.table || values.section) {
+  if (values.abstract || values.table || values.section) {
     // The two value arrays lose the order of interleaved selections.
     let first = true;
     for (const token of tokens) {
-      if (token.kind !== "option" || (token.name !== "table" && token.name !== "section")) continue;
+      if (token.kind !== "option" || (token.name !== "abstract" && token.name !== "table" && token.name !== "section")) continue;
       if (!first) console.log("\n---\n");
       first = false;
-      if (token.name === "section") {
+      if (token.name === "abstract") {
+        if (!d.abstract) throw Error(`${pmcid}: no abstract in JATS XML`);
+        console.log(d.abstract);
+      } else if (token.name === "section") {
         const re = new RegExp(token.value, "i");
         for (const s of d.sections.filter(s => re.test(s.path))) console.log(`## ${s.path}\n${s.text}\n`);
       } else {

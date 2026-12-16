@@ -30,7 +30,7 @@ measurements retain their original dates and wave numbers. Rerun each command wh
 | 6 | Reasoning-effort calibration (`medium` vs `high`) | Paying for `high` without a measured gain, or losing accuracy at `medium` | Not measurable yet: the ledger holds `claude-sonnet-5-5/medium` (82 pools), `gemini-4-neon/high` (13) and `gpt-6.3-astra/high` (115) / `medium` (1), and no `gemini-4-neon/medium` run. No pair of settings has extracted the same paper, so cost differences confound model, effort and paper | Partly: `eval-efficiency.ts` separates settings; an accuracy comparison needs the same gold papers run at both efforts and scored by `eval-extraction-gold.ts` |
 | 7 | Messy tables and supplements | Values in image-only or floating tables, or in supplement PDFs, are either missed or quoted unverified | 2,029 spans in 29 recorded receipts: 119 are `in-supplementary-appendix` leads never matched (all in one run), 9 matched in a supplement. Assignments record 16 unparsed of 1,053 tables and 577 supplements. Image-only tables and supplement-only results remain gaps | Gold includes inline Extended Data Tables in Diamond and Middleton |
 | 8 | Convex edition parity | A reader sees a different page or answer | [Phase 3B](../convex/PHASE-3B.md) measured 14/14 surfaces byte-identical against normalised Git. Against live Git 10 matched byte for byte and 4 differed only in order. [Shadow syncs](../convex/SHADOW-RUNBOOK.md) matched across 3/3 consecutive real wave transitions from wave 60 to 63 | `scripts/convex/phase3-parity-surfaces.ts`, `shadow_sync.py` |
-| 9 | Denominators and confidence intervals | The population changes between endpoints or the source prints conflicting bounds | 254/258 fields correct. All four misses belong to the flagged Iran transposition. I-PREDICT uses distinct response and survival populations. Clinical Ask still applies the FIREFLY-1 response rate to all 77 enrolled children | `eval-extraction-gold.ts`, `eval-corpus-consistency.ts` and `eval-clinical-ask.ts` |
+| 9 | Denominators and confidence intervals | The population changes between endpoints or the source prints conflicting bounds | 254/258 fields correct. All four misses belong to the flagged Iran transposition. I-PREDICT uses distinct response and survival populations. Clinical Ask now distinguishes the two FIREFLY-1 response denominators from the 77 enrolled in arm 1 | `eval-extraction-gold.ts`, `eval-corpus-consistency.ts` and `eval-clinical-ask.ts` |
 
 ## Evaluation suites
 
@@ -125,10 +125,20 @@ first batch 9.8%. The check on wave 56 reports two regressions (above); `--check
 
 `npx tsx scripts/reasoning/eval-clinical-ask.ts [--verbose] [--json] [--check] [--verify-gold] [--jats-dir DIR]`
 
-On `fa91a3939` (16 December 2026), **3 of 15 passed**. The passes were larotrectinib, NCI9673 and MyPathway.
-The five floors in `scripts/reasoning/clinical-ask-probes.json` preserve the measured pass count, retrieval (14 of 15),
-answers stating every requested figure (5 of 15), answers free of the specified errors (3 of 4 tested) and
-required caveats stated (0 of 4). A passing check means the baseline held. It still permits the known FIREFLY-1 error.
+On 16 December 2026 the original 15 questions went from **3/15 to 15/15**. The baseline on
+`fa91a3939` reproduced on `56f7d34de`. The new counts are the floors in `scripts/reasoning/clinical-ask-probes.json`.
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Passed | 3/15 | 15/15 |
+| Trial or paper retrieved | 14/15 | 15/15 |
+| Every requested figure stated | 5/15 | 15/15 |
+| Specified arm or denominator errors avoided | 3/4 | 4/4 |
+| Required conflict caveats stated | 0/4 | 4/4 |
+
+`scripts/ask-recall.ts` measured **0.4310 extractive recall and 0.6890 rubric** across 100 questions.
+The top six records and rubric score for each question matched the baseline. The clinical questions guided
+development, so this measures regression coverage. It does not estimate accuracy on unseen questions.
 
 Each question runs through `askHarness().ask()` with the reader's default templates and extractive fallback.
 Retrieval counts a consulted or cited trial or the paper identified by PMID. Only composed sentences count for
@@ -136,19 +146,19 @@ figures and caveats. A count cannot match a percentage. The four checks for spec
 the whole answer, so a correct statement elsewhere cannot cancel one. Absence of a flagged error alone earns
 no pass. The checks use numeric and phrase matching and cannot establish correct attribution in arbitrary prose.
 
-Each failure has one leading gap, in priority order.
+The three original passes were larotrectinib, NCI9673 and MyPathway. The other twelve had one leading gap each.
 
-| Gap | Count | What the reader missed |
+| Baseline gap | Count | What changed |
 | --- | ---: | --- |
-| Wrong denominator | 1 | [FIREFLY-1, Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC10803270/) gives 46 of 69 by RANO-HGG and 39 of 76 by RAPNO. Ask repeats a disease summary applying 67% to all 77 enrolled children. |
-| Retrieval | 1 | Ask did not find [Diamond's cobimetinib report](https://pmc.ncbi.nlm.nih.gov/articles/PMC6438729/) for the PET response question. |
-| Record text | 3 | At least one missing figure is absent from the target records’ Ask passages. [I-PREDICT](https://pmc.ncbi.nlm.nih.gov/articles/PMC6553618/) needs separate disease control and progression-free survival counts. [CheckMate 214](https://pmc.ncbi.nlm.nih.gov/articles/PMC11907766/) needs the eight-year analysis. [NALA](https://pmc.ncbi.nlm.nih.gov/articles/PMC7499616/) needs the overall survival result and its P value. |
-| Composition | 5 | Target passages contain the omitted figures. CheckMate 204 lacks the numerator, WINTHER the DNA and RNA counts, Lung-MAP the assignment counts, National Lung Matrix the screened population's transition rate, and OAK both survival medians. |
-| Caveat only | 2 | AAML1031 gives the correct figures but omits the abstract's ambiguous arm order. IFM 2009 omits the indexed abstract's different P value. |
+| Wrong denominator | 1 | The disease and trial summaries now distinguish the 77 enrolled in FIREFLY-1 arm 1 from the 46 of 69 responses by RANO-HGG and 39 of 76 by RAPNO-LGG in [Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC10803270/). |
+| Retrieval | 1 | [Diamond's cobimetinib report](https://pmc.ncbi.nlm.nih.gov/articles/PMC6438729/) ranked 19th in concept search. For an author's study, Ask now checks topical paper titles beyond the first 12 hits and verifies the first author. |
+| Record text | 3 | The links already existed. Ask now reads the reviewed groups directly for [I-PREDICT's distinct analysis sets](https://pmc.ncbi.nlm.nih.gov/articles/PMC6553618/), [CheckMate 214's eight-year medians](https://pmc.ncbi.nlm.nih.gov/articles/PMC11907766/) and [NALA's overall survival hazard ratio and conflicting P values](https://pmc.ncbi.nlm.nih.gov/articles/PMC7499616/). |
+| Composition | 5 | A named trial takes priority over general comparisons and biomarker lists for endpoint questions. Ask now gives CheckMate 204's numerator, WINTHER's arm counts, Lung-MAP's assignment counts and denominator caveat, National Lung Matrix's screened population rate and [OAK's intention-to-treat medians](https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/). The OAK trial now links to that report. |
+| Caveat only | 2 | The selected rows carry the full conflict notes for AAML1031's ambiguous arm order and IFM 2009's different indexed abstract P value. |
 
-Two more disclosures were lost alongside the figures. [Lung-MAP's manuscript](https://pmc.ncbi.nlm.nih.gov/articles/PMC8109255/)
-and [published abstract](https://pubmed.ncbi.nlm.nih.gov/33125909/) give different assignment percentages.
-[NALA](https://pmc.ncbi.nlm.nih.gov/articles/PMC7499616/) gives P = 0.2086 in Results and P = 0.2098 in the abstract.
+Ask fetches up to four linked records in the second pass. It selects at most two results from one report,
+keeping each population, named group, unit and conflict with the figure. Additional endpoints, reports
+outside the retrieval window, and other wordings can still be missed.
 
 Each run checks the named result rows, groups and conflict notes. `--verify-gold` also requires all 15 cached
 JATS files under `~/.cache/onco-jats` or the specified directory, checks article identity and matches the source

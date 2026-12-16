@@ -6,6 +6,8 @@
  *
  * Pure and browser-safe.
  */
+import { asksForTrialFigure } from "./ask-trial-results";
+import { askedWords, tokenize } from "./semantic";
 import { retrieveIds, type Source } from "./ask";
 import { analyseQuestion, kindPriority, prepareIndex, type Analysis } from "./ask-intent";
 import { batchFromQuestion, composeTemplated, regionDrugs, regionFromQuestion, trialsOf, type AskAnswer, type AskEntityRecord } from "./ask-compose";
@@ -83,8 +85,21 @@ export async function answerQuestion(question: string, deps: AskDeps): Promise<A
   if (deps.usePairs === false) a.pair = undefined;
 
   deps.onStep?.("Finding records");
-  const lexical = deps.lexical(question, 12), concept = deps.concept(question, 12);
-  const retrieved = retrieveIds(lexical.map((id) => ({ id })), concept.map((id) => ({ id })), ASK_FETCH, { question, lookup: (id) => { const en = byId.get(id); return en && { kind: en.kind, names: [en.name, ...en.aliases], status: en.status, approved: en.approved, cls: en.cls }; } });
+  // "Smith's study of ..." can otherwise resolve to an unrelated trial acronym. Inspect a few
+  // topical papers, then require the actual first author before selecting a report.
+  const figure = !deps.pin && asksForTrialFigure(question) && ["general", "results", "biomarkers", "trials", "compare", "define"].includes(a.intent);
+  const author = figure && /\b([\p{L}-]+)['’]s (?:[\w-]+ ){0,3}(?:study|trial|report|analysis)\b/iu.exec(question)?.[1].toLowerCase();
+  if (author) a.entities = a.entities.filter(x => x.entry.kind !== "trial" || x.pattern.toLowerCase() !== author);
+  const trials = a.entities.filter(x => x.strong && x.entry.kind === "trial");
+  const trial = figure && trials.length === 1 ? trials[0].entry : undefined;
+  if (trial) a.intent = "results";
+  const lexical = deps.lexical(question, 12), concept = deps.concept(question, author ? 40 : 12);
+  const topicWords = new Set(author ? askedWords(question) : []);
+  const papers = author ? unique([...concept, ...lexical]).filter(id => {
+    const e = lookup(id);
+    return e?.kind === "paper" && new Set(tokenize(e.name).filter(w => topicWords.has(w))).size >= 2;
+  }).slice(0, 4) : [];
+  const retrieved = retrieveIds(lexical.map((id) => ({ id })), concept.slice(0, 12).map((id) => ({ id })), ASK_FETCH, { question, lookup: (id) => { const en = byId.get(id); return en && { kind: en.kind, names: [en.name, ...en.aliases], status: en.status, approved: en.approved, cls: en.cls }; } });
 
   // Candidates for the primary record: what the question named, then the curated pair's records.
   type Cand = { entry: AskIndexEntry; strong: boolean; order: number; fromPair?: boolean };
@@ -124,29 +139,40 @@ export async function answerQuestion(question: string, deps: AskDeps): Promise<A
     const en = agree ? byId.get(agree) : undefined;
     if (en && kindPriority(a.intent, en.kind) >= 0.3) { primaryEntry = en; primaryStrong = false; }
   }
+  if (trial) { primaryEntry = trial; primaryStrong = true; }
   const pinned = deps.pin ? byId.get(deps.pin) : undefined;
   if (pinned) { primaryEntry = pinned; primaryStrong = true; }
   const secondaryEntries = sorted.filter((c) => c.strong && c.entry.id !== primaryEntry?.id).map((c) => c.entry).slice(0, 3);
 
-  const wanted = unique([primaryEntry?.id, ...secondaryEntries.map((e) => e.id), ...(a.pair?.pair.ids ?? []), ...retrieved]).slice(0, ASK_FETCH + 2);
+  const wanted = unique([primaryEntry?.id, ...secondaryEntries.map((e) => e.id), ...papers, ...(a.pair?.pair.ids ?? []), ...retrieved]).slice(0, ASK_FETCH + 2);
   deps.onStep?.(`Reading ${wanted.length} records`);
   const loaded = new Map<string, AskEntityRecord>();
   const loadAll = async (ids: string[]) => { const rs = await Promise.all(ids.map((id) => deps.load(id))); rs.forEach((r, i) => { if (r) loaded.set(ids[i], r); }); };
   await loadAll(wanted);
+  if (author) {
+    const report = papers.map(id => loaded.get(id)?.entity).find(e =>
+      e?.reportedResults?.length && e.authors?.split(/[ ,]/)[0].toLowerCase() === author);
+    if (report) { primaryEntry = lookup(report.id); primaryStrong = true; a.intent = "results"; }
+  }
 
   const primary = primaryEntry ? loaded.get(primaryEntry.id) : undefined;
-  const secondary = secondaryEntries.map((e) => loaded.get(e.id)).filter((r): r is AskEntityRecord => !!r);
+  const secondary = secondaryEntries.filter(e => e.id !== primaryEntry?.id).map((e) => loaded.get(e.id)).filter((r): r is AskEntityRecord => !!r);
 
   // Second wave: what the template for this intent needs beyond the named records.
   const wave: string[] = [];
   if (primary) {
     const e = primary.entity;
-    if (a.intent === "results" && e.kind !== "trial") wave.push(...(e.trials ?? []).slice(0, 3), ...(primary.neighbours.trial ?? []).map((t) => t.id).slice(0, 3));
+    if (a.intent === "results" && e.kind !== "trial" && e.kind !== "paper") wave.push(...(e.trials ?? []).slice(0, 3), ...(primary.neighbours.trial ?? []).map((t) => t.id).slice(0, 3));
     if (a.intent === "trials" && e.kind !== "trial") wave.push(...trialsOf(primary, lookup, 3).map((t) => t.id));
     if (a.intent === "mechanism" && e.kind === "drug") wave.push(...(e.targets ?? []).slice(0, 1));
     if (a.intent === "who" && e.kind === "drug") wave.push(...(e.companies ?? []).slice(0, 2));
     if (a.intent === "who" && (e.kind === "technology" || e.kind === "target")) wave.push(...(primary.neighbours.drug ?? []).filter((d) => byId.get(d.id)?.status === "approved").slice(0, 4).map((d) => d.id));
-    if (a.intent === "results" && e.kind === "trial") wave.push(...(e.drugs ?? []).slice(0, 2));
+    if (a.intent === "results" && e.kind === "trial") {
+      const reports = (primary.neighbours.paper ?? []).map(p => p.id);
+      const drugs = (e.drugs ?? []).slice(0, 2);
+      if (asksForTrialFigure(question)) wave.push(...reports, ...drugs);
+      else wave.push(...drugs, ...reports);
+    }
     const checkpoint = e.id === "checkpoint-inhibitor" || e.id === "irae" || (e.technologies ?? []).includes("checkpoint-inhibitor") || (e.targets ?? []).some((t) => ["pd1", "pdl1", "ctla4", "lag3", "tigit"].includes(t));
     if (a.intent === "side-effects" && checkpoint) wave.push("irae");
     if (a.intent === "prognosis") wave.push("prognosis");

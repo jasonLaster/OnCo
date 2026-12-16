@@ -1,3 +1,6 @@
+import { answerQuestion } from "./ask-pipeline";
+import type { AskEntityRecord } from "./ask-compose";
+import type { PaperResult } from "./paper-result";
 import { describe, expect, it } from "vitest";
 import { answerText, asksForFigure, composeAnswer, distinctiveFigures, figuresOf, measureWords, recordFromEntity, resultKindsAsked, type EntityLike } from "./ask";
 import { askedWords, nameStatesQuestion } from "./semantic";
@@ -112,5 +115,70 @@ describe("a record whose name states the question", () => {
   it("is not one that shares only the question's setting", () => {
     expect(nameStatesQuestion(askedWords("Which TROP2 ADCs are approved for first-line metastatic triple-negative breast cancer?"),
       "Capivasertib plus paclitaxel as first-line therapy for metastatic triple-negative breast cancer")).toBe(false);
+  });
+});
+
+describe("named trial results from a linked publication", () => {
+  const trial: AskEntityRecord = {
+    entity: { id: "sample", kind: "trial", name: "SAMPLE-42", tldr: "Trial summary.", summary: "",
+      result: "Overall survival at two years was 62% with A and 51% with B." },
+    route: "/trials/sample/", neighbours: { paper: [{ id: "report", name: "Study report", kind: "paper", route: "/papers/report/" }] },
+  };
+  const landmark: PaperResult = {
+    kind: "landmark-rate", endpoint: "Overall survival", groupBasis: "assigned-treatment", population: "Randomised participants",
+    landmark: { value: 2, unit: "years" }, groups: [{ group: "A", percent: 62 }, { group: "B", percent: 51 }],
+    source: { section: "full-text", text: "At two years survival was 51% on B and 62% on A." },
+    sourceConflict: { text: "Survival was 51% versus 62%.", location: "Abstract",
+      note: "The abstract leaves the order unclear. The Results list arm B first." },
+  };
+  const ask = (question: string, rows: PaperResult[], study = trial) => {
+    const report: AskEntityRecord = { entity: { id: "report", kind: "paper", name: "Study report", year: 2020,
+      tldr: "", summary: "", reportedResults: rows }, route: "/papers/report/", neighbours: {} };
+    const records = [study, report];
+    return answerQuestion(question, {
+      index: { version: 1, pairs: [], entries: records.map(({ entity: e, route }) =>
+        ({ id: e.id, name: e.name, aliases: [e.name], kind: e.kind, route })) },
+      lexical: () => [], concept: () => [], load: async id => records.find(r => r.entity.id === id) ?? null,
+    });
+  };
+
+  it("cites the paper for the arm values and its full order caveat, even when the note contains no figures", async () => {
+    const a = await ask("In SAMPLE-42, what was two-year overall survival?", [landmark]);
+    expect(answerText(a)).toContain("A 62% versus B 51%");
+    expect(answerText(a)).toContain(landmark.sourceConflict!.note);
+    expect(a.sentences.filter(x => x.field === "source conflict")).toHaveLength(1);
+    expect(a.sentences.every(x => a.sources[x.cite - 1].id === "report")).toBe(true);
+  });
+
+  it("carries the conflict beside the trial's own headline when the question asks generally about results", async () => {
+    const a = await ask("What did SAMPLE-42 show?", [landmark]);
+    expect(a.sentences.some(s => s.field === "result")).toBe(true);
+    expect(a.sentences.find(s => s.field === "source conflict")?.text).toBe(landmark.sourceConflict!.note);
+  });
+
+  it("reads a later outcome and its own arm sizes when there is no matching report", async () => {
+    const unrelated = { endpoint: "Time to relapse", arms: [{ name: "A", value: 12, n: 55 }] };
+    const study = { ...trial, entity: { ...trial.entity, result: undefined, outcomes: [
+      unrelated, unrelated, unrelated, { endpoint: "Overall survival", unit: "months",
+        arms: [{ name: "A", value: 15, n: 31 }, { name: "B", value: 10, n: 28 }] },
+    ] } };
+    const a = await ask("In SAMPLE-42, what was median overall survival?", [], study);
+    expect(answerText(a)).toContain("A 15 months (n = 31) versus B 10 months (n = 28)");
+    expect(answerText(a)).not.toContain("n = 55");
+  });
+
+  it("keeps the two analysis sets and a bounded P value distinct without borrowing a different endpoint's caveat", async () => {
+    const a = await ask("In SAMPLE-42, how many were evaluable for disease control and progression-free survival by treatment?", [
+      landmark,
+      { kind: "observed-proportion", groupBasis: "assigned-treatment", endpoint: "Disease control by treatment",
+        population: "Evaluable participants", assessment: "Central review", source: { section: "full-text", text: "A 11/22, B 9/21" },
+        groups: [{ group: "A", numerator: 11, denominator: 22 }, { group: "B", numerator: 9, denominator: 21 }] },
+      { kind: "median-time-to-event", groupBasis: "assigned-treatment", endpoint: "Progression-free survival by treatment",
+        population: "All treated participants", unit: "months", source: { section: "full-text", text: "A 12 months (30), B 8 months (29), P < 0.01" },
+        hypothesisTest: { pValue: 0.01, relation: "less-than" }, groups: [{ group: "A", n: 30, median: 12 }, { group: "B", n: 29, median: 8 }] },
+    ]);
+    expect(answerText(a)).toContain("11 of 22 versus B, 9 of 21");
+    expect(answerText(a)).toContain("median 12 months (n = 30) versus B, median 8 months (n = 29), P < 0.01");
+    expect(answerText(a)).not.toContain("abstract");
   });
 });

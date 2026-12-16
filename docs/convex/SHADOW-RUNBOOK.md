@@ -19,8 +19,8 @@ edition.
 | # | Waves | Commits | Edition before | Edition after | Delta | Drift | Fingerprints | Repeats | Receipts |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 60 to 61 | `8a52678f3` to `d2494792b` | 143,783 rows, content `6c4b65b2…36e9` | 143,971 rows, content `e906fdfe…17f8` | 188 added, 0 changed, 0 moved, 0 retired | 0 missing, 0 extra, 0 differing, both editions | 8 of 8, both editions | 0 rows written, both | `~/.onco-convex/shadow-integrations/run-1-w60-w61/` |
-| 2 | 61 to 62 | `d2494792b` to the commit that records wave 62's last pool | | | | | | | |
-| 3 | 62 to 63 | | | | | | | | |
+| 2 | 61 to 62 | `d2494792b` to `64d7a8bf3` | 143,971 rows, content `e906fdfe…17f8` | 144,522 rows, content `ec5429d2…72f1` | 551 added, 0 changed, 4 moved, 0 retired | 0 missing, 0 extra, 0 differing, both editions | 8 of 8, both editions | 0 rows written, both | `~/.onco-convex/shadow-integrations/run-2-w61-w62/` |
+| 3 | 62 to 63 | `64d7a8bf3` to the commit that records wave 63's last pool | | | | | | | |
 
 An integration counts when all of these hold, and each is a field of a receipt or of `delta-check.json`:
 
@@ -36,8 +36,11 @@ An integration counts when all of these hold, and each is a field of a receipt o
 Integrations are consecutive when each starts from the commit the last one ended on. The scratch deployment is
 deleted after each run, so the next one syncs its older commit into an empty store again. Its first edition must
 then have the content hash the ledger holds for that commit (for integration 2,
-`e906fdfe4b43a10a1af50e7873e757f1f40599eb276ac815acfa1d58138117f8`). The manifest hash will differ, because a
-manifest names its sequence and its parent ([Phase 3B](PHASE-3B.md), the recovery drill).
+`e906fdfe4b43a10a1af50e7873e757f1f40599eb276ac815acfa1d58138117f8`, which it had; for integration 3,
+`ec5429d252d328bdcf5c0e3cb97d347e961d9c760bc0391e9d883600c6f272f1`). The manifest hash will differ, because a
+manifest names its sequence and its parent ([Phase 3B](PHASE-3B.md), the recovery drill). So will the hash of
+each `.ndjson` file the previous wave wrote to, because every line says the sequence its record landed at;
+integration 2 measures that below.
 
 ## The runbook
 
@@ -70,6 +73,10 @@ python3 packages/convex-mirror/shadow_sync.py delta "$T/dump-old/dump.tsv.gz" "$
 
 Read the delta before anything is written anywhere, and account for it from git:
 `git diff --stat $OLD $NEW -- src/data` names the pool files, and their row counts are the additions.
+
+When the last integration kept its newer dump, that file is this integration's older one. Copy it and its
+`git.json` to `$T/dump-old/dump.tsv.gz` and `$T/dump-old/git.json`, check its SHA-256 against the `dump.sha256` of
+that integration's receipt, and make only the `new` worktree and dump. Integration 2 did this.
 
 ### 2. A scratch deployment on 3610 and 3611, with scoped tokens
 
@@ -285,6 +292,191 @@ Tests on this commit: `python3 -m unittest discover -s packages/convex-mirror -p
 (19 live tests skipped, as they are without `ONCO_EVIDENCE_TEST=1`), and
 `node --test packages/convex-mirror/test/*.test.mjs` passed 15 of 15.
 
+## Integration 2: wave 61 to wave 62
+
+*16 December 2026. `d2494792b` (the commit that records pool 406, the last of wave 61) to `64d7a8bf3` (the commit
+that records pool 407, the last of wave 62 to be recorded), 9 commits apart. Run from `21edf96a9`, three commits
+later, which differs from `64d7a8bf3` in this file, a line of `PHASE-3B.md`, the ingestion ledger and the ops
+snapshot. One laptop, an anonymous local deployment on 3610 and 3611, empty at the start, one client a scope. No
+Modal run was needed. 5 min 10 s from the start of the first sync to the end of the fourth, and 7 min 22 s to the
+deployment stopped.*
+
+This is the first integration whose wave reaches the argument graph. Wave 61 added results alone; wave 62 adds
+results and, in one slice, claims, bindings, defeaters and cohorts.
+
+### The older side was not dumped again
+
+The dump of `d2494792b` is the file integration 1 kept, `run-1-w60-w61/dumps/w61-d2494792b.dump.tsv.gz`, with the
+`git.json` beside it. Its SHA-256 was checked before use and is the one integration 1's receipt holds,
+`957e6693…3d8c`. Only `64d7a8bf3` was dumped, in a temporary worktree at that commit: 37.5 s alone, 4.13 GB peak
+resident memory, 144,522 records in 10 kinds, 16,812,533 bytes gzipped.
+
+### What wave 62 changes
+
+`shadow_sync.py delta` on the two dump files, before anything was written:
+
+| Kind | Added | Changed | Moved | Retired |
+| --- | --- | --- | --- | --- |
+| `paper-result` | 187, in 4 papers | 0 | 0 | 0 |
+| `claim` | 110, in `metastatic-nsclc` | 0 | 2 | 0 |
+| `binding` | 110, in `metastatic-nsclc` | 0 | 0 | 0 |
+| `defeater` | 110, in `metastatic-nsclc` | 0 | 2 | 0 |
+| `cohort` | 34, in `metastatic-nsclc` | 0 | 0 | 0 |
+| The other five kinds, `slice` among them | 0 | 0 | 0 | 0 |
+| **All** | **551, in 8 groups** | **0** | **4** | **0** |
+
+555 records. Accounted for from git:
+
+- **The 187 results.** `paper-results-fulltext-pool407-w62-2026-12.json` holds 124 rows for PubMed id 32669708
+  (the National Lung Matrix Trial) and 10 for 32552111, and `paper-results-fulltext-pool408-w62-2026-12.json`
+  holds 25 for 32694610 and 28 for 32757469. 134 and 53 make 187.
+- **The 364 graph records.** Pool 408 registers no graph additions. Pool 407 binds the trial's cohort outcomes
+  and arm-level safety to `metastatic-nsclc`, and every one of the 364 added keys begins
+  `metastatic-nsclc/p407-nlmt-`.
+- **The 4 moves.** `os-safety-closure-2026-12.ts` appends its records after every pool's, so the two claims it
+  holds in this slice (`ossafe-booster-fatigue`, `ossafe-curb-lung-adverse-events`) and their two defeaters
+  (the same ids with `-limit`) sit 110 places later: ordinals 1360 and 1361 became 1470 and 1471, and 1530 and
+  1531 became 1640 and 1641. Their bodies did not change. Bindings and cohorts were added at the end of theirs,
+  so nothing moved there.
+- **No slice record changed.** A slice's record holds its name and the names of its collections, not its
+  members, so `slice.ndjson` is the same 72 rows and 15,958 bytes in both editions.
+
+The rest of the wave is outside the ten kinds an edition holds: four files of the entity corpus
+(`country-records-cm.ts`, `country-records-jm.ts`, `mced-census.ts`, `papers-cited-wave7.ts`), the full-text
+digest under `scripts/reasoning/` and the yield audit in `src/lib/reasoning/ingestion-yield.ts`.
+
+### The four steps
+
+| Step | Changeset | Rows written | Sequence | Edition | Missing, extra, differing | Time | Calls |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A. Sync `d2494792b` into the empty store | `cs-shadow-d2494792b771-5800cda54ffe` | 143,971 | 1 | 1, recorded | 0, 0, 0 | 201.9 s | 912 |
+| B. The same again | none opened | 0 | 1 | 1, not recorded again | 0, 0, 0 | 22.8 s | 314 |
+| C. Sync `64d7a8bf3` | `cs-shadow-64d7a8bf3e91-1abf115aed04` | 555 | 2 | 2, recorded | 0, 0, 0 | 48.7 s | 559 |
+| D. The same again | none opened | 0 | 2 | 2, not recorded again | 0, 0, 0 | 22.0 s | 317 |
+
+Staging refused no row of either changeset. Steps B and D reported 143,971 and 144,522 records unchanged, staged
+nothing, and left the manifest hash, the publication and both materialised files as they were. Publication moved
+from nothing to 1 in A and from 1 to 2 in C. At the end the deployment's tip was sequence 2, published 2, nothing
+in flight, with editions 1 and 2 on record under the hashes below.
+
+Where the time went, in seconds:
+
+| | Read | Plan | Stage and seal | Promote | Review | Export | Compare with the dump | Materialise | Rebuild and fingerprint |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | 0.32 | 0.31 | 86.44 (288 calls) | 66.27 (144 calls) | not printed | 27.90 (twice, compared) | 1.61 | 2.01 | 16.65 |
+| B | 0.32 | 4.98 | 0 | | | 13.85 (once) | 1.60 | 1.99 | not run |
+| C | 0.33 | 4.47 | 0.40 (2 calls) | 0.25 (1 call) | 0.23 | 26.83 (twice, compared) | 1.61 | 2.00 | 12.52 |
+| D | 0.32 | 4.48 | 0 | | | 13.56 (once) | 1.59 | 2.00 | not run |
+
+A wave of five kinds cost what a wave of one did: 48.7 s against 48.8 s in integration 1, nearly all of it the
+export. The local backend's SQLite file was 986,390,528 bytes at the end.
+
+### Edition 1 is integration 1's edition 2
+
+Integration 1 reached `d2494792b` in two changesets. This run reached it in one, into an empty store.
+
+| | Integration 1, edition 2 | Integration 2, edition 1 |
+| --- | --- | --- |
+| Dump SHA-256 | `957e66934d5d20c5fcf7c0b3ba4d94bb048f6afc2e9f63babf56bd7c63f63d8c` | the same file |
+| Rows, bytes | 143,971 and 137,986,697 | the same |
+| Content hash | `e906fdfe4b43a10a1af50e7873e757f1f40599eb276ac815acfa1d58138117f8` | the same, all 64 digits |
+| Manifest hash | `0abb0b3c…108a`, sequence 2, parent edition 1 | `fa2c0cff…784a`, sequence 1, no parent |
+| Results file | `8383f2a2…9827`, 62,279 rows of 2,126 papers | the same bytes |
+| Graph file | `f253979f…6df5`, 81,597 members of 72 slices | the same bytes |
+| Nine `.ndjson` files other than `paper-result.ndjson` | | the same rows, bytes and SHA-256, each |
+| `paper-result.ndjson` | 62,279 rows, 84,184,600 bytes, `81ae0723…b147` | 62,279 rows, 84,184,600 bytes, `e7b01f65…5a7b` |
+| Eight fingerprints | | the same eight lines |
+
+The one file that differs does so in the sequence its lines name and in nothing else. In integration 1 the 188
+results of wave 61 landed at sequence 2; here all 62,279 landed at sequence 1. Edition 1 was exported once more
+from this deployment (the same manifest hash as step A), the 188 lines whose keys are integration 1's delta were
+given `"seq":2` in place of `"seq":1`, and the file then had SHA-256
+`81ae0723614f7ec349ee05eca298518c7d2cfbcf479b06ed85ee6650663fb147`, which is integration 1's
+(`a-sync-w61/paper-result-sequence-check.json`). The content hash is over each record's kind, key and body
+revision and does not see the sequence, which is why it is the value that joins two integrations.
+
+### The two editions
+
+| | Edition 1, `d2494792b` | Edition 2, `64d7a8bf3` |
+| --- | --- | --- |
+| Dump SHA-256 | `957e66934d5d20c5fcf7c0b3ba4d94bb048f6afc2e9f63babf56bd7c63f63d8c` | `7d7071d83c0d97d7c25a02db5c5f0a7c56d822f8e83364e7b81e63c0fa5609f4` |
+| Rows | 143,971 | 144,522 |
+| Bytes | 137,986,697 | 138,555,918 |
+| Content hash | `e906fdfe4b43a10a1af50e7873e757f1f40599eb276ac815acfa1d58138117f8` | `ec5429d252d328bdcf5c0e3cb97d347e961d9c760bc0391e9d883600c6f272f1` |
+| Manifest hash | `fa2c0cffb24aa393040376cf7fb20368c1fd07c2676a10c4e2baa3bf735b784a` | `bdcc2d1ece4a63862debeba28e455b85f5669007a866632039e41a1076c5c223`, parent edition 1 |
+| Results file | `8383f2a2832d4611abb1ccfa5f19561c49723b6ff5cbc2f4c0f2cf12b9694827`, 62,279 rows of 2,126 papers | `1d09c67ccac9e7a6eafcbaf377da5852744f6ed82722e23192a3446804d29c3f`, 62,466 rows of 2,130 papers |
+| Graph file | `f253979faf04cfd19d941ab44cbc8b5adbb6fe6f9a03d49a7f5b5393ac0a6df5`, 81,597 members of 72 slices | `9d021a618a8e5243f1b6e2f6e156bb490df451482aec8d095c33f4e2c304ea1e`, 81,961 members of 72 slices |
+
+| Kind | Edition 1 | Edition 2 | More |
+| --- | --- | --- | --- |
+| `paper-result` | 62,279 | 62,466 | 187 |
+| `claim` | 25,194 | 25,304 | 110 |
+| `binding` | 24,803 | 24,913 | 110 |
+| `defeater` | 24,476 | 24,586 | 110 |
+| `cohort` | 5,987 | 6,021 | 34 |
+| `model-input` | 919 | 919 | 0 |
+| `consumer` | 141 | 141 | 0 |
+| `decision-model` | 77 | 77 | 0 |
+| `slice` | 72 | 72 | 0 |
+| `cohort-protocol` | 23 | 23 | 0 |
+| **All** | **143,971** | **144,522** | **551** |
+
+The five files of the kinds the wave does not reach are byte for byte the same in the two editions: the same
+rows, bytes and SHA-256 in both receipts. The graph file gained 364 members, which is 110, 110, 110 and 34.
+
+### The wave as a changeset
+
+The changeset for `64d7a8bf3` holds 555 rows and 551 bodies: a move names the body its record already has. The
+review the deployment returns for it holds the same 555 records, and the set of (kind, key, what it does) equals
+the set `delta` computed from the two dump files, with nothing in either that the other lacks
+(`delta-check.json`: `reviewEqualsDelta` and `writtenEqualsDelta` both true, `onlyInReview` and `onlyInDelta`
+both empty, and the review's own tally a kind equal to the table above). All 555 landed at sequence 2 with
+143,967 records untouched. The diff file is 14,807 lines, SHA-256 `ceaa2487…ac16`: 551 lines beginning `add`
+(187 results, 110 claims, 110 bindings, 110 defeaters and 34 cohorts), 4 beginning `move`, each with its old and
+new ordinal and the same body revision on both sides, and none beginning `change` or `retire`.
+
+### Fingerprints
+
+Rebuilt by `phase3-rebuild.ts` from each edition's two files and compared with the `normal` lines of the
+`git.json` its dump wrote.
+
+| Line | Edition 1 (`d2494792b`) | Edition 2 (`64d7a8bf3`) |
+| --- | --- | --- |
+| `argumentData` | `4bd453cc…0c76` | `c0db84e7…1b23` |
+| `decisionModels` | `3066ba37…b3ee` | `3066ba37…b3ee` |
+| `citableResults` | `bb5ecb16…40c3` | `086f8936…2d88` |
+| `paperResults` | `9dd31e33…77d8` | `4cce26ce…88d1` |
+| `argumentGraph` | `aeecf9fd…96c6` | `6adb4e39…c580` |
+| `namedSlices` (insertion order) | `ca5d04ac…060a` | `56719214…18d0` |
+| `namedSlices` (sorted keys) | `1c06e44b…04f4` | `92860f54…e04c` |
+| built (all but the insertion-order slices) | `3d208fd3…2dac` | `43d190c5…265b` |
+
+8 of 8 match git's normal form for both editions; 4 of them also match git in its own key order and none the
+line `ingestion-identity.ts` prints, as before. Edition 1's column is integration 1's edition 2 column, line for
+line. Seven of the eight lines moved between the two commits, where a wave of results alone moved four: the
+argument data and both slice lines now move as well, because a named slice is fingerprinted with its members.
+The decision models did not change and their line did not move.
+
+Each edition was rebuilt twice: by the sync, with the code of `21edf96a9`, and in a checkout of its own commit
+(`rebuilt-at-d2494792b.json`, `rebuilt-at-64d7a8bf3.json`). Both gave the same eight lines, 8 of 8 against git.
+
+### Receipts
+
+`~/.onco-convex/shadow-integrations/run-2-w61-w62/`: `results.json` holds the four receipts, the delta, the
+delta check, the comparison with integration 1 and the final state of the deployment; each step's directory
+holds its `receipt.json` and its two materialised files; `a-sync-w61` and `c-sync-w62` also hold the rebuild's
+output from the sync and from a checkout of the edition's own commit, and, for the wave,
+`diff-cs-shadow-64d7a8bf3e91-1abf115aed04.txt` and `delta-check.json`; `dumps/` holds
+`w62-64d7a8bf3.dump.tsv.gz`, which is the older side of integration 3, both `git.json` files and the dump's
+timing log. 51 MB, no `.ndjson` file. No sync passed `--keep`, so no manifest file was kept; the receipts hold
+every hash a manifest does. The scratch project directory, its SQLite file, its tokens, the exported editions
+and the two temporary worktrees were deleted. The server on 3210 and 3211 kept its process id, 6972, and its
+start time of 13 December.
+
+Tests on this commit: `python3 -m unittest discover -s packages/convex-mirror -p "test_*.py"` ran 58 and passed
+(19 live tests skipped, as they are without `ONCO_EVIDENCE_TEST=1`), and
+`node --test packages/convex-mirror/test/*.test.mjs` passed 15 of 15.
+
 ## Friction met on a real wave
 
 Nothing blocked the run and no code was changed. Each of these cost time or needed a step the tools do not
@@ -321,3 +513,21 @@ take, in the order it was met.
     row" is three separate pairs that share a commit, joined by a content hash. One shadow deployment kept
     between waves would make each integration a single 50 s sync and would exercise sequences 3, 4 and 5. Where
     that deployment lives and who holds its tokens is the open owner question at the end of Phase 3B.
+
+Met on integration 2, the first wave to reach the graph:
+
+11. **A wave that adds graph records moves records it does not touch.** A record's place in its slice is an
+    ordinal, and `os-safety-closure-2026-12.ts` appends after every pool. Pool 407's 110 claims and 110
+    defeaters pushed that file's two claims and two defeaters in the slice 110 places on, so the changeset is
+    555 rows for 551 additions. The delta and the review agree on all four, and the diff prints each as a
+    `move` with both ordinals. A reader of a wave's diff should expect as many moves as the closure holds
+    records in the slices the wave adds to.
+12. **The same commit does not give the same files in two integrations.** Each `.ndjson` line carries the
+    sequence its record landed at, so a kind the previous wave wrote to has another SHA-256 when the commit is
+    synced whole. The content hash and both materialised files are the same, and they are what the ledger
+    joins on. Showing that `paper-result.ndjson` differed in the sequence alone took one more export and
+    twenty lines of Python. A per-file hash with the sequence set aside, in the receipt, would make it a
+    comparison of two receipts.
+13. **Kept dumps are named two ways.** Step 5 of the runbook writes `dumps/new.dump.tsv.gz`; the measured runs
+    of integrations 1 and 2 named theirs for the wave and the commit (`w62-64d7a8bf3.dump.tsv.gz`). Integration
+    3 reads the second form.

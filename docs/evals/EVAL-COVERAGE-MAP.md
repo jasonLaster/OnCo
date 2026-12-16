@@ -104,7 +104,11 @@ workforce, Nepal urban and rural pass). Gaps:
   (`semantic.ts nameStatesQuestion`), which retrieves the pooled T-DXd ILD paper.
 
 Measured with `scripts/ask-recall.ts`, extractive recall 0.4227 to 0.4260 and rubric 0.6790 to 0.6840, with no benchmark
-question losing a record or a rubric point. Two honest gaps remain:
+question losing a record or a rubric point. That was still under the 0.4293 floor, because the corpus had moved
+from 0.4294 on 12 December: two of the three records lost since then were ties at the concept search's reported
+precision decided by record id, so the company Arvinas took the place of vepdegestrant. Concept-search ties now fall
+to the kind tier before the id (`semantic.ts semanticSearch`), which measured 0.4310 and 0.6840, back above the
+floor, with the probes unchanged at 13/15. Two honest gaps remain:
 
 - retrieval, China's drug price negotiation: the paper is fourth in the word search and absent from the concept search,
   so fusion leaves it seventh or lower; the policy and Medicare negotiation records hold the six. Placing records whose

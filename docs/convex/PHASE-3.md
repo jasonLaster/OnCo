@@ -1,6 +1,7 @@
 # Convex Phase 3A: the store hardened, the argument graph in shadow, changesets reviewed as diffs
 
 > Historical record, 15 December 2026. Current reference: [Convex storage](STORAGE.md).
+> Superseded on 16 December 2026: the owner decided to make Convex the source of truth for content. The Python tools named below were removed in `79a4573fc` and `29081b84d`. Status: [Cutover to Convex](CUTOVER.md).
 
 *15 December 2026. The base was `1529bd1cc`, which holds [Phase 0](PHASE-0.md). The code is `f0ee1e397` and was
 measured at that commit; the three small fixes made after the measured run are listed under

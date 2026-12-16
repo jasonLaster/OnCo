@@ -4,10 +4,19 @@ The operations dashboard at `/admin/ops/` (`src/app/admin/ops/page.tsx`, titled 
 
 ## Where `/admin/ops/` sits in the architecture
 
-1. **The public site** is a static Next.js export (`next.config.ts`: `output: "export"`) built from `src/data` in Git. Content pages read no database.
-2. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only public Convex queries.
-3. **Git is authoritative.** Convex holds a shadow edition of the evidence graph, the Explorer's read model, the ingestion ledger mirror and ops telemetry.
-4. **One page crosses the line:** `/admin/ops/` reads a public aggregate query in the browser when configured, and a committed snapshot otherwise.
+Convex is the source of truth for content, by the owner's decision of 16 December 2026. Git holds the
+software and `convex-edition.lock.json`, which pins the edition a build reads. The switchover is not finished:
+the public site builds from the content modules under `src/data/` unless `ONCO_CONTENT_SOURCE=convex-edition`
+is set. [Cutover status](../convex/CUTOVER.md) lists what has landed and what still waits.
+
+1. **The public site** is a static Next.js export (`next.config.ts`: `output: "export"`). Content pages make
+   no database call in the browser. With `ONCO_CONTENT_SOURCE=convex-edition` the build reads the pinned
+   edition. Without it the build reads the content modules under `src/data/`, and until the default changes
+   that is how the live site is built.
+2. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only the public
+   `explorer:*` Convex queries. It ships no corpus.
+3. **One page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
+   `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
 
 Because the static export has no server authentication, `/admin/ops/` is a public reading surface like `/admin/` ([product approval](../PRODUCT-APPROVAL.md)). Every figure it receives is aggregate or redacted by construction, and `src/app/admin/ops/page.tsx` passes no data into the client bundle so the page's hydration payload stays minimal.
 
@@ -26,19 +35,19 @@ The seven sections rendered by `OpsDashboardView` (`src/components/OpsDashboard.
 
 | Panel on `/admin/ops/` | JSON fields | Underlying source | Refresh path |
 | --- | --- | --- | --- |
-| Modal compute | `budget.modalDailyUsd` ($10/day constant in `convex/ops.js`), `modal.days` | Convex `opsDaily` rollup built from `opsModalRuns`, `opsModalJobs` (`~/.onco-modal/traces/*/meta.json` and `summary.json`) and `opsModalBilling` (`modal billing report` for app `onco-gates`) | `npm run ops:sync` (or `ops.py sync-modal` and `sync-billing`), `ops.py drain`, then `npm run ops:snapshot` for the static fallback |
-| Where the compute went | `modal.byKind`, `modal.byBranchClass` | Convex `opsDaily` rollup of `opsModalJobs`, classified by job kind allow-list (`opsPrivacy.json`) and branch class (`coordinator`, `worker`, `other`) | `ops.py sync-modal` or `npm run ops:sync` (+ `npm run ops:snapshot`) |
-| Model tokens and what they bought | `yield.costPerVerifiedResultUsd`, `yield.tokensPerVerifiedResult`, `tokens.days`, `tokens.byTaskKind` | Convex `opsDaily` rollup of `opsTokenUsage`, derived by `ops.py sync-tokens` from `run`, `trajectory` and `merge` events in `docs/ingestion/ledger.jsonl` (excluding dropped PMIDs from verified counts) | `ops.py sync-tokens` or `npm run ops:sync` (+ `npm run ops:snapshot`) |
+| Modal compute | `budget.modalDailyUsd` ($10/day constant in `convex/ops.js`), `modal.days` | Convex `opsDaily` rollup built from `opsModalRuns`, `opsModalJobs` (`~/.onco-modal/traces/*/meta.json` and `summary.json`) and `opsModalBilling` (`modal billing report` for app `onco-gates`) | `npm run ops:sync` (or `bun run packages/convex-mirror/src/ops.ts sync-modal` and `sync-billing`), `bun run packages/convex-mirror/src/ops.ts drain`, then `npm run ops:snapshot` for the static fallback |
+| Where the compute went | `modal.byKind`, `modal.byBranchClass` | Convex `opsDaily` rollup of `opsModalJobs`, classified by job kind allow-list (`opsPrivacy.json`) and branch class (`coordinator`, `worker`, `other`) | `bun run packages/convex-mirror/src/ops.ts sync-modal` or `npm run ops:sync` (+ `npm run ops:snapshot`) |
+| Model tokens and what they bought | `yield.costPerVerifiedResultUsd`, `yield.tokensPerVerifiedResult`, `tokens.days`, `tokens.byTaskKind` | Convex `opsDaily` rollup of `opsTokenUsage`, derived by `packages/convex-mirror/src/ops.ts` (`sync-tokens`) from `run`, `trajectory` and `merge` events in `docs/ingestion/ledger.jsonl` (excluding dropped PMIDs from verified counts) | `bun run packages/convex-mirror/src/ops.ts sync-tokens` or `npm run ops:sync` (+ `npm run ops:snapshot`) |
 | Reasoning effort and model efficiency | `effortBreakdown` | `scripts/ops-snapshot.ts` (`poolHistory` calling `waveReview` over `docs/ingestion/ledger.jsonl` and local Modal traces, excluding rescues and multi-revision pools) | `npm run ops:snapshot` (invokes `scripts/ops-snapshot.ts` when `node_modules/tsx` exists) |
 | Worker context by wave | `sinkTrends` | `scripts/ops-snapshot.ts` (`poolHistory`, last 10 waves matching `waveName`, averaging residency shares across `readFile`, `digest`, `poolKit` and `other`) | `npm run ops:snapshot` |
 | Eval coverage and scoreboard | `evalScoreboard.gapCount`, `evalScoreboard.suites` | `scripts/ops-snapshot.ts` (`scoreboard`): ranked gap count parsed from the `## Gaps, ranked` table in `docs/evals/EVAL-COVERAGE-MAP.md`; 7 measured suites (`eval-extraction-gold.ts`, `eval-corpus-consistency.ts`, `eval-observational-ask.ts`, `eval-clinical-ask.ts`, `eval-safety-ask.ts`, `eval-ask-holdout.ts`, `eval-efficiency.ts`); 3 ratcheted floors read from `src/lib/reasoning/eval-{real-world,real-world-multicancer,v18}.test.ts` | `npm run ops:snapshot` (see [evals](../evals/README.md) for suite floors) |
-| Improvements | `feedback.open`, `feedback.byStatus`, `feedback.items` | Convex `opsFeedbackCounts` (all-time counts by status) and the 100 most recently updated `feedback` rows filtered through `publicItem` in `convex/ops.js` | `npm run ops:feedback -- submit` or `set-status`, `ops.py drain` (+ `npm run ops:snapshot`) |
+| Improvements | `feedback.open`, `feedback.byStatus`, `feedback.items` | Convex `opsFeedbackCounts` (all-time counts by status) and the 100 most recently updated `feedback` rows filtered through `publicItem` in `convex/ops.js` | `npm run ops:feedback -- submit` or `set-status`, `bun run packages/convex-mirror/src/ops.ts drain` (+ `npm run ops:snapshot`) |
 
 The public `ops:dashboard` query accepts a `days` window from 1 to 90 UTC days (default 14). In the committed snapshot at `public/ops-dashboard.json` (`generatedAt`: `2026-12-16T15:05:59.213Z`), the 14-day window records `$0.012` Modal spend per verified result and `44.0 thousand` total tokens per verified result across 34,375 verified pool results, against the `$10` daily Modal budget. Any dollar or token figure quoted from the dashboard must carry its `generatedAt` timestamp.
 
 ## Privacy boundary: public vs redacted and private fields
 
-The privacy policy lives in `packages/convex-mirror/convex/opsPrivacy.json` and is enforced at three points: client-side in `packages/convex-mirror/ops.py` before spooling, server-side in `packages/convex-mirror/convex/ops.js` on mutation and again on read in `publicItem`, plus fail-closed checks in `ops.py snapshot` (`check_public`) and `src/lib/ops-dashboard.test.ts`.
+The privacy policy lives in `packages/convex-mirror/convex/opsPrivacy.json` and is enforced at three points: client-side in `packages/convex-mirror/src/ops.ts` before spooling, server-side in `packages/convex-mirror/convex/ops.js` on mutation and again on read in `publicItem`, plus fail-closed checks in `ops.ts snapshot` (`checkPublic`) and `src/lib/ops-dashboard.test.ts`.
 
 ### Feedback fields (`convex/opsFields.js` and `convex/ops.js`)
 

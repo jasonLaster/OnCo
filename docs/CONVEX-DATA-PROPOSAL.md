@@ -1,6 +1,7 @@
 # Moving OnCo's data off git and onto Convex
 
 > Historical record, 13 December 2026. Current reference: [Convex in OnCo](convex/README.md).
+> Superseded on 16 December 2026: the owner decided to make Convex the source of truth for content. The Python tools named below were removed in `79a4573fc` and `29081b84d`. Status: [Cutover to Convex](convex/CUTOVER.md).
 
 *Draft for review, 13 December 2026. No data has moved.* The original measurements below describe
 `745cf2668` on the working branch. The [cutover tests](ingestion/CONVEX-CUTOVER-TESTS.md) use a later inventory

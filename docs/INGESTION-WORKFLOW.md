@@ -446,7 +446,7 @@ one definition of input tokens.
 
 ### Mirroring the ledger and switching coordinators
 
-Git and `docs/ingestion/ledger.jsonl` remain authoritative by default (`ONCO_LEDGER_SOURCE=file`).
+The ingestion ledger still defaults to the file `docs/ingestion/ledger.jsonl` (`ONCO_LEDGER_SOURCE=file`); switching ledger authority to Convex waits on the owner decision tracked in [Cutover status](convex/CUTOVER.md).
 Use the mirror's existing loopback-only `packages/convex-mirror/.convex/onco-local.json` or set both
 `ONCO_MIRROR_SITE` and `ONCO_MIRROR_TOKEN` in the environment. Only the explicit environment pair can
 select an approved HTTPS Convex site. Never put credentials in a brief, a command argument or the ledger.
@@ -498,7 +498,7 @@ with the file, reconcile any differences and restore the verified export before 
 The race test writes synthetic events. Run it **only on a disposable deployment**. From
 `packages/convex-mirror` run `CONVEX_AGENT_MODE=anonymous npx convex dev --local-cloud-port 3410 --local-site-port 3411 --codegen disable --typecheck disable`.
 Configure its own local mirror token, then from the root run
-`ONCO_LEDGER_RACE=1 python3 -m unittest discover -s packages/convex-mirror -p test_ledger.py`.
+`ONCO_LEDGER_RACE=1 bun test packages/convex-mirror/src/mirror.test.ts`.
 Use a separate clean deployment for parity.
 
 ### Counting verified results

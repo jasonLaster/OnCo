@@ -8,10 +8,32 @@ OnCo is a public, cited knowledge graph of oncology, aiming at total information
 
 ## Two surfaces, one source of truth
 
-1. **The public site** is a static Next.js export (`next.config.ts`: `output: "export"`) built from `src/data` in Git. Content pages read no database.
-2. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only public Convex queries.
-3. **Git is authoritative.** Convex holds a shadow edition of the evidence graph, the Explorer's read model, the ingestion ledger mirror and ops telemetry.
-4. **One page crosses the line:** `/admin/ops/` reads a public aggregate query in the browser when `NEXT_PUBLIC_OPS_CONVEX_URL` is set, falling back to `public/ops-dashboard.json`.
+1. **Convex is the source of truth for content.** The owner decided this on 16 December 2026. Content means
+   the catalogue entities (kind `entity`), the full-text result rows (`paper-result`), the argument graph
+   (`claim`, `defeater`, `binding`, `cohort`, `decision-model`, `model-input`, `consumer`, `slice` and
+   `cohort-protocol`), the ingestion ledger and operations telemetry. Convex checks each body against the
+   schemas this repository defines (`EntitySchema`, `PaperResultSchema`, `GRAPH_SCHEMAS`) and records each
+   export as an immutable edition (`dataEditions`) with SHA-256 manifest and content hashes. The ledger still
+   defaults to the file `docs/ingestion/ledger.jsonl` (`ONCO_LEDGER_SOURCE=file`). Its switch is tracked on
+   the same status page.
+2. **Git holds the software and one pin.** Code, Zod schemas, tests, the interface, documentation and
+   `convex-edition.lock.json`, which names the edition a build reads.
+3. **The public site** is a static Next.js export (`next.config.ts`: `output: "export"`). Content pages make
+   no database call in the browser. With `ONCO_CONTENT_SOURCE=convex-edition` the build reads the pinned
+   edition. Without it the build reads the content modules under `src/data/`, and until the default changes
+   that is how the live site is built.
+4. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only the public
+   `explorer:*` Convex queries. It ships no corpus.
+5. **One page crosses the line:** `/admin/ops/` reads `ops:dashboard` in the browser when
+   `NEXT_PUBLIC_OPS_CONVEX_URL` is set, and the committed snapshot `public/ops-dashboard.json` otherwise.
+6. **The Convex tooling has one runtime.** The command-line tools in `packages/convex-mirror/src/`
+   (`ops.ts`, `mirror.ts`, `evidence-cli.ts`, `shadow-sync.ts`, `explorer-sync.ts`, `edition-cutover.ts`) and
+   the Explorer in `packages/convex-explorer/` run on Bun and TypeScript.
+
+**The switchover is not finished.** The content modules under `src/data/` are still in Git. They are removed
+after a hosted Convex deployment and its backup have been verified and the edition loader has become the
+default. [Cutover status](docs/convex/CUTOVER.md) lists what has landed, with the evidence for each line, and
+what still waits.
 
 The same corpus ships as:
 
@@ -65,7 +87,8 @@ Every treatment with a small-molecule structure shows the exact molecule as a sl
 ## Repository layout
 
 ```
-src/data/            The corpus: TypeScript records, one array per kind or theme
+convex-edition.lock.json  Pinned Convex edition manifest and content hashes for edition builds
+src/data/            Content modules replaced by the pinned edition at switchover (one array per kind or theme)
   index.ts           ALL_INPUTS: every array that becomes part of the graph
   cancers.ts, drugs.ts, targets.ts, technologies.ts, companies.ts, institutions.ts, ...
   spikes/            Per-cancer deep dives merged into the cancer records at load time
@@ -83,12 +106,12 @@ src/app/             Next.js App Router pages; src/app/[kind]/ renders kind inde
 src/components/      UI: EntityDetail, EntityBrowser, Wireframe3D and schematics, Tip (tooltips), OpsDashboard, maps
 scripts/             Fetchers, checks and build scripts (API, feeds, factcheck, audit, dedupe, provenance, ship)
   reasoning/         Full-text ingestion, verification, argument-graph lint/reports and eval suites
-  convex/            Convex shadow/export helpers
+  convex/            Convex edition export, rebuild and parity helpers
 public/              Self-hosted structures, logos, portraits, snapshots (including ops-dashboard.json), static JSON API under /api/v1/
 packages/
   onco-cli/          Command-line client (`npx onco-cc`) over the static API
   onco-mcp/          Model Context Protocol server (`npx -y onco-mcp`) over the static API
-  convex-mirror/     Convex shadow store schema, queries, mutations, Python CLIs and Bun Explorer sync
+  convex-mirror/     Convex store schema, queries, mutations and Bun TypeScript CLIs (ops, mirror, evidence, Explorer sync, cutover)
   convex-explorer/   Standalone read-only React and Vite app over public Convex queries
 mcp/                 In-checkout repository MCP server (`npm run mcp`)
 docs/                Documentation index (docs/README.md), product and architecture docs, plus convex/, evals/, ingestion/ and ops/

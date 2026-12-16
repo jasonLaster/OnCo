@@ -2,20 +2,21 @@
 
 Use this CLI to file process findings, track their triage and measured impact, sync Modal compute and token telemetry into Convex, and refresh the committed snapshot (`public/ops-dashboard.json`) that serves `/admin/ops/`. For what each dashboard panel shows, the live-or-snapshot loading rule, and which feedback fields are public versus redacted or private, see [the operations overview](README.md).
 
-Run the Python CLI from any checkout. It needs only the standard library and the mirror's
-ignored loopback configuration, or the pair `ONCO_MIRROR_SITE` and `ONCO_MIRROR_TOKEN`
-in the environment. Keep credentials out of arguments, feedback, Git and chat.
+Run the Bun CLI (`packages/convex-mirror/src/ops.ts`) from any checkout. It uses Bun with
+Node standard libraries and the mirror's ignored loopback configuration, or the pair
+`ONCO_MIRROR_SITE` and `ONCO_MIRROR_TOKEN` in the environment. Keep credentials out of
+arguments, feedback, Git and chat.
 
 ## File one finding
 
 ```sh
-ops=packages/convex-mirror/ops.py
-python3 "$ops" feedback submit --area gate --severity high \
+ops=packages/convex-mirror/src/ops.ts
+bun run "$ops" feedback submit --area gate --severity high \
   --title "Workers repeat a failing check" \
   --observation "The same failure recurred on an unchanged base" \
   --evidence "Wave summaries" --proposal "Compare with a single baseline" \
   --metric "Repeated failed jobs per wave" --role worker
-python3 "$ops" feedback list --status open
+bun run "$ops" feedback list --status open
 ```
 
 Use a short public description. The title, evidence label, optional `--expected-saving`,
@@ -28,9 +29,9 @@ the original ID and preserves triage.
 ## Sync and refresh
 
 ```sh
-python3 "$ops" sync --since 2026-12-11
-python3 "$ops" drain
-python3 "$ops" snapshot --out public/ops-dashboard.json
+bun run "$ops" sync --since 2026-12-11
+bun run "$ops" drain
+bun run "$ops" snapshot --out public/ops-dashboard.json
 ```
 
 Use `sync-modal`, `sync-billing` or `sync-tokens` independently. The npm equivalents are
@@ -69,9 +70,9 @@ owner and record a baseline for the proposed metric. Mark duplicates or unsuppor
 proposals rejected. Record progress in the status history.
 
 ```sh
-python3 "$ops" feedback set-status "$id" triaged --owner coordinator
-python3 "$ops" feedback set-status "$id" in_progress
-python3 "$ops" feedback set-status "$id" done --resolved-by "$commit" --effect "$before_after"
+bun run "$ops" feedback set-status "$id" triaged --owner coordinator
+bun run "$ops" feedback set-status "$id" in_progress
+bun run "$ops" feedback set-status "$id" done --resolved-by "$commit" --effect "$before_after"
 ```
 
 Close only after comparing the stated metric before and after on comparable work.

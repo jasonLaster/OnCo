@@ -1,0 +1,596 @@
+{
+  "34221117": [
+    {
+      "id": "p395-drc-chemo-complications",
+      "cohort": "p395-drc-bmmh-obs",
+      "population": "Breast and cervical cancer patients receiving intravenous cytotoxic chemotherapy at Biamba Marie Mutombo Hospital during the five-day mentored observation week",
+      "endpoint": "Patients receiving intravenous cytotoxic chemotherapy without complications during mentored observation week",
+      "endpointType": "safety",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "nAnalysed": 12,
+      "measure": "Patients treated without complications",
+      "measureUnit": "patients",
+      "groups": [
+        {
+          "group": "Breast and cervical cancer patients treated during observation week",
+          "n": 12,
+          "summary": {
+            "statistic": "observed",
+            "value": 12
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8225332/",
+        "location": "Results",
+        "text": "Twelve patients received intravenous cytotoxic chemotherapy agents during the week of observation by the newly trained staff with no complications."
+      },
+      "context": {
+        "location": "Results",
+        "text": "There were no reported severe cases of neutropenia, thrombocytopenia, dehydration or the need for interim hospitalisation."
+      }
+    },
+    {
+      "id": "p395-drc-chemo-infusion-cost",
+      "cohort": "p395-drc-bmmh-unit",
+      "population": "Breast and cervical cancer patients treated at the Biamba Marie Mutombo Hospital chemotherapy infusion unit in Kinshasa",
+      "endpoint": "Average cost of chemotherapy infusion per patient",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Average cost of chemotherapy infusion",
+      "measureUnit": "USD per patient",
+      "groups": [
+        {
+          "group": "Biamba Marie Mutombo Hospital chemotherapy unit",
+          "summary": {
+            "spread": {
+              "type": "range",
+              "lower": 250,
+              "upper": 300
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8225332/",
+        "location": "Results, Access to cancer medicines",
+        "text": "The average cost of infusion for chemotherapy at BMMH was $250–300/patient."
+      }
+    },
+    {
+      "id": "p395-drc-chemo-courses-purchased",
+      "cohort": "p395-drc-bmmh-unit",
+      "population": "Cytotoxic chemotherapy courses procured for breast and cervical cancer care at Biamba Marie Mutombo Hospital",
+      "endpoint": "Purchased cytotoxic chemotherapy courses/infusions",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "measure": "Purchased chemotherapy courses/infusions",
+      "measureUnit": "courses",
+      "groups": [
+        {
+          "group": "Cervical cancer",
+          "summary": {
+            "statistic": "observed",
+            "value": 500
+          }
+        },
+        {
+          "group": "Breast cancer",
+          "summary": {
+            "statistic": "observed",
+            "value": 500
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8225332/",
+        "location": "Results, Access to cancer medicines",
+        "text": "Cytotoxic chemotherapy for 500 courses/infusions of therapy for cervix cancer and 500 course/infusions for breast cancer were purchased."
+      }
+    }
+  ],
+  "34366850": [
+    {
+      "id": "p395-sahpra-nce-2020-median",
+      "cohort": "p395-sahpra-nce-2020",
+      "population": "New chemical entities (including biologicals) approved by SAHPRA in 2020",
+      "endpoint": "Median overall approval timeline for new chemical entities in 2020",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "nAnalysed": 155,
+      "measure": "Median overall approval timeline",
+      "measureUnit": "calendar days",
+      "timepoint": "2020",
+      "groups": [
+        {
+          "group": "SAHPRA 2020 NCEs",
+          "n": 155,
+          "summary": {
+            "statistic": "median",
+            "value": 783
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "TABLE 3",
+        "text": "Median overall approval timeline | 1,175 | 1726 | 1,466 | 2,124 | — | 783"
+      },
+      "context": {
+        "location": "TABLE 3",
+        "text": "Number of NCEs approved | 31 | 33 | 42 | 15 | — | 155"
+      }
+    },
+    {
+      "id": "p395-sahpra-nce-2015-2018-medians",
+      "cohort": "p395-sahpra-nce-historical",
+      "population": "New chemical entities approved by MCC (2015 to 2017) and SAHPRA (2018) in South Africa",
+      "endpoint": "Historical median overall approval timelines for new chemical entities (2015 to 2018)",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "repeated-measurement",
+      "analysis": "secondary",
+      "measure": "Median overall approval timeline",
+      "measureUnit": "calendar days",
+      "timepoint": "2015 to 2018",
+      "missingData": "No data were available for 2019 because SAHPRA was unable to operate during that period.",
+      "groups": [
+        {
+          "group": "MCC 2015",
+          "n": 31,
+          "summary": {
+            "statistic": "median",
+            "value": 1175
+          }
+        },
+        {
+          "group": "MCC 2016",
+          "n": 33,
+          "summary": {
+            "statistic": "median",
+            "value": 1726
+          }
+        },
+        {
+          "group": "MCC 2017",
+          "n": 42,
+          "summary": {
+            "statistic": "median",
+            "value": 1466
+          }
+        },
+        {
+          "group": "SAHPRA 2018",
+          "n": 15,
+          "summary": {
+            "statistic": "median",
+            "value": 2124
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "TABLE 3",
+        "text": "Median overall approval timeline | 1,175 | 1726 | 1,466 | 2,124 | — | 783"
+      },
+      "context": {
+        "location": "TABLE 3",
+        "text": "Number of NCEs approved | 31 | 33 | 42 | 15 | — | 155"
+      }
+    },
+    {
+      "id": "p395-sahpra-nce-2020-vs-2018-change",
+      "cohort": "p395-sahpra-nce-2020",
+      "population": "New chemical entities approved by SAHPRA in 2020 compared with 2018",
+      "endpoint": "Relative change in median overall approval timeline for new chemical entities (2020 vs 2018)",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "measure": "Relative change in median overall approval timeline",
+      "measureUnit": "percent",
+      "timepoint": "2020 vs 2018",
+      "groups": [
+        {
+          "group": "SAHPRA 2020 vs SAHPRA 2018",
+          "summary": {
+            "statistic": "observed",
+            "value": 63,
+            "direction": "decrease"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "Results, Target and Approval Times",
+        "text": "The median overall approval timeline for NCEs (783 calendar days) decreased by 63% in 2020 compared to the highest median overall approval timeline for NCEs (2,124 calendar days) that was recorded in 2018 (Table 3)."
+      }
+    },
+    {
+      "id": "p395-sahpra-2020-all-bau-vs-bl",
+      "cohort": "p395-sahpra-2020-all",
+      "population": "New chemical entities and generic product applications approved by SAHPRA in 2020",
+      "endpoint": "Overall median approval timeline by review stream (NCEs and generics combined)",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Median overall approval timeline",
+      "measureUnit": "calendar days",
+      "timepoint": "2020",
+      "groups": [
+        {
+          "group": "Business-as-usual (BAU) stream",
+          "summary": {
+            "statistic": "median",
+            "value": 792
+          }
+        },
+        {
+          "group": "Backlog (BL) stream",
+          "summary": {
+            "statistic": "median",
+            "value": 257
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "Results, Target and Approval Times",
+        "text": "The overall median approval timeline for both the NCEs and generic product applications was 792 calendar days in the BAU stream and 257 calendar days in the BL stream in 2020 (Figure 2)."
+      },
+      "context": {
+        "location": "Methods, Study Tool and Data Collection Process",
+        "text": "Data were collected to reflect the median regulatory review timelines for NCEs (including biologicals) and generics from the date of receipt of the application (prior to February 1, 2018 = BL; after February 1, 2018 = BAU) to the date of approval in 2020."
+      }
+    },
+    {
+      "id": "p395-sahpra-2020-nce-bau-vs-bl",
+      "cohort": "p395-sahpra-nce-2020",
+      "population": "New chemical entities approved by SAHPRA in 2020 across BAU and BL review streams",
+      "endpoint": "Overall median approval timeline for new chemical entities by review stream",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Median overall approval timeline",
+      "measureUnit": "calendar days",
+      "timepoint": "2020",
+      "groups": [
+        {
+          "group": "BAU stream (NCEs)",
+          "summary": {
+            "statistic": "median",
+            "value": 961
+          }
+        },
+        {
+          "group": "BL stream (NCEs)",
+          "summary": {
+            "statistic": "median",
+            "value": 303
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "Results, Target and Approval Times",
+        "text": "The overall approval timeline for NCEs was 961 calendar days and 303 calendar days for the BAU stream and the BL stream, respectively."
+      }
+    },
+    {
+      "id": "p395-sahpra-2020-nce-bl-reduction",
+      "cohort": "p395-sahpra-nce-2020",
+      "population": "New chemical entities approved by SAHPRA in 2020 in the BL stream versus BAU stream",
+      "endpoint": "Relative reduction in approval timeline for new chemical entities in BL versus BAU stream",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Relative change in approval timeline",
+      "measureUnit": "percent",
+      "timepoint": "2020",
+      "groups": [
+        {
+          "group": "BL stream vs BAU stream (NCEs)",
+          "summary": {
+            "statistic": "observed",
+            "value": 68,
+            "direction": "decrease"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "Results, Target and Approval Times",
+        "text": "The time taken to approve NCEs using the FRPs applied in the BL stream was 68% quicker than the time taken to approve NCEs in the BAU stream."
+      }
+    },
+    {
+      "id": "p395-sahpra-2020-generics-bau-vs-bl",
+      "cohort": "p395-sahpra-generics-2020",
+      "population": "Generic product applications approved by SAHPRA in 2020 across BAU and BL review streams",
+      "endpoint": "Overall median approval timeline for generics by review stream",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Median overall approval timeline",
+      "measureUnit": "calendar days",
+      "timepoint": "2020",
+      "groups": [
+        {
+          "group": "BAU stream (generics)",
+          "summary": {
+            "statistic": "median",
+            "value": 756
+          }
+        },
+        {
+          "group": "BL stream (generics)",
+          "summary": {
+            "statistic": "median",
+            "value": 246
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "Results, Target and Approval Times",
+        "text": "The overall approval timeline for generics was 756 calendar days for the BAU stream and 246 calendar days for the BL stream."
+      }
+    },
+    {
+      "id": "p395-sahpra-2020-generics-bl-reduction",
+      "cohort": "p395-sahpra-generics-2020",
+      "population": "Generic product applications approved by SAHPRA in 2020 in the BL stream versus BAU stream",
+      "endpoint": "Relative reduction in approval timeline for generics in BL versus BAU stream",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Relative change in approval timeline",
+      "measureUnit": "percent",
+      "timepoint": "2020",
+      "groups": [
+        {
+          "group": "BL stream vs BAU stream (generics)",
+          "summary": {
+            "statistic": "observed",
+            "value": 68,
+            "direction": "decrease"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "Results, Target and Approval Times",
+        "text": "The overall approval timeline for generics decreased by 68% in the BL stream when compared to the timelines observed for the approval of generics in the BAU stream."
+      }
+    },
+    {
+      "id": "p395-sahpra-2020-bl-nce-by-model",
+      "cohort": "p395-sahpra-bl-nce-2020",
+      "population": "New chemical entities approved by SAHPRA in 2020 in the BL stream",
+      "endpoint": "Overall median approval timeline for BL-stream new chemical entities by review model",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "measure": "Median overall approval timeline",
+      "measureUnit": "calendar days",
+      "timepoint": "2020",
+      "groups": [
+        {
+          "group": "Full review model",
+          "summary": {
+            "statistic": "median",
+            "value": 336
+          }
+        },
+        {
+          "group": "Abridged review model",
+          "summary": {
+            "statistic": "median",
+            "value": 303
+          }
+        },
+        {
+          "group": "Verification model",
+          "summary": {
+            "statistic": "median",
+            "value": 236
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "Results, Target and Approval Times",
+        "text": "The overall median approval timeline for NCEs in the BL stream was 336 calendar days using the full review model, 303 calendar days using the abridged review model, and 236 calendar days using the verification model."
+      }
+    },
+    {
+      "id": "p395-sahpra-2020-bl-nce-model-changes",
+      "cohort": "p395-sahpra-bl-nce-2020",
+      "population": "New chemical entities approved by SAHPRA in 2020 in the BL stream using facilitated regulatory pathways versus full review",
+      "endpoint": "Relative reduction in BL-stream new chemical entity approval timeline versus full review",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "measure": "Relative change in approval timeline",
+      "measureUnit": "percent",
+      "timepoint": "2020",
+      "groups": [
+        {
+          "group": "Abridged review vs full review (NCEs)",
+          "summary": {
+            "statistic": "observed",
+            "value": 10,
+            "direction": "decrease"
+          }
+        },
+        {
+          "group": "Verification model vs full review (NCEs)",
+          "summary": {
+            "statistic": "observed",
+            "value": 30,
+            "direction": "decrease"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "Results, Target and Approval Times",
+        "text": "The use of FRPs demonstrated a decrease of 10% for abridged review of NCEs and a decrease of 30% for verification of NCEs when compared to the time taken to conduct a full review of NCEs in the BL stream."
+      }
+    },
+    {
+      "id": "p395-sahpra-2020-bl-generics-by-model",
+      "cohort": "p395-sahpra-bl-generics-2020",
+      "population": "Generic product applications approved by SAHPRA in 2020 in the BL stream",
+      "endpoint": "Overall median approval timeline for BL-stream generics by review model",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "measure": "Median overall approval timeline",
+      "measureUnit": "calendar days",
+      "timepoint": "2020",
+      "groups": [
+        {
+          "group": "Full review model",
+          "summary": {
+            "statistic": "median",
+            "value": 251
+          }
+        },
+        {
+          "group": "Abridged review model",
+          "summary": {
+            "statistic": "median",
+            "value": 261
+          }
+        },
+        {
+          "group": "Verification model",
+          "summary": {
+            "statistic": "median",
+            "value": 199
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "Results, Target and Approval Times",
+        "text": "The overall median approval timeline for generics in the BL stream was 251 calendar days, 261 calendar days, and 199 calendar days, using the full review model, the abridged review model, and the verification model, respectively."
+      }
+    },
+    {
+      "id": "p395-sahpra-2020-bl-generics-verification-change",
+      "cohort": "p395-sahpra-bl-generics-2020",
+      "population": "Generic product applications approved by SAHPRA in 2020 in the BL stream using verification versus full review",
+      "endpoint": "Relative change in BL-stream generic approval timeline for verification versus full review",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "measure": "Relative change in approval timeline",
+      "measureUnit": "percent",
+      "timepoint": "2020",
+      "groups": [
+        {
+          "group": "Verification model vs full review (generics)",
+          "summary": {
+            "statistic": "observed",
+            "value": 21,
+            "direction": "decrease"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "Results, Target and Approval Times",
+        "text": "The time taken to review a generic application in the BL stream, using the verification model was 21% less than the time taken using the full review model."
+      }
+    },
+    {
+      "id": "p395-sahpra-2020-bl-generics-abridged-change",
+      "cohort": "p395-sahpra-bl-generics-2020",
+      "population": "Generic product applications approved by SAHPRA in 2020 in the BL stream using abridged versus full review",
+      "endpoint": "Relative change in BL-stream generic approval timeline for abridged versus full review",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "measure": "Relative change in approval timeline",
+      "measureUnit": "percent",
+      "timepoint": "2020",
+      "groups": [
+        {
+          "group": "Abridged review vs full review (generics)",
+          "summary": {
+            "statistic": "observed",
+            "value": 4,
+            "direction": "increase"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "Results, Target and Approval Times",
+        "text": "An increase of 4% was observed in the application of the abridged review model when compared to the time taken to conduct a full review of generics in the BL stream."
+      }
+    },
+    {
+      "id": "p395-sahpra-assessors-bau",
+      "cohort": "p395-sahpra-assessors-2020",
+      "population": "Assessors appointed by SAHPRA to review applications for market authorization",
+      "endpoint": "Proportion of SAHPRA assessors allocated exclusively to the BAU review stream",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "analysisUnit": "stakeholders",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "nAnalysed": 113,
+      "assessment": "2020 SAHPRA assessor allocation",
+      "groups": [
+        {
+          "group": "Assessors allocated to BAU stream only",
+          "numerator": 57,
+          "denominator": 113
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342884/",
+        "location": "Results, Comparative Assessment of Regulatory Review Processes and Milestones",
+        "text": "SAHPRA appointed a total of 113 assessors to review applications for market authorization, of whom 57 were allocated to review applications for BAU only."
+      }
+    }
+  ]
+}

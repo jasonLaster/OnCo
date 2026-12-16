@@ -6,7 +6,7 @@
  */
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isDeepStrictEqual, parseArgs } from "node:util";
+import { parseArgs } from "node:util";
 import { recordFromEntity, sentences, type EntityLike } from "@/lib/ask";
 import type { PaperResult } from "@/lib/paper-result";
 import type { Paper, Trial } from "@/lib/schema";
@@ -114,9 +114,17 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
     if (card === undefined || typeof verified !== "number") return;
     const arm = index === undefined ? undefined : o.arms[index];
     const notes = arm ? [arm.note] : o.arms.map(a => a.note);
-    if (notes.some(note => note && (/\bdifferent (?:cut|analysis)\b/i.test(note)
-      || (field === "n" && /\b(?:denominator|includes? all randomi[sz]ed)\b/i.test(note))
-      || (field === "pValue" && /\b(?:abstract|different test)\b/i.test(note))))) return;
+    for (const note of notes) {
+      if (!note) continue;
+      if (/\bdifferent (?:cut|analysis)\b/i.test(note)) return;
+      if (field === "n" && /\b(?:denominator|includes? all randomi[sz]ed)\b/i.test(note)) return;
+      if (field === "pValue") {
+        if (/\bdifferent test\b/i.test(note)) return;
+        // Disclosing a conflicting abstract should not hide the full-text P from comparison.
+        const abstractConflict = "sourceConflict" in r && /^abstract\b/i.test(r.sourceConflict?.location ?? "");
+        if (!abstractConflict && /\babstract\b/i.test(note)) return;
+      }
+    }
     checked++;
     if (!agrees(card, verified, field)) differences.push({ trial, pmid, endpoint: o.endpoint, row: rowId(r), arm: arm?.name, field, card, verified });
   }
@@ -159,15 +167,12 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
   return checked;
 }
 
-// 030f40544. Pin the exact exceptions so fixing one cannot pay for a new one.
+// Preserve coverage independently of the zero limits on discrepancies.
 const floors = {
   linkedTrials: 597, outcomes: 1321, withFullText: 562, compared: 49, fields: 148,
   fullTextPapers: 1494, conflictPmids: 505, conflictRows: 2215, paperPmids: 505, askPmids: 258,
 };
-const knownStale = ["22661320", "25047029", "39288781", "39388649", "39775044", "40240201", "42032072", "42224490", "42664473"];
-// NALA's card follows the abstract, its full-text Results give the other P.
-const knownDifferences: Difference[] = [{ trial: "nala", pmid: "32678716", endpoint: "Overall survival",
-  row: "b25-nala-os", arm: undefined, field: "pValue", card: 0.2098, verified: 0.2086 }];
+const limits = { differences: 0, stale: 0, unreferenced: 0 };
 
 export function evaluateConsistency(trials: Card[], papers: Article[], results: Results) {
   const differences: Difference[] = [];
@@ -244,12 +249,10 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
   const counts = { linkedTrials, outcomes, withFullText, compared, fields, fullTextPapers, conflictPmids, conflictRows, paperPmids, askPmids,
     differences: differences.length, stale: stalePapers.length, unreferenced: unreferenced.length };
   const belowFloor = Object.entries(floors).filter(([k, n]) => counts[k as keyof typeof floors] < n).map(([k, n]) => k + " below " + n);
-  if (differences.length > knownDifferences.length || differences.some(d => !knownDifferences.some(k => isDeepStrictEqual(d, k)))) {
-    belowFloor.push("New trial differences");
-  }
-  if (stalePapers.length > knownStale.length || stalePapers.some(s => !knownStale.includes(s.pmid))) belowFloor.push("New stale caveats");
-  if (unreferenced.length) belowFloor.push("Unreferenced conflicts");
-  return { counts, floors: { ...floors, stale: knownStale.length, differences: knownDifferences.length }, differences, stalePapers, unreferenced, withoutAsk, belowFloor };
+  if (counts.differences > limits.differences) belowFloor.push("New trial differences");
+  if (counts.stale > limits.stale) belowFloor.push("New stale caveats");
+  if (counts.unreferenced > limits.unreferenced) belowFloor.push("Unreferenced conflicts");
+  return { counts, floors: { ...floors, ...limits }, differences, stalePapers, unreferenced, withoutAsk, belowFloor };
 }
 export type ConsistencyReport = ReturnType<typeof evaluateConsistency>;
 

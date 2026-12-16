@@ -184,7 +184,6 @@ export const nsclcResectedAdjuvantPapers: PaperInput[] = [
     ],
     whatItMeans: "KEYNOTE-671 was the first perioperative checkpoint-inhibitor trial to demonstrate a statistically significant overall survival gain, though it cannot separate how much came from the neoadjuvant cycles versus the adjuvant year.",
     caveats: [
-      "Read from the abstract only.",
       "Both arms receive perioperative treatment or placebo; the trial does not isolate the contribution of the 13 adjuvant pembrolizumab cycles after neoadjuvant treatment.",
       "Superseded for longer follow-up by the 5-year update (PMID 42628840), though this is the analysis at which overall survival crossed its prespecified boundary.",
     ],
@@ -215,7 +214,6 @@ export const nsclcResectedAdjuvantPapers: PaperInput[] = [
     ],
     whatItMeans: "Perioperative durvalumab continues to delay recurrence in resectable lung cancer without EGFR or ALK drivers, but an overall survival benefit has not yet been shown.",
     caveats: [
-      "Read from the abstract only.",
       "Both event-free survival and overall survival remain interim analyses, and follow-up (median 25.9 months in censored patients) is still relatively short for overall survival.",
       "Like KEYNOTE-671, the design does not isolate the effect of the adjuvant durvalumab phase after neoadjuvant treatment.",
     ],
@@ -245,7 +243,6 @@ export const nsclcResectedAdjuvantPapers: PaperInput[] = [
     ],
     whatItMeans: "Adjuvant nivolumab after upfront surgery did not reduce relapse even in tumours with high PD-L1 expression, contrasting with IMpower010 and complicating the case for adjuvant-only checkpoint therapy.",
     caveats: [
-      "Read from the abstract only.",
       "Open-label trial against observation; overall survival was not formally tested because disease-free survival did not cross significance.",
       "No corpus trial record exists for ANVIL (NCT02595944).",
     ],

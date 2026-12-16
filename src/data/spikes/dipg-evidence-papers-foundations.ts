@@ -80,7 +80,6 @@ export const dipgFoundationPapers: PaperInput[] = [
     caveats: [
       "The abstract states the survival difference in words and gives no medians, counts or follow-up.",
       "42 tumours from a retrospective collection; a group difference is not a prediction for one child.",
-      "Read from the indexed abstract only.",
     ],
     links: [doi("10.1007/s00401-012-0998-0", "Acta Neuropathologica 2012"), pubmed("22661320"), epmc("22661320")],
     cancers: [CX.dipg], targets: ["h3-3a", "tp53", "atrx", "pdgfra"], terms: ["h3k27m", "prognosis"], pathways: ["myc"] }),
@@ -787,7 +786,6 @@ export const dipgFoundationPapers: PaperInput[] = [
     caveats: [
       "Most samples came from autopsy, so the pattern of spread describes the end of the illness and not the time of diagnosis.",
       "The suggestion about radiotherapy fields is an inference from pathology, not a test of wider radiotherapy.",
-      "Read from the indexed abstract only.",
     ],
     links: [doi("10.1007/s00401-014-1319-6", "Acta Neuropathologica 2014"), pubmed("25047029"), epmc("25047029")],
     cancers: [CX.dipg], targets: ["h3-3a", "acvr1", "pik3ca", "pdgfra"], terms: ["h3k27m", "radiotherapy"] }),

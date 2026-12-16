@@ -1,6 +1,7 @@
 # Eval coverage map and gap audit
 
-The extraction and consistency baselines below use `030f40544` (16 December 2026). Earlier Ask and efficiency
+The extraction baseline uses `030f40544`. The consistency baseline includes the NALA and access caveat corrections
+on top of `5409c552b` (16 December 2026). Earlier Ask and efficiency
 measurements retain their original dates and wave numbers. Rerun each command when the corpus changes.
 
 ## What is measured today
@@ -69,20 +70,20 @@ It checks existing quotations and attachments for consistency. The span verifier
 
 - **A. Trial cards.** 597 linked trials had 1,321 outcomes. For 562 outcomes the cited report or single linked
   paper had full-text results. Exact arm labels after normalisation, compatible endpoint types, units, population,
-  time and unambiguous analyses allowed 148 field checks on 49 outcomes. Skips do not count as agreement. One
-  difference remains on NALA (32678716). The overall survival card uses the abstract P of 0.2098. The Results
-  give 0.2086 and the result row carries a `sourceConflict`. The card lacks an explanation.
-- **B. Access caveats.** Of 1,494 papers with body results, nine still say the abstract alone was read in a
-  caveat. The PMIDs are 22661320, 25047029, 39288781, 39388649, 39775044, 40240201, 42032072, 42224490 and
-  42664473. For 42032072 the caveat concerns the mTOR association specifically, which also has a Results row.
+  time and unambiguous analyses allowed 148 field checks on 49 outcomes with **0 differences**. Skips do not
+  count as agreement. The [NALA](https://pmc.ncbi.nlm.nih.gov/articles/PMC7499616/) overall survival card uses
+  the stratified log-rank P = 0.2086 from Results. The card and the result row's `sourceConflict` both explain
+  that the abstract reports P = 0.2098.
+- **B. Access caveats.** The 1,494 papers with body results had **0 stale caveats**. The nine corrections
+  preserve study limitations, including the need for prospective confirmation of the mTOR association in PMID 42032072.
 - **C. Conflict notices.** All 2,215 rows across 505 PMIDs retained their conflict on the owning paper record.
   Zero rows lacked both a paper reference and an Ask notice. Ask's `recordFromEntity` produced at least one
   eligible notice for 258 PMIDs. The other 247 are listed in JSON under `withoutAsk`. Record attachment does
   not guarantee display in a particular answer.
 
-The ratchet checks coverage and pins the known discrepancies. A newly stale paper or different mismatch fails even
-when an earlier one is fixed. The tests restore the old I-PREDICT denominator error, switch a caveat back to the Gaza
-wording, and remove one notice while leaving other conflicts on the same record.
+The ratchet preserves coverage and fails on any trial difference, stale caveat or unreferenced conflict.
+Tests restore the old NALA P value with its disclosure intact, reintroduce the I-PREDICT denominator error and stale
+access statements, and remove one notice while leaving other conflicts on the same record.
 
 ### Token and compute efficiency regression
 
@@ -143,10 +144,9 @@ floor, with the probes unchanged at 13/15. Two honest gaps remain:
 
 ## Next
 
-1. Review the NALA card and nine stale caveats above, then tighten the consistency ratchet.
-2. Done for Ask's extractive composer (15 December 2026, above); the templated answers in `ask-compose.ts` reach it only
+1. Done for Ask's extractive composer (15 December 2026, above); the templated answers in `ask-compose.ts` reach it only
    through their extractive detail sentences.
-3. Run the twelve gold papers at `medium` and `high` on one model and score both with the gold eval before choosing a
+2. Run the twelve gold papers at `medium` and `high` on one model and score both with the gold eval before choosing a
    default effort.
-4. Add a supplement-only gold case once a supplement-matching image is available on Modal.
-5. Repeat the Phase 3B comparisons through the edition loader once available, including rendered pages.
+3. Add a supplement-only gold case once a supplement-matching image is available on Modal.
+4. Repeat the Phase 3B comparisons through the edition loader once available, including rendered pages.

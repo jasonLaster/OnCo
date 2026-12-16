@@ -1,5 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+import { evidenceTables } from "./evidenceSchema.js";
 
 // Small presence records let us check a complete edition without reading its payloads.
 export default defineSchema({
@@ -13,4 +14,5 @@ export default defineSchema({
   }).index("chunk", ["digest", "position"]).index("paper", ["pmid", "digest"]),
   editions: defineTable({ commit: v.string(), root: v.string(), format: v.string() })
     .index("revision", ["commit", "format"]),
+  ...evidenceTables,
 });

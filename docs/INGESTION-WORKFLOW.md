@@ -27,8 +27,14 @@ npx tsx scripts/reasoning/ingestion-audit.ts --top-backfill 30  # where another 
 npx tsx scripts/reasoning/ingestion-audit.ts --candidates --json > queue.json  # include trial papers with no results
 npx tsx scripts/reasoning/ingestion-audit.ts --slice metastatic-tnbc
 npx tsx scripts/reasoning/ingestion-audit.ts --paper 38422473   # one paper's scorecard, item by item
-npx tsx scripts/reasoning/ingestion-audit.ts --json             # everything, for a script
+npx tsx scripts/reasoning/ingestion-audit.ts --json             # summary for a script
+npx tsx scripts/reasoning/ingestion-audit.ts --scores-json > base.json  # once on the unedited wave base
+npx tsx scripts/reasoning/ingestion-audit.ts --paper 38422473 --baseline-json base.json  # score and change in points
 ```
+
+The coordinator can pull the compact score file from Modal once and supply it to every pool.
+A saved `--paper <pmid> --json` report also works for that PMID. With `--json`, the comparison adds
+`baseScore` and `delta`. An unscored paper has no measurable change, so its delta is null.
 
 The scoring lives in `src/lib/reasoning/ingestion-yield.ts` and is pure, so `ingestion-yield.test.ts` can feed it
 small corpora. A paper scores 0 to 100: 70 per cent for what its extracted results contain, 30 per cent for whether

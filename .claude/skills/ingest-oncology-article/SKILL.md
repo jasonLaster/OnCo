@@ -19,7 +19,7 @@ Its readers include patients.
 - Work in your own git worktree. Do not ship, push or set `ONCO_PRODUCT_APPROVED`: data ships on its own, product
   changes wait for the owner.
 - Run no Node on the laptop: no `node`, `npx`, `tsx`, `vitest`, `tsc`, `eslint` or `npm run`. Parallel worktrees ran
-  the host out of memory. Every script and test goes to Modal (below); the laptop keeps `git`, `rg`, `curl`, small
+  the host out of memory. Every script and test goes to Modal (below); the laptop keeps `git`, `grep`, `curl`, small
   `python3` and file edits. Four small reading tools are the exception and run locally, because they load no corpus
   build: `scripts/reasoning/pool-kit.ts`, `fulltext-digest.ts`, `ingestion-ledger.ts` and `check-results.ts` on one
   file. A Modal round trip for each paper lookup would cost more than it saves.
@@ -63,7 +63,7 @@ Its readers include patients.
 3. **Check what exists.** `--available` above names every corpus file that already keys the PMID. A paper another
    pool already took this round is not yours: CheckMate 9ER and TOWER each went into three pools in one wave. `--available` sees only merged files, not
    pools still running, so in a parallel round take only the PMIDs your brief assigns.
-   Search for the DOI and NCT id with `rg`; run `npm run dedupe` and, for a
+   Search for the DOI and NCT id with `grep -n` (or `rg -n`). Run `npm run dedupe` and, for a
    known paper, `ingestion-audit.ts --paper <pmid>`, both on Modal. Supplement the record that exists; do not write a second one.
 4. **Extract down the checklist**: primary efficacy with interval and test; overall survival and its maturity;
    grade 3 or higher harms and discontinuations; subgroups and any interaction test; `timeOrigin` (write

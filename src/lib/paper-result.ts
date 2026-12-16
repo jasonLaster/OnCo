@@ -539,7 +539,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       denominator: z.number().int().positive().optional(),
       confidenceInterval: percentInterval.optional(),
     })
-      .refine(g => (g.percent === undefined) !== (g.percentRange === undefined), "Give a percentage or a percentage range")
+      .refine(g => (g.percent === undefined) !== (g.percentRange === undefined), "Give a printed percent or percentRange. For counts alone (even one of one), use observed-proportion without inferring a percentage.")
       .refine(g => g.numerator === undefined || g.denominator === undefined || g.numerator <= g.denominator, "Numerator exceeds denominator")),
     difference: difference.optional(),
   }).refine(groupCountMatchesBasis, GROUP_COUNT_MESSAGE),
@@ -697,7 +697,7 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
       "A ratio margin without a p-value needs a confidence interval or bound on the same scale")
     .refine(r => !(r.confidenceInterval && r.confidenceBound), "Give a two-sided interval or a one-sided bound, not both")
     .refine(r => (r.perUnit === undefined) === (r.group !== undefined && r.referenceGroup !== undefined),
-      "A ratio compares a group with a reference group, or is per unit of a continuous predictor, not both")
+      "For a comparison give group and referenceGroup. For a continuous predictor give perUnit and omit both group fields.")
     .refine(r => r.model === undefined || r.adjustment !== "unadjusted" || !r.model.covariates, "An unadjusted ratio has no covariates")
     .refine(r => r.hazards === undefined || r.measure === "hazard-ratio", "Proportional hazards is an assumption of a hazard ratio")
     .refine(r => r.effectTime === undefined || r.measure === "hazard-ratio" || (r.measure === "rate-ratio" && !("at" in r.effectTime)),
@@ -1552,6 +1552,11 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
   const missing: number[] = [], incompleteContext: number[] = [];
   visitNumbers(result, (n, key, parent, row) => {
     if (printed.has(n)) return;
+    // A bare 1 (including "1 of 1") is also a count. A reported 100% needs its own printed figure.
+    if (result.kind === "reported-percentage" && key === "percent" && n === 100) {
+      missing.push(n);
+      return;
+    }
     // A probability can be transcribed on a percentage scale, including
     // the two limits of an interval around a percentage.
     if ((key === "percent" || (parent === "confidenceInterval" &&

@@ -49,6 +49,7 @@ function manifest(article: Element) {
 
 export function readTable(wrap: Element) {
   const label = content(wrap.querySelector(":scope > label"));
+  const caption = content(wrap.querySelector(":scope > caption"));
   const number = /\bTable\s*(\d+[a-z]?)\b/i.exec(label)?.[1]?.toLowerCase();
   const notes = [...wrap.querySelectorAll("fn")].map(content);
   for (const fn of wrap.querySelectorAll("fn")) fn.remove();
@@ -59,7 +60,7 @@ export function readTable(wrap: Element) {
   // JATS allows tr directly in table as well as within thead/tbody/tfoot.
   const rows = [...wrap.querySelectorAll("tr")].map(row =>
     [...row.querySelectorAll(":scope > th, :scope > td")].map(cell => tableText(cell.textContent ?? "")));
-  return { number, notes, rows, text: normalize(rows.flat().join(" ")) };
+  return { label, caption, number, notes, rows, text: normalize(rows.flat().join(" ")) };
 }
 
 /** Parse once per article. Separate structures before searching so that a

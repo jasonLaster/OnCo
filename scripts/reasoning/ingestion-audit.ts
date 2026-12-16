@@ -6,12 +6,15 @@
  *   npx tsx scripts/reasoning/ingestion-audit.ts --top-backfill 30
  *   npx tsx scripts/reasoning/ingestion-audit.ts --candidates --json
  *   npx tsx scripts/reasoning/ingestion-audit.ts --slice metastatic-tnbc
- *   npx tsx scripts/reasoning/ingestion-audit.ts --paper 32101663
+ *   npx tsx scripts/reasoning/ingestion-audit.ts --scores-json > base.json  (once per wave, or save --paper ID --json)
+ *   npx tsx scripts/reasoning/ingestion-audit.ts --paper 32101663 [--baseline-json base.json]
  *   npx tsx scripts/reasoning/ingestion-audit.ts --summary --json
  *
  * The score and checklist are defined in src/lib/reasoning/ingestion-yield.ts; the workflow that raises it is
  * docs/INGESTION-WORKFLOW.md.
  */
+import { readFileSync } from "node:fs";
+import { compareYield, yieldChange } from "./yield-baseline";
 import { argumentData, argumentGraph } from "../../src/data/reasoning";
 import { pilotPublications } from "../../src/data/reasoning/cohort-pilot";
 import { ArgumentGraph } from "../../src/lib/reasoning/argument";
@@ -24,6 +27,10 @@ const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
 const value = (name: string): string | undefined => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 const json = flag("--json");
+const baseline = value("--baseline-json");
+if (flag("--baseline-json") && (!baseline || baseline.startsWith("--") || !/^\d+$/.test(value("--paper") ?? "") || flag("--coverage") || flag("--scores-json"))) {
+  throw Error("Use --paper PMID --baseline-json FILE with a saved --scores-json or --paper PMID --json audit");
+}
 const inputs = corpusYieldInputs();
 const report = auditYield(inputs);
 
@@ -60,7 +67,9 @@ function summary(r: YieldReport): string {
   return out.join("\n");
 }
 
-if (flag("--coverage")) {
+if (flag("--scores-json")) {
+  console.log(JSON.stringify({ scores: Object.fromEntries(report.papers.map(p => [p.pmid, p.score])) }));
+} else if (flag("--coverage")) {
   const original = argumentGraph();
   const shadow = new ArgumentGraph(argumentData, original.results, { cancerParents: original.cancerParents, publications: pilotPublications });
   const selected = value("--paper");
@@ -88,12 +97,15 @@ if (flag("--coverage")) {
   });
   console.log(JSON.stringify(papers, null, json ? undefined : 2));
 } else if (value("--paper")) {
-  const p = report.papers.find(x => x.pmid === value("--paper"));
+  const pmid = value("--paper")!;
+  const p = report.papers.find(x => x.pmid === pmid);
+  const change = baseline ? compareYield(pmid, p?.score, JSON.parse(readFileSync(baseline, "utf8"))) : undefined;
+  const suffix = change ? "\n" + yieldChange(change) : "";
   if (!p) {
-    const miss = inputs.papers.find(x => x.pmid === value("--paper"));
-    const msg = miss ? `PMID ${miss.pmid} is in the corpus (${miss.id}) with NO extracted results: extract it from scratch.` : `PMID ${value("--paper")} is not in paper-results: new paper (check the corpus with npm run dedupe first).`;
-    console.log(json ? JSON.stringify({ pmid: value("--paper"), extracted: false, note: msg }) : msg);
-  } else console.log(json ? JSON.stringify(p, null, 1) : paperDetail(p));
+    const miss = inputs.papers.find(x => x.pmid === pmid);
+    const msg = miss ? `PMID ${pmid} is in the corpus (${miss.id}) with NO extracted results: extract it from scratch.` : `PMID ${pmid} is not in paper-results: new paper (check the corpus with npm run dedupe first).`;
+    console.log(json ? JSON.stringify({ pmid, extracted: false, note: msg, ...change }) : msg + suffix);
+  } else console.log(json ? JSON.stringify({ ...p, ...change }, null, 1) : paperDetail(p) + suffix);
 } else if (value("--slice")) {
   const s = report.bySlice.find(x => x.slice === value("--slice"));
   const ps = report.papers.filter(p => p.slices.includes(value("--slice")!)).sort((a, b) => a.score - b.score);

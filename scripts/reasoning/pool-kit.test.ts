@@ -1,5 +1,8 @@
 import { expect, it } from "vitest";
-import { describeKind } from "./pool-kit";
+import { PaperResultSchema } from "../../src/lib/paper-result";
+import { EvidenceLineSchema } from "../../src/lib/reasoning/argument";
+import { resultProblems } from "./result-problems";
+import { describeKind, kit } from "./pool-kit";
 
 it("distinguishes required schema fields and stricter batch checks", () => {
   const ratio = describeKind("relative-effect");
@@ -14,4 +17,19 @@ it("returns only the requested input shape and refuses invented fields", () => {
   expect(() => describeKind("correlation", "id")).toThrow("no field");
   expect(() => describeKind("correlation", "constructor")).toThrow("no field");
   expect(() => describeKind("survival")).toThrow("Choose a kind");
+});
+
+it("prints live enums, the lineage rule and both table shapes within eight examples", () => {
+  const output = kit();
+  expect(output).toContain("analysis (if stated): " + JSON.parse(describeKind("relative-effect", "analysis")).enum.join("|"));
+  expect(output).toContain("inference: " + EvidenceLineSchema.shape.inference.options.join("|"));
+  expect(output).toContain("crosses no effect");
+  const rows = output.split("\n").filter(line => line.startsWith("- {")).map(line => PaperResultSchema.parse(JSON.parse(line.slice(2))));
+  expect(rows).toHaveLength(8);
+  for (const row of rows) expect(resultProblems(row)).toEqual([]);
+  expect(rows.slice(0, 2).map(r => r.kind)).toEqual(["reported-percentage", "observed-proportion"]);
+  for (const row of rows.slice(0, 2)) {
+    expect(row.source.location).toMatch(/^table\s*\d/i);
+    expect(row.source.text).toContain("|");
+  }
 });

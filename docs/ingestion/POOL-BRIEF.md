@@ -20,12 +20,13 @@ were half of all context. Three rules decide most of the rest:
    `--check`), and supplements through its `--supplement` mode (`--grep`, `--page <file>:<n>`, `--check`): one page
    or line at a time, never a whole file. Never print raw XML, a whole JSON data file or a whole source file into your
    context: everything you read is re-sent on every later step. Pass the assigned --pmcid alongside --pmid to skip
-   repeat ID lookups. Use `rg -n` with a narrow pattern, or `sed -n` on a known range. `--ocr` output is a lead, never a quote.
+   repeat ID lookups. Use `grep -n` (or `rg -n`) for a narrow search, `sed -n` for a range. `--ocr` output is a lead, never a quote.
 2. Write the pool as data plus one `definePool` call (`src/data/reasoning/ingestion-pool.ts`; docs/INGESTION-WORKFLOW.md,
    stage 4) and register it with one line appended to `src/data/reasoning/ingestion-pools.ts`. Never copy another
    pool's loop, and do not edit `paper-results.ts` or `reasoning/index.ts` for the pool. Read one migrated pool
    (the kit prints the smallest) for the shape, once.
 3. Run `--check` on every span before writing it. A result quotes the paper it is keyed under.
+   Claims and defeaters may use only numbers in the cited evidence. For an interval spanning the null, write “crosses no effect”.
 
 For cohort work, save `--pmid <id> --pmcid <id> --inventory` to a temporary file once. Select rows by ID from
 that file. Print each shared heading and note once per table, then only the cells needed for review. Read the
@@ -84,7 +85,7 @@ and compare findings with the assigned base. Keep each gate in its own job.
 - `npm run validate && npm run typecheck`
 - `npx tsx scripts/reasoning/lint.ts`, `trace-lineage.ts --audit`, `check-freshness-ratchet.ts --strict-all-fields`,
   `verify-fulltext-spans.ts --pmid <your pmids> --cloud-first --strict --json --no-supplement` in its own job named spans,
-  `ingestion-audit.ts --paper <pmid>` for each paper. For supplement quotes, omit --strict in the Modal spans job
+  `ingestion-audit.ts --paper <pmid>` for each paper (add `--baseline-json <file>` if supplied). For supplement quotes, omit --strict in the Modal spans job
   and run the complete strict check locally with pdftotext, using `--cloud-first --strict --json --trace`
   without `--no-supplement`. Report the receipt digest, including any failed attempt. Repeat after the last result edit.
 - `npx vitest run src/lib/reasoning/gates.test.ts src/lib/paper-result.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts`

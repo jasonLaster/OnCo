@@ -414,9 +414,14 @@ async function main() {
   const { pmcid, xml, cached, article } = await xmlFor(values.pmid, values.pmcid);
   if (values.inventory || values.region) {
     const source = inventory(xml, join(CACHE, "inventory"), values.region);
+    // The verifier removes figures and table wraps before matching body prose.
+    // Keep this warning out of the cached regions and their verbatim text.
+    const regions = source.regions.map(region => region.kind === "figure"
+      ? { ...region, warning: "not in --no-supplement body matcher" }
+      : region);
     const citationsWithoutResults = values.region ? undefined :
       [...corpusFiles(source.citations)].filter(([, files]) => !files.length).map(([id]) => id);
-    console.log(JSON.stringify({ pmid: values.pmid, pmcid, ...source, citationsWithoutResults }));
+    console.log(JSON.stringify({ pmid: values.pmid, pmcid, ...source, regions, citationsWithoutResults }));
     return;
   }
   const d = digest(xml, article.tables);

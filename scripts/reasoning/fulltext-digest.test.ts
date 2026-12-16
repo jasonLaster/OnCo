@@ -16,6 +16,8 @@ const xml = `<article><front><article-meta><article-id pub-id-type="pmid">123</a
   <table-wrap><label>Table 2</label><caption>Other</caption><table>
     <tr><td>Age</td><td>19</td><td>346</td></tr>
   </table></table-wrap>
+  <fig><label>Fig. 1</label><caption><p>Distribution by age.</p></caption></fig>
+  <fig><label>Extended Data Fig. 1</label><caption><p>Histogram of counts.</p></caption></fig>
   <table-wrap><label>Table 3</label><caption>Estimates</caption><table>
     <tr><td>Pre‑treatment</td><td>1.03 (1.01&#x2013;1.06)</td><td>−0.5</td><td>—</td></tr>
   </table></table-wrap></body></article>`;
@@ -54,6 +56,17 @@ it("keeps thousands in copied prose and cells through the result checker and ind
   expect(JSON.parse(digest("--region", "t1.r1")).regions[0].cells[1].text).toBe("55\u2009930");
 });
 
+it("warns on figure captions excluded from body matching without changing the source text", () => {
+  const { regions } = JSON.parse(digest("--inventory"));
+  const warning = "not in --no-supplement body matcher";
+  expect(regions.filter((r: { warning?: string }) => r.warning)).toEqual([
+    expect.objectContaining({ id: "f1", text: "Fig. 1Distribution by age.", warning }),
+    expect.objectContaining({ id: "f2", text: "Extended Data Fig. 1Histogram of counts.", warning }),
+  ]);
+  expect(JSON.parse(digest("--region", "f2")).regions[0].warning).toBe(warning);
+  expect(digest("--check", "Histogram of counts.")).toContain("NO MATCH");
+});
+
 it("prints the same dashes as the inventory and verifies verbatim and ASCII table quotes", async () => {
   const row = digest("--table", "3").split("\n")[1];
   const expected = "Pre‑treatment | 1.03 (1.01–1.06) | −0.5 | —";
@@ -64,7 +77,8 @@ it("prints the same dashes as the inventory and verifies verbatim and ASCII tabl
   }));
   const checks = await verifyPaper("123", rows, async () => new Response(xml));
   expect(checks.map(c => c.status)).toEqual(["matched-table", "matched-table", "mismatch"]);
-  expect(JSON.parse(digest("--inventory")).regions.at(-1).text).toBe(expected);
+  const { regions } = JSON.parse(digest("--inventory"));
+  expect(regions.find((r: { id: string }) => r.id === "t3.r1").text).toBe(expected);
   expect(row).toBe(expected);
   expect(digest("--grep", "1.01-1.06")).toBe(`[Table 3] ${expected}\n`);
 });

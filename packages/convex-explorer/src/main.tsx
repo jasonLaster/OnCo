@@ -1,0 +1,209 @@
+import { Component, useEffect, useState, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import { ConvexProvider, ConvexReactClient, useConvexConnectionState, useQuery } from "convex/react";
+import {
+  BookOpen,
+  CircleAlert,
+  GitFork,
+  Layers3,
+  LayoutGrid,
+  Moon,
+  Network,
+  Search,
+  Sun,
+  WifiOff,
+} from "lucide-react";
+import "@fontsource-variable/public-sans";
+import "./style.css";
+import { api } from "./api";
+import { buildHash, useRoute, type Page, type Route } from "./router";
+import { Empty, Skeleton } from "./ui";
+import { Overview } from "./Overview";
+import { Catalog } from "./Catalog";
+import { EntityPage } from "./Entity";
+import { Slices } from "./Slices";
+import { Conflicts } from "./Evidence";
+import { Editions, RevisionDrawer } from "./Editions";
+
+const url = import.meta.env.VITE_CONVEX_URL || "http://127.0.0.1:3210";
+const tabs = [
+  ["", "Overview", LayoutGrid],
+  ["catalog", "Catalog", BookOpen],
+  ["slices", "Slices", GitFork],
+  ["conflicts", "Conflicts", CircleAlert],
+  ["editions", "Editions", Layers3],
+] as const;
+
+function Header({ page }: { page: Page }) {
+  const [dark, setDark] = useState(
+    () =>
+      localStorage.getItem("theme") === "dark" ||
+      (!localStorage.getItem("theme") && matchMedia("(prefers-color-scheme: dark)").matches),
+  );
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  }, [dark]);
+  return (
+    <header>
+      <div className="shell bar">
+        <a className="brand" href="#/">
+          <Network size={26} />
+          OnCo <span>Explorer</span>
+        </a>
+        <nav>
+          {tabs.map(([path, title, Icon]) => (
+            <a
+              key={path}
+              href={buildHash(path)}
+              aria-current={(page === "entity" ? "catalog" : page) === path ? "page" : undefined}
+            >
+              <Icon size={16} />
+              {title}
+            </a>
+          ))}
+        </nav>
+        <div className="actions">
+          <a aria-label="Search catalog" href="#/catalog" onClick={() => requestAnimationFrame(focusSearch)}>
+            <Search size={18} />
+          </a>
+          <button aria-label={dark ? "Use light mode" : "Use dark mode"} onClick={() => setDark(!dark)}>
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+function focusSearch() {
+  const field = document.querySelector<HTMLInputElement>('input[type="search"]');
+  field?.focus();
+  field?.select();
+}
+function DataView({ route }: { route: Route }) {
+  const data = useQuery(api.overview, {});
+  const { isWebSocketConnected: connected } = useConvexConnectionState();
+  const [waiting, setWaiting] = useState(false);
+  useEffect(() => {
+    if (connected) {
+      setWaiting(false);
+      return;
+    }
+    const timer = setTimeout(() => setWaiting(true), 2500);
+    return () => clearTimeout(timer);
+  }, [connected]);
+  const { page, id, params } = route;
+  const inspect = params.get("inspect"),
+    key = params.get("key");
+  const stats = data?.stats;
+  const pill = (
+    <span className={"connection" + (connected ? "" : " offline")}>
+      <i />
+      {connected ? "Connected to Convex" : "Reconnecting"} · {url}
+    </span>
+  );
+  return (
+    <>
+      {waiting && !connected && (
+        <div role="alert" className="warn line">
+          <WifiOff size={18} />
+          Disconnected from Convex at {url}. Retrying automatically.{" "}
+          {data ? "Displayed data may be stale." : "Check the backend and VITE_CONVEX_URL."}
+        </div>
+      )}
+      {!data ? (
+        !waiting && <Skeleton />
+      ) : (
+        <>
+          {!stats && (
+            <div className="panel setup">
+              <Network size={32} />
+              <h1>Waiting for the first sync</h1>
+              {pill}
+              <p>To populate the explorer, run this from the repository root with your mirror configured.</p>
+              <pre>python3 packages/convex-mirror/explorer_sync.py sync</pre>
+              <p className="meta">This page updates automatically when the sync finishes.</p>
+            </div>
+          )}
+          {page === "editions" ? (
+            <Editions data={data} />
+          ) : (
+            stats && (
+              <>
+                {page === "" && <Overview stats={stats} data={data} connection={pill} />}
+                {page === "catalog" && <Catalog stats={stats} params={params} />}
+                {page === "entity" && <EntityPage key={id} id={id} />}
+                {page === "slices" && <Slices stats={stats} id={id} params={params} />}
+                {page === "conflicts" && <Conflicts params={params} />}
+              </>
+            )
+          )}
+          {inspect && key && <RevisionDrawer kind={inspect} rowKey={key} />}
+        </>
+      )}
+    </>
+  );
+}
+
+class QueryBoundary extends Component<{ children: ReactNode }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    if (this.state.failed)
+      return (
+        <Empty>
+          <h2>Couldn’t load this view</h2>
+          <p>Check that the explorer queries are available at {url}.</p>
+          <button onClick={() => location.reload()}>Retry</button>
+        </Empty>
+      );
+    return this.props.children;
+  }
+}
+
+function App() {
+  const route = useRoute();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (route.page === "catalog") focusSearch();
+    function shortcut(e: KeyboardEvent) {
+      if (
+        e.key !== "/" ||
+        e.metaKey ||
+        e.altKey ||
+        e.ctrlKey ||
+        document.querySelector("dialog[open]") ||
+        (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable]"))
+      )
+        return;
+      e.preventDefault();
+      if (document.querySelector('input[type="search"]')) focusSearch();
+      else location.hash = buildHash("catalog");
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, [route.page, route.id]);
+  return (
+    <>
+      <Header page={route.page} />
+      <main className="shell">
+        <QueryBoundary key={route.page}>
+          <DataView route={route} />
+        </QueryBoundary>
+      </main>
+    </>
+  );
+}
+const root = createRoot(document.getElementById("root")!);
+try {
+  const client = new ConvexReactClient(url);
+  root.render(
+    <ConvexProvider client={client}>
+      <App />
+    </ConvexProvider>,
+  );
+} catch {
+  root.render(<Empty>Invalid Convex address. Check VITE_CONVEX_URL and restart Vite.</Empty>);
+}

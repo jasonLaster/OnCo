@@ -32,7 +32,7 @@ export const dipgTrialPapersA: PaperInput[] = [
     caveats: [
       "The drugs were compared with an earlier, non-randomised cohort of 66 children, not with a concurrent radiotherapy-only arm.",
       "Allocation depended on the tumour's markers, so the three arms are of unequal size (36, 102 and 95) and are not directly interchangeable.",
-      "The link between the mTOR pathway and response to everolimus is an association from tumour profiling, read here from the abstract only, and would need a prospective trial to confirm.",
+      "The link between the mTOR pathway and response to everolimus is an association from tumour profiling and would need a prospective trial to confirm.",
     ],
     links: [doi("10.1038/s41591-026-04354-1", "Nature Medicine 2026"), pubmed("42032072"), epmc("42032072")],
     cancers: [CX.dipg], drugs: ["erlotinib", "dasatinib", "everolimus"], targets: ["egfr", "mtor", "tp53"],

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { platformTrials } from "@/data/platform-trials-wave";
 import pool from "@/data/paper-results-fulltext-pool414-w65-2026-12.json";
+import breast from "@/data/paper-results-fulltext-wave25-breast-2026-12.json";
+import { trialsSubtypesWave } from "@/data/trials-subtypes-wave";
 import { PaperResultSchema } from "@/lib/paper-result";
 import { evaluateConsistency } from "./eval-corpus-consistency";
 
@@ -13,6 +15,22 @@ const card = () => ({ id: trial.id, outcomes: structuredClone(trial.outcomes!), 
 const run = (t = card(), p = paper, rows = results) => evaluateConsistency([t], [p], { [pmid]: rows });
 
 describe("corpus cross-surface consistency", () => {
+  it("checks NALA's overall survival P even when the card explains the abstract conflict", () => {
+    const id = "32678716";
+    const rows = [PaperResultSchema.parse(breast[id].find(r => r.id === "b25-nala-os"))];
+    const nala = trialsSubtypesWave.find(t => t.id === "nala")!;
+    const outcome = structuredClone(nala.outcomes!.find(o => o.endpoint === "Overall survival")!);
+    const article = { ...paper, pmid: id, id: "nala-report", name: "NALA", trials: [nala.id],
+      doi: outcome.source!.split("doi.org/")[1], reportedResults: rows };
+    const evaluate = () => evaluateConsistency([{ id: nala.id, outcomes: [outcome], links: [], keyPapers: [] }], [article], { [id]: rows });
+    expect(outcome.arms[0].note).toMatch(/abstract.*0\.2098/i);
+    expect(evaluate().counts).toMatchObject({ fields: 4, differences: 0 });
+    outcome.p = "0.2098";
+    const report = evaluate();
+    expect(report.differences).toMatchObject([{ field: "pValue", verified: 0.2086 }]);
+    expect(report.belowFloor).toContain("New trial differences");
+  });
+
   it("checks both DCR and PFS and accepts their distinct populations and rounded medians", () => {
     const report = run();
     expect(report.counts).toMatchObject({ compared: 2, fields: 11, differences: 0 });
@@ -69,7 +87,10 @@ describe("corpus cross-surface consistency", () => {
     { limitations: ["Full text was unavailable."] },
   ])("detects stale access statements only after body extraction in %o", patch => {
     const p = { ...paper, ...patch };
-    expect(run(card(), p).stalePapers).toHaveLength(1);
+    const report = run(card(), p);
+    expect(report.stalePapers).toHaveLength(1);
+    expect(report.floors).toMatchObject({ differences: 0, stale: 0, unreferenced: 0 });
+    expect(report.belowFloor).toContain("New stale caveats");
     const abstract = results.map(r => ({ ...r, source: { ...r.source, section: "abstract" as const } }));
     expect(run(card(), p, abstract).stalePapers).toHaveLength(0);
     expect(run(card(), { ...paper, caveats: ["From the full text, not only the abstract.", "The abstract reports a different estimate."] }).stalePapers).toHaveLength(0);

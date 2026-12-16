@@ -33,7 +33,6 @@ export const dipgTrialPapersB: PaperInput[] = [
     caveats: [
       "Single centre, single arm, 21 treated patients: the survival figures have no control group and cannot be compared directly with other trials.",
       "The abstract describes the trial as first-in-human and completed; whether the cells shrink tumours is not reported in the abstract.",
-      "Read from the indexed abstract only.",
     ],
     links: [doi("10.1038/s41591-024-03451-3", "Nature Medicine 2025"), pubmed("39775044"), epmc("39775044")],
     cancers: [CX.dipg], technologies: ["car-t", "glioma-car-t"], terms: ["median-survival"],

@@ -1391,7 +1391,7 @@ describe("bare flattened powers of ten and multiplicative words", () => {
   it("accepts doubled as a relative-effect estimate of 2 without leaking 2 into counts", () => {
     const ratio = PaperResultSchema.parse({
       kind: "relative-effect",
-      metric: "rate-ratio",
+      measure: "rate-ratio",
       endpoint: "Driver mutation burden",
       population: "Current vs never smokers",
       groupBasis: "non-randomised-exposure",

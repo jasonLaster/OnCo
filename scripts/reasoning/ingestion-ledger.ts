@@ -273,9 +273,10 @@ export function claudeTranscriptsFor(worktree: string, root = join(homedir(), ".
   return [...walk(join(root, worktree.replace(/[/.]/g, "-")))];
 }
 
-const WORKTREE_PATH = /^(.+\/worktrees\/[^/]+\/[^/]+)\//;
+const WORKTREE_PATH = /(\/[^\s"'`]*\/worktrees\/[^/\s"'`]+\/[^/\s"'`;&|)]+)/g;
 
-/** Every Antigravity worker transcript whose file tool calls operated exclusively inside one worktree (no delegate_task). */
+/** Every Antigravity worker transcript whose tool calls name exactly one worktree (in any string argument: a
+ * file path, a command line or a working directory) and that never delegated, so a coordinator is never matched. */
 export function antigravityIndex(root = join(homedir(), ".t3", "userdata", "providers", "antigravity")) {
   const out = new Map<string, string[]>();
   for (const f of walk(root)) {
@@ -289,10 +290,9 @@ export function antigravityIndex(root = join(homedir(), ".t3", "userdata", "prov
         if (o.type !== "PLANNER_RESPONSE" || !Array.isArray(o.tool_calls)) continue;
         for (const tc of o.tool_calls) {
           if (typeof tc?.name === "string" && tc.name.includes("delegate_task")) { delegates = true; break; }
-          const path = tc?.args?.Path;
-          if (typeof path === "string") {
-            const m = WORKTREE_PATH.exec(path);
-            if (m) worktrees.add(m[1]);
+          for (const value of Object.values(tc?.args ?? {})) {
+            if (typeof value !== "string") continue;
+            for (const m of value.matchAll(WORKTREE_PATH)) worktrees.add(m[1]);
           }
         }
         if (delegates || worktrees.size > 1) break;

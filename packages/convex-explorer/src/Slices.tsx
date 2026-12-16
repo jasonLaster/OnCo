@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "convex/react";
-import { api, type Stats, type Slice } from "./api";
-import { count, label } from "./format";
+import { api, type Fields, type Stats, type Slice } from "./api";
+import { count, label, text } from "./format";
 import { buildHash, setParams } from "./router";
 import { Empty, Heading, HistoryButton, SearchBox, Skeleton } from "./ui";
 import { EvidenceCard } from "./Evidence";
@@ -15,11 +15,37 @@ const sections = [
   ["model-input", "inputs"],
   ["consumer", "consumers"],
 ] as const;
-function Workbench({ slice, requested }: { slice: Slice; requested: string | null }) {
+
+function matchesDecision(row: { key: string; body?: Fields | null }, sliceId: string, decisionId: string): boolean {
+  if (!decisionId) return false;
+  return (
+    row.key === decisionId ||
+    row.key === `${sliceId}/${decisionId}` ||
+    row.key.endsWith(`/${decisionId}`) ||
+    text(row.body?.id) === decisionId
+  );
+}
+
+function Workbench({
+  slice,
+  requested,
+  selectedDecision,
+}: {
+  slice: Slice;
+  requested: string | null;
+  selectedDecision: string | null;
+}) {
+  const effectiveRequested = requested ?? (selectedDecision ? "decision-model" : null);
   const [kind, field] =
-    sections.find(([k]) => k === requested) ?? sections.find(([, f]) => slice[f] > 0) ?? sections[0];
+    sections.find(([k]) => k === effectiveRequested) ?? sections.find(([, f]) => slice[f] > 0) ?? sections[0];
   const data = useQuery(api.getSlice, { sliceId: slice.id, kind, limit: 150 });
-  const rows = data?.sections[kind];
+  const rawRows = data?.sections[kind];
+  const decisionTarget = kind === "decision-model" && selectedDecision ? selectedDecision.trim() : "";
+  const matchedDecision = decisionTarget && rawRows ? rawRows.find(r => matchesDecision(r, slice.id, decisionTarget)) : undefined;
+  const rows =
+    rawRows && matchedDecision
+      ? [matchedDecision, ...rawRows.filter(r => r !== matchedDecision)]
+      : rawRows;
   return (
     <section>
       <div className="panel pad filters">
@@ -35,12 +61,34 @@ function Workbench({ slice, requested }: { slice: Slice; requested: string | nul
         <h2>{slice.title}</h2>
         <div className="pills">
           {sections.map(([k, f]) => (
-            <button key={k} aria-pressed={kind === k} onClick={() => setParams({ kind: k })}>
+            <button
+              key={k}
+              aria-pressed={kind === k}
+              onClick={() => setParams({ kind: k, decision: k === "decision-model" ? selectedDecision || undefined : undefined })}
+            >
               {label(k)} <small>{count(slice[f])}</small>
             </button>
           ))}
         </div>
       </div>
+      {decisionTarget && data && (
+        <div className="panel pad focus-banner">
+          <span>
+            {matchedDecision ? (
+              <>
+                Focused on decision model <code>{decisionTarget}</code>
+              </>
+            ) : (
+              <>
+                Decision model <code>{decisionTarget}</code> was not found in the loaded slice rows.
+              </>
+            )}
+          </span>
+          <button type="button" className="subtle" onClick={() => setParams({ decision: undefined })}>
+            Clear focus
+          </button>
+        </div>
+      )}
       {!data ? (
         <Skeleton />
       ) : !rows?.length ? (
@@ -51,7 +99,11 @@ function Workbench({ slice, requested }: { slice: Slice; requested: string | nul
             {rows.length} of {count(slice[field])} shown · Up to 150 rows per kind
           </p>
           {rows.map(r => (
-            <EvidenceCard row={r} key={kind + ":" + r.key} />
+            <EvidenceCard
+              row={r}
+              key={kind + ":" + r.key}
+              focused={Boolean(matchedDecision && r.key === matchedDecision.key)}
+            />
           ))}
         </>
       )}
@@ -86,7 +138,7 @@ export function Slices({ stats, id, params }: { stats: Stats; id: string; params
           ))}
         </aside>
         {current ? (
-          <Workbench slice={current} requested={params.get("kind")} />
+          <Workbench slice={current} requested={params.get("kind")} selectedDecision={params.get("decision")} />
         ) : (
           <Empty>Slice unavailable.</Empty>
         )}

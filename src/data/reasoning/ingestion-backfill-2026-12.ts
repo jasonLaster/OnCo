@@ -174,10 +174,6 @@ const tnbcResidual: SliceAddition = {
           overlapNote: "Earlier interim analysis of the same 216 Asia participants." },
         { result: "kn522-asia-efs-36m", direction: "supports", inference: "rate-description", applicability: { subgroup: ASIA, immature: INTERIM, superseded: "Earlier 36-month landmark rate superseded by the 60-month updated Asia analysis." },
           overlapNote: "The 36-month landmark rates behind the earlier interim hazard ratio." },
-        ...["keynote-522-efs-hr-rcb0", "keynote-522-efs-hr-rcb1", "keynote-522-efs-hr-rcb3"].map(result => ({
-          result, direction: "disputes" as const, inference: "randomized-subgroup" as const, applicability: residualBurden,
-          overlapNote: "The global trial includes the Asian sites. Each interval includes no difference. None estimates the effect in Asia separately.",
-        })),
       ],
     },
     {
@@ -187,7 +183,7 @@ const tnbcResidual: SliceAddition = {
         { result: "kn522-asia-os-hr-2026", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA } },
         { result: "kn522-asia-os-60m-2026", direction: "supports", inference: "rate-description", applicability: { subgroup: ASIA },
           overlapNote: "The 60-month overall survival rates behind the updated hazard ratio." },
-        { result: "kn522-asia-os-hr", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, immature: INTERIM, superseded: "Earlier interim cut superseded by the March 2024 updated Asia analysis (HR 0.41, 12/136 vs 16/80 deaths)." },
+        { result: "kn522-asia-os-hr", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, immature: "Interim analysis 4 overall survival cut (20 deaths across 216 Asia participants), superseded by the March 2024 update (28 deaths).", superseded: "Earlier interim cut superseded by the March 2024 updated Asia analysis (HR 0.41, 12/136 vs 16/80 deaths)." },
           overlapNote: "Earlier interim analysis of the same 216 Asia participants." },
       ],
     },

@@ -73,7 +73,7 @@ export const decisions: DecisionModelInput[] = [
       },
       {
         id: "opt-tnbc-adjuvant-olaparib",
-        label: "Adjuvant olaparib (germline BRCA1/2 pathogenic variant)",
+        label: "Adjuvant olaparib (pathogenic or likely pathogenic germline BRCA1/2 variant)",
         // OlympiA enrolled before neoadjuvant immunotherapy was standard, so its own population is the second branch.
         appliesTo: [RESIDUAL_AFTER_IO_BRCA, RESIDUAL_WITHOUT_IO_BRCA],
         intervention: ["olaparib"],

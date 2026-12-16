@@ -529,8 +529,35 @@ export const searchClaims = query({
     const exactSignal = signal && signal !== "clinical" ? signal : undefined;
     const activeSort = sort ?? (text ? "relevance" : "priority");
 
+    // Load lightweight stats/checkpoints once when needed for global routing or O(1) deep offset seeks.
+    let cachedStats = null;
+    let cachedCp = null;
+    const loadCheckpoints = async () => {
+      if (cachedStats === null) {
+        cachedStats =
+          (await ctx.db.query("explorerStats").withIndex("by_key", sq => sq.eq("key", "latest")).unique()) ?? false;
+        if (cachedStats && cachedStats.claimCheckpointsJson) {
+          try {
+            cachedCp = JSON.parse(cachedStats.claimCheckpointsJson);
+          } catch {
+            cachedCp = null;
+          }
+        }
+      }
+      return cachedCp;
+    };
+
+    // Infer cancer automatically when a subtype belongs uniquely to a single cancer (e.g. triple-negative -> breast-cancer)
+    // so global queries like `subtype=triple-negative&setting=adjuvant` get 100% exact B-tree completeness.
+    let effectiveCancer = cancer;
+    if (!effectiveCancer && subtype && !exactKey && !exactId && !sliceId) {
+      const cp = await loadCheckpoints();
+      const mapped = cp?.subtypeToCancer?.[subtype];
+      if (mapped) effectiveCancer = mapped;
+    }
+
     const matchesFilters = d => {
-      if (cancer && d.cancer !== cancer) return false;
+      if (effectiveCancer && d.cancer !== effectiveCancer) return false;
       if (claimKind && d.claimKind !== claimKind) return false;
       if (endpoint && d.endpoint !== endpoint) return false;
       if (sliceId && d.sliceId !== sliceId) return false;
@@ -560,7 +587,7 @@ export const searchClaims = query({
       !exactKey &&
       !exactId &&
       !sliceId &&
-      !cancer &&
+      !effectiveCancer &&
       inDecision !== true &&
       hasConflict !== true &&
       exactSignal !== "conduct" &&
@@ -568,105 +595,232 @@ export const searchClaims = query({
       !hasArrayFacet;
 
     if (useStreamingBrowse) {
-      // Stream directly from a strictly ordered composite B-tree index (tie-broken by claimKey)
-      // so successive pages have ZERO overlap across any offset and never re-sort a partial prefix.
-      let stream;
-      let isPureGlobal = false;
-      if (activeSort === "newest" && !exactSignal && !endpoint && !claimKind && inDecision === undefined && hasConflict === undefined) {
-        stream = ctx.db.query("explorerClaims").withIndex("by_newest").order("desc");
-        isPureGlobal = !signal && !hideZero;
-      } else if (exactSignal && inDecision !== undefined && activeSort !== "newest") {
-        stream = ctx.db
-          .query("explorerClaims")
-          .withIndex("by_signal_decision_priority", idx => idx.eq("signal", exactSignal).eq("inDecision", inDecision))
-          .order("desc");
-      } else if (exactSignal && activeSort !== "newest") {
-        stream = ctx.db
-          .query("explorerClaims")
-          .withIndex("by_signal_priority", idx => idx.eq("signal", exactSignal))
-          .order("desc");
-      } else if (endpoint && activeSort !== "newest") {
-        stream = ctx.db
-          .query("explorerClaims")
-          .withIndex("by_endpoint_priority", idx => idx.eq("endpoint", endpoint))
-          .order("desc");
-      } else if (claimKind && activeSort !== "newest") {
-        stream = ctx.db
-          .query("explorerClaims")
-          .withIndex("by_kind_priority", idx => idx.eq("claimKind", claimKind))
-          .order("desc");
-      } else if (inDecision !== undefined && activeSort !== "newest") {
-        stream = ctx.db
-          .query("explorerClaims")
-          .withIndex("by_decision_priority", idx => idx.eq("inDecision", inDecision))
-          .order("desc");
-      } else if (hasConflict !== undefined && activeSort !== "newest") {
-        stream = ctx.db
-          .query("explorerClaims")
-          .withIndex("by_conflict_priority", idx => idx.eq("hasConflict", hasConflict))
-          .order("desc");
-      } else if (activeSort === "newest") {
-        stream = ctx.db.query("explorerClaims").withIndex("by_newest").order("desc");
-      } else {
-        stream = ctx.db.query("explorerClaims").withIndex("by_priority").order("desc");
-        isPureGlobal = !signal && !hideZero;
-      }
+      const cp = await loadCheckpoints();
+      const step = cp?.step ?? 400;
 
-      const need = start + take + 1;
-      const scanCap = Math.min(Math.max(need + 2048, 8192), 12000);
-      let matched = 0;
-      let scanned = 0;
-      let hitEnd = true;
-
-      for await (const d of stream) {
-        scanned++;
-        if (matchesFilters(d)) {
-          if (matched >= start && page.length < take) page.push(d);
-          matched++;
-          if (matched >= need) {
-            hitEnd = false;
-            break;
+      // Helper: stream across 1..3 B-tree range segments starting at an exact checkpoint key.
+      const streamSegments = async (segments, skipCount, maxScan) => {
+        const collected = [];
+        let matched = 0;
+        let scanned = 0;
+        let hitEnd = true;
+        const need = skipCount + take + 1;
+        outer: for (const seg of segments) {
+          for await (const d of seg) {
+            scanned++;
+            if (matchesFilters(d)) {
+              if (matched >= skipCount && collected.length < take) collected.push(d);
+              matched++;
+              if (matched >= need) {
+                hitEnd = false;
+                break outer;
+              }
+            }
+            if (scanned >= maxScan) {
+              hitEnd = false;
+              break outer;
+            }
           }
         }
-        if (scanned >= scanCap) {
-          hitEnd = false;
-          break;
+        return { collected, matched, hitEnd };
+      };
+
+      // Check whether this exact filter combination has precomputed O(1) checkpoints & exact total.
+      const singleFilterCount =
+        (signal ? 1 : 0) +
+        (endpoint ? 1 : 0) +
+        (claimKind ? 1 : 0) +
+        (inDecision !== undefined ? 1 : 0) +
+        (hasConflict !== undefined ? 1 : 0) +
+        (hideZero ? 1 : 0);
+
+      let checkpointList = null;
+      let exactTotal = null;
+      let cpMode = null;
+
+      if (cp) {
+        if (singleFilterCount === 0 && activeSort === "newest") {
+          checkpointList = cp.newest;
+          exactTotal = cp.totals?.all ?? null;
+          cpMode = "newest";
+        } else if (singleFilterCount === 0) {
+          checkpointList = cp.priority;
+          exactTotal = cp.totals?.all ?? null;
+          cpMode = "priority";
+        } else if (singleFilterCount === 1 && activeSort !== "newest") {
+          if (exactSignal === "safety") {
+            checkpointList = cp.signalSafety;
+            exactTotal = cp.totals?.signal?.safety ?? null;
+            cpMode = "signal";
+          } else if (exactSignal === "efficacy") {
+            checkpointList = cp.signalEfficacy;
+            exactTotal = cp.totals?.signal?.efficacy ?? null;
+            cpMode = "signal";
+          } else if (signal === "clinical") {
+            checkpointList = cp.signalClinical;
+            exactTotal = cp.totals?.signal?.clinical ?? null;
+            cpMode = "priority";
+          } else if (inDecision === false) {
+            checkpointList = cp.inDecisionFalse;
+            exactTotal = cp.totals?.inDecision?.false ?? null;
+            cpMode = "decisionFalse";
+          } else if (hasConflict === false) {
+            checkpointList = cp.hasConflictFalse;
+            exactTotal = cp.totals?.hasConflict?.false ?? null;
+            cpMode = "conflictFalse";
+          } else if (hideZero) {
+            checkpointList = cp.nonZero;
+            exactTotal = cp.totals?.nonZero ?? null;
+            cpMode = "priority";
+          }
         }
       }
 
-      hasMore = matched > start + take || (!hitEnd && page.length === take);
-      truncated = !hitEnd;
-      totalMatched = matched;
+      if (exactTotal !== null && start >= exactTotal) {
+        page = [];
+        totalMatched = exactTotal;
+        hasMore = false;
+        truncated = false;
+      } else if (checkpointList && checkpointList.length > 0 && cpMode) {
+        const cpIdx = Math.min(Math.floor(start / step), checkpointList.length - 1);
+        const rem = start - cpIdx * step;
+        const entry = checkpointList[cpIdx];
+        let segments;
+        if (cpMode === "newest") {
+          const [cy, cpScore, ck] = entry;
+          segments = [
+            ctx.db
+              .query("explorerClaims")
+              .withIndex("by_newest", idx => idx.eq("paperYearSort", cy).eq("priorityScore", cpScore).lte("claimKey", ck))
+              .order("desc"),
+            ctx.db
+              .query("explorerClaims")
+              .withIndex("by_newest", idx => idx.eq("paperYearSort", cy).lt("priorityScore", cpScore))
+              .order("desc"),
+            ctx.db
+              .query("explorerClaims")
+              .withIndex("by_newest", idx => idx.lt("paperYearSort", cy))
+              .order("desc"),
+          ];
+        } else if (cpMode === "signal") {
+          const [cpScore, ck] = entry;
+          segments = [
+            ctx.db
+              .query("explorerClaims")
+              .withIndex("by_signal_priority", idx =>
+                idx.eq("signal", exactSignal).eq("priorityScore", cpScore).lte("claimKey", ck),
+              )
+              .order("desc"),
+            ctx.db
+              .query("explorerClaims")
+              .withIndex("by_signal_priority", idx => idx.eq("signal", exactSignal).lt("priorityScore", cpScore))
+              .order("desc"),
+          ];
+        } else if (cpMode === "decisionFalse") {
+          const [cpScore, ck] = entry;
+          segments = [
+            ctx.db
+              .query("explorerClaims")
+              .withIndex("by_decision_priority", idx =>
+                idx.eq("inDecision", false).eq("priorityScore", cpScore).lte("claimKey", ck),
+              )
+              .order("desc"),
+            ctx.db
+              .query("explorerClaims")
+              .withIndex("by_decision_priority", idx => idx.eq("inDecision", false).lt("priorityScore", cpScore))
+              .order("desc"),
+          ];
+        } else if (cpMode === "conflictFalse") {
+          const [cpScore, ck] = entry;
+          segments = [
+            ctx.db
+              .query("explorerClaims")
+              .withIndex("by_conflict_priority", idx =>
+                idx.eq("hasConflict", false).eq("priorityScore", cpScore).lte("claimKey", ck),
+              )
+              .order("desc"),
+            ctx.db
+              .query("explorerClaims")
+              .withIndex("by_conflict_priority", idx => idx.eq("hasConflict", false).lt("priorityScore", cpScore))
+              .order("desc"),
+          ];
+        } else {
+          const [cpScore, ck] = entry;
+          segments = [
+            ctx.db
+              .query("explorerClaims")
+              .withIndex("by_priority", idx => idx.eq("priorityScore", cpScore).lte("claimKey", ck))
+              .order("desc"),
+            ctx.db
+              .query("explorerClaims")
+              .withIndex("by_priority", idx => idx.lt("priorityScore", cpScore))
+              .order("desc"),
+          ];
+        }
+        const res = await streamSegments(segments, rem, 3500);
+        page = res.collected;
+        totalMatched = exactTotal ?? cpIdx * step + res.matched;
+        truncated = exactTotal === null && !res.hitEnd;
+        hasMore = exactTotal !== null ? start + page.length < exactTotal : res.matched > rem + take;
+      } else {
+        // Fallback bounded stream for rare multi-filter global combinations (safe <= 3,500 docs so it never hits 16 MiB).
+        let stream;
+        if (exactSignal && inDecision !== undefined && activeSort !== "newest") {
+          stream = ctx.db
+            .query("explorerClaims")
+            .withIndex("by_signal_decision_priority", idx => idx.eq("signal", exactSignal).eq("inDecision", inDecision))
+            .order("desc");
+        } else if (exactSignal && activeSort !== "newest") {
+          stream = ctx.db
+            .query("explorerClaims")
+            .withIndex("by_signal_priority", idx => idx.eq("signal", exactSignal))
+            .order("desc");
+        } else if (endpoint && activeSort !== "newest") {
+          stream = ctx.db
+            .query("explorerClaims")
+            .withIndex("by_endpoint_priority", idx => idx.eq("endpoint", endpoint))
+            .order("desc");
+        } else if (claimKind && activeSort !== "newest") {
+          stream = ctx.db
+            .query("explorerClaims")
+            .withIndex("by_kind_priority", idx => idx.eq("claimKind", claimKind))
+            .order("desc");
+        } else if (inDecision !== undefined && activeSort !== "newest") {
+          stream = ctx.db
+            .query("explorerClaims")
+            .withIndex("by_decision_priority", idx => idx.eq("inDecision", inDecision))
+            .order("desc");
+        } else if (hasConflict !== undefined && activeSort !== "newest") {
+          stream = ctx.db
+            .query("explorerClaims")
+            .withIndex("by_conflict_priority", idx => idx.eq("hasConflict", hasConflict))
+            .order("desc");
+        } else if (activeSort === "newest") {
+          stream = ctx.db.query("explorerClaims").withIndex("by_newest").order("desc");
+        } else {
+          stream = ctx.db.query("explorerClaims").withIndex("by_priority").order("desc");
+        }
+        const res = await streamSegments([stream], start, 3500);
+        page = res.collected;
+        totalMatched = res.matched;
+        truncated = !res.hitEnd;
+        hasMore = res.matched > start + take || (truncated && page.length === take);
 
-      if (truncated) {
-        const stats = await ctx.db.query("explorerStats").withIndex("by_key", sq => sq.eq("key", "latest")).unique();
-        if (stats) {
-          if (isPureGlobal && stats.totalClaims) {
-            totalMatched = stats.totalClaims;
-            truncated = false;
-            hasMore = start + page.length < totalMatched;
-          } else if (
-            stats.claimFacetsJson &&
-            !signal &&
-            !hideZero &&
-            inDecision === undefined &&
-            hasConflict === undefined
-          ) {
-            const cf = JSON.parse(stats.claimFacetsJson);
-            if (claimKind && !endpoint) {
-              const opt = cf.claimKinds?.find(o => o.value === claimKind);
-              if (opt) {
-                totalMatched = opt.count;
-                truncated = false;
-                hasMore = start + page.length < totalMatched;
-              }
-            } else if (endpoint && !claimKind) {
-              const opt = cf.endpoints?.find(o => o.value === endpoint);
-              if (opt) {
-                totalMatched = opt.count;
-                truncated = false;
-                hasMore = start + page.length < totalMatched;
-              }
+        if (truncated && cachedStats && cachedStats.claimFacetsJson && singleFilterCount === 1) {
+          const cf = JSON.parse(cachedStats.claimFacetsJson);
+          if (claimKind && !endpoint) {
+            const opt = cf.claimKinds?.find(o => o.value === claimKind);
+            if (opt) {
+              totalMatched = opt.count;
+              truncated = false;
+              hasMore = start + page.length < totalMatched;
+            }
+          } else if (endpoint && !claimKind) {
+            const opt = cf.endpoints?.find(o => o.value === endpoint);
+            if (opt) {
+              totalMatched = opt.count;
+              truncated = false;
+              hasMore = start + page.length < totalMatched;
             }
           }
         }
@@ -692,34 +846,34 @@ export const searchClaims = query({
           .withIndex("by_slice_priority", idx => idx.eq("sliceId", sliceId))
           .order("desc")
           .collect();
-      } else if (cancer && inDecision === true) {
+      } else if (effectiveCancer && inDecision === true) {
         docs = await ctx.db
           .query("explorerClaims")
-          .withIndex("by_cancer_decision_priority", idx => idx.eq("cancer", cancer).eq("inDecision", true))
+          .withIndex("by_cancer_decision_priority", idx => idx.eq("cancer", effectiveCancer).eq("inDecision", true))
           .order("desc")
           .collect();
-      } else if (cancer && hasConflict === true) {
+      } else if (effectiveCancer && hasConflict === true) {
         docs = await ctx.db
           .query("explorerClaims")
-          .withIndex("by_cancer_conflict_priority", idx => idx.eq("cancer", cancer).eq("hasConflict", true))
+          .withIndex("by_cancer_conflict_priority", idx => idx.eq("cancer", effectiveCancer).eq("hasConflict", true))
           .order("desc")
           .collect();
-      } else if (cancer && exactSignal) {
+      } else if (effectiveCancer && exactSignal) {
         docs = await ctx.db
           .query("explorerClaims")
-          .withIndex("by_cancer_signal_priority", idx => idx.eq("cancer", cancer).eq("signal", exactSignal))
+          .withIndex("by_cancer_signal_priority", idx => idx.eq("cancer", effectiveCancer).eq("signal", exactSignal))
           .order("desc")
           .collect();
-      } else if (cancer && claimKind) {
+      } else if (effectiveCancer && claimKind) {
         docs = await ctx.db
           .query("explorerClaims")
-          .withIndex("by_cancer_kind_priority", idx => idx.eq("cancer", cancer).eq("claimKind", claimKind))
+          .withIndex("by_cancer_kind_priority", idx => idx.eq("cancer", effectiveCancer).eq("claimKind", claimKind))
           .order("desc")
           .collect();
-      } else if (cancer) {
+      } else if (effectiveCancer) {
         docs = await ctx.db
           .query("explorerClaims")
-          .withIndex("by_cancer_priority", idx => idx.eq("cancer", cancer))
+          .withIndex("by_cancer_priority", idx => idx.eq("cancer", effectiveCancer))
           .order("desc")
           .collect();
       } else if (inDecision === true) {
@@ -748,19 +902,19 @@ export const searchClaims = query({
           .collect();
       } else {
         // Global free-text or global array-facet search.
-        // Convex search() uses OR semantics across terms: when free text is present, search ONLY free text
-        // so broad facet tokens never inflate candidates to 1,024; otherwise search the single most selective facet token.
+        // Prefer selective structured facet tokens (payload/target/drug/rcb — all << 1,024 rows) over broad free text
+        // like `q=cancer` so queries such as `q=cancer&drug=capecitabine` return 100% of matches instead of 0.
         usedSearchIndex = true;
-        let searchQuery = text;
-        if (!searchQuery) {
-          if (payload) searchQuery = facetToken("payload", payload);
-          else if (target) searchQuery = facetToken("target", target);
-          else if (drug) searchQuery = facetToken("drug", drug);
-          else if (rcb) searchQuery = facetToken("rcb", rcb);
-          else if (subtype) searchQuery = facetToken("subtype", subtype);
-          else if (stage) searchQuery = facetToken("stage", stage);
-          else if (setting) searchQuery = facetToken("setting", setting);
-        }
+        let searchQuery = "";
+        if (payload) searchQuery = facetToken("payload", payload);
+        else if (target) searchQuery = facetToken("target", target);
+        else if (drug) searchQuery = facetToken("drug", drug);
+        else if (rcb) searchQuery = facetToken("rcb", rcb);
+        else if (text) searchQuery = text;
+        else if (subtype) searchQuery = facetToken("subtype", subtype);
+        else if (stage) searchQuery = facetToken("stage", stage);
+        else if (setting) searchQuery = facetToken("setting", setting);
+
         docs = await ctx.db
           .query("explorerClaims")
           .withSearchIndex("search_claims", sq => {
@@ -780,12 +934,12 @@ export const searchClaims = query({
         (typeof d.priorityScore === "number" ? d.priorityScore : computeFallbackPriority(d));
 
       if (activeSort === "relevance" && text) {
-        if (!usedSearchIndex) {
+        if (!usedSearchIndex || payload || target || drug || rcb) {
           filtered.sort(
             (a, b) =>
               relevanceScore(b, text) - relevanceScore(a, text) ||
               rankOf(b) - rankOf(a) ||
-              b.claimKey.localeCompare(a.claimKey),
+              (a.claimKey < b.claimKey ? 1 : a.claimKey > b.claimKey ? -1 : 0),
           );
         }
       } else if (activeSort === "newest") {
@@ -793,10 +947,12 @@ export const searchClaims = query({
           (a, b) =>
             (b.paperYear ?? 0) - (a.paperYear ?? 0) ||
             rankOf(b) - rankOf(a) ||
-            b.claimKey.localeCompare(a.claimKey),
+            (a.claimKey < b.claimKey ? 1 : a.claimKey > b.claimKey ? -1 : 0),
         );
       } else {
-        filtered.sort((a, b) => rankOf(b) - rankOf(a) || b.claimKey.localeCompare(a.claimKey));
+        filtered.sort(
+          (a, b) => rankOf(b) - rankOf(a) || (a.claimKey < b.claimKey ? 1 : a.claimKey > b.claimKey ? -1 : 0),
+        );
       }
 
       totalMatched = filtered.length;
@@ -1162,6 +1318,7 @@ export const setStats = internalMutation({
     evidenceCountsJson: v.string(),
     slicesJson: v.string(),
     claimFacetsJson: v.optional(v.string()),
+    claimCheckpointsJson: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const existing = await ctx.db.query("explorerStats").withIndex("by_key", q => q.eq("key", "latest")).unique();

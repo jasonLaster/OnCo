@@ -76,8 +76,14 @@ export const olaparibClaims: ClaimInput[] = [
     kind: "translation",
     situation: RESIDUAL_AFTER_IO_BRCA,
     intervention: ["olaparib"],
-    premises: ["olaparib-idfs-gbrca-residual-without-io", "olaparib-os-gbrca-residual-without-io", "no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io"],
-    assumption: `OlympiA's relative effect holds after neoadjuvant pembrolizumab and alongside adjuvant pembrolizumab. ${NOT_PEMBRO} PLANET (NCT07486687), not yet recruiting, will randomize pembrolizumab alongside olaparib or capecitabine; until it reports, nothing tests the combination.`,
+    premises: [
+      "olaparib-idfs-gbrca-residual-without-io",
+      "olaparib-os-gbrca-residual-without-io",
+      "no-rct-olaparib-after-neoadjuvant-io",
+      "no-rct-olaparib-with-pembrolizumab",
+      "no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io",
+    ],
+    assumption: `OlympiA's relative effect holds after neoadjuvant pembrolizumab and alongside adjuvant pembrolizumab. ${NOT_PEMBRO} PLANET (NCT07486687), not yet recruiting, will randomize pembrolizumab alongside olaparib or capecitabine; while observational series report toxicity of the combination, until PLANET reports no randomized trial establishes its efficacy after neoadjuvant pembrolizumab.`,
   },
   {
     id: "olaparib-with-radiotherapy-skin",

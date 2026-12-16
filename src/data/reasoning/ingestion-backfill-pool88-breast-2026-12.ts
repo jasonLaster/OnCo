@@ -88,11 +88,11 @@ const claims: [string, ...Detail][] = [
   ["p88-pat-panel-test", "disease-free-survival", "repair", "In PATTERN (early triple-negative breast cancer), the interaction test for a difference in treatment effect by homologous recombination repair variant status gave P = 0.08."],
   ["p88-pat-by-age", "disease-free-survival", "trend", "In PATTERN exploratory subgroup analyses (early triple-negative breast cancer after primary surgery), younger women appeared to derive a larger disease-free survival benefit from adjuvant paclitaxel plus carboplatin versus CEF-T."],
   ["p88-pat-by-grade", "disease-free-survival", "trend", "In PATTERN exploratory subgroup analyses (early triple-negative breast cancer after primary surgery), patients with high-grade tumours appeared to derive a larger disease-free survival benefit from adjuvant paclitaxel plus carboplatin versus CEF-T."],
-  ["p88-pat-anaemia", "adverse-event", "tox", "PATTERN reported grade 3 or 4 anaemia more often with paclitaxel and carboplatin."],
-  ["p88-pat-thrombocytopenia", "adverse-event", "tox", "PATTERN reported grade 3 or 4 thrombocytopenia more often with paclitaxel and carboplatin."],
-  ["p88-pat-peripheral-neuropathy", "adverse-event", "tox", "PATTERN reported grade 3 or 4 peripheral neuropathy more often with paclitaxel and carboplatin."],
-  ["p88-pat-febrile-neutropenia", "adverse-event", "tox", "PATTERN reported grade 3 or 4 febrile neutropenia more often with CEF-T."],
-  ["p88-pat-fatal", "adverse-event", "tox", "Neither regimen had a reported treatment-related death or life-threatening event in PATTERN."],
+  ["p88-pat-anaemia", "adverse-event", "tox", "In PATTERN (early triple-negative breast cancer after primary surgery), grade 3 or 4 anaemia occurred more often with adjuvant paclitaxel plus carboplatin than with cyclophosphamide, epirubicin and fluorouracil followed by docetaxel (CEF-T; event rates in supplement)."],
+  ["p88-pat-thrombocytopenia", "adverse-event", "tox", "In PATTERN (early triple-negative breast cancer after primary surgery), grade 3 or 4 thrombocytopenia occurred more often with adjuvant paclitaxel plus carboplatin than with cyclophosphamide, epirubicin and fluorouracil followed by docetaxel (CEF-T; event rates in supplement)."],
+  ["p88-pat-peripheral-neuropathy", "adverse-event", "tox", "In PATTERN (early triple-negative breast cancer after primary surgery), grade 3 or 4 peripheral neuropathy occurred more often with adjuvant paclitaxel plus carboplatin than with cyclophosphamide, epirubicin and fluorouracil followed by docetaxel (CEF-T; event rates in supplement)."],
+  ["p88-pat-febrile-neutropenia", "adverse-event", "tox", "In PATTERN (early triple-negative breast cancer after primary surgery), grade 3 or 4 febrile neutropenia occurred more often with cyclophosphamide, epirubicin and fluorouracil followed by docetaxel (CEF-T) than with adjuvant paclitaxel plus carboplatin (event rates in supplement)."],
+  ["p88-pat-fatal", "adverse-event", "tox", "In PATTERN (early triple-negative breast cancer after primary surgery), neither adjuvant paclitaxel plus carboplatin nor cyclophosphamide, epirubicin and fluorouracil followed by docetaxel (CEF-T) had a reported treatment-related death or life-threatening event."],
   ["p88-early-pcr-positive", "pathologic-complete-response", "earlyMarker", "In the KEYNOTE-522 Asia subgroup (PD-L1 CPS at least 1, first interim analysis), pathologic complete response was 61.4% with pembrolizumab and 41.7% with placebo, both with chemotherapy."],
   ["p88-early-pcr-negative", "pathologic-complete-response", "earlyMarker", "In the KEYNOTE-522 Asia subgroup (PD-L1 CPS below 1, first interim analysis), pathologic complete response was 50% with pembrolizumab and 35.7% with placebo, both with chemotherapy."],
   ["p88-early-distant", "distant-metastasis", "early", "In the KEYNOTE-522 Asia subgroup, distant recurrence was the first event in 8 of 136 patients assigned pembrolizumab and 15 of 80 assigned placebo."],
@@ -219,7 +219,9 @@ function tableClaim(r: Result): Detail {
   const trialName = r.id.startsWith("p88-early-") ? "KEYNOTE-522" : "KEYNOTE-355";
   const phase = post ? "adjuvant phase after surgery" : r.id.startsWith("p88-early-") ? "combined neoadjuvant and adjuvant phases" : "first-line metastatic treatment";
   const limit = post ? "post" : r.source.location.includes("Immune-mediated") ? "immune" : r.endpointDefinition ? "doseMod" : "trialSafety";
-  return [endpoint, limit, `In the ${trialName} Asia subgroup (triple-negative breast cancer, ${phase}), the reported rates for ${label} were ${a.percent}% with pembrolizumab and ${b.percent}% with placebo.`];
+  const fmtArm = (g: typeof a) =>
+    g.numerator != null ? `${g.percent}% (${g.numerator === 1 ? "1 event" : `${g.numerator} events`})` : `${g.percent}%`;
+  return [endpoint, limit, `In the ${trialName} Asia subgroup (triple-negative breast cancer, ${phase}), the reported rates for ${label} were ${fmtArm(a)} with pembrolizumab and ${fmtArm(b)} with placebo.`];
 }
 
 export function appendPool88(name: string, slice: SliceAddition) {

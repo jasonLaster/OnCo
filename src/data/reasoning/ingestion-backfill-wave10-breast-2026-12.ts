@@ -62,7 +62,7 @@ tnbc.claims.push({
   intervention: ["capecitabine", "docetaxel", "epirubicin", "cyclophosphamide"],
   comparator: ["docetaxel", "fluorouracil", "epirubicin", "cyclophosphamide"],
   outcome: { endpoint: "distant-disease-free-survival" },
-  statement: "In CBCSG010 the capecitabine regimen favored distant disease-free survival compared with the fluorouracil regimen, with a confidence interval reaching no difference at the precision printed.",
+  statement: "In CBCSG010 (early triple-negative breast cancer after primary surgery), the capecitabine regimen favoured 5-year distant disease-free survival versus the fluorouracil regimen (89.8% versus 84.2%; hazard ratio 0.63, 95% CI 0.39 to 1.0; P = 0.048), with an upper confidence limit reaching 1.0 at the precision printed.",
   evidence: [supports("wave10h-cbcsg010-ddfs", "randomized-comparison", {
     analysis: "Distant disease-free survival was a secondary endpoint in the modified intention-to-treat analysis.",
     imprecise: "The upper confidence limit was printed as 1.0.",
@@ -123,8 +123,8 @@ limit(tnbc, "wave10h-pattern-dfs-claim", "wave10h-pattern-dfs",
   "PATTERN compared entire postoperative chemotherapy regimens following upfront surgery. It does not isolate the effect of carboplatin or test an anthracycline-free pembrolizumab regimen before surgery.");
 
 for (const [suffix, statement] of [
-  ["febrile-neutropenia", "Severe febrile neutropenia was more common with the anthracycline-containing regimen than with paclitaxel and carboplatin in PATTERN."],
-  ["neuropathy", "Severe peripheral sensory neuropathy was more common with paclitaxel and carboplatin in PATTERN."],
+  ["febrile-neutropenia", "In PATTERN (early triple-negative breast cancer after primary surgery), severe febrile neutropenia occurred in 9.4% (30 of 320) with cyclophosphamide, epirubicin and fluorouracil followed by docetaxel (CEF-T) versus 0.9% (3 of 322) with paclitaxel plus carboplatin (P < 0.001)."],
+  ["neuropathy", "In PATTERN (early triple-negative breast cancer after primary surgery), severe peripheral sensory neuropathy occurred in 3.7% (12 of 322) with paclitaxel plus carboplatin versus 0.9% (3 of 320) with cyclophosphamide, epirubicin and fluorouracil followed by docetaxel (CEF-T; P = 0.02)."],
 ] as const) {
   const result = "wave10h-pattern-" + suffix;
   tnbc.bindings.push({ result, endpoint: "adverse-event", population: surgeryFirstTnbc, ...patternComparison });

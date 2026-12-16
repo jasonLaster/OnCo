@@ -158,5 +158,6 @@ export const explorerTables = {
     evidenceCountsJson: v.string(),
     slicesJson: v.string(),
     claimFacetsJson: v.optional(v.string()),
+    claimCheckpointsJson: v.optional(v.string()),
   }).index("by_key", ["key"]),
 };

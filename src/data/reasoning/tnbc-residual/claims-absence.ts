@@ -62,7 +62,7 @@ export const absenceClaims: ClaimInput[] = [
   },
   {
     id: "no-reported-rct-stop-pembrolizumab-after-persistent-irae",
-    statement: "These searches found no randomised comparison of stopping with continuing adjuvant pembrolizumab after an immune-related side effect that persists, so trials have not shown how continuing changes long-term immune toxicity in residual triple-negative disease.",
+    statement: "In PubMed and ClinicalTrials.gov searches, no randomised comparison of stopping with continuing adjuvant pembrolizumab after an immune-related side effect that persists was found, so trials have not shown how continuing changes long-term immune toxicity in residual triple-negative disease.",
     kind: "absence",
     situation: RESIDUAL_AFTER_IO,
     intervention: ["pembrolizumab"],

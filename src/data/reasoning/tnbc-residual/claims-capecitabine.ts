@@ -163,7 +163,7 @@ export const capecitabineClaims: ClaimInput[] = [
           imprecise: "Wide interval (95% CI 0.33 to 1.46; P = 0.34) spanning no effect; neither benefit nor harm is excluded." } },
       { result: "graciano-colombia-os-hr-capecitabine-psm", direction: "supports", inference: "observational-comparison",
         applicability: { neoadjuvantImmunotherapy: "Not stated.", clinicalStage: "Not restricted in the result.",
-          imprecise: "Wide interval (95% CI 0.44 to 1.41; P = 0.42) spanning no effect; neither benefit nor harm is excluded." } },
+          imprecise: "Wide interval (95% CI 0.51 to 1.23; P = 0.302) spanning no effect; neither benefit nor harm is excluded." } },
     ],
   },
 ];

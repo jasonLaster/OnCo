@@ -310,7 +310,7 @@ const intismeran: Binding = {
   bind("breastimmune-03-ae-discontinuation-safety", like("breastimmune-03-grade3-irae-safety", "treatment-discontinuation"));
   report("safety", "rate-description",
     ["breastimmune-03-ae-discontinuation-safety"],
-    "Adverse events led to permanent treatment discontinuation in 38% on nivolumab plus ipilimumab and 14% on capecitabine.",
+    "In BREASTIMMUNE (residual triple-negative breast cancer without prior immunotherapy), adverse events led to permanent treatment discontinuation in 17 of 45 patients (38%) on nivolumab plus ipilimumab versus 7 of 50 (14%) on capecitabine.",
     "The trial studied residual disease after chemotherapy without prior immunotherapy.");
   bind("breastimmune-03-related-sae-safety", like("breastimmune-03-grade3-irae-safety", "adverse-event"));
   report("safety", "rate-description",

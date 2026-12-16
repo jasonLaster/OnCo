@@ -703,6 +703,23 @@ export function buildClaimFacetDoc(
   return { ...base, sha256: sha256Hex(canonical(base)) };
 }
 
+/** Pure helper: detect zero-event paper-result rows across observed-proportion and reported-percentage kinds. */
+export function isZeroCountResultRow(row: Record<string, unknown>): boolean {
+  const groupsArr = Array.isArray(row.groups) ? (row.groups as Array<Record<string, unknown>>) : [];
+  if (groupsArr.length === 0) return false;
+  if (row.kind === "observed-proportion") return groupsArr.every(gr => gr.numerator === 0);
+  if (row.kind === "reported-percentage") {
+    return groupsArr.every(gr => gr.percent === 0 && (gr.numerator === undefined || gr.numerator === 0));
+  }
+  return false;
+}
+
+/** Pure helper: detect safety-endpoint paper-result rows without confusing tumour histologic grade with CTCAE grade. */
+export function isSafetyResultRow(row: Record<string, unknown>): boolean {
+  const rKind = typeof row.kind === "string" ? row.kind : "";
+  return row.endpointType === "safety" || rKind === "adverse-event-table";
+}
+
 /** Pure helper: extract NCT identifier across Trial.nct / nctId / registryId fields. */
 export function extractNctId(raw: Record<string, unknown>): string | undefined {
   if (raw.kind !== "trial") return undefined;
@@ -841,6 +858,10 @@ async function buildCorpusInMemory() {
   const viaJson = <T>(value: T): T => JSON.parse(JSON.stringify(value));
   const g = graph();
   const rawPaperResults = viaJson(paperResults) as Record<string, Array<Record<string, unknown>>>;
+  const paperIdsRaw = (await import("../../../src/data/paper-ids.json")).default as Record<
+    string,
+    { title?: string; year?: number }
+  >;
   const slices = viaJson(reasoning.namedSlices) as Array<[string, Record<string, unknown[]>]>;
   const protocols = viaJson(envelopes.cohortProtocols) as Array<Record<string, unknown>>;
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO_ROOT, encoding: "utf8" }).trim();
@@ -941,11 +962,18 @@ async function buildCorpusInMemory() {
   for (const [pmid, rows] of Object.entries(rawPaperResults)) {
     const entityId = pmidToEntityId.get(pmid);
     const paperEntity = entityId ? g.get(entityId) : undefined;
-    const paperTitle = paperEntity?.name ? clip(paperEntity.name, 160) : undefined;
+    const pidFallback = paperIdsRaw[pmid];
+    const paperTitle = paperEntity?.name
+      ? clip(paperEntity.name, 160)
+      : pidFallback?.title
+        ? clip(pidFallback.title, 160)
+        : undefined;
     const paperYear =
       paperEntity && typeof (paperEntity as unknown as Record<string, unknown>).year === "number"
         ? ((paperEntity as unknown as Record<string, unknown>).year as number)
-        : undefined;
+        : typeof pidFallback?.year === "number"
+          ? pidFallback.year
+          : undefined;
     rows.forEach((row, ordinal) => {
       incEvidence("paper-result");
       const id = typeof row.id === "string" && row.id ? row.id : undefined;
@@ -970,19 +998,11 @@ async function buildCorpusInMemory() {
         totalConflicts++;
         conflictPaperSet.add(pmid);
       }
-      const groupsArr = Array.isArray(row.groups) ? (row.groups as Array<Record<string, unknown>>) : [];
-      const isZeroCount =
-        row.kind === "observed-proportion" &&
-        groupsArr.length > 0 &&
-        groupsArr.every(gr => gr.numerator === 0);
+      const isZeroCount = isZeroCountResultRow(row);
       const endpoint = typeof row.endpoint === "string" ? row.endpoint : "";
       const population = typeof row.population === "string" ? row.population : "";
       const rKind = typeof row.kind === "string" ? row.kind : "";
-      const isSafetyResult =
-        rKind === "adverse-event-table" ||
-        /\b(?:adverse|toxicit|dermatitis|pneumonitis|colitis|neuropathy|neutropenia|diarrh|irae|immune-related|immune-mediated|hypothyroid|adrenal|safety|fatal|grade\s*[345])\b/i.test(
-          endpoint,
-        );
+      const isSafetyResult = isSafetyResultRow(row);
       if (id) {
         resultMetaById.set(id, {
           key,
@@ -1149,7 +1169,7 @@ async function buildCorpusInMemory() {
           id: cid,
           sliceId: sid,
           kind: typeof c.kind === "string" ? c.kind : "claim",
-          statement: clip(String(c.statement ?? cid), 420),
+          statement: clip(String(c.statement ?? cid), 800),
           evidenceCount: evArr.length,
           searchesCount: Array.isArray(c.searches) ? c.searches.length : 0,
           openDefeatersCount: (openByClaim.get(cid) ?? 0) + resultOpenDefs,
@@ -1429,6 +1449,79 @@ async function buildCorpusInMemory() {
     claimKinds: toOptions(facetCounts.claimKinds, v => humanizeSlug(v), 20),
   };
 
+  // Precompute O(1) B-tree seek checkpoints (every 400 claims) and exact global counts + single-cancer subtype map
+  // so deep pagination (offset 0..25580) never exceeds Convex's 16 MiB read limit and global facet counts are exact.
+  const CP_STEP = 400;
+  const cmpPriorityDesc = (a: ExplorerClaimDoc, b: ExplorerClaimDoc) =>
+    b.priorityScore - a.priorityScore || (a.claimKey < b.claimKey ? 1 : a.claimKey > b.claimKey ? -1 : 0);
+  const cmpNewestDesc = (a: ExplorerClaimDoc, b: ExplorerClaimDoc) =>
+    b.paperYearSort - a.paperYearSort ||
+    b.priorityScore - a.priorityScore ||
+    (a.claimKey < b.claimKey ? 1 : a.claimKey > b.claimKey ? -1 : 0);
+  const pickPrioCps = (list: ExplorerClaimDoc[]) => {
+    const out: Array<[number, string]> = [];
+    for (let i = 0; i < list.length; i += CP_STEP) out.push([list[i].priorityScore, list[i].claimKey]);
+    return out;
+  };
+  const pickNewestCps = (list: ExplorerClaimDoc[]) => {
+    const out: Array<[number, number, string]> = [];
+    for (let i = 0; i < list.length; i += CP_STEP) {
+      out.push([list[i].paperYearSort, list[i].priorityScore, list[i].claimKey]);
+    }
+    return out;
+  };
+  const byPrioAll = [...claimDocs].sort(cmpPriorityDesc);
+  const byNewestAll = [...claimDocs].sort(cmpNewestDesc);
+  const safetyAll = byPrioAll.filter(c => c.signal === "safety");
+  const efficacyAll = byPrioAll.filter(c => c.signal === "efficacy");
+  const conductAll = byPrioAll.filter(c => c.signal === "conduct");
+  const clinicalAll = byPrioAll.filter(c => c.signal !== "conduct");
+  const decisionFalseAll = byPrioAll.filter(c => !c.inDecision);
+  const conflictFalseAll = byPrioAll.filter(c => !c.hasConflict);
+  const nonZeroAll = byPrioAll.filter(c => !c.isZeroCount);
+
+  const subtypeCancers = new Map<string, Set<string>>();
+  for (const c of claimDocs) {
+    if (!c.cancer) continue;
+    for (const st of c.subtypes) {
+      let s = subtypeCancers.get(st);
+      if (!s) {
+        s = new Set();
+        subtypeCancers.set(st, s);
+      }
+      s.add(c.cancer);
+    }
+  }
+  const subtypeToCancer: Record<string, string> = {};
+  for (const [st, set] of subtypeCancers) {
+    if (set.size === 1) subtypeToCancer[st] = [...set][0];
+  }
+
+  const claimCheckpoints = {
+    step: CP_STEP,
+    totals: {
+      all: byPrioAll.length,
+      signal: {
+        efficacy: efficacyAll.length,
+        safety: safetyAll.length,
+        conduct: conductAll.length,
+        clinical: clinicalAll.length,
+      },
+      inDecision: { true: byPrioAll.length - decisionFalseAll.length, false: decisionFalseAll.length },
+      hasConflict: { true: byPrioAll.length - conflictFalseAll.length, false: conflictFalseAll.length },
+      nonZero: nonZeroAll.length,
+    },
+    subtypeToCancer,
+    priority: pickPrioCps(byPrioAll),
+    newest: pickNewestCps(byNewestAll),
+    signalSafety: pickPrioCps(safetyAll),
+    signalEfficacy: pickPrioCps(efficacyAll),
+    signalClinical: pickPrioCps(clinicalAll),
+    inDecisionFalse: pickPrioCps(decisionFalseAll),
+    hasConflictFalse: pickPrioCps(conflictFalseAll),
+    nonZero: pickPrioCps(nonZeroAll),
+  };
+
   const stats: Record<string, unknown> = {
     commit,
     syncedAt: new Date().toISOString(),
@@ -1458,6 +1551,7 @@ async function buildCorpusInMemory() {
     ),
     slicesJson: JSON.stringify(sliceSummaries),
     claimFacetsJson: JSON.stringify(claimFacets),
+    claimCheckpointsJson: JSON.stringify(claimCheckpoints),
   };
 
   return {

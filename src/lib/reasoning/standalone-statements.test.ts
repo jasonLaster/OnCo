@@ -9,9 +9,11 @@ import { namedSlices } from "@/data/reasoning/index";
 const DANGLING_PATTERNS: ReadonlyArray<[string, RegExp]> = [
   ["starts with 'The authors'", /^The authors\b/i],
   ["starts with 'The investigators'", /^The investigators\b/i],
+  ["starts with 'These searches'", /^These searches\b/i],
   ["starts with 'In cycle N'", /^In cycle \d/i],
   ["starts with 'In the same'", /^In the same\b/i],
   ["starts with 'Across this cohort'", /^Across this cohort\b/i],
+  ["starts with 'In this cohort'", /^In this cohort\b/i],
   ["starts with context-free 'Among patients treated in Asia'", /^Among patients treated in Asia\b/i],
   ["grammar glitch '1 were'", /\b1 were\b/],
   ["informal 'went with'", /\bwent with\b/i],

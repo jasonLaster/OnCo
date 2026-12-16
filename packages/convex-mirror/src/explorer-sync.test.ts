@@ -7,6 +7,8 @@ import {
   buildEntityDoc,
   extractNctId,
   facetToken,
+  isSafetyResultRow,
+  isZeroCountResultRow,
   normalizePayloadFamily,
 } from "./explorer-sync";
 
@@ -363,5 +365,40 @@ describe("explorer catalog builders", () => {
       { drugInfo: () => undefined, entityName: () => "Breast cancer" },
     );
     expect(extTranslation.isExtrapolated).toBe(true);
+  });
+
+  test("detects double-zero reported-percentage rows and separates histologic grade from CTCAE safety", () => {
+    expect(
+      isZeroCountResultRow({
+        kind: "reported-percentage",
+        groups: [
+          { group: "arm A", percent: 0, numerator: 0 },
+          { group: "arm B", percent: 0, numerator: 0 },
+        ],
+      }),
+    ).toBe(true);
+    expect(
+      isZeroCountResultRow({
+        kind: "reported-percentage",
+        groups: [
+          { group: "arm A", percent: 0 },
+          { group: "arm B", percent: 0.9 },
+        ],
+      }),
+    ).toBe(false);
+    expect(
+      isSafetyResultRow({
+        kind: "observed-proportion",
+        endpoint: "Pathological complete response in grade 3 tumours",
+        endpointType: "efficacy",
+      }),
+    ).toBe(false);
+    expect(
+      isSafetyResultRow({
+        kind: "reported-percentage",
+        endpoint: "Grade 3 febrile neutropenia",
+        endpointType: "safety",
+      }),
+    ).toBe(true);
   });
 });

@@ -5,7 +5,7 @@ import { METASTATIC_TNBC, RESIDUAL_AFTER_IO } from "./situations";
 export const timingClaims: ClaimInput[] = [
   {
     id: "delay-to-adjuvant-chemotherapy",
-    statement: "In triple-negative disease treated with surgery first, starting adjuvant chemotherapy late was associated with worse overall survival (Gagliato, hazard ratio 1.54, 95% CI 1.09 to 2.18, for 61 days or more against 30 days or fewer), and across breast cancer each 4-week delay carried a hazard ratio of 1.09 in pooled cohorts; no study measures delay to post-neoadjuvant treatment.",
+    statement: "In triple-negative disease treated with surgery first, starting adjuvant chemotherapy late was associated with worse overall survival (Gagliato, hazard ratio 1.54, 95% CI 1.09 to 2.18, for 61 days or more against 30 days or fewer), and across breast cancer each 4-week delay carried a hazard ratio of 1.09 in pooled cohorts; neither cited study measures delay to post-neoadjuvant treatment.",
     kind: "prognosis",
     situation: RESIDUAL_AFTER_IO,
     outcome: { endpoint: "overall-survival" },
@@ -84,7 +84,7 @@ export const timingClaims: ClaimInput[] = [
   },
   {
     id: "sacituzumab-adjuvant-effect-untested",
-    statement: "Whether sacituzumab govitecan prevents recurrence after surgery is untested: its effect is measured only in metastatic disease (hazard ratio 0.41 as later-line treatment), and no randomized adjuvant trial of an antibody-drug conjugate in residual triple-negative disease has reported.",
+    statement: "Whether adjuvant sacituzumab govitecan prevents recurrence after surgery is untested in a reported randomized trial: randomized progression-free survival efficacy is established in metastatic triple-negative disease (ASCENT later-line hazard ratio 0.41), while in PubMed and ClinicalTrials.gov searches no randomized adjuvant trial of an antibody-drug conjugate in residual triple-negative disease has yet reported.",
     kind: "translation",
     situation: RESIDUAL_AFTER_IO,
     intervention: ["sacituzumab-govitecan"],

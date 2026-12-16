@@ -72,7 +72,7 @@ function PaperResult({ body: b, note }: { body: Fields; note?: string | null }) 
   );
 }
 
-export function EvidenceCard({ row }: { row: Row | Evidence }) {
+export function EvidenceCard({ row, focused = false }: { row: Row | Evidence; focused?: boolean }) {
   const b = row.body;
   const index = "title" in row ? row : undefined;
   const paper = row.kind === "paper-result";
@@ -88,10 +88,11 @@ export function EvidenceCard({ row }: { row: Row | Evidence }) {
     row.key;
   const paperId = index?.entityId || row.group;
   return (
-    <article className="panel pad evidence">
+    <article className={"panel pad evidence" + (focused ? " focused-row" : "")}>
       <div className="spread">
         <div className="line">
           <Tag>{label(row.kind)}</Tag>
+          {focused && <span className="signal-pill decision">Focused decision</span>}
           {b?.kind && <span className="meta">{label(text(b.kind))}</span>}
           {paper && paperId ? (
             <a href={buildHash("entity", paperId)}>Paper {row.group && "· PMID " + row.group} →</a>

@@ -17,7 +17,7 @@ const omission = new URLSearchParams({
 const tumourControl: ClaimInput = {
   id: "brt-no-europa-recurrence-result", kind: "absence",
   situation: { ...POSTOP, receptorStatus: ["hr-positive-her2-negative"], hormoneReceptor: ["positive"], ageBand: ["70-or-older"], breastProcedure: ["conservation"] },
-  statement: "These searches found no reported tumour recurrence result from EUROPA, which randomised older people to radiotherapy alone or endocrine therapy alone after breast-conserving surgery. Its published interim result concerns quality of life.",
+  statement: "In PubMed and ClinicalTrials.gov searches, no tumour recurrence result was reported from EUROPA, which randomised older people to radiotherapy alone or endocrine therapy alone after breast-conserving surgery; its published interim result concerns quality of life.",
   searches: [
     { registry: "pubmed", on, query: europa, url: "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(europa), found: 2,
       reading: "PMID 39675376 is the EUROPA interim quality-of-life report. The other record is a population cohort, not EUROPA." },
@@ -31,7 +31,7 @@ const drugs = ["pembrolizumab", "capecitabine", "olaparib"] as const;
 export const absenceClaims: ClaimInput[] = [tumourControl, ...drugs.map((drug): ClaimInput => ({
   id: `brt-no-randomized-timing-${drug}`, kind: "absence", situation: POSTOP,
   intervention: [drug], comparator: [drug], regimen: "Concurrent versus sequential with adjuvant breast radiotherapy",
-  statement: `These searches found no randomized comparison of concurrent versus sequential ${drug} with adjuvant breast radiotherapy.`,
+  statement: `In PubMed and ClinicalTrials.gov searches, no randomized comparison of concurrent versus sequential ${drug} with adjuvant breast radiotherapy was identified.`,
   searches: [
     { registry: "pubmed", on, query: pubmed, url: "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(pubmed), found: 78,
       reading: "The direct capecitabine timing comparison was retrospective (PMID 39672514). Pembrolizumab reports included a retrospective comparison with radiotherapy alone and a prospective series without a timing control. The randomized olaparib study tested adding the drug." },

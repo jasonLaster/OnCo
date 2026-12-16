@@ -753,9 +753,9 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
   const activeFilterCount =
     activeEntries.length +
     (signal ? 1 : 0) +
-    (hasConflict ? 1 : 0) +
+    (hasConflictFilter !== undefined ? 1 : 0) +
     (hideZero ? 1 : 0) +
-    (inDecision ? 1 : 0);
+    (inDecisionFilter !== undefined ? 1 : 0);
   const hasAnyFilter =
     Boolean(q.trim()) || Boolean(claimId.trim()) || Boolean(claimKey.trim()) || activeFilterCount > 0;
 
@@ -980,7 +980,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
           </div>
         </div>
 
-        {activeEntries.length > 0 && (
+        {(activeEntries.length > 0 || hasConflictFilter === false || inDecisionFilter === false) && (
           <div className="active-filters" aria-label="Active filters">
             {activeEntries.map(entry => (
               <button
@@ -993,6 +993,26 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
                 <span>{entry.dimLabel}:</span> {entry.text} <X size={12} />
               </button>
             ))}
+            {inDecisionFilter === false && (
+              <button
+                type="button"
+                className="active-chip"
+                onClick={() => setParams({ inDecision: undefined, offset: undefined })}
+                title="Remove Decision models exclusion filter"
+              >
+                <span>Decision models:</span> Excluded <X size={12} />
+              </button>
+            )}
+            {hasConflictFilter === false && (
+              <button
+                type="button"
+                className="active-chip"
+                onClick={() => setParams({ conflict: undefined, offset: undefined })}
+                title="Remove Source conflicts exclusion filter"
+              >
+                <span>Source conflicts:</span> Excluded <X size={12} />
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -1001,7 +1021,9 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
         <Skeleton />
       ) : !items.length ? (
         <Empty>
-          No claims match this filter combination.{" "}
+          {data.truncated
+            ? "No matches found within the first 1,024 search candidates. Add a Cancer, Subtype, or Drug filter to search all claims completely. "
+            : "No claims match this filter combination. "}
           {hasAnyFilter && (
             <button type="button" className="text" onClick={clearAll}>
               Reset filters

@@ -314,7 +314,7 @@ export const perioperativeClaims: ClaimInput[] = [
   },
   {
     id: "no-rct-ctdna-triggered-survival",
-    statement: "No randomized trial has shown that ctDNA-triggered treatment improves survival in early triple-negative disease; ASPRIA (NCT04434040) is not randomized, ZEST (NCT04915755) closed small, Apollo (NCT04501523) is recruiting.",
+    statement: "In PubMed and ClinicalTrials.gov searches, no randomized trial has shown that ctDNA-triggered treatment improves survival in early triple-negative disease; ASPRIA (NCT04434040) is not randomized, ZEST (NCT04915755) closed small, and Apollo (NCT04501523) is recruiting.",
     kind: "absence",
     situation: RESIDUAL_AFTER_IO,
     searches: [

@@ -1,0 +1,209 @@
+{
+ "38917371": [
+  {
+   "cohort": "nbl-matched",
+   "population": "Matched patients with high-risk neuroblastoma in remission after immunotherapy",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "timeOrigin": "post-treatment",
+   "measure": "hazard-ratio",
+   "group": "Eflornithine",
+   "referenceGroup": "External controls from ANBL0032",
+   "comparisonContext": {
+    "comparatorKind": "external",
+    "adjustment": {
+     "status": "matched",
+     "method": "Propensity score matching"
+    }
+   },
+   "id": "38917371-os-primary",
+   "endpoint": "Overall survival",
+   "analysis": "primary",
+   "estimate": 0.32,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.15,
+    "upper": 0.7
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365752/",
+    "location": "Externally Controlled Trial",
+    "text": "In the protocol-specified primary analysis, the EFS hazard ratio (HR) was 0.48 (95% confidence interval [CI]: 0.27, 0.85) and OS HR was 0.32 (95% CI: 0.15, 0.70) (Figure 2)."
+   },
+   "context": {
+    "location": "Externally Controlled Trial",
+    "text": "Using a 1:3 matching ratio, the efficacy populations for the primary analysis included 90 patients treated with eflornithine and 270 control patients observed on ANBL0032 (Table 1)."
+   }
+  },
+  {
+   "cohort": "nbl-matched",
+   "population": "Matched patients with high-risk neuroblastoma in remission after immunotherapy",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "timeOrigin": "post-treatment",
+   "measure": "hazard-ratio",
+   "group": "Eflornithine",
+   "referenceGroup": "External controls from ANBL0032",
+   "comparisonContext": {
+    "comparatorKind": "external",
+    "adjustment": {
+     "status": "matched",
+     "method": "Propensity score matching"
+    }
+   },
+   "id": "38917371-efs-fda-conservative",
+   "endpoint": "Event-free survival, FDA conservative sensitivity analysis",
+   "analysis": "exploratory",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.28,
+    "upper": 1.27
+   },
+   "nAnalysed": 152,
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365752/",
+    "location": "Table 2",
+    "text": "FDA conservative approach to sensitivity analysis (with additive exclusions/adjustments)a,c,d,e | 152 | 0.59 (0.28,1.27) | 0.16 (0.05,0.57)",
+    "tableHeader": "Number of Patients in Matched Sample | Event-free Survival HR (95% CI) | Overall Survival HR (95% CI)"
+   }
+  },
+  {
+   "cohort": "nbl-matched",
+   "population": "Matched patients with high-risk neuroblastoma in remission after immunotherapy",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "timeOrigin": "post-treatment",
+   "measure": "hazard-ratio",
+   "group": "Eflornithine",
+   "referenceGroup": "External controls from ANBL0032",
+   "comparisonContext": {
+    "comparatorKind": "external",
+    "adjustment": {
+     "status": "matched",
+     "method": "Propensity score matching"
+    }
+   },
+   "id": "38917371-os-fda-conservative",
+   "endpoint": "Overall survival, FDA conservative sensitivity analysis",
+   "analysis": "exploratory",
+   "estimate": 0.16,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.05,
+    "upper": 0.57
+   },
+   "nAnalysed": 152,
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365752/",
+    "location": "Table 2",
+    "text": "FDA conservative approach to sensitivity analysis (with additive exclusions/adjustments)a,c,d,e | 152 | 0.59 (0.28,1.27) | 0.16 (0.05,0.57)",
+    "tableHeader": "Number of Patients in Matched Sample | Event-free Survival HR (95% CI) | Overall Survival HR (95% CI)"
+   }
+  },
+  {
+   "cohort": "nbl-matched",
+   "population": "Matched patients with high-risk neuroblastoma in remission after immunotherapy",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "timeOrigin": "post-treatment",
+   "measure": "hazard-ratio",
+   "group": "Eflornithine",
+   "referenceGroup": "External controls from ANBL0032",
+   "comparisonContext": {
+    "comparatorKind": "external",
+    "adjustment": {
+     "status": "matched",
+     "method": "Propensity score matching"
+    }
+   },
+   "id": "38917371-efs-index-2012",
+   "endpoint": "Event-free survival, controls with index dates from March 22, 2012",
+   "analysis": "exploratory",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.36,
+    "upper": 1.11
+   },
+   "nAnalysed": 359,
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365752/",
+    "location": "Table 2",
+    "text": "Excluded control patients with index dates prior to March 22, 2012 (first date of end of immunotherapy for patients in investigational arm) | 359 | 0.63 (0.36,1.11) | 0.45 (0.21,0.98)",
+    "tableHeader": "Number of Patients in Matched Sample | Event-free Survival HR (95% CI) | Overall Survival HR (95% CI)"
+   }
+  },
+  {
+   "cohort": "nbl-matched",
+   "population": "Matched patients with high-risk neuroblastoma in remission after immunotherapy",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "timeOrigin": "post-treatment",
+   "measure": "hazard-ratio",
+   "group": "Eflornithine",
+   "referenceGroup": "External controls from ANBL0032",
+   "comparisonContext": {
+    "comparatorKind": "external",
+    "adjustment": {
+     "status": "matched",
+     "method": "Propensity score matching"
+    }
+   },
+   "id": "38917371-os-index-2012",
+   "endpoint": "Overall survival, controls with index dates from March 22, 2012",
+   "analysis": "exploratory",
+   "estimate": 0.45,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.21,
+    "upper": 0.98
+   },
+   "nAnalysed": 359,
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365752/",
+    "location": "Table 2",
+    "text": "Excluded control patients with index dates prior to March 22, 2012 (first date of end of immunotherapy for patients in investigational arm) | 359 | 0.63 (0.36,1.11) | 0.45 (0.21,0.98)",
+    "tableHeader": "Number of Patients in Matched Sample | Event-free Survival HR (95% CI) | Overall Survival HR (95% CI)"
+   }
+  },
+  {
+   "id": "38917371-hearing-aid",
+   "kind": "reported-percentage",
+   "endpoint": "New or worsening hearing loss requiring new hearing aids",
+   "endpointType": "safety",
+   "cohort": "p377-safety-pooled",
+   "population": "Patients with high-risk neuroblastoma with at least a partial response, given single-agent eflornithine in Study 3(b) or Study 14",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "assessment": "During eflornithine treatment",
+   "groups": [
+    {
+     "group": "Eflornithine",
+     "percent": 7,
+     "denominator": 360
+    }
+   ],
+   "context": {
+    "location": "Safety Results",
+    "text": "The safety database included 360 patients with newly diagnosed or relapsed or refractory HRNB with at least a PR to prior multiagent, multimodality therapy from either Study 3(b) (n=101) or Study 14 (n=259, NCT02679144) who received single-agent eflornithine"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365752/",
+    "location": "Safety Results",
+    "text": "New or worsening hearing loss requiring new use of hearing aids occurred in 7% of patients in the pooled safety population."
+   }
+  }
+ ]
+}

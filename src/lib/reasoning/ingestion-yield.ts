@@ -143,7 +143,7 @@ const isHazardRatio = (r: R) => r.kind === "relative-effect" && r.measure === "h
 const isTimed = (r: R) => CLINICAL_TIMED.has(r.kind) || isHazardRatio(r);
 const rid = (r: R) => (typeof r.id === "string" ? r.id : undefined);
 
-/** Every interval the result prints, so the confidence level can be checked on each. */
+/** Intervals whose schema can record a confidence level. */
 function intervals(r: R): R[] {
   const out: R[] = [];
   for (const k of ["confidenceInterval", "credibleInterval"]) if (r[k]) out.push(r[k]);
@@ -151,7 +151,9 @@ function intervals(r: R): R[] {
   if (Array.isArray(r.groups)) for (const g of r.groups) if (g && typeof g === "object" && g.confidenceInterval) out.push(g.confidenceInterval);
   return out;
 }
-const hasInterval = (r: R) => intervals(r).length > 0 || Boolean(r.confidenceBound ?? r.difference?.confidenceBound);
+// A continuous summary spread records the interval bounds but has no levelPercent field.
+const hasInterval = (r: R) => intervals(r).length > 0 || Boolean(r.confidenceBound ?? r.difference?.confidenceBound) ||
+  (r.kind === "continuous-summary" && Array.isArray(r.groups) && r.groups.some(g => g?.summary?.spread?.type === "confidence-interval"));
 const hasTest = (r: R) => {
   const t = r.hypothesisTest;
   return Boolean(t && (t.pValue !== undefined || t.falseDiscoveryRate !== undefined || t.margin !== undefined));

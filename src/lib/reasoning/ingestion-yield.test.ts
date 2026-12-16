@@ -34,6 +34,22 @@ describe("extraction checklist", () => {
     expect(item(p, "primary-efficacy").score).toBe(1);
   });
 
+  it("credits only confidence intervals among continuous summary spreads", () => {
+    const audit = (spread: object) => only(empty({ paperResults: { "1": [r({
+      kind: "continuous-summary", endpoint: "Level change", analysis: "primary", hypothesisTest: { pValue: 0.01 },
+      groups: [{ group: "All", summary: { statistic: "model-estimate", value: 2, spread } }],
+      source: { section: "full-text", text: "Level change | 2 (1–3) | P = 0.01" },
+    })] } }));
+    const ci = audit({ type: "confidence-interval", lower: 1, upper: 3 });
+    expect(item(ci, "primary-efficacy")).toMatchObject({ score: 1, missing: [] });
+    expect(item(ci, "typing").applicable).toBe(false); // Spreads cannot record levelPercent.
+    for (const spread of [{ type: "sd", value: 1 }, { type: "iqr", lower: 1, upper: 3 }, { type: "range", lower: 1, upper: 3 }]) {
+      expect(item(audit(spread), "primary-efficacy")).toMatchObject({
+        score: 0.7, missing: ["primary result has no confidence interval"],
+      });
+    }
+  });
+
   it("keeps a primary safety endpoint separate from a better-wired secondary survival analysis", () => {
     const toxicity = r({ id: "tox", kind: "observed-proportion", endpoint: "Grade 3 to 5 toxicity",
       endpointType: "safety", analysis: "primary", source: SRC });

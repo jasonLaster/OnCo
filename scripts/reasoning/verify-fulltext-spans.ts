@@ -50,8 +50,8 @@ function manifest(article: Element) {
 }
 
 export function readTable(wrap: Element) {
-  // The digest prints these strings verbatim. Fold thin spaces only for comparison.
-  const quote = (el: Element | null) => punctuation(squash(el?.textContent ?? ""));
+  // The digest prints these strings verbatim. Fold thin spaces and punctuation only for comparison.
+  const quote = (el: Element | null) => squash(el?.textContent ?? "");
   const label = quote(wrap.querySelector(":scope > label"));
   const caption = quote(wrap.querySelector(":scope > caption"));
   const number = /\bTable\s*(\d+[a-z]?)\b/i.exec(label)?.[1]?.toLowerCase();
@@ -69,7 +69,7 @@ export function readTable(wrap: Element) {
     if (row.closest("thead") || cells.every(cell => cell.matches("th"))) headers.push(values);
     return values;
   });
-  return { label, caption, number, notes, rows, headers, text: normalize(rows.flat().join(" ")) };
+  return { label, caption, number, notes, rows, headers, text: normalize(rows.flat().map(tableText).join(" ")) };
 }
 
 /** Parse once per article. Separate structures before searching so that a
@@ -134,7 +134,7 @@ export function matchesFullTextSpan(text: string, normalizedArticle: string): bo
 
 function containsCells(rows: string[][], cells: string[]) {
   return cells.some(Boolean) && rows.some(row => row.some((_, i) =>
-    i + cells.length <= row.length && cells.every((cell, j) => normalize(row[i + j]) === cell)));
+    i + cells.length <= row.length && cells.every((cell, j) => tableText(row[i + j]) === cell)));
 }
 
 export function classify(source: Span["source"], article: ReturnType<typeof parseArticle>, header = false): Status {

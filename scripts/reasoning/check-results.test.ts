@@ -116,6 +116,26 @@ it("reads per million in words only as a rate denominator", () => {
   expect(result.stdout.match(/numbers not in source text: 1000000\./g)).toHaveLength(other.length + 1);
 });
 
+it("reads ASCII grouping spaces only in explicit rate scales", () => {
+  const rows = [
+    { ...rate("12 per 100 000 person-years", 0), perPersonYears: 100000 },
+    rate("12 PER 1 000 000 children", 1),
+    { ...rate("12", 2), perPersonYears: 100000, contextHeader: { location: "Table 1", text: "Rate per 100 000" } },
+  ];
+  expect(check(rows).stdout).toContain("ok: 3 results");
+});
+
+it("does not join cells, excerpts or partial denominators or infer an event count from a rate scale", () => {
+  const rows = ["12 100 000", "12 upper 100 000", "12 per 100 | 000", "12 per 100 0000",
+    "12 per 100 000.5", "12 per 100 000 000"].map((text, i) => ({ ...rate(text, i), perPersonYears: 100000 }));
+  const result = check([...rows,
+    { ...rate("12 per 100", rows.length), perPersonYears: 100000, context: { text: "000" } },
+    { ...rate("12 per 1 000 000", rows.length + 1), groups: [{ group: "All", rate: 12, events: 1000000 }] },
+  ]);
+  expect(result.stdout.match(/numbers not in source text: 100000\./g)).toHaveLength(rows.length + 1);
+  expect(result.stdout).toContain("numbers not in source text: 1000000.");
+});
+
 it("keeps adjacent numbers separate in prose and table cells", () => {
   const rows = ["19 346 of 600,000", "19 | 346 | 600,000"].map((text, index) => ({
     ...one, id: "separate-" + index, groups: [{ group: "All", numerator: 19346, denominator: 600000 }],

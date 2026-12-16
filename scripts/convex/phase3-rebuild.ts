@@ -9,8 +9,10 @@
  * This script never imports src/data/reasoning or src/data/paper-results: the slices and the results come from
  * the files. It does read the entity corpus, for the cancer hierarchy the graph compares cancers through.
  */
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { gunzipSync } from "node:zlib";
 import { graph } from "@/lib/graph";
 import { cancerParentsFrom } from "@/lib/reasoning/argument";
 import { rebuild } from "./phase0-lib";
@@ -48,6 +50,10 @@ if (expected) console.log(`${matched} of ${lines.length} lines match git's corpu
 const out = option("--out");
 if (out) {
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, JSON.stringify({ lines, counts, matched, ms: Date.now() - started, rssMB: Math.round(process.memoryUsage().rss / 1e6) }, null, 1));
+  // The hash of what each file holds, as `evidence.py materialise` reports it: a receipt checks that the lines
+  // it records were rebuilt from its own edition's files.
+  const held = (file: string) => createHash("sha256").update(file.endsWith(".gz") ? gunzipSync(readFileSync(file)) : readFileSync(file)).digest("hex");
+  const inputs = { graphSha256: held(graphFile), paperResultsSha256: held(resultsFile) };
+  writeFileSync(out, JSON.stringify({ lines, counts, matched, inputs, ms: Date.now() - started, rssMB: Math.round(process.memoryUsage().rss / 1e6) }, null, 1));
 }
 if (expected && matched !== lines.length) process.exitCode = 1;

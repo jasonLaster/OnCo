@@ -1,7 +1,11 @@
-"""python3 -m unittest packages/convex-mirror/test_evidence.py
+"""python3 -m unittest discover -s packages/convex-mirror -p "test_evidence.py"
 
 The Live tests need a throwaway local deployment (they add rows): set ONCO_EVIDENCE_TEST=1 after
 `evidence.py enable-local`. Without it they are skipped and only the file format is tested.
+
+The Recovery tests need a second one, empty, to restore into: save its site and tokens at
+`.convex/onco-evidence-restore.json` (`ONCO_EVIDENCE_SITE=... evidence.py --config THAT tokens`). The drill
+fills it, so it runs once a wipe; on a target that holds records it is skipped and says so.
 """
 import concurrent.futures
 import gzip
@@ -18,7 +22,10 @@ from evidence import (COLLECTIONS, DUMP, Client, Refused, body_lines, changeset,
                       export, focus, groups, line, materialise, materialise_graph, order, plan_shadow, pool_rows, promote,
                       publish, raw_rows, read_manifest, render, result_key, review, sha, stage, with_heads)
 
+from shadow_sync import clients, restore
+
 HERE = Path(__file__).resolve().parent
+RESTORE = HERE / ".convex/onco-evidence-restore.json"
 POOL = HERE.parent.parent / "src/data/paper-results-fulltext-pool373-w52-2026-12.json"
 
 
@@ -746,6 +753,117 @@ class Live(unittest.TestCase):
                 stranger("tip")
         with self.assertRaisesRegex(Refused, "HTTP 400"):
             self.client("everything")
+
+
+@unittest.skipUnless(os.getenv("ONCO_EVIDENCE_TEST") == "1", "needs a throwaway local deployment")
+class Recovery(unittest.TestCase):
+    """The recovery drill: an edition exported from one deployment, restored into another that holds nothing."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.source = clients(json.loads((HERE / ".convex/onco-evidence.json").read_bytes()))
+        cls.saved = json.loads(RESTORE.read_bytes()) if RESTORE.exists() else None
+        cls.target = clients(cls.saved) if cls.saved else {}
+        cls.results = [r for group in json.loads(POOL.read_bytes()).values() for r in group]
+
+    @classmethod
+    def tearDownClass(cls):
+        for client in [*cls.source.values(), *cls.target.values()]:
+            client.close()
+
+    def setUp(self):
+        self.nonce = secrets.token_hex(4)
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.out = Path(self.directory.name)
+
+    def land(self, name, rows):
+        plan = changeset(f"cs-test-{self.nonce}-{name}", rows, "0" * 40, "test")
+        self.assertTrue(stage(self.source["stage"], plan)["ok"])
+        self.assertTrue(promote(self.source["promote"], plan["key"])["ok"])
+
+    def source_edition(self):
+        """Records of four kinds, landed in the source in two changesets so that its edition holds rows written
+        at two sequences, one of them replaced and one retired. Returns the group they are in and the cut."""
+        group = "r" + self.nonce
+
+        def put(kind, key, body, ordinal, expected=None, **place):
+            return dict(kind=kind, key=key, op="put", ordinal=ordinal, json=json.dumps(body), expectedHeadRev=expected, **place)
+        defeater = dict(id="d-" + self.nonce, target=dict(claim="some-claim"), kind="undercutting", statement="The trial was open label.",
+                        basis=dict(claim="another-claim"), status="residual")
+        self.land("first", [put("paper-result", f"{group}/{i}", self.results[i], i, group=group) for i in range(6)] + [
+            put("defeater", f"{group}/d", defeater, 0, group=group),
+            put("consumer", f"{group}/c", dict(tool="a-tool", card="a-card", claims=["some-claim"]), 0, group=group),
+            put("slice", group, dict(collections=["defeaters", "consumers"]), 0)])
+        held = [head["rev"] for head in self.source["stage"]("heads", kind="paper-result", keys=[f"{group}/0", f"{group}/5"])]
+        edited = dict(self.results[0], population=self.results[0]["population"] + " [second sequence]")
+        self.land("second", [put("paper-result", f"{group}/0", edited, 0, held[0], group=group),
+                             dict(kind="paper-result", key=f"{group}/5", op="retire", expectedHeadRev=held[1])])
+        return group, cut(self.source["export"], self.out / "source")
+
+    def test_an_edition_restored_into_an_empty_deployment_is_the_same_corpus(self):
+        if not self.target:
+            self.skipTest("no restore target: save a second, empty deployment's site and tokens at .convex/onco-evidence-restore.json")
+        if self.target["export"]("tip")["seq"] or self.target["export"]("kinds"):
+            self.skipTest("the restore target holds records already: the drill runs once a wipe")
+        group, edition = self.source_edition()
+        directory = self.out / "source/a"
+        receipt = restore(self.target, directory, self.out / "restored", "0" * 40, HERE.parent.parent, keep=True)
+        self.assertTrue(receipt["ok"], receipt.get("stopped"))
+        # Every record, in every kind: the same key, group, place and revision, and so the same bytes.
+        checked = receipt["verify"]
+        self.assertEqual([checked[k] for k in ("sourceRows", "restoredRows", "missing", "extra", "differing", "match")],
+                         [edition["rows"], edition["rows"], 0, 0, 0, True])
+        self.assertEqual({kind: (found["source"], found["restored"], found["sameBytesButSequence"]) for kind, found in checked["kinds"].items()},
+                         {f["kind"]: (f["rows"], f["rows"], True) for f in edition["files"]})
+        self.assertGreaterEqual(set(checked["kinds"]), {"paper-result", "defeater", "consumer", "slice"})
+        self.assertEqual((receipt["source"]["contentSha256"], receipt["edition"]["contentSha256"], receipt["source"]["manifestSha256"]),
+                         (edition["contentSha256"], edition["contentSha256"], edition["manifestSha256"]))
+        self.assertEqual((receipt["changeset"]["written"], receipt["changeset"]["repeat"]), (edition["rows"], False))
+        self.assertTrue(all(file["sameAsSource"] for file in receipt["materialised"].values()), receipt["materialised"])
+        # It is published there, as the edition it is. The source's rows were written at several sequences and
+        # the restored ones at one, which is all that the two manifests differ by.
+        published = self.target["export"]("published")
+        self.assertEqual((published["seq"], published["contentSha256"], published["rows"]), (receipt["edition"]["seq"], edition["contentSha256"], edition["rows"]))
+
+        def sequences(where):
+            return {row["seq"] for row, _ in edition_rows(where, "paper-result") if row.get("group") == group}
+        self.assertEqual((len(sequences(directory)), len(sequences(self.out / "restored/edition/a"))), (2, 1))
+        self.assertNotEqual(receipt["edition"]["manifestSha256"], edition["manifestSha256"])
+        # An edition is what is live, not how it came to be: the record retired in the source is absent, and the
+        # one replaced there has a single revision here, written by the restore.
+        self.assertEqual(self.target["stage"]("heads", kind="paper-result", keys=[f"{group}/5"]), [None])
+        history = self.target["export"]("history", kind="paper-result", key=f"{group}/0")
+        self.assertEqual([(r["op"], r["changeset"], r["author"]) for r in history], [("put", receipt["changeset"]["key"], "restore")])
+        self.assertEqual(len(self.source["export"]("history", kind="paper-result", key=f"{group}/0")), 2)
+        # The restore ran with one token a scope: the token that exported cannot stage, and the one that staged
+        # cannot read a body.
+        if self.saved.get("tokens"):
+            with self.assertRaisesRegex(Refused, 'HTTP 403 .*"needs":\\["stage"'):
+                self.target["export"]("open", key="cs-test-" + self.nonce, author="test", schemaGitSha="0" * 40)
+            with self.assertRaisesRegex(Refused, 'HTTP 403 .*"needs":\\["export"'):
+                self.target["stage"]("bodies", revs=[])
+        # Restoring it again changes nothing, and takes no sequence.
+        again = restore(self.target, directory, self.out / "again", "0" * 40, HERE.parent.parent)
+        self.assertEqual((again["ok"], again["changeset"]["written"], again["changeset"]["repeat"], again["edition"]["seq"]),
+                         (True, 0, True, receipt["edition"]["seq"]))
+        self.assertEqual(again["edition"]["manifestSha256"], receipt["edition"]["manifestSha256"])
+        # Once the target has moved on, the same restore is refused: it would have to retire what it finds.
+        extra = changeset(f"cs-test-{self.nonce}-after", [dict(kind="paper-result", key=f"{group}/after", op="put", ordinal=9, group=group,
+                                                               json=json.dumps(self.results[1]), expectedHeadRev=None)], "0" * 40, "test")
+        self.assertTrue(stage(self.target["stage"], extra)["ok"])
+        self.assertTrue(promote(self.target["promote"], extra["key"])["ok"])
+        moved = restore(self.target, directory, self.out / "moved", "0" * 40, HERE.parent.parent)
+        self.assertEqual(moved["ok"], False)
+        self.assertIn("holds other records", moved["stopped"])
+
+    def test_a_restore_refuses_a_deployment_that_holds_records(self):
+        _group, edition = self.source_edition()
+        before = self.source["export"]("tip")
+        receipt = restore(self.source, self.out / "source/a", self.out / "refused", "0" * 40, HERE.parent.parent)
+        self.assertEqual((receipt["ok"], receipt["stopped"]), (False, "The deployment is not empty, and this edition was not restored into it"))
+        self.assertEqual(self.source["export"]("tip"), before)
+        self.assertIsNone(self.source["export"]("changeset", key="cs-restore-" + edition["contentSha256"][:16]))
 
 
 if __name__ == "__main__":

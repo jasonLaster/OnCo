@@ -20,6 +20,8 @@
   evidence.py normal-form FILE.tsv.gz           list assembled rows the schema would return differently
 
 `--as SCOPE` uses the saved token of that scope (stage, promote, export or admin) for one command.
+`--config FILE` addresses another deployment: its site and tokens are saved there, as `tokens` writes them.
+shadow_sync.py runs a whole shadow integration, or a restore into an empty deployment, in one command.
 Result rows, the argument graph and public metadata only. No source bytes pass through here.
 """
 import argparse
@@ -725,13 +727,14 @@ def main():
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--rollback", action="store_true", help="publish: move publication back; an administrator's token")
     parser.add_argument("--as", dest="scope", choices=SCOPES, help="Use the saved token of this scope")
+    parser.add_argument("--config", help="Another deployment's saved site and tokens, in place of this package's own")
     parser.add_argument("--stat", action="store_true", help="diff: the receipt and the counts only")
     parser.add_argument("--limit", type=int, help="diff: print at most this many records")
     parser.add_argument("--json", action="store_true", help="diff: print the review as JSON")
     parser.add_argument("--full", action="store_true", help="diff: print long changed lines whole")
     args = parser.parse_args()
     top = Path(git("rev-parse", "--show-toplevel"))
-    config = top / "packages/convex-mirror/.convex/onco-evidence.json"
+    config = Path(args.config) if args.config else top / "packages/convex-mirror/.convex/onco-evidence.json"
     saved = json.loads(config.read_bytes()) if config.exists() else {}
     site = os.getenv("ONCO_EVIDENCE_SITE") or saved.get("site", "")
     token = os.getenv("ONCO_EVIDENCE_TOKEN") or os.getenv("ONCO_MIRROR_TOKEN") or saved.get("token", "")

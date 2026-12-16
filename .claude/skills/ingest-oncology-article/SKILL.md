@@ -75,6 +75,7 @@ and both gate sets. Coordinators use its parallel ingestion and improvement sect
 In `pool-kit.ts`, each `--field` applies to every `--kind` in the same call. Use the kit's examples. Consult
 workflow stage 3 for model, test and timing details, especially time-specific hazard ratios.
 
+- Before reading a slice file, run `pool-kit.ts --slice <name>` for cohorts, situations, interventions and allowed notes.
 - `observed-proportion` and `reported-percentage` require `assessment`, even for safety.
   Omit ID and cohort for `adverse-event-table`, `diagnostic-accuracy` and `correlation`.
 - Add a missing paper in dated `src/data/papers-*.ts`, registered in `src/data/index.ts`, with DOI, PMID,

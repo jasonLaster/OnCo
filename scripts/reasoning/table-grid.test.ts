@@ -12,6 +12,31 @@ const table = (head: string, body: string, label = "Table 1.") => `<table-wrap><
 const grid = (body: string) => tableGrid(article(body), "123", "PMC456");
 
 describe("JATS table geometry and independent quotation checks", () => {
+  it("keeps inline Extended Data headings, rows and notes distinct from the same ordinary table number", async () => {
+    const head = "<tr><th/><th>Grade 1/2 (%)</th></tr>", body = "<tr><td>Event</td><td>2</td></tr>";
+    const xml = article(table("<tr><th/><th>Control</th></tr>", body, "Table 3") +
+      table(head, body, "Extended Data Table 3."));
+    const [ordinary, extended] = tableGrid(xml, "123", "PMC456").tables;
+    expect(ordinary.candidates[0].contextHeader.location).toBe("Table 3");
+    expect(extended.problems).toEqual([]);
+    const row = extended.candidates[0];
+    expect(row.source.location).toBe("Extended Data Table 3");
+    expect(row.contextHeader).toEqual({ location: "Extended Data Table 3", text: " | Grade 1/2 (%)" });
+    expect(extended.footnoteCandidates[0].location).toBe("Extended Data Table 3 footnote");
+    const checks = await verifyPaper("123", [{ ...row, id: "extended" }], async () => new Response(xml));
+    expect(checks.map(c => c.status)).toEqual(["matched-table", "matched-table"]);
+  });
+
+  it("withholds ambiguous, supplementary and unnumbered Extended Data headers", () => {
+    const wrap = (label: string) => table("<tr><th>Arm</th></tr>", "<tr><td>A</td></tr>", label);
+    const tables = grid(["Extended Data Table 2", "Extended Data Table 2.", "Extended Data Table",
+      "Supplementary Table S1"].map(wrap).join("")).tables;
+    for (const [i, t] of tables.entries()) {
+      expect(t.problems).toContain(i < 2 ? "duplicate-number" : "unnumbered-or-supplementary");
+      expect(t.candidates).toHaveLength(0);
+    }
+  });
+
   it("keeps JAMA thin spaces and PLOS period groups separate from physical headings", async () => {
     const xml = article(table(`<tr><th rowspan="2">Variable</th><th colspan="2">Period 2008–2014</th>
       <th rowspan="2">P value</th></tr><tr><th>A (n = 1 600)</th><th>B (n = 90)</th></tr>`,
@@ -145,7 +170,9 @@ describe("JATS table geometry and independent quotation checks", () => {
        <tr><td>C3</td><td>22 (1.1–5.2)</td><td>ose</td><td>069</td></tr>
        <tr><td>B</td><td>0.2 (1-3)</td><td>&gt;0 99</td><td>0-09</td></tr>
        <tr><td>ose</td><td>4.2 (2.7 - 7.2)</td><td>&gt;0.99</td><td>0.01</td></tr>`, "Extended Data Table 3"));
-    const rows = result.tables[0].leads;
+    // The inline header is verifiable even when the printed values merit review.
+    const rows = result.tables[0].candidates;
+    expect(rows[0].contextHeader.location).toBe("Extended Data Table 3");
     expect(rows.map(r => r.flags)).toEqual([
       ["c2:ocr-bound", "c3:ocr-token"], ["c2:ocr-bound", "c3:ocr-token", "c4:ocr-token"],
       ["c2:ocr-bound", "c3:ocr-token", "c4:ocr-token"], [],

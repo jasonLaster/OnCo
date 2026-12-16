@@ -37,7 +37,12 @@ describe("publication results", () => {
     };
     const contextHeader = { location: "Table 1", text: "A (n=12)" };
     expect(unsourcedNumbers(PaperResultSchema.parse(row))).toEqual([12]);
-    expect(unsourcedNumbers(PaperResultSchema.parse({ ...row, contextHeader }))).toEqual([]);
+    for (const location of ["Table 1", "Table 7.", "Extended Data Table 1", "Extended Data Table 3"]) {
+      const result = PaperResultSchema.parse({ ...row, contextHeader: { ...contextHeader, location } });
+      expect(unsourcedNumbers(result)).toEqual([]);
+    }
+    for (const location of ["Extended Data", "Extended Data Table", "Supplementary Table S1", "Appendix Table 1"])
+      expect(PaperResultSchema.safeParse({ ...row, contextHeader: { ...contextHeader, location } }).success).toBe(false);
     for (const invalid of [{ text: "A (n=12)" }, { ...contextHeader, location: "Methods" },
       { ...contextHeader, text: " | " }, { ...contextHeader, text: "x".repeat(701) }])
       expect(PaperResultSchema.safeParse({ ...row, contextHeader: invalid }).success).toBe(false);
@@ -1264,6 +1269,12 @@ describe("full-text reviews", () => {
 describe("shapes the colorectal full texts needed", () => {
   const find = <K extends PaperResult["kind"]>(pmid: string, kind: K, match: (r: Extract<PaperResult, { kind: K }>) => boolean) =>
     paperResults[pmid].find((r): r is Extract<PaperResult, { kind: K }> => r.kind === kind && match(r as Extract<PaperResult, { kind: K }>))!;
+
+  it("can count duration of response from first response", () => {
+    const row = find("41154373", "median-time-to-event", r => r.endpoint === "Duration of response");
+    expect(PaperResultSchema.parse({ ...row, timeOrigin: "first-response" })).toMatchObject({ timeOrigin: "first-response" });
+    expect(PaperResultSchema.safeParse({ ...row, timeOrigin: "response" }).success).toBe(false);
+  });
 
   it("names the events that compete with a cumulative incidence", () => {
     // RAPIDO: disease-related treatment failure.

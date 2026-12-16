@@ -1,9 +1,45 @@
 import { execFileSync } from "node:child_process";
 import { expect, it } from "vitest";
+import { namedSlices } from "../../src/data/reasoning";
 import { PaperResultSchema } from "../../src/lib/paper-result";
 import { EvidenceLineSchema } from "../../src/lib/reasoning/argument";
+import { DefeaterSchema, GAP_KEYS } from "../../src/lib/reasoning/argument-schema";
+import { SituationSchema } from "../../src/lib/reasoning/situation";
 import { resultProblems } from "./result-problems";
-import { describeKind, kit } from "./pool-kit";
+import { describeKind, describeSlice, kit } from "./pool-kit";
+
+it("prints compact sheets for wired slices, including earlier pools and live note keys", () => {
+  // Reuse Vitest's loaded corpus instead of starting a second graph in a child process.
+  const sheets = ["metastatic-colorectal", "metastatic-nsclc"].map(name => {
+    const [, slice] = namedSlices.find(([key]) => key === name)!;
+    return describeSlice(name, slice as Parameters<typeof describeSlice>[1]) + "\n";
+  });
+  for (const sheet of sheets) {
+    expect(Buffer.byteLength(sheet)).toBeLessThan(4000);
+    expect(sheet).toContain(GAP_KEYS.join(" "));
+    expect(sheet).toContain(DefeaterSchema.shape.kind.options.join(" "));
+    expect(sheet).toMatch(/applicability .*\bconfounded\b/);
+    expect(sheet).not.toMatch(/\b(confounding|interaction-untested)\b/);
+    expect(sheet).toContain("--match");
+    SituationSchema.parse(JSON.parse(/^example: (.+)$/m.exec(sheet)![1]));
+  }
+  expect(sheets[0]).toMatch(/^slice metastatic-colorectal\n/);
+  for (const token of ["mcrc-kn", "chronos-molecular", "rasStatus", "folfox", "strategy:chemotherapy-plus-egfr-antibody"])
+    expect(sheets[0]).toContain(token);
+  expect(sheets[1]).toMatch(/^slice metastatic-nsclc\n/);
+  for (const token of ["flaura-itt", "driverAlteration", "osimertinib", "gefitinib"]) expect(sheets[1]).toContain(token);
+});
+
+it("finds cohorts beyond the byte limit by ID, trial or description without cutting a token", () => {
+  const cohorts = Array.from({ length: 500 }, (_, i) => ({ id: "cohort-" + i, description: "Example" }));
+  const slice = { claims: [], bindings: [], cohorts: [...cohorts, { id: "last", trial: "trial-name", description: "Extension" }] };
+  const sheet = describeSlice("example", slice);
+  expect(Buffer.byteLength(sheet + "\n")).toBeLessThan(4000);
+  expect(sheet).not.toContain("last");
+  expect(sheet).toMatch(/^cohort IDs \(\d+\/501\): (cohort-\d+ ?)+$/m);
+  for (const term of ["last", "trial-name", "EXTENSION"])
+    expect(describeSlice("example", slice, term)).toContain("cohort IDs (1/1): last");
+});
 
 it("distinguishes required schema fields and stricter batch checks", () => {
   const ratio = describeKind("relative-effect");

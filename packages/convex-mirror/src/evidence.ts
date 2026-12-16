@@ -121,7 +121,7 @@ export async function fetchLiveHeads(client: RpcClient, kind: string, page = 200
   const heads = new Map<string, LiveHead>();
   let cursor: string | null = null;
   while (true) {
-    const res = await client<{ rows: LiveHead[]; isDone: boolean; continueCursor: string }>("live", {
+    const res: { rows: LiveHead[]; isDone: boolean; continueCursor: string } = await client("live", {
       kind,
       paginationOpts: { numItems: page, cursor },
     });
@@ -239,7 +239,7 @@ async function exportEditionInMemory(client: RpcClient, seq: number) {
     const rows: LiveHead[] = [];
     let cursor: string | null = null;
     while (true) {
-      const page = await client<{ rows: LiveHead[]; isDone: boolean; continueCursor: string }>("page", {
+      const page: { rows: LiveHead[]; isDone: boolean; continueCursor: string } = await client("page", {
         kind,
         seq,
         paginationOpts: { numItems: 2000, cursor },

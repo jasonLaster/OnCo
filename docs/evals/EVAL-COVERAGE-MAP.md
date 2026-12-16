@@ -1,6 +1,6 @@
 # Eval coverage map and gap audit
 
-The extraction baseline uses `030f40544`. The consistency baseline uses the corpus at `07d63f397`
+The extraction baseline uses `030f40544`. The consistency baseline includes the trial corrections on top of `45796357b`
 (16 December 2026). Earlier Ask and efficiency
 measurements retain their original dates and wave numbers. Rerun each command when the corpus changes.
 
@@ -70,17 +70,17 @@ It checks existing quotations and attachments for consistency. The span verifier
 
 - **A. Trial cards.** The 597 linked trials had 1,321 outcomes. For 565 outcomes the cited report or single linked
   paper had full-text results. The evaluator compared **184 outcomes (32.6%) and 613 fields**, up from 49 (8.7%)
-  and 148 on the same corpus. It found **7 differences** across five outcomes. Skips do not count as agreement.
+  and 148 on the same corpus. It found **0 differences**. Skips do not count as agreement.
   Endpoint synonyms and exact report-specific labels bind arms, cohorts and readers. A median, a landmark rate
   and a hazard ratio require separate evidence. Counts must be explicit. The matcher never selects an analysis
   by comparing the numbers. The [NALA](https://pmc.ncbi.nlm.nih.gov/articles/PMC7499616/) overall survival card uses
   the stratified log-rank P = 0.2086 from Results. The card and the result row's `sourceConflict` both explain
   that the abstract reports P = 0.2098.
-- **B. Access caveats.** The 1,498 papers with body results had **0 stale caveats**. The nine corrections
+- **B. Access caveats.** The 1,500 papers with body results had **0 stale caveats**. The nine corrections
   preserve study limitations, including the need for prospective confirmation of the mTOR association in PMID 42032072.
-- **C. Conflict notices.** All 2,215 rows across 505 PMIDs retained their conflict on the owning paper record.
+- **C. Conflict notices.** All 2,217 rows across 507 PMIDs retained their conflict on the owning paper record.
   Zero rows lacked both a paper reference and an Ask notice. Ask's `recordFromEntity` produced at least one
-  eligible notice for 258 PMIDs. The other 247 are listed in JSON under `withoutAsk`. Record attachment does
+  eligible notice for 260 PMIDs. The other 247 are listed in JSON under `withoutAsk`. Record attachment does
   not guarantee display in a particular answer.
 
 Each of the 381 skipped outcomes is counted once at the furthest matching stage reached. The
@@ -95,19 +95,17 @@ Each of the 381 skipped outcomes is counted once at the furthest matching stage 
 | Competing analyses or estimates | 2 |
 | Aligned row without a comparable numeric field | 0 |
 
-The seven differences below were checked against raw article XML. The trial data remain unchanged.
+The trial cards now agree with the raw article XML on all seven previously flagged fields.
 
-| Trial and source | Card | Full-text result |
-| --- | --- | --- |
-| [AAML1031, PMID 32029509](https://pmc.ncbi.nlm.nih.gov/articles/PMC7327649/), Results, three-year survival from study entry | Bortezomib then control, EFS 44.8% and 47%, OS 63.6% and 67.2% | In that same arm order, EFS 47% and 44.8%, OS 67.2% and 63.6%. The body lists control first. |
-| [FIREFLY-1, PMID 37978284](https://pmc.ncbi.nlm.nih.gov/articles/PMC10803270/), Table 2 | Both arm 1 response rates use 77 | RANO-HGG uses 46/69 and RAPNO uses 39/76. |
-| [IFM 2009, PMID 28379796](https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/), Results and Table 2 | Complete response P = 0.03, as in the [indexed abstract](https://pubmed.ncbi.nlm.nih.gov/28379796/) | Complete response P = 0.006 for the same comparison. The card lacks a disclosure. |
+| Trial and source | Verified correction |
+| --- | --- |
+| [AAML1031, PMID 32029509](https://pmc.ncbi.nlm.nih.gov/articles/PMC7327649/), Results | The manuscript lists control first. At three years, event-free survival was 47.0% with bortezomib and 44.8% with control. Overall survival was 67.2% and 63.6%, respectively. |
+| [FIREFLY-1, PMID 37978284](https://pmc.ncbi.nlm.nih.gov/articles/PMC10803270/), Table 2 | Arm 1 enrolled 77 patients. Among patients evaluable for response, RANO-HGG recorded 46/69 and RAPNO recorded 39/76. |
+| [IFM 2009, PMID 28379796](https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/), Results and Table 2 | Both report P = 0.006 for complete response. The card and result row disclose that the [indexed abstract](https://pubmed.ncbi.nlm.nih.gov/28379796/) reports P = 0.03. |
 
-The ratchet preserves coverage and fails on any new or changed trial difference, stale caveat or unreferenced
-conflict. Each known difference is matched once by identity and both values. Remove its entry with its data fix.
-
-Tests restore the old NALA P value with its disclosure intact, reintroduce the I-PREDICT denominator error and stale
-access statements, and remove one notice while leaving other conflicts on the same record.
+The ratchet preserves coverage and fails on any trial difference, stale caveat or unreferenced conflict.
+Tests reintroduce all seven errors, restore the old NALA P value with its disclosure intact, change the
+I-PREDICT denominator, restore stale access statements and remove one notice from a record with several conflicts.
 
 ### Token and compute efficiency regression
 

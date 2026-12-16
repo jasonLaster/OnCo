@@ -1458,9 +1458,9 @@ export function numericText(text: string, decimalSeparator?: ","): string {
     : normalized.replace(/(?<![\d.])\d+(?:,\d{3})+(?!\d)/g, n => n.replaceAll(",", ""));
   return decimals
     .replace(/(\d+(?:\.\d+)?)\s*(?:[x×*]|\\?times)\s*10\s*\^?\s*\{?\s*(-{1,2})?\s*(\d+)\}?/g, (_, m, sign, e) => `${m} ${String(Number(`${m}e${sign ? "-" : ""}${e}`))}`)
-    // Bare flattened powers of ten printed for p/q values ("P < 10−3", "p=10-8", "10^-6");
-    // require a p/q operator or explicit caret so ranges like "10-12 months" are never rewritten.
-    .replace(/(\b[pq]\s*[=<>≤≥]\s*)10\s*\^?\s*\{?\s*-\s*(\d+)\}?/gi, (m, _prefix, e) => `${m} ${String(Number(`1e-${e}`))}`)
+    // A compact comparison ("p-value<10−16") need not have a standalone p/q.
+    // Keep the p/q requirement across whitespace and leave ordinary ranges alone.
+    .replace(/(?:\b[pq]\s*[=<>≤≥]\s*|[=<>≤≥])10\s*\^?\s*\{?\s*-\s*(\d+)\b(?!\.\d)\}?/gi, (m, e) => `${m} ${String(Number(`1e-${e}`))}`)
     .replace(/(?<![\d.])10\s*\^\s*\{?\s*-\s*(\d+)\}?/g, (m, e) => `${m} ${String(Number(`1e-${e}`))}`)
     .replace(/(^|[^0-9])\.(\d)/g, "$10.$2")
     .replace(/(\d+(?:\.\d+)?)[eE](-?\d+)\b/g, (m, a, e) => `${m} ${String(Number(`${a}e${e}`))}`)

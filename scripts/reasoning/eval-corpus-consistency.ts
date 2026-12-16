@@ -514,42 +514,11 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
   return checked || (estimates.length > 1 || effects.length > 1 ? "ambiguous" : "noComparableField");
 }
 
-// At 07d63f397 these exact seven fields disagree with the article bodies.
-// Remove each entry with its data fix. A count alone would let a resolved
-// difference hide a new one. Consume each entry at most once per evaluation.
-const knownDifferences: Difference[] = [
-  { trial: "aaml1031", pmid: "32029509", endpoint: "Event-free survival at 3 years, bortezomib randomisation",
-    row: "p05-heme-aaml1031-efs", arm: "Chemotherapy + bortezomib", field: "value", card: 44.8, verified: 47 },
-  { trial: "aaml1031", pmid: "32029509", endpoint: "Event-free survival at 3 years, bortezomib randomisation",
-    row: "p05-heme-aaml1031-efs", arm: "Chemotherapy alone", field: "value", card: 47, verified: 44.8 },
-  { trial: "aaml1031", pmid: "32029509", endpoint: "Overall survival at 3 years, bortezomib randomisation",
-    row: "p05-heme-aaml1031-os", arm: "Chemotherapy + bortezomib", field: "value", card: 63.6, verified: 67.2 },
-  { trial: "aaml1031", pmid: "32029509", endpoint: "Overall survival at 3 years, bortezomib randomisation",
-    row: "p05-heme-aaml1031-os", arm: "Chemotherapy alone", field: "value", card: 67.2, verified: 63.6 },
-  { trial: "firefly-1", pmid: "37978284", endpoint: "Overall response rate (RANO-HGG, independent review)",
-    row: "p28-firefly-rano-orr", arm: "Tovorafenib (arm 1)", field: "n", card: 77, verified: 69 },
-  { trial: "firefly-1", pmid: "37978284", endpoint: "Overall response rate (RAPNO-LGG, including minor responses)",
-    row: "p28-firefly-rapno-orr", arm: "Tovorafenib (arm 1)", field: "n", card: 77, verified: 76 },
-  { trial: "ifm-2009", pmid: "28379796", endpoint: "Complete response",
-    row: "p08-heme-ifm2009-cr", field: "pValue", card: 0.03, verified: 0.006 },
-];
-
-function hasNewDifference(differences: Difference[]) {
-  const remaining = [...knownDifferences];
-  return differences.some(d => {
-    const index = remaining.findIndex(k => k.trial === d.trial && k.pmid === d.pmid && k.endpoint === d.endpoint
-      && k.row === d.row && k.arm === d.arm && k.field === d.field && k.card === d.card && k.verified === d.verified);
-    if (index < 0) return true;
-    remaining.splice(index, 1);
-    return false;
-  });
-}
-
 const floors = {
   linkedTrials: 597, outcomes: 1321, withFullText: 565, compared: 184, fields: 613,
-  fullTextPapers: 1498, conflictPmids: 505, conflictRows: 2215, paperPmids: 505, askPmids: 258,
+  fullTextPapers: 1500, conflictPmids: 507, conflictRows: 2217, paperPmids: 507, askPmids: 260,
 };
-const limits = { differences: knownDifferences.length, stale: 0, unreferenced: 0 };
+const limits = { differences: 0, stale: 0, unreferenced: 0 };
 
 export function evaluateConsistency(trials: Card[], papers: Article[], results: Results) {
   const differences: Difference[] = [];
@@ -630,7 +599,7 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
   const counts = { linkedTrials, outcomes, withFullText, compared, fields, fullTextPapers, conflictPmids, conflictRows, paperPmids, askPmids,
     differences: differences.length, stale: stalePapers.length, unreferenced: unreferenced.length };
   const belowFloor = Object.entries(floors).filter(([k, n]) => counts[k as keyof typeof floors] < n).map(([k, n]) => k + " below " + n);
-  if (hasNewDifference(differences)) belowFloor.push("New trial differences");
+  if (counts.differences > limits.differences) belowFloor.push("New trial differences");
   if (counts.stale > limits.stale) belowFloor.push("New stale caveats");
   if (counts.unreferenced > limits.unreferenced) belowFloor.push("Unreferenced conflicts");
   return { counts, skipped, floors: { ...floors, ...limits }, differences, stalePapers, unreferenced, withoutAsk, belowFloor };

@@ -102,12 +102,14 @@ function parseArticle(xml: string, expected?: DocumentId, inspectTable?: Inspect
     if (!content(article.querySelector("body"))) throw new Error("empty article body");
     const text = content(article);
     for (const el of article.querySelectorAll("supplementary-material")) el.replaceWith("\0");
+    // A panel can have its own label even when it lacks a text caption.
+    const figureKeys = new Set([...article.querySelectorAll("fig > label")].map(el => figureKey(content(el))));
     const figureCaptions = [...article.querySelectorAll("fig > caption")].map(caption => {
       const label = content(caption.parentElement!.querySelector(":scope > label"));
       // Keep title and paragraphs together, but never search plot descriptions or nested figures.
       const copy = caption.cloneNode(true) as Element;
       for (const el of copy.querySelectorAll("graphic, alt-text, long-desc, fig, table-wrap")) el.replaceWith("\0");
-      return { label, text: content(copy) };
+      return { label, key: figureKey(label), text: content(copy) };
     });
     for (const el of article.querySelectorAll("fig")) el.replaceWith("\0");
     const tables = [...article.querySelectorAll("table-wrap")].map(wrap => {
@@ -122,7 +124,7 @@ function parseArticle(xml: string, expected?: DocumentId, inspectTable?: Inspect
     for (const wrap of article.querySelectorAll("table-wrap")) wrap.replaceWith("\0");
     const notes = [...article.querySelectorAll("fn")].map(content);
     for (const fn of article.querySelectorAll("fn")) fn.replaceWith("\0");
-    return { text, body: content(article.querySelector("body")), figureCaptions, tables, notes, supplements, archive };
+    return { text, body: content(article.querySelector("body")), figureKeys, figureCaptions, tables, notes, supplements, archive };
   } finally {
     dom.window.close();
   }
@@ -151,8 +153,21 @@ export function matchesFullTextSpan(text: string, normalizedArticle: string): bo
 }
 
 function containsCells(rows: string[][], cells: string[]) {
-  return cells.some(Boolean) && rows.some(row => row.some((_, i) =>
-    i + cells.length <= row.length && cells.every((cell, j) => tableText(row[i + j]) === cell)));
+  if (!cells.some(Boolean)) return false;
+  if (rows.some(row => row.some((_, i) =>
+    i + cells.length <= row.length && cells.every((cell, j) => tableText(row[i + j]) === cell)))) return true;
+  // A literal pipe inside a JATS cell looks like a delimiter in the digest.
+  // Compare the joined text, still starting and ending on whole cells in one row.
+  const quote = cells.join("|");
+  return rows.some(row => {
+    if (!row.some(cell => cell.includes("|"))) return false;
+    const values = row.map(cell => tableText(cell).replace(/\s*\|\s*/g, "|"));
+    return values.some((value, i) => {
+      let joined = value;
+      while (joined.length < quote.length && ++i < values.length) joined += "|" + values[i];
+      return joined === quote;
+    });
+  });
 }
 
 const extendedTable = /^\s*extended\s+data\s+table\s*(\d+[a-z]?)\b/i;
@@ -187,8 +202,12 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
   if (!extended && appendix.test(primary) && !key?.startsWith("extended-")) return "in-supplementary-appendix";
   // A primary figure locator cannot be satisfied by a coincidental value in prose or a table.
   // Preserve prose matches for narrative locators like "Results, Outcomes, see Figure 2".
-  const captionMatches = () => article.figureCaptions.some(c =>
-    (!key || figureKey(c.label) === key) && matchesFullTextSpan(text, c.text));
+  const captionMatches = () => {
+    // A panel may share the base figure caption. Never override an exact
+    // label or cross between regular and Extended Data figure numbers.
+    const target = key && !article.figureKeys.has(key) ? key.replace(/[a-z]$/, "") : key;
+    return article.figureCaptions.some(c => (!target || c.key === target) && matchesFullTextSpan(text, c.text));
+  };
   if (!table && (/^\s*(?:extended\s+data\s+)?fig(?:ure)?s?\b/i.test(primary) || (key && /\bcaption\b/i.test(location))))
     return key && captionMatches() ? "matched-figure-caption" : "in-figure";
   const footnote = /\b(?:footnotes?|fn)\b/i.test(location);

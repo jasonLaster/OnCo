@@ -210,7 +210,7 @@ export const trialsSubtypesWave: TrialInput[] = [
     result: "Early autologous transplant after RVD lengthened progression-free survival compared with RVD alone, with similar overall survival at first analysis.",
     outcomes: [
       { endpoint: "Progression-free survival", primary: true, unit: "months", arms: [{ name: "RVD + high-dose melphalan and transplantation", n: 350, value: 50 }, { name: "RVD alone", n: 350, value: 36 }], hr: 0.65, p: "<0.001", source: "https://doi.org/10.1056/NEJMoa1611750" },
-      { endpoint: "Complete response", unit: "%", arms: [{ name: "RVD + high-dose melphalan and transplantation", value: 59 }, { name: "RVD alone", value: 48 }], p: "0.03", source: "https://doi.org/10.1056/NEJMoa1611750" },
+      { endpoint: "Complete response", unit: "%", arms: [{ name: "RVD + high-dose melphalan and transplantation", value: 59, note: "For complete response, the indexed abstract reports P = 0.03 and the manuscript Results and Table 2 report P = 0.006." }, { name: "RVD alone", value: 48 }], p: "0.006", source: "https://doi.org/10.1056/NEJMoa1611750" },
       { endpoint: "Minimal residual disease not detected", unit: "%", arms: [{ name: "RVD + high-dose melphalan and transplantation", value: 79 }, { name: "RVD alone", value: 65 }], p: "<0.001", source: "https://doi.org/10.1056/NEJMoa1611750" },
       { endpoint: "Overall survival at 4 years", unit: "%", arms: [{ name: "RVD + high-dose melphalan and transplantation", value: 81 }, { name: "RVD alone", value: 82 }], source: "https://doi.org/10.1056/NEJMoa1611750" },
     ],

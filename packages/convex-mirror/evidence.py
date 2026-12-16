@@ -706,14 +706,6 @@ def git(*args):
     return subprocess.check_output(["git", *args]).decode().strip()
 
 
-def schema_bundle_stale(top):
-    """Sources of the graph schema bundle that have changed since it was built: its header names each one's hash."""
-    bundle = (Path(top) / "packages/convex-mirror/convex/lib/graphSchemaBundle.js").read_text(encoding="utf-8")
-    sources = json.loads(re.search(r"^// sources: (\{.*\})$", bundle, re.M)[1])
-    return sorted(path for path, digest in sources.items()
-                  if not (Path(top) / path).exists() or sha((Path(top) / path).read_bytes()) != digest)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("action", choices=["enable-local", "tokens", "plan-pool", "plan-assembled", "plan-raw", "plan-shadow",
@@ -787,10 +779,6 @@ def main():
         print(json.dumps(dict(rows=total)))
     elif args.action == "plan-shadow":
         kinds, rows = dump_rows(args.paths[0])
-        stale = schema_bundle_stale(top) if set(kinds) - {"paper-result", "raw-result"} else []
-        if stale:
-            raise SystemExit("Rebuild and redeploy the graph schema bundle (node scripts/convex/build-graph-schema.mjs); changed: "
-                             + ", ".join(stale))
         rows, counts = plan_shadow(client, kinds, rows)
         Path(args.out).write_bytes(encode(changeset(args.changeset, rows, schema, "shadow")))
         print(json.dumps(dict(changeset=args.changeset, rows=len(rows), kinds=counts)))

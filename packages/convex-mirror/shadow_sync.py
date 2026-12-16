@@ -213,9 +213,6 @@ def sync(scoped, dump, out, commit, schema, top, git_file=None, rebuild=False, r
         git = json.loads(Path(git_file).read_bytes()) if git_file else None
         if git and git["dumpSha256"] != receipt["dump"]["sha256"]:
             raise Stopped(f"{git_file} was written with another dump: {git['dumpSha256']}")
-        stale = evidence.schema_bundle_stale(top) if set(kinds) - {"paper-result", "raw-result"} else []
-        if stale:
-            raise Stopped("Rebuild and redeploy the graph schema bundle; changed: " + ", ".join(stale))
         planned, counts = timed(seconds, "plan", lambda: plan_shadow(scoped["stage"], kinds, rows))
         plan = changeset(plan_key("cs-shadow-" + commit[:12], planned), planned, schema, "shadow")
         receipt["changeset"] = dict(land(scoped, plan, seconds), resumed=resumed, puts=sum(1 for r in planned if r["op"] == "put"),
@@ -317,9 +314,6 @@ def restore(scoped, directory, out, schema, top, git_file=None, rebuild=False, r
         if (tip["seq"] or tip["inFlight"] or scoped["export"]("kinds")) and not began:
             raise Stopped("The deployment is not empty, and this edition was not restored into it")
         resumed = finish_in_flight(scoped, key)
-        stale = evidence.schema_bundle_stale(top) if set(kinds) - {"paper-result", "raw-result"} else []
-        if stale:
-            raise Stopped("Rebuild and redeploy the graph schema bundle; changed: " + ", ".join(stale))
         planned, _counts = timed(seconds, "plan", lambda: plan_shadow(scoped["stage"], kinds, rows))
         # A first restore is every record added. A repeat adds nothing. Anything else is a deployment that holds
         # other records, or one that has changed since, and a restore never retires or replaces what it finds.

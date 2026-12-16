@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TIME_ORIGINS, type PaperResult } from "@/lib/paper-result";
+import { TIME_ORIGINS, type PaperResult } from "../paper-result";
 import { INFERENCES } from "./inferences";
 import { InterventionSchema } from "./intervention";
 import { DIMENSION_NAMES, SituationSchema, SituationOrUnionSchema, type Dimension } from "./situation";

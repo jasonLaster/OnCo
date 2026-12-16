@@ -13,6 +13,11 @@ router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, requ
     return new Response(null, {status:401});
   }
   const {op, args} = await request.json();
+  if (op === "opsDashboard") return Response.json(await ctx.runQuery(anyApi.ops.dashboard, args));
+  if (op === "opsList") return Response.json(await ctx.runQuery(anyApi.ops.list, args));
+  if (["submit", "setStatus", "ingest"].includes(op)) {
+    return Response.json(await ctx.runMutation(anyApi.ops[op], args));
+  }
   if (["missing","read","status"].includes(op)) return Response.json(await ctx.runQuery(anyApi.mirror[op], args));
   if (!["put","upload","attach","seal"].includes(op)) return new Response(null, {status:400});
   if (op === "put") {

@@ -23,6 +23,9 @@
     "precision-medicine"
   ],
   "scripts": {
+    "ops:feedback": "python3 packages/convex-mirror/ops.py feedback",
+    "ops:sync": "python3 packages/convex-mirror/ops.py sync",
+    "ops:snapshot": "python3 packages/convex-mirror/ops.py snapshot --out public/ops-dashboard.json",
     "mirror:local": "cd packages/convex-mirror && CONVEX_AGENT_MODE=anonymous ./node_modules/.bin/convex dev --typecheck disable --codegen disable --tail-logs disable",
     "mirror:plan": "python3 packages/convex-mirror/mirror.py plan",
     "mirror:sync": "python3 packages/convex-mirror/mirror.py sync",

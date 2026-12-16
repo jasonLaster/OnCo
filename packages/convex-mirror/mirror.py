@@ -115,7 +115,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class Client:
-    def __init__(self, site, token, local):
+    def __init__(self, site, token, local, *, timeout=125, attempts=6):
+        self.timeout, self.attempts = timeout, attempts
         if re.fullmatch(r"http://127\.0\.0\.1:\d+", site):
             self.upload_origin = r"http://127\.0\.0\.1:\d+"
         elif not local and re.fullmatch(r"https://[a-z0-9-]+(?:\.[a-z0-9-]+)*\.convex\.site", site):
@@ -130,13 +131,13 @@ class Client:
     def post(self, url, data, headers):
         req = urllib.request.Request(url, data=data, headers=headers)
         opener = urllib.request.build_opener(NoRedirect, urllib.request.ProxyHandler({}))
-        for attempt in range(6):
+        for attempt in range(self.attempts):
             try:
-                with opener.open(req, timeout=125) as response:
+                with opener.open(req, timeout=self.timeout) as response:
                     return json.load(response)
             except urllib.error.HTTPError as error:
                 # Only replay idempotent API calls. Direct file POSTs allocate fresh storage IDs.
-                if attempt == 5 or url != self.site + "/mirror" or error.code not in (429, 500, 502, 503, 504):
+                if attempt + 1 == self.attempts or url != self.site + "/mirror" or error.code not in (429, 500, 502, 503, 504):
                     raise
                 if error.code == 500 and b"Too many writes" not in error.read():
                     raise

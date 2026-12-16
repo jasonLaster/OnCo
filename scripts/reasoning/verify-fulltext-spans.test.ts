@@ -81,6 +81,30 @@ describe("supplement spans", () => {
     for (const check of checks.slice(3)) expect(check.status, check.location).toBe("in-figure");
   });
 
+  it("checks inline supplementary figure captions before sending unmatched spans to the appendix", async () => {
+    const xml = article.replace("</body>", `
+      <fig><label>Figure 2</label><caption><p>Main estimate.</p></caption></fig>
+      <fig><label>Figure S2</label><caption><p>Shared estimate.</p></caption></fig>
+      <fig><label>Figure S2B</label><graphic/></fig>
+      <fig><label>Supplementary Figure 4</label><caption><p>Other estimate.</p></caption></fig>
+      <supplementary-material><fig><label>Figure S9</label><caption>External estimate.</caption></fig></supplementary-material>
+      </body>`);
+    const checks = await verifyPaper("123", spans([
+      ["Figure S2A", "Shared estimate."],
+      ["Fig. S2a caption", "Shared estimate."],
+      ["Supplementary Figure 2A", "Shared estimate."],
+      ["Figure S4A", "Other estimate."],
+      ["Figure S2B", "Shared estimate."],
+      ["Figure S2A", "Main estimate."],
+      ["Figure S9", "External estimate."],
+      ["Figure S9", "Shared estimate."],
+      ["Supplementary Table S1", "Shared estimate."],
+      ["Supplementary Table S1, see Figure S2", "Shared estimate."],
+    ]), async () => new Response(xml), false);
+    for (const check of checks.slice(0, 4)) expect(check.status, check.location).toBe("matched-figure-caption");
+    for (const check of checks.slice(4)) expect(check.status, check.location).toBe("in-supplementary-appendix");
+  });
+
   it("keeps literal pipes inside whole cells of one JATS row", async () => {
     const xml = article.replace("</body>", `
       <table-wrap><label>Extended Data Table 3</label><table>

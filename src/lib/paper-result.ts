@@ -1459,8 +1459,11 @@ export function numericText(text: string, decimalSeparator?: ","): string {
     .replace(/(^|[\s=(])-\s+(\d)/g, "$1-$2");
   const decimals = decimalSeparator === ","
     ? normalized.replace(/(\d)\.(?=\d{3}(?!\d))/g, "$1").replace(/(\d),(?=\d)/g, "$1.")
-    // A comma after a decimal fraction separates bounds ("0.1711,468.249").
-    : normalized.replace(/(?<![\d.])\d+(?:,\d{3})+(?!\d)/g, n => n.replaceAll(",", ""));
+    : normalized
+      // Infer decimal commas only for short percentage fractions. Keep 1,000% as thousands.
+      .replace(/(?<!\d[.,])\b(\d+),(\d{1,2})%/g, "$1.$2%")
+      // A comma after a decimal fraction separates bounds ("0.1711,468.249").
+      .replace(/(?<![\d.])\d+(?:,\d{3})+(?!\d)/g, n => n.replaceAll(",", ""));
   return decimals
     .replace(/(\d+(?:\.\d+)?)\s*(?:[x×*]|\\?times)\s*10\s*\^?\s*\{?\s*(-{1,2})?\s*(\d+)\}?/g, (_, m, sign, e) => `${m} ${String(Number(`${m}e${sign ? "-" : ""}${e}`))}`)
     // A compact comparison ("p-value<10−16") need not have a standalone p/q.
@@ -1569,9 +1572,16 @@ const noSafetyEvent = new RegExp([
   /(?=\s*(?:$|[.,;:)|]|(?:(?:were|was)\s+)?(?:occurred|reported|observed|seen|recorded|noted|related|higher|in|among|during|due|attributed|attributable|considered|or|and)\b))/,
 ].map(part => part.source).join(""), "i");
 const noCount = /\bno\s+(?:(?:cases|patient)\b(?![-\s]reported\b|\s+data\b)|grade\s+[1-5](?:\s+or\s+[1-5])?\b(?=\s*(?:$|[.;|])))/i;
+// Require a counted subject, excluding "no group differences" and "no gene expression data".
+const noGenomicHit = new RegExp([
+  /\bno\s+/,
+  excludeThreshold,
+  /(?:group|gene(?:\s+ontology\s+class)?|significant\s+hits)\b/,
+  /(?=\s*(?:$|[.,;:)|]|(?:with|under|was|were|had|showed|met|reached|remained|passed|after|in|for|at)\b))/,
+].map(part => part.source).join(""), "i");
 // A null comparison ("did not observe any interaction") does not establish an event count.
 const noneObserved = new RegExp([
-  /\bdid\s+not\s+(?:observe|detect)\s+any\b/,
+  /\bdid\s+not\s+(?:observe|detect|find)\s+any\b/,
   /(?!\s+(?:(?:statistically\s+)?significant\s+)?(?:interactions?|differences?|associations?|changes?|effects?|evidence|data)\b)/,
   excludeThreshold,
 ].map(part => part.source).join(""), "i");
@@ -1634,7 +1644,8 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
     if (key === "pValue" && row.relation === "less-than" &&
       [...text.matchAll(/\|\s*<\s*(0\.\d{4})\s*\|/g)].some(m => Number(Number(m[1]).toFixed(3)) === n)) return;
     if (n === 0 && (key === "events" || key === "numerator" || key === "n") &&
-      (noSafetyEvent.test(result.source.text) || noCount.test(result.source.text) || noneObserved.test(result.source.text))) return;
+      (noSafetyEvent.test(result.source.text) || noCount.test(result.source.text) ||
+        noGenomicHit.test(result.source.text) || noneObserved.test(result.source.text))) return;
     if (n === 0 && ["n", "nWithDlt", "events", "numerator", "percent"].includes(key) &&
       /\b(?:no (?:patients|DLT|objective response|(?:unexpected or )?(?:cardiac|treatment-related) deaths|drug-related side effects)|absent in all)\b/i.test(text)) return;
     if (key === "nWithDlt" && n === 0 && typeof row.level === "string") {

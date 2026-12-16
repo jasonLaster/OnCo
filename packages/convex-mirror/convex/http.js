@@ -24,6 +24,14 @@ router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, requ
   if (op === "ledgerAppend") return Response.json(await ctx.runMutation(anyApi.ledger.append, args));
   if (op === "ledgerClaim") return Response.json(await ctx.runMutation(anyApi.ledger.claim, args));
   if (op === "ledgerChecks") return Response.json(await ctx.runMutation(anyApi.ledger.checks, args));
+  if (op === "explorerEntityHashes") return Response.json(await ctx.runQuery(anyApi.explorer.entityHashes, args));
+  if (op === "explorerEvidenceRevs") return Response.json(await ctx.runQuery(anyApi.explorer.evidenceIndexRevs, args));
+  if (op === "explorerUpsertEntities") return Response.json(await ctx.runMutation(anyApi.explorer.upsertEntities, args));
+  if (op === "explorerPruneEntities") return Response.json(await ctx.runMutation(anyApi.explorer.pruneEntities, args));
+  if (op === "explorerReplaceEdges") return Response.json(await ctx.runMutation(anyApi.explorer.replaceEntityEdges, args));
+  if (op === "explorerUpsertEvidence") return Response.json(await ctx.runMutation(anyApi.explorer.upsertEvidenceIndex, args));
+  if (op === "explorerPruneEvidence") return Response.json(await ctx.runMutation(anyApi.explorer.pruneEvidenceIndex, args));
+  if (op === "explorerSetStats") return Response.json(await ctx.runMutation(anyApi.explorer.setStats, args));
   if (["missing","read","status"].includes(op)) return Response.json(await ctx.runQuery(anyApi.mirror[op], args));
   if (!["put","upload","attach","seal"].includes(op)) return new Response(null, {status:400});
   if (op === "put") {

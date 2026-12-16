@@ -1,0 +1,619 @@
+import {
+  internalMutationGeneric as internalMutation,
+  internalQueryGeneric as internalQuery,
+  queryGeneric as query,
+} from "convex/server";
+import { v } from "convex/values";
+import { sequence } from "./changesets.js";
+
+const entityFields = {
+  entityId: v.string(),
+  kind: v.string(),
+  name: v.string(),
+  tldr: v.string(),
+  searchText: v.string(),
+  pmid: v.optional(v.string()),
+  doi: v.optional(v.string()),
+  nctId: v.optional(v.string()),
+  year: v.optional(v.number()),
+  status: v.optional(v.string()),
+  phase: v.optional(v.string()),
+  paperType: v.optional(v.string()),
+  journal: v.optional(v.string()),
+  hasFullText: v.boolean(),
+  resultCount: v.number(),
+  conflictCount: v.number(),
+  edgeCount: v.number(),
+  tags: v.array(v.string()),
+  sha256: v.string(),
+  payload: v.string(),
+};
+
+const edgeFields = {
+  toId: v.string(),
+  toKind: v.string(),
+  toName: v.string(),
+  toTldr: v.optional(v.string()),
+  direction: v.union(v.literal("out"), v.literal("in")),
+  relation: v.string(),
+};
+
+const evidenceIndexFields = {
+  kind: v.string(),
+  key: v.string(),
+  group: v.optional(v.string()),
+  rev: v.string(),
+  title: v.string(),
+  subtitle: v.optional(v.string()),
+  searchText: v.string(),
+  hasConflict: v.boolean(),
+  conflictNote: v.optional(v.string()),
+  resultKind: v.optional(v.string()),
+  entityId: v.optional(v.string()),
+};
+
+function summaryOf(doc) {
+  return {
+    entityId: doc.entityId,
+    kind: doc.kind,
+    name: doc.name,
+    tldr: doc.tldr,
+    pmid: doc.pmid,
+    doi: doc.doi,
+    nctId: doc.nctId,
+    year: doc.year,
+    status: doc.status,
+    phase: doc.phase,
+    paperType: doc.paperType,
+    journal: doc.journal,
+    hasFullText: doc.hasFullText,
+    resultCount: doc.resultCount,
+    conflictCount: doc.conflictCount,
+    edgeCount: doc.edgeCount,
+    tags: doc.tags,
+  };
+}
+
+async function hydrateHeads(ctx, heads) {
+  const out = [];
+  for (const h of heads) {
+    if (h.status !== "live" || !h.rev) continue;
+    const body = await ctx.db.query("bodies").withIndex("by_rev", q => q.eq("rev", h.rev)).unique();
+    if (!body) continue;
+    let parsed = null;
+    try {
+      parsed = JSON.parse(body.json);
+    } catch {
+      parsed = null;
+    }
+    out.push({
+      kind: h.kind,
+      key: h.key,
+      group: h.group,
+      ordinal: h.ordinal,
+      rev: h.rev,
+      seq: h.seq,
+      body: parsed,
+    });
+  }
+  return out;
+}
+
+// ---------- Public Read-Only Queries (called live by convex/react Explorer) ----------
+
+export const overview = query({
+  args: {},
+  handler: async ctx => {
+    const stats = await ctx.db.query("explorerStats").withIndex("by_key", q => q.eq("key", "latest")).unique();
+    const editions = await ctx.db.query("dataEditions").withIndex("by_seq").order("desc").take(12);
+    const promotion = await sequence(ctx, "promotion");
+    const published = await sequence(ctx, "published");
+    return {
+      stats: stats
+        ? {
+            commit: stats.commit,
+            syncedAt: stats.syncedAt,
+            editionSeq: stats.editionSeq ?? null,
+            editionManifestSha256: stats.editionManifestSha256 ?? null,
+            editionContentSha256: stats.editionContentSha256 ?? null,
+            totalEntities: stats.totalEntities,
+            totalEdges: stats.totalEdges,
+            totalEvidenceRows: stats.totalEvidenceRows,
+            totalPaperResults: stats.totalPaperResults,
+            totalClaims: stats.totalClaims,
+            totalDefeaters: stats.totalDefeaters,
+            totalBindings: stats.totalBindings,
+            totalCohorts: stats.totalCohorts,
+            totalDecisionModels: stats.totalDecisionModels,
+            totalSlices: stats.totalSlices,
+            totalConflicts: stats.totalConflicts,
+            conflictPapers: stats.conflictPapers,
+            fullTextPapers: stats.fullTextPapers,
+            entityCounts: JSON.parse(stats.entityCountsJson),
+            evidenceCounts: JSON.parse(stats.evidenceCountsJson),
+            slices: JSON.parse(stats.slicesJson),
+          }
+        : null,
+      tip: {
+        seq: promotion?.value ?? 0,
+        inFlight: promotion?.inFlight ?? null,
+        published: published?.value ?? null,
+      },
+      editions: editions.map(e => ({
+        seq: e.seq,
+        manifestSha256: e.manifestSha256,
+        contentSha256: e.contentSha256,
+        rows: e.rows,
+        bytes: e.bytes,
+        parentSeq: e.parentSeq ?? null,
+      })),
+    };
+  },
+});
+
+export const searchEntities = query({
+  args: {
+    q: v.optional(v.string()),
+    kind: v.optional(v.string()),
+    hasFullText: v.optional(v.boolean()),
+    sort: v.optional(v.union(v.literal("name"), v.literal("results"), v.literal("conflicts"))),
+    limit: v.optional(v.number()),
+  },
+  handler: async (ctx, { q, kind, hasFullText, sort, limit }) => {
+    const take = Math.min(Math.max(limit ?? 40, 1), 100);
+    const text = (q ?? "").trim();
+
+    if (text) {
+      // Check exact entityId / PMID / NCT direct hit first so exact IDs always surface at #1
+      const exactHits = [];
+      const byId = await ctx.db.query("explorerEntities").withIndex("by_entity_id", idx => idx.eq("entityId", text)).unique();
+      if (byId && (!kind || byId.kind === kind) && (hasFullText === undefined || byId.hasFullText === hasFullText)) {
+        exactHits.push(byId);
+      }
+      if (/^\d{6,9}$/.test(text)) {
+        const byPmid = await ctx.db.query("explorerEntities").withIndex("by_pmid", idx => idx.eq("pmid", text)).take(3);
+        for (const hit of byPmid) {
+          if (!exactHits.some(x => x.entityId === hit.entityId) && (!kind || hit.kind === kind)) exactHits.push(hit);
+        }
+      }
+      if (/^NCT\d{6,10}$/i.test(text)) {
+        const byNct = await ctx.db.query("explorerEntities").withIndex("by_nct", idx => idx.eq("nctId", text.toUpperCase())).take(3);
+        for (const hit of byNct) {
+          if (!exactHits.some(x => x.entityId === hit.entityId) && (!kind || hit.kind === kind)) exactHits.push(hit);
+        }
+      }
+
+      const docs = await ctx.db
+        .query("explorerEntities")
+        .withSearchIndex("search_entities", sq => {
+          let builder = sq.search("searchText", text);
+          if (kind) builder = builder.eq("kind", kind);
+          if (hasFullText !== undefined) builder = builder.eq("hasFullText", hasFullText);
+          return builder;
+        })
+        .take(take);
+
+      const seen = new Set(exactHits.map(x => x.entityId));
+      const merged = [...exactHits, ...docs.filter(d => !seen.has(d.entityId))].slice(0, take);
+      return { items: merged.map(summaryOf), mode: "search" };
+    }
+
+    const activeKind = kind || "cancer";
+    const order = sort ?? (activeKind === "paper" || activeKind === "trial" ? "results" : "name");
+    let docs;
+    if (order === "results") {
+      docs = await ctx.db
+        .query("explorerEntities")
+        .withIndex("by_kind_results", idx => idx.eq("kind", activeKind))
+        .order("desc")
+        .take(hasFullText ? take * 2 : take);
+    } else if (order === "conflicts") {
+      docs = await ctx.db
+        .query("explorerEntities")
+        .withIndex("by_kind_conflicts", idx => idx.eq("kind", activeKind))
+        .order("desc")
+        .take(hasFullText ? take * 2 : take);
+    } else {
+      docs = await ctx.db
+        .query("explorerEntities")
+        .withIndex("by_kind_name", idx => idx.eq("kind", activeKind))
+        .order("asc")
+        .take(hasFullText ? take * 2 : take);
+    }
+    if (hasFullText !== undefined) docs = docs.filter(d => d.hasFullText === hasFullText);
+    return { items: docs.slice(0, take).map(summaryOf), mode: "browse" };
+  },
+});
+
+export const getEntity = query({
+  args: { entityId: v.string() },
+  handler: async (ctx, { entityId }) => {
+    let doc = await ctx.db.query("explorerEntities").withIndex("by_entity_id", q => q.eq("entityId", entityId)).unique();
+    if (!doc && /^\d{6,9}$/.test(entityId)) {
+      doc = await ctx.db.query("explorerEntities").withIndex("by_pmid", q => q.eq("pmid", entityId)).first();
+    }
+    if (!doc && /^NCT\d{6,10}$/i.test(entityId)) {
+      doc = await ctx.db.query("explorerEntities").withIndex("by_nct", q => q.eq("nctId", entityId.toUpperCase())).first();
+    }
+    if (!doc) return null;
+
+    const edges = await ctx.db.query("explorerEdges").withIndex("by_from", q => q.eq("fromId", doc.entityId)).take(350);
+    const grouped = {};
+    for (const edge of edges) {
+      (grouped[edge.toKind] ??= []).push({
+        toId: edge.toId,
+        toKind: edge.toKind,
+        toName: edge.toName,
+        toTldr: edge.toTldr,
+        direction: edge.direction,
+        relation: edge.relation,
+      });
+    }
+
+    // Hydrate live canonical paper-result rows directly from `heads` + `bodies`
+    let paperResults = [];
+    let linkedPmids = [];
+    if (doc.kind === "paper" && doc.pmid) {
+      linkedPmids = [doc.pmid];
+      const heads = await ctx.db
+        .query("heads")
+        .withIndex("by_kind_group", q => q.eq("kind", "paper-result").eq("group", doc.pmid))
+        .take(120);
+      paperResults = await hydrateHeads(ctx, heads);
+    } else if (doc.kind === "trial") {
+      // Find linked paper entities from edges, resolve their PMIDs, and pull top live results from `heads`+`bodies`
+      const paperEdges = (grouped.paper ?? []).slice(0, 6);
+      for (const pe of paperEdges) {
+        const pdoc = await ctx.db.query("explorerEntities").withIndex("by_entity_id", q => q.eq("entityId", pe.toId)).unique();
+        if (pdoc?.pmid && !linkedPmids.includes(pdoc.pmid)) linkedPmids.push(pdoc.pmid);
+      }
+      for (const pmid of linkedPmids.slice(0, 4)) {
+        const heads = await ctx.db
+          .query("heads")
+          .withIndex("by_kind_group", q => q.eq("kind", "paper-result").eq("group", pmid))
+          .take(40);
+        const rows = await hydrateHeads(ctx, heads);
+        paperResults.push(...rows);
+      }
+    }
+
+    return {
+      entity: summaryOf(doc),
+      payload: JSON.parse(doc.payload),
+      edgesByKind: grouped,
+      totalEdgesLoaded: edges.length,
+      linkedPmids,
+      paperResults,
+    };
+  },
+});
+
+export const getPaperResults = query({
+  args: {
+    pmid: v.string(),
+    onlyConflicts: v.optional(v.boolean()),
+    limit: v.optional(v.number()),
+  },
+  handler: async (ctx, { pmid, onlyConflicts, limit }) => {
+    const take = Math.min(Math.max(limit ?? 150, 1), 300);
+    const heads = await ctx.db
+      .query("heads")
+      .withIndex("by_kind_group", q => q.eq("kind", "paper-result").eq("group", pmid))
+      .take(take);
+    let rows = await hydrateHeads(ctx, heads);
+    if (onlyConflicts) {
+      rows = rows.filter(r => r.body && typeof r.body === "object" && r.body.sourceConflict);
+    }
+    const paper = await ctx.db.query("explorerEntities").withIndex("by_pmid", q => q.eq("pmid", pmid)).first();
+    return {
+      pmid,
+      paper: paper ? summaryOf(paper) : null,
+      rows,
+    };
+  },
+});
+
+export const searchEvidence = query({
+  args: {
+    q: v.optional(v.string()),
+    kind: v.optional(v.string()),
+    group: v.optional(v.string()),
+    hasConflict: v.optional(v.boolean()),
+    limit: v.optional(v.number()),
+  },
+  handler: async (ctx, { q, kind, group, hasConflict, limit }) => {
+    const take = Math.min(Math.max(limit ?? 30, 1), 80);
+    const text = (q ?? "").trim();
+    let docs;
+    if (text) {
+      docs = await ctx.db
+        .query("explorerEvidenceIndex")
+        .withSearchIndex("search_evidence", sq => {
+          let builder = sq.search("searchText", text);
+          if (kind) builder = builder.eq("kind", kind);
+          if (group) builder = builder.eq("group", group);
+          if (hasConflict !== undefined) builder = builder.eq("hasConflict", hasConflict);
+          return builder;
+        })
+        .take(take);
+    } else if (hasConflict === true) {
+      docs = await ctx.db
+        .query("explorerEvidenceIndex")
+        .withIndex("by_conflict", idx => {
+          const base = idx.eq("hasConflict", true);
+          if (kind && group) return base.eq("kind", kind).eq("group", group);
+          if (kind) return base.eq("kind", kind);
+          return base;
+        })
+        .take(take);
+    } else if (kind && group) {
+      docs = await ctx.db
+        .query("explorerEvidenceIndex")
+        .withIndex("by_kind_group", idx => idx.eq("kind", kind).eq("group", group))
+        .take(take);
+    } else if (kind) {
+      docs = await ctx.db
+        .query("explorerEvidenceIndex")
+        .withIndex("by_kind_group", idx => idx.eq("kind", kind))
+        .take(take);
+    } else {
+      docs = await ctx.db
+        .query("explorerEvidenceIndex")
+        .withIndex("by_conflict", idx => idx.eq("hasConflict", true))
+        .take(take);
+    }
+
+    const hydrated = await Promise.all(
+      docs.map(async d => {
+        const body = await ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", d.rev)).unique();
+        return {
+          kind: d.kind,
+          key: d.key,
+          group: d.group ?? null,
+          rev: d.rev,
+          title: d.title,
+          subtitle: d.subtitle ?? null,
+          hasConflict: d.hasConflict,
+          conflictNote: d.conflictNote ?? null,
+          resultKind: d.resultKind ?? null,
+          entityId: d.entityId ?? null,
+          body: body ? JSON.parse(body.json) : null,
+        };
+      }),
+    );
+    return { items: hydrated };
+  },
+});
+
+export const getSlice = query({
+  args: {
+    sliceId: v.string(),
+    kind: v.optional(v.string()),
+    limit: v.optional(v.number()),
+  },
+  handler: async (ctx, { sliceId, kind, limit }) => {
+    const take = Math.min(Math.max(limit ?? 60, 1), 150);
+    const activeKinds = kind
+      ? [kind]
+      : ["decision-model", "claim", "defeater", "cohort", "binding", "model-input", "consumer"];
+    const sections = {};
+    for (const k of activeKinds) {
+      const cap = kind ? take : Math.min(take, k === "decision-model" ? 20 : 30);
+      const heads = await ctx.db
+        .query("heads")
+        .withIndex("by_kind_group", q => q.eq("kind", k).eq("group", sliceId))
+        .take(cap);
+      sections[k] = await hydrateHeads(ctx, heads);
+    }
+    return { sliceId, sections };
+  },
+});
+
+export const getRevisionHistory = query({
+  args: { kind: v.string(), key: v.string() },
+  handler: async (ctx, { kind, key }) => {
+    const head = await ctx.db.query("heads").withIndex("by_kind_key", q => q.eq("kind", kind).eq("key", key)).unique();
+    const revisions = await ctx.db
+      .query("revisions")
+      .withIndex("by_kind_key_seq", q => q.eq("kind", kind).eq("key", key))
+      .order("desc")
+      .take(25);
+    const headBody = head?.rev
+      ? await ctx.db.query("bodies").withIndex("by_rev", q => q.eq("rev", head.rev)).unique()
+      : null;
+    return {
+      kind,
+      key,
+      head: head
+        ? {
+            status: head.status,
+            rev: head.rev ?? null,
+            seq: head.seq,
+            group: head.group ?? null,
+            ordinal: head.ordinal ?? null,
+          }
+        : null,
+      body: headBody ? JSON.parse(headBody.json) : null,
+      revisions: revisions.map(r => ({
+        op: r.op,
+        rev: r.rev ?? null,
+        bytes: r.bytes,
+        createdSeq: r.createdSeq,
+        supersededSeq: r.supersededSeq ?? null,
+        changeset: r.changeset,
+        author: r.author,
+      })),
+    };
+  },
+});
+
+// ---------- Authenticated Internal Sync Mutations (called via /mirror only) ----------
+
+export const entityHashes = internalQuery({
+  args: { cursor: v.optional(v.string()), numItems: v.optional(v.number()) },
+  handler: async (ctx, { cursor, numItems }) => {
+    const page = await ctx.db
+      .query("explorerEntities")
+      .paginate({ cursor: cursor ?? null, numItems: Math.min(numItems ?? 1000, 2000) });
+    return {
+      rows: page.page.map(d => ({ entityId: d.entityId, sha256: d.sha256 })),
+      isDone: page.isDone,
+      continueCursor: page.continueCursor,
+    };
+  },
+});
+
+export const upsertEntities = internalMutation({
+  args: { entries: v.array(v.object(entityFields)) },
+  handler: async (ctx, { entries }) => {
+    let inserted = 0, updated = 0, unchanged = 0;
+    for (const entry of entries) {
+      const existing = await ctx.db
+        .query("explorerEntities")
+        .withIndex("by_entity_id", q => q.eq("entityId", entry.entityId))
+        .unique();
+      if (!existing) {
+        await ctx.db.insert("explorerEntities", entry);
+        inserted++;
+      } else if (existing.sha256 !== entry.sha256) {
+        await ctx.db.patch(existing._id, entry);
+        updated++;
+      } else {
+        unchanged++;
+      }
+    }
+    return { inserted, updated, unchanged };
+  },
+});
+
+export const pruneEntities = internalMutation({
+  args: { entityIds: v.array(v.string()) },
+  handler: async (ctx, { entityIds }) => {
+    let deleted = 0;
+    for (const entityId of entityIds) {
+      const existing = await ctx.db
+        .query("explorerEntities")
+        .withIndex("by_entity_id", q => q.eq("entityId", entityId))
+        .unique();
+      if (existing) {
+        await ctx.db.delete(existing._id);
+        deleted++;
+      }
+      const edges = await ctx.db.query("explorerEdges").withIndex("by_from_only", q => q.eq("fromId", entityId)).collect();
+      for (const e of edges) await ctx.db.delete(e._id);
+    }
+    return { deleted };
+  },
+});
+
+export const replaceEntityEdges = internalMutation({
+  args: {
+    items: v.array(v.object({
+      fromId: v.string(),
+      edges: v.array(v.object(edgeFields)),
+    })),
+  },
+  handler: async (ctx, { items }) => {
+    let deleted = 0, inserted = 0;
+    for (const { fromId, edges } of items) {
+      const existing = await ctx.db.query("explorerEdges").withIndex("by_from_only", q => q.eq("fromId", fromId)).collect();
+      for (const e of existing) {
+        await ctx.db.delete(e._id);
+        deleted++;
+      }
+      for (const edge of edges) {
+        await ctx.db.insert("explorerEdges", { fromId, ...edge });
+        inserted++;
+      }
+    }
+    return { deleted, inserted };
+  },
+});
+
+export const evidenceIndexRevs = internalQuery({
+  args: { cursor: v.optional(v.string()), numItems: v.optional(v.number()) },
+  handler: async (ctx, { cursor, numItems }) => {
+    const page = await ctx.db
+      .query("explorerEvidenceIndex")
+      .paginate({ cursor: cursor ?? null, numItems: Math.min(numItems ?? 2000, 3000) });
+    return {
+      rows: page.page.map(d => ({ kind: d.kind, key: d.key, rev: d.rev })),
+      isDone: page.isDone,
+      continueCursor: page.continueCursor,
+    };
+  },
+});
+
+export const upsertEvidenceIndex = internalMutation({
+  args: { entries: v.array(v.object(evidenceIndexFields)) },
+  handler: async (ctx, { entries }) => {
+    let inserted = 0, updated = 0, unchanged = 0;
+    for (const entry of entries) {
+      const existing = await ctx.db
+        .query("explorerEvidenceIndex")
+        .withIndex("by_kind_key", q => q.eq("kind", entry.kind).eq("key", entry.key))
+        .unique();
+      if (!existing) {
+        await ctx.db.insert("explorerEvidenceIndex", entry);
+        inserted++;
+      } else if (existing.rev !== entry.rev || existing.entityId !== entry.entityId) {
+        await ctx.db.patch(existing._id, entry);
+        updated++;
+      } else {
+        unchanged++;
+      }
+    }
+    return { inserted, updated, unchanged };
+  },
+});
+
+export const pruneEvidenceIndex = internalMutation({
+  args: { items: v.array(v.object({ kind: v.string(), key: v.string() })) },
+  handler: async (ctx, { items }) => {
+    let deleted = 0;
+    for (const { kind, key } of items) {
+      const existing = await ctx.db
+        .query("explorerEvidenceIndex")
+        .withIndex("by_kind_key", q => q.eq("kind", kind).eq("key", key))
+        .unique();
+      if (existing) {
+        await ctx.db.delete(existing._id);
+        deleted++;
+      }
+    }
+    return { deleted };
+  },
+});
+
+export const setStats = internalMutation({
+  args: {
+    commit: v.string(),
+    syncedAt: v.string(),
+    editionSeq: v.optional(v.number()),
+    editionManifestSha256: v.optional(v.string()),
+    editionContentSha256: v.optional(v.string()),
+    totalEntities: v.number(),
+    totalEdges: v.number(),
+    totalEvidenceRows: v.number(),
+    totalPaperResults: v.number(),
+    totalClaims: v.number(),
+    totalDefeaters: v.number(),
+    totalBindings: v.number(),
+    totalCohorts: v.number(),
+    totalDecisionModels: v.number(),
+    totalSlices: v.number(),
+    totalConflicts: v.number(),
+    conflictPapers: v.number(),
+    fullTextPapers: v.number(),
+    entityCountsJson: v.string(),
+    evidenceCountsJson: v.string(),
+    slicesJson: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const existing = await ctx.db.query("explorerStats").withIndex("by_key", q => q.eq("key", "latest")).unique();
+    const doc = { key: "latest", ...args };
+    if (existing) await ctx.db.patch(existing._id, doc);
+    else await ctx.db.insert("explorerStats", doc);
+    return { ok: true };
+  },
+});

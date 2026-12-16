@@ -10,6 +10,7 @@
  * indexes); this module turns retrieved records into an answer.
  */
 import type { Kind } from "./kinds";
+import { asksForSafety } from "./ask-safety";
 import { normaliseName } from "./search-rank";
 import { regionFromQuestion } from "./ask-index";
 import { fuseRanks, GENERIC_WORDS, tokenize } from "./semantic";
@@ -277,6 +278,7 @@ export function asksForFigure(question: string): boolean {
 const EFFECT_KINDS = ["relative-effect", "median-time-to-event", "landmark-rate", "restricted-mean-time", "comparison-test", "relative-change", "score-difference", "stated-comparison"];
 const RATE_KINDS = ["incidence-rate", "observed-proportion", "reported-percentage", "landmark-rate", "standardised-ratio", "model-estimated-proportion", "event-count"];
 export function resultKindsAsked(question: string): string[] {
+  if (asksForSafety(question)) return ["observed-proportion", "reported-percentage", "event-count", "adverse-event-table"];
   if (/\b(?:die|dies|died|dying|death|deaths|mortality|surviv\w*|sooner|live longer|hazard)\b/i.test(question)) return EFFECT_KINDS;
   if (/\bhow\s+(?:often|common|frequent|rare|likely)\b|\b(?:incidence|rates?|prevalence|risk)\b/i.test(question)) return RATE_KINDS;
   return [];

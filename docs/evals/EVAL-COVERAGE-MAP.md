@@ -170,25 +170,31 @@ the rows’ recorded quotations.
 
 `npx tsx scripts/reasoning/eval-safety-ask.ts [--check] [--verbose] [--json] [--verify-gold] [--jats-dir DIR]`
 
-On 16 December 2026, **1 of 15** questions passed on `e841f6c30`. Only TOWER passed. ADAURA gave the requested
-counts and denominators but left out the severity and fatality qualification. OAK gave both counts and safety
-denominators but omitted the requested percentages. ELIANA answered about one type of infection instead of the
-requested group of infections. The five measurements below set the floors in `scripts/reasoning/safety-ask-probes.json`.
+On 16 December 2026, **1 of 15** questions passed on `e841f6c30`, reproduced on `b993a75b7`.
+Only TOWER passed. After Ask began selecting safety results from a single matching report, **15 of 15**
+passed. The right column sets the floors in `scripts/reasoning/safety-ask-probes.json`.
 
-| Measure | Baseline |
-| --- | ---: |
-| All requirements met | 1/15 |
-| Target paper or trial consulted or cited | 14/15 |
-| Every requested figure stated with its endpoint | 2/15 |
-| No specified arm, denominator or attribution error detected | 15/15 |
-| Required safety caveat stated | 2/6 |
+| Measure | Baseline | With safety selection |
+| --- | ---: | ---: |
+| All requirements met | 1/15 | 15/15 |
+| Target paper or trial consulted or cited | 14/15 | 15/15 |
+| Every requested figure stated with its endpoint | 2/15 | 15/15 |
+| No specified arm, denominator or attribution error detected | 15/15 | 15/15 |
+| Required safety caveat stated | 2/6 | 6/6 |
+
+Ask now checks treatment attribution, grade and population when choosing among reported results.
+It can read a printed percentage beside its matching count and carry a qualification from the same
+source passage. For author questions it searches more candidates and checks the first author before
+selecting the report. This recovered the FCARH143 paper without changing the shared search ranking.
+`scripts/ask-recall.ts` measured **0.4310 extractive recall and 0.6890 rubric** across 100 questions.
+Each question retained the same top six records and answer text as on `b993a75b7`.
 
 Each question runs through `askHarness().ask()`. Only the composed sentences earn credit. Each figure must appear
 with the specified endpoint terms in the same sentence. The checks for specific wrong statements scan the whole
 answer. Silence can avoid a trap and still fail the question. Phrase matching can miss paraphrases and untested
 misattributions. These 15 questions measure regressions in this set and cannot estimate accuracy on unseen questions.
 
-| First failing check | Count | Questions |
+| First failing check at baseline | Count | Questions |
 | --- | ---: | --- |
 | Specified wrong statement | 0 | None detected |
 | Target missing from retrieval | 1 | FCARH143 with crenigacestat |

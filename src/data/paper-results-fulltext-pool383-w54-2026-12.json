@@ -1,0 +1,1488 @@
+{
+  "34413145": [
+    {
+      "id": "34413145-baseline-age",
+      "cohort": "p383-farwell-all",
+      "population": "All patients with metastatic solid tumors enrolled in NCT03107663 (phase 1 89Zr-Df-IAB22M2C CD8 PET imaging study)",
+      "endpoint": "Age at enrollment",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "measure": "Median age with range",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "All patients",
+          "n": 15,
+          "summary": {
+            "statistic": "median",
+            "value": 64,
+            "spread": {
+              "type": "range",
+              "lower": 30,
+              "upper": 81
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | All patients (n = 15)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "Table 1, Median age (y)",
+        "text": "Median age (y) | 64 (range, 30-81)"
+      }
+    },
+    {
+      "id": "34413145-baseline-sex-male",
+      "cohort": "p383-farwell-all",
+      "population": "All patients with metastatic solid tumors enrolled in NCT03107663",
+      "endpoint": "Male sex",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "assessment": "Baseline at study enrollment",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 9,
+          "denominator": 15,
+          "percent": 60
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | All patients (n = 15)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "Table 1, Sex, Male",
+        "text": "Male | 9 (60)"
+      }
+    },
+    {
+      "id": "34413145-baseline-sex-female",
+      "cohort": "p383-farwell-all",
+      "population": "All patients with metastatic solid tumors enrolled in NCT03107663",
+      "endpoint": "Female sex",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "assessment": "Baseline at study enrollment",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 6,
+          "denominator": 15,
+          "percent": 40
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | All patients (n = 15)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "Table 1, Sex, Female",
+        "text": "Female | 6 (40)"
+      }
+    },
+    {
+      "id": "34413145-baseline-tumor-melanoma",
+      "cohort": "p383-farwell-all",
+      "population": "All patients with metastatic solid tumors enrolled in NCT03107663",
+      "endpoint": "Melanoma tumor type",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "assessment": "Histologically confirmed tumor type at enrollment",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 8,
+          "denominator": 15,
+          "percent": 53
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | All patients (n = 15)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "Table 1, Tumor type, Melanoma",
+        "text": "Melanoma | 8 (53)"
+      }
+    },
+    {
+      "id": "34413145-baseline-tumor-nsclc",
+      "cohort": "p383-farwell-all",
+      "population": "All patients with metastatic solid tumors enrolled in NCT03107663",
+      "endpoint": "Non-small cell lung carcinoma tumor type",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "assessment": "Histologically confirmed tumor type at enrollment",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 6,
+          "denominator": 15,
+          "percent": 40
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | All patients (n = 15)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "Table 1, Tumor type, Non-small cell lung carcinoma",
+        "text": "Non-small cell lung carcinoma | 6 (40)"
+      }
+    },
+    {
+      "id": "34413145-baseline-tumor-hcc",
+      "cohort": "p383-farwell-all",
+      "population": "All patients with metastatic solid tumors enrolled in NCT03107663",
+      "endpoint": "Hepatocellular carcinoma tumor type",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "assessment": "Histologically confirmed tumor type at enrollment",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 1,
+          "denominator": 15,
+          "percent": 7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | All patients (n = 15)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "Table 1, Tumor type, Hepatocellular carcinoma",
+        "text": "Hepatocellular carcinoma | 1 (7)"
+      }
+    },
+    {
+      "id": "34413145-baseline-tx-io-under-2mo",
+      "cohort": "p383-farwell-all",
+      "population": "All patients with metastatic solid tumors enrolled in NCT03107663",
+      "endpoint": "On immunotherapy for less than 2 months at time of imaging",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "assessment": "Treatment profile at time of 89Zr-Df-IAB22M2C PET imaging",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 3,
+          "denominator": 15,
+          "percent": 20
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | All patients (n = 15)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "Table 1, Treatment profile at the time of imaging, On immunotherapy (<2 mo)",
+        "text": "On immunotherapy (<2 mo) | 3 (20)"
+      }
+    },
+    {
+      "id": "34413145-baseline-tx-io-over-2mo",
+      "cohort": "p383-farwell-all",
+      "population": "All patients with metastatic solid tumors enrolled in NCT03107663",
+      "endpoint": "On immunotherapy for more than 2 months at time of imaging",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "assessment": "Treatment profile at time of 89Zr-Df-IAB22M2C PET imaging",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 5,
+          "denominator": 15,
+          "percent": 33
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | All patients (n = 15)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "Table 1, Treatment profile at the time of imaging, On immunotherapy (>2 mo)",
+        "text": "On immunotherapy (>2 mo) | 5 (33)"
+      }
+    },
+    {
+      "id": "34413145-baseline-tx-targeted",
+      "cohort": "p383-farwell-all",
+      "population": "All patients with metastatic solid tumors enrolled in NCT03107663",
+      "endpoint": "On targeted therapy (1 to 6 months) at time of imaging",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "assessment": "Treatment profile at time of 89Zr-Df-IAB22M2C PET imaging",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 2,
+          "denominator": 15,
+          "percent": 13
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | All patients (n = 15)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "Table 1, Treatment profile at the time of imaging, On targeted therapy (1-6 mo)",
+        "text": "On targeted therapy (1-6 mo) | 2 (13)"
+      }
+    },
+    {
+      "id": "34413145-baseline-tx-discontinued",
+      "cohort": "p383-farwell-all",
+      "population": "All patients with metastatic solid tumors enrolled in NCT03107663",
+      "endpoint": "Discontinued prior treatment more than 5 months before imaging",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "assessment": "Treatment profile at time of 89Zr-Df-IAB22M2C PET imaging",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 2,
+          "denominator": 15,
+          "percent": 13
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | All patients (n = 15)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "Table 1, Treatment profile at the time of imaging, Discontinued prior treatment (>5 mo)",
+        "text": "Discontinued prior treatment (>5 mo) | 2 (13)"
+      }
+    },
+    {
+      "id": "34413145-baseline-tx-naive",
+      "cohort": "p383-farwell-all",
+      "population": "All patients with metastatic solid tumors enrolled in NCT03107663",
+      "endpoint": "Treatment naive at time of imaging",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "assessment": "Treatment profile at time of 89Zr-Df-IAB22M2C PET imaging",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 3,
+          "denominator": 15,
+          "percent": 20
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Characteristic | All patients (n = 15)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "Table 1, Treatment profile at the time of imaging, Treatment naïve",
+        "text": "Treatment naïve | 3 (20)"
+      }
+    },
+    {
+      "id": "34413145-injected-activity",
+      "cohort": "p383-farwell-all",
+      "population": "All 15 enrolled patients receiving 89Zr-Df-IAB22M2C",
+      "endpoint": "Injected radioactivity of 89Zr-Df-IAB22M2C",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "measure": "Mean injected activity with range",
+      "measureUnit": "MBq",
+      "groups": [
+        {
+          "group": "All patients",
+          "n": 15,
+          "summary": {
+            "statistic": "mean",
+            "value": 106,
+            "spread": {
+              "type": "range",
+              "lower": 93,
+              "upper": 121
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "RESULTS",
+        "text": "Fifteen patients were enrolled (Table 1); 6 patients were enrolled in the initial dose-escalation phase (12) followed by an additional 9 patients in the dose-expansion phase."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS",
+        "text": "The mean injected activity was 106 MBq (2.87 mCi), with a range of 93–121 MBq (2.52–3.26 mCi)."
+      }
+    },
+    {
+      "id": "34413145-radiolabeled-minibody-mass",
+      "cohort": "p383-farwell-all",
+      "population": "All 15 enrolled patients receiving 89Zr-Df-IAB22M2C across dose levels",
+      "endpoint": "Minibody mass of radiolabeled 89Zr-Df-IAB22M2C product",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "groupBasis": "assigned-treatment",
+      "measure": "Observed or mean minibody mass of radiolabeled product before cold minibody supplementation",
+      "measureUnit": "mg",
+      "groups": [
+        {
+          "group": "0.2-mg API dose level",
+          "n": 1,
+          "summary": {
+            "statistic": "observed",
+            "value": 0.12
+          }
+        },
+        {
+          "group": "Other API dose levels (0.5 to 10 mg)",
+          "summary": {
+            "statistic": "mean",
+            "value": 0.34,
+            "spread": {
+              "type": "sd",
+              "value": 0.02
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "RESULTS",
+        "text": "In the dose-escalation phase, 1 patient was enrolled in each of the following API dose groups: 0.2, 0.5, 1, 1.5, 5, and 10 mg; in the dose-expansion phase, 4 patients were enrolled in the 0.5-mg API dose group and 5 patients enrolled in the 1.5-mg API dose group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS",
+        "text": "The minibody mass of the radiolabeled product was 0.12 mg for the 0.2-mg dose level; for other levels, the mean (±SD) mass was 0.34 (±0.02) mg."
+      }
+    },
+    {
+      "id": "34413145-ada-transient",
+      "cohort": "p383-farwell-all",
+      "population": "All 15 enrolled patients receiving 89Zr-Df-IAB22M2C",
+      "endpoint": "Transient antidrug antibodies (ADA) to 89Zr-Df-IAB22M2C at 3 to 4 weeks after infusion",
+      "endpointDefinition": "Immunoreactivity to 89Zr-Df-IAB22M2C detected at 3-4 weeks after infusion that became undetectable by 8-12 weeks and was unaccompanied by symptoms or laboratory abnormalities; no infusion site reactions higher than grade 1 and no study-drug-related adverse events were observed",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "assessment": "Blood samples evaluated for antidrug antibodies at baseline, 3-4 weeks, and 8-12 weeks after infusion; adverse events graded per CTCAE v4.0",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 1,
+          "denominator": 15
+        }
+      ],
+      "context": {
+        "location": "RESULTS, Safety and Tolerability",
+        "text": "Injections were well tolerated, with no infusion site reaction higher than grade 1 reported. No adverse events related to the study drug were observed."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Safety and Tolerability",
+        "text": "ADA analysis demonstrated transient immunoreactivity to 89Zr-Df-IAB22M2C in 1 of 15 patients at 3–4 wk after infusion, which became undetectable by 8–12 wk after infusion and was unaccompanied by symptoms or laboratory abnormalities."
+      }
+    },
+    {
+      "id": "34413145-pk-serum-radioactivity-alpha",
+      "cohort": "p383-farwell-expansion",
+      "population": "Dose-expansion cohort receiving 0.5 mg or 1.5 mg 89Zr-Df-IAB22M2C minibody mass (n = 9)",
+      "endpoint": "Serum radioactivity clearance biologic half-time, fast component (alpha phase)",
+      "endpointDefinition": "Biexponential fit fast component (alpha phase, 61.5% of clearance) based on decay-corrected serum radioactivity; reported range 0.17 to 0.46 h",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Dose-expansion cohort (0.5 mg or 1.5 mg minibody mass)",
+        "basis": "assigned-treatment",
+        "containedIn": "p383-farwell-all"
+      },
+      "measure": "Mean biologic half-time with SD",
+      "measureUnit": "hours",
+      "groups": [
+        {
+          "group": "Dose-expansion cohort (0.5 or 1.5 mg)",
+          "n": 9,
+          "summary": {
+            "statistic": "mean",
+            "value": 0.33,
+            "spread": {
+              "type": "sd",
+              "value": 0.1
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "RESULTS",
+        "text": "Fifteen patients were enrolled (Table 1); 6 patients were enrolled in the initial dose-escalation phase (12) followed by an additional 9 patients in the dose-expansion phase."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Pharmacokinetics",
+        "text": "For the dose-expansion cohort in which patients received 0.5 or 1.5 mg of minibody, the biologic half-times were 0.33 ± 0.10 h (range, 0.17–0.46 h) for the fast component (α phase, 61.5%) and 14 ± 7.0 h (range, 2.7–25 h) for the slow component (β phase, 38.5%), based on serum radioactivity, and 0.38 ± 0.29 h (range, 0.12–1.1 h) for the fast component (α phase, 75.5%) and 6.4 ± 3.4 h (range, 0.83–11 h) for the slow component (β phase, 24.5%), respectively, based on enzyme-linked immunosorbent assay measurements of 89Zr-Df-IAB22M2C."
+      }
+    },
+    {
+      "id": "34413145-pk-serum-radioactivity-beta",
+      "cohort": "p383-farwell-expansion",
+      "population": "Dose-expansion cohort receiving 0.5 mg or 1.5 mg 89Zr-Df-IAB22M2C minibody mass (n = 9)",
+      "endpoint": "Serum radioactivity clearance biologic half-time, slow component (beta phase)",
+      "endpointDefinition": "Biexponential fit slow component (beta phase, 38.5% of clearance) based on decay-corrected serum radioactivity; reported range 2.7 to 25 h",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Dose-expansion cohort (0.5 mg or 1.5 mg minibody mass)",
+        "basis": "assigned-treatment",
+        "containedIn": "p383-farwell-all"
+      },
+      "measure": "Mean biologic half-time with SD",
+      "measureUnit": "hours",
+      "groups": [
+        {
+          "group": "Dose-expansion cohort (0.5 or 1.5 mg)",
+          "n": 9,
+          "summary": {
+            "statistic": "mean",
+            "value": 14,
+            "spread": {
+              "type": "sd",
+              "value": 7
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "RESULTS",
+        "text": "Fifteen patients were enrolled (Table 1); 6 patients were enrolled in the initial dose-escalation phase (12) followed by an additional 9 patients in the dose-expansion phase."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Pharmacokinetics",
+        "text": "For the dose-expansion cohort in which patients received 0.5 or 1.5 mg of minibody, the biologic half-times were 0.33 ± 0.10 h (range, 0.17–0.46 h) for the fast component (α phase, 61.5%) and 14 ± 7.0 h (range, 2.7–25 h) for the slow component (β phase, 38.5%), based on serum radioactivity, and 0.38 ± 0.29 h (range, 0.12–1.1 h) for the fast component (α phase, 75.5%) and 6.4 ± 3.4 h (range, 0.83–11 h) for the slow component (β phase, 24.5%), respectively, based on enzyme-linked immunosorbent assay measurements of 89Zr-Df-IAB22M2C."
+      }
+    },
+    {
+      "id": "34413145-pk-elisa-alpha",
+      "cohort": "p383-farwell-expansion",
+      "population": "Dose-expansion cohort receiving 0.5 mg or 1.5 mg 89Zr-Df-IAB22M2C minibody mass (n = 9)",
+      "endpoint": "Serum ELISA clearance biologic half-time, fast component (alpha phase)",
+      "endpointDefinition": "Biexponential fit fast component (alpha phase, 75.5% of clearance) based on serum ELISA of 89Zr-Df-IAB22M2C; reported range 0.12 to 1.1 h",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Dose-expansion cohort (0.5 mg or 1.5 mg minibody mass)",
+        "basis": "assigned-treatment",
+        "containedIn": "p383-farwell-all"
+      },
+      "measure": "Mean biologic half-time with SD",
+      "measureUnit": "hours",
+      "groups": [
+        {
+          "group": "Dose-expansion cohort (0.5 or 1.5 mg)",
+          "n": 9,
+          "summary": {
+            "statistic": "mean",
+            "value": 0.38,
+            "spread": {
+              "type": "sd",
+              "value": 0.29
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "RESULTS",
+        "text": "Fifteen patients were enrolled (Table 1); 6 patients were enrolled in the initial dose-escalation phase (12) followed by an additional 9 patients in the dose-expansion phase."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Pharmacokinetics",
+        "text": "For the dose-expansion cohort in which patients received 0.5 or 1.5 mg of minibody, the biologic half-times were 0.33 ± 0.10 h (range, 0.17–0.46 h) for the fast component (α phase, 61.5%) and 14 ± 7.0 h (range, 2.7–25 h) for the slow component (β phase, 38.5%), based on serum radioactivity, and 0.38 ± 0.29 h (range, 0.12–1.1 h) for the fast component (α phase, 75.5%) and 6.4 ± 3.4 h (range, 0.83–11 h) for the slow component (β phase, 24.5%), respectively, based on enzyme-linked immunosorbent assay measurements of 89Zr-Df-IAB22M2C."
+      }
+    },
+    {
+      "id": "34413145-pk-elisa-beta",
+      "cohort": "p383-farwell-expansion",
+      "population": "Dose-expansion cohort receiving 0.5 mg or 1.5 mg 89Zr-Df-IAB22M2C minibody mass (n = 9)",
+      "endpoint": "Serum ELISA clearance biologic half-time, slow component (beta phase)",
+      "endpointDefinition": "Biexponential fit slow component (beta phase, 24.5% of clearance) based on serum ELISA of 89Zr-Df-IAB22M2C; reported range 0.83 to 11 h",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Dose-expansion cohort (0.5 mg or 1.5 mg minibody mass)",
+        "basis": "assigned-treatment",
+        "containedIn": "p383-farwell-all"
+      },
+      "measure": "Mean biologic half-time with SD",
+      "measureUnit": "hours",
+      "groups": [
+        {
+          "group": "Dose-expansion cohort (0.5 or 1.5 mg)",
+          "n": 9,
+          "summary": {
+            "statistic": "mean",
+            "value": 6.4,
+            "spread": {
+              "type": "sd",
+              "value": 3.4
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "RESULTS",
+        "text": "Fifteen patients were enrolled (Table 1); 6 patients were enrolled in the initial dose-escalation phase (12) followed by an additional 9 patients in the dose-expansion phase."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Pharmacokinetics",
+        "text": "For the dose-expansion cohort in which patients received 0.5 or 1.5 mg of minibody, the biologic half-times were 0.33 ± 0.10 h (range, 0.17–0.46 h) for the fast component (α phase, 61.5%) and 14 ± 7.0 h (range, 2.7–25 h) for the slow component (β phase, 38.5%), based on serum radioactivity, and 0.38 ± 0.29 h (range, 0.12–1.1 h) for the fast component (α phase, 75.5%) and 6.4 ± 3.4 h (range, 0.83–11 h) for the slow component (β phase, 24.5%), respectively, based on enzyme-linked immunosorbent assay measurements of 89Zr-Df-IAB22M2C."
+      }
+    },
+    {
+      "id": "34413145-pk-whole-body-half-life",
+      "cohort": "p383-farwell-expansion",
+      "population": "Dose-expansion cohort receiving 0.5 mg or 1.5 mg 89Zr-Df-IAB22M2C minibody mass (n = 9)",
+      "endpoint": "Whole-body biologic half-life of 89Zr-Df-IAB22M2C",
+      "endpointDefinition": "Monoexponential fit to whole-body PET activity measurements",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Dose-expansion cohort (0.5 mg or 1.5 mg minibody mass)",
+        "basis": "assigned-treatment",
+        "containedIn": "p383-farwell-all"
+      },
+      "measure": "Mean whole-body biologic half-life with range",
+      "measureUnit": "hours",
+      "groups": [
+        {
+          "group": "Dose-expansion cohort (0.5 or 1.5 mg)",
+          "n": 9,
+          "summary": {
+            "statistic": "mean",
+            "value": 233,
+            "spread": {
+              "type": "range",
+              "lower": 71,
+              "upper": 341
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "RESULTS",
+        "text": "Fifteen patients were enrolled (Table 1); 6 patients were enrolled in the initial dose-escalation phase (12) followed by an additional 9 patients in the dose-expansion phase."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Pharmacokinetics",
+        "text": "Whole-body clearance for the dose-expansion cohort conformed to monoexponential kinetics, with a mean whole-body biologic half-life of 233 h (range, 71–341 h)."
+      }
+    },
+    {
+      "id": "34413145-normal-lymph-node-avidity",
+      "cohort": "p383-farwell-all",
+      "population": "All 15 enrolled patients undergoing 89Zr-Df-IAB22M2C PET/CT",
+      "endpoint": "Normal lymph node 89Zr-Df-IAB22M2C radiotracer avidity",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "Serial whole-body 89Zr-Df-IAB22M2C PET/CT scans over 2-148 hours after injection",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 15,
+          "denominator": 15
+        }
+      ],
+      "context": {
+        "location": "RESULTS",
+        "text": "Fifteen patients were enrolled (Table 1); 6 patients were enrolled in the initial dose-escalation phase (12) followed by an additional 9 patients in the dose-expansion phase."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Biodistribution and Normal-Tissue Uptake",
+        "text": "Normal lymph nodes were 89Zr-Df-IAB22M2C–avid in all patients, primarily in the cervical, axillary, and inguinal regions, but also in the mediastinum, hila, abdomen, and pelvis."
+      }
+    },
+    {
+      "id": "34413145-normal-uptake-1-5-vs-0-5-mg",
+      "cohort": "p383-farwell-expansion",
+      "population": "Dose-expansion cohort randomly assigned to 1.5 mg (n = 5) or 0.5 mg (n = 4) minibody mass",
+      "endpoint": "Normal tissue 89Zr-Df-IAB22M2C uptake by minibody mass dose (1.5 mg vs 0.5 mg)",
+      "endpointType": "biomarker",
+      "kind": "stated-comparison",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Dose-expansion cohort (1.5 mg vs 0.5 mg minibody mass)",
+        "basis": "assigned-treatment",
+        "containedIn": "p383-farwell-all"
+      },
+      "groups": [
+        {
+          "group": "1.5 mg minibody mass",
+          "n": 5
+        },
+        {
+          "group": "0.5 mg minibody mass",
+          "n": 4
+        }
+      ],
+      "direction": "Reduced uptake in bone marrow and spleen at 1.5 mg compared with 0.5 mg, with similar uptake in lymph nodes and no differences in CD8-poor tissues (muscle and lung)",
+      "numbersIn": "Figure 2A and Figure 2B",
+      "context": {
+        "location": "MATERIALS AND METHODS, Patients",
+        "text": "In stage 2 (dose-expansion), an additional 9 patients were randomly assigned to receive either 0.5 mg (n = 4) or 1.5 mg (n = 5), given the results from the dose-escalation cohort suggesting that lower minibody masses provided better visualization of CD8-rich tissues and tumor lesions (12)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Biodistribution and Normal-Tissue Uptake",
+        "text": "Comparison of subjects in the dose-expansion cohort who were given 1.5 or 0.5 mg of API demonstrated reduced uptake in bone marrow and spleen at 1.5 mg of API but similar uptake in lymph nodes (Fig. 2A). In CD8-poor tissues (e.g., muscle and lung), no differences in uptake were noted between the 1.5- and 0.5-mg groups."
+      }
+    },
+    {
+      "id": "34413145-normal-tissue-suvmax-ranges",
+      "cohort": "p383-farwell-all",
+      "population": "All 15 enrolled patients undergoing 89Zr-Df-IAB22M2C PET/CT",
+      "endpoint": "Normal tissue 89Zr-Df-IAB22M2C SUVMAX range from 24 hours onward",
+      "endpointDefinition": "Stable SUVMAX range in CD8-rich versus CD8-poor normal reference tissues from 24 hours after injection onward, classified by known tissue histology rather than biopsy",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "timepoint": "From 24 hours after injection onward",
+      "timeOrigin": "start-of-treatment",
+      "measure": "SUVMAX range",
+      "measureUnit": "SUVMAX",
+      "groups": [
+        {
+          "group": "CD8-rich reference tissues",
+          "summary": {
+            "spread": {
+              "type": "range",
+              "lower": 3.7,
+              "upper": 58
+            }
+          }
+        },
+        {
+          "group": "CD8-poor reference tissues",
+          "summary": {
+            "spread": {
+              "type": "range",
+              "lower": 0.35,
+              "upper": 0.6
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "DISCUSSION",
+        "text": "However, despite these differences the scans were remarkably similar, with comparable normal-tissue biodistribution and stable uptake in both CD8-rich (SUVMAX range, 3.7–58) and CD8-poor (SUVMAX range, 0.35–0.60) tissues (based on known histology of these tissues rather than directly on biopsy material from study patients) from 24 h onward."
+      }
+    },
+    {
+      "id": "34413145-dosimetry-spleen",
+      "cohort": "p383-farwell-all",
+      "population": "All 15 patients in radiation dosimetry analysis (OLINDA/EXM v1.1)",
+      "endpoint": "Spleen radiation absorbed dose from 89Zr-Df-IAB22M2C",
+      "endpointType": "safety",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "measure": "Mean absorbed dose with SD",
+      "measureUnit": "mGy/MBq",
+      "groups": [
+        {
+          "group": "All patients",
+          "n": 15,
+          "summary": {
+            "statistic": "mean",
+            "value": 12,
+            "spread": {
+              "type": "sd",
+              "value": 4.9
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "MATERIALS AND METHODS, Normal-Organ (Tissue) Dosimetry",
+        "text": "Radiation dosimetry analysis on all 15 patients was conducted by CDE Dosimetry Services, Inc."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Normal-Tissue Dosimetry",
+        "text": "The organs receiving the largest dose were the spleen at 12 ± 4.9 mGy/MBq followed by the kidneys at 2.3 ± 0.62 mGy/MBq and liver at 1.9 ± 0.50 mGy/MBq."
+      }
+    },
+    {
+      "id": "34413145-dosimetry-kidneys",
+      "cohort": "p383-farwell-all",
+      "population": "All 15 patients in radiation dosimetry analysis (OLINDA/EXM v1.1)",
+      "endpoint": "Kidney radiation absorbed dose from 89Zr-Df-IAB22M2C",
+      "endpointType": "safety",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "measure": "Mean absorbed dose with SD",
+      "measureUnit": "mGy/MBq",
+      "groups": [
+        {
+          "group": "All patients",
+          "n": 15,
+          "summary": {
+            "statistic": "mean",
+            "value": 2.3,
+            "spread": {
+              "type": "sd",
+              "value": 0.62
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "MATERIALS AND METHODS, Normal-Organ (Tissue) Dosimetry",
+        "text": "Radiation dosimetry analysis on all 15 patients was conducted by CDE Dosimetry Services, Inc."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Normal-Tissue Dosimetry",
+        "text": "The organs receiving the largest dose were the spleen at 12 ± 4.9 mGy/MBq followed by the kidneys at 2.3 ± 0.62 mGy/MBq and liver at 1.9 ± 0.50 mGy/MBq."
+      }
+    },
+    {
+      "id": "34413145-dosimetry-liver",
+      "cohort": "p383-farwell-all",
+      "population": "All 15 patients in radiation dosimetry analysis (OLINDA/EXM v1.1)",
+      "endpoint": "Liver radiation absorbed dose from 89Zr-Df-IAB22M2C",
+      "endpointType": "safety",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "measure": "Mean absorbed dose with SD",
+      "measureUnit": "mGy/MBq",
+      "groups": [
+        {
+          "group": "All patients",
+          "n": 15,
+          "summary": {
+            "statistic": "mean",
+            "value": 1.9,
+            "spread": {
+              "type": "sd",
+              "value": 0.5
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "MATERIALS AND METHODS, Normal-Organ (Tissue) Dosimetry",
+        "text": "Radiation dosimetry analysis on all 15 patients was conducted by CDE Dosimetry Services, Inc."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Normal-Tissue Dosimetry",
+        "text": "The organs receiving the largest dose were the spleen at 12 ± 4.9 mGy/MBq followed by the kidneys at 2.3 ± 0.62 mGy/MBq and liver at 1.9 ± 0.50 mGy/MBq."
+      }
+    },
+    {
+      "id": "34413145-dosimetry-effective-dose",
+      "cohort": "p383-farwell-all",
+      "population": "All 15 patients in radiation dosimetry analysis (ICRP 103)",
+      "endpoint": "Effective radiation dose (ICRP 103) of 89Zr-Df-IAB22M2C",
+      "endpointType": "safety",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "measure": "Mean effective dose with SD",
+      "measureUnit": "mSv/MBq",
+      "groups": [
+        {
+          "group": "All patients",
+          "n": 15,
+          "summary": {
+            "statistic": "mean",
+            "value": 0.65,
+            "spread": {
+              "type": "sd",
+              "value": 0.08
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "MATERIALS AND METHODS, Normal-Organ (Tissue) Dosimetry",
+        "text": "Radiation dosimetry analysis on all 15 patients was conducted by CDE Dosimetry Services, Inc."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Normal-Tissue Dosimetry",
+        "text": "The mean ED (effective dose, ICRP 103 (18)) was 0.65 ± 0.080 mSv/MBq."
+      }
+    },
+    {
+      "id": "34413145-dosimetry-expansion-spleen",
+      "cohort": "p383-farwell-expansion",
+      "population": "Dose-expansion cohort randomly assigned to 1.5 mg (n = 5) or 0.5 mg (n = 4) minibody mass",
+      "endpoint": "Spleen radiation absorbed dose by minibody mass dose",
+      "endpointType": "safety",
+      "kind": "continuous-summary",
+      "groupBasis": "assigned-treatment",
+      "statedSignificance": "trend",
+      "subgroup": {
+        "definition": "Dose-expansion cohort (1.5 mg vs 0.5 mg minibody mass)",
+        "basis": "assigned-treatment",
+        "containedIn": "p383-farwell-all"
+      },
+      "measure": "Mean absorbed dose",
+      "measureUnit": "mGy/MBq",
+      "referenceGroup": "0.5 mg minibody mass",
+      "groups": [
+        {
+          "group": "1.5 mg minibody mass",
+          "n": 5,
+          "summary": {
+            "statistic": "mean",
+            "value": 11
+          }
+        },
+        {
+          "group": "0.5 mg minibody mass",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 15
+          }
+        }
+      ],
+      "context": {
+        "location": "MATERIALS AND METHODS, Patients",
+        "text": "In stage 2 (dose-expansion), an additional 9 patients were randomly assigned to receive either 0.5 mg (n = 4) or 1.5 mg (n = 5), given the results from the dose-escalation cohort suggesting that lower minibody masses provided better visualization of CD8-rich tissues and tumor lesions (12)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Normal-Tissue Dosimetry",
+        "text": "Comparison of groups in the dose-expansion cohort revealed similar dosimetry in subjects who received 1.5 mg of minibody compared with 0.5 mg, with a trend toward lower absorbed doses in the spleen (11 vs. 15 mGy/MBq, respectively) and bone marrow (0.68 vs. 0.81 mGy/MBq, respectively) and a lower mean ED (0.64 vs. 0.67 mSv/MBq, respectively) at the higher mass dose."
+      }
+    },
+    {
+      "id": "34413145-dosimetry-expansion-bone-marrow",
+      "cohort": "p383-farwell-expansion",
+      "population": "Dose-expansion cohort randomly assigned to 1.5 mg (n = 5) or 0.5 mg (n = 4) minibody mass",
+      "endpoint": "Bone marrow radiation absorbed dose by minibody mass dose",
+      "endpointType": "safety",
+      "kind": "continuous-summary",
+      "groupBasis": "assigned-treatment",
+      "statedSignificance": "trend",
+      "subgroup": {
+        "definition": "Dose-expansion cohort (1.5 mg vs 0.5 mg minibody mass)",
+        "basis": "assigned-treatment",
+        "containedIn": "p383-farwell-all"
+      },
+      "measure": "Mean absorbed dose",
+      "measureUnit": "mGy/MBq",
+      "referenceGroup": "0.5 mg minibody mass",
+      "groups": [
+        {
+          "group": "1.5 mg minibody mass",
+          "n": 5,
+          "summary": {
+            "statistic": "mean",
+            "value": 0.68
+          }
+        },
+        {
+          "group": "0.5 mg minibody mass",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 0.81
+          }
+        }
+      ],
+      "context": {
+        "location": "MATERIALS AND METHODS, Patients",
+        "text": "In stage 2 (dose-expansion), an additional 9 patients were randomly assigned to receive either 0.5 mg (n = 4) or 1.5 mg (n = 5), given the results from the dose-escalation cohort suggesting that lower minibody masses provided better visualization of CD8-rich tissues and tumor lesions (12)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Normal-Tissue Dosimetry",
+        "text": "Comparison of groups in the dose-expansion cohort revealed similar dosimetry in subjects who received 1.5 mg of minibody compared with 0.5 mg, with a trend toward lower absorbed doses in the spleen (11 vs. 15 mGy/MBq, respectively) and bone marrow (0.68 vs. 0.81 mGy/MBq, respectively) and a lower mean ED (0.64 vs. 0.67 mSv/MBq, respectively) at the higher mass dose."
+      }
+    },
+    {
+      "id": "34413145-dosimetry-expansion-effective-dose",
+      "cohort": "p383-farwell-expansion",
+      "population": "Dose-expansion cohort randomly assigned to 1.5 mg (n = 5) or 0.5 mg (n = 4) minibody mass",
+      "endpoint": "Mean effective radiation dose (ICRP 103) by minibody mass dose",
+      "endpointType": "safety",
+      "kind": "continuous-summary",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Dose-expansion cohort (1.5 mg vs 0.5 mg minibody mass)",
+        "basis": "assigned-treatment",
+        "containedIn": "p383-farwell-all"
+      },
+      "measure": "Mean effective dose",
+      "measureUnit": "mSv/MBq",
+      "referenceGroup": "0.5 mg minibody mass",
+      "groups": [
+        {
+          "group": "1.5 mg minibody mass",
+          "n": 5,
+          "summary": {
+            "statistic": "mean",
+            "value": 0.64
+          }
+        },
+        {
+          "group": "0.5 mg minibody mass",
+          "n": 4,
+          "summary": {
+            "statistic": "mean",
+            "value": 0.67
+          }
+        }
+      ],
+      "context": {
+        "location": "MATERIALS AND METHODS, Patients",
+        "text": "In stage 2 (dose-expansion), an additional 9 patients were randomly assigned to receive either 0.5 mg (n = 4) or 1.5 mg (n = 5), given the results from the dose-escalation cohort suggesting that lower minibody masses provided better visualization of CD8-rich tissues and tumor lesions (12)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Normal-Tissue Dosimetry",
+        "text": "Comparison of groups in the dose-expansion cohort revealed similar dosimetry in subjects who received 1.5 mg of minibody compared with 0.5 mg, with a trend toward lower absorbed doses in the spleen (11 vs. 15 mGy/MBq, respectively) and bone marrow (0.68 vs. 0.81 mGy/MBq, respectively) and a lower mean ED (0.64 vs. 0.67 mSv/MBq, respectively) at the higher mass dose."
+      }
+    },
+    {
+      "id": "34413145-tumor-uptake-overall",
+      "cohort": "p383-farwell-all",
+      "population": "All 15 enrolled patients with metastatic solid tumors",
+      "endpoint": "Tumor 89Zr-Df-IAB22M2C radiotracer uptake above background",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "assessment": "Serial 89Zr-Df-IAB22M2C PET/CT imaging over 2-148 hours after injection (maximum uptake at 24-48 hours)",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 10,
+          "denominator": 15,
+          "percent": 67
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Lesion Targeting and Uptake",
+        "text": "Radiotracer uptake in tumors was variable and noted in 10 of 15 (67%) patients, favoring slightly higher tumor uptake on average in the 1.5-mg cohort compared with the 0.5-mg cohort although this was not statistically significant (Fig. 2D)."
+      }
+    },
+    {
+      "id": "34413145-tumor-uptake-1-5-vs-0-5-mg",
+      "cohort": "p383-farwell-expansion",
+      "population": "Dose-expansion cohort randomly assigned to 1.5 mg (n = 5) or 0.5 mg (n = 4) minibody mass",
+      "endpoint": "Mean tumor lesion 89Zr-Df-IAB22M2C uptake by minibody mass dose (1.5 mg vs 0.5 mg)",
+      "endpointType": "biomarker",
+      "kind": "stated-comparison",
+      "groupBasis": "assigned-treatment",
+      "statedSignificance": "not-significant",
+      "subgroup": {
+        "definition": "Dose-expansion cohort (1.5 mg vs 0.5 mg minibody mass)",
+        "basis": "assigned-treatment",
+        "containedIn": "p383-farwell-all"
+      },
+      "groups": [
+        {
+          "group": "1.5 mg minibody mass",
+          "n": 5
+        },
+        {
+          "group": "0.5 mg minibody mass",
+          "n": 4
+        }
+      ],
+      "direction": "Slightly higher mean tumor uptake in the 1.5-mg cohort compared with the 0.5-mg cohort, not statistically significant",
+      "numbersIn": "Figure 2D",
+      "context": {
+        "location": "MATERIALS AND METHODS, Patients",
+        "text": "In stage 2 (dose-expansion), an additional 9 patients were randomly assigned to receive either 0.5 mg (n = 4) or 1.5 mg (n = 5), given the results from the dose-escalation cohort suggesting that lower minibody masses provided better visualization of CD8-rich tissues and tumor lesions (12)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Lesion Targeting and Uptake",
+        "text": "Radiotracer uptake in tumors was variable and noted in 10 of 15 (67%) patients, favoring slightly higher tumor uptake on average in the 1.5-mg cohort compared with the 0.5-mg cohort although this was not statistically significant (Fig. 2D)."
+      }
+    },
+    {
+      "id": "34413145-tumor-uptake-by-treatment",
+      "cohort": "p383-farwell-all",
+      "population": "All 15 enrolled patients stratified by treatment status at the time of 89Zr-Df-IAB22M2C PET imaging",
+      "endpoint": "Tumor 89Zr-Df-IAB22M2C radiotracer uptake above background by treatment status",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "assessment": "Serial 89Zr-Df-IAB22M2C PET/CT imaging over 2-148 hours after injection",
+      "groups": [
+        {
+          "group": "Receiving immunotherapy",
+          "numerator": 7,
+          "denominator": 8,
+          "percent": 88
+        },
+        {
+          "group": "Discontinued prior therapy (>5 mo)",
+          "numerator": 1,
+          "denominator": 2,
+          "percent": 50
+        },
+        {
+          "group": "Treatment-naive",
+          "numerator": 1,
+          "denominator": 3,
+          "percent": 33
+        },
+        {
+          "group": "On targeted therapy (1-6 mo)",
+          "numerator": 1,
+          "denominator": 2,
+          "percent": 50
+        }
+      ],
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "Radiotracer uptake in tumors was noted in 10 of 15 subjects, including 7 of 8 subjects on immunotherapy, 1 of 2 subjects on targeted therapy, and 2 of 5 treatment-naïve subjects.",
+        "note": "The abstract pools the 3 treatment-naive patients (1 of 3) and 2 patients who had discontinued prior therapy more than 5 months earlier (1 of 2) into '2 of 5 treatment-naive subjects'; Table 1 and Results separate the two groups."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Lesion Targeting and Uptake",
+        "text": "Tumor uptake above background was observed in 7 of 8 (88%) patients receiving immunotherapy, 1 of 2 (50%) patients who had discontinued therapy, 1 of 3 (33%) patients who were treatment-naïve, and 1 of 2 (50%) patients on targeted therapy."
+      }
+    },
+    {
+      "id": "34413145-case1-melanoma-lesion-suvmax",
+      "cohort": "p383-farwell-case1-melanoma",
+      "population": "Single patient with regionally advanced melanoma imaged 28 days after initiating pembrolizumab (subsequent complete response lasting 2.3+ years)",
+      "endpoint": "Left axillary nodal metastasis 89Zr-Df-IAB22M2C SUVMAX",
+      "endpointType": "biomarker",
+      "analysisUnit": "lesions",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "timepoint": "28 days after initiating pembrolizumab",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Patient 1 of 3 with clinical follow-up on immunotherapy (locally advanced stage III melanoma, pembrolizumab)",
+        "basis": "observed-outcome",
+        "containedIn": "p383-farwell-all"
+      },
+      "measure": "Observed lesion SUVMAX",
+      "measureUnit": "SUVMAX",
+      "groups": [
+        {
+          "group": "Left axillary nodal metastasis 1 (medial node)",
+          "n": 1,
+          "summary": {
+            "statistic": "observed",
+            "value": 9.5
+          }
+        },
+        {
+          "group": "Left axillary nodal metastasis 2 (lateral node)",
+          "n": 1,
+          "summary": {
+            "statistic": "observed",
+            "value": 10
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Lesion Targeting and Uptake",
+        "text": "In 1 patient with regionally advanced melanoma, a CD8 PET/CT scan acquired 28 d after initiating immunotherapy (pembrolizumab) demonstrated marked 89Zr-Df-IAB22M2C uptake in 2 nodal metastases in the left axilla (SUVMAX of 9.5 and 10.0) (Fig. 4), suggesting that the patient had a high degree of CD8+ leukocyte infiltration in the tumor; follow-up CT imaging in this patient demonstrated a complete response to therapy, which has lasted 2.3+ years."
+      }
+    },
+    {
+      "id": "34413145-case1-melanoma-cr-duration",
+      "cohort": "p383-farwell-case1-melanoma",
+      "population": "Single patient with regionally advanced melanoma on pembrolizumab with marked 89Zr-Df-IAB22M2C uptake in left axillary nodal metastases",
+      "endpoint": "Duration of complete response on pembrolizumab (Case 1)",
+      "endpointType": "clinical",
+      "kind": "duration-bound",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Patient 1 of 3 with clinical follow-up on immunotherapy (locally advanced stage III melanoma, pembrolizumab)",
+        "basis": "observed-outcome",
+        "containedIn": "p383-farwell-all"
+      },
+      "relation": "greater-than",
+      "value": 2.3,
+      "unit": "years",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Lesion Targeting and Uptake",
+        "text": "In 1 patient with regionally advanced melanoma, a CD8 PET/CT scan acquired 28 d after initiating immunotherapy (pembrolizumab) demonstrated marked 89Zr-Df-IAB22M2C uptake in 2 nodal metastases in the left axilla (SUVMAX of 9.5 and 10.0) (Fig. 4), suggesting that the patient had a high degree of CD8+ leukocyte infiltration in the tumor; follow-up CT imaging in this patient demonstrated a complete response to therapy, which has lasted 2.3+ years."
+      }
+    },
+    {
+      "id": "34413145-case2-melanoma-lesion-suvmax",
+      "cohort": "p383-farwell-case2-melanoma",
+      "population": "Single patient with metastatic melanoma on pembrolizumab imaged 1 month after ~8-month FDG PET/CT (subsequent stable disease over 6 months)",
+      "endpoint": "Right neck nodal metastasis 89Zr-Df-IAB22M2C SUVMAX",
+      "endpointType": "biomarker",
+      "analysisUnit": "lesions",
+      "kind": "continuous-summary",
+      "groupBasis": "measured-characteristic",
+      "timepoint": "1 month after ~8-month 18F-FDG PET/CT on pembrolizumab",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Patient 2 of 3 with clinical follow-up on immunotherapy (metastatic melanoma, pembrolizumab)",
+        "basis": "observed-outcome",
+        "containedIn": "p383-farwell-all"
+      },
+      "measure": "Observed lesion SUVMAX",
+      "measureUnit": "SUVMAX",
+      "groups": [
+        {
+          "group": "Right neck nodal metastasis 1",
+          "n": 1,
+          "summary": {
+            "statistic": "observed",
+            "value": 5.4
+          }
+        },
+        {
+          "group": "Right neck nodal metastasis 2",
+          "n": 1,
+          "summary": {
+            "statistic": "observed",
+            "value": 14.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Lesion Targeting and Uptake",
+        "text": "Subsequent CD8 PET/CT imaging, performed 1 mo after the 18F-FDG PET/CT, demonstrated marked 89Zr-Df-IAB22M2C activity in both metastases (SUVMAX of 5.4 and 14.6) (Fig. 3), suggesting that the tumor had a high degree of CD8+ leukocyte infiltration; follow-up imaging over the next 6 mo supported the possibility this reflected a productive antitumor immune response because the patient experienced stable disease in these lymph nodes."
+      }
+    },
+    {
+      "id": "34413145-case3-hcc-primary-suvmax",
+      "cohort": "p383-farwell-case3-hcc",
+      "population": "Single patient with metastatic hepatocellular carcinoma who progressed on sorafenib, imaged 14 days after starting nivolumab (subsequent partial response lasting 3+ years)",
+      "endpoint": "Primary hepatocellular carcinoma tumor 89Zr-Df-IAB22M2C SUVMAX",
+      "endpointType": "biomarker",
+      "analysisUnit": "lesions",
+      "kind": "continuous-summary",
+      "groupBasis": "single-group",
+      "timepoint": "14 days after starting nivolumab",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Patient 3 of 3 with clinical follow-up on immunotherapy (metastatic hepatocellular carcinoma, nivolumab)",
+        "basis": "observed-outcome",
+        "containedIn": "p383-farwell-all"
+      },
+      "measure": "Observed primary tumor SUVMAX",
+      "measureUnit": "SUVMAX",
+      "groups": [
+        {
+          "group": "Primary liver tumor",
+          "summary": {
+            "statistic": "observed",
+            "value": 19.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Lesion Targeting and Uptake",
+        "text": "In a third patient with metastatic hepatocellular carcinoma who progressed on sorafenib, CD8 PET/CT imaging performed 14 d after starting nivolumab demonstrated markedly increased 89Zr-Df-IAB22M2C activity in the primary tumor (SUVMAX = 19.3) (Supplemental Fig. 2), suggestive of tumor infiltration by CD8+ leukocytes; follow-up CT imaging demonstrated a partial response to therapy, which has lasted 3+ y."
+      }
+    },
+    {
+      "id": "34413145-case3-hcc-pr-duration",
+      "cohort": "p383-farwell-case3-hcc",
+      "population": "Single patient with metastatic hepatocellular carcinoma who progressed on sorafenib and received nivolumab",
+      "endpoint": "Duration of partial response on nivolumab (Case 3)",
+      "endpointType": "clinical",
+      "kind": "duration-bound",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Patient 3 of 3 with clinical follow-up on immunotherapy (metastatic hepatocellular carcinoma, nivolumab)",
+        "basis": "observed-outcome",
+        "containedIn": "p383-farwell-all"
+      },
+      "relation": "greater-than",
+      "value": 3,
+      "unit": "years",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Lesion Targeting and Uptake",
+        "text": "In a third patient with metastatic hepatocellular carcinoma who progressed on sorafenib, CD8 PET/CT imaging performed 14 d after starting nivolumab demonstrated markedly increased 89Zr-Df-IAB22M2C activity in the primary tumor (SUVMAX = 19.3) (Supplemental Fig. 2), suggestive of tumor infiltration by CD8+ leukocytes; follow-up CT imaging demonstrated a partial response to therapy, which has lasted 3+ y."
+      }
+    },
+    {
+      "id": "34413145-case3-hcc-afp",
+      "cohort": "p383-farwell-case3-hcc",
+      "population": "Single patient with metastatic hepatocellular carcinoma who progressed on sorafenib and received nivolumab",
+      "endpoint": "Serum alpha-fetoprotein (AFP) before and 3 years after starting nivolumab",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "groupBasis": "repeated-measurement",
+      "timepoint": "Pretreatment and 3 years after initiation of nivolumab",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Patient 3 of 3 with clinical follow-up on immunotherapy (metastatic hepatocellular carcinoma, nivolumab)",
+        "basis": "observed-outcome",
+        "containedIn": "p383-farwell-all"
+      },
+      "measure": "Observed serum AFP concentration",
+      "measureUnit": "ng/mL",
+      "groups": [
+        {
+          "group": "Pretreatment",
+          "summary": {
+            "statistic": "observed",
+            "value": 33.2
+          }
+        },
+        {
+          "group": "3 years after initiation of nivolumab",
+          "summary": {
+            "statistic": "observed",
+            "value": 1.4
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051598/",
+        "location": "RESULTS, Lesion Targeting and Uptake",
+        "text": "In addition, the patient had an associated drop in α-fetoprotein from 33.2 ng/mL (pretreatment) to 1.4 ng/mL (3 y after initiation of therapy)."
+      }
+    }
+  ],
+  "35265417": [
+    {
+      "id": "35265417-symptom-relief-case-series",
+      "cohort": "p383-ishiguro-cases",
+      "population": "Three patients with advanced cancer or sarcoma (metastatic breast cancer, recurrent osteosarcoma, metastatic lung adenocarcinoma) treated at the authors' clinic with dichloroacetate, omeprazole (with tamoxifen in 2 cases), and ivermectin",
+      "endpoint": "Author-reported cancer symptom relief after adding ivermectin",
+      "endpointDefinition": "Uncontrolled clinical report of symptom relief without a validated symptom instrument, objective tumor response criteria, or control group; Case 3 required escalation from once-weekly to twice-weekly 12 mg ivermectin before symptoms improved",
+      "endpointType": "patient-reported",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "assessment": "Uncontrolled clinic follow-up; follow-up duration not uniformly reported across the three cases",
+      "groups": [
+        {
+          "group": "All reported cases",
+          "numerator": 3,
+          "denominator": 3
+        }
+      ],
+      "context": {
+        "location": "Case presentation",
+        "text": "Here, we show three cases successfully treated with a full or partial combination of dichloroacetate, omeprazole (plus tamoxifen), and ivermectin."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898092/",
+        "location": "Discussion",
+        "text": "However, in this report, we presented three cases in which the addition of ivermectin to the combination of dichloroacetate and omeprazole (plus tamoxifen) was effective."
+      }
+    },
+    {
+      "id": "35265417-case1-cea",
+      "cohort": "p383-ishiguro-case1",
+      "population": "Case 1: 69-year-old female with invasive breast cancer, bone metastases, and pleural dissemination receiving dichloroacetate, omeprazole, tamoxifen, and weekly 12 mg ivermectin",
+      "endpoint": "Serum carcinoembryonic antigen (CEA) before and 3 months after adding ivermectin",
+      "endpointDefinition": "Tumor marker values printed without concentration units in the case report",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "groupBasis": "repeated-measurement",
+      "timepoint": "Before adding ivermectin and at 3 months",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Case 1 (invasive breast cancer with bone metastases and pleural dissemination)",
+        "basis": "measured-characteristic",
+        "containedIn": "p383-ishiguro-cases"
+      },
+      "measure": "Observed CEA level (unit not reported in paper)",
+      "groups": [
+        {
+          "group": "Before ivermectin addition",
+          "summary": {
+            "statistic": "observed",
+            "value": 12.9
+          }
+        },
+        {
+          "group": "At 3 months after ivermectin addition",
+          "summary": {
+            "statistic": "observed",
+            "value": 7.3
+          }
+        }
+      ],
+      "context": {
+        "location": "Case presentation, Case 1",
+        "text": "Case 1 A 69-year-old female was diagnosed with invasive breast cancer in October 2015."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898092/",
+        "location": "Case presentation, Case 1",
+        "text": "Hence, we added a tablet of 12 mg ivermectin per day (on Day 1), which stabilized pleural effusion and induced tumor marker reduction (CEA or carcinoembryonic antigen), which went down from 12.9 to 7.3, and cancer antigen 15-3 (CA15-3), which went down from 302.3 to 229.4 in three months)."
+      }
+    },
+    {
+      "id": "35265417-case1-ca15-3",
+      "cohort": "p383-ishiguro-case1",
+      "population": "Case 1: 69-year-old female with invasive breast cancer, bone metastases, and pleural dissemination receiving dichloroacetate, omeprazole, tamoxifen, and weekly 12 mg ivermectin",
+      "endpoint": "Serum cancer antigen 15-3 (CA15-3) before and 3 months after adding ivermectin",
+      "endpointDefinition": "Tumor marker values printed without concentration units in the case report",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "groupBasis": "repeated-measurement",
+      "timepoint": "Before adding ivermectin and at 3 months",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Case 1 (invasive breast cancer with bone metastases and pleural dissemination)",
+        "basis": "measured-characteristic",
+        "containedIn": "p383-ishiguro-cases"
+      },
+      "measure": "Observed CA15-3 level (unit not reported in paper)",
+      "groups": [
+        {
+          "group": "Before ivermectin addition",
+          "summary": {
+            "statistic": "observed",
+            "value": 302.3
+          }
+        },
+        {
+          "group": "At 3 months after ivermectin addition",
+          "summary": {
+            "statistic": "observed",
+            "value": 229.4
+          }
+        }
+      ],
+      "context": {
+        "location": "Case presentation, Case 1",
+        "text": "Case 1 A 69-year-old female was diagnosed with invasive breast cancer in October 2015."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898092/",
+        "location": "Case presentation, Case 1",
+        "text": "Hence, we added a tablet of 12 mg ivermectin per day (on Day 1), which stabilized pleural effusion and induced tumor marker reduction (CEA or carcinoembryonic antigen), which went down from 12.9 to 7.3, and cancer antigen 15-3 (CA15-3), which went down from 302.3 to 229.4 in three months)."
+      }
+    },
+    {
+      "id": "35265417-case3-ivermectin-schedule-symptoms",
+      "cohort": "p383-ishiguro-case3",
+      "population": "Case 3: 54-year-old male with recurrent right lung adenocarcinoma and bone and brain metastases receiving dichloroacetate and omeprazole every two days plus ivermectin",
+      "endpoint": "Cancer symptom relief with twice-weekly versus once-weekly 12 mg ivermectin (Case 3)",
+      "endpointType": "patient-reported",
+      "kind": "stated-comparison",
+      "groupBasis": "repeated-measurement",
+      "subgroup": {
+        "definition": "Case 3 (recurrent right lung adenocarcinoma with lymph node, bone, and brain metastases)",
+        "basis": "measured-characteristic",
+        "containedIn": "p383-ishiguro-cases"
+      },
+      "groups": [
+        {
+          "group": "Ivermectin 12 mg twice weekly (with dichloroacetate and omeprazole every two days)"
+        },
+        {
+          "group": "Ivermectin 12 mg once weekly (with dichloroacetate and omeprazole every two days)"
+        }
+      ],
+      "direction": "Symptoms (cough, shortness of breath, pain, and appetite loss) did not improve on once-weekly ivermectin and were relieved after switching to twice-weekly ivermectin",
+      "context": {
+        "location": "Case presentation, Case 3",
+        "text": "Case 3 A 54-year-old male was diagnosed with right lung adenocarcinoma in September 2014 (Figure 3) and underwent right lung lobectomy."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898092/",
+        "location": "Case presentation, Case 3",
+        "text": "Even after we started the combination therapy with a tablet of 333 mg dichloroacetate every two days, a tablet of 40 mg omeprazole every two days, and a tablet of 12 mg ivermectin per week, his symptoms (cough, shortness of breath, pain, and appetite loss) did not improve. However, soon after we changed our protocol (a tablet of 12 mg ivermectin twice a week), all the symptoms were relieved."
+      }
+    }
+  ]
+}

@@ -4,7 +4,8 @@
  *
  *   npx tsx scripts/convex/phase3-dump.ts <out-dir>
  *
- * Writes `dump.tsv.gz` and `git.json`. The dump's first line names the kinds it covers; each line after is a
+ * Writes `dump.tsv.gz` and `git.json` with the source commit, dirty flag and dump SHA-256.
+ * The dump's first line names the kinds it covers; each line after is a
  * record: kind, group, place, key, graph id, SHA-256 of its canonical JSON, and its JSON as it stands. A result's
  * group is its paper and a graph record's is its slice; the place is its position there, because order decides
  * what the assembled graph holds. `git.json` holds the eight lines of scripts/reasoning/ingestion-identity.ts three
@@ -13,8 +14,10 @@
  * edition is compared with `normal`. The second and third differ only where a schema keeps the key order it is
  * given, and `orderKept` counts the records where it does. It evaluates the whole corpus.
  */
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, realpathSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { z } from "zod";
 // The argument graph first: loading it writes more papers into `paperResults`.
@@ -28,6 +31,12 @@ import { COLLECTIONS } from "../../packages/convex-mirror/convex/lib/collections
 import { Corpus, undefinedKeys } from "./phase0-lib";
 import { MEMBER_SCHEMAS, asStored, fingerprints, isCollection, parsedSlices, viaJson, type Collection, type RawGraph } from "./phase3-lib";
 
+// Identify the source checkout even when the caller runs the script from another directory.
+const cwd = realpathSync(resolve(__dirname, "../../src"));
+const git = (...args: string[]) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+const commit = git("rev-parse", "HEAD");
+const dirty = () => git("status", "--porcelain", "--untracked-files=normal") !== "";
+const startedDirty = dirty();
 const out = process.argv[2] ?? "phase3-out";
 mkdirSync(out, { recursive: true });
 const started = Date.now();
@@ -107,9 +116,12 @@ const text = lines.map(line => {
   return [line.kind, line.group, line.ordinal, line.key, line.graphId, sha(body), JSON.stringify(line.value)].join("\t");
 });
 const file = gzipSync("#onco-dump-v1\t" + kinds.join(",") + "\n" + text.join("\n") + "\n");
+if (git("rev-parse", "HEAD") !== commit) throw new Error("HEAD changed while dumping the corpus");
+const sourceDirty = startedDirty || dirty();
 writeFileSync(`${out}/dump.tsv.gz`, file);
 
 writeFileSync(`${out}/git.json`, JSON.stringify({
+  commit, dirty: sourceDirty,
   asPrinted, throughSchemas, normal, orderKept, kinds: counts, records: lines.length, dumpGzipBytes: file.length, dumpSha256: createHash("sha256").update(file).digest("hex"),
   papers: Object.keys(paperResults).length, slices: slices.length,
   keysPresentButUndefined: {

@@ -161,12 +161,77 @@ class Sync(unittest.TestCase):
             f.writelines("\t".join([r["kind"], r["group"], str(r["ordinal"]), r["key"], r["graphId"], sha(r["body"].encode()), r["body"]]) + "\n" for r in records)
         return path
 
-    def sync(self, dump, name, deployment=None, **options):
+    def sync(self, dump, name, deployment=None, commit="c" * 40, **options):
         deployment = deployment or self.deployment
-        return sync(dict(stage=deployment, promote=deployment, export=deployment), dump, self.out / name, "c" * 40, "5" * 40, TOP, **options)
+        return sync(dict(stage=deployment, promote=deployment, export=deployment), dump, self.out / name, commit, "5" * 40, TOP, **options)
 
     def restore(self, source, name, deployment):
         return restore(dict(stage=deployment, promote=deployment, export=deployment), source, self.out / name, "5" * 40, TOP)
+
+    def test_stamp_identifies_the_dump_independently_of_the_schema_checkout(self):
+        dump = self.dump("dump", FIRST)
+        meta = dict(commit="c" * 40, dirty=False, dumpSha256=sha(dump.read_bytes()))
+        (self.out / "git.json").write_bytes(encode(meta))
+        for commit in ("c" * 40, None):
+            receipt = self.sync(dump, "matched", commit=commit)
+            self.assertTrue(receipt["ok"], receipt)
+            self.assertEqual((receipt["commit"], receipt["dump"]["commit"], receipt["dump"]["dirty"], receipt["schemaGitSha"]),
+                             ("c" * 40, "c" * 40, False, "5" * 40))
+            self.assertNotIn("commitMismatchOverridden", receipt)
+
+    def test_wrong_commit_stops_before_even_resuming_a_promotion_unless_overridden(self):
+        dump = self.dump("w72-abc.dump", FIRST)
+        (self.out / "w72-abc.git.json").write_bytes(encode(dict(commit="a" * 40, dirty=True, dumpSha256=sha(dump.read_bytes()))))
+        refused = self.sync(dump, "wrong")
+        self.assertFalse(refused["ok"])
+        self.assertIn("differs from --commit", refused["stopped"])
+        self.assertEqual(self.deployment.asked, [])
+        allowed = self.sync(dump, "override", allow_commit_mismatch=True)
+        self.assertTrue(allowed["ok"] and allowed["commitMismatchOverridden"])
+        self.assertEqual((allowed["commit"], allowed["dump"]["commit"], allowed["dump"]["dirty"]), ("c" * 40, "a" * 40, True))
+
+    def test_override_never_bypasses_the_dump_hash_and_legacy_metadata_still_works(self):
+        dump, meta = self.dump("first", FIRST), self.out / "old.json"
+        meta.write_bytes(encode(dict(dumpSha256="0" * 64)))
+        refused = self.sync(dump, "wrong", git_file=meta, allow_commit_mismatch=True)
+        self.assertIn("another dump", refused["stopped"])
+        self.assertEqual(self.deployment.asked, [])
+        meta.write_bytes(encode(dict(dumpSha256=sha(dump.read_bytes()))))
+        receipt = self.sync(dump, "legacy", git_file=meta)
+        self.assertTrue(receipt["ok"])
+        self.assertNotIn("commit", receipt["dump"])
+
+    def test_previous_checks_the_plan_before_staging_and_the_review_even_without_a_text_diff(self):
+        first, second = self.dump("first", FIRST), self.dump("second", SECOND)
+        refused = self.sync(second, "wrong", previous=first)
+        self.assertFalse(refused["ok"])
+        self.assertFalse(refused["deltaCheck"]["baselineMatches"])
+        self.assertEqual(self.deployment.changesets, {})
+        self.sync(first, "one")
+        receipt = self.sync(second, "two", previous=first, diff_rows=0)
+        self.assertTrue(receipt["ok"], receipt)
+        self.assertIn("skipped", receipt["changeset"]["diff"])
+        self.assertEqual(receipt["deltaCheck"], dict(previousSha256=sha(first.read_bytes()), deltaRecords=5, reviewRows=5,
+                                                    baselineMatches=True, planEqualsDelta=True, reviewEqualsDelta=True, writtenEqualsDelta=True))
+        same = self.sync(second, "again", previous=second)
+        self.assertTrue(same["ok"] and same["deltaCheck"]["reviewEqualsDelta"])
+        self.assertEqual(same["deltaCheck"]["reviewRows"], 0)
+
+    def test_previous_catches_a_review_with_the_right_counts_but_another_key(self):
+        first, second = self.dump("first", FIRST), self.dump("second", SECOND)
+        self.sync(first, "one")
+        review = self.deployment.review
+
+        def changed_key(**args):
+            page = review(**args)
+            page["rows"][0]["key"] = "other"
+            return page
+
+        self.deployment.review = changed_key
+        receipt = self.sync(second, "two", previous=first)
+        self.assertFalse(receipt["ok"])
+        self.assertFalse(receipt["deltaCheck"]["reviewEqualsDelta"])
+        self.assertEqual(self.deployment.published, 1)
 
     def test_a_sync_makes_the_deployment_hold_the_dump_and_a_second_run_writes_nothing(self):
         dump = self.dump("first", FIRST)

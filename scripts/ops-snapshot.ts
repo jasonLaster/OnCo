@@ -78,14 +78,26 @@ function score<T>(suite: string): T | null {
 
 type AskReport = { summary: ReturnType<typeof summarizeProbes>; floors: ProbeFile["floors"] };
 type ClinicalReport = { summary: ReturnType<typeof clinicalSummary>; floors: Floors; belowFloor: string[] };
+function askRow(suite: string, measure: string, report: ClinicalReport | null): EvalRow {
+  const limits = report?.floors, summary = report?.summary;
+  return {
+    suite, measure,
+    floor: limits && summary ? `${limits.passed} of ${summary.probes} questions, ${limits.retrieved} found, ${limits.figuresStated} with all figures, `
+      + `${limits.trapsAvoided} without a flagged error, ${limits.caveatsStated} caveats` : null,
+    measured: summary ? `${summary.passed} of ${summary.probes} passed, ${summary.retrieved} found, ${summary.figuresStated} with all figures, `
+      + `${summary.trapsAvoided} of ${summary.trapsChecked} without a flagged error, ${summary.caveatsStated} of ${summary.caveatsRequired} caveats stated` : null,
+    status: !report ? "unavailable" : report.belowFloor.length ? "baseline gap" : "passing",
+  };
+}
+
 export function scoreboard(events: LedgerEvent[], gold: GoldReport | null, ask: AskReport | null,
-  consistency: ConsistencyReport | null = null, clinical: ClinicalReport | null = null): Learning["evalScoreboard"] {
+  consistency: ConsistencyReport | null = null, clinical: ClinicalReport | null = null,
+  safety: ClinicalReport | null = null): Learning["evalScoreboard"] {
   const gapCount = rankedGaps(read("docs/evals/EVAL-COVERAGE-MAP.md"));
   const efficiency = check(poolMetrics(events));
   const wave = efficiency.wave && waveName(efficiency.wave);
   const compared = wave && efficiency.findings.length;
-  const t = gold?.totals, a = ask?.summary, c = consistency?.counts, trial = clinical?.summary;
-  const limits = clinical?.floors;
+  const t = gold?.totals, a = ask?.summary, c = consistency?.counts;
   const suites: EvalRow[] = [
     {
       suite: "Extraction gold", measure: "Endpoint recall, figures, conflicts and sources",
@@ -105,14 +117,9 @@ export function scoreboard(events: LedgerEvent[], gold: GoldReport | null, ask: 
       measured: a ? `${a.passed} of ${a.probes} passed, ${a.retrieved} papers found, ${a.caveatsStated} of ${a.caveatsRequired} caveats stated` : null,
       status: !ask ? "unavailable" : ask.summary.passed < ask.floors.passed ? "baseline gap" : "passing",
     },
-    {
-      suite: "Clinical trial Ask", measure: "Trial or paper found, figures, correct groups and caveats",
-      floor: limits && trial ? `${limits.passed} of ${trial.probes} questions, ${limits.retrieved} found, ${limits.figuresStated} with all figures, `
-        + `${limits.trapsAvoided} without a flagged error, ${limits.caveatsStated} caveats` : null,
-      measured: trial ? `${trial.passed} of ${trial.probes} passed, ${trial.retrieved} found, ${trial.figuresStated} with all figures, `
-        + `${trial.trapsAvoided} of ${trial.trapsChecked} without a flagged error, ${trial.caveatsStated} of ${trial.caveatsRequired} caveats stated` : null,
-      status: !clinical ? "unavailable" : clinical.belowFloor.length ? "baseline gap" : "passing",
-    },
+    askRow("Clinical trial Ask", "Trial or paper found, figures, correct groups and caveats", clinical),
+    // The public privacy filter rejects ampersands.
+    askRow("Safety and toxicity Ask", "Safety figures, treatment groups and caveats", safety),
     {
       suite: "Worker efficiency", measure: "Tokens, first pass, batches, failed commands and file reads",
       floor: compared ? "No regressions against earlier waves at the same setting" : null,
@@ -142,7 +149,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const data: Learning = {
     ...poolHistory(events, readTraces()),
     evalScoreboard: scoreboard(events, score<GoldReport>("extraction-gold"), score<AskReport>("observational-ask"),
-      score<ConsistencyReport>("corpus-consistency"), score<ClinicalReport>("clinical-ask")),
+      score<ConsistencyReport>("corpus-consistency"), score<ClinicalReport>("clinical-ask"), score<ClinicalReport>("safety-ask")),
   };
   console.log(JSON.stringify(data));
 }

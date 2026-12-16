@@ -13,7 +13,7 @@ measurements retain their original dates and wave numbers. Rerun each command wh
 | Extraction depth | `ingestion-audit.ts`, `ingestion-yield`, `wave-baseline.ts`, `yield-baseline.ts` | How much of each paper has been extracted, and which papers to backfill next | Correctness of what was extracted |
 | Corpus integrity | `scripts/audit.test.ts`, `npm run validate`, `src/data/*.test.ts` (30 files), `paper-identity.test.ts`, dedupe | Schema, ids, registries, duplicate records, paper identity | Content truth |
 | Reader-facing text and trial cards | `src/lib/tone.test.ts`, patient-safety and red-card tests, `link-sense-audit`, `eval-corpus-consistency.ts` | Tone, safety, structured trial numbers against matching full-text results, stale abstract caveats and conflict notices | Arbitrary numbers in free prose, ambiguous arms and analyses |
-| Ask | `src/lib/ask.test.ts`, `scripts/ask-recall.ts`, `eval-observational-ask.ts` and `eval-clinical-ask.ts` | Benchmark recall and rubric, plus retrieval, figures and caveats for 15 observational and 15 clinical questions. The clinical suite also checks named arm and denominator errors | Other phrasings, untested swaps and whether every sentence answers the question |
+| Ask | `src/lib/ask.test.ts`, `scripts/ask-recall.ts`, `eval-observational-ask.ts`, `eval-clinical-ask.ts` and `eval-safety-ask.ts` | Benchmark recall and rubric, plus retrieval, figures and caveats for 15 observational, 15 clinical and 15 safety questions. The clinical and safety suites check specific arm and denominator errors. Safety also checks toxicity attribution | Other phrasings, untested swaps and whether every sentence answers the question |
 | Page cost | `page-weight.ts --check`, `audit:weight`, `audit:mobile`, `client-bundle.test.ts` | What a reader downloads, against a ratchet | – |
 | Worker cost | `ingestion-ledger.ts report`, `worker-overhead.ts`, `worker-trajectory.ts`, `agent-diagnose.ts` | Per-pool tokens, medians by provider, model and setting, before/after medians for each recorded `improve` | No regression check: nothing fails when a wave gets more expensive |
 | Convex edition | Mirror verification, `scripts/convex/phase3-parity-surfaces.ts` and [shadow integrations](../convex/SHADOW-RUNBOOK.md) | Materialised edition matches normalised Git on 14 of 14 tested surfaces, including Ask and rankings | End-to-end page rendering through an edition loader |
@@ -165,6 +165,49 @@ JATS files under `~/.cache/onco-jats` or the specified directory, checks article
 passages and table headings. The IFM 2009 and Lung-MAP published abstracts differ from the manuscripts.
 Their alternate values were verified separately against the indexed abstracts and are checked offline against
 the rows’ recorded quotations.
+
+### Safety and adverse-event Ask synthesis
+
+`npx tsx scripts/reasoning/eval-safety-ask.ts [--check] [--verbose] [--json] [--verify-gold] [--jats-dir DIR]`
+
+On 16 December 2026, **1 of 15** questions passed on `e841f6c30`. Only TOWER passed. ADAURA gave the requested
+counts and denominators but left out the severity and fatality qualification. OAK gave both counts and safety
+denominators but omitted the requested percentages. ELIANA answered about one type of infection instead of the
+requested group of infections. The five measurements below set the floors in `scripts/reasoning/safety-ask-probes.json`.
+
+| Measure | Baseline |
+| --- | ---: |
+| All requirements met | 1/15 |
+| Target paper or trial consulted or cited | 14/15 |
+| Every requested figure stated with its endpoint | 2/15 |
+| No specified arm, denominator or attribution error detected | 15/15 |
+| Required safety caveat stated | 2/6 |
+
+Each question runs through `askHarness().ask()`. Only the composed sentences earn credit. Each figure must appear
+with the specified endpoint terms in the same sentence. The checks for specific wrong statements scan the whole
+answer. Silence can avoid a trap and still fail the question. Phrase matching can miss paraphrases and untested
+misattributions. These 15 questions measure regressions in this set and cannot estimate accuracy on unseen questions.
+
+| First failing check | Count | Questions |
+| --- | ---: | --- |
+| Specified wrong statement | 0 | None detected |
+| Target missing from retrieval | 1 | FCARH143 with crenigacestat |
+| Missing figure or endpoint in the target records’ Ask passages | 8 | Pooled T-DXd ILD, NCI9673, CheckMate 214, FIREFLY-1, venetoclax dose escalation, ELIANA, MagnetisMM-3, NSABP B-39 |
+| Figure present in the passages but omitted from the answer | 4 | CheckMate 204, larotrectinib, OAK, ECHELON-1 |
+| Caveat alone missing | 1 | ADAURA |
+
+Every run checks 24 named full-text safety rows across 15 reports. A gap in Ask passages can occur even when
+the underlying result rows contain the figures. `--verify-gold` matched all 15 JATS articles, including the cited
+passages and available context and column headings. It uses `~/.cache/onco-jats` with a cloud-first fetch on a
+cache miss. Supplying `--jats-dir` requires local XML for every report. Missing or mismatched evidence fails the run.
+
+The [pooled T-DXd analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC9434416/) distinguishes low-grade cases among
+patients with ILD from the proportion across everyone treated. [OAK](https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/)
+uses the expanded treated population for safety. The [larotrectinib report](https://pmc.ncbi.nlm.nih.gov/articles/PMC5857389/)
+describes grade 1 events in the abstract and groups grades 1 and 2 in Results. Its paper findings and caveat supply
+the discontinuation and reporting checks. For [CheckMate 214](https://pmc.ncbi.nlm.nih.gov/articles/PMC11907766/),
+the reviewed eight-year rows cover grade 3–4 events from any cause and deaths attributed to study drug toxicity.
+The overall grade 3–4 treatment-related rate is a separate endpoint without a matching row in this baseline.
 
 ### Observational and global registry Ask synthesis
 

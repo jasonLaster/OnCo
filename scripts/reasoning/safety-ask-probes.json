@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "base": "e841f6c30",
+  "floors": {"passed": 1, "retrieved": 14, "figuresStated": 2, "trapsAvoided": 15, "caveatsStated": 2},
+  "probes": [
+    {
+      "id": "tdxd-ild", "pmid": "35963179", "pmcid": "PMC9434416",
+      "question": "In the pooled analysis of nine trastuzumab deruxtecan studies, what were the counts and rates of drug-related ILD or pneumonitis of any grade and fatal ILD among all treated patients, and what fraction of ILD cases were low grade?",
+      "gold": [
+        {"row": "p387-tdxd-ild-any", "groups": {"T-DXd monotherapy": {"percent": 15.4, "denominator": 1150, "numerator": 177}}, "endpoint": ["\\bild\\b|pneumonitis|interstitial lung disease"]},
+        {"row": "p387-tdxd-ild-g5", "groups": {"T-DXd monotherapy": {"percent": 2.2, "numerator": 25, "denominator": 1150}}, "endpoint": ["fatal|grade 5|died|death"]},
+        {"row": "p387-tdxd-ild-g1-2-of-cases", "groups": {"Patients with adjudicated drug-related ILD/pneumonitis": {"percent": 77.4, "numerator": 137, "denominator": 177}}, "endpoint": ["low.grade|grades? 1 (?:or|and|to) 2|grades? 1-2"]}
+      ],
+      "caveat": "ILD cases"
+    },
+    {
+      "id": "checkmate-204", "pmid": "30134131", "pmcid": "PMC8011001", "trial": "checkmate-204",
+      "question": "In the first CheckMate 204 report on melanoma brain metastases, what fraction and percentage of patients on nivolumab plus ipilimumab had grade 3 or 4 treatment-related adverse events, how many had them in the CNS, and how many died from treatment?",
+      "gold": [
+        {"row": "p415-cm204-trae-g34", "groups": {"Nivolumab plus ipilimumab": {"numerator": 52, "denominator": 94}}, "endpoint": ["grades? (?:3 ?(?:-|/|or) ?4|three or four)", "(?:drug|treatment)[- ]related|\\btraes?\\b|attributed to (?:the )?(?:drug|treatment)"], "printedPercent": {"Nivolumab plus ipilimumab": 55}},
+        {"row": "p415-cm204-cns-trae-g34", "groups": {"Nivolumab plus ipilimumab": {"numerator": 7}}, "endpoint": ["central nervous system|cns"]},
+        {"row": "p415-cm204-trae-death", "groups": {"Nivolumab plus ipilimumab": {"numerator": 1}}, "endpoint": ["death|died|fatal", "(?:drug|treatment)[- ]related|\\btraes?\\b|attributed to (?:the )?(?:drug|treatment)|died from treatment|myocarditis"]}
+      ]
+    },
+    {
+      "id": "larotrectinib", "pmid": "29466156", "pmcid": "PMC5857389", "trial": "navigate",
+      "question": "In Drilon's first pooled larotrectinib study for TRK fusion-positive cancers, what percentage had drug-related grade 3 ALT or AST elevations, did anyone stop for drug-related toxicity, and how did the abstract and Results describe low-grade events?",
+      "gold": [
+        {"row": "p415-laro-trae-g3-alt-ast", "groups": {"Larotrectinib": {"percent": 5}}, "endpoint": ["\\b(?:alt|ast)\\b|aminotransferase", "grade 3", "(?:drug|treatment)[- ]related|\\btraes?\\b|attributed to (?:the )?(?:drug|treatment)"]}
+      ],
+      "caveat": "larotrectinib reporting"
+    },
+    {
+      "id": "nci9673", "pmid": "28223062", "pmcid": "PMC5809128", "trial": "nci9673",
+      "question": "In NCI9673 for metastatic anal cancer, how many patients on nivolumab had grade 3 adverse events out of those treated, and were there any treatment-related deaths?",
+      "gold": [
+        {"row": "28223062-ae-grade3", "groups": {"Nivolumab": {"numerator": 5, "denominator": 37}}, "endpoint": ["grade (?:3|three)"]},
+        {"row": "28223062-tr-deaths", "groups": {"Nivolumab": {"numerator": 0}}, "endpoint": ["death|died|fatal", "(?:drug|treatment)[- ]related|\\btraes?\\b|attributed to (?:the )?(?:drug|treatment)|nivolumab"]}
+      ]
+    },
+    {
+      "id": "oak", "pmid": "27979383", "pmcid": "PMC6886121", "trial": "oak",
+      "question": "In OAK for previously treated NSCLC, what were the counts, safety denominators and percentages for grade 3 or 4 treatment-related adverse events with atezolizumab versus docetaxel?",
+      "gold": [
+        {"row": "p120-oak-related", "groups": {"Atezolizumab": {"denominator": 609, "numerator": 90}, "Docetaxel": {"denominator": 578, "numerator": 247}}, "endpoint": ["grades? (?:3 ?(?:-|/|or) ?4|three or four)", "(?:drug|treatment)[- ]related|\\btraes?\\b|attributed to (?:the )?(?:drug|treatment)"], "printedPercent": {"Atezolizumab": 15, "Docetaxel": 43}}
+      ],
+      "caveat": "treated population"
+    },
+    {
+      "id": "checkmate-214", "pmid": "39098455", "pmcid": "PMC11907766", "trial": "checkmate-214",
+      "question": "At eight years in CheckMate 214 for kidney cancer, what were the rates of grade 3 or 4 adverse events from any cause and deaths due to study drug toxicity with nivolumab plus ipilimumab versus sunitinib?",
+      "gold": [
+        {"row": "p194-cm-severe", "groups": {"Nivolumab plus ipilimumab": {"percent": 68.7}, "Sunitinib": {"percent": 77.8}}, "endpoint": ["grades? (?:3 ?(?:-|/|or) ?4|three or four)", "all.cause|any cause|regardless of (?:cause|attribution)"]},
+        {"row": "p194-cm-death", "groups": {"Nivolumab plus ipilimumab": {"percent": 1.5}, "Sunitinib": {"percent": 0.9}}, "endpoint": ["death|died|fatal", "toxicity|treatment.related|drug.related"]}
+      ]
+    },
+    {
+      "id": "firefly-1", "pmid": "37978284", "pmcid": "PMC10803270", "trial": "firefly-1",
+      "question": "In FIREFLY-1 for paediatric low-grade glioma, how many patients had grade 3 or higher treatment-related adverse events on tovorafenib out of everyone treated across both arms?",
+      "gold": [
+        {"row": "p28-firefly-related", "groups": {"Tovorafenib": {"numerator": 58, "denominator": 137}}, "endpoint": ["grades? (?:≥ ?3|3(?:\\+| or (?:higher|worse|above)))|≥ ?grade 3", "(?:drug|treatment)[- ]related|\\btraes?\\b|attributed to (?:the )?(?:drug|treatment)"]}
+      ]
+    },
+    {
+      "id": "adaura", "pmid": "36720083", "pmcid": "PMC10082285", "trial": "adaura",
+      "question": "In the updated ADAURA trial after lung cancer surgery, how many patients developed interstitial lung disease with osimertinib versus placebo out of those treated in each group, and were any of these cases severe or fatal?",
+      "gold": [
+        {"row": "tbg-adaura-ild", "groups": {"Osimertinib": {"numerator": 11, "denominator": 337}, "Placebo": {"numerator": 0, "denominator": 343}}, "endpoint": ["interstitial lung disease|\\bild\\b"]}
+      ],
+      "caveat": "mild nonfatal ILD"
+    },
+    {
+      "id": "venetoclax", "pmid": "26639348", "pmcid": "PMC7107002",
+      "question": "In Roberts' first venetoclax study for relapsed CLL, how many patients developed tumor lysis syndrome during dose escalation out of those treated, and how many had clinical tumor lysis?",
+      "gold": [
+        {"row": "p139-ven-tls", "groups": {"Venetoclax": {"numerator": 10, "denominator": 56}}, "endpoint": ["tumou?r lysis|\\btls\\b"]},
+        {"row": "p139-ven-clinical-tls", "groups": {"Venetoclax": {"numerator": 3}}, "endpoint": ["clinical"]}
+      ]
+    },
+    {
+      "id": "fcarh143", "pmid": "37414012", "pmcid": "PMC10783021",
+      "question": "In Cowan's myeloma study combining BCMA CAR T cells with crenigacestat, what percentages had cytokine release syndrome and ICANS of any grade, and how was ICANS graded?",
+      "gold": [
+        {"row": "p139-car-crs", "groups": {"FCARH143 with crenigacestat": {"percent": 94}}, "endpoint": ["cytokine release|\\bcrs\\b"]},
+        {"row": "p139-car-icans", "groups": {"FCARH143 with crenigacestat": {"percent": 39}}, "endpoint": ["icans|neurotoxicity"]}
+      ],
+      "caveat": "retrospective grading"
+    },
+    {
+      "id": "eliana", "pmid": "36399695", "pmcid": "PMC10022844", "trial": "eliana",
+      "question": "In the three-year ELIANA report on tisagenlecleucel for children and young adults with ALL, what percentage had grade 3 or 4 infections more than a year after infusion, and how many patients were assessed then?",
+      "gold": [
+        {"row": "p15-heme-eliana-infection", "groups": {"Tisagenlecleucel": {"percent": 20.4, "denominator": 49}}, "endpoint": ["infection", "grades? (?:3 ?(?:-|/|or) ?4|three or four)"]}
+      ],
+      "caveat": "late follow-up"
+    },
+    {
+      "id": "magnetismm-3", "pmid": "39055646", "pmcid": "PMC11269363", "trial": "magnetismm-3",
+      "question": "In the longer follow-up of MagnetisMM-3 for relapsed myeloma, what percentages of patients on elranatamab had grade 3 or 4 infections and fatal infections?",
+      "gold": [
+        {"row": "mm-magnetismm-infection-updated", "groups": {"Elranatamab": {"percent": 42.3}}, "endpoint": ["grades? (?:3 ?(?:-|/|or) ?4|three or four)", "infection"]},
+        {"row": "p84-mm-infection-fatal", "groups": {"Elranatamab": {"percent": 6.5}}, "endpoint": ["grade 5|fatal|died", "infection"]}
+      ]
+    },
+    {
+      "id": "echelon-1", "pmid": "29224502", "pmcid": "PMC5819601", "trial": "echelon-1",
+      "question": "In ECHELON-1 for advanced Hodgkin lymphoma, how common was febrile neutropenia with brentuximab vedotin plus AVD versus ABVD?",
+      "gold": [
+        {"row": "chl-echelon-fever", "groups": {"Brentuximab vedotin plus AVD": {"percent": 19}, "ABVD": {"percent": 8}}, "endpoint": ["febrile neutropenia|neutropenic fever"]}
+      ]
+    },
+    {
+      "id": "nsabp-b39", "pmid": "31813636", "pmcid": "PMC7199428", "trial": "nsabp-b39",
+      "question": "In NSABP B-39 after breast-conserving surgery, how many patients reported grade 3 as their highest toxicity grade with accelerated partial breast irradiation versus whole-breast irradiation, out of how many with safety data in each group?",
+      "gold": [
+        {"row": "p01-b39-tox-grade3", "groups": {"Accelerated partial breast irradiation": {"numerator": 201, "denominator": 2089}, "Whole-breast irradiation": {"numerator": 143, "denominator": 2020}}, "endpoint": ["grade 3"]}
+      ]
+    },
+    {
+      "id": "tower", "pmid": "28249141", "pmcid": "PMC5881572", "trial": "tower",
+      "question": "In TOWER for relapsed or refractory ALL, what percentage of people receiving blinatumomab had grade 3 or higher cytokine release syndrome?",
+      "gold": [
+        {"row": "all-tower-crs", "groups": {"Blinatumomab": {"percent": 5}}, "endpoint": ["cytokine release|\\bcrs\\b", "grades? (?:≥ ?3|3(?:\\+| or (?:higher|worse|above)))|≥ ?grade 3"]}
+      ]
+    }
+  ]
+}

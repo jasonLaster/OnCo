@@ -37,7 +37,7 @@ describe("corpus consistency scoreboard", () => {
   });
 });
 
-describe("clinical trial Ask scoreboard", () => {
+describe.each(["Clinical trial Ask", "Safety and toxicity Ask"])("%s scoreboard", name => {
   const report = {
     floors: { passed: 3, retrieved: 14, figuresStated: 5, trapsAvoided: 3, caveatsStated: 0 },
     summary: { probes: 15, passed: 3, retrieved: 14, figuresStated: 5, trapsChecked: 4, trapsAvoided: 3,
@@ -45,7 +45,9 @@ describe("clinical trial Ask scoreboard", () => {
     belowFloor: [] as string[],
     scores: [{ pmid: "32029509", question: "Never publish", answer: "/tmp/private" }],
   };
-  const suite = (data: typeof report | null) => scoreboard([], null, null, null, data).suites.find(s => s.suite === "Clinical trial Ask")!;
+  const board = (data: typeof report | null) => name === "Clinical trial Ask"
+    ? scoreboard([], null, null, null, data) : scoreboard([], null, null, null, null, data);
+  const suite = (data: typeof report | null) => board(data).suites.find(s => s.suite === name)!;
 
   it("distinguishes missing scores and component regressions from runs at the floor", () => {
     expect(suite(null)).toMatchObject({ status: "unavailable", measured: null });
@@ -59,9 +61,9 @@ describe("clinical trial Ask scoreboard", () => {
     }
     const snapshot = JSON.parse(readFileSync("public/ops-dashboard.json", "utf8")) as OpsDashboard;
     const html = renderToStaticMarkup(createElement(OpsDashboardView, {
-      state: { source: "snapshot", data: { ...snapshot, evalScoreboard: scoreboard([], null, null, null, report) } },
+      state: { source: "snapshot", data: { ...snapshot, evalScoreboard: board(report) } },
     }));
-    expect(html).toContain("Clinical trial Ask");
+    expect(html).toContain(name);
     expect(html).toContain("3 of 15 passed");
     expect(html).toContain("0 of 4 caveats stated");
     expect(html).not.toMatch(/32029509|Never publish|\/tmp\/private|trap-gap/);

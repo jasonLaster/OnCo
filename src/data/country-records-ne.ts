@@ -126,15 +126,22 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-abdou-breast-cancer-awareness-niger-heliyon-2020", name: "Breast cancer awareness among women in Niamey and Zinder, Niger",
     journal: "Heliyon", year: 2020, doi: "10.1016/j.heliyon.2020.e04316", pmid: "32642585", authors: "Abdou A, Van Hal G, Dille I", paperType: "observational",
-    tldr: "In a household survey in Niger's Zinder and Niamey regions, only 41.2% of women were aware of breast cancer and 16.9% showed good breast cancer practice; the authors call for awareness programmes promoting clinical breast examination.",
-    summary: "A cross-sectional survey of women selected at random in households within health districts of the Zinder and Niamey regions, using a breast cancer knowledge score and a generalised linear model to find factors associated with awareness. The authors note that breast cancer is the leading cause of cancer illness and death among women in Niger and that mammography is not common.",
+    participants: 675,
+    tldr: "In a household survey of 675 women aged 25 and older in Niger's Zinder and Niamey regions, 41.6% in the main results (41.2% in the abstract) were aware of breast cancer and 16.9% showed awareness of good breast cancer practice.",
+    summary: "A cross-sectional survey of 675 women aged 25 and older selected at random in households within health districts of the Zinder and Niamey regions in January 2018, using a weighted 36-point breast cancer knowledge score and ordinary logistic regression plus generalised estimating equations to examine factors associated with awareness. The authors note that breast cancer is the leading cause of cancer illness and death among women in Niger and that only one mammography machine was available in the country at the time.",
     findings: [
-      "41.2% (95% CI 37.5 to 45.0) of women were aware of breast cancer; 65.0% showed awareness of its symptoms.",
-      "27.4% had sufficient knowledge of risk and protective factors, and 16.9% of good breast cancer practice.",
-      "Having had a clinical breast examination (OR 2.25) and breastfeeding (OR 3.34) were associated with awareness; awareness fell with age.",
+      "41.6% (95% CI 37.8 to 45.4) of women in Table 2 and the results text were aware of breast cancer (the abstract reports 41.2%, 95% CI 37.5 to 45.0); 65.0% (95% CI 61.3 to 68.7) showed awareness of its symptoms.",
+      "27.4% (95% CI 24.0 to 31.0) had sufficient knowledge of risk and protective factors, and 16.9% (95% CI 14.2 to 19.7) of good breast cancer practice; 27.0% reported clinical breast examination, 32.7% breast self-examination and 20.1% prior mammography.",
+      "Clinical breast examination was associated with awareness in both ordinary logistic regression (OR 2.04, 95% CI 1.31 to 3.16) and generalised estimating equations (OR 2.25, p < 0.001), and urban residence had lower odds than rural residence (OR 0.29 in logistic regression; OR 0.34 in GEE).",
+      "Exclusive breastfeeding (OR 3.34, 95% CI 2.12 to 5.26) and past breast cancer screening (OR 0.53, 95% CI 0.34 to 0.82) were associated with awareness in ordinary logistic regression, but neither remained statistically significant after accounting for health-centre clustering in GEE (OR 1.34, p = 0.135; OR 0.87, p = 0.517).",
     ],
     whatItMeans: "Knowing the signs of breast cancer is a first step to earlier diagnosis where screening by mammography is not available; this survey found that fewer than half of the women asked in two of Niger's regions were aware of breast cancer.",
-    caveats: ["Two regions of Niger, not a national sample.", "Self-reported knowledge."],
+    caveats: [
+      "Two regions of Niger that host national reference hospitals, not a national sample; only one mammography unit existed in Niger during data collection (January 2018).",
+      "Self-reported knowledge and practices; exact item-level denominators and health-centre cluster counts were not reported.",
+      "The abstract disagrees with the main tables on three figures: overall awareness is 41.2% (37.5 to 45.0) in the abstract versus 41.6% (37.8 to 45.4) in Table 2; clinical breast examination pairs the GEE OR (2.25) with the logistic regression confidence interval (1.31 to 3.16; logistic OR 2.04); and OR 3.34 is called breastfeeding in the abstract but belongs to exclusive breastfeeding in Table 7.",
+      "The ordinary logistic regression showed poor goodness of fit (Hosmer-Lemeshow chi-squared 20, 8 degrees of freedom, p = 0.007), generalised estimating equation models report no confidence intervals, and Table 5 prints nipple discharge confidence interval lower bounds equal to the point estimates.",
+    ],
     cancers: ["breast-cancer"],
     links: [doi("10.1016/j.heliyon.2020.e04316", "Heliyon 2020"), pubmed("32642585")] }),
 

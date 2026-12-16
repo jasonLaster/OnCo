@@ -1,0 +1,2671 @@
+{
+  "32476689": [
+    {
+      "id": "32476689-women-esophagus-asir",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of esophageal cancer",
+      "endpointDefinition": "ICD-O-3 C15; direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 3.0
+        },
+        {
+          "group": "2015",
+          "rate": 1.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Esophagus (C15)",
+        "text": "Esophagus (C15) | 3.0 | 1.7 | 2002 | 2015 | -3.7* | -5.4;-2.0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-women-esophagus-apc",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of esophageal cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C15; Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Women, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -3.7,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -5.4,
+              "upper": -2.0
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Esophagus (C15)",
+        "text": "Esophagus (C15) | 3.0 | 1.7 | 2002 | 2015 | -3.7* | -5.4;-2.0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p <0.05); APC: annual percentage change"
+      }
+    },
+    {
+      "id": "32476689-women-stomach-asir",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of stomach cancer",
+      "endpointDefinition": "ICD-O-3 C16; direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 6.7
+        },
+        {
+          "group": "2015",
+          "rate": 5.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Stomach (C16)",
+        "text": "Stomach (C16) | 6.7 | 5.5 | 2002 | 2015 | -1.7* | -2.8;-0.5"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-women-stomach-apc",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of stomach cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C16; Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Women, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -1.7,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -2.8,
+              "upper": -0.5
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Stomach (C16)",
+        "text": "Stomach (C16) | 6.7 | 5.5 | 2002 | 2015 | -1.7* | -2.8;-0.5"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p <0.05); APC: annual percentage change"
+      }
+    },
+    {
+      "id": "32476689-women-colorectum-asir",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of colorectal cancer",
+      "endpointDefinition": "ICD-O-3 C18-C21 (colon, rectum and anus); direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 24.9
+        },
+        {
+          "group": "2015",
+          "rate": 27.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Colorectum(C18-C21)",
+        "text": "Colorectum(C18-C21) | 24.9 | 27.5 | 2002 | 2015 | 0.3 | -0.3;1.0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-women-colorectum-apc",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of colorectal cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C18-C21 (colon, rectum and anus); Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Women, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.3,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -0.3,
+              "upper": 1.0
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Colorectum(C18-C21)",
+        "text": "Colorectum(C18-C21) | 24.9 | 27.5 | 2002 | 2015 | 0.3 | -0.3;1.0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "statedSignificance": "not-significant",
+      "context": {
+        "location": "Materials and Methods",
+        "text": "In describing the change, the terms ‘‘increase’’ or ‘‘decrease’’ were used only when the annual percent change was significantly different from zero (two-sided p values <0.05); otherwise the term ‘‘stable’’ was used."
+      }
+    },
+    {
+      "id": "32476689-women-lung-asir",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of lung cancer",
+      "endpointDefinition": "ICD-O-3 C33-C34; direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 8.7
+        },
+        {
+          "group": "2015",
+          "rate": 14.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Lung (C33-C34)",
+        "text": "Lung (C33-C34) | 8.7 | 14.0 | 2002 | 2015 | 3.3* | 2.3;4.3"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-women-lung-apc",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of lung cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C33-C34; Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Women, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 3.3,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 2.3,
+              "upper": 4.3
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Lung (C33-C34)",
+        "text": "Lung (C33-C34) | 8.7 | 14.0 | 2002 | 2015 | 3.3* | 2.3;4.3"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p <0.05); APC: annual percentage change"
+      }
+    },
+    {
+      "id": "32476689-women-kidney-asir",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of kidney cancer",
+      "endpointDefinition": "ICD-O-3 C64-C65 (kidney and renal pelvis); direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 6.0
+        },
+        {
+          "group": "2015",
+          "rate": 7.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Kidney (C64-C65)",
+        "text": "Kidney (C64-C65) | 6.0 | 7.8 | 2002 | 2015 | 2.8* | 1.4;4.2"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-women-kidney-apc",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of kidney cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C64-C65 (kidney and renal pelvis); Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Women, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 2.8,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 1.4,
+              "upper": 4.2
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Kidney (C64-C65)",
+        "text": "Kidney (C64-C65) | 6.0 | 7.8 | 2002 | 2015 | 2.8* | 1.4;4.2"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p <0.05); APC: annual percentage change"
+      }
+    },
+    {
+      "id": "32476689-women-urothelial-asir",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of urothelial cancer",
+      "endpointDefinition": "ICD-O-3 C66-C68 (bladder, urethra and ureter); direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 3.0
+        },
+        {
+          "group": "2015",
+          "rate": 2.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Urothelial (C66-C68)",
+        "text": "Urothelial (C66-C68) | 3.0 | 2.5 | 2002 | 2015 | -0.4 | -2.5;1.8"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-women-urothelial-apc",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of urothelial cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C66-C68 (bladder, urethra and ureter); Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Women, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -0.4,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -2.5,
+              "upper": 1.8
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Urothelial (C66-C68)",
+        "text": "Urothelial (C66-C68) | 3.0 | 2.5 | 2002 | 2015 | -0.4 | -2.5;1.8"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "statedSignificance": "not-significant",
+      "context": {
+        "location": "Materials and Methods",
+        "text": "In describing the change, the terms ‘‘increase’’ or ‘‘decrease’’ were used only when the annual percent change was significantly different from zero (two-sided p values <0.05); otherwise the term ‘‘stable’’ was used."
+      }
+    },
+    {
+      "id": "32476689-women-thyroid-asir",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of thyroid cancer",
+      "endpointDefinition": "ICD-O-3 C73; direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 4.7
+        },
+        {
+          "group": "2015",
+          "rate": 14.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Thyroid (C73)",
+        "text": "Thyroid (C73) | 4.7 | 14.6 | 2002 | 2015 | 8.7* | 6.7;10.8"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-women-thyroid-apc",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of thyroid cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C73; Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Women, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 8.7,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 6.7,
+              "upper": 10.8
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Thyroid (C73)",
+        "text": "Thyroid (C73) | 4.7 | 14.6 | 2002 | 2015 | 8.7* | 6.7;10.8"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p <0.05); APC: annual percentage change"
+      }
+    },
+    {
+      "id": "32476689-women-breast-asir",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of breast cancer",
+      "endpointDefinition": "ICD-O-3 C50 (female breast); direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 77.3
+        },
+        {
+          "group": "2015",
+          "rate": 71.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Breast (C50)",
+        "text": "Breast (C50) | 77.3 | 71.1 | 2002 | 2015 | -0.3 | -0.9;0.2"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-women-breast-apc",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of breast cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C50 (female breast); Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Women, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -0.3,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -0.9,
+              "upper": 0.2
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Breast (C50)",
+        "text": "Breast (C50) | 77.3 | 71.1 | 2002 | 2015 | -0.3 | -0.9;0.2"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "statedSignificance": "not-significant",
+      "context": {
+        "location": "Materials and Methods",
+        "text": "In describing the change, the terms ‘‘increase’’ or ‘‘decrease’’ were used only when the annual percent change was significantly different from zero (two-sided p values <0.05); otherwise the term ‘‘stable’’ was used."
+      }
+    },
+    {
+      "id": "32476689-women-cervix-asir",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of cervical cancer",
+      "endpointDefinition": "ICD-O-3 C53 (cervix uteri); direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 17.6
+        },
+        {
+          "group": "2015",
+          "rate": 14.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Cervix (C53)",
+        "text": "Cervix (C53) | 17.6 | 14.8 | 2002 | 2005 | 2.4 | -4.4;9.7"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-women-cervix-apc-2002-2005",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of cervical cancer (2002 to 2005)",
+      "endpointDefinition": "ICD-O-3 C53 (cervix uteri); Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2005.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2005",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Women, 2002 to 2005",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 2.4,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -4.4,
+              "upper": 9.7
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Cervix (C53), 2002 to 2005",
+        "text": "Cervix (C53) | 17.6 | 14.8 | 2002 | 2005 | 2.4 | -4.4;9.7"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "statedSignificance": "not-significant",
+      "context": {
+        "location": "Materials and Methods",
+        "text": "In describing the change, the terms ‘‘increase’’ or ‘‘decrease’’ were used only when the annual percent change was significantly different from zero (two-sided p values <0.05); otherwise the term ‘‘stable’’ was used."
+      }
+    },
+    {
+      "id": "32476689-women-cervix-apc-2005-2010",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of cervical cancer (2005 to 2010)",
+      "endpointDefinition": "ICD-O-3 C53 (cervix uteri); Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2005 to 2010.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2005 to 2010",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Women, 2005 to 2010",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -5.1,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -9.3,
+              "upper": -0.7
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Cervix (C53), 2005 to 2010",
+        "text": "2005 | 2010 | -5.1* | -9.3;-0.7"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 1 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p <0.05); APC: annual percentage change"
+      }
+    },
+    {
+      "id": "32476689-women-cervix-apc-2010-2015",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of cervical cancer (2010 to 2015)",
+      "endpointDefinition": "ICD-O-3 C53 (cervix uteri); Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2010 to 2015.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2010 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Women, 2010 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.0,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -3.3,
+              "upper": 3.3
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, Cervix (C53), 2010 to 2015",
+        "text": "2010 | 2015 | 0.0 | -3.3;3.3"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "statedSignificance": "not-significant",
+      "context": {
+        "location": "Materials and Methods",
+        "text": "In describing the change, the terms ‘‘increase’’ or ‘‘decrease’’ were used only when the annual percent change was significantly different from zero (two-sided p values <0.05); otherwise the term ‘‘stable’’ was used."
+      }
+    },
+    {
+      "id": "32476689-women-all-sites-asir",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of all cancer sites excluding non-melanoma skin cancer",
+      "endpointDefinition": "All invasive cancer sites excluding non-melanoma skin cancer (ACS); direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 228.6
+        },
+        {
+          "group": "2015",
+          "rate": 232.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, ACS† (all cancer sites excluding non-melanoma skin cancer)",
+        "text": "ACS† | 228.6 | 232.3 | 2002 | 2015 | 0.0 | -0.4;0.4"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-women-all-sites-apc",
+      "cohort": "p419-uy-ncru-women-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of all cancer sites excluding non-melanoma skin cancer (2002 to 2015)",
+      "endpointDefinition": "All invasive cancer sites excluding non-melanoma skin cancer (ACS); Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Women in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Women, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.0,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -0.4,
+              "upper": 0.4
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 1, ACS† (all cancer sites excluding non-melanoma skin cancer)",
+        "text": "ACS† | 228.6 | 232.3 | 2002 | 2015 | 0.0 | -0.4;0.4"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "statedSignificance": "not-significant",
+      "context": {
+        "location": "Materials and Methods",
+        "text": "In describing the change, the terms ‘‘increase’’ or ‘‘decrease’’ were used only when the annual percent change was significantly different from zero (two-sided p values <0.05); otherwise the term ‘‘stable’’ was used."
+      }
+    },
+    {
+      "id": "32476689-men-esophagus-asir",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of esophageal cancer",
+      "endpointDefinition": "ICD-O-3 C15; direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 12.2
+        },
+        {
+          "group": "2015",
+          "rate": 7.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Esophagus (C15)",
+        "text": "Esophagus (C15) | 12.2 | 7.1 | 2002 | 2015 | -4.8* | -6.4;-3.2"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-men-esophagus-apc",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of esophageal cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C15; Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Men, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -4.8,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -6.4,
+              "upper": -3.2
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Esophagus (C15)",
+        "text": "Esophagus (C15) | 12.2 | 7.1 | 2002 | 2015 | -4.8* | -6.4;-3.2"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p < 0.05); APC: annual percentage change."
+      }
+    },
+    {
+      "id": "32476689-men-stomach-asir",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of stomach cancer",
+      "endpointDefinition": "ICD-O-3 C16; direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 16.9
+        },
+        {
+          "group": "2015",
+          "rate": 12.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Stomach (C16)",
+        "text": "Stomach (C16) | 16.9 | 12.1 | 2002 | 2015 | -1.8* | -2.6;-0.9"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-men-stomach-apc",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of stomach cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C16; Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Men, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -1.8,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -2.6,
+              "upper": -0.9
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Stomach (C16)",
+        "text": "Stomach (C16) | 16.9 | 12.1 | 2002 | 2015 | -1.8* | -2.6;-0.9"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p < 0.05); APC: annual percentage change."
+      }
+    },
+    {
+      "id": "32476689-men-colorectum-asir",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of colorectal cancer",
+      "endpointDefinition": "ICD-O-3 C18-C21 (colon, rectum and anus); direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 33.9
+        },
+        {
+          "group": "2015",
+          "rate": 36.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Colorectum(C18-C21)",
+        "text": "Colorectum(C18-C21) | 33.9 | 36.1 | 2002 | 2015 | 0.3 | -0.7;1.3"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-men-colorectum-apc",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of colorectal cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C18-C21 (colon, rectum and anus); Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Men, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.3,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -0.7,
+              "upper": 1.3
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Colorectum(C18-C21)",
+        "text": "Colorectum(C18-C21) | 33.9 | 36.1 | 2002 | 2015 | 0.3 | -0.7;1.3"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "statedSignificance": "not-significant",
+      "context": {
+        "location": "Materials and Methods",
+        "text": "In describing the change, the terms ‘‘increase’’ or ‘‘decrease’’ were used only when the annual percent change was significantly different from zero (two-sided p values <0.05); otherwise the term ‘‘stable’’ was used."
+      }
+    },
+    {
+      "id": "32476689-men-lung-asir",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of lung cancer",
+      "endpointDefinition": "ICD-O-3 C33-C34; direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 55.9
+        },
+        {
+          "group": "2015",
+          "rate": 43.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Lung (C33-C34)",
+        "text": "Lung (C33-C34) | 55.9 | 43.9 | 2002 | 2015 | -1.7* | -2.3;-1.1"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-men-lung-apc",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of lung cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C33-C34; Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Men, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -1.7,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -2.3,
+              "upper": -1.1
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Lung (C33-C34)",
+        "text": "Lung (C33-C34) | 55.9 | 43.9 | 2002 | 2015 | -1.7* | -2.3;-1.1"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p < 0.05); APC: annual percentage change."
+      }
+    },
+    {
+      "id": "32476689-men-kidney-asir",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of kidney cancer",
+      "endpointDefinition": "ICD-O-3 C64-C65 (kidney and renal pelvis); direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 12.2
+        },
+        {
+          "group": "2015",
+          "rate": 18.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Kidney (C64-C65)",
+        "text": "Kidney (C64-C65) | 12.2 | 18.0 | 2002 | 2015 | 2.8* | 1.8;3.8"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-men-kidney-apc",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of kidney cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C64-C65 (kidney and renal pelvis); Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Men, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 2.8,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 1.8,
+              "upper": 3.8
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Kidney (C64-C65)",
+        "text": "Kidney (C64-C65) | 12.2 | 18.0 | 2002 | 2015 | 2.8* | 1.8;3.8"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p < 0.05); APC: annual percentage change."
+      }
+    },
+    {
+      "id": "32476689-men-urothelial-asir",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of urothelial cancer",
+      "endpointDefinition": "ICD-O-3 C66-C68 (bladder, urethra and ureter); direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 17.9
+        },
+        {
+          "group": "2015",
+          "rate": 13.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Urothelial (C66-C68)",
+        "text": "Urothelial (C66-C68) | 17.9 | 13.3 | 2002 | 2015 | -0.2 | -1.4;1.0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-men-urothelial-apc",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of urothelial cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C66-C68 (bladder, urethra and ureter); Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Men, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -0.2,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -1.4,
+              "upper": 1.0
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Urothelial (C66-C68)",
+        "text": "Urothelial (C66-C68) | 17.9 | 13.3 | 2002 | 2015 | -0.2 | -1.4;1.0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "statedSignificance": "not-significant",
+      "context": {
+        "location": "Materials and Methods",
+        "text": "In describing the change, the terms ‘‘increase’’ or ‘‘decrease’’ were used only when the annual percent change was significantly different from zero (two-sided p values <0.05); otherwise the term ‘‘stable’’ was used."
+      }
+    },
+    {
+      "id": "32476689-men-thyroid-asir",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of thyroid cancer",
+      "endpointDefinition": "ICD-O-3 C73; direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 1.5
+        },
+        {
+          "group": "2015",
+          "rate": 2.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Thyroid (C73)",
+        "text": "Thyroid (C73) | 1.5 | 2.6 | 2002 | 2015 | 7.3* | 4.6;10.0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-men-thyroid-apc",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of thyroid cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C73; Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Men, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 7.3,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 4.6,
+              "upper": 10.0
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Thyroid (C73)",
+        "text": "Thyroid (C73) | 1.5 | 2.6 | 2002 | 2015 | 7.3* | 4.6;10.0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p < 0.05); APC: annual percentage change."
+      }
+    },
+    {
+      "id": "32476689-men-prostate-asir",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of prostate cancer",
+      "endpointDefinition": "ICD-O-3 C61; direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 47.1
+        },
+        {
+          "group": "2015",
+          "rate": 51.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Prostate (C61)",
+        "text": "Prostate (C61) | 47.1 | 51.2 | 2002 | 2004 | 12.8* | 4.7;21.5"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-men-prostate-apc-2002-2004",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of prostate cancer (2002 to 2004)",
+      "endpointDefinition": "ICD-O-3 C61; Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2004.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2004",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Men, 2002 to 2004",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 12.8,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 4.7,
+              "upper": 21.5
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Prostate (C61), 2002 to 2004",
+        "text": "Prostate (C61) | 47.1 | 51.2 | 2002 | 2004 | 12.8* | 4.7;21.5"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p < 0.05); APC: annual percentage change."
+      }
+    },
+    {
+      "id": "32476689-men-prostate-apc-2004-2011",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of prostate cancer (2004 to 2011)",
+      "endpointDefinition": "ICD-O-3 C61; Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2004 to 2011.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2004 to 2011",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Men, 2004 to 2011",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -0.1,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -1.3,
+              "upper": 1.1
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Prostate (C61), 2004 to 2011",
+        "text": "2004 | 2011 | -0.1 | -1.3;1.1"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "statedSignificance": "not-significant",
+      "context": {
+        "location": "Materials and Methods",
+        "text": "In describing the change, the terms ‘‘increase’’ or ‘‘decrease’’ were used only when the annual percent change was significantly different from zero (two-sided p values <0.05); otherwise the term ‘‘stable’’ was used."
+      }
+    },
+    {
+      "id": "32476689-men-prostate-apc-2011-2015",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of prostate cancer (2011 to 2015)",
+      "endpointDefinition": "ICD-O-3 C61; Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2011 to 2015.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2011 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Men, 2011 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -4.0,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -6.1,
+              "upper": -1.8
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Prostate (C61), 2011 to 2015",
+        "text": "2011 | 2015 | -4.0* | -6.1;-1.8"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Joinpoint regression test of annual percent change equal to zero"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "†All cancer sites (excluding non melanoma of skin)* The estimated annual percent change is significantly different from 0 (two-side p < 0.05); APC: annual percentage change."
+      }
+    },
+    {
+      "id": "32476689-men-testis-asir",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of testicular cancer",
+      "endpointDefinition": "ICD-O-3 C62; direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 5.1
+        },
+        {
+          "group": "2015",
+          "rate": 7.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Testis (C62)",
+        "text": "Testis (C62) | 5.1 | 7.6 | 2002 | 2015 | 3.3 | 2.3;4.4"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-men-testis-apc",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of testicular cancer (2002 to 2015)",
+      "endpointDefinition": "ICD-O-3 C62; Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015. Note: Table 2 prints 3.3 without an asterisk despite a 95% confidence interval excluding zero (2.3 to 4.4) and Results prose classifying testicular cancer as increasing.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Men, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 3.3,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 2.3,
+              "upper": 4.4
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, Testis (C62)",
+        "text": "Testis (C62) | 5.1 | 7.6 | 2002 | 2015 | 3.3 | 2.3;4.4"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "statedSignificance": "significant",
+      "context": {
+        "location": "Results",
+        "text": "In males, esophageal, gastric and lung cancer age-standardized incidence rate decreased while kidney, thyroid and testicular cancer age-standardized incidence rate increased."
+      }
+    },
+    {
+      "id": "32476689-men-all-sites-asir",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "incidence-rate",
+      "endpoint": "Age-standardized incidence rate of all cancer sites excluding non-melanoma skin cancer",
+      "endpointDefinition": "All invasive cancer sites excluding non-melanoma skin cancer (ACS); direct age-standardized incidence rate using the world standard population, expressed per 100,000 person-years.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "2002",
+          "rate": 300.0
+        },
+        {
+          "group": "2015",
+          "rate": 279.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, ACS† (all cancer sites excluding non-melanoma skin cancer)",
+        "text": "ACS† | 300.0 | 279.2 | 2002 | 2015 | -0.5 | -1.1;0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "Age-standardized incidence rates were calculated by the direct method, using the world standard population 16 . Rates are expressed per 100,000 person-years."
+      }
+    },
+    {
+      "id": "32476689-men-all-sites-apc",
+      "cohort": "p419-uy-ncru-men-2002-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Annual percent change in age-standardized incidence rate of all cancer sites excluding non-melanoma skin cancer (2002 to 2015)",
+      "endpointDefinition": "All invasive cancer sites excluding non-melanoma skin cancer (ACS); Joinpoint log-linear regression annual percent change in world-standardized incidence rate over 2002 to 2015.",
+      "endpointType": "clinical",
+      "population": "Men in Uruguay, National Cancer Registry of Uruguay (2002 to 2015)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Annual percent change in age-standardized incidence rate",
+      "measureUnit": "% per year",
+      "timepoint": "2002 to 2015",
+      "model": {
+        "type": "other",
+        "name": "Joinpoint log-linear regression (Joinpoint version 4.7)"
+      },
+      "groups": [
+        {
+          "group": "Men, 2002 to 2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -0.5,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -1.1,
+              "upper": 0
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Table 2, ACS† (all cancer sites excluding non-melanoma skin cancer)",
+        "text": "ACS† | 300.0 | 279.2 | 2002 | 2015 | -0.5 | -1.1;0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Standardized incidence rate (per 100.000 person-year) | Period | APC | APC 95% CI"
+      },
+      "statedSignificance": "not-significant",
+      "context": {
+        "location": "Materials and Methods",
+        "text": "In describing the change, the terms ‘‘increase’’ or ‘‘decrease’’ were used only when the annual percent change was significantly different from zero (two-sided p values <0.05); otherwise the term ‘‘stable’’ was used."
+      }
+    },
+    {
+      "id": "32476689-ncru-morphological-verification",
+      "cohort": "p419-uy-ncru-2002-2015",
+      "kind": "reported-percentage",
+      "endpoint": "Morphologically verified cancer cases",
+      "endpointType": "clinical",
+      "population": "Incident invasive cancer cases in the National Cancer Registry of Uruguay",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Proportion of registered cancer cases with morphological verification (IARC data quality indicator)",
+      "groups": [
+        {
+          "group": "Males",
+          "percent": 78
+        },
+        {
+          "group": "Females",
+          "percent": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Materials and Methods",
+        "text": "Regarding quality indicators, the percentage of cases morphologically verified was 78% in males and 82% in females, and the percentage of records abstracted from death certificate only was 10.1% in males and 8.8% in females."
+      }
+    },
+    {
+      "id": "32476689-ncru-death-certificate-only",
+      "cohort": "p419-uy-ncru-2002-2015",
+      "kind": "reported-percentage",
+      "endpoint": "Death-certificate-only cancer registry records",
+      "endpointType": "clinical",
+      "population": "Incident invasive cancer cases in the National Cancer Registry of Uruguay",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Proportion of cancer registry records abstracted from death certificates only (IARC data quality indicator)",
+      "groups": [
+        {
+          "group": "Males",
+          "percent": 10.1
+        },
+        {
+          "group": "Females",
+          "percent": 8.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Materials and Methods",
+        "text": "Regarding quality indicators, the percentage of cases morphologically verified was 78% in males and 82% in females, and the percentage of records abstracted from death certificate only was 10.1% in males and 8.8% in females."
+      }
+    },
+    {
+      "id": "32476689-ncru-unknown-age",
+      "cohort": "p419-uy-ncru-2002-2015",
+      "kind": "event-count",
+      "endpoint": "Cancer cases with unknown age",
+      "endpointType": "clinical",
+      "population": "Incident invasive cancer cases in the National Cancer Registry of Uruguay",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All incident cancer cases",
+          "events": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Materials and Methods",
+        "text": "There were no cases with unknown age."
+      }
+    },
+    {
+      "id": "32476689-ncru-ill-defined-primary",
+      "cohort": "p419-uy-ncru-2002-2015",
+      "kind": "reported-percentage",
+      "endpoint": "Ill-defined cancer primary site",
+      "endpointDefinition": "Unknown and non-specific primary site (ICD-O-3 C76 and C80).",
+      "endpointType": "clinical",
+      "population": "Incident invasive cancer cases in the National Cancer Registry of Uruguay",
+      "groupBasis": "single-group",
+      "assessment": "Proportion of registered cancer cases coded as unknown or non-specific primary site (C76 and C80)",
+      "groups": [
+        {
+          "group": "All incident cancer cases",
+          "percent": 5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7232944/",
+        "location": "Materials and Methods",
+        "text": "The percentage of ill defined cancers was 5% (unknown and non-specific primary site, C76 and C80) 13 ."
+      }
+    }
+  ],
+  "30241262": [
+    {
+      "id": "30241262-aacr-cases-by-sex",
+      "cohort": "p419-et-aacr-2012-2015",
+      "kind": "observed-proportion",
+      "endpoint": "Sex distribution of cancer cases in Addis Ababa Cancer Registry",
+      "endpointType": "clinical",
+      "population": "All cancer cases registered in the Addis Ababa Cancer Registry (2012 to 2015)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Cancer cases identified by sex among all Addis Ababa Cancer Registry cases from 2012 to 2015",
+      "groups": [
+        {
+          "group": "Women",
+          "numerator": 5920,
+          "denominator": 8539
+        },
+        {
+          "group": "Men",
+          "numerator": 2619,
+          "denominator": 8539
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "Over the 2012 to 2015 period, 5,920 and 2,619 cancer cases were identified in women and men, respectively; 275 were pediatric cancer cases. Of 8,539 total cases, 89% were microscopically verified (cytology/histology examination), and 11% were verified by clinical and other laboratory investigations. None of the cases had an unknown basis of diagnosis."
+      }
+    },
+    {
+      "id": "30241262-aacr-pediatric-share",
+      "cohort": "p419-et-aacr-2012-2015",
+      "kind": "observed-proportion",
+      "endpoint": "Pediatric cancer cases in Addis Ababa Cancer Registry",
+      "endpointDefinition": "Pediatric age group defined as age 0 to 14 years.",
+      "endpointType": "clinical",
+      "population": "All cancer cases registered in the Addis Ababa Cancer Registry (2012 to 2015)",
+      "groupBasis": "single-group",
+      "assessment": "Pediatric cancer cases among all Addis Ababa Cancer Registry cases from 2012 to 2015",
+      "groups": [
+        {
+          "group": "Pediatric cases (age 0 to 14 years)",
+          "numerator": 275,
+          "denominator": 8539
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "Over the 2012 to 2015 period, 5,920 and 2,619 cancer cases were identified in women and men, respectively; 275 were pediatric cancer cases. Of 8,539 total cases, 89% were microscopically verified (cytology/histology examination), and 11% were verified by clinical and other laboratory investigations. None of the cases had an unknown basis of diagnosis."
+      }
+    },
+    {
+      "id": "30241262-aacr-microscopic-verification",
+      "cohort": "p419-et-aacr-2012-2015",
+      "kind": "reported-percentage",
+      "endpoint": "Microscopically verified cancer cases in Addis Ababa Cancer Registry",
+      "endpointType": "clinical",
+      "population": "All cancer cases registered in the Addis Ababa Cancer Registry (2012 to 2015)",
+      "groupBasis": "single-group",
+      "assessment": "Microscopic verification by cytology or histology examination",
+      "nAnalysed": 8539,
+      "groups": [
+        {
+          "group": "All AACR cases (2012 to 2015)",
+          "percent": 89
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "Over the 2012 to 2015 period, 5,920 and 2,619 cancer cases were identified in women and men, respectively; 275 were pediatric cancer cases. Of 8,539 total cases, 89% were microscopically verified (cytology/histology examination), and 11% were verified by clinical and other laboratory investigations. None of the cases had an unknown basis of diagnosis."
+      }
+    },
+    {
+      "id": "30241262-aacr-clinical-lab-verification",
+      "cohort": "p419-et-aacr-2012-2015",
+      "kind": "reported-percentage",
+      "endpoint": "Cancer cases verified by clinical and other laboratory investigations",
+      "endpointType": "clinical",
+      "population": "All cancer cases registered in the Addis Ababa Cancer Registry (2012 to 2015)",
+      "groupBasis": "single-group",
+      "assessment": "Verification by clinical and other laboratory investigations without microscopic verification",
+      "nAnalysed": 8539,
+      "groups": [
+        {
+          "group": "All AACR cases (2012 to 2015)",
+          "percent": 11
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "Over the 2012 to 2015 period, 5,920 and 2,619 cancer cases were identified in women and men, respectively; 275 were pediatric cancer cases. Of 8,539 total cases, 89% were microscopically verified (cytology/histology examination), and 11% were verified by clinical and other laboratory investigations. None of the cases had an unknown basis of diagnosis."
+      }
+    },
+    {
+      "id": "30241262-aacr-unknown-basis",
+      "cohort": "p419-et-aacr-2012-2015",
+      "kind": "observed-proportion",
+      "endpoint": "Cancer cases with unknown basis of diagnosis",
+      "endpointType": "clinical",
+      "population": "All cancer cases registered in the Addis Ababa Cancer Registry (2012 to 2015)",
+      "groupBasis": "single-group",
+      "assessment": "Proportion of registered cases with unknown basis of diagnosis (data quality indicator)",
+      "groups": [
+        {
+          "group": "All AACR cases (2012 to 2015)",
+          "numerator": 0,
+          "denominator": 8539
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "Over the 2012 to 2015 period, 5,920 and 2,619 cancer cases were identified in women and men, respectively; 275 were pediatric cancer cases. Of 8,539 total cases, 89% were microscopically verified (cytology/histology examination), and 11% were verified by clinical and other laboratory investigations. None of the cases had an unknown basis of diagnosis."
+      }
+    },
+    {
+      "id": "30241262-national-2015-estimated-cases-by-sex",
+      "cohort": "p419-et-national-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Estimated national incident cancer cases in Ethiopia in 2015",
+      "endpointDefinition": "Expected national incident cancer cases in 2015 extrapolated from 4-year (2012 to 2015) average age- and sex-specific incidence rates in the Addis Ababa Cancer Registry applied to the Ethiopian national population.",
+      "endpointType": "clinical",
+      "population": "National population of Ethiopia (2015 estimate)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "measure": "Estimated incident cancer cases",
+      "measureUnit": "cases",
+      "timepoint": "2015",
+      "groups": [
+        {
+          "group": "Men",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 21563,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 17416,
+              "upper": 25660
+            }
+          }
+        },
+        {
+          "group": "Women",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 42722,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 37412,
+              "upper": 48040
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "For 2015, we estimated 21,563 (95% CI, 17,416 to 25,660) and 42,722 (95% CI, 37,412 to 48,040) incident cancer cases in men and women, respectively, with a male-to-female ratio of approximately 1:2."
+      },
+      "context": {
+        "location": "METHODS, Crude and Age-Standardized Incidence Rates",
+        "text": "Similar to CIR, ASIR is expressed as the number of new cases per 100,000 population (details are provided in the Data Supplement). We used the 1960 world population for age standardization.19 Data on the population distribution of Ethiopia and Addis Ababa were obtained from the United Nations Population Division and the Central Statistics Agency of Ethiopia.15,20 We estimated, nationally, the expected number of cases and the corresponding 95% CIs on the basis of the average incidence for each specific cancer over the 4-year period 2012 to 2015 from AACR data."
+      }
+    },
+    {
+      "id": "30241262-national-2015-estimated-pediatric-cases",
+      "cohort": "p419-et-national-pediatric-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Estimated national pediatric cancer cases in Ethiopia in 2015",
+      "endpointDefinition": "Expected national cancer cases in children aged 0 to 14 years in 2015.",
+      "endpointType": "clinical",
+      "population": "Pediatric population of Ethiopia, age 0 to 14 years (2015 estimate)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Estimated pediatric cancer cases",
+      "measureUnit": "cases",
+      "timepoint": "2015",
+      "groups": [
+        {
+          "group": "Children (age 0 to 14 years)",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 3707
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "We estimated that 3,707 of all cases occurred in the pediatric age group, with leukemia being the commonest cancer (29%), followed by NHL, Wilms tumor, and retinoblastoma (Table 3). Acute leukemia accounted for 89% (of which 91% was acute lymphocytic leukemia and 9% was acute myeloid leukemia) of all the leukemia cases in children."
+      },
+      "context": {
+        "location": "METHODS, Crude and Age-Standardized Incidence Rates",
+        "text": "Similar to CIR, ASIR is expressed as the number of new cases per 100,000 population (details are provided in the Data Supplement). We used the 1960 world population for age standardization.19 Data on the population distribution of Ethiopia and Addis Ababa were obtained from the United Nations Population Division and the Central Statistics Agency of Ethiopia.15,20 We estimated, nationally, the expected number of cases and the corresponding 95% CIs on the basis of the average incidence for each specific cancer over the 4-year period 2012 to 2015 from AACR data."
+      }
+    },
+    {
+      "id": "30241262-aacr-breast-cancer-share-women",
+      "cohort": "p419-et-aacr-women-2012-2015",
+      "kind": "reported-percentage",
+      "endpoint": "Breast cancer share among female cancer cases",
+      "endpointType": "clinical",
+      "population": "Women with cancer in the Addis Ababa Cancer Registry (2012 to 2015)",
+      "groupBasis": "single-group",
+      "assessment": "Proportion of all female cancer cases in the Addis Ababa Cancer Registry that were breast cancer",
+      "nAnalysed": 5920,
+      "groups": [
+        {
+          "group": "Women in AACR (2012 to 2015)",
+          "percent": 33
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "BC constituted 33% of the cancers in women and 23% of all cancers in AACR."
+      },
+      "context": {
+        "location": "RESULTS, AACR",
+        "text": "Over the 2012 to 2015 period, 5,920 and 2,619 cancer cases were identified in women and men, respectively; 275 were pediatric cancer cases. Of 8,539 total cases, 89% were microscopically verified (cytology/histology examination), and 11% were verified by clinical and other laboratory investigations. None of the cases had an unknown basis of diagnosis."
+      }
+    },
+    {
+      "id": "30241262-aacr-breast-cancer-share-all",
+      "cohort": "p419-et-aacr-2012-2015",
+      "kind": "reported-percentage",
+      "endpoint": "Breast cancer share among all cancer cases",
+      "endpointType": "clinical",
+      "population": "All cancer cases in the Addis Ababa Cancer Registry (2012 to 2015)",
+      "groupBasis": "single-group",
+      "assessment": "Proportion of all cancer cases in the Addis Ababa Cancer Registry that were breast cancer",
+      "nAnalysed": 8539,
+      "groups": [
+        {
+          "group": "All AACR cases (2012 to 2015)",
+          "percent": 23
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "BC constituted 33% of the cancers in women and 23% of all cancers in AACR."
+      },
+      "context": {
+        "location": "RESULTS, AACR",
+        "text": "Over the 2012 to 2015 period, 5,920 and 2,619 cancer cases were identified in women and men, respectively; 275 were pediatric cancer cases. Of 8,539 total cases, 89% were microscopically verified (cytology/histology examination), and 11% were verified by clinical and other laboratory investigations. None of the cases had an unknown basis of diagnosis."
+      }
+    },
+    {
+      "id": "30241262-aacr-breast-cancer-complete-staging",
+      "cohort": "p419-et-aacr-bc-2012-2015",
+      "kind": "reported-percentage",
+      "endpoint": "Complete staging information in breast cancer cases",
+      "endpointType": "clinical",
+      "population": "Breast cancer cases identified in Addis Ababa over 4 years (2012 to 2015)",
+      "groupBasis": "single-group",
+      "assessment": "Availability of complete disease staging information at initial presentation",
+      "groups": [
+        {
+          "group": "Breast cancer cases in Addis Ababa (2012 to 2015)",
+          "percent": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "Over 4 years, among all BC cases identified in Addis Ababa, 12% had complete staging information: most (61%) were stage III and above."
+      }
+    },
+    {
+      "id": "30241262-aacr-breast-cancer-stage-3-plus",
+      "cohort": "p419-et-aacr-bc-staged-2012-2015",
+      "kind": "reported-percentage",
+      "endpoint": "Stage III or higher breast cancer at initial presentation",
+      "endpointType": "clinical",
+      "population": "Breast cancer cases in Addis Ababa with complete staging information (2012 to 2015)",
+      "groupBasis": "single-group",
+      "assessment": "Disease stage III and above at initial presentation among staged breast cancer cases",
+      "groups": [
+        {
+          "group": "Staged breast cancer cases in Addis Ababa (2012 to 2015)",
+          "percent": 61
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "Over 4 years, among all BC cases identified in Addis Ababa, 12% had complete staging information: most (61%) were stage III and above."
+      }
+    },
+    {
+      "id": "30241262-pediatric-leukemia-share",
+      "cohort": "p419-et-national-pediatric-2015",
+      "kind": "reported-percentage",
+      "endpoint": "Leukemia share among pediatric cancer cases",
+      "endpointType": "clinical",
+      "population": "Pediatric cancer cases (age 0 to 14 years) in Ethiopia",
+      "groupBasis": "single-group",
+      "assessment": "Proportion of pediatric cancer cases accounted for by leukemia",
+      "groups": [
+        {
+          "group": "Pediatric cancer cases (age 0 to 14 years)",
+          "percent": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "We estimated that 3,707 of all cases occurred in the pediatric age group, with leukemia being the commonest cancer (29%), followed by NHL, Wilms tumor, and retinoblastoma (Table 3). Acute leukemia accounted for 89% (of which 91% was acute lymphocytic leukemia and 9% was acute myeloid leukemia) of all the leukemia cases in children."
+      }
+    },
+    {
+      "id": "30241262-pediatric-acute-leukemia-share",
+      "cohort": "p419-et-pediatric-leukemia",
+      "kind": "reported-percentage",
+      "endpoint": "Acute leukemia share among pediatric leukemia cases",
+      "endpointType": "clinical",
+      "population": "Pediatric leukemia cases (age 0 to 14 years) in Ethiopia",
+      "groupBasis": "single-group",
+      "assessment": "Proportion of all childhood leukemia cases that were acute leukemia",
+      "groups": [
+        {
+          "group": "Pediatric leukemia cases",
+          "percent": 89
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "We estimated that 3,707 of all cases occurred in the pediatric age group, with leukemia being the commonest cancer (29%), followed by NHL, Wilms tumor, and retinoblastoma (Table 3). Acute leukemia accounted for 89% (of which 91% was acute lymphocytic leukemia and 9% was acute myeloid leukemia) of all the leukemia cases in children."
+      }
+    },
+    {
+      "id": "30241262-pediatric-acute-leukemia-subtypes",
+      "cohort": "p419-et-pediatric-acute-leukemia",
+      "kind": "reported-percentage",
+      "endpoint": "Subtype distribution of pediatric acute leukemia",
+      "endpointType": "clinical",
+      "population": "Pediatric acute leukemia cases (age 0 to 14 years) in Ethiopia",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Percentage of pediatric acute leukemia cases classified as acute lymphocytic leukemia versus acute myeloid leukemia",
+      "groups": [
+        {
+          "group": "Acute lymphocytic leukemia",
+          "percent": 91
+        },
+        {
+          "group": "Acute myeloid leukemia",
+          "percent": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, AACR",
+        "text": "We estimated that 3,707 of all cases occurred in the pediatric age group, with leukemia being the commonest cancer (29%), followed by NHL, Wilms tumor, and retinoblastoma (Table 3). Acute leukemia accounted for 89% (of which 91% was acute lymphocytic leukemia and 9% was acute myeloid leukemia) of all the leukemia cases in children."
+      }
+    },
+    {
+      "id": "30241262-pediatric-brain-tumor-share",
+      "cohort": "p419-et-aacr-pediatric-2012-2015",
+      "kind": "reported-percentage",
+      "endpoint": "Brain tumor share among identified pediatric cancers",
+      "endpointType": "clinical",
+      "population": "Identified pediatric cancer cases in Ethiopia",
+      "groupBasis": "single-group",
+      "assessment": "Proportion of identified pediatric cancers in Ethiopia that were brain tumors",
+      "groups": [
+        {
+          "group": "Identified pediatric cancer cases in Ethiopia",
+          "percent": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "DISCUSSION",
+        "text": "Elsewhere, brain tumor is one of the commonest malignancies, but it represents only 3% of identified pediatric cancers in Ethiopia, which may relate to the complexity of diagnosing brain tumors in children where imaging studies are limited.35,36"
+      }
+    },
+    {
+      "id": "30241262-regional-2015-cases-by-region",
+      "cohort": "p419-et-regional-2015",
+      "kind": "observed-proportion",
+      "endpoint": "Regional distribution of hospital pathology-unit cancer cases in 2015",
+      "endpointType": "clinical",
+      "population": "Cancer cases identified from regional hospital-based pathology units in six Ethiopian regions in 2015",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Number and share of cancer cases contributed by each Ethiopian region in 2015",
+      "groups": [
+        {
+          "group": "Amhara",
+          "numerator": 540,
+          "denominator": 1648
+        },
+        {
+          "group": "Tigray",
+          "numerator": 653,
+          "denominator": 1648
+        },
+        {
+          "group": "SNNP",
+          "numerator": 139,
+          "denominator": 1648
+        },
+        {
+          "group": "Oromia and Harari",
+          "numerator": 244,
+          "denominator": 1648
+        },
+        {
+          "group": "Dire Dawa",
+          "numerator": 72,
+          "denominator": 1648
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, Regional Data",
+        "text": "A total of 1,648 cancer cases were identified from regional hospital-based pathology units in 2015 (Table 4): 540 cases from Amhara, 653 from Tigray, 139 from SNNP, 244 from Oromia and Harari, and 72 from Dire Dawa. All of the cases identified were microscopically verified: 543 (33%) were among men and 1,105 (67%) among women."
+      }
+    },
+    {
+      "id": "30241262-regional-2015-cases-by-sex",
+      "cohort": "p419-et-regional-2015",
+      "kind": "reported-percentage",
+      "endpoint": "Sex distribution of regional hospital pathology-unit cancer cases in 2015",
+      "endpointType": "clinical",
+      "population": "Cancer cases identified from regional hospital-based pathology units in six Ethiopian regions in 2015",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Sex distribution among microscopically verified regional hospital cancer cases in 2015",
+      "groups": [
+        {
+          "group": "Men",
+          "numerator": 543,
+          "denominator": 1648,
+          "percent": 33
+        },
+        {
+          "group": "Women",
+          "numerator": 1105,
+          "denominator": 1648,
+          "percent": 67
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, Regional Data",
+        "text": "A total of 1,648 cancer cases were identified from regional hospital-based pathology units in 2015 (Table 4): 540 cases from Amhara, 653 from Tigray, 139 from SNNP, 244 from Oromia and Harari, and 72 from Dire Dawa. All of the cases identified were microscopically verified: 543 (33%) were among men and 1,105 (67%) among women."
+      }
+    },
+    {
+      "id": "30241262-regional-2015-microscopic-verification",
+      "cohort": "p419-et-regional-2015",
+      "kind": "observed-proportion",
+      "endpoint": "Microscopically verified regional cancer cases in 2015",
+      "endpointType": "clinical",
+      "population": "Cancer cases identified from regional hospital-based pathology units in six Ethiopian regions in 2015",
+      "groupBasis": "single-group",
+      "assessment": "Microscopic verification among all cancer cases identified from regional pathology units in 2015",
+      "groups": [
+        {
+          "group": "All regional pathology-unit cases (2015)",
+          "numerator": 1648,
+          "denominator": 1648
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "RESULTS, Regional Data",
+        "text": "A total of 1,648 cancer cases were identified from regional hospital-based pathology units in 2015 (Table 4): 540 cases from Amhara, 653 from Tigray, 139 from SNNP, 244 from Oromia and Harari, and 72 from Dire Dawa. All of the cases identified were microscopically verified: 543 (33%) were among men and 1,105 (67%) among women."
+      }
+    },
+    {
+      "id": "30241262-national-asir-breast",
+      "cohort": "p419-et-national-women-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Estimated national age-standardized incidence rate of breast cancer",
+      "endpointDefinition": "Age-standardized incidence rate using the 1960 world standard population, based on 4-year (2012 to 2015) AACR averages.",
+      "endpointType": "clinical",
+      "population": "Women in Ethiopia (estimated national rate, 2012 to 2015 AACR average)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Age-standardized incidence rate",
+      "measureUnit": "per 100,000 population",
+      "timepoint": "2015 estimate (2012 to 2015 average)",
+      "groups": [
+        {
+          "group": "Women in Ethiopia",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 43
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "DISCUSSION",
+        "text": "Estimated national BC ASIR (43 per 100,000) is on par with previous estimates for Ethiopia and other Eastern African countries (ASIRs of 34 to 46 per 100,000).9,24"
+      },
+      "context": {
+        "location": "METHODS, Crude and Age-Standardized Incidence Rates",
+        "text": "Similar to CIR, ASIR is expressed as the number of new cases per 100,000 population (details are provided in the Data Supplement). We used the 1960 world population for age standardization.19 Data on the population distribution of Ethiopia and Addis Ababa were obtained from the United Nations Population Division and the Central Statistics Agency of Ethiopia.15,20 We estimated, nationally, the expected number of cases and the corresponding 95% CIs on the basis of the average incidence for each specific cancer over the 4-year period 2012 to 2015 from AACR data."
+      }
+    },
+    {
+      "id": "30241262-national-asir-cervix",
+      "cohort": "p419-et-national-women-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Estimated national age-standardized incidence rate of cervical cancer",
+      "endpointDefinition": "Age-standardized incidence rate using the 1960 world standard population, based on 4-year (2012 to 2015) AACR averages.",
+      "endpointType": "clinical",
+      "population": "Women in Ethiopia (estimated national rate, 2012 to 2015 AACR average)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Age-standardized incidence rate",
+      "measureUnit": "per 100,000 population",
+      "timepoint": "2015 estimate (2012 to 2015 average)",
+      "groups": [
+        {
+          "group": "Women in Ethiopia",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 22
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "DISCUSSION",
+        "text": "However, our CC estimate (22 per 100,000) is slightly lower than GLOBOCAN (26 per 100,000) and substantially different from what has been reported in Uganda (46 per 100,000), which could be partly explained by Uganda’s higher HIV prevalence.8,9"
+      },
+      "context": {
+        "location": "METHODS, Crude and Age-Standardized Incidence Rates",
+        "text": "Similar to CIR, ASIR is expressed as the number of new cases per 100,000 population (details are provided in the Data Supplement). We used the 1960 world population for age standardization.19 Data on the population distribution of Ethiopia and Addis Ababa were obtained from the United Nations Population Division and the Central Statistics Agency of Ethiopia.15,20 We estimated, nationally, the expected number of cases and the corresponding 95% CIs on the basis of the average incidence for each specific cancer over the 4-year period 2012 to 2015 from AACR data."
+      }
+    },
+    {
+      "id": "30241262-national-asir-colorectal",
+      "cohort": "p419-et-national-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Estimated national age-standardized incidence rate of colorectal cancer",
+      "endpointDefinition": "Age-standardized incidence rate using the 1960 world standard population, based on 4-year (2012 to 2015) AACR averages.",
+      "endpointType": "clinical",
+      "population": "Population of Ethiopia (estimated national rate, 2012 to 2015 AACR average)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Age-standardized incidence rate",
+      "measureUnit": "per 100,000 population",
+      "timepoint": "2015 estimate (2012 to 2015 average)",
+      "groups": [
+        {
+          "group": "Ethiopia (colorectal cancer)",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "DISCUSSION",
+        "text": "CRC is the third most common cancer, with ASIR of 8 per 100,000."
+      },
+      "context": {
+        "location": "METHODS, Crude and Age-Standardized Incidence Rates",
+        "text": "Similar to CIR, ASIR is expressed as the number of new cases per 100,000 population (details are provided in the Data Supplement). We used the 1960 world population for age standardization.19 Data on the population distribution of Ethiopia and Addis Ababa were obtained from the United Nations Population Division and the Central Statistics Agency of Ethiopia.15,20 We estimated, nationally, the expected number of cases and the corresponding 95% CIs on the basis of the average incidence for each specific cancer over the 4-year period 2012 to 2015 from AACR data."
+      }
+    },
+    {
+      "id": "30241262-national-asir-prostate",
+      "cohort": "p419-et-national-men-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Estimated national age-standardized incidence rate of prostate cancer",
+      "endpointDefinition": "Age-standardized incidence rate using the 1960 world standard population, based on 4-year (2012 to 2015) AACR averages.",
+      "endpointType": "clinical",
+      "population": "Men in Ethiopia (estimated national rate, 2012 to 2015 AACR average)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Age-standardized incidence rate",
+      "measureUnit": "per 100,000 population",
+      "timepoint": "2015 estimate (2012 to 2015 average)",
+      "groups": [
+        {
+          "group": "Men in Ethiopia",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "DISCUSSION",
+        "text": "Our data (ASIR of 6 per 100,000) reveals a lower rate compared with the sub-Saharan African average; possible reasons include limited health care access, lack of screening, and under-reporting."
+      },
+      "context": {
+        "location": "METHODS, Crude and Age-Standardized Incidence Rates",
+        "text": "Similar to CIR, ASIR is expressed as the number of new cases per 100,000 population (details are provided in the Data Supplement). We used the 1960 world population for age standardization.19 Data on the population distribution of Ethiopia and Addis Ababa were obtained from the United Nations Population Division and the Central Statistics Agency of Ethiopia.15,20 We estimated, nationally, the expected number of cases and the corresponding 95% CIs on the basis of the average incidence for each specific cancer over the 4-year period 2012 to 2015 from AACR data."
+      }
+    },
+    {
+      "id": "30241262-national-asir-kaposi-sarcoma",
+      "cohort": "p419-et-national-2015",
+      "kind": "continuous-summary",
+      "endpoint": "Estimated national age-standardized incidence rate of Kaposi sarcoma",
+      "endpointDefinition": "Age-standardized incidence rate using the 1960 world standard population, based on 4-year (2012 to 2015) AACR averages.",
+      "endpointType": "clinical",
+      "population": "Population of Ethiopia (estimated national rate, 2012 to 2015 AACR average)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "measure": "Age-standardized incidence rate",
+      "measureUnit": "per 100,000 population",
+      "timepoint": "2015 estimate (2012 to 2015 average)",
+      "groups": [
+        {
+          "group": "Ethiopia (Kaposi sarcoma)",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.5,
+            "relation": "less-than"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6223441/",
+        "location": "DISCUSSION",
+        "text": "On the contrary, Kaposi sarcoma was not among the most common cancers in our estimation (ASIR < 0.5 per 100,000)."
+      },
+      "context": {
+        "location": "METHODS, Crude and Age-Standardized Incidence Rates",
+        "text": "Similar to CIR, ASIR is expressed as the number of new cases per 100,000 population (details are provided in the Data Supplement). We used the 1960 world population for age standardization.19 Data on the population distribution of Ethiopia and Addis Ababa were obtained from the United Nations Population Division and the Central Statistics Agency of Ethiopia.15,20 We estimated, nationally, the expected number of cases and the corresponding 95% CIs on the basis of the average incidence for each specific cancer over the 4-year period 2012 to 2015 from AACR data."
+      }
+    }
+  ]
+}

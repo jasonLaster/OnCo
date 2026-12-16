@@ -15,6 +15,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { squash } from "./jats-text";
 import { resultLocator, resultQuotes, type HeaderQuote } from "./result-locator";
 import { setTimeout as delay } from "node:timers/promises";
 import { JSDOM } from "jsdom";
@@ -26,11 +27,12 @@ type DocumentId = { pmid: string; pmcid: string };
 type Status = "matched-body" | "matched-table" | "matched-footnote" | "matched-supplement" | "mismatch"
   | "in-supplementary-appendix" | "in-figure" | "xml-unavailable";
 type RequestXml = (url: string, init: RequestInit) => Promise<Response>;
-export const normalize = (s: string) => s.replace(/\s+/gu, " ").trim()
-  .replace(/[‐‑‒–—−]/gu, "-").replace(/(\d)[·⋅](?=\d)/g, "$1.");
+const punctuation = (s: string) => s.replace(/[‐‑‒–—−]/gu, "-").replace(/(\d)[·⋅](?=\d)/g, "$1.");
+export const normalize = (s: string) => punctuation(s.replace(/\s+/gu, " ").trim());
 // JATS may wrap an interval after its comma (e.g. 0.56,<break/>1.93).
 // Keep the comma and every digit. Never collapse spaces inside digit groups.
-export const tableText = (s: string) => normalize(s).replace(/(\d+\.\d+), +(?=[+-]?\d+\.\d+)/g, "$1,");
+const joinBounds = (s: string) => s.replace(/(\d+\.\d+), +(?=[+-]?\d+\.\d+)/g, "$1,");
+export const tableText = (s: string) => joinBounds(normalize(s));
 const content = (el: Element | null) => normalize(el?.textContent ?? "");
 
 // The JATS manifest can contain several files. Keep all candidates rather than
@@ -48,20 +50,22 @@ function manifest(article: Element) {
 }
 
 export function readTable(wrap: Element) {
-  const label = content(wrap.querySelector(":scope > label"));
-  const caption = content(wrap.querySelector(":scope > caption"));
+  // The digest prints these strings verbatim. Fold thin spaces only for comparison.
+  const quote = (el: Element | null) => punctuation(squash(el?.textContent ?? ""));
+  const label = quote(wrap.querySelector(":scope > label"));
+  const caption = quote(wrap.querySelector(":scope > caption"));
   const number = /\bTable\s*(\d+[a-z]?)\b/i.exec(label)?.[1]?.toLowerCase();
-  const notes = [...wrap.querySelectorAll("fn")].map(content);
+  const notes = [...wrap.querySelectorAll("fn")].map(quote);
   for (const fn of wrap.querySelectorAll("fn")) fn.remove();
   for (const foot of wrap.querySelectorAll("table-wrap-foot")) {
-    if (content(foot)) notes.push(content(foot));
+    if (quote(foot)) notes.push(quote(foot));
     foot.remove();
   }
   // JATS allows tr directly in table as well as within thead/tbody/tfoot.
   const headers: string[][] = [];
   const rows = [...wrap.querySelectorAll("tr")].map(row => {
     const cells = [...row.querySelectorAll(":scope > th, :scope > td")];
-    const values = cells.map(cell => tableText(cell.textContent ?? ""));
+    const values = cells.map(cell => joinBounds(quote(cell)));
     if (row.closest("thead") || cells.every(cell => cell.matches("th"))) headers.push(values);
     return values;
   });
@@ -129,7 +133,8 @@ export function matchesFullTextSpan(text: string, normalizedArticle: string): bo
 }
 
 function containsCells(rows: string[][], cells: string[]) {
-  return cells.some(Boolean) && rows.some(row => row.some((_, i) => cells.every((cell, j) => row[i + j] === cell)));
+  return cells.some(Boolean) && rows.some(row => row.some((_, i) =>
+    i + cells.length <= row.length && cells.every((cell, j) => normalize(row[i + j]) === cell)));
 }
 
 export function classify(source: Span["source"], article: ReturnType<typeof parseArticle>, header = false): Status {
@@ -151,7 +156,7 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
   const tables = article.tables.filter(t => !number || !t.number || t.number === number);
   const footnote = /\b(?:footnotes?|fn)\b/i.test(location);
   if (!table && !footnote && !text.includes("|") && matchesFullTextSpan(text, article.body)) return "matched-body";
-  const matchesNote = (note: string) => matchesFullTextSpan(footnote ? text.replaceAll("|", " ") : text, note);
+  const matchesNote = (note: string) => matchesFullTextSpan(footnote ? text.replaceAll("|", " ") : text, normalize(note));
   if (tables.some(t => t.notes.some(matchesNote)) || (!table && article.notes.some(matchesNote))) return "matched-footnote";
   if (footnote) return "mismatch";
   if (text.includes("|")) {

@@ -1546,6 +1546,15 @@ function resultConflicts(result: PaperResult | PaperResultInput): string[] {
   return conflicts;
 }
 
+// Require a named event immediately after "no" and its safety qualifiers.
+// Stop at the event or a reporting phrase, excluding e.g. "no toxicity data".
+const noSafetyEvent = new RegExp([
+  /\bno\s+/,
+  /(?:(?:serious|severe|(?:treatment|drug)[- ]related|dose[- ]limiting|grade\s+(?:≥\s*)?[1-5](?:\s+or\s+(?:higher|[1-5]))?)\s+){0,2}/,
+  /(?:adverse\s+events?|infusion(?:[-\s]?site)?\s+reactions?|toxicit(?:y|ies)|deaths?)\b/,
+  /(?=\s*(?:$|[.,;:)|]|(?:(?:were|was)\s+)?(?:occurred|reported|observed|seen|recorded|noted|related|higher|in|among|during|due|attributed|attributable|or|and)\b))/,
+].map(part => part.source).join(""), "i");
+
 /** Separate unmatched figures from legacy study descriptors that still need
  * a fuller excerpt before their source can be checked at token boundaries. */
 export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
@@ -1564,6 +1573,9 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
   const missing: number[] = [], incompleteContext: number[] = [];
   visitNumbers(result, (n, key, parent, row) => {
     if (printed.has(n)) return;
+    // A written rate scale does not establish the event count or observed person-time.
+    if (result.kind === "incidence-rate" && key === "perPersonYears" && n === 1_000_000 &&
+      [result.source.text, result.context?.text, result.contextHeader?.text].some(s => s && /\bper\s+million\b/i.test(s))) return;
     // A bare 1 (including "1 of 1") is also a count. A reported 100% needs its own printed figure.
     if (result.kind === "reported-percentage" && key === "percent" && n === 100) {
       missing.push(n);
@@ -1579,6 +1591,7 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
     // inequality. Never round an equality or a point estimate this way.
     if (key === "pValue" && row.relation === "less-than" &&
       [...text.matchAll(/\|\s*<\s*(0\.\d{4})\s*\|/g)].some(m => Number(Number(m[1]).toFixed(3)) === n)) return;
+    if (n === 0 && (key === "events" || key === "numerator") && noSafetyEvent.test(result.source.text)) return;
     if (n === 0 && ["n", "nWithDlt", "events", "numerator", "percent"].includes(key) &&
       /\b(?:no (?:patients|DLT|objective response|(?:unexpected or )?(?:cardiac|treatment-related) deaths|drug-related side effects)|absent in all)\b/i.test(text)) return;
     if (key === "nWithDlt" && n === 0 && typeof row.level === "string") {

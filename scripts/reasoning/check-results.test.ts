@@ -63,3 +63,63 @@ it("keeps the Methods context and grounds both comparison denominators in a sepa
   expect(failed.stdout).toContain("numbers not in source text: 12, 15.");
   expect(failed.stdout).toContain("numbers not in source text: 12.");
 });
+
+function safety(text: string, index: number) {
+  return { ...one, id: "safety-" + index, endpoint: "Tolerability", endpointType: "safety",
+    groups: [{ group: "Treated", numerator: 0, denominator: 15 }],
+    source: { ...one.source, text }, context: { text: "15 participants received treatment." } };
+}
+
+it("accepts explicit absence of safety events with an independently sourced denominator", () => {
+  const rows = [
+    "Injections were well tolerated, with no infusion site reaction higher than grade 1 reported.",
+    "No adverse events related to the study drug were observed.",
+    "No serious adverse events occurred.",
+    "No treatment-related adverse events occurred.",
+    "No infusion-site reactions occurred.",
+    "No infusion reaction was reported.",
+    "No dose-limiting toxicity was observed.",
+    "No grade 3 toxicity was observed.",
+    "No deaths occurred.",
+    "No drug-related deaths occurred.",
+  ].map(safety);
+  expect(check(rows).stdout).toContain(`ok: ${rows.length} results`);
+});
+
+it("does not infer zero from unrelated negatives or infer the denominator from a safety phrase", () => {
+  const rows = [
+    "No increase in adverse events occurred.",
+    "No significant difference in toxicity was observed.",
+    "No data on deaths were available.",
+    "No infusion was given.",
+    "No adverse event data were collected.",
+    "No toxicity assessments were performed.",
+    "No toxicity was assessed.",
+    "No deathslope was reported.",
+  ].map(safety);
+  const result = check([...rows, { ...safety("No serious adverse events occurred.", rows.length), context: undefined }]);
+  expect(result.stdout.match(/numbers not in source text: 0\./g)).toHaveLength(rows.length);
+  expect(result.stdout).toContain("numbers not in source text: 15.");
+});
+
+function rate(text: string, index: number) {
+  return { id: "rate-" + index, cohort: "series", kind: "incidence-rate", groupBasis: "single-group",
+    population: "Children", endpoint: "Incidence", perPersonYears: 1000000,
+    groups: [{ group: "All", rate: 12 }], source: { ...one.source, text } };
+}
+
+it("reads per million in words only as a rate denominator", () => {
+  const rows = ["12 per million children", "12 PER MILLION person-years"].map(rate);
+  expect(check(rows).stdout).toContain("ok: 2 results");
+  const other = ["12 million children", "12 per millionth", "12 per 100,000", "12 upper million"].map(rate);
+  const result = check([...other, { ...rate("12 per million", other.length), groups: [{ group: "All", rate: 12, events: 1000000 }] }]);
+  expect(result.stdout.match(/numbers not in source text: 1000000\./g)).toHaveLength(other.length + 1);
+});
+
+it("keeps adjacent numbers separate in prose and table cells", () => {
+  const rows = ["19 346 of 600,000", "19 | 346 | 600,000"].map((text, index) => ({
+    ...one, id: "separate-" + index, groups: [{ group: "All", numerator: 19346, denominator: 600000 }],
+    source: { ...one.source, text },
+  }));
+  expect(check(rows).stdout.match(/numbers not in source text: 19346\./g)).toHaveLength(2);
+});

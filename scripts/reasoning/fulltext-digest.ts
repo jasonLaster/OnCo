@@ -9,6 +9,7 @@
  *   ... --pmid 40998092 --grep "hazard ratio|HR"                                  matching sentences, with their section
  *   ... --pmid 40998092 --section "Safety"                                        one section's text
  *   ... --pmid 40998092 --table 2                                                 one table, cells joined by " | "
+ *   Repeat or mix --section and --table to print each selection in command-line order.
  *   ... --pmid 40998092 --check "0.70 (95% CI, 0.56 to 0.87)" --check "..."       would verify-fulltext-spans match this span?
  *
  *   ... --sources <pmid,pmid,...>       discover repository copies, PDFs and supplements (unverified leads)
@@ -35,6 +36,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
+import { squash } from "./jats-text";
 import { resultQuotes } from "./result-locator";
 import { inventory, digestOf } from "./region-inventory";
 import { JSDOM } from "jsdom";
@@ -44,7 +46,6 @@ import { headings, IMAGE_ONLY_CHARS, pdftotext, MissingToolError, OCR_HEADER, oc
 
 const CACHE = join(homedir(), ".cache", "onco-jats");
 const UA = { "User-Agent": "OnCo-fulltext-digest/1.0" };
-const squash = (s: string) => s.replace(/\s+/gu, " ").trim();
 const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
 async function getJson(url: string, ms = 20000, tries = 2) {
@@ -376,11 +377,11 @@ export function checkBatch(batch: Record<string, Span[]>, cache = CACHE) {
 }
 
 async function main() {
-  const { values } = parseArgs({ options: {
+  const { values, tokens } = parseArgs({ tokens: true, options: {
     inventory: { type: "boolean" }, region: { type: "string" },
     "check-batch": { type: "string" }, sources: { type: "string" }, pdf: { type: "string" },
     pmid: { type: "string" }, pmcid: { type: "string" }, available: { type: "string" },
-    grep: { type: "string" }, section: { type: "string" }, table: { type: "string" },
+    grep: { type: "string" }, section: { type: "string", multiple: true }, table: { type: "string", multiple: true },
     check: { type: "string", multiple: true }, max: { type: "string" },
     supplement: { type: "boolean" }, page: { type: "string" }, ocr: { type: "string" }, wide: { type: "boolean" },
   } });
@@ -431,18 +432,25 @@ async function main() {
     }
     return;
   }
-  if (values.table) {
-    const n = values.table.toLowerCase();
-    const t = d.tables.find(t => (t.number ?? "") === n) ?? d.tables[Number(n) - 1];
-    if (!t) throw new Error(`No table ${values.table}; this paper has ${d.tables.length}`);
-    console.log(`${t.label} ${t.caption}`);
-    for (const row of t.rows) console.log(row.join(" | "));
-    for (const note of t.notes) console.log(`note: ${note}`);
-    return;
-  }
-  if (values.section) {
-    const re = new RegExp(values.section, "i");
-    for (const s of d.sections.filter(s => re.test(s.path))) console.log(`## ${s.path}\n${s.text}\n`);
+  if (values.table || values.section) {
+    // The two value arrays lose the order of interleaved selections.
+    let first = true;
+    for (const token of tokens) {
+      if (token.kind !== "option" || (token.name !== "table" && token.name !== "section")) continue;
+      if (!first) console.log("\n---\n");
+      first = false;
+      if (token.name === "section") {
+        const re = new RegExp(token.value, "i");
+        for (const s of d.sections.filter(s => re.test(s.path))) console.log(`## ${s.path}\n${s.text}\n`);
+      } else {
+        const n = token.value.toLowerCase();
+        const t = d.tables.find(t => (t.number ?? "") === n) ?? d.tables[Number(n) - 1];
+        if (!t) throw new Error(`No table ${token.value}; this paper has ${d.tables.length}`);
+        console.log(`${t.label} ${t.caption}`);
+        for (const row of t.rows) console.log(row.join(" | "));
+        for (const note of t.notes) console.log(`note: ${note}`);
+      }
+    }
     return;
   }
   if (values.grep) {

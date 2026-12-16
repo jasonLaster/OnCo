@@ -78,3 +78,9 @@ it("preserves single output and prints repeated sections and tables in command-l
     .toBe(other + "\n---\n\n" + methods + "\n---\n\nTable 1 Counts\nCases | 55\u2009930 | 1\u2009600\u2009000\n" +
       "\n---\n\n## Counts\nCases: 19\u2009346 of 600\u2009000.\n\n");
 });
+
+it("accepts printed table labels in selection order and delegates cached grids", () => {
+  expect(digest("--table", "TABLE 2", "--table", "Table 1")).toContain("Table 2 Other\nAge | 19 | 346\n\n---\n\nTable 1 Counts");
+  const grid = JSON.parse(digest("--grid", "--table", "Table 1", "--json"));
+  expect(grid.tables[0].leads[0].text).toBe("Cases | 55 930 | 1 600 000");
+});

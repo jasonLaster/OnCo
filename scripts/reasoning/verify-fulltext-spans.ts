@@ -74,7 +74,7 @@ export function readTable(wrap: Element) {
 
 /** Parse once per article. Separate structures before searching so that a
  * row, footnote, figure caption or supplement title cannot count as prose. */
-function parseArticle(xml: string, expected?: DocumentId) {
+function parseArticle(xml: string, expected?: DocumentId, inspectTable?: (wrap: Element) => void) {
   const dom = new JSDOM(xml, { contentType: "text/xml" });
   try {
     const doc = dom.window.document;
@@ -100,7 +100,12 @@ function parseArticle(xml: string, expected?: DocumentId) {
     if (!content(article.querySelector("body"))) throw new Error("empty article body");
     const text = content(article);
     for (const el of article.querySelectorAll("fig, supplementary-material")) el.replaceWith("\0");
-    const tables = [...article.querySelectorAll("table-wrap")].map(readTable);
+    const tables = [...article.querySelectorAll("table-wrap")].map(wrap => {
+      const table = readTable(wrap);
+      // Allow the grid to inspect geometry after the same exclusions, spacing and footnote removal.
+      inspectTable?.(wrap);
+      return table;
+    });
     for (const wrap of article.querySelectorAll("table-wrap")) wrap.replaceWith("\0");
     const notes = [...article.querySelectorAll("fn")].map(content);
     for (const fn of article.querySelectorAll("fn")) fn.replaceWith("\0");
@@ -204,8 +209,8 @@ export function loadPapers(dir = resolve("src/data")) {
 }
 
 /** Only accept an identified, nonempty article. The verifier always refetches, independently of the digest cache. */
-export function checkedArticle(xml: string, id: DocumentId, provider: string) {
-  const article = parseArticle(xml, id);
+export function checkedArticle(xml: string, id: DocumentId, provider: string, inspectTable?: (wrap: Element) => void) {
+  const article = parseArticle(xml, id, inspectTable);
   return { article, provider, xml, sha256: createHash("sha256").update(xml).digest("hex") };
 }
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import Link from "next/link";
 import { Container, PageHeader } from "@/components/ui";
 import { ProductQueue, type Queued } from "@/components/ProductQueue";
 import { pageMeta } from "@/lib/seo";
@@ -64,6 +65,11 @@ export default function Admin() {
         </section>
 
         <ProductQueue built={waiting} />
+
+        <p className="mt-10 text-sm">
+          <Link href="/admin/ops/" className="underline">What building OnCo costs</Link>: Modal and model spend against the daily budget,
+          and the improvements agents have filed.
+        </p>
 
       </Container>
     </>

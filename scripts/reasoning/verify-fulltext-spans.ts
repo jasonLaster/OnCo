@@ -171,11 +171,14 @@ function containsCells(rows: string[][], cells: string[]) {
 }
 
 const extendedTable = /^\s*extended\s+data\s+table\s*(\d+[a-z]?)\b/i;
-// Extended Data Fig. 1 and Figure 1 can both occur in the same article.
+// Figure 1, Figure S1 and Extended Data Fig. 1 can all occur in the same article.
 function figureKey(label: string) {
-  const match = /\b(extended\s+data\s+)?fig(?:ure)?s?\.?\s*(\d+[a-z]?)\b/i.exec(label);
-  if (!match || /\b(?:supplementary|supplemental|appendix)\b/i.test(label)) return;
-  return (match[1] ? "extended-" : "") + match[2].toLowerCase();
+  const match = /\b(?:(extended\s+data|supplementary|supplemental)\s+)?fig(?:ure)?s?\.?\s*(s?)(\d+[a-z]?)\b/i.exec(label);
+  if (!match || /\bappendix\b/i.test(label)) return;
+  const number = match[3].toLowerCase();
+  if (match[2] || match[1]?.toLowerCase().startsWith("supplement")) return "s" + number;
+  if (/\b(?:supplementary|supplemental)\b/i.test(label)) return;
+  return (match[1] ? "extended-" : "") + number;
 }
 
 export function classify(source: Span["source"], article: ReturnType<typeof parseArticle>, header = false): Status {
@@ -199,20 +202,27 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
   const primary = location.split(/[,;:]/, 1)[0];
   const table = !!extended || /^\s*table\b/i.test(location);
   const key = figureKey(location);
-  if (!extended && appendix.test(primary) && !key?.startsWith("extended-")) return "in-supplementary-appendix";
   // A primary figure locator cannot be satisfied by a coincidental value in prose or a table.
   // Preserve prose matches for narrative locators like "Results, Outcomes, see Figure 2".
   const captionMatches = () => {
     // A panel may share the base figure caption. Never override an exact
-    // label or cross between regular and Extended Data figure numbers.
+    // label or cross between figure series.
     const target = key && !article.figureKeys.has(key) ? key.replace(/[a-z]$/, "") : key;
     return article.figureCaptions.some(c => (!target || c.key === target) && matchesFullTextSpan(text, c.text));
   };
+  // Some publishers put S-numbered figures directly in the article. Only
+  // their named captions can verify these spans without opening the appendix.
+  const figureStatus = (): Status => {
+    if (key && captionMatches()) return "matched-figure-caption";
+    return key?.startsWith("s") ? "in-supplementary-appendix" : "in-figure";
+  };
+  if (!table && key?.startsWith("s") && figure.test(primary)) return figureStatus();
+  if (!extended && appendix.test(primary) && !key?.startsWith("extended-")) return "in-supplementary-appendix";
   if (!table && (/^\s*(?:extended\s+data\s+)?fig(?:ure)?s?\b/i.test(primary) || (key && /\bcaption\b/i.test(location))))
-    return key && captionMatches() ? "matched-figure-caption" : "in-figure";
+    return figureStatus();
   const footnote = /\b(?:footnotes?|fn)\b/i.test(location);
   if (!table && !footnote && !text.includes("|") && matchesFullTextSpan(text, article.body)) return "matched-body";
-  if (!table && key) return captionMatches() ? "matched-figure-caption" : "in-figure";
+  if (!table && key) return figureStatus();
   const matchesNote = (note: string) => matchesFullTextSpan(footnote ? text.replaceAll("|", " ") : text, normalize(note));
   if (tables.some(t => t.notes.some(matchesNote)) || (!table && article.notes.some(matchesNote))) return "matched-footnote";
   if (footnote) return extended ? "in-supplementary-appendix" : "mismatch";

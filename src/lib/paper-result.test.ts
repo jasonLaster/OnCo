@@ -84,6 +84,25 @@ describe("publication results", () => {
     ]) expect(check(text), text).toContain(0);
   });
 
+  it("recognises explicit genomic zero counts in PMC5720395", () => {
+    const check = (text: string) => unsourcedNumbers(PaperResultSchema.parse({
+      kind: "event-count", groupBasis: "single-group", population: "Study", endpoint: "Hits",
+      groups: [{ group: "All", events: 0 }], source: { section: "full-text", text },
+    }));
+    for (const text of [
+      "These tests did not find any gene under significant negative selection at false discovery rate\u00a0< 10%.",
+      "but no group with evidence of negative selection.",
+      "No gene ontology class was found to be under significant negative selection.",
+      "yielding no significant hits after multiple testing correction.",
+      "No gene was significant.",
+    ]) expect(check(text), text).toEqual([]);
+    for (const text of [
+      "We did not find anything unusual.", "We did not find any significant differences.",
+      "No grouping was reported.", "No general conclusion was possible.", "No significant hitsets.",
+      "No group differences were observed.", "No gene expression data were available.",
+    ]) expect(check(text), text).toEqual([0]);
+  });
+
   it("uses explicit absence for event counts only, without supplying a percentage", () => {
     const common = { groupBasis: "single-group", population: "Study", endpoint: "Mutations",
       source: { section: "full-text", text: "We did not detect any acquired mutations." } };
@@ -278,6 +297,17 @@ describe("publication results", () => {
       .toEqual([117.88, 21.94]);
     expect(numericText("1.205.479,20 | 0,1798", ",")).toBe("1205479.20 | 0.1798");
     expect(numericText("1,205,479 | grades 1,2 and 12,34")).toBe("1205479 | grades 1,2 and 12,34");
+  });
+
+  it("reads decimal commas immediately before a percent sign while preserving thousands and lists", () => {
+    const result = PaperResultSchema.parse({
+      kind: "reported-percentage", groupBasis: "single-group", population: "Study", endpoint: "Response",
+      assessment: "At follow-up", groups: [{ group: "All", percent: 5.8 }],
+      source: { section: "full-text", text: "5,8% (5/86)" },
+    });
+    expect(unsourcedNumbers(result)).toEqual([]);
+    expect(numericText("5,8% (5/86) | 12,4% | 3,25% | 1,048 | 1,000%")).toBe("5.8% (5/86) | 12.4% | 3.25% | 1048 | 1000%");
+    expect(numericText("grades 1,2 | 5,8 % | 0.5,8%")).toBe("grades 1,2 | 5,8 % | 0.5,8%");
   });
 
   it("keeps a single group single, and a ratio either between groups or per unit", () => {

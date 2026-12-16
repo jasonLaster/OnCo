@@ -3,7 +3,7 @@
  * Repeat --pmid to add IDs. Apply the limit after filtering in corpus order.
  * --trace saves a local receipt, including failed checks, under ~/.onco-modal/span-traces. One check per non-abstract result plus one per contextHeader.
  * A table match checks cell order, not the interpretation of merged headings.
- * Figure locations are leads, never verified quotes. An appendix or supplement location is a lead too, unless its
+ * Only XML captions verify figure quotes. An appendix or supplement location is a lead too, unless its
  * text is found in the text layer of the paper's open-access supplement (pdftotext for PDFs, the document XML for
  * DOCX; never OCR): then it is `matched-supplement`, counted as matched, with the file and PDF page that hold it.
  * Supplement checks need poppler's pdftotext; without it the run stops and names the missing tool. --no-supplement
@@ -24,7 +24,7 @@ import { IMAGE_ONLY_CHARS, MissingToolError, pagesOf, supplementFiles, textChars
 
 export type Span = { id: string; contextHeader?: HeaderQuote; source: { section: string; text: string; url?: string; location?: string } };
 type DocumentId = { pmid: string; pmcid: string };
-type Status = "matched-body" | "matched-table" | "matched-footnote" | "matched-supplement" | "mismatch"
+type Status = "matched-body" | "matched-table" | "matched-footnote" | "matched-figure-caption" | "matched-supplement" | "mismatch"
   | "in-supplementary-appendix" | "in-figure" | "xml-unavailable";
 type RequestXml = (url: string, init: RequestInit) => Promise<Response>;
 const punctuation = (s: string) => s.replace(/[‐‑‒–—−]/gu, "-").replace(/(\d)[·⋅](?=\d)/g, "$1.");
@@ -101,7 +101,15 @@ function parseArticle(xml: string, expected?: DocumentId, inspectTable?: Inspect
     }
     if (!content(article.querySelector("body"))) throw new Error("empty article body");
     const text = content(article);
-    for (const el of article.querySelectorAll("fig, supplementary-material")) el.replaceWith("\0");
+    for (const el of article.querySelectorAll("supplementary-material")) el.replaceWith("\0");
+    const figureCaptions = [...article.querySelectorAll("fig > caption")].map(caption => {
+      const label = content(caption.parentElement!.querySelector(":scope > label"));
+      // Keep title and paragraphs together, but never search plot descriptions or nested figures.
+      const copy = caption.cloneNode(true) as Element;
+      for (const el of copy.querySelectorAll("graphic, alt-text, long-desc, fig, table-wrap")) el.replaceWith("\0");
+      return { label, text: content(copy) };
+    });
+    for (const el of article.querySelectorAll("fig")) el.replaceWith("\0");
     const tables = [...article.querySelectorAll("table-wrap")].map(wrap => {
       // Retain the detached nodes for the grid only. The verifier still matches the
       // original whole notes, even when a footer contains several marked paragraphs.
@@ -114,7 +122,7 @@ function parseArticle(xml: string, expected?: DocumentId, inspectTable?: Inspect
     for (const wrap of article.querySelectorAll("table-wrap")) wrap.replaceWith("\0");
     const notes = [...article.querySelectorAll("fn")].map(content);
     for (const fn of article.querySelectorAll("fn")) fn.replaceWith("\0");
-    return { text, body: content(article.querySelector("body")), tables, notes, supplements, archive };
+    return { text, body: content(article.querySelector("body")), figureCaptions, tables, notes, supplements, archive };
   } finally {
     dom.window.close();
   }
@@ -148,6 +156,12 @@ function containsCells(rows: string[][], cells: string[]) {
 }
 
 const extendedTable = /^\s*extended\s+data\s+table\s*(\d+[a-z]?)\b/i;
+// Extended Data Fig. 1 and Figure 1 can both occur in the same article.
+function figureKey(label: string) {
+  const match = /\b(extended\s+data\s+)?fig(?:ure)?s?\.?\s*(\d+[a-z]?)\b/i.exec(label);
+  if (!match || /\b(?:supplementary|supplemental|appendix)\b/i.test(label)) return;
+  return (match[1] ? "extended-" : "") + match[2].toLowerCase();
+}
 
 export function classify(source: Span["source"], article: ReturnType<typeof parseArticle>, header = false): Status {
   const { location = "", text } = source;
@@ -167,14 +181,19 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
   }
   const appendix = /\b(?:appendix|appendices|supplements?|supplementa(?:ry|l)|additional files?|extended data|online[- ](?:only|resources?|data)|web[- ]?(?:appendix|tables?|figures?)|e(?:tables?|figures?|figs?|appendix)(?:\d+[a-z]?)?|(?:tables?|figures?|figs?\.?)\s+(?:S|[SE]\d+[a-z]?))\b/i;
   const figure = /\b(?:figures?|figs?)\b/i;
-  // "Results, ... Figure 2" can quote actual prose. A primary figure or
-  // appendix locator, however, must not match a coincidental value elsewhere.
   const primary = location.split(/[,;:]/, 1)[0];
-  if (!extended && appendix.test(primary)) return "in-supplementary-appendix";
-  if (/^\s*fig(?:ure)?s?\b/i.test(primary)) return "in-figure";
   const table = !!extended || /^\s*table\b/i.test(location);
+  const key = figureKey(location);
+  if (!extended && appendix.test(primary) && !key?.startsWith("extended-")) return "in-supplementary-appendix";
+  // A primary figure locator cannot be satisfied by a coincidental value in prose or a table.
+  // Preserve prose matches for narrative locators like "Results, Outcomes, see Figure 2".
+  const captionMatches = () => article.figureCaptions.some(c =>
+    (!key || figureKey(c.label) === key) && matchesFullTextSpan(text, c.text));
+  if (!table && (/^\s*(?:extended\s+data\s+)?fig(?:ure)?s?\b/i.test(primary) || (key && /\bcaption\b/i.test(location))))
+    return key && captionMatches() ? "matched-figure-caption" : "in-figure";
   const footnote = /\b(?:footnotes?|fn)\b/i.test(location);
   if (!table && !footnote && !text.includes("|") && matchesFullTextSpan(text, article.body)) return "matched-body";
+  if (!table && key) return captionMatches() ? "matched-figure-caption" : "in-figure";
   const matchesNote = (note: string) => matchesFullTextSpan(footnote ? text.replaceAll("|", " ") : text, normalize(note));
   if (tables.some(t => t.notes.some(matchesNote)) || (!table && article.notes.some(matchesNote))) return "matched-footnote";
   if (footnote) return extended ? "in-supplementary-appendix" : "mismatch";
@@ -186,6 +205,7 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
     if (tables.some(t => matchesFullTextSpan(span, t.text))) return "matched-table";
   }
   if (extended || appendix.test(location)) return "in-supplementary-appendix";
+  if (!table && !figure.test(location) && captionMatches()) return "matched-figure-caption";
   return figure.test(location) ? "in-figure" : "mismatch";
 }
 
@@ -347,7 +367,7 @@ async function main() {
     }
   }
   const totals = { papers: papers.length, availablePapers: all.length, spans: checks.length, matched: 0,
-    "matched-body": 0, "matched-table": 0, "matched-footnote": 0, "matched-supplement": 0, "in-figure": 0,
+    "matched-body": 0, "matched-table": 0, "matched-footnote": 0, "matched-figure-caption": 0, "matched-supplement": 0, "in-figure": 0,
     "in-supplementary-appendix": 0, mismatch: 0, "xml-unavailable": 0 };
   for (const c of checks) {
     totals[c.status]++;

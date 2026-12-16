@@ -1441,7 +1441,7 @@ const ROMAN: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
 export function numericText(text: string, decimalSeparator?: ","): string {
   const normalized = text
     // Some journals group thousands with a punctuation, thin or narrow space ("25 413"). Joined before NFKC turns it into a plain one.
-    .replace(/(?<=\d)[\u2008\u2009\u202f](?=\d{3}(?!\d))/g, "")
+    .replace(/(?<!\d[.,])\b\d{1,3}(?:[\u00a0\u2008\u2009\u202f]\d{3})+\b/g, n => n.replace(/\s/g, ""))
     .normalize("NFKC")
     .replace(/\bno (?=dose-limiting toxicities\b|serious adverse events or TLTs\b)/gi, "0 ")
     // Toxicity grades printed as Roman numerals: "grade III-IV", "grade III+".
@@ -1556,10 +1556,26 @@ function resultConflicts(result: PaperResult | PaperResultInput): string[] {
 // Stop at the event or a reporting phrase, excluding e.g. "no toxicity data".
 const noSafetyEvent = new RegExp([
   /\bno\s+/,
+  // "No treatment-related grade 3 adverse events occurred in more than 5%" is a threshold, not zero.
+  /(?![^.;|]*\bin\s+(?:more than|over|at least|[>≥])\s*\d)/,
   /(?:(?:serious|severe|(?:treatment|drug)[- ]related|dose[- ]limiting|grade\s+(?:≥\s*)?[1-5](?:\s+or\s+(?:higher|[1-5]))?)\s+){0,2}/,
-  /(?:adverse\s+events?|infusion(?:[-\s]?site)?\s+reactions?|toxicit(?:y|ies)|deaths?)\b/,
-  /(?=\s*(?:$|[.,;:)|]|(?:(?:were|was)\s+)?(?:occurred|reported|observed|seen|recorded|noted|related|higher|in|among|during|due|attributed|attributable|or|and)\b))/,
+  /(?:(?:adverse\s+)?events?|AEs?|infusion(?:[-\s]?site)?\s+reactions?|toxicit(?:y|ies)|deaths?)\b/,
+  /(?=\s*(?:$|[.,;:)|]|(?:(?:were|was)\s+)?(?:occurred|reported|observed|seen|recorded|noted|related|higher|in|among|during|due|attributed|attributable|considered|or|and)\b))/,
 ].map(part => part.source).join(""), "i");
+const noCount = /\bno\s+(?:(?:cases|patient)\b(?![-\s]reported\b|\s+data\b)|grade\s+[1-5](?:\s+or\s+[1-5])?\b(?=\s*(?:$|[.;|])))/i;
+
+// Plain spaces can separate columns or counts ("19 346 of 600,000"). Require a feature
+// field or a stated unit and never join across excerpts, decimal bounds or longer lists.
+function hasGroupedCount(quote: string, n: number, key: string) {
+  const feature = ["featuresTested", "featuresEvaluated", "totalSignificant", "upregulated", "downregulated"].includes(key);
+  if (!feature && !["n", "events", "numerator", "denominator"].includes(key)) return false;
+  for (const match of quote.matchAll(/(?<!\d[.,]|\d )\b[1-9]\d{0,2}(?:[ \u00a0\u2009]\d{3})+\b(?![.,]\d| \d)/g)) {
+    if (Number(match[0].replace(/\s/g, "")) !== n) continue;
+    if (feature || /^\s+(?:patients|participants|cases|events|deaths|samples|specimens)\b/i.test(quote.slice(match.index + match[0].length)))
+      return true;
+  }
+  return false;
+}
 
 /** Separate unmatched figures from legacy study descriptors that still need
  * a fuller excerpt before their source can be checked at token boundaries. */
@@ -1579,8 +1595,8 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
   const missing: number[] = [], incompleteContext: number[] = [];
   visitNumbers(result, (n, key, parent, row) => {
     if (printed.has(n)) return;
-    // Only an explicit rate scale can join ASCII-spaced thousands. Keep excerpts separate
-    // and never use the scale to establish an event count or observed person-time.
+    if (n >= 1000 && hasGroupedCount(result.source.text, n, key)) return;
+    // Keep excerpts separate and never use the scale to establish an event count or observed person-time.
     if (result.kind === "incidence-rate" && key === "perPersonYears") {
       const quotes = [result.source.text, result.context?.text, result.contextHeader?.text];
       if (n === 100_000 && quotes.some(s => s && /\bper\s+100 000\b(?![.,]\d| \d{3})/i.test(s))) return;
@@ -1605,7 +1621,8 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
     // inequality. Never round an equality or a point estimate this way.
     if (key === "pValue" && row.relation === "less-than" &&
       [...text.matchAll(/\|\s*<\s*(0\.\d{4})\s*\|/g)].some(m => Number(Number(m[1]).toFixed(3)) === n)) return;
-    if (n === 0 && (key === "events" || key === "numerator") && noSafetyEvent.test(result.source.text)) return;
+    if (n === 0 && (key === "events" || key === "numerator" || key === "n") &&
+      (noSafetyEvent.test(result.source.text) || noCount.test(result.source.text))) return;
     if (n === 0 && ["n", "nWithDlt", "events", "numerator", "percent"].includes(key) &&
       /\b(?:no (?:patients|DLT|objective response|(?:unexpected or )?(?:cardiac|treatment-related) deaths|drug-related side effects)|absent in all)\b/i.test(text)) return;
     if (key === "nWithDlt" && n === 0 && typeof row.level === "string") {

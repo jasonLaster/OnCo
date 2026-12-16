@@ -13,7 +13,7 @@
  * time, so it cannot drift: real full-text examples, the types a pool module fills, the smallest pool
  * written with definePool, and the line that registers it.
  */
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
@@ -21,7 +21,7 @@ import { PaperResultSchema } from "../../src/lib/paper-result";
 import { DefeaterSchema, GAP_KEYS, type ClaimInput, type Cohort, type ResultBindingInput } from "../../src/lib/reasoning/argument-schema";
 import { INFERENCES } from "../../src/lib/reasoning/inferences";
 import { interventionKey } from "../../src/lib/reasoning/intervention";
-import { situationBranches, situationDimensions } from "../../src/lib/reasoning/situation";
+import { DIMENSIONS, SituationOrUnionSchema, describeSituation, situationBranches, situationDimensions, type SituationOrUnion } from "../../src/lib/reasoning/situation";
 import { resultProblems } from "./result-problems";
 
 type Row = { kind: string; source?: { section?: string; location?: string; text: string } } & Record<string, unknown>;
@@ -125,10 +125,26 @@ function compactList(items: string[], budget: number, total: number) {
   return `(${shown.length}/${items.length}): ${shown.join(" ")}`;
 }
 
-export function describeSlice(name: string, slice: Wiring, match = "") {
+type Preset = { name: string; situation: SituationOrUnion };
+
+// Read evaluated exports so spreads, factory calls and eligibility unions retain their actual values.
+export async function sliceGuide(name: string, slice: Wiring, match = "") {
+  const presets: Preset[] = [];
+  if (existsSync(resolve("src/data/reasoning", name, "situations.ts"))) {
+    const moduleExports = await import(`../../src/data/reasoning/${name}/situations.ts`);
+    for (const [key, value] of Object.entries(moduleExports)) {
+      const parsed = SituationOrUnionSchema.safeParse(value);
+      if (parsed.success) presets.push({ name: key, situation: parsed.data });
+    }
+  }
+  return describeSlice(name, slice, match, presets);
+}
+
+export function describeSlice(name: string, slice: Wiring, match = "", presets: Preset[] = []) {
   const { cohorts, claims, bindings } = slice;
   const situations = [...bindings.flatMap(b => situationBranches(b.population)), ...claims.map(c => c.situation)];
-  const keys = situationDimensions(...situations);
+  const keys = situationDimensions(...situations, ...presets.flatMap(p => situationBranches(p.situation)));
+  const examples = presets.map(p => p.name + ": " + describeSituation(p.situation)).join("\n");
   const query = match.toLowerCase();
   const ids = cohorts.filter(c => c.id.includes(query) || c.trial?.includes(query) ||
     c.description.toLowerCase().includes(query)).map(c => c.id);
@@ -137,15 +153,17 @@ export function describeSlice(name: string, slice: Wiring, match = "") {
   const tokens = [...allTokens].filter(token => token.toLowerCase().includes(query));
   const guide = [
     "slice " + name,
-    "situation keys: cancer " + keys.join(" "),
+    "situation keys: cancer (corpus ID) and allowed values",
+    ...keys.map(key => key + ": " + DIMENSIONS[key].join("|")),
+    ...(examples ? ["presets (cancer first)", examples] : []),
     "example: " + (situations.length ? JSON.stringify(situations[0]) : "(none)"),
     "applicability (actual gaps only): " + GAP_KEYS.join(" ") + " or a differing situation dimension",
     "applicability (actual doubts only): " + doubtKeys().join(" "),
     "defeater kinds: " + DefeaterSchema.shape.kind.options.join(" "),
     "Use --match TEXT to filter cohorts (ID, trial, description) and intervention tokens.",
   ].join("\n");
-  // Reserve room for both list labels, counts and the CLI's final newline.
-  const available = 3900 - Buffer.byteLength(guide);
+  // Keep the original sheet budget, with up to 2 KB extra for the new preset lines.
+  const available = 3900 + Math.min(2000, Buffer.byteLength(examples)) - Buffer.byteLength(guide);
   const arms = compactList(tokens, available * 0.45, allTokens.size);
   return [guide, "cohort IDs " + compactList(ids, available - Buffer.byteLength(arms), cohorts.length),
     "intervention/comparator " + arms].join("\n");
@@ -204,7 +222,7 @@ async function main() {
     for (const name of values.slice) {
       const entry = namedSlices.find(([key]) => key === name);
       if (!entry) throw Error("Unknown slice " + name);
-      sections.push(describeSlice(name, entry[1] as Wiring, values.match));
+      sections.push(await sliceGuide(name, entry[1] as Wiring, values.match));
     }
   }
   console.log(sections.length ? sections.join("\n") : kit());

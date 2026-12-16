@@ -341,14 +341,20 @@ function buildTable(article: Article, index: number, layout: Geometry, footnotes
     paths, columns, headers, uncheckedHeaders, problems, candidates, leads };
 }
 
-export function tableGrid(xml: string, pmid: string, pmcid: string, selectors?: string[]) {
+export function tableGrid(xml: string, pmid: string, pmcid: string, selectors?: string[], maxRows?: number) {
   const layouts: { rows: Geometry; footnotes: ReturnType<typeof readFootnotes> }[] = [];
   const { article, sha256 } = checkedArticle(xml, { pmid, pmcid }, "cache", (wrap, notes) =>
     layouts.push({ rows: readGeometry(wrap), footnotes: readFootnotes(notes) }));
   const selected = selectors?.map(s => selectTable(article.tables, s)) ?? article.tables;
   const tables = selected.map(t => {
     const index = article.tables.indexOf(t);
-    return buildTable(article, index, layouts[index].rows, layouts[index].footnotes, pmcid);
+    const table = buildTable(article, index, layouts[index].rows, layouts[index].footnotes, pmcid);
+    // Limit only the display, after checking the entire table. Leads and verified rows share one order.
+    const totalRows = table.candidates.length + table.leads.length;
+    if (maxRows === undefined || totalRows <= maxRows) return table;
+    const last = [...table.candidates, ...table.leads].sort((a, b) => a.row - b.row)[maxRows - 1].row;
+    return { ...table, totalRows, candidates: table.candidates.filter(r => r.row <= last),
+      leads: table.leads.filter(r => r.row <= last) };
   });
   return { pmid, pmcid, sha256, tables };
 }
@@ -370,6 +376,7 @@ export function formatGrid(grid: ReturnType<typeof tableGrid>) {
     }
     for (const note of t.footnoteCandidates) lines.push(note.location + ": " + note.text);
     for (const note of t.uncheckedFootnotes) lines.push("? footnote " + note);
+    if ("totalRows" in t) lines.push(`(showing ${t.candidates.length + t.leads.length} of ${t.totalRows} rows)`);
   }
   return lines.join("\n");
 }

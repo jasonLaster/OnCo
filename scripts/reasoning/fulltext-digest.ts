@@ -386,6 +386,7 @@ With --pmid (default: outline)
   --inventory | --region ID  Source inventory or one region (e.g. t1.r3)
   --check TEXT               Test a span without its location (repeatable)
   --pmcid PMC… --grid [--table LABEL] [--json]    Cached headers, rows, footnotes and review flags
+  --max-rows N               Limit each --table or --grid to N rows. Cached tables can use --pmcid alone.
   --pdf FILE --grep REGEX    Screen a public PDF (leads only)
 
 With --pmid and --supplement (default: list files and pages)
@@ -398,7 +399,7 @@ With --pmid and --supplement (default: list files and pages)
 async function main() {
   const { values, tokens } = parseArgs({ tokens: true, options: {
     help: { type: "boolean", short: "h" },
-    grid: { type: "boolean" }, json: { type: "boolean" },
+    grid: { type: "boolean" }, "max-rows": { type: "string" }, json: { type: "boolean" },
     abstract: { type: "boolean" }, inventory: { type: "boolean" }, region: { type: "string" },
     "check-batch": { type: "string" }, sources: { type: "string" }, pdf: { type: "string" },
     pmid: { type: "string" }, pmcid: { type: "string" }, available: { type: "string" },
@@ -409,6 +410,9 @@ async function main() {
   } });
   if (values.help) return console.log(help);
   const max = Number(values.max ?? 40);
+  const maxRows = values["max-rows"] === undefined ? undefined : Number(values["max-rows"]);
+  if (maxRows !== undefined && (!Number.isSafeInteger(maxRows) || maxRows < 1 || !(values.table || values.grid)))
+    throw Error("Expected a positive --max-rows with --table or --grid");
 
   if (!Number.isSafeInteger(max) || max < 1) throw new Error("Expected a positive --max");
   if (values["check-batch"]) {
@@ -430,6 +434,17 @@ async function main() {
     for (const id of ids) console.log([id, pmc.get(id) ?? "no-pmc", inCorpus.get(id)!.join(",") || "new"].join("\t"));
     return;
   }
+  // A cached table can be selected by PMCID alone. Require both identifiers in that XML
+  // before letting the usual checkedArticle path validate the document.
+  if (!values.pmid && values.pmcid && /^PMC[1-9]\d*$/.test(values.pmcid) && (values.grid || values.table)) {
+    const dom = new JSDOM(readFileSync(join(CACHE, values.pmcid + ".xml"), "utf8"), { contentType: "text/xml" });
+    const meta = dom.window.document.querySelector("article > front > article-meta");
+    const id = (type: string) => meta?.querySelector(`:scope > article-id[pub-id-type="${type}"]`)?.textContent?.trim();
+    const pmc = id("pmcid") ?? id("pmc");
+    values.pmid = id("pmid");
+    dom.window.close();
+    if (pmc?.replace(/^PMC/i, "") !== values.pmcid.slice(3)) throw Error("unconfirmed article identity");
+  }
   if (!values.pmid || !/^[1-9]\d*$/.test(values.pmid)) throw new Error("Expected --pmid <id> or --available <ids>");
   if (values["force-supplement"] && !values.supplement) throw Error("--force-supplement requires --supplement");
   if (values.abstract && (values.grid || values.inventory || values.region || values.grep || values.check || values.pdf || values.supplement))
@@ -437,14 +452,13 @@ async function main() {
   if (values.grid) {
     if (values.section || values.inventory || values.region || values.grep || values.check || values.pdf || values.supplement)
       throw Error("--grid accepts table selections only");
-    const { printGrid, tableGrid, formatGrid } = await import("./table-grid");
+    const { tableGrid, formatGrid } = await import("./table-grid");
     const selectors = values.table;
-    if (!selectors || selectors.every(s => /^[1-9]\d*$/.test(s.trim())))
-      return printGrid(values.pmid, values.pmcid, selectors, values.json);
+    const byLabel = selectors?.some(s => !/^[1-9]\d*$/.test(s.trim()));
     if (!values.pmcid || !/^PMC[1-9]\d*$/.test(values.pmcid)) throw Error("Expected --pmid <id> --pmcid PMC<id>");
     const xml = readFileSync(join(CACHE, values.pmcid + ".xml"), "utf8");
-    const grid = tableGrid(xml, values.pmid, values.pmcid);
-    grid.tables = selectors.map(selector => digestTable(grid.tables, selector));
+    const grid = tableGrid(xml, values.pmid, values.pmcid, byLabel ? undefined : selectors, maxRows);
+    if (byLabel && selectors) grid.tables = selectors.map(selector => digestTable(grid.tables, selector));
     return console.log(values.json ? JSON.stringify(grid) : formatGrid(grid));
   }
   if (values.json) throw Error("Use --json with --grid");
@@ -460,7 +474,7 @@ async function main() {
     // The verifier removes figures and table wraps before matching body prose.
     // Keep this warning out of the cached regions and their verbatim text.
     const regions = source.regions.map(region => region.kind === "figure"
-      ? { ...region, warning: "not in --no-supplement body matcher" }
+      ? { ...region, warning: "Verbatim <fig><caption> text can be matched-figure-caption. Plot-only values remain in-figure." }
       : region);
     const citationsWithoutResults = values.region ? undefined :
       [...corpusFiles(source.citations)].filter(([, files]) => !files.length).map(([id]) => id);
@@ -493,8 +507,9 @@ async function main() {
       } else {
         const t = digestTable(d.tables, token.value);
         console.log(`${t.label} ${t.caption}`);
-        for (const row of t.rows) console.log(row.join(" | "));
+        for (const row of t.rows.slice(0, maxRows)) console.log(row.join(" | "));
         for (const note of t.notes) console.log(`note: ${note}`);
+        if (maxRows !== undefined && t.rows.length > maxRows) console.log(`(showing ${maxRows} of ${t.rows.length} rows)`);
       }
     }
     return;
@@ -522,7 +537,7 @@ async function main() {
   console.log(`\nfigures (${d.figures.length}):`);
   for (const f of d.figures) console.log(`  ${f}`);
   if (d.supplements.length) {
-    console.log(`\nsupplements (${d.supplements.length}): figures and appendices are leads, never verified quotes`);
+    console.log(`\nsupplements (${d.supplements.length}): verify appendix text separately`);
     for (const s of d.supplements) console.log(`  ${s}`);
   }
 }

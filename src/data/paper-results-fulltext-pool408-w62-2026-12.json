@@ -1,0 +1,1792 @@
+{
+  "32694610": [
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "No cancer diagnosis recorded in local cancer registries or health insurance databases for at least 5 years in the Taizhou Longitudinal Study",
+      "population": "Healthy matched controls from the Taizhou Longitudinal Study without cancer diagnosis for at least 5 years, leave-out test set",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "held-out",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": false
+      },
+      "measures": [
+        {
+          "measure": "specificity",
+          "percent": 96.1,
+          "denominator": 207,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 92.5,
+            "upper": 98.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "Healthy | 414 | 207 | 94.7 (90.7–97.3) |  | 207 | 96.1 (92.5–98.3) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Clinically diagnosed, treatment-naive stomach, oesophageal, colorectal, lung or liver cancer prior to blood draw (local Taizhou hospital biobanks)",
+      "population": "Treatment-naive patients already diagnosed with stomach, oesophageal, colorectal, lung or liver cancer, leave-out test set",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "held-out",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": false
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 87.6,
+          "denominator": 113,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 80.1,
+            "upper": 93.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "Post-diagnosis | 223 | 110 |  | 88.2 (80.6–93.6) | 113 |  | 87.6 (80.1–93.1)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, leave-out test set",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "held-out",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": false
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 94.9,
+          "denominator": 98,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 88.5,
+            "upper": 98.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "Pre-diagnosis | 191 | 93 |  | 91.4 (83.8–96.2) | 98 |  | 94.9 (88.5–98.3)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      },
+      "sourceConflict": {
+        "location": "Results › PanSeer detects cancer up to four years before diagnosis",
+        "text": "We therefore evaluated the ability of the ensemble LR classifier to detect cancer in the 143 apparently healthy patients that were later diagnosed with cancer within 4 years. In these pre-diagnosis cancer patients, we observed an overall sensitivity of 95% in the leave-out test set (Table 1, Fig. 2b, Supplementary Fig. 6).",
+        "note": "The Results text refers to 143 pre-diagnosis patients before stating 95% test-set sensitivity, whereas Table 1, the Abstract and Methods report 191 pre-diagnosis samples total (93 training, 98 leave-out test set)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with cancer 0 to 1 year after blood draw, leave-out test set",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "held-out",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": false
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 95.2,
+          "denominator": 21,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 76.2,
+            "upper": 99.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "0–1 year before diagnosis |  | 22 |  | 100 (84.6–100) | 21 |  | 95.2 (76.2–99.9)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      },
+      "subgroup": {
+        "definition": "0 to 1 year before conventional diagnosis",
+        "basis": "measured-characteristic",
+        "containedIn": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, leave-out test set"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with cancer 1 to 2 years after blood draw, leave-out test set",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "held-out",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": false
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 95.7,
+          "denominator": 23,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 78.1,
+            "upper": 99.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "1–2 year before diagnosis |  | 21 |  | 90.5 (69.6–98.8) | 23 |  | 95.7 (78.1–99.9)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      },
+      "subgroup": {
+        "definition": "1 to 2 years before conventional diagnosis",
+        "basis": "measured-characteristic",
+        "containedIn": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, leave-out test set"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with cancer 2 to 3 years after blood draw, leave-out test set",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "held-out",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": false
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 93.6,
+          "denominator": 31,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 78.6,
+            "upper": 99.2
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "2–3 year before diagnosis |  | 19 |  | 94.7 (74.0–99.9) | 31 |  | 93.6 (78.6–99.2)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      },
+      "subgroup": {
+        "definition": "2 to 3 years before conventional diagnosis",
+        "basis": "measured-characteristic",
+        "containedIn": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, leave-out test set"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with cancer 3 to 4 years after blood draw, leave-out test set",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "held-out",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": false
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 95.7,
+          "denominator": 23,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 78.1,
+            "upper": 99.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "3–4 year before diagnosis |  | 31 |  | 83.9 (66.3–94.6) | 23 |  | 95.7 (78.1–99.9)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      },
+      "subgroup": {
+        "definition": "3 to 4 years before conventional diagnosis",
+        "basis": "measured-characteristic",
+        "containedIn": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, leave-out test set"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "No cancer diagnosis recorded in local cancer registries or health insurance databases for at least 5 years in the Taizhou Longitudinal Study",
+      "population": "Healthy matched controls from the Taizhou Longitudinal Study without cancer diagnosis for at least 5 years, training set (1,000 repeated 50:50 splits)",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "cross-validated",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": true
+      },
+      "measures": [
+        {
+          "measure": "specificity",
+          "percent": 94.7,
+          "denominator": 207,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 90.7,
+            "upper": 97.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "Healthy | 414 | 207 | 94.7 (90.7–97.3) |  | 207 | 96.1 (92.5–98.3) | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Clinically diagnosed, treatment-naive stomach, oesophageal, colorectal, lung or liver cancer prior to blood draw (local Taizhou hospital biobanks)",
+      "population": "Treatment-naive patients already diagnosed with stomach, oesophageal, colorectal, lung or liver cancer, training set (1,000 repeated 50:50 splits)",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "cross-validated",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": true
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 88.2,
+          "denominator": 110,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 80.6,
+            "upper": 93.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "Post-diagnosis | 223 | 110 |  | 88.2 (80.6–93.6) | 113 |  | 87.6 (80.1–93.1)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, training set (1,000 repeated 50:50 splits)",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "cross-validated",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": true
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 91.4,
+          "denominator": 93,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 83.8,
+            "upper": 96.2
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "Pre-diagnosis | 191 | 93 |  | 91.4 (83.8–96.2) | 98 |  | 94.9 (88.5–98.3)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with cancer 0 to 1 year after blood draw, training set (1,000 repeated 50:50 splits)",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "cross-validated",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": true
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 100,
+          "denominator": 22,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 84.6,
+            "upper": 100
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "0–1 year before diagnosis |  | 22 |  | 100 (84.6–100) | 21 |  | 95.2 (76.2–99.9)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      },
+      "subgroup": {
+        "definition": "0 to 1 year before conventional diagnosis",
+        "basis": "measured-characteristic",
+        "containedIn": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, training set (1,000 repeated 50:50 splits)"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with cancer 1 to 2 years after blood draw, training set (1,000 repeated 50:50 splits)",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "cross-validated",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": true
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 90.5,
+          "denominator": 21,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 69.6,
+            "upper": 98.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "1–2 year before diagnosis |  | 21 |  | 90.5 (69.6–98.8) | 23 |  | 95.7 (78.1–99.9)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      },
+      "subgroup": {
+        "definition": "1 to 2 years before conventional diagnosis",
+        "basis": "measured-characteristic",
+        "containedIn": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, training set (1,000 repeated 50:50 splits)"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with cancer 2 to 3 years after blood draw, training set (1,000 repeated 50:50 splits)",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "cross-validated",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": true
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 94.7,
+          "denominator": 19,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 74.0,
+            "upper": 99.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "2–3 year before diagnosis |  | 19 |  | 94.7 (74.0–99.9) | 31 |  | 93.6 (78.6–99.2)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      },
+      "subgroup": {
+        "definition": "2 to 3 years before conventional diagnosis",
+        "basis": "measured-characteristic",
+        "containedIn": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, training set (1,000 repeated 50:50 splits)"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with cancer 3 to 4 years after blood draw, training set (1,000 repeated 50:50 splits)",
+      "threshold": "Ensemble logistic regression score cutoff 0.583 (fixed on training set for approximately 95% specificity)",
+      "validation": "cross-validated",
+      "development": {
+        "selection": "lasso",
+        "resamples": 1000,
+        "chosenOnEvaluationData": true
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 83.9,
+          "denominator": 31,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 66.3,
+            "upper": 94.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Table 1",
+        "text": "3–4 year before diagnosis |  | 31 |  | 83.9 (66.3–94.6) | 23 |  | 95.7 (78.1–99.9)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Category | Total | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI) | # of Samples | Specificity (%, 95% CI) | Sensitivity (%, 95% CI)"
+      },
+      "context": {
+        "location": "Methods › Cancer detection algorithm",
+        "text": "A cutoff of 0.583 was chosen based on the final training set scores to achieve a specificity as close to 95% as possible; samples with scores above this value were considered cancerous, while samples with scores below this value were considered healthy. Model accuracy was computed for the training set using these average scores and cutoffs (Table 1). This ensemble model consisting of the average result of 1000 equations was then locked down prior to any analysis of the leave-out test set."
+      },
+      "subgroup": {
+        "definition": "3 to 4 years before conventional diagnosis",
+        "basis": "measured-characteristic",
+        "containedIn": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, training set (1,000 repeated 50:50 splits)"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Clinically diagnosed, treatment-naive stomach, oesophageal, colorectal, lung or liver cancer prior to blood draw (local Taizhou hospital biobanks)",
+      "population": "Treatment-naive patients already diagnosed with colorectal cancer, leave-out test set",
+      "validation": "held-out",
+      "subgroup": {
+        "definition": "Colorectal cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "Treatment-naive patients already diagnosed with stomach, oesophageal, colorectal, lung or liver cancer, leave-out test set"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 75
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Results › PanSeer accurately detects cancer in post diagnosis samples",
+        "text": "Sensitivity was similar for early-stage and late-stage cancer samples (Fig. 2c, Supplementary Fig. 4), and ranged from 75% in colorectal cancers to 96% in lung cancers (Fig. 2d, Supplementary Fig. 5)."
+      },
+      "context": {
+        "location": "Results › PanSeer accurately detects cancer in post diagnosis samples",
+        "text": "We applied the LR classifier to the 113 post-diagnosis and 207 healthy samples in the leave-out test set."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Clinically diagnosed, treatment-naive stomach, oesophageal, colorectal, lung or liver cancer prior to blood draw (local Taizhou hospital biobanks)",
+      "population": "Treatment-naive patients already diagnosed with lung cancer, leave-out test set",
+      "validation": "held-out",
+      "subgroup": {
+        "definition": "Lung cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "Treatment-naive patients already diagnosed with stomach, oesophageal, colorectal, lung or liver cancer, leave-out test set"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 96
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Results › PanSeer accurately detects cancer in post diagnosis samples",
+        "text": "Sensitivity was similar for early-stage and late-stage cancer samples (Fig. 2c, Supplementary Fig. 4), and ranged from 75% in colorectal cancers to 96% in lung cancers (Fig. 2d, Supplementary Fig. 5)."
+      },
+      "context": {
+        "location": "Results › PanSeer accurately detects cancer in post diagnosis samples",
+        "text": "We applied the LR classifier to the 113 post-diagnosis and 207 healthy samples in the leave-out test set."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with oesophageal cancer within 4 years of blood draw, leave-out test set",
+      "validation": "held-out",
+      "subgroup": {
+        "definition": "Oesophageal cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, leave-out test set"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 91
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Results › PanSeer detects cancer up to four years before diagnosis",
+        "text": "Sensitivity was similar for patients that were eventually diagnosed with early-stage and late-stage cancer (Fig. 2e), and ranged from 91% in esophageal cancer to 100% in liver cancer (Fig. 2f)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Pre-diagnosis | 191 | 93 |  | 91.4 (83.8–96.2) | 98 |  | 94.9 (88.5–98.3)"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer circulating tumour DNA methylation assay (471 cancer-specific differentially methylated regions, ensemble LASSO logistic regression)",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with liver cancer within 4 years of blood draw, leave-out test set",
+      "validation": "held-out",
+      "subgroup": {
+        "definition": "Liver cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, leave-out test set"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 100
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Results › PanSeer detects cancer up to four years before diagnosis",
+        "text": "Sensitivity was similar for patients that were eventually diagnosed with early-stage and late-stage cancer (Fig. 2e), and ranged from 91% in esophageal cancer to 100% in liver cancer (Fig. 2f)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Pre-diagnosis | 191 | 93 |  | 91.4 (83.8–96.2) | 98 |  | 94.9 (88.5–98.3)"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer assay restricted to 277 tissue-plasma concordant methylated genomic regions",
+      "referenceStandard": "No cancer diagnosis recorded in local cancer registries or health insurance databases for at least 5 years in the Taizhou Longitudinal Study",
+      "population": "Healthy matched controls from the Taizhou Longitudinal Study without cancer diagnosis for at least 5 years, leave-out test set",
+      "validation": "held-out",
+      "development": {
+        "selection": "lasso",
+        "candidatePredictors": 277,
+        "chosenOnEvaluationData": false
+      },
+      "measures": [
+        {
+          "measure": "specificity",
+          "percent": 95.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Results › Methylation differences between tissue and plasma samples",
+        "text": "We determined that 277 genomic regions showed concordant methylation between tissue and plasma; when using only these 277 genomic regions for modeling, leave-out set sensitivity (85.0% for post-diagnosis samples, 89.8% for pre-diagnosis samples) and specificity (95.1% for healthy samples) remained high (Fig. 3, Supplementary Note 6)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer assay restricted to 277 tissue-plasma concordant methylated genomic regions",
+      "referenceStandard": "Clinically diagnosed, treatment-naive stomach, oesophageal, colorectal, lung or liver cancer prior to blood draw (local Taizhou hospital biobanks)",
+      "population": "Treatment-naive patients already diagnosed with stomach, oesophageal, colorectal, lung or liver cancer, leave-out test set",
+      "validation": "held-out",
+      "development": {
+        "selection": "lasso",
+        "candidatePredictors": 277,
+        "chosenOnEvaluationData": false
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 85.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Results › Methylation differences between tissue and plasma samples",
+        "text": "We determined that 277 genomic regions showed concordant methylation between tissue and plasma; when using only these 277 genomic regions for modeling, leave-out set sensitivity (85.0% for post-diagnosis samples, 89.8% for pre-diagnosis samples) and specificity (95.1% for healthy samples) remained high (Fig. 3, Supplementary Note 6)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "PanSeer assay restricted to 277 tissue-plasma concordant methylated genomic regions",
+      "referenceStandard": "Confirmed diagnosis of stomach, oesophageal, colorectal, lung or liver cancer within 4 years of initial blood draw via cancer registries, hospitalisation records and biopsy pathology",
+      "population": "Initially asymptomatic Taizhou Longitudinal Study participants diagnosed with stomach, oesophageal, colorectal, lung or liver cancer within 4 years of blood draw, leave-out test set",
+      "validation": "held-out",
+      "development": {
+        "selection": "lasso",
+        "candidatePredictors": 277,
+        "chosenOnEvaluationData": false
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 89.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Results › Methylation differences between tissue and plasma samples",
+        "text": "We determined that 277 genomic regions showed concordant methylation between tissue and plasma; when using only these 277 genomic regions for modeling, leave-out set sensitivity (85.0% for post-diagnosis samples, 89.8% for pre-diagnosis samples) and specificity (95.1% for healthy samples) remained high (Fig. 3, Supplementary Note 6)."
+      }
+    },
+    {
+      "id": "32694610-median-age",
+      "cohort": "p408-panseer-plasma",
+      "kind": "continuous-summary",
+      "endpoint": "Participant age at blood draw",
+      "endpointType": "clinical",
+      "population": "Analysed PanSeer plasma cohort (414 healthy, 223 post-diagnosis cancer and 191 pre-diagnosis cancer samples from the Taizhou Longitudinal Study and local Taizhou hospital biobanks)",
+      "groupBasis": "single-group",
+      "measure": "Age at blood draw",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "All analysed plasma participants",
+          "summary": {
+            "statistic": "median",
+            "value": 62,
+            "spread": {
+              "type": "range",
+              "lower": 35,
+              "upper": 85
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Results › Study design",
+        "text": "Samples with a low number of uniquely mapping DNA molecules were removed (as well as their matched healthy or cancer sample), leaving 191 pre-diagnosis samples, 223 post-diagnosis samples, and 414 healthy samples (see “Methods” section). Median patient age was 62 (ages 35–85) (Supplementary Data 2)."
+      }
+    },
+    {
+      "id": "32694610-qc-retained-pre",
+      "cohort": "p408-panseer-pre-collected",
+      "kind": "observed-proportion",
+      "endpoint": "Pre-diagnosis plasma samples retained after sequencing quality control and matched-pair filtering",
+      "endpointType": "biomarker",
+      "population": "Pre-diagnosis plasma samples from initially asymptomatic Taizhou Longitudinal Study participants meeting clinical inclusion criteria",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Retention after removing samples with fewer than 200,000 uniquely mapped DNA molecules and their matched healthy pairs",
+      "groups": [
+        {
+          "group": "Pre-diagnosis plasma samples",
+          "numerator": 191,
+          "denominator": 221
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Results › Study design",
+        "text": "Samples with a low number of uniquely mapping DNA molecules were removed (as well as their matched healthy or cancer sample), leaving 191 pre-diagnosis samples, 223 post-diagnosis samples, and 414 healthy samples (see “Methods” section)."
+      },
+      "context": {
+        "location": "Results › Study design",
+        "text": "We first selected 221 pre-diagnosis samples out of 575 initially asymptomatic patients who were later diagnosed with stomach, esophagus, colorectal, lung, or liver cancer within 4 years that met inclusion criteria, and 221 healthy samples out of 110,501 healthy participants not diagnosed with cancer for at least 5 years, matched on a one-to-one basis by 10-year age group with similar age distribution (Supplementary Fig. 2), sex, and collection date based on inclusion criteria (see “Methods” section, Supplementary Table 1)."
+      }
+    },
+    {
+      "id": "32694610-qc-retained-post",
+      "cohort": "p408-panseer-post-collected",
+      "kind": "observed-proportion",
+      "endpoint": "Post-diagnosis plasma samples retained after sequencing quality control and matched-pair filtering",
+      "endpointType": "biomarker",
+      "population": "Post-diagnosis plasma samples from local Taizhou hospital biobanks meeting clinical inclusion criteria",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Retention after removing samples with fewer than 200,000 uniquely mapped DNA molecules and their matched healthy pairs",
+      "groups": [
+        {
+          "group": "Post-diagnosis plasma samples",
+          "numerator": 223,
+          "denominator": 357
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Results › Study design",
+        "text": "Samples with a low number of uniquely mapping DNA molecules were removed (as well as their matched healthy or cancer sample), leaving 191 pre-diagnosis samples, 223 post-diagnosis samples, and 414 healthy samples (see “Methods” section)."
+      },
+      "context": {
+        "location": "Results › Study design",
+        "text": "We then collected 357 post-diagnosis samples and 357 healthy samples matched on a one-to-one basis by 10-year age group, sex, and collection date to the post-diagnosis samples based on inclusion criteria (see “Methods” section, Supplementary Table 1)."
+      }
+    },
+    {
+      "id": "32694610-qc-retained-healthy",
+      "cohort": "p408-panseer-healthy-collected",
+      "kind": "observed-proportion",
+      "endpoint": "Healthy control plasma samples retained after sequencing quality control and matched-pair filtering",
+      "endpointType": "biomarker",
+      "population": "Matched healthy control plasma samples from the Taizhou Longitudinal Study biobank meeting clinical inclusion criteria",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Retention after removing samples with fewer than 200,000 uniquely mapped DNA molecules and their matched cancer pairs",
+      "groups": [
+        {
+          "group": "Healthy control plasma samples",
+          "numerator": 414,
+          "denominator": 578
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7374162/",
+        "location": "Results › Study design",
+        "text": "Samples with a low number of uniquely mapping DNA molecules were removed (as well as their matched healthy or cancer sample), leaving 191 pre-diagnosis samples, 223 post-diagnosis samples, and 414 healthy samples (see “Methods” section)."
+      },
+      "context": {
+        "location": "Methods › Plasma sample collection",
+        "text": "578 healthy plasma samples and 221 pre-diagnosis plasma samples were obtained from the TZL biobank based on inclusion and exclusion criteria."
+      }
+    }
+  ],
+  "32757469": [
+    {
+      "id": "32757469-screening-rate-7m",
+      "cohort": "p408-dschang-target",
+      "kind": "reported-percentage",
+      "endpoint": "Target population screened during the 7-month pilot",
+      "endpointType": "clinical",
+      "population": "Estimated target population of women aged 30 to 49 years in Dschang, West Province, Cameroon (target 80% coverage over 5 years)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Percentage of the census-estimated target population of approximately 10,000 women aged 30 to 49 screened during the first 7 months (12-month target 20%)",
+      "groups": [
+        {
+          "group": "Target population in Dschang",
+          "percent": 8.4,
+          "numerator": 840
+        }
+      ],
+      "missingData": "Denominator is a census-based estimate (~10,000 target women printed as '10 000'), not an enumerated cohort.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "RESULTS › Key performance indicators (KPI)",
+        "text": "Over a 7‐month period (a) the rate of women screened was 8.4% (840/10 000) (target 20% for 12 months), (b) the HPV positivity was 19.8% (expected range 18%‐25%), (c) the number of HPV‐positive women who accepted to participate and received VIA/VILI and D‐VIA/VILI testing was 100% (target > 90%) and (d) the number of VIA/VILI‐positive women who accepted treatment and received the complete therapy (target > 90%."
+      }
+    },
+    {
+      "id": "32757469-hpv-positivity",
+      "cohort": "p408-dschang-screened",
+      "kind": "observed-proportion",
+      "endpoint": "High-risk HPV positivity rate",
+      "endpointType": "biomarker",
+      "population": "Women aged 30 to 49 years participating in the 3T cervical cancer screening pilot in Dschang, Cameroon (7-month preliminary period)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Self-vaginal sampling analysed by point-of-care Xpert HPV assay (expected range 18% to 25%)",
+      "groups": [
+        {
+          "group": "Screened women",
+          "numerator": 166,
+          "denominator": 840
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "Overall HPV prevalence | 166 | 19.8"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "RESULTS › Socio‐demographics",
+        "text": "A total of 840 women participated in the CC screening campaign during the study period (Table 1)."
+      }
+    },
+    {
+      "id": "32757469-via-vili-compliance",
+      "cohort": "p408-dschang-hpv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Compliance with referral to VIA/VILI and complete D-VIA/VILI triage",
+      "endpointType": "clinical",
+      "population": "HPV-positive women aged 30 to 49 years identified by self-sampled Xpert HPV testing in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Completion of pelvic examination with VIA/VILI and interpretable native, acetic-acid and Lugol smartphone photographs (target >90%)",
+      "groups": [
+        {
+          "group": "HPV-positive women",
+          "numerator": 166,
+          "denominator": 166
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "VIA/VILI screening was performed on all 166 patients and 84 (50.0%) were VIA/VILI positive."
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "iii. Compliance to referral to VIA/VILI and complete test a | >90% | 100% | "
+      }
+    },
+    {
+      "id": "32757469-via-vili-positivity",
+      "cohort": "p408-dschang-hpv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "VIA/VILI triage positivity rate among HPV-positive women",
+      "endpointType": "clinical",
+      "population": "HPV-positive women aged 30 to 49 years identified by self-sampled Xpert HPV testing in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Combined VIA/VILI and D-VIA/VILI pelvic examination using relaxed WHO criteria (expected range 45% to 55%)",
+      "groups": [
+        {
+          "group": "HPV-positive women undergoing VIA/VILI",
+          "numerator": 84,
+          "denominator": 166
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "Positive | 84 | 50.6"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "Overall, 166 patients were HPV positive, corresponding to a positivity of 19.8%."
+      },
+      "sourceConflict": {
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "VIA/VILI screening was performed on all 166 patients and 84 (50.0%) were VIA/VILI positive.",
+        "note": "Results section 3.2 prints 84 (50.0%) whereas 84 of 166 equals 50.6%, as reported in Table 1, Table 3, Results section 3.4, the Abstract and the Discussion."
+      }
+    },
+    {
+      "id": "32757469-treatment-compliance",
+      "cohort": "p408-dschang-via-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Compliance with referral to thermal ablation or LEEP and complete treatment",
+      "endpointType": "clinical",
+      "population": "HPV-positive, VIA/VILI-positive women aged 30 to 49 years eligible for cervical precancer treatment in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Completion of thermal ablation (or LEEP if ineligible) among VIA/VILI-positive women with a decision to treat (target >90%)",
+      "groups": [
+        {
+          "group": "VIA/VILI-positive women eligible for treatment",
+          "numerator": 84,
+          "denominator": 84
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "Final decision to treat | 84 | 50.6"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "RESULTS › Screening, triage, and treatment adherence",
+        "text": "Woman that needed a treatment were considered as eligible for treatment (thermal ablation or LEEP), no woman stopped her treatment because of pain or discomfort and all of them have received the therapy (Figure 1)."
+      },
+      "sourceConflict": {
+        "location": "RESULTS › Key performance indicators (KPI)",
+        "text": "Over a 7‐month period (a) the rate of women screened was 8.4% (840/10 000) (target 20% for 12 months), (b) the HPV positivity was 19.8% (expected range 18%‐25%), (c) the number of HPV‐positive women who accepted to participate and received VIA/VILI and D‐VIA/VILI testing was 100% (target > 90%) and (d) the number of VIA/VILI‐positive women who accepted treatment and received the complete therapy (target > 90%.",
+        "note": "Results section 3.4 omits the numerical percentage for KPI (d), whereas Table 3 and the Abstract report 100% and Results section 3.3 states all eligible women received therapy."
+      }
+    },
+    {
+      "id": "32757469-single-visit-completion",
+      "cohort": "p408-dschang-via-pos",
+      "kind": "reported-percentage",
+      "endpoint": "Completion of the 3T process from diagnosis to treatment in a single visit",
+      "endpointType": "clinical",
+      "population": "HPV-positive, VIA/VILI-positive women aged 30 to 49 years eligible for cervical precancer treatment in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Same-day completion of HPV testing, VIA/VILI triage and treatment (target >80%)",
+      "groups": [
+        {
+          "group": "Women completing 3T diagnosis to treatment",
+          "percent": 79.8
+        }
+      ],
+      "missingData": "Exact numerator and denominator for single-visit completion are not printed in the text or Table 3.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 3",
+        "text": "vi. Single visit from diagnostic to treatment | >80% | 79.8% | "
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Performance Indicator | Target/range | Status | Results"
+      }
+    },
+    {
+      "id": "32757469-followup-1m",
+      "cohort": "p408-dschang-via-pos",
+      "kind": "reported-percentage",
+      "endpoint": "Compliance with 1-month post-treatment follow-up",
+      "endpointType": "clinical",
+      "population": "HPV-positive, VIA/VILI-positive women aged 30 to 49 years eligible for cervical precancer treatment in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "timeOrigin": "post-treatment",
+      "assessment": "Attendance at clinical examination 1 month after thermal ablation or LEEP (target >80%)",
+      "groups": [
+        {
+          "group": "Treated women",
+          "percent": 96.4
+        }
+      ],
+      "missingData": "Exact numerator and denominator for 1-month follow-up compliance are not printed in the text or Table 3.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 3",
+        "text": "vii. Compliance to follow‐up at 1 month | >80% | 96.4% | "
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Performance Indicator | Target/range | Status | Results"
+      },
+      "context": {
+        "location": "METHODS › Follow‐up of positive women at one month and six months",
+        "text": "Women who received a treatment (thermal ablation or LEEP) are reconvened one month and six months after the procedure."
+      }
+    },
+    {
+      "id": "32757469-followup-6m",
+      "cohort": "p408-dschang-6m-eligible",
+      "kind": "reported-percentage",
+      "endpoint": "Compliance with 6-month post-treatment follow-up",
+      "endpointType": "clinical",
+      "population": "Treated women in the Dschang 3T cervical screening pilot enrolled early enough to reach their 6-month follow-up visit",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "timeOrigin": "post-treatment",
+      "assessment": "Attendance at 6-month post-treatment follow-up visit among treated women who had reached 6 months during the 7-month pilot (target >80%)",
+      "groups": [
+        {
+          "group": "Treated women eligible for 6-month visit",
+          "percent": 70.6
+        }
+      ],
+      "missingData": "Exact numerator and denominator for 6-month follow-up compliance are not printed in the text or Table 3; only early enrollees had reached the 6-month visit window.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 3",
+        "text": "viii. Compliance to follow‐up at 6 months b | >80% | 70.6% | "
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Performance Indicator | Target/range | Status | Results"
+      },
+      "context": {
+        "location": "METHODS › Follow‐up of positive women at one month and six months",
+        "text": "Women who received a treatment (thermal ablation or LEEP) are reconvened one month and six months after the procedure."
+      }
+    },
+    {
+      "id": "32757469-hpv-positivity-6m",
+      "cohort": "p408-dschang-6m-attended",
+      "kind": "reported-percentage",
+      "endpoint": "HPV positivity at 6-month post-treatment follow-up",
+      "endpointType": "biomarker",
+      "population": "Treated women who attended their 6-month follow-up visit in the Dschang 3T cervical screening pilot",
+      "groupBasis": "single-group",
+      "timeOrigin": "post-treatment",
+      "assessment": "HPV test performed at the 6-month post-treatment follow-up visit",
+      "groups": [
+        {
+          "group": "Treated women attending 6-month follow-up",
+          "percent": 58.3
+        }
+      ],
+      "missingData": "Exact numerator and denominator for 6-month HPV testing are not printed in the text or tables.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "RESULTS › Key performance indicators (KPI)",
+        "text": "At 6 months, 58.3% were tested positive for HPV and 25% of them were VIA/VILI positive (patients included in the study who were able to benefit from their visit at 6 months)."
+      },
+      "context": {
+        "location": "METHODS › Follow‐up of positive women at one month and six months",
+        "text": "Women who received a treatment (thermal ablation or LEEP) are reconvened one month and six months after the procedure."
+      }
+    },
+    {
+      "id": "32757469-via-vili-positivity-6m",
+      "cohort": "p408-dschang-6m-hpv-pos",
+      "kind": "reported-percentage",
+      "endpoint": "VIA/VILI positivity among HPV-positive women at 6-month post-treatment follow-up",
+      "endpointType": "clinical",
+      "population": "Treated women testing HPV-positive at their 6-month follow-up visit in the Dschang 3T cervical screening pilot",
+      "groupBasis": "single-group",
+      "timeOrigin": "post-treatment",
+      "assessment": "VIA/VILI inspection among women testing HPV-positive at the 6-month post-treatment follow-up visit",
+      "groups": [
+        {
+          "group": "Women HPV-positive at 6-month follow-up",
+          "percent": 25
+        }
+      ],
+      "missingData": "Exact numerator and denominator for 6-month VIA/VILI positivity are not printed in the text or tables.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "RESULTS › Key performance indicators (KPI)",
+        "text": "At 6 months, 58.3% were tested positive for HPV and 25% of them were VIA/VILI positive (patients included in the study who were able to benefit from their visit at 6 months)."
+      },
+      "context": {
+        "location": "METHODS › Follow‐up of positive women at one month and six months",
+        "text": "Women who received a treatment (thermal ablation or LEEP) are reconvened one month and six months after the procedure."
+      }
+    },
+    {
+      "id": "32757469-hpv16-single",
+      "cohort": "p408-dschang-hpv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Single-channel HPV 16 infection among HPV-positive women",
+      "endpointType": "biomarker",
+      "population": "HPV-positive women aged 30 to 49 years identified by self-sampled Xpert HPV testing in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "assessment": "Self-sampled Xpert HPV point-of-care PCR assay at screening visit",
+      "groups": [
+        {
+          "group": "HPV-positive women",
+          "numerator": 6,
+          "denominator": 166
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 2",
+        "text": "Single HPV detection (N) | 6 (3.6%) | 23 (13.9%) | 128 (77.1%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Xpert typing | HPV 16 Channel 1 | HPV 18/45 Channel 2 | 11 Other HR HPV 3 Channels a"
+      },
+      "context": {
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "Overall, 166 patients were HPV positive, corresponding to a positivity of 19.8%."
+      }
+    },
+    {
+      "id": "32757469-hpv18-45-single",
+      "cohort": "p408-dschang-hpv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Single-channel HPV 18/45 infection among HPV-positive women",
+      "endpointType": "biomarker",
+      "population": "HPV-positive women aged 30 to 49 years identified by self-sampled Xpert HPV testing in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "assessment": "Self-sampled Xpert HPV point-of-care PCR assay at screening visit",
+      "groups": [
+        {
+          "group": "HPV-positive women",
+          "numerator": 23,
+          "denominator": 166
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 2",
+        "text": "Single HPV detection (N) | 6 (3.6%) | 23 (13.9%) | 128 (77.1%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Xpert typing | HPV 16 Channel 1 | HPV 18/45 Channel 2 | 11 Other HR HPV 3 Channels a"
+      },
+      "context": {
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "Overall, 166 patients were HPV positive, corresponding to a positivity of 19.8%."
+      }
+    },
+    {
+      "id": "32757469-hpv-other-hr-single",
+      "cohort": "p408-dschang-hpv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Single-channel other high-risk HPV infection (11 pooled types) among HPV-positive women",
+      "endpointType": "biomarker",
+      "population": "HPV-positive women aged 30 to 49 years identified by self-sampled Xpert HPV testing in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "assessment": "Self-sampled Xpert HPV point-of-care PCR assay at screening visit",
+      "groups": [
+        {
+          "group": "HPV-positive women",
+          "numerator": 128,
+          "denominator": 166
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 2",
+        "text": "Single HPV detection (N) | 6 (3.6%) | 23 (13.9%) | 128 (77.1%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Xpert typing | HPV 16 Channel 1 | HPV 18/45 Channel 2 | 11 Other HR HPV 3 Channels a"
+      },
+      "context": {
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "Overall, 166 patients were HPV positive, corresponding to a positivity of 19.8%."
+      }
+    },
+    {
+      "id": "32757469-hpv-combined-16-18-45",
+      "cohort": "p408-dschang-hpv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Co-infection with HPV 16 and HPV 18/45 among HPV-positive women",
+      "endpointType": "biomarker",
+      "population": "HPV-positive women aged 30 to 49 years identified by self-sampled Xpert HPV testing in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "assessment": "Self-sampled Xpert HPV point-of-care PCR assay at screening visit",
+      "groups": [
+        {
+          "group": "HPV-positive women",
+          "numerator": 2,
+          "denominator": 166
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 2",
+        "text": "HPV 16 | — | 2 (1.2%) | 2 (1.2%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Xpert typing | HPV 16 Channel 1 | HPV 18/45 Channel 2 | 11 Other HR HPV 3 Channels a"
+      },
+      "context": {
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "Overall, 166 patients were HPV positive, corresponding to a positivity of 19.8%."
+      }
+    },
+    {
+      "id": "32757469-hpv-combined-16-other",
+      "cohort": "p408-dschang-hpv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Co-infection with HPV 16 and other high-risk HPV among HPV-positive women",
+      "endpointType": "biomarker",
+      "population": "HPV-positive women aged 30 to 49 years identified by self-sampled Xpert HPV testing in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "assessment": "Self-sampled Xpert HPV point-of-care PCR assay at screening visit",
+      "groups": [
+        {
+          "group": "HPV-positive women",
+          "numerator": 2,
+          "denominator": 166
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 2",
+        "text": "HPV 16 | — | 2 (1.2%) | 2 (1.2%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Xpert typing | HPV 16 Channel 1 | HPV 18/45 Channel 2 | 11 Other HR HPV 3 Channels a"
+      },
+      "context": {
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "Overall, 166 patients were HPV positive, corresponding to a positivity of 19.8%."
+      }
+    },
+    {
+      "id": "32757469-hpv-combined-18-45-other",
+      "cohort": "p408-dschang-hpv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Co-infection with HPV 18/45 and other high-risk HPV among HPV-positive women",
+      "endpointType": "biomarker",
+      "population": "HPV-positive women aged 30 to 49 years identified by self-sampled Xpert HPV testing in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "assessment": "Self-sampled Xpert HPV point-of-care PCR assay at screening visit",
+      "groups": [
+        {
+          "group": "HPV-positive women",
+          "numerator": 5,
+          "denominator": 166
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 2",
+        "text": "HPV 18/45 | 2 (1.2%) | — | 5 (3%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Xpert typing | HPV 16 Channel 1 | HPV 18/45 Channel 2 | 11 Other HR HPV 3 Channels a"
+      },
+      "context": {
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "Overall, 166 patients were HPV positive, corresponding to a positivity of 19.8%."
+      }
+    },
+    {
+      "id": "32757469-hpv-combined-total",
+      "cohort": "p408-dschang-hpv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Combined (multiple-channel) high-risk HPV infections among HPV-positive women",
+      "endpointType": "biomarker",
+      "population": "HPV-positive women aged 30 to 49 years identified by self-sampled Xpert HPV testing in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "assessment": "Self-sampled Xpert HPV point-of-care PCR assay at screening visit",
+      "groups": [
+        {
+          "group": "HPV-positive women",
+          "numerator": 9,
+          "denominator": 166
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "Combined infections were found in 4.1% (n = 9) of women (Table 2)."
+      },
+      "context": {
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "Overall, 166 patients were HPV positive, corresponding to a positivity of 19.8%."
+      },
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "HPV 18/45 | 2 (1.2%) | — | 5 (3%)",
+        "note": "Results section 3.2 prints 4.1% (n = 9), whereas 9 of 166 equals 5.4% and Table 2's three pairwise combined-infection cells sum to 9 (1.2% + 1.2% + 3% = 5.4%)."
+      }
+    },
+    {
+      "id": "32757469-hiv-coinfection",
+      "cohort": "p408-dschang-hpv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "HIV co-infection among HPV-positive women",
+      "endpointType": "clinical",
+      "population": "HPV-positive women aged 30 to 49 years identified by self-sampled Xpert HPV testing in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "assessment": "Anamnestic HIV status collected at screening visit (163 known, 3 unknown)",
+      "groups": [
+        {
+          "group": "HPV-positive women",
+          "numerator": 10,
+          "denominator": 166
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "HIV positive | 10 | 6.0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "Overall, 166 patients were HPV positive, corresponding to a positivity of 19.8%."
+      }
+    },
+    {
+      "id": "32757469-hiv-art-treated",
+      "cohort": "p408-dschang-hpv-hiv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Antiretroviral therapy among HIV-positive, HPV-positive women",
+      "endpointType": "clinical",
+      "population": "HIV-positive women among HPV-positive participants in the Dschang 3T cervical screening pilot",
+      "groupBasis": "single-group",
+      "assessment": "Anamnestic antiretroviral therapy status reported at screening visit (also reported as 5.4% [9/166] of all HPV-positive women in Results section 3.2)",
+      "groups": [
+        {
+          "group": "HIV-positive, HPV-positive women",
+          "numerator": 9,
+          "denominator": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "HIV treated | 9 | 90.0"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "HIV positive | 10 | 6.0"
+      }
+    },
+    {
+      "id": "32757469-hiv-status-known",
+      "cohort": "p408-dschang-hpv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Known HIV status among HPV-positive women",
+      "endpointType": "clinical",
+      "population": "HPV-positive women aged 30 to 49 years identified by self-sampled Xpert HPV testing in Dschang, Cameroon",
+      "groupBasis": "single-group",
+      "assessment": "Anamnestic HIV status reported at screening visit (3 women [1.8%] had unknown HIV status)",
+      "groups": [
+        {
+          "group": "HPV-positive women",
+          "numerator": 163,
+          "denominator": 166
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "Status HIV known a | 163 | 98.2"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "RESULTS › HPV prevalence and types",
+        "text": "Overall, 166 patients were HPV positive, corresponding to a positivity of 19.8%."
+      }
+    },
+    {
+      "id": "32757469-age-mean",
+      "cohort": "p408-dschang-screened",
+      "kind": "continuous-summary",
+      "endpoint": "Participant age at screening",
+      "endpointType": "clinical",
+      "population": "Women aged 30 to 49 years participating in the 3T cervical cancer screening pilot in Dschang, Cameroon (7-month preliminary period)",
+      "groupBasis": "single-group",
+      "measure": "Age",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Screened women",
+          "n": 840,
+          "summary": {
+            "statistic": "mean",
+            "value": 39.4,
+            "spread": {
+              "type": "sd",
+              "value": 5.9
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "Age (mean ± SD), y | 39.4 ± 5.9 | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "RESULTS › Socio‐demographics",
+        "text": "A total of 840 women participated in the CC screening campaign during the study period (Table 1)."
+      }
+    },
+    {
+      "id": "32757469-age-menarche",
+      "cohort": "p408-dschang-screened",
+      "kind": "continuous-summary",
+      "endpoint": "Age at menarche",
+      "endpointType": "clinical",
+      "population": "Women aged 30 to 49 years participating in the 3T cervical cancer screening pilot in Dschang, Cameroon (7-month preliminary period)",
+      "groupBasis": "single-group",
+      "measure": "Age at menarche",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Screened women",
+          "n": 840,
+          "summary": {
+            "statistic": "mean",
+            "value": 14.6,
+            "spread": {
+              "type": "sd",
+              "value": 1.8
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "Age at menarche (mean ± SD), y | 14.6 ± 1.8 | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "RESULTS › Socio‐demographics",
+        "text": "A total of 840 women participated in the CC screening campaign during the study period (Table 1)."
+      }
+    },
+    {
+      "id": "32757469-age-first-intercourse",
+      "cohort": "p408-dschang-screened",
+      "kind": "continuous-summary",
+      "endpoint": "Age at first sexual intercourse",
+      "endpointType": "clinical",
+      "population": "Women aged 30 to 49 years participating in the 3T cervical cancer screening pilot in Dschang, Cameroon (7-month preliminary period)",
+      "groupBasis": "single-group",
+      "measure": "Age at first sexual intercourse",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Screened women",
+          "n": 840,
+          "summary": {
+            "statistic": "mean",
+            "value": 18.1,
+            "spread": {
+              "type": "sd",
+              "value": 2.9
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "Age of first intercourse (mean ± SD), y | 18.1 ± 2.9 | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "RESULTS › Socio‐demographics",
+        "text": "A total of 840 women participated in the CC screening campaign during the study period (Table 1)."
+      }
+    },
+    {
+      "id": "32757469-lifetime-partners",
+      "cohort": "p408-dschang-screened",
+      "kind": "continuous-summary",
+      "endpoint": "Lifetime number of sexual partners",
+      "endpointType": "clinical",
+      "population": "Women aged 30 to 49 years participating in the 3T cervical cancer screening pilot in Dschang, Cameroon (7-month preliminary period)",
+      "groupBasis": "single-group",
+      "measure": "Lifetime sexual partners",
+      "measureUnit": "partners",
+      "groups": [
+        {
+          "group": "Screened women",
+          "n": 840,
+          "summary": {
+            "statistic": "mean",
+            "value": 4.2,
+            "spread": {
+              "type": "sd",
+              "value": 3.6
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "Number of sexual partners lifetime (mean ± SD) | 4.2 ± 3.6 | "
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "RESULTS › Socio‐demographics",
+        "text": "A total of 840 women participated in the CC screening campaign during the study period (Table 1)."
+      }
+    },
+    {
+      "id": "32757469-married-relationship",
+      "cohort": "p408-dschang-screened",
+      "kind": "observed-proportion",
+      "endpoint": "Married or in a relationship",
+      "endpointType": "clinical",
+      "population": "Women aged 30 to 49 years participating in the 3T cervical cancer screening pilot in Dschang, Cameroon (7-month preliminary period)",
+      "groupBasis": "single-group",
+      "assessment": "Self-reported marital status collected by midwife on case report form at screening",
+      "groups": [
+        {
+          "group": "Screened women",
+          "numerator": 729,
+          "denominator": 840
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "Married/ In relationship | 729 | 86.7"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "RESULTS › Socio‐demographics",
+        "text": "A total of 840 women participated in the CC screening campaign during the study period (Table 1)."
+      }
+    },
+    {
+      "id": "32757469-secondary-university-ed",
+      "cohort": "p408-dschang-screened",
+      "kind": "observed-proportion",
+      "endpoint": "Secondary education or university",
+      "endpointType": "clinical",
+      "population": "Women aged 30 to 49 years participating in the 3T cervical cancer screening pilot in Dschang, Cameroon (7-month preliminary period)",
+      "groupBasis": "single-group",
+      "assessment": "Self-reported education level collected by midwife on case report form at screening",
+      "groups": [
+        {
+          "group": "Screened women",
+          "numerator": 696,
+          "denominator": 840
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "Secondary education/ University | 696 | 82.9"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "RESULTS › Socio‐demographics",
+        "text": "A total of 840 women participated in the CC screening campaign during the study period (Table 1)."
+      }
+    },
+    {
+      "id": "32757469-professional-activity",
+      "cohort": "p408-dschang-screened",
+      "kind": "observed-proportion",
+      "endpoint": "Had a professional activity",
+      "endpointType": "clinical",
+      "population": "Women aged 30 to 49 years participating in the 3T cervical cancer screening pilot in Dschang, Cameroon (7-month preliminary period)",
+      "groupBasis": "single-group",
+      "assessment": "Self-reported occupation collected by midwife on case report form at screening",
+      "groups": [
+        {
+          "group": "Screened women",
+          "numerator": 699,
+          "denominator": 840
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "RESULTS › Socio‐demographics",
+        "text": "Most of them (n = 696; 82.9%) had completed high school and had a professional activity (n = 699; 83.2%)."
+      },
+      "context": {
+        "location": "RESULTS › Socio‐demographics",
+        "text": "A total of 840 women participated in the CC screening campaign during the study period (Table 1)."
+      }
+    },
+    {
+      "id": "32757469-partners-2-to-5",
+      "cohort": "p408-dschang-screened",
+      "kind": "observed-proportion",
+      "endpoint": "Two to five lifetime sexual partners",
+      "endpointType": "clinical",
+      "population": "Women aged 30 to 49 years participating in the 3T cervical cancer screening pilot in Dschang, Cameroon (7-month preliminary period)",
+      "groupBasis": "single-group",
+      "assessment": "Self-reported lifetime sexual partners collected by midwife on case report form at screening",
+      "groups": [
+        {
+          "group": "Screened women",
+          "numerator": 567,
+          "denominator": 840
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7541141/",
+        "location": "Table 1",
+        "text": "2‐5 | 567 | 67.5"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Variable | N | %"
+      },
+      "context": {
+        "location": "RESULTS › Socio‐demographics",
+        "text": "A total of 840 women participated in the CC screening campaign during the study period (Table 1)."
+      }
+    }
+  ]
+}

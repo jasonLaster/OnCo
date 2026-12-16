@@ -235,9 +235,14 @@ const papers: PaperInput[] = [
       "79.8% were treated at a single visit from diagnosis; follow-up was 96.4% at one month and 70.6% at six months.",
     ],
     whatItMeans: "HPV self-sampling with same-day testing and treatment, the approach WHO recommends, can work in a Cameroonian district; the hard part is reaching enough women.",
-    caveats: ["One district, early results.", "Run by a research programme, not the national health system."],
+    caveats: [
+      "One district, early seven-month pilot results reaching 8.4% of the estimated 10,000 target population.",
+      "Run by a research programme (NCT03757299), not the national health system.",
+      "Six-month follow-up (70.6%) included only women enrolled early enough to reach the visit, with 58.3% testing HPV-positive and 25% of those VIA/VILI-positive; exact numerators and denominators for single-visit treatment and follow-up are not printed in the text or tables.",
+      "Minor reporting errors appear in Results section 3.2: VIA/VILI positivity among the 166 HPV-positive women is printed as 50.0% (84/166) versus 50.6% in Tables 1 and 3 and section 3.4, and combined HPV infections (9/166) are printed as 4.1% rather than 5.4%.",
+    ],
     cancers: ["cervical"],
-    links: [doi("10.1002/cam4.3355", "Cancer Med 2020"), pubmed("32757469")] }),
+    links: [doi("10.1002/cam4.3355", "Cancer Med 2020"), pubmed("32757469"), { label: "ClinicalTrials.gov NCT03757299", url: "https://clinicaltrials.gov/study/NCT03757299" }] }),
 
   p({ id: "paper-woks-cervical-screening-disparities-cameroon-ijeh-2023", name: "Barriers to cervical screening in Cameroon: a scoping review",
     journal: "International Journal for Equity in Health", year: 2023, doi: "10.1186/s12939-023-01942-2", pmid: "37592286", authors: "Woks NIE, Anwi MM, Kefiye TB, et al.", paperType: "review",

@@ -1,8 +1,8 @@
 # Eval coverage map and gap audit
 
-The extraction baseline uses `030f40544`. The consistency baseline includes the trial corrections on top of `45796357b`
-(16 December 2026). Earlier Ask and efficiency
-measurements retain their original dates and wave numbers. Rerun each command when the corpus changes.
+The [eval registry](README.md) gives the commands and floors at `bcbf381d0` (16 December 2026).
+A floor is a requirement. The ranked gaps below preserve the original audit. The suite notes separate
+current requirements from earlier runs so a reader can tell which results came from the same corpus.
 
 ## What is measured today
 
@@ -11,12 +11,12 @@ measurements retain their original dates and wave numbers. Rerun each command wh
 | Reasoning over the argument graph | `scripts/reasoning/eval.ts` (multi-axis composite), `eval-v6` to `eval-v18`, `eval-real-world*`, `eval-multicancer-specialty`, `eval-vignettes`; logic in `src/lib/reasoning/eval-*.ts` | Synthetic histories and trial populations run through the live decision models: safety gates, rechallenge, comedication, regulatory and proof grounding, bias, tumour-board humility. Known gaps are declared and reported as GAP or STALE | Whether the rows those models stand on were extracted correctly. Every probe is about trials and drugs |
 | Quote existence | `verify-fulltext-spans.ts`, `fulltext-digest.ts --check`, `audit-quotes.ts`, `check-results.ts` | Each quote is in the paper's JATS body, table or footnote, cell order holds, and every number in a row appears in its quote | Whether the right number went under the right arm, whether an endpoint was skipped, whether the paper contradicts itself. A supplement location is a lead, not a match, unless pdftotext finds it (the Modal image has none) |
 | Extraction depth | `ingestion-audit.ts`, `ingestion-yield`, `wave-baseline.ts`, `yield-baseline.ts` | How much of each paper has been extracted, and which papers to backfill next | Correctness of what was extracted |
-| Corpus integrity | `scripts/audit.test.ts`, `npm run validate`, `src/data/*.test.ts` (30 files), `paper-identity.test.ts`, dedupe | Schema, ids, registries, duplicate records, paper identity | Content truth |
+| Corpus integrity | `scripts/audit.test.ts`, `npm run validate`, `src/data/*.test.ts`, `paper-identity.test.ts`, dedupe | Schema, ids, registries, duplicate records, paper identity | Content truth |
 | Reader-facing text and trial cards | `src/lib/tone.test.ts`, patient-safety and red-card tests, `link-sense-audit`, `eval-corpus-consistency.ts` | Tone, safety, structured trial numbers against matching full-text results, stale abstract caveats and conflict notices | Arbitrary numbers in free prose, ambiguous arms and analyses |
 | Ask | `src/lib/ask.test.ts`, `scripts/ask-recall.ts`, `eval-observational-ask.ts`, `eval-clinical-ask.ts` and `eval-safety-ask.ts` | Benchmark recall and rubric, plus retrieval, figures and caveats for 15 observational, 15 clinical and 15 safety questions. The clinical and safety suites check specific arm and denominator errors. Safety also checks toxicity attribution | Other phrasings, untested swaps and whether every sentence answers the question |
 | Held out Ask | `eval-ask-holdout.ts` | Trial and paper retrieval, endpoint figures, specified errors and caveats on 20 questions disjoint from the three Ask suites | Population-wide accuracy and errors outside the checked patterns |
-| Page cost | `page-weight.ts --check`, `audit:weight`, `audit:mobile`, `client-bundle.test.ts` | What a reader downloads, against a ratchet | – |
-| Worker cost | `ingestion-ledger.ts report`, `worker-overhead.ts`, `worker-trajectory.ts`, `agent-diagnose.ts` | Per-pool tokens, medians by provider, model and setting, before/after medians for each recorded `improve` | No regression check: nothing fails when a wave gets more expensive |
+| Page cost | `page-weight.ts --check`, `audit:weight`, `audit:mobile`, `client-bundle.test.ts` | What a reader downloads, against a ratchet | Routes outside the sample |
+| Worker cost | `ingestion-ledger.ts report`, `worker-overhead.ts`, `worker-trajectory.ts`, `agent-diagnose.ts`, `eval-efficiency.ts --check` | Per-pool tokens, medians by provider, model and setting, before/after medians for each recorded `improve` | A new setting has no rolling comparison until it has a baseline |
 | Convex edition | Mirror verification, `scripts/convex/phase3-parity-surfaces.ts` and [shadow integrations](../convex/SHADOW-RUNBOOK.md) | Materialised edition matches normalised Git on 14 of 14 tested surfaces, including Ask and rankings | End-to-end page rendering through an edition loader |
 
 ## Gaps, ranked by clinical and cost risk
@@ -38,6 +38,11 @@ measurements retain their original dates and wave numbers. Rerun each command wh
 ### Gold-standard extraction recall and precision
 
 `npx tsx scripts/reasoning/eval-extraction-gold.ts [--verbose] [--json] [--check] [--strict] [--verify-gold]`
+
+**Floors at `bcbf381d0`, 16 December 2026.** The gold fixture requires a composite of at least **0.9953**
+and **zero silent arm swaps**. The separate `--strict` check also requires every primary endpoint to match.
+
+**Extraction run, 16 December 2026, baseline `030f40544`.**
 
 The 12 papers in `scripts/reasoning/gold-extraction-cases.json` cover 64 endpoints, including 28 primary endpoints.
 All 130 gold strings matched the cached JATS XML, including the three added quotations of conflicting readings.
@@ -69,6 +74,22 @@ altered bounds and probabilities, lost conflict quotations and broken source loc
 The evaluator loads the reviewed `paperResults` registry, including ingestion pools, and the assembled reader graph.
 It checks existing quotations and attachments for consistency. The span verifier checks the underlying source text.
 
+**Floors at `bcbf381d0`, 16 December 2026.** The limits in `eval-corpus-consistency.ts:997-1002`
+apply independently. Every difference on a trial or paper, stale access caveat or unreferenced conflict fails.
+
+- **Trial cards.** At least 597 linked trials and 1,321 outcomes. At least 565 outcomes must have full-text
+  backing, with **451 outcomes compared** and **1,483 fields checked**. A skip earns no credit.
+- **Access.** Check at least 1,518 papers with body results for stale statements about access.
+- **Conflict notices.** Cover at least **2,251 rows across 515 PMIDs**. At least 515 papers must carry
+  all their notices and at least 268 must have an eligible Ask notice. Check C counts both legacy notices
+  and the [structured disclosure path](../ASK.md#when-a-paper-gives-two-values). It cannot establish
+  that a particular answer will display a notice.
+- **Paper prose.** Check at least 1,518 papers. The floors cover 2,250 conflict rows across 514 PMIDs,
+  2,220 body conflict rows, 115 comparable conflicts and 5 participant checks.
+
+**Earlier run, 16 December 2026.** The baseline includes the trial corrections on top of `45796357b`.
+The skip breakdown and corrections below belong to that run.
+
 - **A. Trial cards.** The 597 linked trials had 1,321 outcomes. For 565 outcomes the cited report or single linked
   paper had full-text results. The evaluator compared **184 outcomes (32.6%) and 613 fields**, up from 49 (8.7%)
   and 148 on the same corpus. It found **0 differences**. Skips do not count as agreement.
@@ -96,7 +117,7 @@ Each of the 381 skipped outcomes is counted once at the furthest matching stage 
 | Competing analyses or estimates | 2 |
 | Aligned row without a comparable numeric field | 0 |
 
-The trial cards now agree with the raw article XML on all seven previously flagged fields.
+The trial cards then agreed with the raw article XML on all seven previously flagged fields.
 
 | Trial and source | Verified correction |
 | --- | --- |
@@ -104,7 +125,7 @@ The trial cards now agree with the raw article XML on all seven previously flagg
 | [FIREFLY-1, PMID 37978284](https://pmc.ncbi.nlm.nih.gov/articles/PMC10803270/), Table 2 | Arm 1 enrolled 77 patients. Among patients evaluable for response, RANO-HGG recorded 46/69 and RAPNO recorded 39/76. |
 | [IFM 2009, PMID 28379796](https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/), Results and Table 2 | Both report P = 0.006 for complete response. The card and result row disclose that the [indexed abstract](https://pubmed.ncbi.nlm.nih.gov/28379796/) reports P = 0.03. |
 
-The ratchet preserves coverage and fails on any trial difference, stale caveat or unreferenced conflict.
+The ratchet also checks differences in paper prose.
 Tests reintroduce all seven errors, restore the old NALA P value with its disclosure intact, change the
 I-PREDICT denominator, restore stale access statements and remove one notice from a record with several conflicts.
 
@@ -112,21 +133,32 @@ I-PREDICT denominator, restore stale access statements and remove one notice fro
 
 `npx tsx scripts/reasoning/eval-efficiency.ts [--json] [--check] [--wave W] [--window N] [--thresholds FILE]`
 
+**Check at `bcbf381d0`, 16 December 2026.** The limit is zero regressions. Running
+`npx tsx scripts/reasoning/eval-efficiency.ts --json` on the committed ledger counted 252 eligible pools.
+Wave 74 had **4 regressions in 7 comparisons**. The check excludes rescued pools and non-pool work.
+
 Per pool, from `ingestion-ledger.ts report()` so the pools, settings and verified counts match the ledger report:
 input, uncached and output tokens per verified result, first-batch pass, Modal batches, failed-command rate, and the
 `read file`, `digest (paper text)` and `pool kit` residency shares. `--check` compares the latest wave with the previous
 three waves of the same setting (tolerances: +25% tokens, −25 points first-batch pass, +1 Modal batch, +5 points failed
 commands, +15 points `read file`); `--thresholds` adds absolute limits. No existing floor was changed.
 
-Baseline (214 pools): `claude-sonnet-5-5/medium` 39k input, 1,431 uncached and 308 output tokens per verified result,
+**Earlier run, 15 December 2026, `cee4bb223` (214 pools).** `claude-sonnet-5-5/medium` 39k input, 1,431 uncached and 308 output tokens per verified result,
 first batch 85.2%; `gemini-4-neon/high` 30k, 1,790 and 677, first batch 92.3%; `gpt-6.3-astra/high` 77k, 1,246 and 224,
-first batch 9.8%. The check on wave 56 reports two regressions (above); `--check` exits 1 on this ledger.
+first batch 9.8%. Wave 56 had two regressions (above).
 
 ### Held out Ask
 
 `npx tsx scripts/reasoning/eval-ask-holdout.ts [--verbose] [--json] [--check] [--verify-gold] [--jats-dir DIR]`
 
-On 16 December 2026, Ask at `785b8b319` passed **8 of 20** new questions. It found the target trial or paper
+**Floors at `bcbf381d0`, 16 December 2026.** The frozen set requires **11 of 20 passes**.
+The other minima are 19 targets retrieved, **12 answers with all figures**, 20 without a specified
+error and 1 required caveat stated. The [registry](README.md) lists the separate floors for each group.
+Keep the questions and expected answers out of development. Compare aggregate counts only.
+
+**Earlier runs, 16 December 2026.**
+
+Ask at `785b8b319` passed **8 of 20** new questions. It found the target trial or paper
 for 19, but only eight answers gave every requested figure. The earlier observational (13/15), clinical (15/15)
 and safety (15/15) questions guided development. These 20 questions and their gold rows were fixed before
 running Ask. They sample distinct studies with accessible full text, so the result describes this small set.
@@ -156,38 +188,19 @@ original 4/7. Synthetic tests show that a matching safety endpoint can survive a
 event name alongside an efficacy question. Aggregate results cannot identify which cases took that path.
 The overall pass and figure floors rose to 11 and 12, and the clinical floors to 6 and 7.
 
-Observational figures and required caveats remain gaps. All six observational targets were found.
-Three answers omitted figures available in the passages and two lacked figures in the passages.
-A source conflict notice alone cannot supply every required qualification. Only one of five was stated.
+In the v3 run, all six observational targets were found. Three answers omitted figures in the
+passages and two needed figures absent from those passages. Only one of five required caveats
+appeared across the set.
 
-Keep `ask-holdout-probes.json` separate from development. Its test pins the questions and gold, rejects duplicate
-questions, PMIDs and trial IDs, and checks all three development files. The scorer also checks graph-linked
-trials and registry numbers, including reports with no explicit trial ID. Do not tune Ask to these cases.
-If they guide future changes, treat subsequent runs as regression checks and reserve a fresh set for generalization.
+In the original run the first failure was retrieval for 1 question. Record passages lacked a requested
+figure in context for 4 questions. Composition omitted an available figure for 7. These are counts
+from that earlier run. Four missing caveats overlapped other failures. No answer failed on a caveat
+alone. The recorded `--verify-gold` check verified all 20 against cached article XML.
 
-The default `askHarness().ask()` must consult or cite a target. Only the sentences shown to the reader count
-for figures and qualifications. Each probe checks specific wrong assignments anywhere in the answer.
-An answer that omits the endpoint can avoid all these errors and still fail. The scorer uses targeted patterns
-and cannot rule out other errors. The five qualifications cover the [CURB abstract and Results](https://pmc.ncbi.nlm.nih.gov/articles/PMC10880046/),
-the [Goma Results and Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/), the EPOCH-R cycle denominator,
-the ACIS treated population and the dose-limiting nature of the GD2 CAR T toxicity.
+The test pins the frozen questions and gold together and checks for overlap with development sets.
+Only displayed sentences earn credit for figures and caveats. An omission can avoid all specified
+errors and still fail. If the set informs development, reserve fresh questions for independent evaluation.
 
-| First failure | Count | Probes |
-| --- | ---: | --- |
-| Retrieval | 1 | ACIS |
-| Record passages lacked at least one requested figure in context | 4 | CURB, GD2 CAR T, Costa Rica, Madagascar |
-| Composition omitted figures available in the record passages | 7 | RxPONDER, OUTBACK, CS-003, EPOCH-R, Kuwait, Paraguay, whole-genome doubling |
-
-The record diagnostic checks trial and paper passages separately from the verified structured result rows.
-Four missing caveats coincided with earlier failures. No answer failed solely on a caveat or triggered a specified
-wrong assignment. Manual review of the first run found that the Goma answer repeated the biopsy fraction
-in a separate sentence reporting the discrepancy. The scorer accepts that link only when the endpoint sentence
-has both counts and the conflict sentence repeats their fraction. The gold verifier also normalizes the decimal
-dot used for the CURB P value.
-
-Every run checks the pinned fields against `paperResults`. With `--verify-gold`, all 20 passed article identity,
-passage, figure and applicable heading, context and conflict checks against cached JATS XML. A cache miss
-under `~/.cache/onco-jats` triggers a fetch from PMC Open Data on S3 with the usual XML fallbacks.
 An explicit `--jats-dir` requires local files. Missing or mismatched evidence fails verification.
 `--check` enforces the measured pass and component counts overall and within each group.
 The public scoreboard shows aggregate counts only. Passing its floor means matching or exceeding the baseline.
@@ -196,7 +209,10 @@ The public scoreboard shows aggregate counts only. Passing its floor means match
 
 `npx tsx scripts/reasoning/eval-clinical-ask.ts [--verbose] [--json] [--check] [--verify-gold] [--jats-dir DIR]`
 
-On 16 December 2026 the original 15 questions went from **3/15 to 15/15**. The baseline on
+**Floors at `bcbf381d0`, 16 December 2026.** All 15 must pass, find the target and state all figures.
+The suite also requires all 4 error checks and all 4 caveats.
+
+**Development run, `dd0a0f9e5`.** On 16 December 2026 the original 15 questions went from **3/15 to 15/15**. The baseline on
 `fa91a3939` reproduced on `56f7d34de`. The new counts are the floors in `scripts/reasoning/clinical-ask-probes.json`.
 
 | Measure | Before | After |
@@ -241,7 +257,10 @@ the rows’ recorded quotations.
 
 `npx tsx scripts/reasoning/eval-safety-ask.ts [--check] [--verbose] [--json] [--verify-gold] [--jats-dir DIR]`
 
-On 16 December 2026, **1 of 15** questions passed on `e841f6c30`, reproduced on `b993a75b7`.
+**Floors at `bcbf381d0`, 16 December 2026.** All 15 must pass, find the target, state all figures
+and avoid the specified errors. All 6 required caveats must appear.
+
+**Development run, `0e193cabb`.** On 16 December 2026, **1 of 15** questions passed on `e841f6c30`, reproduced on `b993a75b7`.
 Only TOWER passed. After Ask began selecting safety results from a single matching report, **15 of 15**
 passed. The right column sets the floors in `scripts/reasoning/safety-ask-probes.json`.
 
@@ -290,7 +309,11 @@ The overall grade 3–4 treatment-related rate is a separate endpoint without a 
 
 `npx tsx scripts/reasoning/eval-observational-ask.ts [--verbose] [--json] [--check] [--verify-gold]`
 
-Fifteen questions in `scripts/reasoning/observational-ask-probes.json`, one per paper assigned in waves 53–56, through
+**Floor at `bcbf381d0`, 16 December 2026.** The fixture requires **14 of 15 passes**.
+It has no separate minimum for retrieval, figures or caveats.
+
+**Earlier run, 15 December 2026, `33e80e436`.** The questions in `scripts/reasoning/observational-ask-probes.json`
+covered one paper each from waves 53 to 56. They ran through
 the same retrieval and composition path that `ask.test.ts` holds to a floor. Baseline **3/15** (Senegal HPV, Philippines
 workforce, Nepal urban and rural pass). Gaps:
 
@@ -304,7 +327,7 @@ workforce, Nepal urban and rural pass). Gaps:
   drops it; Iran's Table 2 reversal and Bamako's 634 vs 1,633 liver cases are recorded only in result rows, not in the
   record text Ask reads.
 
-**15 December 2026: 13/15** (floor raised to 13). Ask now reads a paper's reviewed result rows (`src/lib/ask.ts`):
+**15 December 2026, `4960d02f8`, 13/15** (floor raised to 13). Ask now reads a paper's reviewed result rows (`src/lib/ask.ts`):
 
 - On a question that asks for a quantity, a paper in the answer adds its best sentence stating a figure its result
   rows quote, when that row measures what the sentence names (a word of its endpoint) and, for "die sooner" or "how
@@ -329,7 +352,7 @@ floor, with the probes unchanged at 13/15. Two gaps remained at that point.
   (breast 20.2%) that answer "which cancers are diagnosed most"; the sentence that has them shares no word with the
   question.
 
-**16 December 2026, General Ask Synthesis v3.** Observational development reached 14/15, now the
+**16 December 2026, General Ask Synthesis v3, `51c801f93`.** Observational development reached 14/15, now the
 floor. The target was retrieved and all figures were stated for 14/15, with all three caveats.
 The northwest Syria answer now includes the registry shares. The China paper remains outside the
 top six. Clinical and safety development each passed 15/15. Extractive recall was 0.4310 and the

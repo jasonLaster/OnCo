@@ -11,6 +11,7 @@
  * bundle through the region switcher).
  */
 import type { PaperResult } from "./paper-result";
+import { asksForSafety, safetyConflict, stopped, adverse } from "./ask-safety";
 import { trialFigures, trialConflict, asksForTrialFigure, matchingOutcomes } from "./ask-trial-results";
 import { composeAnswer, recordFromEntity, sentences, type Answer, type AskRecord, type Cited, type EntityLike, type Source } from "./ask";
 import { regionCode, regionFromQuestion, shortName, type AskIndexEntry } from "./ask-index";
@@ -517,6 +518,23 @@ function tTrials(c: Ctx, r: AskEntityRecord): boolean {
   return true;
 }
 
+function safetyNotes(question: string, rows: { row: { source: { text: string } }; report: AskEntityRecord }[]) {
+  const notes: string[] = [];
+  for (const { row } of rows) {
+    // Keep qualifications from the selected row itself, never a neighbouring event.
+    for (const line of sentences(row.source.text)) {
+      if (/\b(?:none (?:were )?fatal|no (?:fatal|deaths)|non[- ]?fatal)\b/i.test(line) ||
+          (/\bgrad(?:ed|ing)\b/i.test(question) && /\b(?:graded|grading|criteria)\b/i.test(line))) notes.push(line);
+    }
+  }
+  const paper = rows[0]?.report.entity;
+  if (stopped.test(question) && !rows.some(x => stopped.test(x.row.source.text))) {
+    const finding = paper?.findings?.flatMap(sentences).find(s => stopped.test(s) && adverse.test(s));
+    if (finding) notes.push(finding);
+  }
+  return notes;
+}
+
 function tResults(c: Ctx, r: AskEntityRecord): boolean {
   const s = toSource(r), e = r.entity;
   const reports = e.kind === "paper" ? [r] : c.related.filter(x => x.entity.kind === "paper");
@@ -538,11 +556,20 @@ function tResults(c: Ctx, r: AskEntityRecord): boolean {
         c.b.add(src, text, "reported result");
         c.b.add(src, row.sourceConflict?.note, "source conflict");
       }
-      if (!rows.some(x => x.row.sourceConflict)) {
+      if (asksForSafety(c.question)) {
+        for (const record of [report, r]) {
+          if (c.b.add(toSource(record), record.entity.caveats?.find(note => safetyConflict(note, c.question)), "source conflict")) break;
+        }
+        for (const note of safetyNotes(c.question, rows)) c.b.add(src, note, "reported result");
+      } else if (!rows.some(x => x.row.sourceConflict)) {
         for (const record of [report, r]) {
           if (c.b.add(toSource(record), trialConflict(record, rows.map(x => x.text).join(" "), false), "source conflict")) break;
         }
       }
+      return true;
+    }
+    if (asksForSafety(c.question)) {
+      c.b.add(s, "OnCo could not match this safety question to a reviewed result in the reports checked.", "reported result");
       return true;
     }
   }

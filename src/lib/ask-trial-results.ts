@@ -3,12 +3,13 @@
 import type { AskEntityRecord } from "./ask-compose";
 import type { PaperResult } from "./paper-result";
 import { figuresOf, trialOutcome } from "./ask";
+import { asksForSafety, safetyFigures } from "./ask-safety";
 import { tokenize } from "./semantic";
 
 type Clinical = Extract<PaperResult, { kind: "observed-proportion" | "reported-percentage" | "median-time-to-event" | "landmark-rate" | "relative-effect" }>;
 
 export function asksForTrialFigure(q: string): boolean {
-  return /\b(?:how many|percentages?|proportions?|rates?|responded|evaluable|denominators?|survival|median|(?:hazard|risk|odds) ratio|p[- ]values?|ORR|PFS|OS|EFS|DFS|HR)\b/i.test(q);
+  return asksForSafety(q) || /\b(?:how many|percentages?|proportions?|rates?|responded|evaluable|denominators?|survival|median|(?:hazard|risk|odds) ratio|p[- ]values?|ORR|PFS|OS|EFS|DFS|HR)\b/i.test(q);
 }
 
 // Normalise the language of the question, never the wording or figures shown to the reader.
@@ -58,12 +59,25 @@ function formatResult(r: Clinical): string | undefined {
 export function trialFigures(question: string, reports: AskEntityRecord[], trialName = "") {
   const asked = new Set(words(question));
   for (const word of words(trialName)) asked.delete(word);
+  const match = (s: string) => words(s).filter(w => asked.has(w));
   const time = duration(question);
   const followUp = /\bfollow[- ]?up\b/i.test(question);
   const first = /\b(?:first|initial|original) (?:report|analysis|publication)\b/i.test(question);
+  if (asksForSafety(question)) {
+    const choices = reports.map(report => {
+      const title = report.entity.name;
+      const cut = duration(title);
+      const sameTime = time && cut?.value === time.value && cut.unit === time.unit;
+      const rows = safetyFigures(question, report);
+      const score = rows.reduce((total, r) => total + r.score, 0) + match(title).length;
+      return { rows, score, sameTime, year: report.entity.year ?? 0 };
+    }).filter(c => c.rows.length);
+    choices.sort((a, b) => Number(!!b.sameTime) - Number(!!a.sameTime) ||
+      (first && a.year && b.year ? a.year - b.year : 0) || b.score - a.score || b.year - a.year);
+    return choices[0]?.rows ?? [];
+  }
   const multi = /\b(?:and|or|both)\b/i.test(question);
   const ratio = /\b(hazard|odds|risk|rate) ratio\b/i.exec(question)?.[1].toLowerCase() ?? (/\bHR\b/.test(question) ? "hazard" : undefined);
-  const match = (s: string) => words(s).filter(w => asked.has(w));
   const candidates = reports.flatMap(report => {
     const e = report.entity;
     const titleTime = duration(e.name);

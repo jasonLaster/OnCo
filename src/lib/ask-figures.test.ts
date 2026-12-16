@@ -181,4 +181,72 @@ describe("named trial results from a linked publication", () => {
     expect(answerText(a)).toContain("median 12 months (n = 30) versus B, median 8 months (n = 29), P < 0.01");
     expect(answerText(a)).not.toContain("abstract");
   });
+
+  const safety: PaperResult = {
+    kind: "observed-proportion", endpointType: "safety", endpoint: "Grade 3 or 4 treatment-related adverse events",
+    adverseEventGrade: { minimum: 3, maximum: 4 }, analysisSet: "safety", groupBasis: "assigned-treatment",
+    population: "Participants who received a dose", assessment: "During treatment",
+    groups: [{ group: "A", numerator: 4, denominator: 20 }, { group: "B", numerator: 3, denominator: 30 }],
+    source: { section: "full-text", text: "Related events | 4 (20%) | 3 (10%)" },
+    sourceConflict: { location: "Abstract", text: "Any grade", note: "The abstract includes mild events. The table separates grades." },
+  };
+
+  it("keeps the safety denominators, printed rates and conflict away from the efficacy result", async () => {
+    const a = await ask("What were the rates of grade 3–4 treatment-related adverse events in SAMPLE-42?", [landmark, safety]);
+    const text = answerText(a);
+    expect(text).toContain("Participants who received a dose");
+    expect(text).toContain("A, 4 of 20 (20%) versus B, 3 of 30 (10%)");
+    expect(text).toContain(safety.sourceConflict!.note);
+    expect(text).not.toContain("62%");
+    expect(a.sources.map(s => s.id)).toEqual(["report"]);
+  });
+
+  it("does not manufacture rates from counts or borrow the next arm's percentage", async () => {
+    const a = await ask("How many had grade 3 or 4 adverse events in SAMPLE-42?", [
+      { ...safety, source: { section: "full-text", text: "Events | 3 (10%) | 4 (20%)" } },
+    ]);
+    expect(answerText(a)).toContain("A, 4 of 20 versus B, 3 of 30");
+    expect(answerText(a)).not.toContain("%");
+  });
+
+  it("matches table cells by arm and distinguishes any grade from grade 3 or higher", async () => {
+    const a = await ask("How common was grade 3+ CRS in SAMPLE-42?", [landmark, {
+      kind: "adverse-event-table", population: "Treated participants", groupBasis: "assigned-treatment",
+      groups: [{ group: "A", denominator: 20 }, { group: "B", denominator: 30 }],
+      events: [
+        { term: "Cytokine release syndrome", adverseEventGrade: { minimum: 1, maximum: 5 }, counts: [{ group: "A", n: 9 }] },
+        { term: "Cytokine release syndrome", adverseEventGrade: { minimum: 3 }, counts: [{ group: "B", n: 0 }, { group: "A", n: 2 }] },
+      ], source: { section: "full-text", text: "Cytokine release syndrome | 9 | 0 | 2" },
+    }]);
+    expect(answerText(a)).toContain("grade 3 or higher: B, 0 of 30 versus A, 2 of 20");
+    expect(answerText(a)).not.toContain("9 of 20");
+  });
+
+  it("keeps a row's severity qualification and a relevant record caveat even without shared figures", async () => {
+    const note = "The abstract and body describe different adverse event grades.";
+    const study = { ...trial, entity: { ...trial.entity, caveats: ["The abstract omits survival data.", note] } };
+    const a = await ask("Were any cases of ILD fatal in SAMPLE-42?", [{
+      ...safety, endpoint: "Interstitial lung disease", adverseEventGrade: { minimum: 1, maximum: 2 },
+      sourceConflict: undefined, source: { section: "full-text", text: "All cases were grades 1 or 2 and none were fatal." },
+    }], study);
+    expect(answerText(a)).toContain("grades 1 or 2 and none were fatal");
+    expect(answerText(a)).toContain(note);
+    expect(answerText(a)).not.toContain("survival");
+    expect(a.sources[a.sentences.find(s => s.text === note)!.cite - 1].id).toBe("sample");
+  });
+
+  it("does not supply a denominator for a count-only safety result", async () => {
+    const a = await ask("How many treatment-related deaths were there in SAMPLE-42?", [landmark, {
+      kind: "event-count", endpointType: "safety", endpoint: "Treatment-related deaths", groupBasis: "single-group",
+      population: "Safety cohort", groups: [{ group: "A", events: 0 }],
+      source: { section: "full-text", text: "No treatment-related deaths occurred." },
+    }]);
+    expect(answerText(a)).toContain("Treatment-related deaths: A, 0.");
+    expect(answerText(a)).not.toContain("0 of");
+  });
+
+  it("withholds the headline when only a different grade was reported", async () => {
+    const a = await ask("How common were grade 5 adverse events in SAMPLE-42?", [landmark, safety]);
+    expect(answerText(a)).not.toMatch(/62%|4 of 20/);
+  });
 });

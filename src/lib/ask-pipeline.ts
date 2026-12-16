@@ -6,6 +6,7 @@
  *
  * Pure and browser-safe.
  */
+import { asksForSafety } from "./ask-safety";
 import { asksForTrialFigure } from "./ask-trial-results";
 import { askedWords, tokenize } from "./semantic";
 import { retrieveIds, type Source } from "./ask";
@@ -87,19 +88,30 @@ export async function answerQuestion(question: string, deps: AskDeps): Promise<A
   deps.onStep?.("Finding records");
   // "Smith's study of ..." can otherwise resolve to an unrelated trial acronym. Inspect a few
   // topical papers, then require the actual first author before selecting a report.
-  const figure = !deps.pin && asksForTrialFigure(question) && ["general", "results", "biomarkers", "trials", "compare", "define"].includes(a.intent);
-  const author = figure && /\b([\p{L}-]+)['’]s (?:[\w-]+ ){0,3}(?:study|trial|report|analysis)\b/iu.exec(question)?.[1].toLowerCase();
+  const safety = !deps.pin && asksForSafety(question);
+  const figure = !deps.pin && asksForTrialFigure(question) &&
+    (["general", "results", "biomarkers", "trials", "compare", "define"].includes(a.intent) ||
+      (safety && ["side-effects", "prognosis"].includes(a.intent)));
+  const author = figure && /\b([\p{L}-]+)['’]s? (?:[\w-]+ ){0,3}(?:study|trial|report|analysis)\b/iu.exec(question)?.[1].toLowerCase();
   if (author) a.entities = a.entities.filter(x => x.entry.kind !== "trial" || x.pattern.toLowerCase() !== author);
   const trials = a.entities.filter(x => x.strong && x.entry.kind === "trial");
-  const trial = figure && trials.length === 1 ? trials[0].entry : undefined;
-  if (trial) a.intent = "results";
-  const lexical = deps.lexical(question, 12), concept = deps.concept(question, author ? 40 : 12);
+  const lexical = deps.lexical(question, 12), concept = deps.concept(question, author ? 100 : 12);
   const topicWords = new Set(author ? askedWords(question) : []);
+  // A surname in a paper slug is a retrieval hint only. Verify the byline after loading.
   const papers = author ? unique([...concept, ...lexical]).filter(id => {
     const e = lookup(id);
     return e?.kind === "paper" && new Set(tokenize(e.name).filter(w => topicWords.has(w))).size >= 2;
-  }).slice(0, 4) : [];
+  }).sort((a, b) => Number(b.split("-").includes(author)) - Number(a.split("-").includes(author))).slice(0, 4) : [];
   const retrieved = retrieveIds(lexical.map((id) => ({ id })), concept.slice(0, 12).map((id) => ({ id })), ASK_FETCH, { question, lookup: (id) => { const en = byId.get(id); return en && { kind: en.kind, names: [en.name, ...en.aliases], status: en.status, approved: en.approved, cls: en.cls }; } });
+
+  // A joint protocol can be named by just one of its slash-separated study codes.
+  const asWords = (s: string) => " " + s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
+  const codes = figure && safety && !trials.length ? retrieved.map(lookup).filter((e): e is AskIndexEntry =>
+    e?.kind === "trial" && e.name.includes("/") && e.name.split("/").some(code =>
+      /[A-Z]/.test(code) && /\d/.test(code) && code.trim().length >= 5 &&
+      asWords(question).includes(asWords(code)))) : [];
+  const trial = figure && trials.length === 1 ? trials[0].entry : codes.length === 1 ? codes[0] : undefined;
+  if (trial) a.intent = "results";
 
   // Candidates for the primary record: what the question named, then the curated pair's records.
   type Cand = { entry: AskIndexEntry; strong: boolean; order: number; fromPair?: boolean };
@@ -153,6 +165,17 @@ export async function answerQuestion(question: string, deps: AskDeps): Promise<A
     const report = papers.map(id => loaded.get(id)?.entity).find(e =>
       e?.reportedResults?.length && e.authors?.split(/[ ,]/)[0].toLowerCase() === author);
     if (report) { primaryEntry = lookup(report.id); primaryStrong = true; a.intent = "results"; }
+  }
+
+  // A named pooled analysis has its own population, distinct from a drug label.
+  if (figure && safety && !trial && !author && /\bpooled (?:analysis|report|studies)\b/i.test(question)) {
+    const topic = new Set(askedWords(question));
+    const medicines = a.entities.filter(x => x.strong && x.entry.kind === "drug");
+    const pooled = [...loaded.values()].filter(({ entity: e }) => e.kind === "paper" &&
+      /\bpooled\b/i.test(e.name) && e.reportedResults?.length &&
+      medicines.every(m => m.entry.aliases.some(name => asWords(e.name).includes(asWords(name)))) &&
+      new Set(tokenize(e.name).filter(w => topic.has(w))).size >= 4);
+    if (pooled.length === 1) { primaryEntry = lookup(pooled[0].entity.id); primaryStrong = true; a.intent = "results"; }
   }
 
   const primary = primaryEntry ? loaded.get(primaryEntry.id) : undefined;

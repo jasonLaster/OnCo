@@ -36,7 +36,7 @@ describe("safety and toxicity Ask", () => {
       expect(p.question.endsWith("?")).toBe(true);
       expect(score(p.id, "").missing.length).toBeGreaterThan(0);
     }
-    expect(file.floors).toEqual({ passed: 1, retrieved: 14, figuresStated: 2, trapsAvoided: 15, caveatsStated: 2 });
+    expect(file.floors).toEqual({ passed: 15, retrieved: 15, figuresStated: 15, trapsAvoided: 15, caveatsStated: 6 });
   });
 
   it.each(file.probes)("recognises a complete answer for $id", p => {

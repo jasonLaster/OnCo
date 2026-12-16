@@ -275,31 +275,38 @@ export function claudeTranscriptsFor(worktree: string, root = join(homedir(), ".
 
 const WORKTREE_PATH = /(\/[^\s"'`]*\/worktrees\/[^/\s"'`]+\/[^/\s"'`;&|)]+)/g;
 
-/** Every Antigravity worker transcript whose tool calls name exactly one worktree (in any string argument: a
- * file path, a command line or a working directory) and that never delegated, so a coordinator is never matched. */
+/** Every Antigravity worker transcript, keyed by the worktree it worked in. The harness does not record a working
+ * directory, so it is inferred: worktree paths named in tool arguments (a file path, a command line) count three
+ * times, paths that appear in tool output once, and one worktree must hold at least 80% of the weight. A transcript
+ * that delegated is a coordinator and is never matched. */
 export function antigravityIndex(root = join(homedir(), ".t3", "userdata", "providers", "antigravity")) {
   const out = new Map<string, string[]>();
   for (const f of walk(root)) {
     if (!f.endsWith("/.system_generated/logs/transcript.jsonl")) continue;
-    const worktrees = new Set<string>();
+    const weight = new Map<string, number>();
+    const add = (text: string, w: number) => {
+      for (const m of text.matchAll(WORKTREE_PATH)) weight.set(m[1], (weight.get(m[1]) ?? 0) + w);
+    };
     let delegates = false;
     try {
       for (const line of readFileSync(f, "utf8").split("\n")) {
-        if (!line || !line.includes("PLANNER_RESPONSE")) continue;
+        if (!line || !line.includes("/worktrees/") && !line.includes("delegate_task")) continue;
         const o = JSON.parse(line);
-        if (o.type !== "PLANNER_RESPONSE" || !Array.isArray(o.tool_calls)) continue;
+        if (o.type === "GENERIC" && typeof o.content === "string") add(o.content, 1);
+        if (o.type !== "PLANNER_RESPONSE") continue;
+        // The agent's own messages (its handoff links the files it wrote) also name its worktree.
+        for (const value of Object.values(o)) if (typeof value === "string") add(value, 1);
+        if (!Array.isArray(o.tool_calls)) continue;
         for (const tc of o.tool_calls) {
           if (typeof tc?.name === "string" && tc.name.includes("delegate_task")) { delegates = true; break; }
-          for (const value of Object.values(tc?.args ?? {})) {
-            if (typeof value !== "string") continue;
-            for (const m of value.matchAll(WORKTREE_PATH)) worktrees.add(m[1]);
-          }
+          for (const value of Object.values(tc?.args ?? {})) if (typeof value === "string") add(value, 3);
         }
-        if (delegates || worktrees.size > 1) break;
+        if (delegates) break;
       }
     } catch { continue; }
-    if (!delegates && worktrees.size === 1) {
-      const dir = [...worktrees][0];
+    const total = [...weight.values()].reduce((a, b) => a + b, 0);
+    const [dir, top] = [...weight.entries()].sort((a, b) => b[1] - a[1])[0] ?? [];
+    if (!delegates && dir && top! >= 0.8 * total) {
       if (!out.has(dir)) out.set(dir, []);
       out.get(dir)!.push(f);
     }

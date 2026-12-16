@@ -1455,7 +1455,7 @@ export function numericText(text: string, decimalSeparator?: ","): string {
     // A comma after a decimal fraction separates bounds ("0.1711,468.249").
     : normalized.replace(/(?<![\d.])\d+(?:,\d{3})+(?!\d)/g, n => n.replaceAll(",", ""));
   return decimals
-    .replace(/(\d+(?:\.\d+)?)\s*(?:[x×]|\\?times)\s*10\s*\^?\s*\{?\s*(-{1,2})?\s*(\d+)\}?/g, (_, m, sign, e) => `${m} ${String(Number(`${m}e${sign ? "-" : ""}${e}`))}`)
+    .replace(/(\d+(?:\.\d+)?)\s*(?:[x×*]|\\?times)\s*10\s*\^?\s*\{?\s*(-{1,2})?\s*(\d+)\}?/g, (_, m, sign, e) => `${m} ${String(Number(`${m}e${sign ? "-" : ""}${e}`))}`)
     // Bare flattened powers of ten printed for p/q values ("P < 10−3", "p=10-8", "10^-6");
     // require a p/q operator or explicit caret so ranges like "10-12 months" are never rewritten.
     .replace(/(\b[pq]\s*[=<>≤≥]\s*)10\s*\^?\s*\{?\s*-\s*(\d+)\}?/gi, (m, _prefix, e) => `${m} ${String(Number(`1e-${e}`))}`)

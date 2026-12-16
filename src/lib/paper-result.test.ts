@@ -1385,6 +1385,8 @@ describe("bare flattened powers of ten and multiplicative words", () => {
     expect(numericText("P < 10−3, p=10-8, q<10-16, and 10^-6")).toContain("1e-8");
     expect(numericText("P < 10−3, p=10-8, q<10-16, and 10^-6")).toContain("1e-16");
     expect(numericText("P < 10−3, p=10-8, q<10-16, and 10^-6")).toContain("0.000001");
+    expect(numericText("p = 4*10−4 and 3.7*10−8")).toContain("0.0004");
+    expect(numericText("p = 4*10−4 and 3.7*10−8")).toContain("3.7e-8");
     expect(numericText("follow-up was 10-12 months")).toBe("follow-up was 10-12 months");
   });
 

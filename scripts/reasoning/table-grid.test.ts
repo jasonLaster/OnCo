@@ -45,7 +45,7 @@ describe("JATS table geometry and independent quotation checks", () => {
     const result = tableGrid(xml, "123", "PMC456"), t = result.tables[0];
     expect(t.paths).toEqual([["Variable"], ["Period 2008–2014", "A (n = 1 600)"], ["Period 2008–2014", "B (n = 90)"], ["P value"]]);
     expect(t.candidates[0].contextHeader).toEqual({ location: "Table 1", text: "A (n = 1 600) | B (n = 90)" });
-    expect(t.candidates[0].source.text).toBe("Casesa | 1 200 (75%) | 9 (10%) | <0.001");
+    expect(t.candidates[0].source.text).toBe("Cases a | 1 200 (75%) | 9 (10%) | <0.001");
     expect(t.candidates[0].cells[1].parsed).toMatchObject({ kind: "n-percent", n: 1200, percent: 75 });
     expect(t.candidates[1].source.text).toContain("−1.0 (−1.3–−0.8)");
     expect(t.candidates[1].flags).toEqual(["c4:blank-p"]);
@@ -68,9 +68,21 @@ describe("JATS table geometry and independent quotation checks", () => {
     const t = grid(table(`<tr><th/><th colspan="3">Cases</th><th rowspan="2">95% CI</th></tr>
       <tr><th/><th>Male</th><th>Female</th><th>Total</th></tr>`,
       `<tr><td>A</td><td>10<xref ref-type="table-fn">1</xref></td><td>20</td><td>29</td><td>1.6–1.2</td></tr>`)).tables[0];
-    expect(t.candidates[0].source.text).toContain("101 | 20");
+    expect(t.candidates[0].source.text).toContain("10 1 | 20");
     expect(t.candidates[0].cells[1].parsed).toMatchObject({ value: 10 });
     expect(t.candidates[0].flags).toEqual(["c4:check-total", "c5:reversed-bounds"]);
+  });
+
+  it("separates bare and referenced markers without parsing powers as estimates", () => {
+    const t = grid(table("<tr><th>Label</th><th>RR</th><th>RR</th><th>RR</th><th>RR</th></tr>",
+      `<tr><td>Model<sup>a</sup></td><td>1.02<sup><xref ref-type="table-fn">1</xref></sup></td>
+        <td>0.79<sup>2</sup></td><td>0.80<xref ref-type="table-fn">3</xref></td><td>0.82<fn>4</fn></td></tr>
+       <tr><td>Units</td><td>10<sup>-6</sup></td><td>10<sup>−16</sup></td><td>m<sup>2</sup></td><td>× 10<sup>9</sup></td></tr>`)).tables[0];
+    const [rates, units] = t.candidates;
+    expect(rates.source.text).toBe("Model a | 1.02 1 | 0.79 2 | 0.80 3 | 0.82 4");
+    expect(rates.cells.slice(1).map(c => c.parsed)).toMatchObject([{ value: 1.02 }, { value: 0.79 }, { value: 0.80 }, { value: 0.82 }]);
+    expect(units.source.text).toBe("Units | 10^-6 | 10^−16 | m^2 | × 10^9");
+    expect(units.cells.slice(1).map(c => c.parsed.kind)).toEqual(Array(4).fill("text"));
   });
 
   it("checks swapped percentages against an explicit total and respects rounding", () => {

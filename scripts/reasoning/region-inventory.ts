@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
 import { z } from "zod";
-import { squash } from "./jats-text";
+import { detachTableNote, prepareTableCells, squash } from "./jats-text";
 
 const parser = "jats-1";
 export const digestOf = (data: string | Buffer) => createHash("sha256").update(data).digest("hex");
@@ -28,6 +28,7 @@ function extract(xml: string) {
   // Match the grid and span verifier before reading cell, row or header text.
   for (const br of article.querySelectorAll("break")) br.replaceWith(" ");
   spaceFigureCaptions(article);
+  prepareTableCells(article);
   const regions: Region[] = [];
   const pathOf = (element: Element) => {
     const path: string[] = [];
@@ -45,6 +46,10 @@ function extract(xml: string) {
       const id = "t" + ++table;
       path.push(clean(e.querySelector("label")), clean(e.querySelector("caption")));
       const notes = Array.from(e.querySelectorAll("table-wrap-foot"), clean);
+      for (const fn of e.querySelectorAll("td fn, th fn")) {
+        notes.push(clean(fn));
+        detachTableNote(fn);
+      }
       const occupied: number[] = [], headers: string[][] = [];
       const rows = e.querySelectorAll("tr");
       if (!rows.length) regions.push({ id, kind: "figure", path, text: path.join(" "), assets: Array.from(e.querySelectorAll("graphic"), href).filter(Boolean) as string[] });
@@ -82,7 +87,7 @@ function extract(xml: string) {
 // Only cache parsed candidates. No review status or new evidence crosses document versions.
 export function inventory(xml: string, cache?: string, region?: string) {
   // Invalidate flattened quotes without changing the pinned region coordinates.
-  const file = cache && join(cache, parser + "-spacing4-" + digestOf(xml) + ".json");
+  const file = cache && join(cache, parser + "-spacing5-" + digestOf(xml) + ".json");
   let out: ReturnType<typeof extract>;
   if (file && existsSync(file)) out = JSON.parse(readFileSync(file, "utf8"));
   else {

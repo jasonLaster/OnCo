@@ -481,8 +481,8 @@ export const BLEEDING_PROPHYLACTIC_BASIS = `The US labels of the BTK inhibitors 
  */
 const reproductive = (gate: ReproductiveGateId) => (drugs: readonly string[], setting?: GateSetting) => {
   const found = gate === "cyp2d6-tamoxifen"
-    ? cyp2d6Alerts(drugs, { cyp2d6Comedication: [...(setting?.values ?? ["strong-inhibitor"])] } as Situation)
-    : pregnancyAlerts(drugs, { pregnancyStatus: [...(setting?.values ?? ["pregnant"])] } as Situation, setting?.optionId ? { optionId: setting.optionId } : undefined);
+    ? cyp2d6Alerts(drugs, { cyp2d6Comedication: (setting?.values ?? ["strong-inhibitor"]) as Situation["cyp2d6Comedication"] })
+    : pregnancyAlerts(drugs, { pregnancyStatus: (setting?.values ?? ["pregnant"]) as Situation["pregnancyStatus"] }, setting?.optionId ? { optionId: setting.optionId } : undefined);
   const a = found.find(x => x.gate === gate);
   return a ? { drugs: a.drugs.map(d => (d === "fluorouracil-topical" ? "fluorouracil" : d)), severity: a.severity, note: a.detail } : undefined;
 };

@@ -54,6 +54,18 @@ it("keeps a single space at a JATS break in both the inventory row and its cell"
   expect(row.cells[2].text).toBe("31.1 (11.6, 83.4)");
 });
 
+it("prints the same separated markers and powers in inventory, table and grid views", () => {
+  const source = xml.replace("<td>Age</td><td>19</td><td>346</td>", `<td>Age<xref ref-type="fn">a</xref></td>
+    <td>1.02<sup>1</sup></td><td>0.79<sup><xref ref-type="table-fn">2</xref></sup></td>
+    <td>0.80<fn><label>3</label><p>Adjusted model</p></fn></td><td>10<sup>-6</sup>/m<sup>2</sup></td>`);
+  const expected = "Age a | 1.02 1 | 0.79 2 | 0.80 3 | 10^-6/m^2";
+  const [row] = JSON.parse(cachedRun(source, "--inventory", "--region", "t2.r1").stdout).regions;
+  expect(row.text).toBe(expected);
+  expect(row.cells[1].text).toBe("1.02 1");
+  expect(row.notes.join(" ")).toContain("Adjusted model");
+  for (const extra of [[], ["--grid"]]) expect(cachedRun(source, "--table", "Table 2", ...extra).stdout).toContain(expected);
+});
+
 it("prints only the main JATS abstract with headings, inline text and paragraph boundaries intact", () => {
   const source = xml.replace("</article-meta>", `<abstract abstract-type="teaser"><p>Teaser</p></abstract>
     <abstract><sec><title>Results</title><p>Of 19&#x2009;346, <italic>n</italic> = 10 (2–3%).</p><p>A &amp; B.</p></sec>

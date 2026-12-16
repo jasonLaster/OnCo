@@ -1,0 +1,5119 @@
+{
+  "30005066": [
+    {
+      "id": "30005066-invitation-response",
+      "cohort": "p424-cw-invited",
+      "kind": "reported-percentage",
+      "endpoint": "Response to study invitation",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly selected from the Curaçao national Population Register and invited by mail (n = 5,000)",
+      "groupBasis": "single-group",
+      "assessment": "Mail invitation response from the Curaçao national Population Register",
+      "groups": [
+        {
+          "group": "Invited women",
+          "percent": 33.9,
+          "numerator": 1695,
+          "denominator": 5000
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "Of the 5000 invited women, 1695 women responded to participate (33.9%)."
+      }
+    },
+    {
+      "id": "30005066-enrolled-for-analysis",
+      "cohort": "p424-cw-invited",
+      "kind": "observed-proportion",
+      "endpoint": "Enrolled and analysed among invited women",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly selected from the Curaçao national Population Register and invited by mail (n = 5,000)",
+      "groupBasis": "single-group",
+      "assessment": "Eligible respondents completing enrollment after cancellations, withdrawals, and exclusions for hysterectomy or pregnancy",
+      "groups": [
+        {
+          "group": "Invited women",
+          "numerator": 1075,
+          "denominator": 5000
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "Of the 5000 invited women, 1695 women responded to participate (33.9%). Among the invited women, 310 responded but cancelled the appointment and 119 women responded but withdrew due to no interest (n = 38) or unknown reason (n = 81). Another 191 women were excluded because of hysterectomy (n = 165) and pregnancy (n = 26), leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-hpv-prevalence-overall",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "endpoint": "Overall HPV prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "single-group",
+      "assessment": "Cervical brush sample tested by broad-spectrum GP5+/6+ PCR EIA",
+      "groups": [
+        {
+          "group": "All enrolled women",
+          "percent": 19.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "HPV prevalence in the total study population was 19.7%."
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      },
+      "sourceConflict": {
+        "location": "Table 2, Total row",
+        "text": "Total | 81 | 32.8% | 44 | 15.4% | 36 | 14.7% | 52 | 17.0%",
+        "note": "Summing Table 2 age-stratum Total counts yields 213 because age 45 to 54 is printed as 36 (14.7%), whereas Table 3 prints 35 (14.7%, with 203 negative of 238 total), giving 212 HPV-positive women overall (212/1,075 = 19.7%) matching the Table 2 footnote."
+      },
+      "nAnalysed": 1075
+    },
+    {
+      "id": "30005066-hpv-multiple-infections",
+      "cohort": "p424-cw-hpv-pos",
+      "kind": "reported-percentage",
+      "endpoint": "Multiple HPV genotype infections among HPV-positive women",
+      "endpointType": "biomarker",
+      "biomarker": "Multiple HPV genotypes",
+      "population": "HPV-positive enrolled women aged 25 to 65 years in Curaçao (n = 212)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "HPV-positive women in the overall study population",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "assessment": "Reverse hybridisation genotyping of GP5+/6+ PCR EIA-positive cervical samples",
+      "groups": [
+        {
+          "group": "HPV-positive women",
+          "percent": 19.8,
+          "numerator": 42,
+          "denominator": 212
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "Multiple infections with different HPV types were detected in 42 (19.8%) women, yielding 271 infections in total, from which 70.5% were hrHPV-types and HPV 16 (2.3%) was the most common hrHPV genotype."
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-hpv-coinfection-multiplicity",
+      "cohort": "p424-cw-hpv-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Number of co-infecting HPV genotypes among HPV-positive women",
+      "endpointType": "biomarker",
+      "biomarker": "Multiple HPV genotypes",
+      "population": "HPV-positive enrolled women aged 25 to 65 years in Curaçao (n = 212)",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "HPV-positive women in the overall study population",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "assessment": "Reverse hybridisation genotyping of GP5+/6+ PCR EIA-positive cervical samples",
+      "groups": [
+        {
+          "group": "2 HPV infections",
+          "numerator": 31,
+          "denominator": 212
+        },
+        {
+          "group": "3 HPV infections",
+          "numerator": 9,
+          "denominator": 212
+        },
+        {
+          "group": "6 HPV infections",
+          "numerator": 2,
+          "denominator": 212
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-hrhpv-share-of-infections",
+      "cohort": "p424-cw-hpv-pos",
+      "kind": "reported-percentage",
+      "endpoint": "High-risk HPV share of total detected HPV infections",
+      "endpointType": "biomarker",
+      "biomarker": "High-risk HPV genotypes",
+      "population": "Total HPV genotype infections detected across 212 HPV-positive women in Curaçao (271 infections)",
+      "groupBasis": "single-group",
+      "assessment": "Reverse hybridisation genotyping of GP5+/6+ PCR EIA-positive samples",
+      "groups": [
+        {
+          "group": "All detected HPV infections (n = 271)",
+          "percent": 70.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "Multiple infections with different HPV types were detected in 42 (19.8%) women, yielding 271 infections in total, from which 70.5% were hrHPV-types and HPV 16 (2.3%) was the most common hrHPV genotype."
+      }
+    },
+    {
+      "id": "30005066-hpv-prevalence-normal-cytology",
+      "cohort": "p424-cw-normal-cyt",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "endpoint": "HPV prevalence in women with normal cytology",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Enrolled women aged 25 to 65 years in Curaçao with normal cervical cytology (n = 1,048)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Normal cervical cytology (excluding borderline dyskaryosis or worse / >=ASC-US)",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "assessment": "Cervical brush sample tested by GP5+/6+ PCR EIA in women with normal Pap smear",
+      "groups": [
+        {
+          "group": "Normal cytology",
+          "percent": 17.9,
+          "numerator": 188,
+          "denominator": 1048
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "A subgroup analysis of women with normal cytology (n = 1.048) showed 188 HPV positive participants (17.9%)."
+      },
+      "context": {
+        "location": "Abstract, Results",
+        "text": "In women with normal cytology (n = 1048), HPV-prevalence was 17.9% and the most common high-risk HPV (hrHPV)-types were HPV35 (2.0%), 18 (1.8%), 16 (1.5%) and 52 (1.5%)."
+      },
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "When women with abnormal cytology were excluded from our analysis, an HPV prevalence of 17.8% was found.",
+        "note": "Results section 3.4 and Abstract report 17.9% (188/1,048 = 17.94%), whereas Discussion prints 17.8%."
+      }
+    },
+    {
+      "id": "30005066-overall-hpv16",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 16 prevalence in overall study population",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 16",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "single-group",
+      "nAnalysed": 1075,
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping",
+      "groups": [
+        {
+          "group": "All enrolled women",
+          "percent": 2.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Discussion",
+        "text": "The most frequent HPV types in the total population of Curaçao were HPV 16 (2.3%), 35 (2.1%), 18 (1.8%) and 52 (1.8%)."
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-overall-hpv35",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 35 prevalence in overall study population",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 35",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "single-group",
+      "nAnalysed": 1075,
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping",
+      "groups": [
+        {
+          "group": "All enrolled women",
+          "percent": 2.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Discussion",
+        "text": "The most frequent HPV types in the total population of Curaçao were HPV 16 (2.3%), 35 (2.1%), 18 (1.8%) and 52 (1.8%)."
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-overall-hpv18",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 18 prevalence in overall study population",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 18",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "single-group",
+      "nAnalysed": 1075,
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping",
+      "groups": [
+        {
+          "group": "All enrolled women",
+          "percent": 1.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Discussion",
+        "text": "The most frequent HPV types in the total population of Curaçao were HPV 16 (2.3%), 35 (2.1%), 18 (1.8%) and 52 (1.8%)."
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-overall-hpv52",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 52 prevalence in overall study population",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 52",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "single-group",
+      "nAnalysed": 1075,
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping",
+      "groups": [
+        {
+          "group": "All enrolled women",
+          "percent": 1.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Discussion",
+        "text": "The most frequent HPV types in the total population of Curaçao were HPV 16 (2.3%), 35 (2.1%), 18 (1.8%) and 52 (1.8%)."
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-normal-cyt-hpv35",
+      "cohort": "p424-cw-normal-cyt",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 35 prevalence in women with normal cytology",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 35",
+      "population": "Enrolled women aged 25 to 65 years in Curaçao with normal cervical cytology (n = 1,048)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Normal cervical cytology (excluding borderline dyskaryosis or worse / >=ASC-US)",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "nAnalysed": 1048,
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping in women with normal Pap smear",
+      "groups": [
+        {
+          "group": "Normal cytology",
+          "percent": 2.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "A subgroup analysis of women with normal cytology (n = 1.048) showed 188 HPV positive participants (17.9%). In contrast with the overall population the attribution of the different HPV genotypes changed in ranking order to: HPV 35 (2.0%), 18(1.8%), 16 and 52, each (1.5%) as the most common types."
+      },
+      "context": {
+        "location": "Abstract, Results",
+        "text": "In women with normal cytology (n = 1048), HPV-prevalence was 17.9% and the most common high-risk HPV (hrHPV)-types were HPV35 (2.0%), 18 (1.8%), 16 (1.5%) and 52 (1.5%)."
+      },
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "In women with normal cytology from Curaçao the most commonly detected HPV genotypes were: HPV 35 (1.9%), 18 (1.8%), 16 and 52 (each 1.5%).",
+        "note": "Abstract and Results section 3.4 report 2.0% for HPV 35 in women with normal cytology, whereas Discussion prints 1.9%."
+      }
+    },
+    {
+      "id": "30005066-normal-cyt-hpv18",
+      "cohort": "p424-cw-normal-cyt",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 18 prevalence in women with normal cytology",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 18",
+      "population": "Enrolled women aged 25 to 65 years in Curaçao with normal cervical cytology (n = 1,048)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Normal cervical cytology (excluding borderline dyskaryosis or worse / >=ASC-US)",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "nAnalysed": 1048,
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping in women with normal Pap smear",
+      "groups": [
+        {
+          "group": "Normal cytology",
+          "percent": 1.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "A subgroup analysis of women with normal cytology (n = 1.048) showed 188 HPV positive participants (17.9%). In contrast with the overall population the attribution of the different HPV genotypes changed in ranking order to: HPV 35 (2.0%), 18(1.8%), 16 and 52, each (1.5%) as the most common types."
+      },
+      "context": {
+        "location": "Abstract, Results",
+        "text": "In women with normal cytology (n = 1048), HPV-prevalence was 17.9% and the most common high-risk HPV (hrHPV)-types were HPV35 (2.0%), 18 (1.8%), 16 (1.5%) and 52 (1.5%)."
+      }
+    },
+    {
+      "id": "30005066-normal-cyt-hpv16",
+      "cohort": "p424-cw-normal-cyt",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 16 prevalence in women with normal cytology",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 16",
+      "population": "Enrolled women aged 25 to 65 years in Curaçao with normal cervical cytology (n = 1,048)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Normal cervical cytology (excluding borderline dyskaryosis or worse / >=ASC-US)",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "nAnalysed": 1048,
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping in women with normal Pap smear",
+      "groups": [
+        {
+          "group": "Normal cytology",
+          "percent": 1.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "A subgroup analysis of women with normal cytology (n = 1.048) showed 188 HPV positive participants (17.9%). In contrast with the overall population the attribution of the different HPV genotypes changed in ranking order to: HPV 35 (2.0%), 18(1.8%), 16 and 52, each (1.5%) as the most common types."
+      },
+      "context": {
+        "location": "Abstract, Results",
+        "text": "In women with normal cytology (n = 1048), HPV-prevalence was 17.9% and the most common high-risk HPV (hrHPV)-types were HPV35 (2.0%), 18 (1.8%), 16 (1.5%) and 52 (1.5%)."
+      }
+    },
+    {
+      "id": "30005066-normal-cyt-hpv52",
+      "cohort": "p424-cw-normal-cyt",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 52 prevalence in women with normal cytology",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 52",
+      "population": "Enrolled women aged 25 to 65 years in Curaçao with normal cervical cytology (n = 1,048)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Normal cervical cytology (excluding borderline dyskaryosis or worse / >=ASC-US)",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "nAnalysed": 1048,
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping in women with normal Pap smear",
+      "groups": [
+        {
+          "group": "Normal cytology",
+          "percent": 1.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "A subgroup analysis of women with normal cytology (n = 1.048) showed 188 HPV positive participants (17.9%). In contrast with the overall population the attribution of the different HPV genotypes changed in ranking order to: HPV 35 (2.0%), 18(1.8%), 16 and 52, each (1.5%) as the most common types."
+      },
+      "context": {
+        "location": "Abstract, Results",
+        "text": "In women with normal cytology (n = 1048), HPV-prevalence was 17.9% and the most common high-risk HPV (hrHPV)-types were HPV35 (2.0%), 18 (1.8%), 16 (1.5%) and 52 (1.5%)."
+      }
+    },
+    {
+      "id": "30005066-abnormal-cytology",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "Abnormal cervical cytology (borderline dyskaryosis or worse / >=ASC-US)",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "single-group",
+      "nAnalysed": 1075,
+      "assessment": "Conventional Pap smear scored by two cytotechnicians using CISOE-A classification",
+      "groups": [
+        {
+          "group": "All enrolled women",
+          "percent": 2.6,
+          "numerator": 27,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.3 Cytology and histology results in the overall population",
+        "text": "Twenty seven participants (2.6%) were detected with abnormal cytology ≥BMD(or ≥ASC-US). (S1 Table) Eighteen of the 27 referred participants (66.7%) showed abnormal histology: one woman had an adenocarcinoma, ten women had CIN3, four had CIN2, and three had CIN1."
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-abnormal-histology-referred",
+      "cohort": "p424-cw-abnormal-cyt",
+      "kind": "reported-percentage",
+      "endpoint": "Abnormal cervical histology among women referred for abnormal cytology",
+      "endpointType": "clinical",
+      "population": "Enrolled women aged 25 to 65 years in Curaçao with abnormal cytology (borderline dyskaryosis or worse, comparable to ASC-US or higher) referred for colposcopy and biopsy (n = 27)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Abnormal cytology (>=BMD / >=ASC-US) referred for colposcopy and biopsy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "assessment": "Colposcopy-directed or blind 12-hour biopsy read by one cytotechnician and one pathologist",
+      "groups": [
+        {
+          "group": "Referred women with abnormal cytology",
+          "percent": 66.7,
+          "numerator": 18,
+          "denominator": 27
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.3 Cytology and histology results in the overall population",
+        "text": "Eighteen of the 27 referred participants (66.7%) showed abnormal histology: one woman had an adenocarcinoma, ten women had CIN3, four had CIN2, and three had CIN1."
+      }
+    },
+    {
+      "id": "30005066-histology-breakdown-referred",
+      "cohort": "p424-cw-abnormal-cyt",
+      "kind": "observed-proportion",
+      "endpoint": "Cervical biopsy histology outcomes among women referred for abnormal cytology",
+      "endpointType": "clinical",
+      "population": "Enrolled women aged 25 to 65 years in Curaçao with abnormal cytology (borderline dyskaryosis or worse, comparable to ASC-US or higher) referred for colposcopy and biopsy (n = 27)",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Abnormal cytology (>=BMD / >=ASC-US) referred for colposcopy and biopsy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "assessment": "Colposcopy and biopsy histopathologic evaluation",
+      "groups": [
+        {
+          "group": "Adenocarcinoma",
+          "numerator": 1,
+          "denominator": 27
+        },
+        {
+          "group": "CIN3",
+          "numerator": 10,
+          "denominator": 27
+        },
+        {
+          "group": "CIN2",
+          "numerator": 4,
+          "denominator": 27
+        },
+        {
+          "group": "CIN1",
+          "numerator": 3,
+          "denominator": 27
+        },
+        {
+          "group": "Normal histology",
+          "numerator": 5,
+          "denominator": 27
+        },
+        {
+          "group": "Did not attend biopsy",
+          "numerator": 4,
+          "denominator": 27
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.3 Cytology and histology results in the overall population",
+        "text": "Eighteen of the 27 referred participants (66.7%) showed abnormal histology: one woman had an adenocarcinoma, ten women had CIN3, four had CIN2, and three had CIN1. Five referred participants had normal histology results and four did not show up for biopsy"
+      }
+    },
+    {
+      "id": "30005066-abnormal-cyt-hpv-negative",
+      "cohort": "p424-cw-abnormal-cyt",
+      "kind": "observed-proportion",
+      "endpoint": "HPV-negative status among women with abnormal cytology",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Enrolled women aged 25 to 65 years in Curaçao with abnormal cytology (borderline dyskaryosis or worse, comparable to ASC-US or higher) referred for colposcopy and biopsy (n = 27)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Abnormal cytology (>=BMD / >=ASC-US) referred for colposcopy and biopsy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "assessment": "GP5+/6+ PCR EIA and reverse hybridisation genotyping",
+      "groups": [
+        {
+          "group": "Referred women with abnormal cytology",
+          "numerator": 3,
+          "denominator": 27
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "In the group with abnormal cytology, 3 were HPV negative while the 3 most common genotypes in referred participants with abnormal cytology were HPV 16 (n = 9), 45 (n = 5) and 58 (n = 4)."
+      },
+      "context": {
+        "location": "3. Results, 3.3 Cytology and histology results in the overall population",
+        "text": "Eighteen of the 27 referred participants (66.7%) showed abnormal histology"
+      }
+    },
+    {
+      "id": "30005066-abnormal-cyt-hpv16",
+      "cohort": "p424-cw-abnormal-cyt",
+      "kind": "observed-proportion",
+      "endpoint": "HPV 16 detection among women with abnormal cytology",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 16",
+      "population": "Enrolled women aged 25 to 65 years in Curaçao with abnormal cytology (borderline dyskaryosis or worse, comparable to ASC-US or higher) referred for colposcopy and biopsy (n = 27)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Abnormal cytology (>=BMD / >=ASC-US) referred for colposcopy and biopsy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "assessment": "GP5+/6+ PCR EIA and reverse hybridisation genotyping",
+      "groups": [
+        {
+          "group": "Referred women with abnormal cytology",
+          "numerator": 9,
+          "denominator": 27
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "In the group with abnormal cytology, 3 were HPV negative while the 3 most common genotypes in referred participants with abnormal cytology were HPV 16 (n = 9), 45 (n = 5) and 58 (n = 4)."
+      },
+      "context": {
+        "location": "3. Results, 3.3 Cytology and histology results in the overall population",
+        "text": "Eighteen of the 27 referred participants (66.7%) showed abnormal histology"
+      }
+    },
+    {
+      "id": "30005066-abnormal-cyt-hpv45",
+      "cohort": "p424-cw-abnormal-cyt",
+      "kind": "observed-proportion",
+      "endpoint": "HPV 45 detection among women with abnormal cytology",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 45",
+      "population": "Enrolled women aged 25 to 65 years in Curaçao with abnormal cytology (borderline dyskaryosis or worse, comparable to ASC-US or higher) referred for colposcopy and biopsy (n = 27)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Abnormal cytology (>=BMD / >=ASC-US) referred for colposcopy and biopsy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "assessment": "GP5+/6+ PCR EIA and reverse hybridisation genotyping",
+      "groups": [
+        {
+          "group": "Referred women with abnormal cytology",
+          "numerator": 5,
+          "denominator": 27
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "In the group with abnormal cytology, 3 were HPV negative while the 3 most common genotypes in referred participants with abnormal cytology were HPV 16 (n = 9), 45 (n = 5) and 58 (n = 4)."
+      },
+      "context": {
+        "location": "3. Results, 3.3 Cytology and histology results in the overall population",
+        "text": "Eighteen of the 27 referred participants (66.7%) showed abnormal histology"
+      }
+    },
+    {
+      "id": "30005066-abnormal-cyt-hpv58",
+      "cohort": "p424-cw-abnormal-cyt",
+      "kind": "observed-proportion",
+      "endpoint": "HPV 58 detection among women with abnormal cytology",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 58",
+      "population": "Enrolled women aged 25 to 65 years in Curaçao with abnormal cytology (borderline dyskaryosis or worse, comparable to ASC-US or higher) referred for colposcopy and biopsy (n = 27)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Abnormal cytology (>=BMD / >=ASC-US) referred for colposcopy and biopsy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "assessment": "GP5+/6+ PCR EIA and reverse hybridisation genotyping",
+      "groups": [
+        {
+          "group": "Referred women with abnormal cytology",
+          "numerator": 4,
+          "denominator": 27
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "In the group with abnormal cytology, 3 were HPV negative while the 3 most common genotypes in referred participants with abnormal cytology were HPV 16 (n = 9), 45 (n = 5) and 58 (n = 4)."
+      },
+      "context": {
+        "location": "3. Results, 3.3 Cytology and histology results in the overall population",
+        "text": "Eighteen of the 27 referred participants (66.7%) showed abnormal histology"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv6-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 6 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 6",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 0.8,
+          "numerator": 2,
+          "denominator": 247
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 0.7,
+          "numerator": 2,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 6",
+        "text": "6 | 2 | 0.8 |  |  | 1 | 0.4 | 2 | 0.7"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv11-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 11 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 11",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "single-group",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 247
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 11",
+        "text": "11 | 1 | 0.4 |  |  |  |  |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv16-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 16 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 16",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 4.9,
+          "numerator": 12,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 1.8,
+          "numerator": 5,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 1.7,
+          "numerator": 4,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 1.3,
+          "numerator": 4,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 16",
+        "text": "16 | 12 | 4.9 | 5 | 1.8 | 4 | 1.7 | 4 | 1.3"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv18-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 18 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 18",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 3.2,
+          "numerator": 8,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 1.8,
+          "numerator": 5,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 1.3,
+          "numerator": 3,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 1.0,
+          "numerator": 3,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 18",
+        "text": "18 | 8 | 3.2 | 5 | 1.8 | 3 | 1.3 | 3 | 1.0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv30-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 30 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 30",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 0.8,
+          "numerator": 2,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 285
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 30",
+        "text": "30 | 2 | 0.8 | 1 | 0.4 |  |  |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv31-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 31 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 31",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 2.4,
+          "numerator": 6,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 1.1,
+          "numerator": 3,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 1.7,
+          "numerator": 4,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 0.3,
+          "numerator": 1,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 31",
+        "text": "31 | 6 | 2.4 | 3 | 1.1 | 4 | 1.7 | 1 | 0.3"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv33-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 33 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 33",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 2.8,
+          "numerator": 7,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.7,
+          "numerator": 2,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 0.3,
+          "numerator": 1,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 33",
+        "text": "33 | 7 | 2.8 | 2 | 0.7 | 1 | 0.4 | 1 | 0.3"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv35-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 35 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 35",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 4.0,
+          "numerator": 10,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 1.4,
+          "numerator": 4,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 0.8,
+          "numerator": 2,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 2.3,
+          "numerator": 7,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 35",
+        "text": "35 | 10 | 4.0 | 4 | 1.4 | 2 | 0.8 | 7 | 2.3"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv39-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 39 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 39",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 1.2,
+          "numerator": 3,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.7,
+          "numerator": 2,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 238
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 39",
+        "text": "39 | 3 | 1.2 | 2 | 0.7 | 1 | 0.4 |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv45-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 45 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 45",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 4.5,
+          "numerator": 11,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 1.1,
+          "numerator": 3,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 0.8,
+          "numerator": 2,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 0.7,
+          "numerator": 2,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 45",
+        "text": "45 | 11 | 4.5 | 3 | 1.1 | 2 | 0.8 | 2 | 0.7"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv51-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 51 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 51",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 1.6,
+          "numerator": 4,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 0.7,
+          "numerator": 2,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 51",
+        "text": "51 | 4 | 1.6 | 1 | 0.4 | 1 | 0.4 | 2 | 0.7"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv52-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 52 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 52",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 4.5,
+          "numerator": 11,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 2.0,
+          "numerator": 6,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 52",
+        "text": "52 | 11 | 4.5 | 1 | 0.4 | 1 | 0.4 | 6 | 2.0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv53-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 53 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 53",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 0.8,
+          "numerator": 2,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 285
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 53",
+        "text": "53 | 2 | 0.8 | 1 | 0.4 |  |  |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv56-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 56 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 56",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 1.2,
+          "numerator": 3,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 285
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 0.7,
+          "numerator": 2,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 56",
+        "text": "56 | 3 | 1.2 | 1 | 0.4 |  |  | 2 | 0.7"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv58-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 58 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 58",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 3.2,
+          "numerator": 8,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 0.8,
+          "numerator": 2,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 1.0,
+          "numerator": 3,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 58",
+        "text": "58 | 8 | 3.2 | 1 | 0.4 | 2 | 0.8 | 3 | 1.0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv59-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 59 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 59",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 238
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 59",
+        "text": "59 | 1 | 0.4 | 1 | 0.4 | 1 | 0.4 |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv66-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 66 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 66",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 0.8,
+          "numerator": 2,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 2.1,
+          "numerator": 6,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 2.1,
+          "numerator": 5,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 1.0,
+          "numerator": 3,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 66",
+        "text": "66 | 2 | 0.8 | 6 | 2.1 | 5 | 2.1 | 3 | 1.0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv67-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 67 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 67",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 0.8,
+          "numerator": 2,
+          "denominator": 247
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 1.3,
+          "numerator": 4,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 67",
+        "text": "67 | 2 | 0.8 |  |  |  |  | 4 | 1.3"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv68-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 68 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 68",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "single-group",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 285
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 68",
+        "text": "68 |  |  | 1 | 0.4 |  |  |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv70-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 70 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 70",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 0.8,
+          "numerator": 2,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.7,
+          "numerator": 2,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 238
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 70",
+        "text": "70 | 2 | 0.8 | 2 | 0.7 | 1 | 0.4 |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv73-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 73 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 73",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 285
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 73",
+        "text": "73 | 1 | 0.4 | 1 | 0.4 |  |  |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpv82-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV 82 prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 82",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 0.4,
+          "numerator": 1,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 0.7,
+          "numerator": 2,
+          "denominator": 285
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, 82",
+        "text": "82 | 1 | 0.4 | 2 | 0.7 |  |  |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-table2-hpvx-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "Untyped HPV (type X) prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "Untyped HPV (type X)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA with reverse hybridisation genotyping (single and multiple infections included)",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 5.7,
+          "numerator": 14,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 4.9,
+          "numerator": 14,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 4.6,
+          "numerator": 11,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 6.9,
+          "numerator": 21,
+          "denominator": 305
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 2, X",
+        "text": "X | 14 | 5.7 | 14 | 4.9 | 11 | 4.6 | 21 | 6.9"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "31 participants presented 2 HPV infections, 9 presented 3- and 2 presented 6 infections. The percentage is calculated based on 212 HPV positive participants"
+      }
+    },
+    {
+      "id": "30005066-hpv16-attribution-by-age",
+      "cohort": "p424-cw-hpv-pos",
+      "kind": "reported-percentage",
+      "endpoint": "Proportional attribution of HPV 16 among HPV-positive women by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV 16",
+      "population": "HPV-positive enrolled women aged 25 to 65 years in Curaçao (n = 212)",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "HPV-positive women in the overall study population",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-cw-all"
+      },
+      "assessment": "Reverse hybridisation genotyping among HPV-positive women stratified by age",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 14.8
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 11.4
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 11.1
+        },
+        {
+          "group": "Age 55 to 64 years (printed as 55–64)",
+          "percent": 7.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.22,
+        "relation": "equal",
+        "test": "Linear-by-linear association"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "No significant difference between the age groups is observed with regard to the proportional attribution of HPV 16 (14.8% in women age 25–34 years; 11.4% in women age 35–44 years; 11.1% in women age 45–54 years and 7.7% in women age 55–64 years p = 0.22 linear by linear association)"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-age",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "endpoint": "HPV prevalence by age group",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Cervical brush sample tested by GP5+/6+ PCR EIA across four age strata",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 32.8,
+          "numerator": 81,
+          "denominator": 247
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 15.4,
+          "numerator": 44,
+          "denominator": 285
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 14.7,
+          "numerator": 35,
+          "denominator": 238
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 17.0,
+          "numerator": 52,
+          "denominator": 305
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Linear-by-linear association"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, Age",
+        "text": "Age*** <0.001 $ - 25–34 166 67.2% 81 32.8% 35–44 241 84.6% 44 15.4% 45–54 203 85.3% 35 14.7% 55–65 253 83.0% 52 17.0%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Type | Age 25–34 (N = 247) | Age 35–44 (N = 285) | Age 45–54 (N = 238) | Age 55–65 (N = 305)"
+      },
+      "sourceConflict": {
+        "location": "Table 2, Total row",
+        "text": "Total | 81 | 32.8% | 44 | 15.4% | 36 | 14.7% | 52 | 17.0%",
+        "note": "Table 2 prints 36 (14.7%) for age 45 to 54 (36 + 203 negative = 239 vs N = 238), whereas Table 3 prints 35 (14.7%, 35 + 203 = 238, and 35/238 = 14.7%)."
+      }
+    },
+    {
+      "id": "30005066-hpv-by-birthplace",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by country of birth",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Enrolled women aged 25 to 65 years in Curaçao with recorded country of birth (n = 1,009 across three listed groups)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by country of birth",
+      "groups": [
+        {
+          "group": "Curaçao (N = 826)",
+          "percent": 20.6,
+          "numerator": 169
+        },
+        {
+          "group": "Caribbean islands",
+          "percent": 20.7,
+          "numerator": 24,
+          "denominator": 116
+        },
+        {
+          "group": "Latin America",
+          "percent": 13.4,
+          "numerator": 9,
+          "denominator": 67
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.37,
+        "relation": "equal",
+        "test": "Chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, Country of birth",
+        "text": "Country of birth*** 0.37 Curaçao 657 169 20.6% Caribbean islands 92 24 20.7% Latin America 58 9 13.4%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "3. Results, 3.4 HPV prevalence in the overall population",
+        "text": "HPV prevalence of women born on Curaçao among participants (N = 826) was 20.6% and did not differ significantly from HPV prevalence of women migrated from other Caribbean islands (N = 116, 20.7% HPV-positive) and from Latin America (N = 67, 13.4% HPV-positive) (p = 0.37)."
+      }
+    },
+    {
+      "id": "30005066-hpv-by-sexual-behavior",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by sexual behavior (unadjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by sexual behavior",
+      "groups": [
+        {
+          "group": "Sexually active",
+          "percent": 20.6,
+          "numerator": 179,
+          "denominator": 868
+        },
+        {
+          "group": "Sexually not active",
+          "percent": 14.9,
+          "numerator": 30,
+          "denominator": 202
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal",
+        "test": "Chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, sexual behavior",
+        "text": "Sexual behavior*** 0.060 0.17 active 689 79.4% 179 20.6% not active 172 85.1% 30 14.9%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, sexual behavior",
+        "text": "Sexual behaviour active 868 80.7% not active 202 18.8%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-sexual-behavior-age-adjusted",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by sexual behavior (age-adjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by sexual behavior, age-adjusted via logistic regression",
+      "groups": [
+        {
+          "group": "Sexually active",
+          "percent": 20.6,
+          "numerator": 179,
+          "denominator": 868
+        },
+        {
+          "group": "Sexually not active",
+          "percent": 14.9,
+          "numerator": 30,
+          "denominator": 202
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.17,
+        "relation": "equal",
+        "test": "Age-adjusted logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, sexual behavior",
+        "text": "Sexual behavior*** 0.060 0.17 active 689 79.4% 179 20.6% not active 172 85.1% 30 14.9%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, sexual behavior",
+        "text": "Sexual behaviour active 868 80.7% not active 202 18.8%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-current-partners",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by number of current sexual partners (unadjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by number of current sexual partners",
+      "groups": [
+        {
+          "group": "0 current partners",
+          "percent": 15.5,
+          "numerator": 40,
+          "denominator": 258
+        },
+        {
+          "group": "1 current partner",
+          "percent": 20.8,
+          "numerator": 164,
+          "denominator": 789
+        },
+        {
+          "group": ">1 current partner",
+          "percent": 11.8,
+          "numerator": 2,
+          "denominator": 17
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.14,
+        "relation": "equal",
+        "test": "Linear-by-linear association"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, number of current sexual partners",
+        "text": "Number of sexual partners (current)*** 0.14 $ 0.41 0 218 84.5% 40 15.5% 1 625 79.2% 164 20.8% >1 15 88.2% 2 11.8%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, number of current sexual partners",
+        "text": "Number of sexual partners (current) 0 258 24.0% 1 789 73.4% >1 17 1.6%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-current-partners-age-adjusted",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by number of current sexual partners (age-adjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by number of current sexual partners, age-adjusted via logistic regression",
+      "groups": [
+        {
+          "group": "0 current partners",
+          "percent": 15.5,
+          "numerator": 40,
+          "denominator": 258
+        },
+        {
+          "group": "1 current partner",
+          "percent": 20.8,
+          "numerator": 164,
+          "denominator": 789
+        },
+        {
+          "group": ">1 current partner",
+          "percent": 11.8,
+          "numerator": 2,
+          "denominator": 17
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.41,
+        "relation": "equal",
+        "test": "Age-adjusted logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, number of current sexual partners",
+        "text": "Number of sexual partners (current)*** 0.14 $ 0.41 0 218 84.5% 40 15.5% 1 625 79.2% 164 20.8% >1 15 88.2% 2 11.8%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, number of current sexual partners",
+        "text": "Number of sexual partners (current) 0 258 24.0% 1 789 73.4% >1 17 1.6%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-lifetime-partners",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by lifetime number of sexual partners (unadjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by lifetime number of sexual partners",
+      "groups": [
+        {
+          "group": "0 lifetime partners",
+          "percent": 50.0,
+          "numerator": 2,
+          "denominator": 4
+        },
+        {
+          "group": "1 lifetime partner",
+          "percent": 16.6,
+          "numerator": 52,
+          "denominator": 314
+        },
+        {
+          "group": "2 to 5 lifetime partners",
+          "percent": 20.1,
+          "numerator": 116,
+          "denominator": 576
+        },
+        {
+          "group": "6 to 10 lifetime partners",
+          "percent": 24.3,
+          "numerator": 33,
+          "denominator": 136
+        },
+        {
+          "group": ">10 lifetime partners",
+          "percent": 15.4,
+          "numerator": 6,
+          "denominator": 39
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.3,
+        "relation": "equal",
+        "test": "Linear-by-linear association"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, lifetime number of sexual partners",
+        "text": "Number of sexual partners (lifetime)*** 0.30 $ 0.50 0 2 50.0% 2 50.0% 1 262 83.4% 52 16.6% 2–5 460 79.9% 116 20.1% 6–10 103 75.7% 33 24.3% >10 33 84.6% 6 15.4%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, lifetime number of sexual partners",
+        "text": "Number of sexual partners (lifetime) 0 4 0.4% 1 314 29.2% 2–5 576 53.6% 6–10 136 12.7% >10 39 3.6%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-lifetime-partners-age-adjusted",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by lifetime number of sexual partners (age-adjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by lifetime number of sexual partners, age-adjusted via logistic regression",
+      "groups": [
+        {
+          "group": "0 lifetime partners",
+          "percent": 50.0,
+          "numerator": 2,
+          "denominator": 4
+        },
+        {
+          "group": "1 lifetime partner",
+          "percent": 16.6,
+          "numerator": 52,
+          "denominator": 314
+        },
+        {
+          "group": "2 to 5 lifetime partners",
+          "percent": 20.1,
+          "numerator": 116,
+          "denominator": 576
+        },
+        {
+          "group": "6 to 10 lifetime partners",
+          "percent": 24.3,
+          "numerator": 33,
+          "denominator": 136
+        },
+        {
+          "group": ">10 lifetime partners",
+          "percent": 15.4,
+          "numerator": 6,
+          "denominator": 39
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.5,
+        "relation": "equal",
+        "test": "Age-adjusted logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, lifetime number of sexual partners",
+        "text": "Number of sexual partners (lifetime)*** 0.30 $ 0.50 0 2 50.0% 2 50.0% 1 262 83.4% 52 16.6% 2–5 460 79.9% 116 20.1% 6–10 103 75.7% 33 24.3% >10 33 84.6% 6 15.4%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, lifetime number of sexual partners",
+        "text": "Number of sexual partners (lifetime) 0 4 0.4% 1 314 29.2% 2–5 576 53.6% 6–10 136 12.7% >10 39 3.6%"
+      }
+    },
+    {
+      "id": "30005066-age-first-sex-by-hpv-unadjusted",
+      "cohort": "p424-cw-all",
+      "kind": "continuous-summary",
+      "endpoint": "Age at first sexual contact by HPV status (unadjusted)",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Age at first sexual contact",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "HPV negative",
+          "summary": {
+            "statistic": "mean",
+            "value": 19.1,
+            "spread": {
+              "type": "sd",
+              "value": 3.7
+            }
+          }
+        },
+        {
+          "group": "HPV positive",
+          "summary": {
+            "statistic": "mean",
+            "value": 18.5,
+            "spread": {
+              "type": "sd",
+              "value": 3.4
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Independent samples t-test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, Age first sexual contact",
+        "text": " | mean (SD) | 19.1 (3.7) | 18.5 (3.4) | 0.030 | ** | 0.19"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "** Via independent samples t-test"
+      },
+      "sourceConflict": {
+        "location": "3. Results, 3.5 Association between HPV prevalence and sexual risk factors and gynaecological history",
+        "text": "The mean age of first sexual contact of HPV-positive women was 18.5 (SD 3.4) year and of HPV-negative women was 19.1 (SD 3.7) year (p = 0.032).",
+        "note": "Table 3 prints unadjusted p = 0.030 via independent samples t-test, whereas Abstract and Results section 3.5 print p = 0.032."
+      }
+    },
+    {
+      "id": "30005066-age-first-sex-by-hpv-age-adjusted",
+      "cohort": "p424-cw-all",
+      "kind": "continuous-summary",
+      "endpoint": "Age at first sexual contact by HPV status (age-adjusted)",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Age at first sexual contact",
+      "measureUnit": "years",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "age"
+        ]
+      },
+      "groups": [
+        {
+          "group": "HPV negative",
+          "summary": {
+            "statistic": "mean",
+            "value": 19.1,
+            "spread": {
+              "type": "sd",
+              "value": 3.7
+            }
+          }
+        },
+        {
+          "group": "HPV positive",
+          "summary": {
+            "statistic": "mean",
+            "value": 18.5,
+            "spread": {
+              "type": "sd",
+              "value": 3.4
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.19,
+        "relation": "equal",
+        "test": "Age-adjusted logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, Age first sexual contact",
+        "text": " | mean (SD) | 19.1 (3.7) | 18.5 (3.4) | 0.030 | ** | 0.19"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "3. Results, 3.5 Association between HPV prevalence and sexual risk factors and gynaecological history",
+        "text": "However, after adjusting for age, this risk factors was not significantly associated with HPV prevalence."
+      }
+    },
+    {
+      "id": "30005066-hpv-by-oral-sex",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by oral sex (unadjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by oral sex",
+      "groups": [
+        {
+          "group": "No oral sex",
+          "percent": 16.6,
+          "numerator": 66,
+          "denominator": 397
+        },
+        {
+          "group": "Oral sex",
+          "percent": 21.2,
+          "numerator": 143,
+          "denominator": 673
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.07,
+        "relation": "equal",
+        "test": "Chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, oral sex",
+        "text": "Oral sex*** 0.070 0.36 no 331 83.4% 66 16.6% yes 530 78.8% 143 21.2%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, oral sex",
+        "text": "Oral sex no 397 36.9% yes 673 62.6%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-oral-sex-age-adjusted",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by oral sex (age-adjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by oral sex, age-adjusted via logistic regression",
+      "groups": [
+        {
+          "group": "No oral sex",
+          "percent": 16.6,
+          "numerator": 66,
+          "denominator": 397
+        },
+        {
+          "group": "Oral sex",
+          "percent": 21.2,
+          "numerator": 143,
+          "denominator": 673
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.36,
+        "relation": "equal",
+        "test": "Age-adjusted logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, oral sex",
+        "text": "Oral sex*** 0.070 0.36 no 331 83.4% 66 16.6% yes 530 78.8% 143 21.2%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, oral sex",
+        "text": "Oral sex no 397 36.9% yes 673 62.6%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-anal-sex",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by anal sex (unadjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by anal sex",
+      "groups": [
+        {
+          "group": "No anal sex",
+          "percent": 19.1,
+          "numerator": 145,
+          "denominator": 758
+        },
+        {
+          "group": "Anal sex",
+          "percent": 21.1,
+          "numerator": 30,
+          "denominator": 142
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.58,
+        "relation": "equal",
+        "test": "Chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, anal sex",
+        "text": "Anal sex*** 0.58 0.75 no 613 80.9% 145 19.1% yes 112 78.9% 30 21.1%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, anal sex",
+        "text": "Anal sex no 758 70.5% yes 142 13.2%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-anal-sex-age-adjusted",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by anal sex (age-adjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by anal sex, age-adjusted via logistic regression",
+      "groups": [
+        {
+          "group": "No anal sex",
+          "percent": 19.1,
+          "numerator": 145,
+          "denominator": 758
+        },
+        {
+          "group": "Anal sex",
+          "percent": 21.1,
+          "numerator": 30,
+          "denominator": 142
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.75,
+        "relation": "equal",
+        "test": "Age-adjusted logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, anal sex",
+        "text": "Anal sex*** 0.58 0.75 no 613 80.9% 145 19.1% yes 112 78.9% 30 21.1%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, anal sex",
+        "text": "Anal sex no 758 70.5% yes 142 13.2%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-oral-contraceptive-use",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by history or current use of oral contraceptives (unadjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by history or current use of oral contraceptives",
+      "groups": [
+        {
+          "group": "No OAC use",
+          "percent": 21.8,
+          "numerator": 65,
+          "denominator": 298
+        },
+        {
+          "group": "OAC use",
+          "percent": 18.9,
+          "numerator": 145,
+          "denominator": 767
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.28,
+        "relation": "equal",
+        "test": "Chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, history or current use of oral contraceptives",
+        "text": "History/current use of OAC*** 0.28 - no 233 78.2% 65 21.8% yes 622 81.1% 145 18.9%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, history or current use of oral contraceptives",
+        "text": "History/current use of OAC no 298 27.7% yes 767 71.3%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-iud-use",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by history or current use of IUD (unadjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by history or current use of IUD",
+      "groups": [
+        {
+          "group": "No IUD use",
+          "percent": 19.4,
+          "numerator": 164,
+          "denominator": 846
+        },
+        {
+          "group": "IUD use",
+          "percent": 21.0,
+          "numerator": 46,
+          "denominator": 219
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.59,
+        "relation": "equal",
+        "test": "Chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, history or current use of IUD",
+        "text": "History/current use of IUD*** 0.59 0.21 no 682 80.6% 164 19.4% yes 173 79.0% 46 21.0%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, history or current use of IUD",
+        "text": "History/current use of IUD no 846 78.7% yes 219 20.4%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-iud-use-age-adjusted",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by history or current use of IUD (age-adjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by history or current use of IUD, age-adjusted via logistic regression",
+      "groups": [
+        {
+          "group": "No IUD use",
+          "percent": 19.4,
+          "numerator": 164,
+          "denominator": 846
+        },
+        {
+          "group": "IUD use",
+          "percent": 21.0,
+          "numerator": 46,
+          "denominator": 219
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.21,
+        "relation": "equal",
+        "test": "Age-adjusted logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, history or current use of IUD",
+        "text": "History/current use of IUD*** 0.59 0.21 no 682 80.6% 164 19.4% yes 173 79.0% 46 21.0%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, history or current use of IUD",
+        "text": "History/current use of IUD no 846 78.7% yes 219 20.4%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-std-history",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by history of sexually transmitted disease (unadjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by history of sexually transmitted disease",
+      "groups": [
+        {
+          "group": "No history of STD",
+          "percent": 19.1,
+          "numerator": 182,
+          "denominator": 951
+        },
+        {
+          "group": "History of STD",
+          "percent": 24.8,
+          "numerator": 28,
+          "denominator": 113
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.15,
+        "relation": "equal",
+        "test": "Chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, history of sexually transmitted disease",
+        "text": "History of STD*** 0.15 0.39 no 769 80.9% 182 19.1% yes 85 75.2% 28 24.8%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, history of sexually transmitted disease",
+        "text": "History of STD no 951 88.5% yes 113 10.5%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-std-history-age-adjusted",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by history of sexually transmitted disease (age-adjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by history of sexually transmitted disease, age-adjusted via logistic regression",
+      "groups": [
+        {
+          "group": "No history of STD",
+          "percent": 19.1,
+          "numerator": 182,
+          "denominator": 951
+        },
+        {
+          "group": "History of STD",
+          "percent": 24.8,
+          "numerator": 28,
+          "denominator": 113
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.39,
+        "relation": "equal",
+        "test": "Age-adjusted logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, history of sexually transmitted disease",
+        "text": "History of STD*** 0.15 0.39 no 769 80.9% 182 19.1% yes 85 75.2% 28 24.8%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, history of sexually transmitted disease",
+        "text": "History of STD no 951 88.5% yes 113 10.5%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-smoking",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by history or current smoking (unadjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by history or current smoking",
+      "groups": [
+        {
+          "group": "No smoking",
+          "percent": 19.1,
+          "numerator": 181,
+          "denominator": 948
+        },
+        {
+          "group": "History or current smoking",
+          "percent": 21.0,
+          "numerator": 25,
+          "denominator": 119
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal",
+        "test": "Chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, history or current smoking",
+        "text": "(History/current) smoking*** 0.62 - no 767 80.9% 181 19.1% yes 94 79.0% 25 21.0%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, history or current smoking",
+        "text": "(History of) smoking no 948 88.2% yes 119 11.1%"
+      }
+    },
+    {
+      "id": "30005066-hpv-by-recreational-drugs",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "HPV prevalence by recreational drug use (unadjusted)",
+      "endpointType": "biomarker",
+      "biomarker": "HPV (GP5+/6+ PCR EIA)",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "GP5+/6+ PCR EIA stratified by recreational drug use",
+      "groups": [
+        {
+          "group": "No recreational drug use",
+          "percent": 19.2,
+          "numerator": 203,
+          "denominator": 1057
+        },
+        {
+          "group": "Recreational drug use",
+          "percent": 37.5,
+          "numerator": 3,
+          "denominator": 8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.19,
+        "relation": "equal",
+        "test": "Fisher's exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 3, recreational drug use",
+        "text": "Drugs*** 0.19 * - no 854 80.8% 203 19.2% yes 5 62.5% 3 37.5%"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " |  | HPV negative | HPV positive | p-value | Age adjusted"
+      },
+      "context": {
+        "location": "Table 1, recreational drug use",
+        "text": "Drugs no 1057 98.3% yes 8 0.7%"
+      }
+    },
+    {
+      "id": "30005066-baseline-age-first-sex",
+      "cohort": "p424-cw-all",
+      "kind": "continuous-summary",
+      "endpoint": "Mean age at first sexual contact in overall study population",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "single-group",
+      "measure": "Age at first sexual contact",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "All enrolled women",
+          "summary": {
+            "statistic": "mean",
+            "value": 19.0,
+            "spread": {
+              "type": "sd",
+              "value": 3.6
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, Age first sexual contact",
+        "text": " | mean (SD) | 19.0 (3.6)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      }
+    },
+    {
+      "id": "30005066-baseline-ethnicity",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "Ethnicity distribution at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "assessment": "Nurse-supervised enrollment questionnaire",
+      "groups": [
+        {
+          "group": "African",
+          "percent": 87.2,
+          "numerator": 937,
+          "denominator": 1075
+        },
+        {
+          "group": "Caucasian",
+          "percent": 3.8,
+          "numerator": 41,
+          "denominator": 1075
+        },
+        {
+          "group": "Asian",
+          "percent": 0.7,
+          "numerator": 8,
+          "denominator": 1075
+        },
+        {
+          "group": "Other",
+          "percent": 8.3,
+          "numerator": 89,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, Ethnicity",
+        "text": "Ethnicity African 937 87.2% Caucasian 41 3.8% Asian 8 0.7% Other 89 8.3%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-baseline-age-distribution",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "Age group distribution at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Age-stratified enrollment from Curaçao national Population Register",
+      "groups": [
+        {
+          "group": "Age 25 to 34 years",
+          "percent": 23.0,
+          "numerator": 247,
+          "denominator": 1075
+        },
+        {
+          "group": "Age 35 to 44 years",
+          "percent": 26.5,
+          "numerator": 285,
+          "denominator": 1075
+        },
+        {
+          "group": "Age 45 to 54 years",
+          "percent": 22.1,
+          "numerator": 238,
+          "denominator": 1075
+        },
+        {
+          "group": "Age 55 to 65 years",
+          "percent": 28.4,
+          "numerator": 305,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, Age",
+        "text": "Age 25–34 247 23.0% 35–44 285 26.5% 45–54 238 22.1% 55–65 305 28.4%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-baseline-sexual-behaviour",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "Sexual activity status at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "assessment": "Nurse-supervised enrollment questionnaire",
+      "groups": [
+        {
+          "group": "Sexually active",
+          "percent": 80.7,
+          "numerator": 868,
+          "denominator": 1075
+        },
+        {
+          "group": "Sexually not active",
+          "percent": 18.8,
+          "numerator": 202,
+          "denominator": 1075
+        },
+        {
+          "group": "No response",
+          "percent": 0.5,
+          "numerator": 5,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, Sexual behaviour",
+        "text": "Sexual behaviour active 868 80.7% not active 202 18.8% no response 5 0.5%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-baseline-current-partners",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "Number of current sexual partners at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "assessment": "Nurse-supervised enrollment questionnaire",
+      "groups": [
+        {
+          "group": "0 partners",
+          "percent": 24.0,
+          "numerator": 258,
+          "denominator": 1075
+        },
+        {
+          "group": "1 partner",
+          "percent": 73.4,
+          "numerator": 789,
+          "denominator": 1075
+        },
+        {
+          "group": ">1 partner",
+          "percent": 1.6,
+          "numerator": 17,
+          "denominator": 1075
+        },
+        {
+          "group": "No response",
+          "percent": 1.0,
+          "numerator": 11,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, Number of sexual partners (current)",
+        "text": "Number of sexual partners (current) 0 258 24.0% 1 789 73.4% >1 17 1.6% no response 11 1.0%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-baseline-lifetime-partners",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "Lifetime number of sexual partners at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "assessment": "Nurse-supervised enrollment questionnaire",
+      "groups": [
+        {
+          "group": "0 partners",
+          "percent": 0.4,
+          "numerator": 4,
+          "denominator": 1075
+        },
+        {
+          "group": "1 partner",
+          "percent": 29.2,
+          "numerator": 314,
+          "denominator": 1075
+        },
+        {
+          "group": "2 to 5 partners",
+          "percent": 53.6,
+          "numerator": 576,
+          "denominator": 1075
+        },
+        {
+          "group": "6 to 10 partners",
+          "percent": 12.7,
+          "numerator": 136,
+          "denominator": 1075
+        },
+        {
+          "group": ">10 partners",
+          "percent": 3.6,
+          "numerator": 39,
+          "denominator": 1075
+        },
+        {
+          "group": "No response",
+          "percent": 0.6,
+          "numerator": 6,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, Number of sexual partners (lifetime)",
+        "text": "Number of sexual partners (lifetime) 0 4 0.4% 1 314 29.2% 2–5 576 53.6% 6–10 136 12.7% >10 39 3.6% no response 6 0.6%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-baseline-age-first-sex-categories",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "Age at first sexual contact categories at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "assessment": "Nurse-supervised enrollment questionnaire",
+      "groups": [
+        {
+          "group": "<=15 years",
+          "percent": 10.2,
+          "numerator": 110,
+          "denominator": 1075
+        },
+        {
+          "group": "16 to 19 years",
+          "percent": 55.6,
+          "numerator": 598,
+          "denominator": 1075
+        },
+        {
+          "group": ">=20 years",
+          "percent": 33.6,
+          "numerator": 361,
+          "denominator": 1075
+        },
+        {
+          "group": "Not applicable (virgin)",
+          "percent": 0.4,
+          "numerator": 4,
+          "denominator": 1075
+        },
+        {
+          "group": "No response",
+          "percent": 0.2,
+          "numerator": 2,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, Age first sexual contact",
+        "text": "Age first sexual contact ≤15 110 10.2% 16–19 598 55.6% ≥20 361 33.6% not applicable* 4 0.4% no response 2 0.2%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-baseline-oral-sex",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "Oral sex practice at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "assessment": "Nurse-supervised enrollment questionnaire",
+      "groups": [
+        {
+          "group": "No",
+          "percent": 36.9,
+          "numerator": 397,
+          "denominator": 1075
+        },
+        {
+          "group": "Yes",
+          "percent": 62.6,
+          "numerator": 673,
+          "denominator": 1075
+        },
+        {
+          "group": "No response",
+          "percent": 0.5,
+          "numerator": 5,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, Oral sex",
+        "text": "Oral sex no 397 36.9% yes 673 62.6% no response 5 0.5%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-baseline-anal-sex",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "Anal sex practice at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "assessment": "Nurse-supervised enrollment questionnaire",
+      "groups": [
+        {
+          "group": "No",
+          "percent": 70.5,
+          "numerator": 758,
+          "denominator": 1075
+        },
+        {
+          "group": "Yes",
+          "percent": 13.2,
+          "numerator": 142,
+          "denominator": 1075
+        },
+        {
+          "group": "No response",
+          "percent": 16.3,
+          "numerator": 175,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, Anal sex",
+        "text": "Anal sex no 758 70.5% yes 142 13.2% no response 175 16.3%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-baseline-oac-use",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "History or current use of oral contraceptives at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "assessment": "Nurse-supervised enrollment questionnaire",
+      "groups": [
+        {
+          "group": "No",
+          "percent": 27.7,
+          "numerator": 298,
+          "denominator": 1075
+        },
+        {
+          "group": "Yes",
+          "percent": 71.3,
+          "numerator": 767,
+          "denominator": 1075
+        },
+        {
+          "group": "No response",
+          "percent": 0.9,
+          "numerator": 10,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, History/current use of OAC",
+        "text": "History/current use of OAC no 298 27.7% yes 767 71.3% no response 10 0.9%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-baseline-iud-use",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "History or current use of IUD at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "assessment": "Nurse-supervised enrollment questionnaire",
+      "groups": [
+        {
+          "group": "No",
+          "percent": 78.7,
+          "numerator": 846,
+          "denominator": 1075
+        },
+        {
+          "group": "Yes",
+          "percent": 20.4,
+          "numerator": 219,
+          "denominator": 1075
+        },
+        {
+          "group": "No response",
+          "percent": 0.9,
+          "numerator": 10,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, History/current use of IUD",
+        "text": "History/current use of IUD no 846 78.7% yes 219 20.4% no response 10 0.9%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-baseline-smoking",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "History or current cigarette smoking at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "assessment": "Nurse-supervised enrollment questionnaire",
+      "groups": [
+        {
+          "group": "No",
+          "percent": 88.2,
+          "numerator": 948,
+          "denominator": 1075
+        },
+        {
+          "group": "Yes",
+          "percent": 11.1,
+          "numerator": 119,
+          "denominator": 1075
+        },
+        {
+          "group": "No response",
+          "percent": 0.7,
+          "numerator": 8,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, (History of) smoking",
+        "text": "(History of) smoking no 948 88.2% yes 119 11.1% no response 8 0.7%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      }
+    },
+    {
+      "id": "30005066-baseline-std-history",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "Self-reported history of sexually transmitted disease at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "single-group",
+      "groupAscertainment": "self-reported",
+      "assessment": "Nurse-supervised enrollment questionnaire",
+      "groups": [
+        {
+          "group": "History of STD",
+          "percent": 10.5,
+          "numerator": 113,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, History of STD",
+        "text": " | yes | 113 | 10.5%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      },
+      "sourceConflict": {
+        "location": "3. Results, 3.2 Results of the questionnaire",
+        "text": "One hundred and thirteen (10.3%) participants mentioned history of STD.",
+        "note": "Table 1 and Discussion report 10.5% (113/1,075 = 10.51%), whereas Results section 3.2 prints 10.3%."
+      }
+    },
+    {
+      "id": "30005066-baseline-recreational-drugs",
+      "cohort": "p424-cw-all",
+      "kind": "reported-percentage",
+      "endpoint": "Self-reported recreational drug use at enrollment",
+      "endpointType": "clinical",
+      "population": "Women aged 25 to 65 years randomly sampled from the Curaçao national Population Register and enrolled (n = 1,075)",
+      "groupBasis": "single-group",
+      "groupAscertainment": "self-reported",
+      "assessment": "Nurse-supervised enrollment questionnaire",
+      "groups": [
+        {
+          "group": "Recreational drug use",
+          "percent": 0.7,
+          "numerator": 8,
+          "denominator": 1075
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6044524/",
+        "location": "Table 1, Drugs",
+        "text": " | yes | 8 | 0.7%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " |  | n | %"
+      },
+      "context": {
+        "location": "3. Results, 3.1 Response to the invitation",
+        "text": "leaving 1075 women for the analysis."
+      },
+      "sourceConflict": {
+        "location": "3. Results, 3.2 Results of the questionnaire",
+        "text": "Of all participants 0.67% used any kind of recreational drugs.",
+        "note": "Table 1 reports 0.7% (8/1,075 = 0.74%), whereas Results section 3.2 prints 0.67%."
+      }
+    }
+  ],
+  "30832697": [
+    {
+      "id": "30832697-campaign-enrollment",
+      "cohort": "p424-drc-all",
+      "kind": "observed-proportion",
+      "endpoint": "Screening participation by campaign",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Hospital screening campaign registries (no woman screened twice)",
+      "groups": [
+        {
+          "group": "First campaign (August 21 to 24, 2013)",
+          "numerator": 233,
+          "denominator": 644
+        },
+        {
+          "group": "Second campaign (August 3 to 7, 2015)",
+          "numerator": 411,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Results",
+        "text": "In the first cervical cancer screening campaign (August 21–24, 2013), 233 patients were screened and in the second (August 3–7, 2015), 411 patients were screened giving a total of 644 patients."
+      }
+    },
+    {
+      "id": "30832697-normal-screen",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "endpoint": "Normal cervical screen on VIA/VILI/colposcopy",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Visual inspection with 5% acetic acid (VIA), Lugol's iodine (VILI), and colposcopy",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 92.54,
+          "numerator": 596,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, Normal screen",
+        "text": "Normal screen | 596 | 92.54 | –"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-suspicious-lesions-biopsied",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "endpoint": "Suspicious cervical lesions identified and biopsied",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "VIA and VILI colposcopy with LEEP or punch biopsy",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 7.45,
+          "numerator": 48,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      },
+      "sourceConflict": {
+        "location": "Table 2, Biopsy Results",
+        "text": "Biopsy Results | 48 | 7.46 | 100",
+        "note": "Abstract and Results report 7.45% (48/644 = 7.453%), whereas Table 2 prints 7.46%."
+      }
+    },
+    {
+      "id": "30832697-cin-prevalence-screened",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "endpoint": "Histologically confirmed cervical intraepithelial neoplasia (CIN) among all screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Histopathologic examination of cervical LEEP or punch biopsies",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 2.34,
+          "numerator": 15,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Results",
+        "text": "On histological analysis, CIN was identified in 15 patients (31.24% of biopsied samples) and SCC in 6 patients (12.50% of biopsied samples). Cervicitis without CIN or SCC was identified in 11 women (22.92% of biopsied samples) and one case of tuberculosis was diagnosed. Eleven biopsies were inconclusive (22.92%). Of the 644 women screened, CIN and SCC had prevalences of 2.34 and 0.93%, respectively."
+      },
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "On histology analysis cervical intraepithelial neoplasia (CIN) was identified in 15 (2.33%), squamous cell carcinoma (SCC) was identified in 6 (0.93%) and non-neoplastic cervicitis was identified in 11 (1.71%).",
+        "note": "Results and Discussion print 2.34%, whereas Abstract prints 2.33% (exact arithmetic 15/644 = 2.329%)."
+      }
+    },
+    {
+      "id": "30832697-scc-prevalence-screened",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "endpoint": "Histologically confirmed squamous cell carcinoma (SCC) among all screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Histopathologic examination of cervical LEEP or punch biopsies",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 0.93,
+          "numerator": 6,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, Squamous cell carcinoma",
+        "text": "Squamous cell carcinoma | 6 | 0.93 | 12.50"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, CIN and SCC had prevalences of 2.34 and 0.93%, respectively."
+      }
+    },
+    {
+      "id": "30832697-cin-scc-combined-screened",
+      "cohort": "p424-drc-all",
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "endpoint": "Combined histologically confirmed CIN or SCC among all screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "VIA/VILI/colposcopy screening followed by histopathologic confirmation",
+      "groups": [
+        {
+          "group": "All screened women",
+          "numerator": 21,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 3, column headers",
+        "text": " | All (n = 644) | Normal (n = 623) | CIN/SCC (n = 21) | Parameter Estimate / p-value"
+      }
+    },
+    {
+      "id": "30832697-cin-among-biopsied",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "Histologically confirmed CIN among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "assessment": "Histopathologic examination of cervical biopsy specimens",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 31.24,
+          "numerator": 15,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Results",
+        "text": "On histological analysis, CIN was identified in 15 patients (31.24% of biopsied samples) and SCC in 6 patients (12.50% of biopsied samples)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-scc-among-biopsied",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "Histologically confirmed squamous cell carcinoma (SCC) among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "assessment": "Histopathologic examination of cervical biopsy specimens",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 12.5,
+          "numerator": 6,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, Squamous cell carcinoma",
+        "text": "Squamous cell carcinoma | 6 | 0.93 | 12.50"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Table 2, Biopsy Results",
+        "text": "Biopsy Results | 48 | 7.46 | 100"
+      }
+    },
+    {
+      "id": "30832697-hist-normal-biopsy-screened",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "Normal biopsy histology among all screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Histopathologic examination of cervical biopsy specimens among all 644 screened women",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 0.62,
+          "numerator": 4,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, Normal",
+        "text": "Normal | 4 | 0.62 | 8.33"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-hist-normal-biopsy-biopsied",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "Normal biopsy histology among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "assessment": "Histopathologic examination of cervical biopsy specimens among 48 biopsied women",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 8.33,
+          "numerator": 4,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, Normal",
+        "text": "Normal | 4 | 0.62 | 8.33"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Table 2, Biopsy Results",
+        "text": "Biopsy Results | 48 | 7.46 | 100"
+      }
+    },
+    {
+      "id": "30832697-hist-cin1-screened",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "CIN1 (without cervicitis) on biopsy among all screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Histopathologic examination of cervical biopsy specimens among all 644 screened women",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 0.47,
+          "numerator": 3,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, CIN1",
+        "text": "CIN1 | 3 | 0.47 | 6.25"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-hist-cin1-biopsied",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "CIN1 (without cervicitis) on biopsy among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "assessment": "Histopathologic examination of cervical biopsy specimens among 48 biopsied women",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 6.25,
+          "numerator": 3,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, CIN1",
+        "text": "CIN1 | 3 | 0.47 | 6.25"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Table 2, Biopsy Results",
+        "text": "Biopsy Results | 48 | 7.46 | 100"
+      }
+    },
+    {
+      "id": "30832697-hist-cin1-cervicitis-screened",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "CIN1 and cervicitis on biopsy among all screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Histopathologic examination of cervical biopsy specimens among all 644 screened women",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 0.62,
+          "numerator": 4,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, CIN1 and cervicitis",
+        "text": "CIN1 and cervicitis | 4 | 0.62 | 8.33"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-hist-cin1-cervicitis-biopsied",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "CIN1 and cervicitis on biopsy among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "assessment": "Histopathologic examination of cervical biopsy specimens among 48 biopsied women",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 8.33,
+          "numerator": 4,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, CIN1 and cervicitis",
+        "text": "CIN1 and cervicitis | 4 | 0.62 | 8.33"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Table 2, Biopsy Results",
+        "text": "Biopsy Results | 48 | 7.46 | 100"
+      }
+    },
+    {
+      "id": "30832697-hist-cin2-screened",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "CIN2 (without cervicitis) on biopsy among all screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Histopathologic examination of cervical biopsy specimens among all 644 screened women",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 0.47,
+          "numerator": 3,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, CIN2",
+        "text": "CIN2 | 3 | 0.47 | 6.25"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-hist-cin2-biopsied",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "CIN2 (without cervicitis) on biopsy among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "assessment": "Histopathologic examination of cervical biopsy specimens among 48 biopsied women",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 6.25,
+          "numerator": 3,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, CIN2",
+        "text": "CIN2 | 3 | 0.47 | 6.25"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Table 2, Biopsy Results",
+        "text": "Biopsy Results | 48 | 7.46 | 100"
+      }
+    },
+    {
+      "id": "30832697-hist-cin2-cervicitis-screened",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "CIN2 and cervicitis on biopsy among all screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Histopathologic examination of cervical biopsy specimens among all 644 screened women",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 0.16,
+          "numerator": 1,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, CIN2 and cervicitis",
+        "text": "CIN2 and cervicitis | 1 | 0.16 | 2.08"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-hist-cin2-cervicitis-biopsied",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "CIN2 and cervicitis on biopsy among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "assessment": "Histopathologic examination of cervical biopsy specimens among 48 biopsied women",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 2.08,
+          "numerator": 1,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, CIN2 and cervicitis",
+        "text": "CIN2 and cervicitis | 1 | 0.16 | 2.08"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Table 2, Biopsy Results",
+        "text": "Biopsy Results | 48 | 7.46 | 100"
+      }
+    },
+    {
+      "id": "30832697-hist-cin3-screened",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "CIN3 on biopsy among all screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Histopathologic examination of cervical biopsy specimens among all 644 screened women",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 0.62,
+          "numerator": 4,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, CIN3",
+        "text": "CIN3 | 4 | 0.62 | 8.33"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-hist-cin3-biopsied",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "CIN3 on biopsy among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "assessment": "Histopathologic examination of cervical biopsy specimens among 48 biopsied women",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 8.33,
+          "numerator": 4,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, CIN3",
+        "text": "CIN3 | 4 | 0.62 | 8.33"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Table 2, Biopsy Results",
+        "text": "Biopsy Results | 48 | 7.46 | 100"
+      }
+    },
+    {
+      "id": "30832697-hist-cervicitis-screened",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "Non-neoplastic cervicitis on biopsy among all screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Histopathologic examination of cervical biopsy specimens among all 644 screened women",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 1.71,
+          "numerator": 11,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, Non-neoplastic cervicitis",
+        "text": "Non-neoplastic cervicitis | 11 | 1.71 | 22.92"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-hist-cervicitis-biopsied",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "Non-neoplastic cervicitis on biopsy among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "assessment": "Histopathologic examination of cervical biopsy specimens among 48 biopsied women",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 22.92,
+          "numerator": 11,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, Non-neoplastic cervicitis",
+        "text": "Non-neoplastic cervicitis | 11 | 1.71 | 22.92"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Table 2, Biopsy Results",
+        "text": "Biopsy Results | 48 | 7.46 | 100"
+      }
+    },
+    {
+      "id": "30832697-hist-tuberculosis-screened",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "Cervical tuberculosis on biopsy among all screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Histopathologic examination of cervical biopsy specimens among all 644 screened women",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 0.16,
+          "numerator": 1,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, Tuberculosis",
+        "text": "Tuberculosis | 1 | 0.16 | 2.08"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-hist-tuberculosis-biopsied",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "Cervical tuberculosis on biopsy among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "assessment": "Histopathologic examination of cervical biopsy specimens among 48 biopsied women",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 2.08,
+          "numerator": 1,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, Tuberculosis",
+        "text": "Tuberculosis | 1 | 0.16 | 2.08"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Table 2, Biopsy Results",
+        "text": "Biopsy Results | 48 | 7.46 | 100"
+      }
+    },
+    {
+      "id": "30832697-hist-inconclusive-biopsy-screened",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "Inconclusive cervical biopsy histology among all screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Histopathologic examination of cervical biopsy specimens among all 644 screened women",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 1.71,
+          "numerator": 11,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, Inconclusive",
+        "text": "Inconclusive | 11 | 1.71 | 22.92"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-hist-inconclusive-biopsy-biopsied",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "Inconclusive cervical biopsy histology among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "assessment": "Histopathologic examination of cervical biopsy specimens among 48 biopsied women",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 22.92,
+          "numerator": 11,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 2, Inconclusive",
+        "text": "Inconclusive | 11 | 1.71 | 22.92"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Frequency | Percentage of total screened | Percentage of total biopsied"
+      },
+      "context": {
+        "location": "Table 2, Biopsy Results",
+        "text": "Biopsy Results | 48 | 7.46 | 100"
+      }
+    },
+    {
+      "id": "30832697-safety-minor-bleeding",
+      "cohort": "p424-drc-biopsied",
+      "kind": "observed-proportion",
+      "endpoint": "Minor vaginal bleeding after LEEP",
+      "endpointType": "safety",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Screen-positive women treated with LEEP or biopsy (Discussion states all screen-positive women received LEEP)",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "assessment": "Clinical follow-up after LEEP",
+      "groups": [
+        {
+          "group": "Screen-positive women treated/biopsied",
+          "numerator": 3,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Results",
+        "text": "Three patients who underwent a LEEP experienced minor vaginal bleeding. There were no post-procedure infectious complications and no major bleeding."
+      },
+      "context": {
+        "location": "Table 2, Biopsy Results",
+        "text": "Biopsy Results | 48 | 7.46 | 100"
+      },
+      "sourceConflict": {
+        "location": "Methods, Colposcopy-directed treatment and biopsy sampling",
+        "text": "Any lesion suspected to be cancerous was biopsied with a TISCHLER Cervical Biopsy Punches Forceps.",
+        "note": "Discussion states 'all screen positive women were treated with LEEP' (48 screen-positive women), whereas Methods states suspected cancerous lesions received punch biopsy rather than LEEP; the exact number of LEEP procedures versus punch-only biopsies is not separately tabulated."
+      }
+    },
+    {
+      "id": "30832697-age-logistic-cin-scc",
+      "cohort": "p424-drc-all",
+      "kind": "continuous-summary",
+      "endpoint": "Association between age and histologically confirmed CIN or SCC",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "measured-characteristic",
+      "measure": "Logistic regression parameter estimate",
+      "nAnalysed": 644,
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "age"
+        ]
+      },
+      "difference": {
+        "value": -0.012,
+        "comparison": "Log-odds parameter estimate for CIN/SCC per year of age"
+      },
+      "hypothesisTest": {
+        "pValue": 0.5198,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 3, Age",
+        "text": "Age | n | Mean | SD | −0.012, 0.5198*"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | All (n = 644) | Normal (n = 623) | CIN/SCC (n = 21) | Parameter Estimate / p-value"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "* Logistic regression"
+      }
+    },
+    {
+      "id": "30832697-cin-scc-by-marital-status",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "CIN or SCC prevalence by marital status",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 644,
+      "assessment": "VIA/VILI/colposcopy screening and biopsy histology stratified by marital status",
+      "groups": [
+        {
+          "group": "Not Married",
+          "percent": 6.99,
+          "numerator": 10,
+          "denominator": 143
+        },
+        {
+          "group": "Married",
+          "percent": 2.2,
+          "numerator": 11,
+          "denominator": 501
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0079,
+        "relation": "equal",
+        "test": "Chi-squared test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 3, Marital Status",
+        "text": "Marital Status n n (%) n (%) 0.0079 ** Not Married 143 133 (93.01) 10 (6.99) Married 501 490 (97.8) 11 (2.2)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | All (n = 644) | Normal (n = 623) | CIN/SCC (n = 21) | Parameter Estimate / p-value"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "**Chi-squared test"
+      },
+      "sourceConflict": {
+        "location": "Methods, Statistical analysis",
+        "text": "Fisher Exact Test was used to examine the association between screening/ biopsy results and marital status, abnormal vaginal bleeding, and prior pregnancy.",
+        "note": "Table 3 marks marital status p = 0.0079 with ** (Chi-squared test), whereas Methods states Fisher Exact Test was used for marital status."
+      }
+    },
+    {
+      "id": "30832697-cin-scc-by-region",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "CIN or SCC prevalence by region of residence",
+      "endpointType": "clinical",
+      "population": "Screened women at HEAL Africa Hospital, Goma with recorded region of residence (n = 643; 1 missing)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "VIA/VILI/colposcopy screening and biopsy histology stratified by region of residence",
+      "groups": [
+        {
+          "group": "Outside Goma",
+          "percent": 2.45,
+          "numerator": 5,
+          "denominator": 204
+        },
+        {
+          "group": "Keshero and Himbi",
+          "percent": 4.82,
+          "numerator": 8,
+          "denominator": 166
+        },
+        {
+          "group": "Mabanga and Virunga",
+          "percent": 1.83,
+          "numerator": 3,
+          "denominator": 164
+        },
+        {
+          "group": "Birere",
+          "percent": 6.15,
+          "numerator": 4,
+          "denominator": 65
+        },
+        {
+          "group": "Ville",
+          "percent": 2.27,
+          "numerator": 1,
+          "denominator": 44
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.3284,
+        "relation": "equal",
+        "test": "Chi-squared test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 3, Region of Residence",
+        "text": "Region of Residence n n (%) n (%) 0.3284** Outside Goma 204 199 (97.55) 5 (2.45) Keshero and Himbi 166 158 (95.18) 8 (4.82) Mabanga and Virunga 164 161 (98.17) 3 (1.83) Birere 65 61 (93.85) 4 (6.15) Ville 44 43 (97.73) 1 (2.27)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | All (n = 644) | Normal (n = 623) | CIN/SCC (n = 21) | Parameter Estimate / p-value"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "**Chi-squared test"
+      }
+    },
+    {
+      "id": "30832697-cin-scc-by-obstetrical-history",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "CIN or SCC prevalence by obstetrical history",
+      "endpointType": "clinical",
+      "population": "Screened women at HEAL Africa Hospital, Goma with recorded obstetrical history (n = 643; 1 missing)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "VIA/VILI/colposcopy screening and biopsy histology stratified by prior pregnancy history",
+      "groups": [
+        {
+          "group": ">1 pregnancy",
+          "percent": 3.44,
+          "numerator": 20,
+          "denominator": 582
+        },
+        {
+          "group": "No prior pregnancies",
+          "percent": 1.64,
+          "numerator": 1,
+          "denominator": 61
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.7108,
+        "relation": "equal",
+        "test": "Chi-squared test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 3, Obstetrical History",
+        "text": "Obstetrical History n n (%) n (%) 0.7108** > 1 pregnancy 582 562 (96.56) 20 (3.44) No prior pregnancies 61 60 (98.36) 1 (1.64)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | All (n = 644) | Normal (n = 623) | CIN/SCC (n = 21) | Parameter Estimate / p-value"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "**Chi-squared test"
+      },
+      "sourceConflict": {
+        "location": "Methods, Statistical analysis",
+        "text": "Fisher Exact Test was used to examine the association between screening/ biopsy results and marital status, abnormal vaginal bleeding, and prior pregnancy.",
+        "note": "Table 3 marks obstetrical history p = 0.7108 with ** (Chi-squared test), whereas Methods states Fisher Exact Test was used; Results text describes the category as 'one or more pregnancies' while Tables 1 and 3 print '> 1 pregnancy'."
+      }
+    },
+    {
+      "id": "30832697-cin-scc-by-abnormal-bleeding",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "CIN or SCC prevalence by history of abnormal vaginal bleeding in prior year",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 644,
+      "assessment": "VIA/VILI/colposcopy screening and biopsy histology stratified by abnormal vaginal bleeding history",
+      "groups": [
+        {
+          "group": "No abnormal vaginal bleeding",
+          "percent": 0.26,
+          "numerator": 1,
+          "denominator": 388
+        },
+        {
+          "group": "Abnormal vaginal bleeding",
+          "percent": 7.81,
+          "numerator": 20,
+          "denominator": 256
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 3, Abnormal Vaginal Bleeding",
+        "text": "Abnormal Vaginal Bleeding n n (%) n (%) < 0.0001 + No 388 387 (99.74) 1 (0.26) Yes 256 236 (92.19) 20 (7.81)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | All (n = 644) | Normal (n = 623) | CIN/SCC (n = 21) | Parameter Estimate / p-value"
+      },
+      "context": {
+        "location": "Table 3 footnote +",
+        "text": "+Fisher exact test"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "History of abnormal vaginal bleeding in the prior year",
+      "referenceStandard": "Histologically confirmed CIN or squamous cell carcinoma on VIA/VILI/colposcopy-directed biopsy",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "counts": {
+        "truePositive": 20,
+        "falsePositive": 236,
+        "falseNegative": 1,
+        "trueNegative": 387
+      },
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 7.81,
+          "numerator": 20,
+          "denominator": 256
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Results",
+        "text": "Significant associations were found with abnormal vaginal bleeding, which had a positive predictive value of 7.81%."
+      },
+      "context": {
+        "location": "Table 3, Abnormal Vaginal Bleeding",
+        "text": "Abnormal Vaginal Bleeding n n (%) n (%) < 0.0001 + No 388 387 (99.74) 1 (0.26) Yes 256 236 (92.19) 20 (7.81)"
+      }
+    },
+    {
+      "id": "30832697-age-mean-all",
+      "cohort": "p424-drc-all",
+      "kind": "continuous-summary",
+      "endpoint": "Age of screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "measure": "Age",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "All screened women",
+          "n": 644,
+          "summary": {
+            "statistic": "mean",
+            "value": 38.78,
+            "spread": {
+              "type": "sd",
+              "value": 10.9
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 3, Age",
+        "text": "644 | 38.78 | 10.90"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | All (n = 644) | Normal (n = 623) | CIN/SCC (n = 21) | Parameter Estimate / p-value"
+      }
+    },
+    {
+      "id": "30832697-age-over-30-all",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "Screened women aged over 30 years",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "single-group",
+      "assessment": "Baseline clinical intake at screening",
+      "groups": [
+        {
+          "group": "All screened women",
+          "percent": 80.59
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Results",
+        "text": "The majority of participants were married (77.80%) and over the age of 30 (80.59%; mean age = 38.78, standard deviation (SD) = 10.9)."
+      }
+    },
+    {
+      "id": "30832697-baseline-age-distribution",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "Age group distribution of screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Baseline clinical intake at screening",
+      "groups": [
+        {
+          "group": "<20 years",
+          "percent": 0.31,
+          "numerator": 2,
+          "denominator": 644
+        },
+        {
+          "group": "20 to 29 years",
+          "percent": 19.1,
+          "numerator": 123,
+          "denominator": 644
+        },
+        {
+          "group": "30 to 39 years",
+          "percent": 40.53,
+          "numerator": 261,
+          "denominator": 644
+        },
+        {
+          "group": "40 to 49 years",
+          "percent": 23.29,
+          "numerator": 150,
+          "denominator": 644
+        },
+        {
+          "group": "50 to 59 years",
+          "percent": 16.77,
+          "numerator": 108,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 1, Age",
+        "text": "Age < 20 2 0.31 20–29 123 19.10 30–39 261 40.53 40–49 150 23.29 50–59 108 16.77"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Frequency | Percent"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-baseline-marital-status",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "Marital status distribution of screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Baseline clinical intake at screening",
+      "groups": [
+        {
+          "group": "Married",
+          "percent": 77.8,
+          "numerator": 501,
+          "denominator": 644
+        },
+        {
+          "group": "Widowed",
+          "percent": 9.62,
+          "numerator": 60
+        },
+        {
+          "group": "Single (never married)",
+          "percent": 8.23,
+          "numerator": 53,
+          "denominator": 644
+        },
+        {
+          "group": "Divorced",
+          "percent": 4.19,
+          "numerator": 27,
+          "denominator": 644
+        },
+        {
+          "group": "Separated",
+          "percent": 0.47,
+          "numerator": 3,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 1, Marital Status",
+        "text": "Marital Status Married 501 77.80 Widowed 60 9.62 Single (never married) 53 8.23 Divorced 27 4.19 Separated 3 0.47"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Frequency | Percent"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-baseline-region",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "Region of residence distribution of screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Baseline clinical intake at screening",
+      "groups": [
+        {
+          "group": "Outside Goma",
+          "percent": 31.68,
+          "numerator": 204,
+          "denominator": 644
+        },
+        {
+          "group": "Keshero and Himbi",
+          "percent": 25.78,
+          "numerator": 166,
+          "denominator": 644
+        },
+        {
+          "group": "Mabanga and Virunga",
+          "percent": 25.47,
+          "numerator": 164,
+          "denominator": 644
+        },
+        {
+          "group": "Birere",
+          "percent": 10.09,
+          "numerator": 65,
+          "denominator": 644
+        },
+        {
+          "group": "Ville",
+          "percent": 6.83,
+          "numerator": 44,
+          "denominator": 644
+        },
+        {
+          "group": "No response",
+          "percent": 0.16,
+          "numerator": 1,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 1, Region of Residence",
+        "text": "Region of Residence Outside Goma 204 31.68 Keshero and Himbi 166 25.78 Mabanga and Virunga 164 25.47 Birere 65 10.09 Ville 44 6.83 No response 1 0.16"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Frequency | Percent"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-baseline-abnormal-bleeding",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "History of abnormal vaginal bleeding in prior year among screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Baseline clinical intake at screening",
+      "groups": [
+        {
+          "group": "No abnormal vaginal bleeding",
+          "percent": 60.25,
+          "numerator": 388,
+          "denominator": 644
+        },
+        {
+          "group": "Abnormal vaginal bleeding",
+          "percent": 39.75,
+          "numerator": 256,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 1, History of Abnormal Vaginal Bleeding in Prior Year",
+        "text": "History of Abnormal Vaginal Bleeding in Prior Year No 388 60.25 Yes 256 39.75"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Frequency | Percent"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-baseline-obstetrical-history",
+      "cohort": "p424-drc-all",
+      "kind": "reported-percentage",
+      "endpoint": "Obstetrical history among screened women",
+      "endpointType": "clinical",
+      "population": "Women aged 20 to 65 years participating in two mass cervical cancer screen-and-treat campaigns at HEAL Africa Hospital, Goma, eastern Democratic Republic of Congo (n = 644)",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Baseline clinical intake at screening",
+      "groups": [
+        {
+          "group": ">1 pregnancy",
+          "percent": 90.37,
+          "numerator": 582,
+          "denominator": 644
+        },
+        {
+          "group": "No prior pregnancies",
+          "percent": 9.47,
+          "numerator": 61,
+          "denominator": 644
+        },
+        {
+          "group": "No response",
+          "percent": 0.16,
+          "numerator": 1,
+          "denominator": 644
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Table 1, Obstetrical History",
+        "text": "Obstetrical History > 1 pregnancy 582 90.37 No prior pregnancies 61 9.47 No response 1 0.16"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Frequency | Percent"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 644 women screened, 48 (7.45%) had biopsy samples taken from suspicious lesions identified on VIA and VILI colposcopic exam."
+      }
+    },
+    {
+      "id": "30832697-biopsied-married",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "Married status among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "nAnalysed": 48,
+      "assessment": "Baseline clinical intake among women biopsied during screening",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 70.83
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Results",
+        "text": "Of these 48 patients, 70.83% were married, 83.33% were over the age of 30 (mean age = 38.5), 87.50% reported abnormal bleeding, and 89.58% had had one or more pregnancies."
+      }
+    },
+    {
+      "id": "30832697-biopsied-age-over-30",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "Age over 30 years among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "nAnalysed": 48,
+      "assessment": "Baseline clinical intake among women biopsied during screening",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 83.33
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Results",
+        "text": "Of these 48 patients, 70.83% were married, 83.33% were over the age of 30 (mean age = 38.5), 87.50% reported abnormal bleeding, and 89.58% had had one or more pregnancies."
+      }
+    },
+    {
+      "id": "30832697-biopsied-abnormal-bleeding",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "History of abnormal bleeding among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "nAnalysed": 48,
+      "assessment": "Baseline clinical intake among women biopsied during screening",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 87.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Results",
+        "text": "Of these 48 patients, 70.83% were married, 83.33% were over the age of 30 (mean age = 38.5), 87.50% reported abnormal bleeding, and 89.58% had had one or more pregnancies."
+      }
+    },
+    {
+      "id": "30832697-biopsied-prior-pregnancies",
+      "cohort": "p424-drc-biopsied",
+      "kind": "reported-percentage",
+      "endpoint": "One or more prior pregnancies among biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "nAnalysed": 48,
+      "assessment": "Baseline clinical intake among women biopsied during screening",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "percent": 89.58
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Results",
+        "text": "Of these 48 patients, 70.83% were married, 83.33% were over the age of 30 (mean age = 38.5), 87.50% reported abnormal bleeding, and 89.58% had had one or more pregnancies."
+      }
+    },
+    {
+      "id": "30832697-biopsied-age-mean",
+      "cohort": "p424-drc-biopsied",
+      "kind": "continuous-summary",
+      "endpoint": "Mean age of biopsied women",
+      "endpointType": "clinical",
+      "population": "Screened women with suspicious cervical lesions on VIA/VILI/colposcopy who underwent biopsy at HEAL Africa Hospital, Goma (n = 48)",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Suspicious cervical lesions biopsied after VIA/VILI/colposcopy",
+        "basis": "measured-characteristic",
+        "containedIn": "p424-drc-all"
+      },
+      "measure": "Age",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "Biopsied women",
+          "n": 48,
+          "summary": {
+            "statistic": "mean",
+            "value": 38.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/",
+        "location": "Results",
+        "text": "Of these 48 patients, 70.83% were married, 83.33% were over the age of 30 (mean age = 38.5), 87.50% reported abnormal bleeding, and 89.58% had had one or more pregnancies."
+      }
+    }
+  ]
+}

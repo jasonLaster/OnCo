@@ -1460,7 +1460,7 @@ export function numericText(text: string, decimalSeparator?: ","): string {
     .replace(/(\d+(?:\.\d+)?)\s*(?:[x×*]|\\?times)\s*10\s*\^?\s*\{?\s*(-{1,2})?\s*(\d+)\}?/g, (_, m, sign, e) => `${m} ${String(Number(`${m}e${sign ? "-" : ""}${e}`))}`)
     // A compact comparison ("p-value<10−16") need not have a standalone p/q.
     // Keep the p/q requirement across whitespace and leave ordinary ranges alone.
-    .replace(/(?:\b[pq]\s*[=<>≤≥]\s*|[=<>≤≥])10\s*\^?\s*\{?\s*-\s*(\d+)\b(?!\.\d)\}?/gi, (m, e) => `${m} ${String(Number(`1e-${e}`))}`)
+    .replace(/(?:\b[pq]\s*(?:=\s*<|[=<>≤≥])\s*|[=<>≤≥])10\s*\^?\s*\{?\s*-\s*(\d+)\b(?!\.\d)\}?/gi, (m, e) => `${m} ${String(Number(`1e-${e}`))}`)
     .replace(/(?<![\d.])10\s*\^\s*\{?\s*-\s*(\d+)\}?/g, (m, e) => `${m} ${String(Number(`1e-${e}`))}`)
     .replace(/(^|[^0-9])\.(\d)/g, "$10.$2")
     .replace(/(\d+(?:\.\d+)?)[eE](-?\d+)\b/g, (m, a, e) => `${m} ${String(Number(`${a}e${e}`))}`)

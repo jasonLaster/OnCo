@@ -1432,6 +1432,13 @@ describe("figures printed with thousands commas", () => {
 });
 
 describe("bare flattened powers of ten and multiplicative words", () => {
+  it("reads double-operator p and q thresholds with or without spacing", () => {
+    for (const text of ["q=<10−6", "p=<10-6", "p = < 10−6"]) {
+      expect(Number(numericText(text).split(" ").at(-1))).toBe(1e-6);
+    }
+    expect(numericText("age = < 10-12 years")).toBe("age = < 10-12 years");
+  });
+
   it("recognises negative powers immediately after comparison signs without requiring a standalone p or q", () => {
     for (const sign of ["<", "≤", "=", ">", "≥"]) {
       expect(numericText("p-value" + sign + "10−16")).toContain("1e-16");

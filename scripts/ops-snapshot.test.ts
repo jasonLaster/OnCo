@@ -36,3 +36,34 @@ describe("corpus consistency scoreboard", () => {
     expect(html).not.toMatch(/31011206|Never publish|\/tmp\/private/);
   });
 });
+
+describe("clinical trial Ask scoreboard", () => {
+  const report = {
+    floors: { passed: 3, retrieved: 14, figuresStated: 5, trapsAvoided: 3, caveatsStated: 0 },
+    summary: { probes: 15, passed: 3, retrieved: 14, figuresStated: 5, trapsChecked: 4, trapsAvoided: 3,
+      caveatsRequired: 4, caveatsStated: 0, gaps: { "trap-gap": 1 } },
+    belowFloor: [] as string[],
+    scores: [{ pmid: "32029509", question: "Never publish", answer: "/tmp/private" }],
+  };
+  const suite = (data: typeof report | null) => scoreboard([], null, null, null, data).suites.find(s => s.suite === "Clinical trial Ask")!;
+
+  it("distinguishes missing scores and component regressions from runs at the floor", () => {
+    expect(suite(null)).toMatchObject({ status: "unavailable", measured: null });
+    expect(suite(report).status).toBe("passing");
+    expect(suite({ ...report, belowFloor: ["retrieved"], summary: { ...report.summary, retrieved: 13 } }).status).toBe("baseline gap");
+  });
+
+  it("renders only counts and fixed public wording", () => {
+    for (const value of Object.values(suite(report))) {
+      if (value) expect(value).not.toMatch(new RegExp(policy.private.join("|"), "i"));
+    }
+    const snapshot = JSON.parse(readFileSync("public/ops-dashboard.json", "utf8")) as OpsDashboard;
+    const html = renderToStaticMarkup(createElement(OpsDashboardView, {
+      state: { source: "snapshot", data: { ...snapshot, evalScoreboard: scoreboard([], null, null, null, report) } },
+    }));
+    expect(html).toContain("Clinical trial Ask");
+    expect(html).toContain("3 of 15 passed");
+    expect(html).toContain("0 of 4 caveats stated");
+    expect(html).not.toMatch(/32029509|Never publish|\/tmp\/private|trap-gap/);
+  });
+});

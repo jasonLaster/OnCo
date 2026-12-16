@@ -13,7 +13,7 @@ measurements retain their original dates and wave numbers. Rerun each command wh
 | Extraction depth | `ingestion-audit.ts`, `ingestion-yield`, `wave-baseline.ts`, `yield-baseline.ts` | How much of each paper has been extracted, and which papers to backfill next | Correctness of what was extracted |
 | Corpus integrity | `scripts/audit.test.ts`, `npm run validate`, `src/data/*.test.ts` (30 files), `paper-identity.test.ts`, dedupe | Schema, ids, registries, duplicate records, paper identity | Content truth |
 | Reader-facing text and trial cards | `src/lib/tone.test.ts`, patient-safety and red-card tests, `link-sense-audit`, `eval-corpus-consistency.ts` | Tone, safety, structured trial numbers against matching full-text results, stale abstract caveats and conflict notices | Arbitrary numbers in free prose, ambiguous arms and analyses |
-| Ask | `src/lib/ask.test.ts` and `scripts/ask-recall.ts` (extractive recall and rubric floors over `src/data/benchmark`), `ask-pipeline.test.ts`, `ask-reasoning.test.ts` | Retrieval recall and answer rubric for the benchmark questions, which are mostly drugs, trials and approvals | Observational, registry, screening, workforce and access questions; whether the composed answer states the figure |
+| Ask | `src/lib/ask.test.ts`, `scripts/ask-recall.ts`, `eval-observational-ask.ts` and `eval-clinical-ask.ts` | Benchmark recall and rubric, plus retrieval, figures and caveats for 15 observational and 15 clinical questions. The clinical suite also checks named arm and denominator errors | Other phrasings, untested swaps and whether every sentence answers the question |
 | Page cost | `page-weight.ts --check`, `audit:weight`, `audit:mobile`, `client-bundle.test.ts` | What a reader downloads, against a ratchet | – |
 | Worker cost | `ingestion-ledger.ts report`, `worker-overhead.ts`, `worker-trajectory.ts`, `agent-diagnose.ts` | Per-pool tokens, medians by provider, model and setting, before/after medians for each recorded `improve` | No regression check: nothing fails when a wave gets more expensive |
 | Convex edition | Mirror verification, `scripts/convex/phase3-parity-surfaces.ts` and [shadow integrations](../convex/SHADOW-RUNBOOK.md) | Materialised edition matches normalised Git on 14 of 14 tested surfaces, including Ask and rankings | End-to-end page rendering through an edition loader |
@@ -30,7 +30,7 @@ measurements retain their original dates and wave numbers. Rerun each command wh
 | 6 | Reasoning-effort calibration (`medium` vs `high`) | Paying for `high` without a measured gain, or losing accuracy at `medium` | Not measurable yet: the ledger holds `claude-sonnet-5-5/medium` (82 pools), `gemini-4-neon/high` (13) and `gpt-6.3-astra/high` (115) / `medium` (1), and no `gemini-4-neon/medium` run. No pair of settings has extracted the same paper, so cost differences confound model, effort and paper | Partly: `eval-efficiency.ts` separates settings; an accuracy comparison needs the same gold papers run at both efforts and scored by `eval-extraction-gold.ts` |
 | 7 | Messy tables and supplements | Values in image-only or floating tables, or in supplement PDFs, are either missed or quoted unverified | 2,029 spans in 29 recorded receipts: 119 are `in-supplementary-appendix` leads never matched (all in one run), 9 matched in a supplement. Assignments record 16 unparsed of 1,053 tables and 577 supplements. Image-only tables and supplement-only results remain gaps | Gold includes inline Extended Data Tables in Diamond and Middleton |
 | 8 | Convex edition parity | A reader sees a different page or answer | [Phase 3B](../convex/PHASE-3B.md) measured 14/14 surfaces byte-identical against normalised Git. Against live Git 10 matched byte for byte and 4 differed only in order. [Shadow syncs](../convex/SHADOW-RUNBOOK.md) matched across 3/3 consecutive real wave transitions from wave 60 to 63 | `scripts/convex/phase3-parity-surfaces.ts`, `shadow_sync.py` |
-| 9 | Denominators and confidence intervals | The population changes between endpoints or the source prints conflicting bounds | 254/258 fields correct. All four misses belong to the flagged Iran transposition. I-PREDICT uses distinct response and survival populations | `eval-extraction-gold.ts` and `eval-corpus-consistency.ts` |
+| 9 | Denominators and confidence intervals | The population changes between endpoints or the source prints conflicting bounds | 254/258 fields correct. All four misses belong to the flagged Iran transposition. I-PREDICT uses distinct response and survival populations. Clinical Ask still applies the FIREFLY-1 response rate to all 77 enrolled children | `eval-extraction-gold.ts`, `eval-corpus-consistency.ts` and `eval-clinical-ask.ts` |
 
 ## Evaluation suites
 
@@ -120,6 +120,41 @@ commands, +15 points `read file`); `--thresholds` adds absolute limits. No exist
 Baseline (214 pools): `claude-sonnet-5-5/medium` 39k input, 1,431 uncached and 308 output tokens per verified result,
 first batch 85.2%; `gemini-4-neon/high` 30k, 1,790 and 677, first batch 92.3%; `gpt-6.3-astra/high` 77k, 1,246 and 224,
 first batch 9.8%. The check on wave 56 reports two regressions (above); `--check` exits 1 on this ledger.
+
+### Clinical trial Ask synthesis
+
+`npx tsx scripts/reasoning/eval-clinical-ask.ts [--verbose] [--json] [--check] [--verify-gold] [--jats-dir DIR]`
+
+On `fa91a3939` (16 December 2026), **3 of 15 passed**. The passes were larotrectinib, NCI9673 and MyPathway.
+The five floors in `scripts/reasoning/clinical-ask-probes.json` preserve the measured pass count, retrieval (14 of 15),
+answers stating every requested figure (5 of 15), answers free of the specified errors (3 of 4 tested) and
+required caveats stated (0 of 4). A passing check means the baseline held. It still permits the known FIREFLY-1 error.
+
+Each question runs through `askHarness().ask()` with the reader's default templates and extractive fallback.
+Retrieval counts a consulted or cited trial or the paper identified by PMID. Only composed sentences count for
+figures and caveats. A count cannot match a percentage. The four checks for specific wrong statements scan
+the whole answer, so a correct statement elsewhere cannot cancel one. Absence of a flagged error alone earns
+no pass. The checks use numeric and phrase matching and cannot establish correct attribution in arbitrary prose.
+
+Each failure has one leading gap, in priority order.
+
+| Gap | Count | What the reader missed |
+| --- | ---: | --- |
+| Wrong denominator | 1 | [FIREFLY-1, Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC10803270/) gives 46 of 69 by RANO-HGG and 39 of 76 by RAPNO. Ask repeats a disease summary applying 67% to all 77 enrolled children. |
+| Retrieval | 1 | Ask did not find [Diamond's cobimetinib report](https://pmc.ncbi.nlm.nih.gov/articles/PMC6438729/) for the PET response question. |
+| Record text | 3 | At least one missing figure is absent from the target records’ Ask passages. [I-PREDICT](https://pmc.ncbi.nlm.nih.gov/articles/PMC6553618/) needs separate disease control and progression-free survival counts. [CheckMate 214](https://pmc.ncbi.nlm.nih.gov/articles/PMC11907766/) needs the eight-year analysis. [NALA](https://pmc.ncbi.nlm.nih.gov/articles/PMC7499616/) needs the overall survival result and its P value. |
+| Composition | 5 | Target passages contain the omitted figures. CheckMate 204 lacks the numerator, WINTHER the DNA and RNA counts, Lung-MAP the assignment counts, National Lung Matrix the screened population's transition rate, and OAK both survival medians. |
+| Caveat only | 2 | AAML1031 gives the correct figures but omits the abstract's ambiguous arm order. IFM 2009 omits the indexed abstract's different P value. |
+
+Two more disclosures were lost alongside the figures. [Lung-MAP's manuscript](https://pmc.ncbi.nlm.nih.gov/articles/PMC8109255/)
+and [published abstract](https://pubmed.ncbi.nlm.nih.gov/33125909/) give different assignment percentages.
+[NALA](https://pmc.ncbi.nlm.nih.gov/articles/PMC7499616/) gives P = 0.2086 in Results and P = 0.2098 in the abstract.
+
+Each run checks the named result rows, groups and conflict notes. `--verify-gold` also requires all 15 cached
+JATS files under `~/.cache/onco-jats` or the specified directory, checks article identity and matches the source
+passages and table headings. The IFM 2009 and Lung-MAP published abstracts differ from the manuscripts.
+Their alternate values were verified separately against the indexed abstracts and are checked offline against
+the rows’ recorded quotations.
 
 ### Observational and global registry Ask synthesis
 

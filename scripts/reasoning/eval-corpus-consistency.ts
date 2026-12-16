@@ -17,7 +17,7 @@ import { jatsGroupFields, reviewedAnalyses, reviewedSeries, type ReviewedAnalysi
 type Card = Pick<Trial, "id" | "outcomes" | "keyPapers" | "links">;
 type Outcome = Card["outcomes"][number];
 type Article = Pick<Paper, "id" | "name" | "kind" | "tldr" | "summary" | "caveats" | "pmid" | "pubmedIndex" | "doi" | "trials" | "analysisTiming">
-  & Pick<EntityLike, "limitations"> & { reportedResults?: PaperResult[] };
+  & Partial<Pick<Paper, "participants" | "findings">> & Pick<EntityLike, "limitations"> & { reportedResults?: PaperResult[] };
 type Results = Record<string, PaperResult[]>;
 type Field = "numerator" | "n" | "value" | "hr" | "ciLower" | "ciUpper" | "pValue";
 type Difference = { trial: string; pmid: string; endpoint: string; arm?: string; row: string; field: Field; card: number; verified: number };
@@ -405,14 +405,19 @@ function compatibleAnalysis(o: Outcome, r: Result, terms?: Terms, timing?: Artic
   if (/\b(?:extension cohort|expanded population)\b/i.test(r.population)
     || (!review && /\b(?:subgroup|subset|per.protocol)\b/i.test(r.population))
     || (!review && !safety && /\bsafety (?:population|set)\b/i.test(r.population))
-    || /\bsensitivity analys(?:is|es)\b/i.test(r.source.text)) return false;
+    // ALPINE mentions sensitivity analyses after its overall contrast.
+    // The hashed Results paragraph isolates the overall follow-up and HR.
+    || (review?.jats?.region !== "PMC11738031.1:p13" && /\bsensitivity analys(?:is|es)\b/i.test(r.source.text))) return false;
   if (/\b(?:subgroup|per.protocol|safety population|different (?:cut|analysis))\b/i.test(o.arms.map(a => a.note).join(" "))) return false;
   const label = o.analysis?.label.replace(/[‐‑–-]/g, " ");
   if (label && label.match(populationPattern)?.[0] !== label) return false;
   if (label && populationOf(o.endpoint) && populationOf(label) !== populationOf(o.endpoint)) return false;
   const explicit = populationOf(label ?? o.endpoint);
   const set = explicit ?? terms?.set ?? (safety ? "safety" : undefined);
-  const rowSet = r.analysisSet ?? populationOf(r.endpoint) ?? populationOf(r.population);
+  // The updated DESTINY-Breast04 medians say "overall cohort". The
+  // separately hashed allocation paragraph establishes the full set and cut.
+  const rowSet = r.analysisSet ?? populationOf(r.endpoint) ?? populationOf(r.population)
+    ?? (review?.jats?.region === "PMC12705423.1:p12" && review.jats.population ? "intention-to-treat" : undefined);
   if (set) {
     if (set !== rowSet) return false;
   } else if (rowSet && rowSet !== "intention-to-treat"
@@ -489,15 +494,129 @@ function armIndices(o: Outcome, r: Result, terms?: Terms, omitted: string[] = []
     if (keys.length === 2 && armKey(r.group!) === keys[0] && armKey(r.referenceGroup!) === keys[1]) return [0, 1];
     return;
   }
-  if (omitted.length && (r.kind !== "landmark-rate" || keys.length < 2
+  const historical = r.kind === "reported-percentage" && r.comparisonContext?.comparatorKind === "historical"
+    && keys.length === 1 && omitted.length === 1;
+  if (omitted.length && ((!historical && (r.kind !== "landmark-rate" || keys.length < 2))
     || omitted.some(name => r.groups.filter(g => g.group === name).length !== 1 || keys.includes(armKey(name))))) return;
-  if (!r.groups || keys.length + omitted.length !== r.groups.length || (keys.length === 1) !== (r.groupBasis === "single-group")) return;
+  if (!r.groups || keys.length + omitted.length !== r.groups.length || (keys.length + omitted.length === 1) !== (r.groupBasis === "single-group")) return;
   const indices = r.groups.map(g => omitted.includes(g.group) ? -1 : keys.indexOf(armKey(g.group)));
   if (indices.filter(i => i < 0).length === omitted.length && keys.every((_, i) => indices.includes(i))) return indices;
 }
 
+// A range is an aggregate over all three named rounds. Recompute its extrema
+// from the individual estimates, excluding the study's pooled row.
+const roundRanges = new Map([
+  ["Specificity, range across rounds", ["specificity", "Specificity"]],
+  ["Episode sensitivity, all cancers, range across rounds", ["sensitivity", "Episode sensitivity"]],
+  ["Episode sensitivity, 12 prespecified cancer types, range across rounds", ["twelve", "Episode sensitivity for the twelve prespecified cancer types"]],
+  ["Cancer signal origin accuracy, range across rounds", ["origin", "Accuracy of either predicted cancer origin"]],
+]);
+
+// Single-contrast cards store the estimate in the arm itself. Bind the
+// reference group explicitly, even though the card has no second arm.
+const contrasts = [
+  { trial: "erspc", pmid: "30824296", card: "Death from prostate cancer, core age group, 16 years",
+    row: "30824296-mortality-rate-ratio-16", cohort: "erspc-core-2014", endpoint: "Prostate cancer mortality at 16 years",
+    arm: "Offered PSA screening", group: "Invited to PSA screening", reference: "Control", measure: "rate-ratio" },
+  { trial: "erspc", pmid: "41160819", card: "Death from prostate cancer, core age group, median 23 years",
+    row: "erspc-long-pcm", cohort: "erspc-long-pcm-cohort", endpoint: "Prostate cancer mortality at 23 years",
+    arm: "Offered PSA screening", group: "Offered repeat PSA screening", reference: "Not invited for screening", measure: "rate-ratio" },
+  { trial: "targit-a", pmid: "32816842", card: "Overall survival, long-term follow-up (median 8.6 years)",
+    row: "b25-targit-os", cohort: "b25-targit", endpoint: "Overall survival", arm: "Targeted intraoperative radiotherapy against external beam",
+    group: "Risk-adapted immediate intraoperative radiotherapy", reference: "Whole-breast external beam radiotherapy", measure: "hazard-ratio" },
+];
+
 function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], differences: Difference[], multipleTrials: boolean, timing?: Article["analysisTiming"],
   member?: ReviewedAnalysis): number | Skip {
+  let checked = 0;
+  function check(r: PaperResult, field: Field, card: number | undefined, verified: unknown, index?: number, printed?: string) {
+    if (card === undefined || typeof verified !== "number") return;
+    const arm = index === undefined ? undefined : o.arms[index];
+    const notes = arm ? [arm.note] : o.arms.map(a => a.note);
+    for (const note of notes) {
+      if (!note) continue;
+      if (/\bdifferent (?:cut|analysis)\b/i.test(note)) return;
+      if ((field === "n" || field === "numerator") && /\b(?:denominator|includes? all randomi[sz]ed)\b/i.test(note)) return;
+      if (field === "pValue") {
+        if (/\bdifferent test\b/i.test(note)) return;
+        // Disclosing a conflicting abstract should not hide the full-text P from comparison.
+        const abstractConflict = "sourceConflict" in r && /^(?:published )?abstract\b/i.test(r.sourceConflict?.location ?? "");
+        if (!abstractConflict && /\babstract\b/i.test(note) && !/medians? not reported in the abstract/i.test(note)) return;
+      }
+    }
+    checked++;
+    if (!agrees(card, verified, field, printed)) differences.push({ trial, pmid, endpoint: o.endpoint, row: rowId(r), arm: arm?.name, field, card, verified });
+  }
+
+  // The following card shapes do not have one estimate per treatment arm.
+  if (!member && !o.analysis && !o.dataCutoff && o.medianFollowUpMonths === undefined) {
+    const range = trial === "nhs-galleri" && pmid === "42773209" && roundRanges.get(o.endpoint);
+    if (range && o.unit === "%") {
+      const [key, endpoint] = range;
+      const rounds = ["first", "second", "third"].map((round, i) => {
+        const matches = rows.filter(r => body(r) && rowId(r) === "p67-p-" + key + "-" + round);
+        const r = matches[0];
+        if (matches.length !== 1 || r.kind !== "reported-percentage" || r.endpoint !== endpoint
+          || r.cohort !== "p67-g-r" + (i + 1) || r.analysisSet !== "evaluable" || r.groupBasis !== "single-group"
+          || r.assessment !== "Annual screening, " + round + " round"
+          || r.groups[0].group !== (key === "twelve" ? "Twelve prespecified types" : "Galleri, " + round + " round")) return;
+        const percent = r.groups[0].percent;
+        if (percent !== undefined) return { r, percent };
+      }).filter(r => r !== undefined);
+      if (rounds.length !== 3) return "trialOrAnalysis";
+      const low = o.arms.findIndex(a => a.name === "Lowest round"), high = o.arms.findIndex(a => a.name === "Highest round");
+      if (o.arms.length !== 2 || low < 0 || high < 0) return "arms";
+      rounds.sort((a, b) => a.percent - b.percent);
+      check(rounds[0].r, "value", o.arms[low].value, rounds[0].percent, low);
+      check(rounds[2].r, "value", o.arms[high].value, rounds[2].percent, high);
+      return checked || "noComparableField";
+    }
+    const arm = o.arms[0];
+    if (o.arms.length === 1 && trial === "preempt-crc" && pmid === "40455622" && o.unit === "%"
+      && arm.name === "Freenome blood test (SimpleScreen CRC)") {
+      // The card N is the study population. Only the note supplies the
+      // disease-specific sensitivity denominator, never the arm N.
+      const condition = o.endpoint === "Sensitivity for colorectal cancer" ? "Colorectal cancer"
+        : o.endpoint === "Sensitivity for advanced precancerous lesions (secondary)" ? "Advanced precancerous lesions" : undefined;
+      if (!condition) return "endpoint";
+      const matches = rows.filter(r => body(r) && r.kind === "diagnostic-accuracy" && r.source.location === "Table 2"
+        && r.test === "Investigational circulating tumour DNA methylation blood test" && r.validation === "external"
+        && r.referenceStandard === "Screening colonoscopy with histopathology" && r.endpointDefinition === condition
+        && r.analysisUnit === "patients" && !r.subgroup);
+      const r = matches[0];
+      if (matches.length !== 1 || r.kind !== "diagnostic-accuracy" || r.measures.length !== 1
+        || r.measures[0].measure !== "sensitivity") return "trialOrAnalysis";
+      const m = r.measures[0];
+      check(r, "value", arm.value, m.percent, 0);
+      const counts = /^([\d,]+) of ([\d,]+)(?: cancers)?; 95% CI ([\d.]+) to ([\d.]+)(?:;|$)/.exec(arm.note ?? "");
+      if (counts) {
+        check(r, "numerator", Number(counts[1].replaceAll(",", "")), m.numerator, 0);
+        check(r, "n", Number(counts[2].replaceAll(",", "")), m.denominator, 0);
+        if (m.confidenceInterval?.levelPercent === 95) {
+          check(r, "ciLower", Number(counts[3]), m.confidenceInterval.lower, 0, counts[3]);
+          check(r, "ciUpper", Number(counts[4]), m.confidenceInterval.upper, 0, counts[4]);
+        }
+      }
+      return checked || "noComparableField";
+    }
+    const contrast = contrasts.find(a => a.trial === trial && a.pmid === pmid && a.card === o.endpoint);
+    if (contrast && o.arms.length === 1 && arm.name === contrast.arm && o.unit === contrast.measure.replace("-", " ")) {
+      const matches = rows.filter(r => body(r) && rowId(r) === contrast.row);
+      const r = matches[0];
+      if (matches.length !== 1 || r.kind !== "relative-effect" || r.measure !== contrast.measure
+        || r.endpoint !== contrast.endpoint || r.group !== contrast.group || r.referenceGroup !== contrast.reference
+        || r.cohort !== contrast.cohort || r.analysisSet !== "intention-to-treat" || r.subgroup || r.perUnit || r.effectTime
+        || (r.measure === "hazard-ratio" && (r.followUp?.statistic !== "median" || r.followUp.value !== 8.6 || r.followUp.unit !== "years")))
+        return "trialOrAnalysis";
+      check(r, "value", arm.value, r.estimate, 0);
+      if (r.measure === "hazard-ratio") check(r, "hr", o.hr, r.estimate);
+      if (r.confidenceInterval?.levelPercent === 95) {
+        check(r, "ciLower", o.ci?.[0], r.confidenceInterval.lower);
+        check(r, "ciUpper", o.ci?.[1], r.confidenceInterval.upper);
+      }
+      return checked || "noComparableField";
+    }
+  }
   const series = !member && reviewedSeries.find(a => a.trial === trial && a.pmid === pmid && a.card === o.endpoint);
   if (series) {
     const names = new Set(o.arms.map(a => a.name));
@@ -524,7 +643,7 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
     // were corroborated in the body. Never fall back to a different analysis.
     rows = rows.filter(r => review.rows.includes(rowId(r)));
     if (rows.length !== review.rows.length || new Set(rows.map(rowId)).size !== rows.length
-      || rows.some(r => r.source.section !== "abstract" || evidence.rows[review.rows.indexOf(rowId(r))] !== digest(JSON.stringify(r))))
+      || rows.some(r => (r.source.section !== "abstract" && !/^abstract\b/i.test(r.source.location ?? "")) || evidence.rows[review.rows.indexOf(rowId(r))] !== digest(JSON.stringify(r))))
       return "trialOrAnalysis";
   }
   let stage = 0;
@@ -565,26 +684,6 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
   const followUps = new Set(matched.flatMap(({ row }) => row.followUp?.statistic === "median"
     ? [timeKey(row.followUp.value, row.followUp.unit)] : []));
   if (competingSet || cohorts.size > 1 || cuts.size > 1 || followUps.size > 1) return "ambiguous";
-  let checked = 0;
-  function check(r: PaperResult, field: Field, card: number | undefined, verified: unknown, index?: number, printed?: string) {
-    if (card === undefined || typeof verified !== "number") return;
-    const arm = index === undefined ? undefined : o.arms[index];
-    const notes = arm ? [arm.note] : o.arms.map(a => a.note);
-    for (const note of notes) {
-      if (!note) continue;
-      if (/\bdifferent (?:cut|analysis)\b/i.test(note)) return;
-      if ((field === "n" || field === "numerator") && /\b(?:denominator|includes? all randomi[sz]ed)\b/i.test(note)) return;
-      if (field === "pValue") {
-        if (/\bdifferent test\b/i.test(note)) return;
-        // Disclosing a conflicting abstract should not hide the full-text P from comparison.
-        const abstractConflict = "sourceConflict" in r && /^(?:published )?abstract\b/i.test(r.sourceConflict?.location ?? "");
-        if (!abstractConflict && /\babstract\b/i.test(note) && !/medians? not reported in the abstract/i.test(note)) return;
-      }
-    }
-    checked++;
-    if (!agrees(card, verified, field, printed)) differences.push({ trial, pmid, endpoint: o.endpoint, row: rowId(r), arm: arm?.name, field, card, verified });
-  }
-
   // A unique primary comparison can disambiguate secondary reads in the
   // same population. Never select a row by proximity to a card value.
   function unique(candidates: Candidate[]) {
@@ -685,14 +784,252 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
   return checked || (estimates.length > 1 || effects.length > 1 ? "ambiguous" : "noComparableField");
 }
 
-const floors = {
-  linkedTrials: 597, outcomes: 1321, withFullText: 565, compared: 425, fields: 1413,
-  fullTextPapers: 1500, conflictPmids: 507, conflictRows: 2217, paperPmids: 507, askPmids: 260,
+// D. A conflict is a pair of readings, not a license to look for any number
+// in the abstract. Keep the statistic, endpoint and article together. The
+// graph also contains verbatim abstracts: report missing context there so an
+// editor can add a caveat without changing the quotation.
+type ProseField = "tldr" | "summary" | "findings" | "caveats" | "participants";
+type PaperDifference = {
+  paper: string; pmid: string; row: string; field: ProseField; text: string;
+  statistic: string; reported: string; verified: string;
 };
-const limits = { differences: 0, stale: 0, unreferenced: 0 };
+
+function normalizeProse(text: string) {
+  return text.toLowerCase().replace(/[‐‑–−]/g, "-").replace(/(\d)·(?=\d)/g, "$1.")
+    .replace(/\bper ?cent\b/g, "%").replace(/\s+%/g, "%")
+    .replace(/(?<=[= ,;(])\.\s*(?=\d)/g, "0.").replace(/\s+/g, " ");
+}
+
+function statistics(text: string) {
+  const readings = new Map<string, Set<string>>();
+  function add(key: string, value: string) {
+    if (!readings.has(key)) readings.set(key, new Set());
+    readings.get(key)!.add(value);
+  }
+  for (const m of text.matchAll(/\bp(?:[ -]value)?\s*(?:=|of|was|:)\s*(0\.\d+)\b/g)) add("P", m[1]);
+  for (const m of text.matchAll(/\b(hr|hazard ratio|odds ratio|or)\b(?: \[(?:hr|or)\])?\s*(?:was|of|[,=:])?\s*(\d+\.\d+)\b(?!%)/g))
+    add(m[1].startsWith("h") ? "HR" : "OR", m[2]);
+  for (const m of text.matchAll(/\b95% (?:ci|confidence interval)(?: for difference)?[,: ]*([\d.]+)%? *(?:to|-) *(\d+(?:\.\d+)?)/g))
+    add("95% CI", Number(m[1]) + "–" + Number(m[2]));
+  for (const m of text.matchAll(/(?<![\d.<>≤≥-])(\d+(?:\.\d+)?)%(?! (?:ci|confidence))/g)) add("%", m[1]);
+  for (const m of text.matchAll(/\b(\d+) (?:of|out of) (\d+)\b/g)) add("count", m[1] + "/" + m[2]);
+  return readings;
+}
+
+function checkPaper(paper: Article, pmid: string, results: PaperResult[], issues: PaperDifference[]) {
+  const fields = (["tldr", "summary", "findings", "caveats"] as const).flatMap(field => {
+    const values = paper[field] ?? [];
+    return (typeof values === "string" ? [values] : values).map(text => ({ field, text, normalized: normalizeProse(text) }));
+  });
+  const rows = results.filter(body);
+  const prose = fields.map(f => f.normalized).join(" ");
+  const claims = fields.flatMap(f => f.normalized.split(/(?<=[.!?]) +(?=[a-z])/).map(sentence =>
+    ({ ...f, sentence, numbers: statistics(sentence) })));
+  const all = statistics(prose);
+  function report(row: PaperResult, field: ProseField, text: string, statistic: string, reported: string, verified: string) {
+    issues.push({ paper: paper.id, pmid, row: rowId(row), field, text, statistic, reported, verified });
+  }
+
+  // Two reviewed conflicts are encoded in endpointDefinition, not sourceConflict.
+  for (const r of results) {
+    if (!("endpointDefinition" in r) || !r.endpointDefinition) continue;
+    if (rowId(r) === "29021405-nonavalent-hrhpv-attribution" && /printing 35 instead of 33/.test(r.endpointDefinition)
+      && !/\b33\b/.test(prose)) {
+      for (const f of fields) if (/\bvaccine genotypes? 16, 18, 31, 35, 45, 52 and 58\b/.test(f.normalized))
+        report(r, f.field, f.text, "vaccine genotype", "35", "33");
+    }
+    if (rowId(r) === "29983462-apc-asm-cervix-women" && /no significant global decrease/.test(r.endpointDefinition)
+      && !/\b(?:no|not|without) (?:a )?(?:statistically )?significant|\bstable\b/.test(prose)) {
+      for (const f of claims) if (/\bcervical (?:cancer )?(?:mortality|death rate) (?:fell|decreased|declined)\b/.test(f.sentence))
+        report(r, f.field, f.text, "mortality trend", "decrease", "no significant decrease");
+    }
+  }
+  let comparable = 0;
+  let notices = 0, bodyNotices = 0;
+  for (const r of results) {
+    if (!("sourceConflict" in r) || !r.sourceConflict) continue;
+    notices++;
+    // A paper may have both body and abstract rows. Only the former can
+    // establish which reading was retained from the full text.
+    if (!body(r)) continue;
+    bodyNotices++;
+    const conflict = normalizeProse(r.sourceConflict.text);
+    const note = normalizeProse(r.sourceConflict.note);
+    // Some spans also quote adjacent outcomes. Isolate the reviewed
+    // endpoint before looking for a single alternate reading.
+    const excerpt = rowId(r) === "p70-b-icans" ? conflict.split("(≥")[0]
+      : rowId(r) === "p79-onc-combined-orr" ? conflict.split("; the dcr")[0]
+      : rowId(r) === "p46-dna-e-clear-or" ? conflict.split("and improved orr").at(-1)!
+      : conflict;
+    const other = statistics(excerpt);
+    const source = normalizeProse(r.source.text);
+    const endpoint = "endpoint" in r ? endpointKey(r.endpoint) : "";
+    const unique = endpoint && rows.every(s => s === r || !("endpoint" in s) || endpointKey(s.endpoint) !== endpoint
+      || s.source.text === r.source.text);
+    const pairs: Pick<PaperDifference, "statistic" | "reported" | "verified">[] = [];
+    function pair(statistic: string, verified: string) {
+      const values = other.get(statistic);
+      if (values?.size !== 1) return;
+      const [reported] = values;
+      if (statistic === "%" && !note.includes(verified)
+        && !source.includes(verified + "%")) return;
+      if (reported === verified || (statistic !== "95% CI" && statistic !== "count"
+        && agrees(Number(reported), Number(verified), "value", reported))) return;
+      pairs.push({ statistic, reported, verified });
+    }
+    function interval(ci?: { levelPercent?: number; lower: number; upper: number }) {
+      if (ci?.levelPercent === 95) pair("95% CI", ci.lower + "–" + ci.upper);
+    }
+    if ("hypothesisTest" in r && r.hypothesisTest?.pValue !== undefined
+      && (!r.hypothesisTest.relation || r.hypothesisTest.relation === "equal"))
+      pair("P", String(r.hypothesisTest.pValue));
+    if (r.kind === "relative-effect") {
+      if (r.measure === "hazard-ratio" || r.measure === "odds-ratio")
+        pair(r.measure === "hazard-ratio" ? "HR" : "OR", String(r.estimate));
+      interval(r.confidenceInterval);
+    }
+    if (r.kind === "model-discrimination") interval(r.confidenceInterval);
+    if (r.kind === "continuous-summary" && r.measureUnit === "percent" && r.difference?.value !== undefined)
+      pair("%", String(r.difference.value));
+    if (r.kind === "reported-percentage" || r.kind === "observed-proportion" || r.kind === "landmark-rate") {
+      if ("difference" in r) interval(r.difference?.confidenceInterval);
+      if (r.groups.length === 1) {
+        const g = r.groups[0];
+        if ("percent" in g && g.percent !== undefined && (note.includes(String(g.percent)) ||
+          (r.kind !== "landmark-rate" && /\b(?:abstract|count|percent|proportion)\b/.test(note)))) pair("%", String(g.percent));
+        if ("denominator" in g && g.denominator && g.numerator !== undefined) {
+          pair("count", g.numerator + "/" + g.denominator);
+          // A long safety sentence can list several toxicities. Select only
+          // the percentage printed with this same count and denominator.
+          const counts = /\b(\d+|[a-z]+) \[(\d+)%\] of (\d+)\b/g;
+          for (const [, n, value, d] of conflict.matchAll(counts)) {
+            const numerator = /^\d+$/.test(n) ? Number(n) : "zero one two three four five six seven eight nine ten".split(" ").indexOf(n);
+            const correct = 100 * g.numerator / g.denominator;
+            if (numerator === g.numerator && Number(d) === g.denominator
+              && !agrees(Number(value), correct, "value") && source.includes(n + " [" + correct + "%] of " + d))
+              pairs.push({ statistic: "%", reported: value, verified: String(correct) });
+          }
+        }
+        if ("confidenceInterval" in g) interval(g.confidenceInterval);
+      }
+      if (rowId(r) === "31408474-t2-biopsy-cin2plus" && r.kind === "reported-percentage") {
+        const g = r.groups.find(g => g.group === "GeneXpert (Groups II/III)");
+        const match = /(\d+\.\d+)% for groups ii\/iii/.exec(conflict);
+        if (match && g?.percent !== undefined && Number(match[1]) !== g.percent)
+          pairs.push({ statistic: "%", reported: match[1], verified: String(g.percent) });
+      }
+    }
+    if (!pairs.length) continue;
+    comparable++;
+    for (const { statistic, reported, verified } of pairs) {
+      if (!all.get(statistic)?.has(reported)) continue;
+      const corrected = all.get(statistic)?.has(verified);
+      const seen = new Set<ProseField>();
+      for (const f of claims) {
+        if (seen.has(f.field) || !f.numbers.get(statistic)?.has(reported)) continue;
+        // A copied passage anchors a subgroup or a named comparison even
+        // when the registry endpoint has editorial qualifiers. Never use a
+        // bare matching number, or a shared drug name, as that anchor.
+        const copied = conflict.length >= 25 && f.sentence.includes(conflict);
+        const label = " " + endpointKey(f.sentence).replace(/[^a-z0-9]+/g, " ") + " ";
+        const named = unique && label.includes(" " + endpoint + " ") && !("subgroup" in r && r.subgroup)
+          && f.numbers.get(statistic)?.size === 1
+          && !["os", "pfs", "dfs", "efs", "orr", "cr"].some(k => k !== endpoint && label.includes(" " + k + " "))
+          && !/\b(?:subgroup|subset|adjusted|unadjusted|interim|sensitivity analysis)\b/.test(f.sentence);
+        const scoped = (rowId(r) === "p70-b-icans"
+          && /\b(?:icans|neurotoxicity) (?:in |was )?([\d.]+)%/.exec(f.sentence)?.[1] === reported)
+          || (rowId(r) === "p86-onc-nr-plasma-pfs" && /(?:decrease|fall) in plasma showed a similar trend/.test(f.sentence))
+          || (rowId(r) === "31408474-t2-biopsy-cin2plus" && /\bcin2\+|intraepithelial neoplasia grade 2/.test(f.sentence)
+            && /groups ii(?: and |\/)iii/.test(f.sentence))
+          || (r.kind === "model-discrimination" && r.validation === "held-out" && /\bvalidation\b/.test(conflict)
+            && /\bvalidation\b/.test(f.sentence) && f.sentence.includes(String(r.auroc) + " (95% ci"))
+          || (rowId(r) === "p79-onc-combined-orr" && /combined rano-hgg\/lgg criteria/.test(f.sentence));
+        if (!copied && !named && !scoped) continue;
+        if (corrected && (statistic !== "P" || claims.some(v => v.numbers.get("P")?.has(verified)
+          && (/\b(?:table|full[ -]text|manuscript|results (?:give|report|show))\b/.test(v.sentence)
+            || (endpoint && endpointKey(v.sentence).includes(endpoint)) || v === f)))) continue;
+        // An editor can state the second reading without repeating "P ="
+        // or "HR". A general provenance caveat is not a disclosure.
+        if (claims.some(v => /\b(?:abstract|table|text|results|manuscript)\b/.test(v.sentence)
+          && (v.field === "caveats" || v.sentence.includes(reported))
+          && !verified.includes("–") && v.sentence.split(/[^\d./]+/).some(token => token.replace(/\.$/, "") === verified))) continue;
+        if (claims.some(v => /\b(?:abstract|table|text|results)\b/.test(v.sentence)
+          && /\b(?:disagree|conflict|discrepancy|different (?:figures|values|estimates|confidence limits|hazard ratios))\b/.test(v.sentence)
+          && (v.sentence.includes(reported) || (endpoint && endpointKey(v.sentence).includes(endpoint))))) continue;
+        report(r, f.field, f.text, statistic, reported, verified);
+        seen.add(f.field);
+      }
+    }
+  }
+
+  // participants is approximate. Only a single, explicitly whole patient
+  // population can contradict it. Never sum arms, or infer N from events.
+  const totals = new Map<number, PaperResult>();
+  if (paper.participants && paper.trials.length <= 1 && new Set(rows.map(r => "cohort" in r ? r.cohort : undefined)).size === 1) {
+    for (const r of rows) {
+      if (!("nAnalysed" in r || "groupBasis" in r) || !("population" in r) || !r.population
+        || ("analysisUnit" in r && r.analysisUnit && r.analysisUnit !== "patients") || ("subgroup" in r && r.subgroup)
+        || ("analysisSet" in r && r.analysisSet && r.analysisSet !== "intention-to-treat")
+        || /\b(?:evaluable|subset|subgroup|safety|among|who|arm|cohort [a-z0-9]|responders|specimens|samples|lesions)\b/i.test(r.population)) continue;
+      const itt = "analysisSet" in r && r.analysisSet === "intention-to-treat" && "nAnalysed" in r && r.nAnalysed;
+      const overall = /^(?:all (?:\d[\d,]* )?(?:(?:randomi[sz]ed|enrolled) )?(?:patients|participants)|(?:overall|entire|full) (?:study )?cohort|intention.to.treat population)\b/i.test(r.population);
+      // For an otherwise unqualified total, require independent corroboration
+      // in the paper description (never use the participants value to match).
+      const denominator = (r.kind === "observed-proportion" || r.kind === "reported-percentage")
+        && r.groupBasis === "single-group" && /^(?:all (?:patients|participants)|overall|total|whole cohort)$/i.test(r.groups[0].group)
+        ? r.groups[0].denominator : undefined;
+      const n = ("nAnalysed" in r && r.nAnalysed) || denominator;
+      const corroborated = n && /\b(?:patients|participants|women|men|adults|children)\b/i.test(r.population)
+        && new RegExp("\\b" + n + " (?:patients|participants|women|men|adults|children)\\b").test(prose.replaceAll(",", ""));
+      if (!itt && !overall && !corroborated) continue;
+      if ("nAnalysed" in r && r.nAnalysed) totals.set(r.nAnalysed, r);
+      if ((r.kind === "observed-proportion" || r.kind === "reported-percentage") && r.groupBasis === "single-group"
+        && r.groups[0].denominator) totals.set(r.groups[0].denominator, r);
+    }
+    const [n] = totals.keys();
+    if (totals.size === 1 && Math.max(n, paper.participants) >= 5 * Math.min(n, paper.participants))
+      report(totals.get(n)!, "participants", String(paper.participants), "N", String(paper.participants), String(n));
+  }
+  return { notices, bodyNotices, comparable, cohort: Number(totals.size === 1) };
+}
+
+// Each exception is one JATS-reviewed field, not a paper-wide allowance.
+// Pin the exact prose too, so replacing or moving a claim requires review.
+// Remove entries as editors add context. Never edit a reproduced abstract.
+const reviewedPaperDifferences = new Set([
+  "29021405|29021405-nonavalent-hrhpv-attribution|findings|vaccine genotype|35|33|uzBh6jkZRO4pGMo8aghUuFN59Tjq+KtEDvwC19xep5Q=",
+  "31229240|p152-en-orr|summary|95% CI|27–53|27–52|YD5sVEHGo6pOpf5GrH3YPo9T/jw0saxCqxUG+Fx7xrM=",
+  "32017652|p78-hpv-two-ppv|summary|95% CI|70–99|70–100|krWOoLy034p5K9VNHwAPEpbQqIgVJy+WAhtM+pkeZjM=",
+  "32678716|b25-nala-os|summary|P|0.2098|0.2086|xNiYA66kFqvdzO8qQ/SHJQgmCg00PPWTK8gRbvdo4rA=",
+  "32919527|p46-match-b-diarrhoea|summary|%|25|20|1O+JRPaIHuaBh9tlpo5+kiMppquAGmkoY8/qe2IWwlU=",
+  "35137228|p86-onc-nr-plasma-pfs|summary|P|0.085|0.06|40Uh3F5v+8wjckxDnzUeHLQcEZGc1z4bzjBUqwst4qM=",
+  "35137228|p86-onc-nr-plasma-pfs|findings|P|0.085|0.06|HobHIdHPUILBKnz26syRupmOxFUrpgaDlixmzqDzFfI=",
+  "35648432|p65-rcm-reduction|summary|%|43.4|43.2|hQ73CccRghpV41iyEBDlveJUJ1LWHKKoxvzlS/CFACk=",
+  "38335473|p79-onc-combined-orr|summary|95% CI|17.9–44.6|17.9–44.7|uYYm6tfpafxA5WggVPYC9uSG5BtmT15rIHHxiV5ll+M=",
+  "38335473|p79-onc-ps|summary|count|6/34|7/34|uYYm6tfpafxA5WggVPYC9uSG5BtmT15rIHHxiV5ll+M=",
+  "40592848|p35-liv-related|summary|%|55.2|58.6|Mc27dsOrcAzEgpsQhKqHTlSePh6C/+BKp8PO/zcAAWU=",
+  "40803203|Results|summary|95% CI|0.88–0.97|0.87–0.98|ssEQR6YpkiWB5ia9GBSTMLvgXb0JpwdxAzbufc2DII0=",
+  "41159912|p46-dna-e-clear-or|summary|P|0.01|0.001|r3ooddb2KUPbd/Q1SFyevTqmg9UBZ//5eyTXo6dE7yo=",
+  "42539439|p70-b-icans|findings|%|26.3|31.6|feMZNIHFgw0GEJSnDt/Kn5sxokFqz1ELZvsKDpMulRk=",
+  "42842849|p152-br-os|findings|HR|1.07|0.94|IW1XqAczfhYC4vJH33KyqzGbufNBr+fL3BVoAyIsBhI=",
+  "42842849|p152-br-os|findings|95% CI|0.6–1.89|0.56–1.6|IW1XqAczfhYC4vJH33KyqzGbufNBr+fL3BVoAyIsBhI=",
+]);
+
+function paperKey(d: PaperDifference) {
+  return [d.pmid, d.row, d.field, d.statistic, d.reported, d.verified, digest(d.paper + "\n" + d.text)].join("|");
+}
+
+const floors = {
+  linkedTrials: 597, outcomes: 1321, withFullText: 565, compared: 451, fields: 1483,
+  fullTextPapers: 1518, conflictPmids: 515, conflictRows: 2251, paperPmids: 515, askPmids: 268,
+  prosePapers: 1518, proseConflictPmids: 514, proseConflictRows: 2250, bodyConflictRows: 2220, comparableConflicts: 115, participantChecks: 5,
+};
+const limits = { differences: 0, stale: 0, unreferenced: 0, newPaperDifferences: 0 };
 
 export function evaluateConsistency(trials: Card[], papers: Article[], results: Results) {
   const differences: Difference[] = [];
+  const paperDifferences: PaperDifference[] = [];
+  let prosePapers = 0, bodyConflictRows = 0, proseConflictRows = 0, proseConflictPmids = 0, comparableConflicts = 0, participantChecks = 0;
   const skipped = Object.fromEntries(skipReasons.map(k => [k, 0])) as Record<Skip, number>;
   const stalePapers: { pmid: string; field: string; text: string }[] = [];
   const withoutAsk: string[] = [];
@@ -712,6 +1049,13 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
     for (const id of paper.trials) byTrial.set(id, [...(byTrial.get(id) ?? []), pmid]);
     if (!results[pmid].some(body)) continue;
     fullTextPapers++;
+    const review = checkPaper(paper, pmid, results[pmid], paperDifferences);
+    prosePapers++;
+    proseConflictRows += review.notices;
+    bodyConflictRows += review.bodyNotices;
+    if (review.notices) proseConflictPmids++;
+    comparableConflicts += review.comparable;
+    participantChecks += review.cohort;
     for (const field of ["caveats", "summary", "limitations"] as const) {
       const values = paper[field] ?? [];
       const text = (typeof values === "string" ? [values] : values).find(stale);
@@ -769,15 +1113,18 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
     }
     if (attached === conflicts.length) paperPmids++;
   }
-  // Keep the report keys for existing consumers. Every difference now fails the check.
+  // Keep the report keys for existing consumers. Every trial difference fails the check.
   const newDifferences = differences;
+  const newPaperDifferences = paperDifferences.filter(d => !reviewedPaperDifferences.has(paperKey(d)));
   const counts = { linkedTrials, outcomes, withFullText, compared, fields, jatsCorroborated, fullTextPapers, conflictPmids, conflictRows, paperPmids, askPmids,
-    differences: differences.length, newDifferences: newDifferences.length, stale: stalePapers.length, unreferenced: unreferenced.length };
+    prosePapers, proseConflictPmids, proseConflictRows, bodyConflictRows, comparableConflicts, participantChecks, paperDifferences: paperDifferences.length,
+    newPaperDifferences: newPaperDifferences.length, differences: differences.length, newDifferences: newDifferences.length, stale: stalePapers.length, unreferenced: unreferenced.length };
   const belowFloor = Object.entries(floors).filter(([k, n]) => counts[k as keyof typeof floors] < n).map(([k, n]) => k + " below " + n);
   if (counts.differences > limits.differences) belowFloor.push("New trial differences");
   if (counts.stale > limits.stale) belowFloor.push("New stale caveats");
   if (counts.unreferenced > limits.unreferenced) belowFloor.push("Unreferenced conflicts");
-  return { counts, skipped, floors: { ...floors, ...limits }, differences, newDifferences, stalePapers, unreferenced, withoutAsk, belowFloor };
+  if (counts.newPaperDifferences > limits.newPaperDifferences) belowFloor.push("New paper differences");
+  return { counts, paperDifferences, newPaperDifferences, skipped, floors: { ...floors, ...limits }, differences, newDifferences, stalePapers, unreferenced, withoutAsk, belowFloor };
 }
 export type ConsistencyReport = ReturnType<typeof evaluateConsistency>;
 
@@ -792,8 +1139,11 @@ async function main() {
   if (values.json) console.log(JSON.stringify(report, null, 2));
   else {
     console.log("Corpus cross-surface consistency", report.counts);
-    if (values.verbose) console.log("Skipped full-text outcomes", report.skipped);
-    if (values.verbose) for (const item of [...report.differences, ...report.stalePapers, ...report.unreferenced]) console.log(JSON.stringify(item));
+    if (values.verbose) {
+      console.log("Skipped full-text outcomes", report.skipped);
+      for (const item of [...report.differences, ...report.stalePapers, ...report.unreferenced]) console.log(JSON.stringify(item));
+      for (const item of report.paperDifferences) console.log(JSON.stringify({ ...item, baseline: reviewedPaperDifferences.has(paperKey(item)) }));
+    }
     if (report.belowFloor.length) console.log(report.belowFloor.join(", "));
   }
   if (values.check && report.belowFloor.length) process.exitCode = 1;

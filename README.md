@@ -4,19 +4,37 @@
 
 OnCo is an open repository for cancer. The whole corpus, every page, source, drawing, translation and script, is in this repository under an open licence (CC BY-NC 4.0 for the data, MIT for the code), built in public, corrected through issues and pull requests, and free for patients, clinicians, researchers, companies and AI agents to read and reuse. If you know something the site does not, open an issue or a pull request: the gate runs the same checks on every contribution.
 
-OnCo is a public, cited knowledge graph of oncology, aiming at total information dominance on cancer: every cancer, front, technology, target, biomarker readout, treatment and test, company, institution, person, pathway, trial, key paper, journal, pairing, roadmap, bottleneck and idea, one page each, with a plain-English TL;DR before the technical layer and links in every direction. Readers start in a Global view and pick their country, so "approved" means their regulator's verdict. It exists so that a patient, a carer, a clinician, a scientist, an investor or a policymaker can walk from any object to everything connected to it and see the state of the art, the history, what is being done about each problem, and what is coming.
+OnCo is a public, cited knowledge graph of oncology, aiming at total information dominance on cancer: every cancer, front, technology, target, biomarker readout, treatment and test, company, institution, person, pathway, trial, key paper, journal, pairing, roadmap, bottleneck, idea, collection, year and care protocol, one page each, with a plain-English TL;DR before the technical layer and links in every direction. Readers start in a Global view and pick their country, so "approved" means their regulator's verdict. It exists so that a patient, a carer, a clinician, a scientist, an investor or a policymaker can walk from any object to everything connected to it and see the state of the art, the history, what is being done about each problem, and what is coming.
 
-The website is one surface. The same corpus ships as:
+## Two surfaces, one source of truth
 
-- **the site** (https://onco.cc): tables with filters, tooltips on every technical term, molecule and target renderings, animated schematics, a graph explorer, Ask OnCo question answering, a living-with-cancer area (side effects, symptoms, second opinions, hair loss, complementary approaches graded by evidence), coverage of what insurers and the NHS pay for, and a completeness dashboard that states how much of the known world each kind covers;
-- **a static JSON API** under https://onco.cc/api/v1/ with CORS, per-entity Markdown context files for language models, Atom feeds and RDF triples;
-- **an MCP server and a command-line tool** (`packages/`), so agents and scripts can search, fetch, compare and ask over the corpus;
+1. **The public site** is a static Next.js export (`next.config.ts`: `output: "export"`) built from `src/data` in Git. Content pages read no database.
+2. **The Explorer** (`packages/convex-explorer/`) is a separate Vite app that reads only public Convex queries.
+3. **Git is authoritative.** Convex holds a shadow edition of the evidence graph, the Explorer's read model, the ingestion ledger mirror and ops telemetry.
+4. **One page crosses the line:** `/admin/ops/` reads a public aggregate query in the browser when `NEXT_PUBLIC_OPS_CONVEX_URL` is set, falling back to `public/ops-dashboard.json`.
+
+The same corpus ships as:
+
+- **the public site** (https://onco.cc): tables with filters, tooltips on every technical term, molecule and target renderings, animated schematics, a graph explorer, deterministic Ask OnCo question answering (no language model; grounded in record text, structured fields and a build-time argument-graph index), an argument graph and structured decision models, a living-with-cancer area (side effects, symptoms, second opinions, hair loss, complementary approaches graded by evidence), coverage of what insurers and the NHS pay for, a completeness dashboard that states how much of the known world each kind covers, and an operations dashboard at `/admin/ops/`;
+- **the standalone Explorer** (`packages/convex-explorer/`): a live, read-only React and Vite app over the public Convex queries for inspecting entities, full-text paper results, source conflicts, clinical reasoning slices, immutable editions and revision history ([Explorer guide](docs/EXPLORER-GUIDE.md));
+- **a static JSON API** under https://onco.cc/api/v1/ with CORS, reasoning and lineage endpoints, per-entity Markdown context files for language models, Atom and JSON feeds and RDF triples;
+- **an MCP server and a command-line tool** (`packages/onco-mcp/`, `packages/onco-cli/`), so agents and scripts can search, fetch, compare and ask over the corpus;
 - **browser WebMCP tools** for read-only record search and lookup in supporting browsers ([implementation and testing](docs/webmcp.md));
-- **eight interface languages** with translated TL;DRs where a translation exists.
+- **nine interface languages** (English, Spanish, Chinese, Portuguese, Hindi, French, German, Japanese and Arabic, with right-to-left layout for Arabic) and translated TL;DRs where a translation exists.
 
 > **Work in progress. Verify at source.** Every fact is being built and checked in the open and may be incomplete, out of date or wrong. Nothing here is medical advice. Do your own research and check anything that matters at its primary source, which every page links.
 
-Current counts live at https://onco.cc/about/ and print from `npm run validate`. This file deliberately carries no numbers, so it never goes stale.
+Current counts live at https://onco.cc/about/ and print from `npm run validate`; the single dated scale table lives in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). This file deliberately carries no numbers, so it never goes stale.
+
+## Documentation
+
+Start with the [documentation index](docs/README.md). The main entry points are:
+
+- [Product overview](docs/PRODUCT.md): who OnCo serves, the two surfaces, what Ask OnCo and the decision aids guarantee, and governance.
+- [System architecture](docs/ARCHITECTURE.md): as-built system diagram, authority boundaries, data flow and dated scale table.
+- [Explorer guide](docs/EXPLORER-GUIDE.md): reader guide to the six views of the standalone Convex Explorer.
+- [Argument graph](docs/REASONING.md) and [Ask OnCo](docs/ASK.md): claims, defeaters, decision models and the deterministic question-answering pipeline.
+- [Evaluations](docs/evals/README.md), [Testing](docs/TESTING.md) and [Operations](docs/ops/README.md): eval suites, ratchet floors, CI, Modal gates and `/admin/ops/`.
 
 ## Screenshots
 
@@ -51,17 +69,30 @@ src/data/            The corpus: TypeScript records, one array per kind or theme
   index.ts           ALL_INPUTS: every array that becomes part of the graph
   cancers.ts, drugs.ts, targets.ts, technologies.ts, companies.ts, institutions.ts, ...
   spikes/            Per-cancer deep dives merged into the cancer records at load time
-  people/, key-papers/, ideas-waves/, institutions/   Multi-file kinds, each with an index
-  regional-approvals.ts, payloads.ts, resistance.ts, biomarkers.ts, ...   Structured side data
-src/lib/schema.ts    Zod schemas for every kind, KIND_META (routes, labels), REL_FIELDS
-src/lib/graph.ts     Builds the graph: validates ids, resolves references, derives backlinks
-src/lib/nav.ts       Navigation groups and every top-level route
-src/app/             Next.js App Router pages; src/app/[kind]/ renders every index, src/components/EntityDetail.tsx every object page
-src/components/      UI: EntityBrowser (the shared filterable table), Wireframe3D and schematics, Tip (tooltips), icons, maps
-scripts/             Fetchers and checks: structures (PubChem/RCSB), logos, OpenAlex, GLOBOCAN, trials, papers, factcheck, audit, provenance, API build
-public/              Self-hosted structures, logos, portraits, snapshots, the static JSON API under /api/v1/
-packages/            onco (CLI) and onco-mcp (Model Context Protocol server) over the API
-docs/                GAPS.md (what is still missing) and design notes
+  reasoning/         Argument graph slices: claims, bindings, cohorts, defeaters, decision models
+  people/, key-papers/, ideas-waves/, institutions/, protocols/   Multi-file kinds, each with an index
+  decision-tools/, compiled-tools/, i18n/, simple/, rare/         Decision tools, translations and side data
+src/lib/             Core libraries
+  schema.ts, kinds.ts  Zod schemas, KINDS, KIND_META (routes, labels) and REL_FIELDS
+  graph.ts           Builds the graph: validates ids, resolves references, derives backlinks
+  nav.ts             Navigation groups and every top-level route
+  i18n/              Interface dictionaries and navigation labels in nine languages
+  ask*.ts            Deterministic Ask OnCo retrieval, intent templates and reasoning matcher
+  reasoning/         Argument-graph engine, GRADE ledger, decision models, lineage and proofs
+src/app/             Next.js App Router pages; src/app/[kind]/ renders kind indexes, /admin/ and /admin/ops/ render approval queue and ops
+src/components/      UI: EntityDetail, EntityBrowser, Wireframe3D and schematics, Tip (tooltips), OpsDashboard, maps
+scripts/             Fetchers, checks and build scripts (API, feeds, factcheck, audit, dedupe, provenance, ship)
+  reasoning/         Full-text ingestion, verification, argument-graph lint/reports and eval suites
+  convex/            Convex shadow/export helpers
+public/              Self-hosted structures, logos, portraits, snapshots (including ops-dashboard.json), static JSON API under /api/v1/
+packages/
+  onco-cli/          Command-line client (`npx onco-cc`) over the static API
+  onco-mcp/          Model Context Protocol server (`npx -y onco-mcp`) over the static API
+  convex-mirror/     Convex shadow store schema, queries, mutations, Python CLIs and Bun Explorer sync
+  convex-explorer/   Standalone read-only React and Vite app over public Convex queries
+mcp/                 In-checkout repository MCP server (`npm run mcp`)
+docs/                Documentation index (docs/README.md), product and architecture docs, plus convex/, evals/, ingestion/ and ops/
+research/            Dated research working notes and reference studies
 ```
 
 ### Adding or fixing a record
@@ -80,13 +111,16 @@ New kinds need: a schema in `src/lib/schema.ts` (plus `KIND_META`, and the rel f
 |---|---|
 | `npm run validate` | Parse the corpus, check ids and references, print counts |
 | `npm run dev` / `npm run build` | Develop / build the static site into `out/` |
+| `npm run typecheck` / `npm run lint` / `npm test` | Run TypeScript checks, ESLint and the Vitest suite |
+| `npm run build:api` | Emit the static JSON API, reasoning and lineage files, Ask indexes, RDF triples and feeds |
 | `npm run fetch:structures` | Pull molecule structures from PubChem and RCSB for `src/data/structures.ts` |
 | `npm run fetch:logos` | Self-host institution and company logos (Wikidata or favicon) |
 | `npm run fetch:openalex`, `fetch:countries`, `fetch:globocan`, `fetch:trials`, `fetch:papers` | Refresh research output, country rankings, incidence, trial registry and literature snapshots |
-| `npm run factcheck`, `npm run audit`, `npm run provenance` | Cross-check against openFDA and ClinicalTrials.gov, find stale or contradictory facts, map records to commits |
-| `npm run build:api` | Emit the static JSON API |
+| `npm run factcheck`, `npm run audit`, `npm run dedupe`, `npm run provenance` | Cross-check against openFDA and ClinicalTrials.gov, find stale or duplicate records, map records to commits |
+| `npm run freshness:check` | Check corpus freshness against review intervals |
+| `npm run mirror:status`, `npm run ops:snapshot` | Check Convex mirror status and refresh `public/ops-dashboard.json` |
 
-GitHub Actions run the checks on every push and open weekly pull requests with refreshed snapshots.
+GitHub Actions run the checks on every push and open weekly pull requests with refreshed snapshots (see [docs/TESTING.md](docs/TESTING.md) for CI and the Modal gate runner). To run the standalone Explorer locally against Convex, see [docs/EXPLORER-GUIDE.md](docs/EXPLORER-GUIDE.md).
 
 ## Principles
 
@@ -104,7 +138,7 @@ What changed, release by release, is in [CHANGELOG.md](CHANGELOG.md) and rendere
 
 - **Cite:** `CITATION.cff` holds the citation for the software and, under `preferred-citation`, for the corpus as a dataset; GitHub's "Cite this repository" button reads it. Each tagged release attaches the corpus (JSON, NDJSON, CSV, JSON Schema, OpenAPI, Markdown context files) at https://github.com/judegomila/OnCo/releases, and Zenodo archives releases with a DOI once the repository is linked there; the DOI goes into `CITATION.cff` when issued.
 - **Reuse:** data under CC BY-NC 4.0 (`LICENSE-DATA`): free for individual and educational use with the attribution line "Data from OnCo (onco.cc)" and a link to https://onco.cc; commercial use must contact us to pay for the data (issue labelled "licensing", or the contact on https://onco.cc/about/). Code under MIT (`LICENSE`). Every export, API file and CLI result carries the same attribution line.
-- **Machine access:** https://onco.cc/api/ (endpoint list), https://onco.cc/api/v1/openapi.json (OpenAPI 3.1), https://onco.cc/llms.txt and https://onco.cc/llms-full.txt (for language models), `npx onco-cc` and `npx -y onco-mcp` (`docs/ACCESS.md`). Distribution plan and press kit: `docs/DISTRIBUTION.md`, `docs/press-kit.md`.
+- **Machine access:** https://onco.cc/api/ (endpoint list), https://onco.cc/api/v1/openapi.json (OpenAPI 3.1), https://onco.cc/llms.txt and https://onco.cc/llms-full.txt (for language models), `npx onco-cc` and `npx -y onco-mcp` ([docs/ACCESS.md](docs/ACCESS.md)). Distribution plan and press kit: [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md), [docs/press-kit.md](docs/press-kit.md).
 
 ## Contributing and safety
 

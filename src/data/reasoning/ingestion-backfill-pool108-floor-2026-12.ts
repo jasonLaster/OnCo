@@ -134,31 +134,31 @@ const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, st
   ["p108-immune-free-60", "tn", "adverse-event", "retrospective", "At 60 days from starting pembrolizumab, an estimated 91% remained free of an immune-related adverse event."],
   ["p108-immune-free-120", "tn", "adverse-event", "retrospective", "At 120 days from starting pembrolizumab, an estimated 82% remained free of an immune-related adverse event."],
   ["p108-immune-free-180", "tn", "adverse-event", "retrospective", "At 180 days from starting pembrolizumab, an estimated 75% remained free of an immune-related adverse event."],
-  ["p108-immune-multiple", "tn", "adverse-event", "retrospective", "Multiple immune-related toxicities occurred in 18 of 233 patients."],
-  ["p108-immune-severe", "tn", "adverse-event", "retrospective", "The 26 severe immune-related events affected 24 of 233 patients."],
+  ["p108-immune-multiple", "tn", "adverse-event", "retrospective", "In the Jayan et al. two-centre cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), 18 of 233 patients (8%) experienced multiple immune-related adverse events."],
+  ["p108-immune-severe", "tn", "adverse-event", "retrospective", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), 26 grade 3 or higher immune-related adverse events occurred in 24 of 233 patients (10.3%)."],
   ["p108-immune-stop", "tn", "treatment-discontinuation", "retrospective", "During a median follow-up of 437 days, 14% stopped pembrolizumab because of immune-related events."],
   ["p108-immune-association-race", "tn", "adverse-event", "association", "The investigators found no clear association between race or ethnicity and immune-related toxicity on pembrolizumab (P = 0.49)."],
   ["p108-immune-association-stage", "tn", "adverse-event", "association", "The investigators found no clear association between clinical tumour stage and immune-related toxicity on pembrolizumab (P = 0.56)."],
   ["p108-immune-association-grade", "tn", "adverse-event", "association", "The investigators found no clear association between tumour grade and immune-related toxicity on pembrolizumab (P = 0.09)."],
   ["p108-immune-association-age", "tn", "adverse-event", "association", "The investigators found no clear association between age at diagnosis and immune-related toxicity on pembrolizumab (P = 0.73)."],
   ["p108-immune-association-bmi", "tn", "adverse-event", "association", "The investigators found no clear association between baseline body mass index and immune-related toxicity on pembrolizumab (P = 0.21)."],
-  ["p108-immune-grade-3", "tn", "adverse-event", "events", "Grade 3 accounted for 20% of immune-related events."],
-  ["p108-immune-grade-4", "tn", "adverse-event", "events", "Grade 4 accounted for 4% of immune-related events."],
-  ["p108-immune-grade-5", "tn", "adverse-event", "events", "Grade 5 accounted for 2% of immune-related events."],
-  ["p108-immune-hospital", "tn", "adverse-event", "events", "Of 100 immune-related events, 26 required hospital admission."],
-  ["p108-immune-steroids", "tn", "adverse-event", "events", "Of 100 immune-related events, 45 required systemic steroids."],
-  ["p108-immune-additional", "tn", "adverse-event", "events", "Of 45 events treated with steroids, 16 required additional immunosuppression."],
-  ["p108-immune-improved", "tn", "adverse-event", "events", "Of 67 unresolved events, 37 had improved to grade one."],
-  ["p108-immune-onset-all", "tn", "adverse-event", "onset", "Among those affected, the median time to the first immune-related event was 117.5 days."],
-  ["p108-immune-onset-cutaneous-rash", "tn", "adverse-event", "onset", "Among those affected, the median time to first cutaneous (rash) toxicity was 241 days."],
-  ["p108-immune-onset-endocrine", "tn", "adverse-event", "onset", "Among those affected, the median time to first endocrine toxicity was 125.5 days."],
-  ["p108-immune-onset-gastrointestinal", "tn", "adverse-event", "onset", "Among those affected, the median time to first gastrointestinal toxicity was 63.5 days."],
-  ["p108-immune-onset-haematologic", "tn", "adverse-event", "onset", "Among those affected, the median time to first haematologic toxicity was 47 days."],
-  ["p108-immune-onset-lung-pneumonitis", "tn", "adverse-event", "onset", "Among those affected, the median time to pneumonitis was 331 days."],
-  ["p108-immune-onset-musculoskeletal", "tn", "adverse-event", "onset", "Among those affected, the median time to first musculoskeletal toxicity was 206 days."],
-  ["p108-immune-onset-nervous-system", "tn", "adverse-event", "onset", "Among those affected, the median time to first nervous system toxicity was 338.5 days."],
-  ["p108-immune-onset-other-anaphylaxis", "tn", "adverse-event", "onset", "Among those affected, the median time to anaphylaxis was 167.5 days."],
-  ["p108-immune-onset-renal-nephritis", "tn", "adverse-event", "onset", "Among those affected, the median time to nephritis was 77 days."],
+  ["p108-immune-grade-3", "tn", "adverse-event", "events", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), grade 3 toxicity accounted for 20% of all recorded immune-related adverse events."],
+  ["p108-immune-grade-4", "tn", "adverse-event", "events", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), grade 4 toxicity accounted for 4% of all recorded immune-related adverse events."],
+  ["p108-immune-grade-5", "tn", "adverse-event", "events", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), grade 5 toxicity accounted for 2% of all recorded immune-related adverse events (two patients died after complications of colitis)."],
+  ["p108-immune-hospital", "tn", "adverse-event", "events", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), 26 of 100 immune-related adverse event instances resulted in hospital admission."],
+  ["p108-immune-steroids", "tn", "adverse-event", "events", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), 45 of 100 immune-related adverse event instances required systemic corticosteroids."],
+  ["p108-immune-additional", "tn", "adverse-event", "events", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), 16 of 45 immune-related adverse event instances treated with systemic corticosteroids required additional immunosuppressive therapy."],
+  ["p108-immune-improved", "tn", "adverse-event", "events", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), 37 of 67 immune-related adverse events unresolved at last clinic follow-up (55%) had improved to grade 1."],
+  ["p108-immune-onset-all", "tn", "adverse-event", "onset", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), median time from starting pembrolizumab to first immune-related adverse event among affected patients was 117.5 days."],
+  ["p108-immune-onset-cutaneous-rash", "tn", "adverse-event", "onset", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), median time to first cutaneous (rash) immune-related toxicity among affected patients was 241 days."],
+  ["p108-immune-onset-endocrine", "tn", "adverse-event", "onset", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), median time to first endocrine immune-related toxicity among affected patients was 125.5 days."],
+  ["p108-immune-onset-gastrointestinal", "tn", "adverse-event", "onset", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), median time to first gastrointestinal immune-related toxicity among affected patients was 63.5 days."],
+  ["p108-immune-onset-haematologic", "tn", "adverse-event", "onset", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), median time to first haematologic immune-related toxicity among affected patients was 47 days."],
+  ["p108-immune-onset-lung-pneumonitis", "tn", "adverse-event", "onset", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), median time to immune-related pneumonitis among affected patients was 331 days."],
+  ["p108-immune-onset-musculoskeletal", "tn", "adverse-event", "onset", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), median time to first musculoskeletal immune-related toxicity among affected patients was 206 days."],
+  ["p108-immune-onset-nervous-system", "tn", "adverse-event", "onset", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), median time to first nervous system immune-related toxicity among affected patients was 338.5 days."],
+  ["p108-immune-onset-other-anaphylaxis", "tn", "adverse-event", "onset", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), median time to immune-related anaphylaxis among affected patients was 167.5 days."],
+  ["p108-immune-onset-renal-nephritis", "tn", "adverse-event", "onset", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), median time to immune-related nephritis among affected patients was 77 days."],
   ["p108-im-events", "im", "disease-free-survival", "dfs", "Recurrence or death occurred in 212 of 406 assigned atezolizumab and 208 of 403 assigned observation."],
   ["p108-im-medians", "im", "disease-free-survival", "dfs", "Median disease-free survival was 19.4 months with atezolizumab and 16.6 with observation. The stratified comparison did not show a clear difference."],
   ["p108-im-pdl", "im", "disease-free-survival", "pdl", "The authors found no clear disease-free survival benefit from atezolizumab by PD-L1 status."],
@@ -258,9 +258,9 @@ const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, st
   ["p108-im-nodes", "im", "disease-free-survival", "pdl", "The authors reported no significant disease-free survival benefit from atezolizumab in the prespecified subgroups by nodal status."],
   ["p108-im-special-deaths", "im", "adverse-event", "safety", "No adverse event of special interest led to death in either safety group."],
   ["p108-immune-simultaneous", "tn", "adverse-event", "events", "Two patients experienced simultaneous severe events, one with endocrine and nervous system toxicity and one with gastrointestinal and haematologic toxicity."],
-  ["p108-immune-gi-admission", "tn", "adverse-event", "events", "Of 26 immune-related events leading to admission, 11 were gastrointestinal."],
-  ["p108-immune-followup", "tn", "adverse-event", "duration", "The median time from onset to last clinic visit for unresolved events was 271 days."],
-  ["p108-immune-resolution", "tn", "adverse-event", "duration", "The median time from onset to resolution for events that resolved was 81 days."],
+  ["p108-immune-gi-admission", "tn", "adverse-event", "events", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), 11 of the 26 immune-related adverse event instances leading to hospital admission were gastrointestinal."],
+  ["p108-immune-followup", "tn", "adverse-event", "duration", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), median time from onset to last clinic visit for unresolved immune-related adverse events was 271 days."],
+  ["p108-immune-resolution", "tn", "adverse-event", "duration", "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), median time from onset to resolution for immune-related adverse events that resolved was 81 days."],
 ];
 
 const results = new Map(Object.keys(batch).flatMap(pmid => paperResults[pmid])
@@ -283,8 +283,10 @@ for (const [id, r] of results) {
   if (r.kind !== "observed-proportion" || r.source.location !== "Table 2") continue;
   const { numerator, denominator } = r.groups[0];
   if (id.startsWith("p108-immune-")) {
+    const verb = numerator === 1 ? "was" : "were";
+    const category = r.endpoint.split(": ")[1].toLowerCase().replace(/ events$/, "");
     readings.push([id, "tn", "adverse-event", "events",
-      "Of " + denominator + " severe immune-related events, " + numerator + " were classified as " + r.endpoint.split(": ")[1].toLowerCase().replace(/ events$/, "") + "."]);
+      "In the Jayan et al. cohort (early triple-negative breast cancer treated with pembrolizumab and chemotherapy), " + numerator + " of " + denominator + " grade 3 or higher immune-related adverse events " + verb + " classified as " + category + "."]);
   } else {
     readings.push([id, "atezo", "adverse-event", "attribution",
       "Investigators reported " + r.endpoint.toLowerCase() + " in " + numerator + " of " + denominator + " people in the atezolizumab safety group."]);

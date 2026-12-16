@@ -875,6 +875,182 @@ dialog::backdrop {
   color: var(--blue);
   border-color: transparent;
 }
+.facet-badge.strategy {
+  background: var(--wash);
+  color: var(--accent);
+  border-color: transparent;
+}
+.signal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.signal-toolbar .pills {
+  margin-top: 0;
+}
+.signal-toolbar .toggles {
+  gap: 14px;
+  font-size: 13px;
+}
+.results-bar {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.results-bar p {
+  margin: 0;
+}
+.view-switch {
+  display: inline-flex;
+  gap: 6px;
+}
+.view-switch button {
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.view-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+.signal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.signal-pill.conflict {
+  background: var(--warning);
+  color: var(--amber);
+  border: 1px solid var(--gold);
+}
+.signal-pill.defeater {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.signal-pill.conduct {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px dashed var(--border);
+}
+.claim-study {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.claim-study svg {
+  color: var(--accent);
+}
+.claim-estimate {
+  margin: 8px 0 6px;
+  font-size: 13px;
+}
+.claim-conflict {
+  margin-top: 12px;
+}
+.claim-defeaters {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.defeater-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  font-size: 13px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  background: var(--bg);
+  border-left: 3px solid var(--border);
+}
+.defeater-row.open {
+  border-left-color: var(--amber);
+}
+.defeater-status {
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.defeater-row.open .defeater-status {
+  color: var(--amber);
+}
+.claim-quote {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.claim-quote summary {
+  color: var(--accent);
+  font-weight: 550;
+  font-size: 12px;
+}
+.study-group {
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.study-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.study-toggle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  flex: 1;
+}
+.study-toggle:hover {
+  color: var(--accent);
+}
+.study-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.study-link {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.study-preview {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.preview-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+}
+.study-body {
+  padding: 14px 16px 2px;
+}
 @media (max-width: 1120px) {
   .facet-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

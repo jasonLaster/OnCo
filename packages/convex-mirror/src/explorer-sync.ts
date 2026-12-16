@@ -97,6 +97,13 @@ export type EvidenceIndexDoc = {
   entityId?: string;
 };
 
+export type ClaimDefeaterSummary = {
+  id: string;
+  kind: string;
+  status: string;
+  statement: string;
+};
+
 export type ExplorerClaimDoc = {
   claimKey: string;
   sliceId: string;
@@ -111,9 +118,21 @@ export type ExplorerClaimDoc = {
   stages: string[];
   rcb: string[];
   drugs: string[];
+  strategies: string[];
   targets: string[];
   payloads: string[];
   endpoint?: string;
+  signal: string;
+  isZeroCount: boolean;
+  hasConflict: boolean;
+  evidenceKey?: string;
+  evidenceRev?: string;
+  pmid?: string;
+  paperId?: string;
+  paperTitle?: string;
+  paperYear?: number;
+  openDefeatersCount: number;
+  defeatersJson?: string;
   searchText: string;
 };
 
@@ -248,7 +267,34 @@ function asStrings(value: unknown): string[] {
   return [];
 }
 
-/** Pure helper: extract all structured clinical & therapeutic facets from a claim record. */
+function extractStrategies(value: unknown): string[] {
+  const list = Array.isArray(value) ? value : value ? [value] : [];
+  const out: string[] = [];
+  for (const item of list) {
+    if (!item || typeof item !== "object") continue;
+    const obj = item as Record<string, unknown>;
+    const id = typeof obj.id === "string" ? humanizeSlug(obj.id) : "";
+    const qual = typeof obj.qualifier === "string" ? obj.qualifier.trim() : "";
+    const label = [id, qual].filter(Boolean).join(" · ");
+    if (label) out.push(label);
+  }
+  return out;
+}
+
+const CONDUCT_ENDPOINTS = new Set(["treatment-received", "treatment-discontinuation"]);
+
+export type ClaimEvidenceMeta = {
+  key: string;
+  rev: string;
+  pmid: string;
+  paperId?: string;
+  paperTitle?: string;
+  paperYear?: number;
+  hasConflict: boolean;
+  isZeroCount: boolean;
+};
+
+/** Pure helper: extract all structured clinical, therapeutic & proof-chain facets from a claim record. */
 export function buildClaimFacetDoc(
   sliceId: string,
   claimId: string,
@@ -257,6 +303,8 @@ export function buildClaimFacetDoc(
   lookups: {
     drugInfo: (id: string) => { name: string; targets: string[]; payload?: string } | undefined;
     entityName: (id: string) => string | undefined;
+    evidenceMeta?: (resultId: string) => ClaimEvidenceMeta | undefined;
+    defeatersForClaim?: (claimId: string) => ClaimDefeaterSummary[];
   },
 ): ExplorerClaimDoc {
   const sit = (claim.situation && typeof claim.situation === "object" ? claim.situation : {}) as Record<string, unknown>;
@@ -346,8 +394,32 @@ export function buildClaimFacetDoc(
   const stages = [...stageSet].sort();
   const rcb = [...rcbSet].sort();
   const drugs = [...drugSet].sort();
+  const strategies = [...new Set([...extractStrategies(claim.intervention), ...extractStrategies(claim.comparator)])].sort();
   const targets = [...targetSet].sort();
   const payloads = [...payloadSet].sort();
+
+  const evList = Array.isArray(claim.evidence) ? (claim.evidence as Array<Record<string, unknown>>) : [];
+  let primaryEv: ClaimEvidenceMeta | undefined;
+  let anyConflict = false;
+  for (const ev of evList) {
+    const rid = typeof ev?.result === "string" ? ev.result : undefined;
+    if (!rid) continue;
+    const meta = lookups.evidenceMeta?.(rid);
+    if (meta) {
+      if (!primaryEv) primaryEv = meta;
+      if (meta.hasConflict) anyConflict = true;
+    }
+  }
+
+  const defeaters = lookups.defeatersForClaim?.(claimId) ?? [];
+  const openDefeatersCount = defeaters.filter(d => d.status === "open").length;
+  const signal =
+    endpoint && CONDUCT_ENDPOINTS.has(endpoint)
+      ? "conduct"
+      : claimKind === "safety"
+        ? "safety"
+        : "efficacy";
+  const isZeroCount = Boolean(primaryEv?.isZeroCount);
 
   const facetTokens = [
     ...subtypes.map(v => facetToken("subtype", v)),
@@ -357,6 +429,8 @@ export function buildClaimFacetDoc(
     ...drugs.map(v => facetToken("drug", v)),
     ...targets.map(v => facetToken("target", v)),
     ...payloads.map(v => facetToken("payload", v)),
+    ...(signal !== "conduct" ? [facetToken("sig", "clinical")] : []),
+    ...(!isZeroCount ? [facetToken("nz", "1")] : []),
   ];
 
   // Put facet tokens FIRST so clipping never drops a structured filter token
@@ -369,9 +443,12 @@ export function buildClaimFacetDoc(
       cancer,
       lookups.entityName(cancer),
       endpoint,
+      primaryEv?.pmid,
+      primaryEv?.paperTitle,
       ...subtypes,
       ...settings,
       ...drugs,
+      ...strategies,
       ...targets,
       ...payloads,
       ...extraSearchTerms,
@@ -393,9 +470,25 @@ export function buildClaimFacetDoc(
     stages,
     rcb,
     drugs,
+    strategies,
     targets,
     payloads,
     ...(endpoint ? { endpoint } : {}),
+    signal,
+    isZeroCount,
+    hasConflict: anyConflict,
+    ...(primaryEv
+      ? {
+          evidenceKey: primaryEv.key,
+          evidenceRev: primaryEv.rev,
+          pmid: primaryEv.pmid,
+          ...(primaryEv.paperId ? { paperId: primaryEv.paperId } : {}),
+          ...(primaryEv.paperTitle ? { paperTitle: primaryEv.paperTitle } : {}),
+          ...(primaryEv.paperYear ? { paperYear: primaryEv.paperYear } : {}),
+        }
+      : {}),
+    openDefeatersCount,
+    ...(defeaters.length > 0 ? { defeatersJson: JSON.stringify(defeaters.slice(0, 6)) } : {}),
     searchText,
   };
   return { ...base, sha256: sha256Hex(canonical(base)) };
@@ -634,8 +727,16 @@ async function buildCorpusInMemory() {
     evidenceCounts[k] = (evidenceCounts[k] ?? 0) + 1;
   };
 
+  const resultMetaById = new Map<string, ClaimEvidenceMeta>();
+
   for (const [pmid, rows] of Object.entries(rawPaperResults)) {
     const entityId = pmidToEntityId.get(pmid);
+    const paperEntity = entityId ? g.get(entityId) : undefined;
+    const paperTitle = paperEntity?.name ? clip(paperEntity.name, 160) : undefined;
+    const paperYear =
+      paperEntity && typeof (paperEntity as unknown as Record<string, unknown>).year === "number"
+        ? ((paperEntity as unknown as Record<string, unknown>).year as number)
+        : undefined;
     rows.forEach((row, ordinal) => {
       incEvidence("paper-result");
       const id = typeof row.id === "string" && row.id ? row.id : undefined;
@@ -659,6 +760,23 @@ async function buildCorpusInMemory() {
       if (hasConflict) {
         totalConflicts++;
         conflictPaperSet.add(pmid);
+      }
+      const groupsArr = Array.isArray(row.groups) ? (row.groups as Array<Record<string, unknown>>) : [];
+      const isZeroCount =
+        row.kind === "observed-proportion" &&
+        groupsArr.length > 0 &&
+        groupsArr.every(gr => gr.numerator === 0);
+      if (id) {
+        resultMetaById.set(id, {
+          key,
+          rev,
+          pmid,
+          paperId: entityId,
+          paperTitle,
+          paperYear,
+          hasConflict,
+          isZeroCount,
+        });
       }
       const endpoint = typeof row.endpoint === "string" ? row.endpoint : "";
       const population = typeof row.population === "string" ? row.population : "";
@@ -738,6 +856,29 @@ async function buildCorpusInMemory() {
       json: JSON.stringify(sliceValue),
     });
 
+    const defeatersByClaim = new Map<string, ClaimDefeaterSummary[]>();
+    if (Array.isArray(collections.defeaters)) {
+      for (const rawDef of collections.defeaters) {
+        const d = rawDef as Record<string, unknown>;
+        const target = d.target as { claim?: string } | undefined;
+        const targetClaim = typeof target?.claim === "string" ? target.claim : undefined;
+        if (!targetClaim) continue;
+        const list = defeatersByClaim.get(targetClaim) ?? [];
+        list.push({
+          id: String(d.id ?? ""),
+          kind: String(d.kind ?? "undercutting"),
+          status: String(d.status ?? "open"),
+          statement: clip(String(d.statement ?? ""), 360),
+        });
+        defeatersByClaim.set(targetClaim, list);
+      }
+    }
+    const sliceClaimLookups = {
+      ...claimLookups,
+      evidenceMeta: (resultId: string) => resultMetaById.get(resultId),
+      defeatersForClaim: (claimId: string) => defeatersByClaim.get(claimId) ?? [],
+    };
+
     const counts: Record<string, number> = {};
     let openDefeaters = 0;
     let firstDecisionTitle = "";
@@ -774,7 +915,7 @@ async function buildCorpusInMemory() {
         }
 
         if (collectionName === "claims") {
-          const cdoc = buildClaimFacetDoc(sliceId, k, rev, m, claimLookups);
+          const cdoc = buildClaimFacetDoc(sliceId, k, rev, m, sliceClaimLookups);
           claimDocs.push(cdoc);
           bump(facetCounts.cancers, cdoc.cancer);
           bump(facetCounts.claimKinds, cdoc.claimKind);

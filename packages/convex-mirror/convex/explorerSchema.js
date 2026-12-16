@@ -85,9 +85,21 @@ export const explorerTables = {
     stages: v.array(v.string()),
     rcb: v.array(v.string()),
     drugs: v.array(v.string()),
+    strategies: v.optional(v.array(v.string())),
     targets: v.array(v.string()),
     payloads: v.array(v.string()),
     endpoint: v.optional(v.string()),
+    signal: v.optional(v.string()),
+    isZeroCount: v.optional(v.boolean()),
+    hasConflict: v.optional(v.boolean()),
+    evidenceKey: v.optional(v.string()),
+    evidenceRev: v.optional(v.string()),
+    pmid: v.optional(v.string()),
+    paperId: v.optional(v.string()),
+    paperTitle: v.optional(v.string()),
+    paperYear: v.optional(v.number()),
+    openDefeatersCount: v.optional(v.number()),
+    defeatersJson: v.optional(v.string()),
     searchText: v.string(),
   })
     .index("by_claim_key", ["claimKey"])
@@ -97,7 +109,7 @@ export const explorerTables = {
     .index("by_endpoint", ["endpoint"])
     .searchIndex("search_claims", {
       searchField: "searchText",
-      filterFields: ["cancer", "claimKind", "endpoint", "sliceId"],
+      filterFields: ["cancer", "claimKind", "endpoint", "sliceId", "signal", "hasConflict"],
     }),
 
   explorerStats: defineTable({

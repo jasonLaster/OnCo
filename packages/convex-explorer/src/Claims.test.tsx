@@ -24,31 +24,65 @@ const facets: ClaimFacets = {
 
 const row: ClaimRow = {
   kind: "claim",
-  key: "breast-tnbc/no-reported-rct-adjuvant-adc-in-residual-tnbc",
-  group: "breast-tnbc",
+  key: "tnbc-residual/p66-cbc-withdrawal",
+  group: "tnbc-residual",
   rev: "rev-1",
-  sliceId: "breast-tnbc",
-  claimId: "no-reported-rct-adjuvant-adc-in-residual-tnbc",
-  statement: "No randomized trial has reported an ADC after surgery for residual TNBC.",
-  claimKind: "absence",
+  sliceId: "tnbc-residual",
+  claimId: "p66-cbc-withdrawal",
+  statement: "In CBCSG010 (early TNBC), 25 of 610 randomly assigned women withdrew consent before starting treatment.",
+  claimKind: "rate",
   cancer: "breast-cancer",
   subtypes: ["triple-negative"],
   settings: ["adjuvant", "post-neoadjuvant"],
   stages: ["III"],
   rcb: ["rcb-any", "rcb-ii"],
   drugs: ["sacituzumab-govitecan"],
+  strategies: ["Adjuvant chemotherapy · CBCSG010 arms pooled"],
   targets: ["trop2"],
   payloads: ["sn-38"],
   endpoint: "invasive-disease-free-survival",
+  signal: "conduct",
+  isZeroCount: false,
+  hasConflict: true,
+  evidenceKey: "32275467/p66-cbc-withdrawal",
+  pmid: "32275467",
+  paperId: "paper-li-cbcsg010-2020",
+  paperTitle: "CBCSG010 Phase III Trial",
+  paperYear: 2020,
+  openDefeatersCount: 1,
+  defeaters: [
+    {
+      id: "p66-cbc-withdrawal-no-control",
+      kind: "undercutting",
+      status: "open",
+      statement: "This estimate has no control group. The abstract describes 585 as randomised.",
+    },
+  ],
+  evidenceBody: {
+    kind: "observed-proportion",
+    population: "Early triple-negative breast cancer after primary surgery in China",
+    groups: [{ group: "both randomised groups combined", numerator: 25, denominator: 610 }],
+    source: {
+      section: "full-text",
+      location: "Results, patient disposition",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+      text: "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment.",
+    },
+    sourceConflict: {
+      location: "Abstract, Results",
+      text: "585 were randomly assigned to treatment.",
+      note: "The body distinguishes all randomised women from those who started treatment.",
+    },
+  },
   body: {
-    id: "no-reported-rct-adjuvant-adc-in-residual-tnbc",
-    statement: "No randomized trial has reported an ADC after surgery for residual TNBC.",
-    kind: "absence",
+    id: "p66-cbc-withdrawal",
+    statement: "In CBCSG010 (early TNBC), 25 of 610 randomly assigned women withdrew consent before starting treatment.",
+    kind: "rate",
   },
 };
 
 describe("claim card rendering", () => {
-  it("renders clinical, stage, RCB, drug, target, payload, and endpoint facet badges", () => {
+  it("renders clinical facets, strategy badges, study link, estimate, source conflict, and open defeaters", () => {
     const html = renderToStaticMarkup(<ClaimCard row={row} facets={facets} onFilter={() => {}} />);
     expect(html).toContain("Breast cancer");
     expect(html).toContain("Triple-negative (TNBC)");
@@ -58,10 +92,20 @@ describe("claim card rendering", () => {
     expect(html).toContain("RCB-II");
     expect(html).not.toContain("Any RCB");
     expect(html).toContain("Sacituzumab govitecan");
+    expect(html).toContain("Adjuvant chemotherapy · CBCSG010 arms pooled");
     expect(html).toContain("TROP2");
     expect(html).toContain("SN-38 (TOP1 inhibitor)");
     expect(html).toContain("Invasive DFS (iDFS)");
-    expect(html).toContain('href="#/slices/breast-tnbc?kind=claim"');
-    expect(html).toContain('href="#/entity/sacituzumab-govitecan"');
+    expect(html).toContain("CBCSG010 Phase III Trial (2020)");
+    expect(html).toContain("PMID 32275467");
+    expect(html).toContain("both randomised groups combined 25/610");
+    expect(html).toContain("Source conflict");
+    expect(html).toContain("The body distinguishes all randomised women from those who started treatment.");
+    expect(html).toContain("585 were randomly assigned to treatment.");
+    expect(html).toContain("1 open defeater");
+    expect(html).toContain("This estimate has no control group.");
+    expect(html).toContain("Trial conduct");
+    expect(html).toContain('href="#/entity/paper-li-cbcsg010-2020"');
+    expect(html).toContain('href="#/slices/tnbc-residual?kind=claim"');
   });
 });

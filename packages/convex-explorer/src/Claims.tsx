@@ -1,9 +1,10 @@
+import { useState } from "react";
 import { useQuery } from "convex/react";
-import { X } from "lucide-react";
-import { api, type ClaimFacets, type ClaimRow, type FacetOption, type Stats } from "./api";
-import { count, label } from "./format";
+import { ChevronDown, ChevronRight, FileText, Layers, List, ShieldAlert, TriangleAlert, X } from "lucide-react";
+import { api, type ClaimFacets, type ClaimRow, type FacetOption, type Fields, type Stats } from "./api";
+import { count, formatPaperResultEstimate, label, object, text } from "./format";
 import { buildHash, setParams } from "./router";
-import { Empty, FieldList, Heading, HistoryButton, Raw, SearchBox, Skeleton, Tag } from "./ui";
+import { Empty, Heading, HistoryButton, Raw, SearchBox, Skeleton, Tag } from "./ui";
 
 const FILTER_KEYS = [
   "cancer",
@@ -20,8 +21,20 @@ const FILTER_KEYS = [
 ] as const;
 type FilterKey = (typeof FILTER_KEYS)[number];
 
-const PRESETS: ReadonlyArray<{ title: string; params: Partial<Record<FilterKey | "q", string>> }> = [
+const SIGNALS = [
+  ["", "All claims"],
+  ["clinical", "Clinical (hide conduct)"],
+  ["efficacy", "Efficacy & prognosis"],
+  ["safety", "Safety"],
+  ["conduct", "Trial conduct"],
+] as const;
+
+const PRESETS: ReadonlyArray<{ title: string; params: Partial<Record<FilterKey | "q" | "signal", string>> }> = [
   { title: "Breast · TNBC", params: { cancer: "breast-cancer", subtype: "triple-negative" } },
+  {
+    title: "Breast · TNBC · Adjuvant",
+    params: { cancer: "breast-cancer", subtype: "triple-negative", setting: "adjuvant" },
+  },
   {
     title: "Breast · Post-neoadjuvant RCB",
     params: { cancer: "breast-cancer", setting: "post-neoadjuvant", rcb: "rcb-any" },
@@ -67,25 +80,59 @@ function FacetSelect({
   );
 }
 
+function ClaimPassage({ source, title }: { source: Fields; title: string }) {
+  const url = text(source.url);
+  return (
+    <div className="passage">
+      <div className="meta">
+        {[title, text(source.section), text(source.location)].filter(Boolean).join(" · ")}
+        {/^https?:\/\//i.test(url) && (
+          <>
+            {" "}
+            ·{" "}
+            <a target="_blank" rel="noreferrer" href={url}>
+              Source ↗
+            </a>
+          </>
+        )}
+      </div>
+      <blockquote>{text(source.text) || "Quote unavailable"}</blockquote>
+    </div>
+  );
+}
+
 export function ClaimCard({
   row,
   facets,
   onFilter,
+  compactStudy = false,
 }: {
   row: ClaimRow;
   facets?: ClaimFacets | null;
   onFilter: (key: FilterKey, value: string) => void;
+  compactStudy?: boolean;
 }) {
   const b = row.body;
+  const ev = row.evidenceBody;
+  const estimate = ev ? formatPaperResultEstimate(ev) : "";
+  const evSource = ev ? object(ev.source) : {};
+  const evConflict = ev ? object(ev.sourceConflict) : {};
+  const hasQuote = Boolean(text(evSource.text));
+  const hasConflict = Boolean(row.hasConflict || text(evConflict.note) || text(evConflict.text));
+  const sourceUrl = text(evSource.url);
+
   const visibleSettings = row.settings.filter(
     s => !(s === "adjuvant" && row.settings.some(other => other !== "adjuvant" && other.includes("adjuvant"))),
   );
   const visibleRcb = row.rcb.filter(r => r !== "rcb-any");
+  const openDefs = row.defeaters.filter(d => d.status === "open");
+
   return (
-    <article className="panel pad evidence">
+    <article className="panel pad evidence claim-card">
       <div className="spread">
         <div className="line">
           <Tag>{label(row.claimKind)}</Tag>
+          {row.signal === "conduct" && <span className="signal-pill conduct">Trial conduct</span>}
           {row.endpoint && (
             <button
               type="button"
@@ -96,11 +143,53 @@ export function ClaimCard({
               {optionLabel(facets?.endpoints, row.endpoint)}
             </button>
           )}
+          {hasConflict && (
+            <span className="signal-pill conflict">
+              <TriangleAlert size={13} /> Source conflict
+            </span>
+          )}
+          {openDefs.length > 0 && (
+            <span className="signal-pill defeater">
+              <ShieldAlert size={13} /> {openDefs.length} open {openDefs.length === 1 ? "defeater" : "defeaters"}
+            </span>
+          )}
           <a href={buildHash("slices", row.sliceId, { kind: "claim" })}>Slice · {row.sliceId} →</a>
         </div>
         <HistoryButton row={row} />
       </div>
+
+      {!compactStudy && (row.paperTitle || row.pmid) && (
+        <div className="claim-study">
+          <FileText size={14} />
+          {row.paperId ? (
+            <a href={buildHash("entity", row.paperId)}>
+              {row.paperTitle || `PMID ${row.pmid}`}
+              {row.paperYear ? ` (${row.paperYear})` : ""}
+            </a>
+          ) : (
+            <span>
+              {row.paperTitle || `PMID ${row.pmid}`}
+              {row.paperYear ? ` (${row.paperYear})` : ""}
+            </span>
+          )}
+          {row.pmid && <span className="meta">PMID {row.pmid}</span>}
+          {/^https?:\/\//i.test(sourceUrl) && (
+            <a className="meta" target="_blank" rel="noreferrer" href={sourceUrl}>
+              PMC / Source ↗
+            </a>
+          )}
+        </div>
+      )}
+
       <h3>{row.statement}</h3>
+
+      {estimate && (
+        <div className="estimate claim-estimate">
+          {estimate}
+          {ev && text(ev.population) && <span className="meta"> · {text(ev.population)}</span>}
+        </div>
+      )}
+
       <div className="facet-badges" aria-label="Claim facets">
         {row.cancer && (
           <button type="button" className="facet-badge" onClick={() => onFilter("cancer", row.cancer)}>
@@ -132,6 +221,11 @@ export function ClaimCard({
             <strong>Drug</strong> {optionLabel(facets?.drugs, v)}
           </button>
         ))}
+        {(row.strategies ?? []).map(s => (
+          <span key={"str:" + s} className="facet-badge strategy">
+            <strong>Strategy</strong> {s}
+          </span>
+        ))}
         {row.targets.slice(0, 6).map(v => (
           <button key={"tgt:" + v} type="button" className="facet-badge target" onClick={() => onFilter("target", v)}>
             <strong>Target</strong> {optionLabel(facets?.targets, v)}
@@ -148,16 +242,46 @@ export function ClaimCard({
           </button>
         ))}
       </div>
-      {b && (
-        <FieldList
-          fields={b}
-          omit={["statement", "kind", "id", "situation", "intervention", "comparator", "outcome"]}
-        />
+
+      {hasConflict && (
+        <div className="warn claim-conflict">
+          <strong className="line">
+            <TriangleAlert size={15} />
+            Source conflict
+          </strong>
+          {text(evConflict.note) && <p>{text(evConflict.note)}</p>}
+          {hasQuote && <ClaimPassage source={evSource} title="Kept source" />}
+          {text(evConflict.text) && <ClaimPassage source={evConflict} title="Conflicting source" />}
+        </div>
       )}
+
+      {row.defeaters.length > 0 && (
+        <div className="claim-defeaters">
+          {row.defeaters.map(d => (
+            <div key={d.id} className={"defeater-row " + d.status}>
+              <span className="defeater-status">{label(d.status)} · {label(d.kind)}</span>
+              <span>{d.statement}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {hasQuote && !hasConflict && (
+        <details className="claim-quote">
+          <summary>
+            Verbatim source quote {[text(evSource.section), text(evSource.location)].filter(Boolean).join(" · ")}
+          </summary>
+          <ClaimPassage source={evSource} title="Source" />
+        </details>
+      )}
+
       <div className="line foot">
         <code>{row.key}</code>
         {row.drugs[0] && (
           <a href={buildHash("entity", row.drugs[0])}>Inspect {optionLabel(facets?.drugs, row.drugs[0])} →</a>
+        )}
+        {row.evidenceKey && (
+          <HistoryButton row={{ kind: "paper-result", key: row.evidenceKey }} />
         )}
       </div>
       {b && <Raw value={b} />}
@@ -165,9 +289,95 @@ export function ClaimCard({
   );
 }
 
+type StudyGroup = {
+  id: string;
+  title: string;
+  year: number | null;
+  pmid: string | null;
+  paperId: string | null;
+  claims: ClaimRow[];
+  conflicts: number;
+  openDefeaters: number;
+};
+
+function StudyAccordion({
+  group,
+  facets,
+  onFilter,
+  defaultOpen,
+}: {
+  group: StudyGroup;
+  facets?: ClaimFacets | null;
+  onFilter: (key: FilterKey, value: string) => void;
+  defaultOpen: boolean;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  const preview = group.claims.slice(0, 2);
+  return (
+    <section className="panel study-group">
+      <div className="study-header">
+        <button
+          type="button"
+          className="study-toggle"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
+          <div className="study-meta">
+            <strong>
+              {group.title}
+              {group.year ? ` (${group.year})` : ""}
+            </strong>
+            <div className="line meta">
+              <span>{group.claims.length} {group.claims.length === 1 ? "claim" : "claims"}</span>
+              {group.pmid && <span>· PMID {group.pmid}</span>}
+              {group.conflicts > 0 && (
+                <span className="amber">· {group.conflicts} source {group.conflicts === 1 ? "conflict" : "conflicts"}</span>
+              )}
+              {group.openDefeaters > 0 && <span>· {group.openDefeaters} with open defeaters</span>}
+            </div>
+          </div>
+        </button>
+        {group.paperId && (
+          <a className="study-link" href={buildHash("entity", group.paperId)}>
+            Open paper →
+          </a>
+        )}
+      </div>
+      {!open && preview.length > 0 && (
+        <div className="study-preview">
+          {preview.map(c => (
+            <div key={c.key} className="preview-line">
+              <Tag>{label(c.claimKind)}</Tag>
+              <span>{c.statement}</span>
+            </div>
+          ))}
+          {group.claims.length > preview.length && (
+            <button type="button" className="text" onClick={() => setOpen(true)}>
+              Show all {group.claims.length} claims from this study →
+            </button>
+          )}
+        </div>
+      )}
+      {open && (
+        <div className="study-body">
+          {group.claims.map(row => (
+            <ClaimCard key={row.key} row={row} facets={facets} onFilter={onFilter} compactStudy />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function Claims({ stats, params }: { stats: Stats; params: URLSearchParams }) {
   const facets = stats.claimFacets;
   const q = params.get("q") ?? "";
+  const signal = params.get("signal") ?? "";
+  const hasConflict = params.get("conflict") === "1";
+  const hideZero = params.get("hideZero") === "1";
+  const groupByStudy = params.get("view") === "study";
+
   const active: Record<FilterKey, string> = {
     cancer: params.get("cancer") ?? "",
     subtype: params.get("subtype") ?? "",
@@ -195,17 +405,20 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     endpoint: active.endpoint || undefined,
     claimKind: active.claimKind || undefined,
     sliceId: active.sliceId || undefined,
+    signal: signal || undefined,
+    hasConflict: hasConflict || undefined,
+    hideZero: hideZero || undefined,
     limit: 60,
   });
 
   const applyFilter = (key: FilterKey, value: string) => setParams({ [key]: value || undefined });
   const clearAll = () => {
-    const reset: Record<string, undefined> = { q: undefined };
+    const reset: Record<string, undefined> = { q: undefined, signal: undefined, conflict: undefined, hideZero: undefined };
     for (const k of FILTER_KEYS) reset[k] = undefined;
     setParams(reset);
   };
-  const applyPreset = (preset: Partial<Record<FilterKey | "q", string>>) => {
-    const next: Record<string, string | undefined> = { q: undefined };
+  const applyPreset = (preset: Partial<Record<FilterKey | "q" | "signal", string>>) => {
+    const next: Record<string, string | undefined> = { q: undefined, signal: undefined, conflict: undefined, hideZero: undefined };
     for (const k of FILTER_KEYS) next[k] = undefined;
     for (const [k, v] of Object.entries(preset)) next[k] = v;
     setParams(next);
@@ -230,7 +443,34 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     return { key: k, dimLabel, text: optionLabel(opts, val) };
   });
 
-  const hasAnyFilter = Boolean(q.trim()) || activeEntries.length > 0;
+  const hasAnyFilter = Boolean(q.trim()) || activeEntries.length > 0 || Boolean(signal) || hasConflict || hideZero;
+
+  const items = data?.items ?? [];
+  const groups: StudyGroup[] = [];
+  const groupMap = new Map<string, StudyGroup>();
+  for (const item of items) {
+    const gid = item.pmid || item.paperId || `slice:${item.sliceId}`;
+    let g = groupMap.get(gid);
+    if (!g) {
+      g = {
+        id: gid,
+        title: item.paperTitle || (item.pmid ? `PMID ${item.pmid}` : `Slice · ${item.sliceId}`),
+        year: item.paperYear,
+        pmid: item.pmid,
+        paperId: item.paperId,
+        claims: [],
+        conflicts: 0,
+        openDefeaters: 0,
+      };
+      groupMap.set(gid, g);
+      groups.push(g);
+    }
+    g.claims.push(item);
+    if (item.hasConflict) g.conflicts++;
+    if (item.openDefeatersCount > 0) g.openDefeaters++;
+  }
+  const conflictCount = items.filter(i => i.hasConflict).length;
+  const openDefeaterClaims = items.filter(i => i.openDefeatersCount > 0).length;
 
   return (
     <>
@@ -238,7 +478,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
       <div className="panel pad filters claims-filters">
         <div className="line">
           <SearchBox
-            placeholder="Search claims, trials, drugs, targets, payloads or biomarkers"
+            placeholder="Search claims, trials, papers, drugs, targets, payloads or biomarkers"
             value={q}
             onChange={next => setParams({ q: next })}
           />
@@ -338,6 +578,39 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
           />
         </div>
 
+        <div className="signal-toolbar">
+          <div className="pills" aria-label="Clinical signal">
+            {SIGNALS.map(([val, title]) => (
+              <button
+                key={val || "all"}
+                type="button"
+                aria-pressed={signal === val}
+                onClick={() => setParams({ signal: val || undefined })}
+              >
+                {title}
+              </button>
+            ))}
+          </div>
+          <div className="line toggles">
+            <label>
+              <input
+                type="checkbox"
+                checked={hasConflict}
+                onChange={e => setParams({ conflict: e.target.checked ? "1" : undefined })}
+              />
+              Source conflicts only
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={hideZero}
+                onChange={e => setParams({ hideZero: e.target.checked ? "1" : undefined })}
+              />
+              Hide 0-event rows
+            </label>
+          </div>
+        </div>
+
         {activeEntries.length > 0 && (
           <div className="active-filters" aria-label="Active filters">
             {activeEntries.map(entry => (
@@ -357,7 +630,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
 
       {!data ? (
         <Skeleton />
-      ) : !data.items.length ? (
+      ) : !items.length ? (
         <Empty>
           No claims match this filter combination.{" "}
           {hasAnyFilter && (
@@ -368,12 +641,44 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
         </Empty>
       ) : (
         <>
-          <p className="meta">
-            {data.items.length} shown{data.hasMore ? " · More matches available (narrow filters to refine)" : ""}
-          </p>
-          {data.items.map(row => (
-            <ClaimCard key={row.key} row={row} facets={facets} onFilter={applyFilter} />
-          ))}
+          <div className="spread results-bar">
+            <p className="meta">
+              {items.length} shown across {groups.length} {groups.length === 1 ? "study" : "studies"}
+              {conflictCount > 0 && ` · ${conflictCount} source ${conflictCount === 1 ? "conflict" : "conflicts"}`}
+              {openDefeaterClaims > 0 && ` · ${openDefeaterClaims} with open defeaters`}
+              {data.hasMore ? " · More matches available" : ""}
+            </p>
+            <div className="view-switch" role="group" aria-label="Display mode">
+              <button
+                type="button"
+                aria-pressed={!groupByStudy}
+                onClick={() => setParams({ view: undefined })}
+              >
+                <List size={14} /> Flat list
+              </button>
+              <button
+                type="button"
+                aria-pressed={groupByStudy}
+                onClick={() => setParams({ view: "study" })}
+              >
+                <Layers size={14} /> Group by study ({groups.length})
+              </button>
+            </div>
+          </div>
+
+          {groupByStudy ? (
+            groups.map(g => (
+              <StudyAccordion
+                key={g.id}
+                group={g}
+                facets={facets}
+                onFilter={applyFilter}
+                defaultOpen={groups.length <= 2 || g.claims.length <= 3}
+              />
+            ))
+          ) : (
+            items.map(row => <ClaimCard key={row.key} row={row} facets={facets} onFilter={applyFilter} />)
+          )}
         </>
       )}
     </>

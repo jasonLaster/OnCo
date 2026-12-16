@@ -28,6 +28,12 @@ export type ClaimFacets = {
   endpoints: FacetOption[];
   claimKinds: FacetOption[];
 };
+export type ClaimDefeater = {
+  id: string;
+  kind: string;
+  status: string;
+  statement: string;
+};
 export type ClaimRow = Row & {
   sliceId: string;
   claimId: string;
@@ -39,9 +45,21 @@ export type ClaimRow = Row & {
   stages: string[];
   rcb: string[];
   drugs: string[];
+  strategies: string[];
   targets: string[];
   payloads: string[];
   endpoint: string | null;
+  signal: string;
+  isZeroCount: boolean;
+  hasConflict: boolean;
+  evidenceKey: string | null;
+  pmid: string | null;
+  paperId: string | null;
+  paperTitle: string | null;
+  paperYear: number | null;
+  openDefeatersCount: number;
+  defeaters: ClaimDefeater[];
+  evidenceBody: Fields | null;
 };
 export type ClaimSearchArgs = {
   q?: string;
@@ -56,6 +74,9 @@ export type ClaimSearchArgs = {
   endpoint?: string;
   claimKind?: string;
   sliceId?: string;
+  signal?: string;
+  hasConflict?: boolean;
+  hideZero?: boolean;
   limit?: number;
 };
 export type Stats = {

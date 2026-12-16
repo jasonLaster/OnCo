@@ -66,9 +66,21 @@ const claimFields = {
   stages: v.array(v.string()),
   rcb: v.array(v.string()),
   drugs: v.array(v.string()),
+  strategies: v.optional(v.array(v.string())),
   targets: v.array(v.string()),
   payloads: v.array(v.string()),
   endpoint: v.optional(v.string()),
+  signal: v.optional(v.string()),
+  isZeroCount: v.optional(v.boolean()),
+  hasConflict: v.optional(v.boolean()),
+  evidenceKey: v.optional(v.string()),
+  evidenceRev: v.optional(v.string()),
+  pmid: v.optional(v.string()),
+  paperId: v.optional(v.string()),
+  paperTitle: v.optional(v.string()),
+  paperYear: v.optional(v.number()),
+  openDefeatersCount: v.optional(v.number()),
+  defeatersJson: v.optional(v.string()),
   searchText: v.string(),
 };
 
@@ -425,11 +437,31 @@ export const searchClaims = query({
     endpoint: v.optional(v.string()),
     claimKind: v.optional(v.string()),
     sliceId: v.optional(v.string()),
+    signal: v.optional(v.string()),
+    hasConflict: v.optional(v.boolean()),
+    hideZero: v.optional(v.boolean()),
     limit: v.optional(v.number()),
   },
   handler: async (
     ctx,
-    { q, cancer, subtype, setting, stage, rcb, drug, target, payload, endpoint, claimKind, sliceId, limit },
+    {
+      q,
+      cancer,
+      subtype,
+      setting,
+      stage,
+      rcb,
+      drug,
+      target,
+      payload,
+      endpoint,
+      claimKind,
+      sliceId,
+      signal,
+      hasConflict,
+      hideZero,
+      limit,
+    },
   ) => {
     const take = Math.min(Math.max(limit ?? 50, 1), 80);
     const text = (q ?? "").trim();
@@ -441,6 +473,9 @@ export const searchClaims = query({
     if (drug) tokens.push(facetToken("drug", drug));
     if (target) tokens.push(facetToken("target", target));
     if (payload) tokens.push(facetToken("payload", payload));
+    if (signal === "clinical") tokens.push(facetToken("sig", "clinical"));
+    if (hideZero) tokens.push(facetToken("nz", "1"));
+    const exactSignal = signal && signal !== "clinical" ? signal : undefined;
 
     const searchQuery = [text, ...tokens].filter(Boolean).join(" ");
     let docs;
@@ -453,35 +488,37 @@ export const searchClaims = query({
           if (claimKind) builder = builder.eq("claimKind", claimKind);
           if (endpoint) builder = builder.eq("endpoint", endpoint);
           if (sliceId) builder = builder.eq("sliceId", sliceId);
+          if (exactSignal) builder = builder.eq("signal", exactSignal);
+          if (hasConflict !== undefined) builder = builder.eq("hasConflict", hasConflict);
           return builder;
         })
-        .take(Math.min(take * 3, 240));
+        .take(Math.min(take * 4, 300));
     } else if (sliceId) {
       docs = await ctx.db
         .query("explorerClaims")
         .withIndex("by_slice_kind", idx =>
           claimKind ? idx.eq("sliceId", sliceId).eq("claimKind", claimKind) : idx.eq("sliceId", sliceId),
         )
-        .take(Math.min(take * 3, 240));
+        .take(Math.min(take * 4, 300));
     } else if (cancer) {
       docs = await ctx.db
         .query("explorerClaims")
         .withIndex("by_cancer_kind", idx =>
           claimKind ? idx.eq("cancer", cancer).eq("claimKind", claimKind) : idx.eq("cancer", cancer),
         )
-        .take(Math.min(take * 3, 240));
+        .take(Math.min(take * 4, 300));
     } else if (endpoint) {
       docs = await ctx.db
         .query("explorerClaims")
         .withIndex("by_endpoint", idx => idx.eq("endpoint", endpoint))
-        .take(Math.min(take * 3, 240));
+        .take(Math.min(take * 4, 300));
     } else if (claimKind) {
       docs = await ctx.db
         .query("explorerClaims")
         .withIndex("by_kind", idx => idx.eq("claimKind", claimKind))
-        .take(Math.min(take * 3, 240));
+        .take(Math.min(take * 4, 300));
     } else {
-      docs = await ctx.db.query("explorerClaims").withIndex("by_cancer_kind").take(take + 1);
+      docs = await ctx.db.query("explorerClaims").withIndex("by_cancer_kind").take(Math.min(take * 4, 300));
     }
 
     const filtered = docs.filter(d => {
@@ -489,6 +526,10 @@ export const searchClaims = query({
       if (claimKind && d.claimKind !== claimKind) return false;
       if (endpoint && d.endpoint !== endpoint) return false;
       if (sliceId && d.sliceId !== sliceId) return false;
+      if (exactSignal && d.signal !== exactSignal) return false;
+      if (signal === "clinical" && d.signal === "conduct") return false;
+      if (hasConflict === true && !d.hasConflict) return false;
+      if (hideZero && d.isZeroCount) return false;
       if (subtype && !d.subtypes.includes(subtype)) return false;
       if (setting && !d.settings.includes(setting)) return false;
       if (stage && !d.stages.includes(stage)) return false;
@@ -504,7 +545,12 @@ export const searchClaims = query({
 
     const hydrated = await Promise.all(
       page.map(async d => {
-        const body = await ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", d.rev)).unique();
+        const [body, evBody] = await Promise.all([
+          ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", d.rev)).unique(),
+          d.evidenceRev
+            ? ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", d.evidenceRev)).unique()
+            : Promise.resolve(null),
+        ]);
         return {
           kind: "claim",
           key: d.claimKey,
@@ -520,9 +566,21 @@ export const searchClaims = query({
           stages: d.stages,
           rcb: d.rcb,
           drugs: d.drugs,
+          strategies: d.strategies ?? [],
           targets: d.targets,
           payloads: d.payloads,
           endpoint: d.endpoint ?? null,
+          signal: d.signal ?? "efficacy",
+          isZeroCount: Boolean(d.isZeroCount),
+          hasConflict: Boolean(d.hasConflict),
+          evidenceKey: d.evidenceKey ?? null,
+          pmid: d.pmid ?? null,
+          paperId: d.paperId ?? null,
+          paperTitle: d.paperTitle ?? null,
+          paperYear: d.paperYear ?? null,
+          openDefeatersCount: d.openDefeatersCount ?? 0,
+          defeaters: d.defeatersJson ? JSON.parse(d.defeatersJson) : [],
+          evidenceBody: evBody ? JSON.parse(evBody.json) : null,
           body: body ? JSON.parse(body.json) : null,
         };
       }),

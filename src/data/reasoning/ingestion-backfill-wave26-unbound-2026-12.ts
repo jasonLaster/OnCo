@@ -405,7 +405,7 @@ const intismeran: Binding = {
   bind("care-capecitabine-discontinuation-toxicity", { population: residual, intervention: ["capecitabine"], comparatorKind: "none", endpoint: stop });
   report("safety", "observational-rate",
     ["care-capecitabine-discontinuation-toxicity"],
-    "In CaRe, 28 of 270 patients stopped adjuvant capecitabine because of toxicity.",
+    "In CaRe (real-world residual triple-negative breast cancer after neoadjuvant chemotherapy), 28 of 270 patients (10.4%) stopped adjuvant capecitabine because of toxicity.",
     "This cohort includes only capecitabine recipients and has no untreated control group.", true);
   bind("neo-real-pcr-surgery", { population: neo, intervention: ["pembrolizumab"], comparatorKind: "none", endpoint: "pathologic-complete-response", regimen: "Pembrolizumab with chemotherapy" });
   report("rate", "observational-rate",

@@ -271,7 +271,13 @@ A full-text pool is a module of data and one call, `src/data/reasoning/ingestion
 - `additions`: per slice, the cohorts the pool adds (`bindings`, `claims` and `defeaters` start empty);
 - `designs`: per contrast, `{ slice, population, intervention, comparator, comparatorKind, regimen }` (`PoolDesign`);
 - `limits`: the limitation of each kind of reading, in plain words;
-- `readings`: one tuple per result row, `[result, design, endpoint, limit, statement]`;
+- `readings`: one tuple per result row, `[result, design, endpoint, limit, statement]`. Every `statement` must
+  stand alone in the Claims viewer without opening the raw JSON: name the study or cohort (trial acronym or
+  first author, omitting loose digits like publication years or numeric protocol suffixes absent from the cited
+  quote because `gates.test.ts` checks every digit against the cited result), disease and clinical setting,
+  treatment or regimen, and the exact verified figure and denominator with proper singular/plural agreement
+  (`1 was`, never `1 were`). When a disposition count differs from the abstract (for example randomised versus
+  mITT), state both populations plainly;
 - `export const pool<N> = definePool({ pool: <N>, results: batch, additions, designs, limits, readings })`, with
   `prefix` when the readings leave off `p<N>-`, `complete: true` to fail on any `p<N>-` row left unread, and
   `rules` where the pool reads its rows differently from `DEFAULT_RULES`.

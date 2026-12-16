@@ -55,6 +55,28 @@ describe("JATS table geometry and independent quotation checks", () => {
     expect(t.candidates.map(r => r.flags)).toEqual([[], ["c2:percent-mismatch"], ["c2:percent-mismatch"], [], ["c2:percent-mismatch"]]);
   });
 
+  it("checks complementary percentages against row counts and still flags the printed typo", () => {
+    const t = grid(table(`<tr><th rowspan="2"/><th>Not Triaged (N = 3120)</th><th colspan="2">Triaged (N = 3656)</th></tr>
+      <tr><th>n (%)</th><th>n (%)</th><th>Ratio</th></tr>`,
+      `<tr><td>Carazo</td><td>1062 (54.1)</td><td>900 (45.9)</td><td>Ref</td></tr>
+       <tr><td>Chontales</td><td>576 (32.3)</td><td>1210 (67.8)</td><td>1.48</td></tr>
+       <tr><td>Provider-collected</td><td>27 (24.1)</td><td>85 (75.9)</td><td>1.40</td></tr>
+       <tr><td>Unknown</td><td>74 (91.9)</td><td>12 (14.0)</td><td>0.26</td></tr>
+       <tr><td>Rounded</td><td>50 (29.2)</td><td>121 (70.7)</td><td/></tr>
+       <tr><td>Swapped</td><td>3 (25.0)</td><td>1 (75.0)</td><td/></tr>
+       <tr><td>Explicit</td><td>1/4 (50.0)</td><td>1/2 (50.0)</td><td/></tr>`)).tables[0];
+    expect(t.candidates.map(r => r.flags)).toEqual([[], [], [], ["c2:percent-mismatch"], [],
+      ["c2:percent-mismatch", "c3:percent-mismatch"], ["c2:percent-mismatch"]]);
+    expect(t.candidates[3].source.text).toBe("Unknown | 74 (91.9) | 12 (14.0) | 0.26");
+  });
+
+  it("keeps column checks when just one row fits a row denominator", () => {
+    const t = grid(table("<tr><th/><th>A (n=100)</th><th>B (n=200)</th></tr>",
+      `<tr><td>X</td><td>1 (50%)</td><td>1 (50%)</td></tr>
+       <tr><td>Y</td><td>40 (40%)</td><td>120 (60%)</td></tr>`)).tables[0];
+    expect(t.candidates.map(r => r.flags)).toEqual([["c2:percent-mismatch", "c3:percent-mismatch"], []]);
+  });
+
   it("keeps Elsevier breaks and nonbreaking labels and refuses unsafe or unlocatable quotations", () => {
     const head = "<tr><th/><th>N = 1150</th></tr>", body = "<tr><td>Age<break/>years</td><td>60 (20–96)</td></tr>";
     const t = grid(table(head, body, "Table 2") + table(head, body, "Table S1") +
@@ -78,6 +100,17 @@ describe("JATS table geometry and independent quotation checks", () => {
     expect(t.columns[2].headerRows).toEqual([1, 2]);
     expect(t.headers[0].text).not.toContain("A (n = 2)");
     expect(formatGrid(result)).toContain("contextHeader r2 (thead) c3,c4");
+  });
+
+  it.each([
+    ["Age in Years N (%)", "&lt; 55", "55–59"],
+    ["National Income Level, No. (% within the national income level)", "Low", "Lower-Middle"],
+  ])("prefers the leaf categories under %s and keeps the row-spanning total", (group, a, b) => {
+    const t = grid(table(`<tr><th rowspan="2">Parameter</th><th colspan="2">${group}</th><th rowspan="2">Total</th></tr>
+      <tr><th>${a}</th><th>${b}</th></tr>`, "<tr><td>Cases</td><td>1</td><td>2</td><td>3</td></tr>")).tables[0];
+    expect(t.columns.map(c => c.contextHeaderRow)).toEqual([1, 2, 2, 1]);
+    expect(t.columns[1].headerRows).toEqual([1, 2]);
+    expect(t.candidates[0].contextHeader.text).toBe(t.headers[1].text);
   });
 
   it("uses leading all-th rows but never labels a later outcome with the initial heading", () => {

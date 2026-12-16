@@ -1,7 +1,6 @@
 import { PaperResultSchema, type PaperResult, type PaperResultInput } from "@/lib/paper-result";
 import type { Cohort, Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { paperResults } from "../paper-results";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
 
 // NCBI PMC efetch JATS. SHA-256 before parsing. Both excerpts are body prose.
@@ -42,17 +41,24 @@ const ci = (lower: number, upper: number) => ({ levelPercent: 95, lower, upper }
 const followUp = (value: number) => ({ statistic: "median", unit: "months", value } as const);
 const grade34 = { minimum: 3, maximum: 4 };
 
+const results: Record<string, PaperResult[]> = {};
+
+export function appendPool120Results(paperResults: Record<string, PaperResult[]>) {
+  // Keep the original study rows ahead of later reviewed additions.
+  const additionsByPaper: Record<string, string> = { "33592176": "p194-", "27979383": "p195-oak-", "34600602": "p196-acis-" };
+  for (const [pmid, rows] of Object.entries(results)) {
+    const prefix = additionsByPaper[pmid];
+    const existing = paperResults[pmid] ?? [];
+    if (existing.some(r => !prefix || !("id" in r && r.id?.startsWith(prefix)))) {
+      throw new Error("Pool 120 overlaps another extraction for PMID " + pmid);
+    }
+    paperResults[pmid] = [...rows, ...existing];
+  }
+}
+
 function study(design: Design) {
   const { pmid, pmcid, slice, situation, intervention, comparator, regimen, efficacy, safety } = design;
-  // The registry loads these reviewed additions first. Prepend the original study
-  // rows, rejecting other overlaps and accidental repeated registration.
-  const additionsByPaper: Record<string, string> = { "33592176": "p194-", "27979383": "p195-oak-", "34600602": "p196-acis-" };
-  const prefix = additionsByPaper[pmid];
-  const rows: PaperResult[] = paperResults[pmid] ??= [];
-  if (rows.some(r => !prefix || !("id" in r && r.id?.startsWith(prefix)))) {
-    throw new Error("Pool 120 overlaps another extraction for PMID " + pmid);
-  }
-  let next = 0;
+  const rows: PaperResult[] = results[pmid] ??= [];
   const data: SliceAddition = additions[slice] ??= { cohorts: [], bindings: [], claims: [], defeaters: [] };
   data.cohorts.push(efficacy, safety);
   const contrast = { intervention, comparator, regimen };
@@ -69,7 +75,7 @@ function study(design: Design) {
         source: { section: "full-text", location: "Results, " + values.endpoint, url: "https://pmc.ncbi.nlm.nih.gov/articles/" + pmcid + "/", text },
         context: { location: contextLocation, text: context },
       });
-      rows.splice(next++, 0, row);
+      rows.push(row);
       data.bindings.push({ ...binding, result });
     };
     if (earlier) put(earlier.id, earlier.measures, earlier.sourceSpan, earlier.sourceContext);

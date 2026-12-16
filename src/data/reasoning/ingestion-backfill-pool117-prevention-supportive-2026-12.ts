@@ -1,4 +1,3 @@
-import { paperResults } from "../paper-results";
 import { PaperResultSchema, type PaperResult, type PaperResultInput } from "@/lib/paper-result";
 import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
@@ -331,12 +330,6 @@ tala("platelets", "adverse-event", "Grade 3–4 thrombocytopenia",
   { ...treated(17), adverseEventGrade: { minimum: 3, maximum: 4 } },
   prose("Grade 3–4 thrombocytopenia was observed in 17/79 (21.5%) of patients."), grading,
   "Grade 3 or 4 thrombocytopenia occurred in 17 of 79 people receiving talazoparib.", safety);
-
-// Register before the reasoning graph reads the publication results. Never replace another extraction.
-for (const [pmid, rows] of Object.entries(pool117Results)) {
-  if (paperResults[pmid]) throw new Error("Pool 117 overlaps an existing extraction for PMID " + pmid);
-  paperResults[pmid] = rows;
-}
 
 export function appendPool117([name, slice]: readonly [string, { [K in keyof SliceAddition]: readonly unknown[] }]) {
   const extra = additions[name];

@@ -312,7 +312,7 @@ describe("resolve-slice-merge: scripts/spike-sources.ts single-line map & duplic
   });
 });
 
-describe("resolve-slice-merge: src/lib/reasoning/argument.ts conflicts", () => {
+describe("resolve-slice-merge: src/lib/reasoning/argument-schema.ts conflicts", () => {
   it("unions ENDPOINTS (with comments & deduplication) and ENDPOINT_FAMILY (grouped by family)", () => {
     const conflicted = [
       "export const ENDPOINTS = [",
@@ -345,7 +345,7 @@ describe("resolve-slice-merge: src/lib/reasoning/argument.ts conflicts", () => {
       "",
     ].join("\n");
 
-    const res = resolveRegistryText("src/lib/reasoning/argument.ts", conflicted);
+    const res = resolveRegistryText("src/lib/reasoning/argument-schema.ts", conflicted);
     expect(res.kind).toBe("argument");
     // "quality-of-life" was added by BOTH branches: must appear once in ENDPOINTS and once in ENDPOINT_FAMILY!
     const epSection = res.resolved.split("export type Endpoint")[0];
@@ -373,7 +373,7 @@ describe("resolve-slice-merge: src/lib/reasoning/argument.ts conflicts", () => {
       "};",
       "",
     ].join("\n");
-    expect(() => resolveRegistryText("src/lib/reasoning/argument.ts", conflictingFamily)).toThrow(
+    expect(() => resolveRegistryText("src/lib/reasoning/argument-schema.ts", conflictingFamily)).toThrow(
       /Conflicting value for key "ambiguous-endpoint" in ENDPOINT_FAMILY/,
     );
 
@@ -388,7 +388,7 @@ describe("resolve-slice-merge: src/lib/reasoning/argument.ts conflicts", () => {
       'export const ENDPOINT_FAMILY: Record<Endpoint, string> = { "overall-survival": "death" };',
       "",
     ].join("\n");
-    expect(() => resolveRegistryText("src/lib/reasoning/argument.ts", missingFamily)).toThrow(
+    expect(() => resolveRegistryText("src/lib/reasoning/argument-schema.ts", missingFamily)).toThrow(
       /Merged ENDPOINTS missing from ENDPOINT_FAMILY: forgot-family/,
     );
 
@@ -402,7 +402,7 @@ describe("resolve-slice-merge: src/lib/reasoning/argument.ts conflicts", () => {
       'export const ENDPOINT_FAMILY: Record<Endpoint, string> = { "overall-survival": "death" };',
       "",
     ].join("\n");
-    expect(() => resolveRegistryText("src/lib/reasoning/argument.ts", engineConflict)).toThrow(
+    expect(() => resolveRegistryText("src/lib/reasoning/argument-schema.ts", engineConflict)).toThrow(
       /outside additive registry regions/,
     );
   });
@@ -499,7 +499,7 @@ describe("resolve-slice-merge: diff3 markers, malformed markers, in-place file r
       ].join("\n"),
     );
     writeFileSync(
-      join(root, "src/lib/reasoning/argument.ts"),
+      join(root, "src/lib/reasoning/argument-schema.ts"),
       [
         'export const ENDPOINTS = ["overall-survival", "missing-family-ep"] as const;',
         'export const ENDPOINT_FAMILY: Record<Endpoint, string> = { "overall-survival": "death" };',
@@ -649,8 +649,8 @@ describe("resolve-slice-merge: round-trip conflict simulation on all 5 real repo
     expect(ssResolved.resolved).toContain('"syn-a": synSpikeA,');
     expect(ssResolved.resolved).toContain('"syn-b": synSpikeB,');
 
-    // 5. Live src/lib/reasoning/argument.ts
-    const liveArgument = readFileSync(join(REPO_ROOT, "src/lib/reasoning/argument.ts"), "utf8");
+    // 5. Live src/lib/reasoning/argument-schema.ts
+    const liveArgument = readFileSync(join(REPO_ROOT, "src/lib/reasoning/argument-schema.ts"), "utf8");
     const argConflicted = liveArgument
       .replace(
         /(export const ENDPOINTS = \[[\s\S]*?)\n\] as const;/,
@@ -660,7 +660,7 @@ describe("resolve-slice-merge: round-trip conflict simulation on all 5 real repo
         /(export const ENDPOINT_FAMILY:\s*Record<Endpoint,\s*string>\s*=\s*\{[\s\S]*?)\n\};/,
         '$1\n<<<<<<< HEAD\n  "synthetic-ep-a": "event",\n=======\n  "synthetic-ep-b": "harm",\n>>>>>>> wave-b\n};',
       );
-    const argResolved = resolveRegistryText("src/lib/reasoning/argument.ts", argConflicted);
+    const argResolved = resolveRegistryText("src/lib/reasoning/argument-schema.ts", argConflicted);
     expect(argResolved.resolved).toContain('"synthetic-ep-a"');
     expect(argResolved.resolved).toContain('"synthetic-ep-b"');
     expect(argResolved.resolved).toContain('"synthetic-ep-a": "event"');

@@ -75,12 +75,13 @@ export const DEFAULT_RULES: PoolRules = {
 
 export { spansOne as intervalSpansOne };
 
+type PublishedResults = Readonly<Record<string, readonly PaperResult[]>>;
 type SliceTarget = { [K in keyof SliceAddition]: readonly unknown[] };
 
 /** A pool as the registry holds it: its full-text results and the call that wires it into a slice. */
 export type IngestionPool = {
   readonly results: Record<string, unknown[]>;
-  append(name: string, slice: SliceTarget, paperResults: Record<string, PaperResult[]>): void;
+  append(name: string, slice: SliceTarget, paperResults: PublishedResults): void;
 };
 
 export type PoolSpec<D extends string, L extends string> = {
@@ -103,7 +104,7 @@ export type PoolSpec<D extends string, L extends string> = {
   complete?: boolean;
 };
 
-function build<D extends string, L extends string>(spec: PoolSpec<D, L>, paperResults: Record<string, PaperResult[]>) {
+function build<D extends string, L extends string>(spec: PoolSpec<D, L>, paperResults: PublishedResults) {
   const rules = { ...DEFAULT_RULES, ...spec.rules };
   const rows = new Map<string, PoolRow>();
   for (const pmid of Object.keys(spec.results)) {

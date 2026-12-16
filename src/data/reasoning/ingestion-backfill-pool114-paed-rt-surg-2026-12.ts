@@ -1,6 +1,6 @@
 import { PaperResultSchema, type PaperResult, type PaperResultInput } from "@/lib/paper-result";
 import type { Endpoint, EvidenceLine, ResultBindingInput } from "@/lib/reasoning/argument";
-import type { Paper } from "@/lib/schema";
+import type { EntityInput } from "@/lib/schema";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
 
 // Europe PMC fullTextXML. Hashes cover the original response bytes before parsing.
@@ -17,13 +17,13 @@ const sourceSpan = (pmid: Pmid, text: string, location = "Results") =>
 const sourceContext = (text: string, location = "Methods") => ({ location, text });
 
 const additions: Record<string, SliceAddition> = {};
-const results: Partial<Record<Pmid, PaperResult[]>> = {};
+export const pool114Results: Record<string, PaperResult[]> = {};
 
 function study(pmid: Pmid, slice: string, cancer: string, cohorts: SliceAddition["cohorts"]) {
   const extra: SliceAddition = additions[slice] ??= { claims: [], bindings: [], cohorts: [], defeaters: [] };
   extra.cohorts.push(...cohorts);
   const rows: PaperResult[] = [];
-  results[pmid] = rows;
+  pool114Results[pmid] = rows;
   const situation = { cancer };
   return (row: Reading & { id: string; cohort: string; context: { text: string } },
     endpoint: Endpoint, inference: EvidenceLine["inference"], statement: string, limit: string,
@@ -161,15 +161,13 @@ gail({
 
 // PMIDs 30419129 and 32767735 are owned by Pool 123 (higher yield 94.8/100).
 
-// These inline results join the existing publication records when the reasoning
-// registry loads. Refuse a second extraction or a different article identity.
-export function registerPool114(byPmid: Record<string, PaperResult[]>, papers: readonly Paper[]) {
+// The normal publication join must attach these exact rows to the expected article.
+export function assertPool114Reports(inputs: readonly EntityInput[]) {
   for (const pmid of Object.keys(pool114Sources) as Pmid[]) {
-    const paper = papers.find(p => (p.pmid ?? p.pubmedIndex?.pmid) === pmid);
-    const rows = results[pmid];
-    if (!paper || paper.doi?.toLowerCase() !== pool114Sources[pmid].doi || !rows?.length ||
-        byPmid[pmid] || paper.reportedResults) throw new Error("Unexpected Pool 114 publication: " + pmid);
-    byPmid[pmid] = paper.reportedResults = rows;
+    const paper = inputs.find(p => p.kind === "paper" && (p.pmid ?? p.pubmedIndex?.pmid) === pmid);
+    const rows = pool114Results[pmid];
+    if (paper?.kind !== "paper" || paper.doi?.toLowerCase() !== pool114Sources[pmid].doi || !rows?.length ||
+        paper.reportedResults !== rows) throw new Error("Unexpected Pool 114 publication: " + pmid);
   }
 }
 

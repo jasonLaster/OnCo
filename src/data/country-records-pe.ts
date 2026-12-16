@@ -130,11 +130,11 @@ const papers: PaperInput[] = [
     tldr: "Using the Lima cancer registry's 2004 to 2005 cases linked to the national identity register, the authors found that one minus the mortality-incidence ratio closely tracked observed five-year survival for ten common cancers in Lima.",
     summary: "Published as \"The mortality-incidence ratio as an indicator of five-year cancer survival in metropolitan Lima\". The authors took new cases and deaths for breast, stomach, prostate, thyroid, lung, colon, cervical and liver cancer, non-Hodgkin lymphoma and leukaemia from the Registro de Cáncer de Lima Metropolitana for 2004 to 2005, checked each case's vital status at five years in the national identity and civil status register (RENIEC), and compared observed five-year survival with the complement of the mortality-incidence ratio.",
     findings: [
-      "Observed and estimated five-year survival were 66.7% and 86.7% for thyroid cancer, 69.6% and 68% for breast, 64.3% and 63.8% for prostate, and 50.1% and 58.5% for cervical cancer.",
-      "Pearson's r for the correlation between the two measures was 0.9839, and the ratio captured 96.82% of observed survival.",
+      "Observed and estimated five-year survival in Table 2 were 86.7% and 86.7% for thyroid cancer (the published abstract misprinted observed survival as 66.7%), 69.6% and 68.0% for breast, 64.3% and 63.8% for prostate, 50.1% and 58.5% for cervical, and 8.2% and 19.4% for lung cancer.",
+      "Pearson's r for the correlation between one minus the mortality-incidence ratio and observed survival was 0.9839, and the ratio captured 96.82% of observed survival (R² = 0.9682).",
     ],
     whatItMeans: "The authors conclude that one minus the mortality-incidence ratio is an appropriate way to approximate five-year survival for these ten cancers in Lima. The registry's 2013 to 2015 report tabulates that figure for each cancer.",
-    caveats: ["Cases diagnosed in 2004 to 2005 in Lima only.", "The estimate was far from observed survival for thyroid cancer."],
+    caveats: ["Cases diagnosed in 2004 to 2005 in Lima only; sample sizes were increased by 10% to offset incomplete RENIEC vital-status records.", "Only lung cancer differed by more than 10 percentage points between observed five-year survival (8.2%) and one minus the mortality-incidence ratio (19.4%); the published abstract misprinted thyroid observed survival as 66.7% instead of the 86.7% reported in Table 2, Results and Discussion."],
     institutions: ["lima-metropolitan-cancer-registry", "inen-peru"], cancers: ["breast-cancer", "gastric", "prostate", "cervical"],
     links: [doi("10.3332/ecancer.2018.799", "Ecancermedicalscience 2018"), pubmed("29456616")] }),
 

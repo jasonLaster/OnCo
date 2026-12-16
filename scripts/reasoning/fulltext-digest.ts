@@ -37,7 +37,7 @@ import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 import { inventory, digestOf } from "./region-inventory";
 import { JSDOM } from "jsdom";
-import { checkedArticle, classify, type Span, fetchArticle, findInSupplement, matchesFullTextSpan, normalize, readTable, tableText } from "./verify-fulltext-spans";
+import { checkedArticle, classify, type Span, fetchArticle, findInSupplement, normalize } from "./verify-fulltext-spans";
 import { headings, IMAGE_ONLY_CHARS, pdftotext, MissingToolError, OCR_HEADER, ocrPages, pagesOf, POPPLER, requireTool, squeeze,
   readZip, supplementFiles, textChars, type SupplementFile } from "./supplements";
 
@@ -184,7 +184,7 @@ export async function xmlFor(pmid: string, pmcid?: string, cloudFirst = false, c
 
 type Section = { path: string; text: string };
 
-function digest(xml: string) {
+function digest(xml: string, tables: ReturnType<typeof checkedArticle>["article"]["tables"]) {
   const dom = new JSDOM(xml, { contentType: "text/xml" });
   const doc = dom.window.document;
   const article = doc.querySelector("article");
@@ -200,13 +200,6 @@ function digest(xml: string) {
     clip(squash(`${f.querySelector("label")?.textContent ?? ""} ${f.querySelector("caption")?.textContent ?? ""}`), 140));
   const supplements = [...article.querySelectorAll("supplementary-material")].map(s =>
     clip(squash(`${s.querySelector("label, caption > title")?.textContent ?? ""} ${s.getAttribute("xlink:href") ?? s.querySelector("media")?.getAttribute("xlink:href") ?? ""}`), 140));
-  const tables = [...article.querySelectorAll("table-wrap")].map(wrap => {
-    const label = squash(wrap.querySelector(":scope > label")?.textContent ?? "");
-    const caption = squash(wrap.querySelector(":scope > caption")?.textContent ?? "");
-    const parsed = readTable(wrap.cloneNode(true) as Element);
-    return { label, caption, ...parsed };
-  });
-
   // Sections without their tables and figures, so a grep hit in prose is prose.
   const body = article.querySelector(":scope > body");
   for (const el of body?.querySelectorAll("table-wrap, fig, supplementary-material") ?? []) el.remove();
@@ -346,6 +339,11 @@ function sentences(text: string) {
   return text.split(/(?<=\.)\s+(?=[A-Z(])/u);
 }
 
+/** Use the batch verifier's parsed cells and matching rules even before a location is assigned. */
+export function checkSpan(text: string, article: ReturnType<typeof checkedArticle>["article"]) {
+  return classify({ section: "full-text", text }, article).startsWith("matched-");
+}
+
 /** Check the final location and cell ordering before starting the independent remote audit. */
 export function checkBatch(batch: Record<string, Span[]>, cache = CACHE) {
   const problems: string[] = [];
@@ -420,16 +418,12 @@ async function main() {
     console.log(JSON.stringify({ pmid: values.pmid, pmcid, ...source, citationsWithoutResults }));
     return;
   }
-  const d = digest(xml);
+  const d = digest(xml, article.tables);
   if (d.ids.pmid && d.ids.pmid !== values.pmid) throw new Error(`${pmcid} is PMID ${d.ids.pmid}, not ${values.pmid}`);
 
   if (values.check?.length) {
     for (const span of values.check) {
-      const cells = span.includes("|");
-      const ok = cells
-        ? d.tables.some(t => t.rows.some(row => { const want = span.split("|").map(tableText);
-          return row.some((_, i) => want.every((c, j) => row[i + j] === c)); }))
-        : matchesFullTextSpan(span, article.text);
+      const ok = checkSpan(span, article);
       console.log(`${ok ? "match" : "NO MATCH"}\t${clip(span, 120)}`);
     }
     return;

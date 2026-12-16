@@ -4,6 +4,7 @@ import { effectTimeText } from "@/lib/effect-time";
 import { TIME_ORIGINS, numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionModel, EvaluationContext } from "./decision";
 import { InterventionSchema, interventionKey, interventionKind, type InterventionItem } from "./intervention";
+import { INFERENCES } from "./inferences";
 import { extractStatementNumbers } from "./number-parser";
 import * as reasoner from "./reasoner";
 import {
@@ -11,6 +12,7 @@ import {
   type CoverageCell, type Dimension, type DimensionGap, type NumericDimension, type Situation, type SituationOrUnion,
 } from "./situation";
 
+export { INFERENCES };
 export { INTERVENTION_KINDS, InterventionItemSchema, InterventionSchema, interventionDrugs, interventionKey, interventionKind, type InterventionItem } from "./intervention";
 
 /**
@@ -196,18 +198,6 @@ export type Cohort = z.infer<typeof CohortSchema>;
 /** Parent cohort ids declared via `containedIn` (handles both single-parent and multi-parent DAGs). */
 export const cohortParents = (c: Cohort | undefined): string[] =>
   !c?.containedIn ? [] : Array.isArray(c.containedIn) ? c.containedIn : [c.containedIn];
-
-/**
- * The kind of step from a result to a claim. It decides which doubts apply: a cross-trial comparison is never
- * evidence of a difference between treatments, and an observational association is confounded by why people were
- * treated.
- */
-export const INFERENCES = [
-  "randomized-comparison", "randomized-subgroup", "single-arm", "observational-comparison", "prognostic-association",
-  // Selected surgical series and syntheses of nonrandomised studies start low even for a reported rate.
-  "observational-rate", "systematic-review",
-  "cross-trial", "surrogate", "rate-description", "guideline", "regulatory",
-] as const;
 
 const Quote = QuoteSchema;
 

@@ -5,7 +5,7 @@ import { crc32, deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { MissingToolError, describeNonZip, docxText, markerRange, readZip, requireTool, safeEntryPath,
   type PdfText, type TextMode } from "./supplements";
-import { loadPapers, verifyPaper } from "./verify-fulltext-spans";
+import { checkedArticle, loadPapers, verifyPaper } from "./verify-fulltext-spans";
 
 /** A ZIP built in memory, stored or deflated, so no fixture file or zip tool is needed. */
 function zip(files: Record<string, string | Buffer>, deflate = false) {
@@ -329,4 +329,23 @@ it("checks the declared table in the local batch even if the same cells exist el
   const row = (location: string) => ({ id: location, source: { ...source, text: "A | 12", location } });
   const result = checkBatch({ "123": [row("Table 1"), row("Table 2"), row("Supplementary Table S1")] }, dir);
   expect(result).toEqual({ matched: 1, appendices: 1, problems: ["Table 2: mismatch at Table 2"] });
+});
+
+it("checks pipe and space joined table spans against the same JATS breaks in single and batch mode", async () => {
+  const { checkBatch, checkSpan } = await import("./fulltext-digest");
+  const dir = mkdtempSync(join(tmpdir(), "onco-break-"));
+  const table = "<table-wrap><label>Table 1</label><table><tr><td>Arm<break/>A</td><td>12</td><td>0.6,<break/>0.8</td></tr></table></table-wrap>";
+  const xml = article.replace("</body>", table + "</body>");
+  writeFileSync(join(dir, "PMC456.xml"), xml);
+  const doc = checkedArticle(xml, { pmid: "123", pmcid: "PMC456" }, "cache").article;
+  const row = doc.tables[0].rows[0];
+  expect(row).toEqual(["Arm A", "12", "0.6,0.8"]);
+  for (const text of [row.join(" | "), row.join(" ")]) {
+    expect(checkSpan(text, doc)).toBe(true);
+    expect(checkBatch({ "123": spans([["Table 1", text]]) }, dir).matched).toBe(1);
+  }
+  for (const text of ["Arm A | 1 | 0.6,0.8", "Arm A 12 0.6,0.9", "12 | Arm A", "Arm A | 0.6,0.8", " | "]) {
+    expect(checkSpan(text, doc)).toBe(false);
+    expect(checkBatch({ "123": spans([["Table 1", text]]) }, dir).problems).toHaveLength(1);
+  }
 });

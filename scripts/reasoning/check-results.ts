@@ -9,10 +9,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { untypedRatioTime } from "../../src/lib/effect-time";
-import { PaperResultSchema, unsourcedNumbers } from "../../src/lib/paper-result";
+import { PaperResultSchema } from "../../src/lib/paper-result";
+import { resultProblems } from "./result-problems";
 
-const TIMED = new Set(["landmark-rate", "median-time-to-event", "restricted-mean-time"]);
 let problems = 0;
 let checked = 0;
 const ids = new Map<string, string>();
@@ -35,21 +34,16 @@ for (const file of files) {
         console.log(`${where}: schema`, parsed.error.issues.map(x => `${x.path.join(".")}: ${x.message}`).join("; "));
         return;
       }
-      const r = parsed.data as Record<string, unknown>;
-      const missing = unsourcedNumbers(parsed.data);
-      if (missing.length) { problems++; console.log(`${where}: numbers not in source text: ${missing.join(", ")}`); }
-      // Diagnostic accuracy and other paper-level results pass both checks without an endpoint ID.
       checked++;
-      if (!("endpoint" in r)) return;
-      if (!r.id) { problems++; console.log(`${where}: no id`); }
-      else if (ids.has(r.id as string)) { problems++; console.log(`${where}: id ${r.id} also used at ${ids.get(r.id as string)}`); }
-      else ids.set(r.id as string, where);
-      if (!r.cohort) { problems++; console.log(`${where}: no cohort`); }
-      const ratioOnTime = r.kind === "relative-effect" && r.measure === "hazard-ratio";
-      if ((TIMED.has(r.kind as string) || ratioOnTime) && !r.timeOrigin) { problems++; console.log(`${where}: timed result without timeOrigin`); }
-      // 0.59 at 2 years and 2.12 at 10 are one comparison in POSH: a ratio printed for one time must say so in a field.
-      const untimed = untypedRatioTime(r);
-      if (untimed) { problems++; console.log(`${where}: hazard ratio "${untimed}" without effectTime; type the time if the ratio is printed for it, or drop it from the endpoint if the ratio covers follow-up`); }
+      const r = parsed.data;
+      for (const problem of resultProblems(r)) {
+        problems++;
+        console.log(`${where}: ${problem}`);
+      }
+      if ("endpoint" in r && r.id) {
+        if (ids.has(r.id)) { problems++; console.log(`${where}: id ${r.id} also used at ${ids.get(r.id)}`); }
+        else ids.set(r.id, where);
+      }
     });
   }
 }

@@ -112,7 +112,42 @@ function count(v: Cell["parsed"]) {
   if (v.kind === "number" && !v.bound && Number.isInteger(v.value)) return v.value;
 }
 
-function checkNumbers(cells: Cell[], paths: string[][], totals: Map<number, number>, flags: string[], caption: string) {
+const rounding = (decimals: number) => 0.5 * 10 ** -decimals;
+
+// A header N can count everyone in an arm while the percentages split each
+// row between arms. Require a majority of repeated pairs in the same columns
+// to agree both with 100% and with their counts, then check even the outliers.
+function rowPercentages(rows: Cell[][]) {
+  type Pair = { cells: Cell[]; denominator: number; matches: boolean };
+  const pairs = new Map<number, Pair[]>();
+  for (const row of rows) {
+    const cells = row.filter(c => c.parsed.kind === "n-percent");
+    if (cells.length !== 2 || cells.some(c => c.colspan !== 1 || c.rowspan !== 1)) continue;
+    const [left, right] = cells;
+    const a = left.parsed, b = right.parsed;
+    if (right.column !== left.column + 1 || a.kind !== "n-percent" || b.kind !== "n-percent" ||
+        a.bound || b.bound || a.denominator !== undefined || b.denominator !== undefined) continue;
+    const denominator = a.n + b.n;
+    if (!denominator) continue;
+    // A pair printed to tenths may add to 99.9 or 100.1. Allow one last
+    // printed digit per cell only when the pair also passes the sum check.
+    const tolerance = rounding(a.decimals) + rounding(b.decimals) + 1e-9;
+    const matches = Math.abs(a.percent + b.percent - 100) <= tolerance &&
+      [a, b].every(v => Math.abs(v.n * 100 / denominator - v.percent) <= 10 ** -v.decimals + 1e-9);
+    const group = pairs.get(left.column) ?? [];
+    group.push({ cells, denominator, matches });
+    pairs.set(left.column, group);
+  }
+  const bases = new Map<Cell, Pair>();
+  for (const group of pairs.values()) {
+    if (group.length < 2 || group.filter(p => p.matches).length <= group.length / 2) continue;
+    for (const pair of group) for (const cell of pair.cells) bases.set(cell, pair);
+  }
+  return bases;
+}
+
+function checkNumbers(cells: Cell[], paths: string[][], totals: Map<number, number>, flags: string[], caption: string,
+  rowBases: ReturnType<typeof rowPercentages>) {
   const byColumn = new Map(cells.filter(c => c.colspan === 1).map(c => [c.column, c.parsed]));
   const valueAt = (column: number) => {
     const v = byColumn.get(column);
@@ -140,13 +175,14 @@ function checkNumbers(cells: Cell[], paths: string[][], totals: Map<number, numb
     if (v.kind === "p-value" && (v.value < 0 || v.value > 1)) flag("invalid-p");
     if (v.kind === "p-value" && !v.value && !v.bound) flag("rounded-zero-p");
     if (v.kind === "n-percent") {
-      const denom = v.denominator ?? totals.get(column);
+      const total = v.denominator ?? totals.get(column);
+      const row = rowBases.get(cell);
+      const denom = row?.denominator ?? total;
       if (v.percent < 0 || v.percent > 100) flag("invalid-percent");
-      if (denom !== undefined) {
-        if (!denom || v.n > denom) flag("invalid-denominator");
-        else if (!v.bound && Math.abs(v.n * 100 / denom - v.percent) > 0.5 * 10 ** -v.decimals + 1e-9)
-          flag("percent-mismatch");
-      }
+      if (total !== undefined && (!total || v.n > total)) flag("invalid-denominator");
+      else if (denom !== undefined && !v.bound && !row?.matches &&
+          Math.abs(v.n * 100 / denom - v.percent) > rounding(v.decimals) + 1e-9)
+        flag("percent-mismatch");
     }
     // Only compare like siblings under the same merged heading. A mismatch is a review
     // prompt: categories may overlap. Never repair the published values automatically.
@@ -231,8 +267,11 @@ function buildTable(article: Article, index: number, layout: Geometry, footnotes
     else uncheckedHeaders.push(text);
     for (const c of r.cells) {
       const n = /\bn\s*=\s*(\d+)\b/i.exec(numeric(c.input));
+      // Generic units on a group label must not outrank the leaf categories.
+      // Keep the physical heading for denominators, rate units and CI bounds.
+      const unit = /\b(?:years?|months?|weeks?|days?|hours?)\b|%/i.test(c.input);
       const priority = n ? 3 : /\bper\s+\d/i.test(c.input) ? 2
-        : /\b(?:years?|months?|weeks?|days?|hours?)\b|%/i.test(c.input) ? 1 : 0;
+        : unit && (c.colspan === 1 || ci.test(c.input)) ? 1 : 0;
       for (let i = c.column - 1; i < c.column - 1 + c.colspan; i++) {
         const path = paths[i] ??= [];
         if (c.text) path.push(c.text);
@@ -253,26 +292,28 @@ function buildTable(article: Article, index: number, layout: Geometry, footnotes
   // use the physical row chosen for its column, never a concatenated path.
   const best = headers.findLast(h => /\bn\s*=|\bper\s+\d/i.test(h.text)) ?? headers.at(-1);
   const contextHeader = best && { location, text: best.text };
-  let laterHeading = false;
-  const candidates = [], leads = [];
-  for (const r of layout.slice(head.length)) {
-    const flags = [...r.flags], text = quote(r);
-    if (r.header) {
-      flags.push("later-heading");
-      laterHeading = true;
-    }
-    if (width && r.width !== width) flags.push("width-mismatch");
+  const divider = layout.find(r => r.row > head.length && r.header);
+  const body = layout.slice(head.length).map(r => {
+    const laterHeading = divider !== undefined && r.row >= divider.row;
     const stub = r.cells[0]?.column === 1 ? r.cells[0].input : "";
     const cells: Cell[] = r.cells.map(({ input, ...c }) => ({
       ...c, parsed: parseCell(input, laterHeading ? "" : paths[c.column - 1]?.join(" "), c.column === 1 ? "" : stub),
     }));
+    return { r, stub, cells, laterHeading };
+  });
+  const rowBases = rowPercentages(body.filter(r => !r.laterHeading).map(r => r.cells));
+  const candidates = [], leads = [];
+  for (const { r, stub, cells, laterHeading } of body) {
+    const flags = [...r.flags], text = quote(r);
+    if (r.header) flags.push("later-heading");
+    if (width && r.width !== width) flags.push("width-mismatch");
     if (/^total\s*\(\s*n\s*\)$/i.test(stub)) for (const c of cells) {
       if (c.parsed.kind === "number" && Number.isInteger(c.parsed.value) && !totals.has(c.column))
         totals.set(c.column, c.parsed.value);
     }
     // A body divider can switch outcomes (PFS to OS). Do not carry the first
     // block's denominators, labels or checked header into the next block.
-    if (!laterHeading) checkNumbers(cells, paths, totals, flags, caption);
+    if (!laterHeading) checkNumbers(cells, paths, totals, flags, caption, rowBases);
     const row = { row: r.row, cells, flags };
     const source = { section: "full-text" as const, url, location, text };
     if (!laterHeading && contextHeader && text.length <= 4000 &&

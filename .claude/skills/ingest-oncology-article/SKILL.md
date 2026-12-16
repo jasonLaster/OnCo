@@ -18,10 +18,10 @@ and both gate sets. Coordinators use its parallel ingestion and improvement sect
   strict supplement verification with pdftotext.
 - Resolve every DOI and PMID via Crossref or Europe PMC and read the returned abstract. Use ClinicalTrials.gov
   for registry IDs. For PubMed absence claims rerun queries with `randomized controlled trial[pt]`, never `RCT[pt]`.
-- Use `npx tsx scripts/reasoning/fulltext-digest.ts --available <pmids>` and narrow searches for PMID, DOI and
+- Use `npx tsx scripts/reasoning/fulltext-digest.ts --available <pmid,pmid>` and narrow searches for PMID, DOI and
   NCT ID. Read the owning record once by ID. Upgrade existing records and results in place, including IDs,
   cohorts, tests, analysis and timing. Coverage excludes unmerged work.
-- Read papers only through that digest with `--pmid ID --pmcid PMC…`. Start with the outline, then narrow
+- Read only via the digest with `--pmid ID --pmcid PMC…`. Without a selector it prints the outline. Narrow with
   `--grep`, `--section`, `--table` or `--region`. Use `--help` for options. Save cohort `--inventory` once to a
   temporary file. Select rows by ID, showing shared headings and notes once. Keep logs and large JSON on disk.
   Never dump XML, whole data/source files or write a replacement fetcher.
@@ -36,10 +36,10 @@ and both gate sets. Coordinators use its parallel ingestion and improvement sect
   run digest `--check "<span>"` (add `--supplement` for appendices). It has no table location, so the final
   batch check takes precedence. Compare the abstract with Results and counts. Preserve conflicting versions
   with `sourceConflict` on the later one. Flag contradictions and withhold unsupported directions.
-- For cached tables use `--grid --table "Table 1"` and save `--json` to disk. Inspect flags. A question mark
-  marks a lead. Use `columns[].contextHeaderRow` to find the physical row in `headers` for the relevant arm
-  or unit. Copy only location and text. Verify arm alignment yourself. Paths and later headings cannot supply
-  a `contextHeader`. Use `footnoteCandidates` for checked notes. Never repair a printed value silently.
+- Prefer compact `--grid --table "Table 1"`. Use `--grid --json` only to machine-parse footnote or candidate strings.
+  Inspect flags. `?` marks a lead. Use `columns[].contextHeaderRow` to find the arm or unit in `headers`.
+  Copy only location and text. Verify arm alignment. Paths and later headings cannot supply a `contextHeader`.
+  Use `footnoteCandidates` for checked notes. Never repair a printed value silently.
 - Join consecutive cells from one row with pipes, preserving order and blanks. For a multirow adverse-event
   block use spaces only. Keep the result quote focused. Every number including its sign must be in that quote
   or relevant quoted context. Use `context` for Methods, follow-up or rate footnotes and `contextHeader` only
@@ -72,7 +72,7 @@ and both gate sets. Coordinators use its parallel ingestion and improvement sect
 
 ## Encode and bind
 
-Use the kit's examples. Repeat `--kind` for several schemas and `--field` for fields shared by each. Consult
+In `pool-kit.ts`, each `--field` applies to every `--kind` in the same call. Use the kit's examples. Consult
 workflow stage 3 for model, test and timing details, especially time-specific hazard ratios.
 
 - `observed-proportion` and `reported-percentage` require `assessment`, even for safety.

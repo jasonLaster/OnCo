@@ -1,5 +1,7 @@
 # Convex Phase 3A: the store hardened, the argument graph in shadow, changesets reviewed as diffs
 
+> Historical record, 15 December 2026. Current reference: [Convex storage](STORAGE.md).
+
 *15 December 2026. The base was `1529bd1cc`, which holds [Phase 0](PHASE-0.md). The code is `f0ee1e397` and was
 measured at that commit; the three small fixes made after the measured run are listed under
 [Known limits](#known-limits-of-this-code). Git stays authoritative, and nothing the site reads was changed: no

@@ -1,5 +1,7 @@
 # Moving OnCo's data off git and onto Convex
 
+> Historical record, 13 December 2026. Current reference: [Convex in OnCo](convex/README.md).
+
 *Draft for review, 13 December 2026. No data has moved.* The original measurements below describe
 `745cf2668` on the working branch. The [cutover tests](ingestion/CONVEX-CUTOVER-TESTS.md) use a later inventory
 at `b604b8821` and take precedence for pilot sizing. Complete local verification now covers **371 archive

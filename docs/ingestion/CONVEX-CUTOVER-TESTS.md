@@ -1,5 +1,7 @@
 # What a Convex pilot has to prove
 
+> Historical record, 13 December 2026. Current reference: [Convex in OnCo](../convex/README.md).
+
 **Keep Git and the existing archive authoritative during the pilot.** The first experiment can use synthetic blobs and public metadata. Approve the storage location, permissions and retention rules before transferring any source files. Nothing here authorises an upload.
 
 ## Freeze the input

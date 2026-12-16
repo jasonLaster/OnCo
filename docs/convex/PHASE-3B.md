@@ -1,5 +1,7 @@
 # Convex Phase 3B: a shadow integration in one command, a recovery drill, and parity beyond the fingerprints
 
+> Historical record, 15 December 2026. Current reference: [Convex in OnCo](README.md).
+
 *15 December 2026. The base was `5e63610cb`, which holds [Phase 3A](PHASE-3.md). Git stays authoritative, and
 nothing the site reads was changed: no file under `src/` was touched, nothing was pushed or deployed, and the
 shared local Convex on ports 3210 and 3211 was not used. Nothing left this machine except two Modal runs of

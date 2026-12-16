@@ -1,5 +1,7 @@
 # Convex Phase 0: the risky parts, measured
 
+> Historical record, 15 December 2026. Current reference: [Convex storage](STORAGE.md).
+
 *15 December 2026. The base was `7a9150eef`; the Phase 0 code was not yet committed when it was measured, and is
 committed as `d34270ecc`. The committed code differs from the measured code by the fixes listed under
 [Known limits of this code](#known-limits-of-this-code), and `~/.onco-convex/phase0-run3/results.json` is the same

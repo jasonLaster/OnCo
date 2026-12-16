@@ -72,15 +72,26 @@ export const record = mutation({
   },
 });
 
-// Publication is one pointer. Rolling back is publishing an earlier edition.
+// Publication is one pointer, and it only moves forward on its own. Publishing the edition already published is
+// a no-op. Publishing an older one is refused, so a retry of an old `publish` that arrives late cannot take the
+// site back. `expected` makes any move compare-and-set: it is refused if the pointer is not where the caller saw
+// it. Rolling back is deliberate: `rollback` with `expected`, which evidenceHttp.js opens to an administrator only.
 export const publish = mutation({
-  args: hashes,
-  handler: async (ctx, {seq, manifestSha256}) => {
+  args: {...hashes, expected: v.optional(v.union(v.number(), v.null())), rollback: v.optional(v.boolean())},
+  handler: async (ctx, {seq, manifestSha256, expected, rollback}) => {
     if ((await editionAt(ctx, seq))?.manifestSha256 !== manifestSha256) throw Error("No such edition");
     const pointer = await sequence(ctx, "published");
+    const current = pointer?.value ?? null;
+    const refused = reason => ({ok: false, moved: false, reason, published: current, requested: seq});
+    if (expected !== undefined && expected !== current) return refused("moved");
+    if (current === seq) return {ok: true, moved: false, previous: current, published: current};
+    if (current !== null && seq < current) {
+      if (!rollback) return refused("older");
+      if (expected === undefined) return refused("rollback-needs-expected");
+    }
     if (pointer) await ctx.db.patch("sequences", pointer._id, {value: seq});
     else await ctx.db.insert("sequences", {name: "published", value: seq});
-    return {previous: pointer?.value ?? null};
+    return {ok: true, moved: true, previous: current, published: seq};
   },
 });
 

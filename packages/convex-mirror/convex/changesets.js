@@ -1,14 +1,16 @@
-import { internalMutationGeneric as mutation, internalQueryGeneric as query } from "convex/server";
+import { internalMutationGeneric as mutation, internalQueryGeneric as query, paginationOptsValidator } from "convex/server";
 import { v } from "convex/values";
 import { canonical, decide, headRev, pick, sha256, utf8 } from "./lib/canonical.js";
-import { KINDS } from "./resultSchema.js";
+import { KINDS } from "./kinds.js";
 
-// Phase 0 of docs/CONVEX-DATA-PROPOSAL.md: a changeset is staged, sealed and promoted. Git stays authoritative.
+// docs/CONVEX-DATA-PROPOSAL.md: a changeset is staged, sealed and promoted. Git stays authoritative.
 const BODY_LIMIT = 512 * 1024;
+const GROUP_LIMIT = 4000;
 const CONFLICTS_KEPT = 100;
 const ENVELOPE = ["kind", "key", "group", "ordinal", "graphId"];
 const optional = {group: v.optional(v.string()), ordinal: v.optional(v.number()), graphId: v.optional(v.string())};
 const expected = v.union(v.string(), v.null());
+const tailValue = v.union(v.number(), v.null());
 
 const byKey = (ctx, key) => ctx.db.query("changesets").withIndex("by_key", q => q.eq("key", key)).unique();
 const headOf = (ctx, kind, key) =>
@@ -16,6 +18,10 @@ const headOf = (ctx, kind, key) =>
 export const sequence = (ctx, name) =>
   ctx.db.query("sequences").withIndex("by_name", q => q.eq("name", name)).unique();
 const name = row => row.kind + " " + row.key;
+const liveIn = (ctx, kind, group) => ctx.db.query("heads")
+  .withIndex("by_kind_group", q => q.eq("kind", kind).eq("group", group)).filter(q => q.eq(q.field("status"), "live"));
+// The last position a live record holds in a group, or null for a group with none.
+const tailOf = async (ctx, kind, group) => (await liveIn(ctx, kind, group).order("desc").first())?.ordinal ?? null;
 
 export const open = mutation({
   args: {key: v.string(), author: v.string(), schemaGitSha: v.string(), baseEdition: v.optional(v.number())},
@@ -40,7 +46,7 @@ export const stage = mutation({
     changeset: v.string(),
     rows: v.array(v.object({
       kind: v.string(), key: v.string(), op: v.union(v.literal("put"), v.literal("retire")),
-      json: v.optional(v.string()), expectedHeadRev: expected, ...optional,
+      json: v.optional(v.string()), expectedHeadRev: expected, expectedTail: v.optional(tailValue), ...optional,
     })),
   },
   handler: async (ctx, {changeset, rows}) => {
@@ -58,6 +64,11 @@ export const stage = mutation({
       // An ordinal is stored as a float. Only a whole number prints the same in an edition from every language.
       if (row.ordinal !== undefined && !(Number.isSafeInteger(row.ordinal) && row.ordinal >= 0 && !Object.is(row.ordinal, -0))) {
         refused.push({kind: row.kind, key: row.key, issues: ["ordinal: not a non-negative safe integer"]});
+        continue;
+      }
+      // A row that appends names the last position its author saw in the group, and takes a later one.
+      if (row.expectedTail !== undefined && !(row.op === "put" && row.group !== undefined && row.ordinal > (row.expectedTail ?? -1))) {
+        refused.push({kind: row.kind, key: row.key, issues: ["expectedTail: only a put placed after that position in a group names one"]});
         continue;
       }
       if (row.op === "retire") {
@@ -83,7 +94,7 @@ export const stage = mutation({
       const old = await ctx.db.query("staged")
         .withIndex("by_changeset", q => q.eq("changeset", changeset).eq("kind", row.kind).eq("key", row.key)).unique();
       if (old) {
-        const same = ["op", "rev", "expectedHeadRev", "group", "ordinal", "graphId"].every(f => old[f] === row[f]);
+        const same = ["op", "rev", "expectedHeadRev", "expectedTail", "group", "ordinal", "graphId"].every(f => old[f] === row[f]);
         if (!same) throw Error("Already staged with other content: " + name(row));
         existing++;
         continue;
@@ -126,6 +137,20 @@ async function write(ctx, staged, head, seq, author) {
 
 const conflict = (row, actual) => ({kind: row.kind, key: row.key, expected: row.expectedHeadRev, actual});
 
+// What promotion does with one staged row. On top of `decide`: a row that appends lands only while the group
+// still ends where its author saw it end. Two changesets planned from one tail would otherwise both take the next
+// position, and the order of the paper would fall back to the key. `tails` remembers a group within one call;
+// it is read only before anything is written, so it never holds a position this promotion made.
+async function judge(ctx, row, head, tails) {
+  const found = decide(row, head);
+  if (found.action === "conflict") return {action: "conflict", conflict: conflict(row, found.actual)};
+  if (found.action !== "write" || row.expectedTail === undefined || !tails) return found;
+  const group = JSON.stringify([row.kind, row.group]);
+  if (!tails.has(group)) tails.set(group, await tailOf(ctx, row.kind, row.group));
+  if (tails.get(group) === row.expectedTail) return found;
+  return {action: "conflict", conflict: {...conflict(row, headRev(head)), expectedTail: row.expectedTail, actualTail: tails.get(group)}};
+}
+
 // One call is one transaction. A changeset of at most `chunk` rows is checked and applied in it. A larger one
 // reserves the next sequence and holds `inFlight`: every row is checked, then every row is applied, a page a
 // call, and no other promotion can start in between. Call again until `done`.
@@ -146,12 +171,12 @@ export const promote = mutation({
     const staged = ctx.db.query("staged").withIndex("by_changeset", q => q.eq("changeset", changeset));
 
     if (cs.state === "sealed" && cs.rows <= chunk) {
-      const conflicts = [], plan = [];
+      const conflicts = [], plan = [], tails = new Map();
       for (const row of await staged.collect()) {
         const head = await headOf(ctx, row.kind, row.key);
-        const {action, actual} = decide(row, head);
-        if (action === "conflict") conflicts.push(conflict(row, actual));
-        if (action === "write") plan.push([row, head]);
+        const found = await judge(ctx, row, head, tails);
+        if (found.action === "conflict") conflicts.push(found.conflict);
+        if (found.action === "write") plan.push([row, head]);
       }
       if (conflicts.length) {
         const found = {conflicts: conflicts.slice(0, CONFLICTS_KEPT), conflictCount: conflicts.length};
@@ -173,13 +198,17 @@ export const promote = mutation({
     const page = await staged.paginate({numItems: chunk, cursor: cs.cursor ?? null});
     const conflicts = [...cs.conflicts];
     let {conflictCount, written} = cs;
+    // Tails are compared while checking, when no page has been applied. While applying they have moved, by this
+    // promotion's own rows and no one else's: `inFlight` keeps every other promotion out.
+    const tails = cs.state === "checking" ? new Map() : null;
     for (const row of page.page) {
       const head = await headOf(ctx, row.kind, row.key);
-      const {action, actual} = decide(row, head);
+      const found = await judge(ctx, row, head, tails);
+      const {action} = found;
       if (cs.state === "checking") {
         if (action !== "conflict") continue;
         conflictCount++;
-        if (conflicts.length < CONFLICTS_KEPT) conflicts.push(conflict(row, actual));
+        if (conflicts.length < CONFLICTS_KEPT) conflicts.push(found.conflict);
       } else {
         if (action === "conflict") throw Error("A head moved during an in-flight promotion: " + name(row));
         if (action === "write") {
@@ -227,16 +256,76 @@ export const history = query({
   handler: async (ctx, {kind, key}) => {
     const found = await ctx.db.query("revisions")
       .withIndex("by_kind_key_seq", q => q.eq("kind", kind).eq("key", key)).take(200);
-    return found.map(r => pick(r, ["op", "rev", "createdSeq", "supersededSeq", "changeset", "author"]));
+    return found.map(r => pick(r, ["op", "rev", "createdSeq", "supersededSeq", "changeset", "author", "group", "ordinal", "graphId"]));
   },
 });
 
-// The last ordinal in a group, so a pool appends to a paper's rows instead of renumbering them.
+// The last position a live record holds in a group, so a pool appends to a paper's rows instead of renumbering them.
 export const tail = query({
   args: {kind: v.string(), group: v.string()},
+  handler: (ctx, {kind, group}) => tailOf(ctx, kind, group),
+});
+
+// The live records of one group in order. A plan reads it to append after the last, and to recognise a row
+// without an id that the group already holds: such a row has no key of its own to be found by.
+export const group = query({
+  args: {kind: v.string(), group: v.string()},
   handler: async (ctx, {kind, group}) => {
-    const last = await ctx.db.query("heads")
-      .withIndex("by_kind_group", q => q.eq("kind", kind).eq("group", group)).order("desc").first();
-    return last?.ordinal ?? null;
+    const found = await liveIn(ctx, kind, group).take(GROUP_LIMIT + 1);
+    if (found.length > GROUP_LIMIT) throw Error(`Group ${group} holds more than ${GROUP_LIMIT} records`);
+    return found.map(head => ({key: head.key, rev: head.rev, ordinal: head.ordinal ?? null}));
+  },
+});
+
+// The revision each body would be stored under. A client never canonicalises: two languages print 1e-7 two ways.
+export const revs = query({
+  args: {rows: v.array(v.string())},
+  handler: (_ctx, {rows}) => Promise.all(rows.map(json => sha256(canonical(JSON.parse(json))))),
+});
+
+// Every live record of a kind, a page a call: what a shadow sync compares a dump with, to stage only what changed
+// and to retire what the dump no longer holds. Pages are not one snapshot. A plan made from them is still safe,
+// because every row it stages names the revision it saw, and promotion rejects the row if that has moved.
+export const live = query({
+  args: {kind: v.string(), paginationOpts: paginationOptsValidator},
+  handler: async (ctx, {kind, paginationOpts}) => {
+    const {page, isDone, continueCursor} = await ctx.db.query("heads")
+      .withIndex("by_kind_key", q => q.eq("kind", kind)).paginate(paginationOpts);
+    const rows = page.filter(head => head.status === "live").map(head => pick(head, ["key", "rev", "group", "ordinal", "graphId"]));
+    return {rows, isDone, continueCursor};
+  },
+});
+
+const shown = revision => revision && {
+  ...pick(revision, ["op", "rev", "group", "ordinal", "graphId", "changeset", "author"]), seq: revision.createdSeq,
+};
+
+// A changeset for review, a page a call: each staged row beside the revision it replaces, or replaced. Before
+// promotion that is the record as it stands now; afterwards it is the revision that was live just before the
+// changeset's sequence, so the diff of a landed changeset does not move when later ones land. `landedSeq` is
+// null for a row that promotion skipped because the record already held it.
+export const review = query({
+  args: {changeset: v.string(), paginationOpts: paginationOptsValidator},
+  handler: async (ctx, {changeset, paginationOpts}) => {
+    const cs = await byKey(ctx, changeset);
+    if (!cs) throw Error("Unknown changeset");
+    const {page, isDone, continueCursor} = await ctx.db.query("staged")
+      .withIndex("by_changeset", q => q.eq("changeset", changeset)).paginate(paginationOpts);
+    const at = cs.state === "promoted" ? cs.promotedSeq : null;
+    const latest = (row, bound) => ctx.db.query("revisions")
+      .withIndex("by_kind_key_seq", q => bound(q.eq("kind", row.kind).eq("key", row.key))).order("desc").first();
+    const rows = await Promise.all(page.map(async row => {
+      let before = await latest(row, q => at === null ? q : q.lte("createdSeq", at));
+      let landedSeq = null;
+      if (before && before.changeset === changeset) {
+        landedSeq = before.createdSeq;
+        before = await latest(row, q => q.lt("createdSeq", landedSeq));
+      }
+      return {
+        ...pick(row, ["kind", "key", "op", "rev", "bytes", "expectedHeadRev", "expectedTail", "group", "ordinal", "graphId"]),
+        landedSeq, before: shown(before && before.op === "put" ? before : null),
+      };
+    }));
+    return {rows, isDone, continueCursor};
   },
 });

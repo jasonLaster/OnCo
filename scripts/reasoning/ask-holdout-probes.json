@@ -1,0 +1,419 @@
+{
+  "floors": {
+    "passed": 8,
+    "retrieved": 19,
+    "figuresStated": 8,
+    "trapsAvoided": 20,
+    "caveatsStated": 1
+  },
+  "stratumFloors": {
+    "clinical": {
+      "passed": 3,
+      "retrieved": 7,
+      "figuresStated": 3,
+      "trapsAvoided": 7,
+      "caveatsStated": 0
+    },
+    "safety": {
+      "passed": 4,
+      "retrieved": 6,
+      "figuresStated": 4,
+      "trapsAvoided": 7,
+      "caveatsStated": 0
+    },
+    "observational": {
+      "passed": 1,
+      "retrieved": 6,
+      "figuresStated": 1,
+      "trapsAvoided": 6,
+      "caveatsStated": 1
+    }
+  },
+  "probes": [
+    {
+      "id": "rxponder",
+      "stratum": "clinical",
+      "pmid": "34914339",
+      "pmcid": "PMC9096864",
+      "trial": "rxponder",
+      "question": "In RxPONDER, what were the five-year invasive disease-free survival rates with and without chemotherapy for premenopausal women?",
+      "gold": {
+        "row": "p141-rx-pre-five",
+        "endpoint": "Invasive disease-free survival",
+        "groups": {
+          "Chemotherapy plus endocrine therapy": {
+            "percent": 93.9
+          },
+          "Endocrine therapy alone": {
+            "percent": 89
+          }
+        }
+      }
+    },
+    {
+      "id": "papmet",
+      "stratum": "clinical",
+      "pmid": "33592176",
+      "pmcid": "PMC8687736",
+      "trial": "papmet",
+      "question": "In PAPMET for papillary kidney cancer, how long was median progression-free survival on cabozantinib compared with sunitinib?",
+      "gold": {
+        "row": "p120-papmet-pfs-median",
+        "endpoint": "Progression-free survival",
+        "groups": {
+          "Sunitinib": {
+            "median": 5.6
+          },
+          "Cabozantinib": {
+            "median": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "curb",
+      "stratum": "clinical",
+      "pmid": "38104577",
+      "pmcid": "PMC10880046",
+      "trial": "curb-oligoprogression",
+      "question": "In CURB, what was median progression-free survival with and without SBRT across both cancer types, and did the abstract and Results give the same P value?",
+      "gold": {
+        "row": "p100-curb-all-median",
+        "endpoint": "Median progression-free survival",
+        "groups": {
+          "SBRT plus systemic therapy": {
+            "median": 7.2
+          },
+          "Systemic therapy alone": {
+            "median": 3.2
+          }
+        },
+        "pValue": 0.003
+      },
+      "conflict": {
+        "location": "PMC manuscript abstract",
+        "alternate": "0.002"
+      }
+    },
+    {
+      "id": "empower",
+      "stratum": "clinical",
+      "pmid": "31952975",
+      "pmcid": "PMC7771329",
+      "trial": "empower-cscc-1",
+      "question": "In EMPOWER-CSCC-1, how many people with locally advanced skin squamous cell cancer had a complete response to cemiplimab by central review, out of how many?",
+      "gold": {
+        "row": "p401-emp-cr-icr",
+        "endpoint": "Complete response by independent central review",
+        "groups": {
+          "Cemiplimab 3 mg/kg every 2 weeks": {
+            "numerator": 10,
+            "denominator": 78
+          }
+        }
+      }
+    },
+    {
+      "id": "outback",
+      "stratum": "clinical",
+      "pmid": "37080223",
+      "pmcid": "PMC11075114",
+      "trial": "outback",
+      "question": "In OUTBACK for cervical cancer, what was five-year overall survival with extra chemotherapy after chemoradiation versus chemoradiation alone?",
+      "gold": {
+        "row": "p120-outback-os-5y",
+        "endpoint": "Overall survival",
+        "groups": {
+          "Chemoradiation plus adjuvant chemotherapy": {
+            "percent": 72
+          },
+          "Chemoradiation alone": {
+            "percent": 71
+          }
+        }
+      }
+    },
+    {
+      "id": "fight",
+      "stratum": "clinical",
+      "pmid": "32203698",
+      "pmcid": "PMC8461541",
+      "trial": "fight-202",
+      "question": "In the original FIGHT-202 report on pemigatinib, how many patients with FGFR2 fusions or rearrangements had a confirmed objective response, out of how many?",
+      "gold": {
+        "row": "p250-fight-orr",
+        "endpoint": "Confirmed objective response",
+        "groups": {
+          "Pemigatinib": {
+            "numerator": 38,
+            "denominator": 107
+          }
+        }
+      }
+    },
+    {
+      "id": "cs003",
+      "stratum": "clinical",
+      "pmid": "33253641",
+      "pmcid": "PMC7988888",
+      "trial": "nadofaragene-cs-003",
+      "question": "In the nadofaragene firadenovec trial for bladder cancer, how many initial complete responders with carcinoma in situ were still free of high-grade recurrence at 12 months, and what percentage of responders was that?",
+      "gold": {
+        "row": "p245-cis-maintained",
+        "endpoint": "Freedom from high-grade recurrence among initial complete responders",
+        "groups": {
+          "Nadofaragene firadenovec": {
+            "numerator": 25,
+            "denominator": 55,
+            "percent": 45.5
+          }
+        }
+      }
+    },
+    {
+      "id": "apt",
+      "stratum": "safety",
+      "pmid": "25564897",
+      "pmcid": "PMC4313867",
+      "trial": "apt-trial",
+      "question": "In the APT trial of paclitaxel and trastuzumab, how many people had symptomatic heart failure during treatment and what percentage was that?",
+      "gold": {
+        "row": "p297-apt-lvsd-g3",
+        "endpoint": "Grade 3 left ventricular systolic dysfunction (symptomatic heart failure)",
+        "groups": {
+          "Paclitaxel plus trastuzumab": {
+            "numerator": 2,
+            "percent": 0.5
+          }
+        }
+      }
+    },
+    {
+      "id": "opra",
+      "stratum": "safety",
+      "pmid": "37544412",
+      "pmcid": "PMC11027192",
+      "trial": "opra",
+      "question": "In OPRA for rectal cancer, how many treatment-related deaths were there in each group, and how many patients were assigned to each sequence?",
+      "gold": {
+        "row": "opra-treatment-deaths",
+        "endpoint": "Death due to a treatment-related adverse event",
+        "groups": {
+          "Induction chemotherapy then chemoradiation": {
+            "numerator": 2,
+            "denominator": 158
+          },
+          "Chemoradiation then consolidation chemotherapy": {
+            "numerator": 3,
+            "denominator": 166
+          }
+        }
+      }
+    },
+    {
+      "id": "codebreak",
+      "stratum": "safety",
+      "pmid": "36546651",
+      "pmcid": "PMC10506456",
+      "trial": "codebreak-100",
+      "question": "In CodeBreaK 100 for pancreatic cancer, how many patients across both phases had grade 3 or worse side effects attributed to sotorasib, out of how many treated?",
+      "gold": {
+        "row": "p214-g3-related",
+        "endpoint": "Grade 3 or higher adverse event attributed to sotorasib",
+        "groups": {
+          "Sotorasib": {
+            "numerator": 6,
+            "denominator": 38
+          }
+        }
+      }
+    },
+    {
+      "id": "epoch",
+      "stratum": "safety",
+      "pmid": "30501868",
+      "pmcid": "PMC6342507",
+      "trial": "nci-da-epoch-r-myc-burkitt",
+      "question": "In the dose-adjusted EPOCH-R trial for MYC-rearranged aggressive B-cell lymphoma, how common was grade 4 neutropenia, and were the counts and percentage per cycle or per patient?",
+      "gold": {
+        "row": "p292-myc-neut-g4",
+        "endpoint": "Grade 4 neutropenia per treatment cycle",
+        "groups": {
+          "All administered cycles": {
+            "numerator": 160,
+            "denominator": 301,
+            "percent": 53
+          }
+        }
+      }
+    },
+    {
+      "id": "alliance",
+      "stratum": "safety",
+      "pmid": "27458945",
+      "pmcid": "PMC5313044",
+      "trial": "alliance-n0574",
+      "question": "In Alliance N0574 for brain metastases, what were the rates of central nervous system necrosis after radiosurgery alone versus radiosurgery plus whole-brain radiation?",
+      "gold": {
+        "row": "p159-srs-necrosis",
+        "endpoint": "Central nervous system necrosis",
+        "groups": {
+          "Radiosurgery plus whole-brain radiotherapy": {
+            "percent": 2.9
+          },
+          "Stereotactic radiosurgery alone": {
+            "percent": 4.5
+          }
+        }
+      }
+    },
+    {
+      "id": "acis",
+      "stratum": "safety",
+      "pmid": "34600602",
+      "pmcid": "PMC9377412",
+      "trial": "nct02257736",
+      "question": "In ACIS for prostate cancer, how many people in each group had grade 3 or 4 treatment-emergent adverse events, and who was included in the safety denominators?",
+      "gold": {
+        "row": "p120-acis-severe",
+        "endpoint": "Grade 3 or 4 treatment-emergent adverse events",
+        "groups": {
+          "Apalutamide plus abiraterone-prednisone": {
+            "numerator": 294,
+            "denominator": 490
+          },
+          "Abiraterone-prednisone": {
+            "numerator": 250,
+            "denominator": 489
+          }
+        }
+      }
+    },
+    {
+      "id": "gd2",
+      "stratum": "safety",
+      "pmid": "39537919",
+      "pmcid": "PMC11735388",
+      "trial": "nct04196413",
+      "question": "In the GD2 CAR T trial for diffuse midline glioma, how many patients at the higher intravenous dose had grade 4 cytokine release syndrome, what percentage was that and was it dose-limiting?",
+      "gold": {
+        "row": "p48-gd-crs-grade4-dl2",
+        "endpoint": "Dose-limiting grade 4 cytokine release syndrome",
+        "groups": {
+          "GD2 CAR T cells": {
+            "numerator": 3,
+            "denominator": 8,
+            "percent": 37.5
+          }
+        },
+        "header": "IV DL2 n = 8 infusions"
+      }
+    },
+    {
+      "id": "kuwait",
+      "stratum": "observational",
+      "pmid": "31662756",
+      "pmcid": "PMC6754911",
+      "question": "In the Kuwait cancer registry survival study, what percentage of patients had stage recorded at diagnosis in 2000–2004 and in 2010–2013?",
+      "gold": {
+        "row": "31662756-known-stage-trend",
+        "endpoint": "Proportion of patients with known stage at diagnosis",
+        "groups": {
+          "2000–2004": {
+            "percent": 88.9
+          },
+          "2010–2013": {
+            "percent": 59.4
+          }
+        }
+      }
+    },
+    {
+      "id": "costa-rica",
+      "stratum": "observational",
+      "pmid": "30008554",
+      "pmcid": "PMC6039739",
+      "question": "In Costa Rica in 2016, how many medication claims did Sala IV grant out of all claims, and what percentage was that?",
+      "gold": {
+        "row": "30008554-t1-total-granted",
+        "endpoint": "Favorable Sala IV rulings granting requested medication in 2016",
+        "groups": {
+          "Decisions granting requested medication": {
+            "numerator": 98,
+            "denominator": 128,
+            "percent": 76.6
+          }
+        }
+      }
+    },
+    {
+      "id": "madagascar",
+      "stratum": "observational",
+      "pmid": "31408474",
+      "pmcid": "PMC6692065",
+      "question": "In the Madagascar HPV self-testing study, how many HPV-positive women in the same-day results group attended triage, out of how many, and at what rate?",
+      "gold": {
+        "row": "31408474-triage-compliance-g3-immediate",
+        "endpoint": "Attendance at VIA/VILI triage among HPV-positive women with immediate (<24 hours) invitation (Group III)",
+        "groups": {
+          "Group III (immediate <24 hours, Xpert)": {
+            "numerator": 57,
+            "denominator": 60,
+            "percent": 95
+          }
+        }
+      }
+    },
+    {
+      "id": "paraguay",
+      "stratum": "observational",
+      "pmid": "31246959",
+      "pmcid": "PMC6597051",
+      "question": "In the screening study in Paraguay’s Central Department, how many women tested positive for high-risk HPV out of all those screened?",
+      "gold": {
+        "row": "p414-31246959-hrhpv-overall",
+        "endpoint": "High-risk HPV prevalence",
+        "groups": {
+          "All screened women aged 30 to 64 years": {
+            "numerator": 786,
+            "denominator": 5677
+          }
+        }
+      }
+    },
+    {
+      "id": "goma",
+      "stratum": "observational",
+      "pmid": "30832697",
+      "pmcid": "PMC6399865",
+      "question": "In the Goma cervical screening campaigns in eastern DR Congo, how many women had suspicious lesions biopsied out of all those screened, and do the Results and Table 2 agree on the percentage?",
+      "gold": {
+        "row": "30832697-suspicious-lesions-biopsied",
+        "endpoint": "Suspicious cervical lesions identified and biopsied",
+        "groups": {
+          "All screened women": {
+            "numerator": 48,
+            "denominator": 644,
+            "percent": 7.45
+          }
+        }
+      },
+      "conflict": {
+        "location": "Table 2, Biopsy Results",
+        "alternate": "7.46"
+      }
+    },
+    {
+      "id": "wgd",
+      "stratum": "observational",
+      "pmid": "30013179",
+      "pmcid": "PMC6072608",
+      "question": "In Bielski’s pan-cancer study of whole-genome doubling, what was the overall survival hazard ratio after adjusting for cancer type, age and TP53 status?",
+      "gold": {
+        "row": "30013179-os-pancancer-adjusted",
+        "endpoint": "Overall survival",
+        "estimate": 1.18
+      }
+    }
+  ]
+}

@@ -37,7 +37,7 @@ describe("corpus consistency scoreboard", () => {
   });
 });
 
-describe.each(["Clinical trial Ask", "Safety and toxicity Ask"])("%s scoreboard", name => {
+describe.each(["Clinical trial Ask", "Safety and toxicity Ask", "Held out Ask"])("%s scoreboard", name => {
   const report = {
     floors: { passed: 3, retrieved: 14, figuresStated: 5, trapsAvoided: 3, caveatsStated: 0 },
     summary: { probes: 15, passed: 3, retrieved: 14, figuresStated: 5, trapsChecked: 4, trapsAvoided: 3,
@@ -46,12 +46,15 @@ describe.each(["Clinical trial Ask", "Safety and toxicity Ask"])("%s scoreboard"
     scores: [{ pmid: "32029509", question: "Never publish", answer: "/tmp/private" }],
   };
   const board = (data: typeof report | null) => name === "Clinical trial Ask"
-    ? scoreboard([], null, null, null, data) : scoreboard([], null, null, null, null, data);
+    ? scoreboard([], null, null, null, data)
+    : name === "Safety and toxicity Ask" ? scoreboard([], null, null, null, null, data)
+    : scoreboard([], null, null, null, null, null, data);
   const suite = (data: typeof report | null) => board(data).suites.find(s => s.suite === name)!;
 
   it("distinguishes missing scores and component regressions from runs at the floor", () => {
     expect(suite(null)).toMatchObject({ status: "unavailable", measured: null });
     expect(suite(report).status).toBe("passing");
+    expect(suite({ ...report, floors: { ...report.floors, caveatsStated: 1 } }).floor).toMatch(/1 caveat$/);
     expect(suite({ ...report, belowFloor: ["retrieved"], summary: { ...report.summary, retrieved: 13 } }).status).toBe("baseline gap");
   });
 

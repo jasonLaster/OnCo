@@ -83,7 +83,7 @@ function askRow(suite: string, measure: string, report: ClinicalReport | null): 
   return {
     suite, measure,
     floor: limits && summary ? `${limits.passed} of ${summary.probes} questions, ${limits.retrieved} found, ${limits.figuresStated} with all figures, `
-      + `${limits.trapsAvoided} without a flagged error, ${limits.caveatsStated} caveats` : null,
+      + `${limits.trapsAvoided} without a flagged error, ${limits.caveatsStated} ${limits.caveatsStated === 1 ? "caveat" : "caveats"}` : null,
     measured: summary ? `${summary.passed} of ${summary.probes} passed, ${summary.retrieved} found, ${summary.figuresStated} with all figures, `
       + `${summary.trapsAvoided} of ${summary.trapsChecked} without a flagged error, ${summary.caveatsStated} of ${summary.caveatsRequired} caveats stated` : null,
     status: !report ? "unavailable" : report.belowFloor.length ? "baseline gap" : "passing",
@@ -92,7 +92,7 @@ function askRow(suite: string, measure: string, report: ClinicalReport | null): 
 
 export function scoreboard(events: LedgerEvent[], gold: GoldReport | null, ask: AskReport | null,
   consistency: ConsistencyReport | null = null, clinical: ClinicalReport | null = null,
-  safety: ClinicalReport | null = null): Learning["evalScoreboard"] {
+  safety: ClinicalReport | null = null, holdout: ClinicalReport | null = null): Learning["evalScoreboard"] {
   const gapCount = rankedGaps(read("docs/evals/EVAL-COVERAGE-MAP.md"));
   const efficiency = check(poolMetrics(events));
   const wave = efficiency.wave && waveName(efficiency.wave);
@@ -120,6 +120,7 @@ export function scoreboard(events: LedgerEvent[], gold: GoldReport | null, ask: 
     askRow("Clinical trial Ask", "Trial or paper found, figures, correct groups and caveats", clinical),
     // The public privacy filter rejects ampersands.
     askRow("Safety and toxicity Ask", "Safety figures, treatment groups and caveats", safety),
+    askRow("Held out Ask", "New questions on trials, side effects and population studies", holdout),
     {
       suite: "Worker efficiency", measure: "Tokens, first pass, batches, failed commands and file reads",
       floor: compared ? "No regressions against earlier waves at the same setting" : null,
@@ -149,7 +150,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const data: Learning = {
     ...poolHistory(events, readTraces()),
     evalScoreboard: scoreboard(events, score<GoldReport>("extraction-gold"), score<AskReport>("observational-ask"),
-      score<ConsistencyReport>("corpus-consistency"), score<ClinicalReport>("clinical-ask"), score<ClinicalReport>("safety-ask")),
+      score<ConsistencyReport>("corpus-consistency"), score<ClinicalReport>("clinical-ask"), score<ClinicalReport>("safety-ask"),
+      score<ClinicalReport>("ask-holdout")),
   };
   console.log(JSON.stringify(data));
 }

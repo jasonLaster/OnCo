@@ -14,6 +14,7 @@ measurements retain their original dates and wave numbers. Rerun each command wh
 | Corpus integrity | `scripts/audit.test.ts`, `npm run validate`, `src/data/*.test.ts` (30 files), `paper-identity.test.ts`, dedupe | Schema, ids, registries, duplicate records, paper identity | Content truth |
 | Reader-facing text and trial cards | `src/lib/tone.test.ts`, patient-safety and red-card tests, `link-sense-audit`, `eval-corpus-consistency.ts` | Tone, safety, structured trial numbers against matching full-text results, stale abstract caveats and conflict notices | Arbitrary numbers in free prose, ambiguous arms and analyses |
 | Ask | `src/lib/ask.test.ts`, `scripts/ask-recall.ts`, `eval-observational-ask.ts`, `eval-clinical-ask.ts` and `eval-safety-ask.ts` | Benchmark recall and rubric, plus retrieval, figures and caveats for 15 observational, 15 clinical and 15 safety questions. The clinical and safety suites check specific arm and denominator errors. Safety also checks toxicity attribution | Other phrasings, untested swaps and whether every sentence answers the question |
+| Held out Ask | `eval-ask-holdout.ts` | Trial and paper retrieval, endpoint figures, specified errors and caveats on 20 questions disjoint from the three Ask suites | Population-wide accuracy and errors outside the checked patterns |
 | Page cost | `page-weight.ts --check`, `audit:weight`, `audit:mobile`, `client-bundle.test.ts` | What a reader downloads, against a ratchet | – |
 | Worker cost | `ingestion-ledger.ts report`, `worker-overhead.ts`, `worker-trajectory.ts`, `agent-diagnose.ts` | Per-pool tokens, medians by provider, model and setting, before/after medians for each recorded `improve` | No regression check: nothing fails when a wave gets more expensive |
 | Convex edition | Mirror verification, `scripts/convex/phase3-parity-surfaces.ts` and [shadow integrations](../convex/SHADOW-RUNBOOK.md) | Materialised edition matches normalised Git on 14 of 14 tested surfaces, including Ask and rankings | End-to-end page rendering through an edition loader |
@@ -120,6 +121,55 @@ commands, +15 points `read file`); `--thresholds` adds absolute limits. No exist
 Baseline (214 pools): `claude-sonnet-5-5/medium` 39k input, 1,431 uncached and 308 output tokens per verified result,
 first batch 85.2%; `gemini-4-neon/high` 30k, 1,790 and 677, first batch 92.3%; `gpt-6.3-astra/high` 77k, 1,246 and 224,
 first batch 9.8%. The check on wave 56 reports two regressions (above); `--check` exits 1 on this ledger.
+
+### Held out Ask
+
+`npx tsx scripts/reasoning/eval-ask-holdout.ts [--verbose] [--json] [--check] [--verify-gold] [--jats-dir DIR]`
+
+On 16 December 2026, Ask at `785b8b319` passed **8 of 20** new questions. It found the target trial or paper
+for 19, but only eight answers gave every requested figure. The earlier observational (13/15), clinical (15/15)
+and safety (15/15) questions guided development. These 20 questions and their gold rows were fixed before
+running Ask. They sample distinct studies with accessible full text, so the result describes this small set.
+It cannot estimate accuracy across all reader questions.
+
+| Questions | Passed | Target found | All figures stated | No specified error | Required caveat stated |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Clinical efficacy | 3/7 | 7/7 | 3/7 | 7/7 | 0/1 |
+| Safety and toxicity | 4/7 | 6/7 | 4/7 | 7/7 | 0/3 |
+| Observational, registry, screening and access | 1/6 | 6/6 | 1/6 | 6/6 | 1/1 |
+| **All** | **8/20** | **19/20** | **8/20** | **20/20** | **1/5** |
+
+Keep `ask-holdout-probes.json` separate from development. Its test pins the questions and gold, rejects duplicate
+questions, PMIDs and trial IDs, and checks all three development files. The scorer also checks graph-linked
+trials and registry numbers, including reports with no explicit trial ID. Do not tune Ask to these cases.
+If they guide future changes, treat subsequent runs as regression checks and reserve a fresh set for generalization.
+
+The default `askHarness().ask()` must consult or cite a target. Only the sentences shown to the reader count
+for figures and qualifications. Each probe checks specific wrong assignments anywhere in the answer.
+An answer that omits the endpoint can avoid all these errors and still fail. The scorer uses targeted patterns
+and cannot rule out other errors. The five qualifications cover the [CURB abstract and Results](https://pmc.ncbi.nlm.nih.gov/articles/PMC10880046/),
+the [Goma Results and Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC6399865/), the EPOCH-R cycle denominator,
+the ACIS treated population and the dose-limiting nature of the GD2 CAR T toxicity.
+
+| First failure | Count | Probes |
+| --- | ---: | --- |
+| Retrieval | 1 | ACIS |
+| Record passages lacked at least one requested figure in context | 4 | CURB, GD2 CAR T, Costa Rica, Madagascar |
+| Composition omitted figures available in the record passages | 7 | RxPONDER, OUTBACK, CS-003, EPOCH-R, Kuwait, Paraguay, whole-genome doubling |
+
+The record diagnostic checks trial and paper passages separately from the verified structured result rows.
+Four missing caveats coincided with earlier failures. No answer failed solely on a caveat or triggered a specified
+wrong assignment. Manual review of the first run found that the Goma answer repeated the biopsy fraction
+in a separate sentence reporting the discrepancy. The scorer accepts that link only when the endpoint sentence
+has both counts and the conflict sentence repeats their fraction. The gold verifier also normalizes the decimal
+dot used for the CURB P value.
+
+Every run checks the pinned fields against `paperResults`. With `--verify-gold`, all 20 passed article identity,
+passage, figure and applicable heading, context and conflict checks against cached JATS XML. A cache miss
+under `~/.cache/onco-jats` triggers a fetch from PMC Open Data on S3 with the usual XML fallbacks.
+An explicit `--jats-dir` requires local files. Missing or mismatched evidence fails verification.
+`--check` enforces the measured pass and component counts overall and within each group.
+The public scoreboard shows aggregate counts only. Passing its floor means matching or exceeding the baseline.
 
 ### Clinical trial Ask synthesis
 

@@ -262,7 +262,7 @@ describe("reviewed report vocabulary and baseline", () => {
     ["aaml1031", "32029509", aml["32029509"], [0, 1], 4],
     ["firefly-1", "37978284", firefly["37978284"], [0, 1], 2],
     ["ifm-2009", "28379796", ifm["28379796"], [1], 1],
-  ] as const)("keeps %s corrections comparable and fails on a replacement error", (id, pmid, raw, selected, expected) => {
+  ] as const)("checks %s and rejects every former baseline discrepancy", (id, pmid, raw, selected, expected) => {
     const t = [...trialsSocWave, ...trialsSubtypesWave, ...paediatricFronts].find(t => t.id === id)!;
     if (t.kind !== "trial") throw new Error(id);
     const outcomes = structuredClone(selected.map(i => t.outcomes![i]));
@@ -270,16 +270,21 @@ describe("reviewed report vocabulary and baseline", () => {
     const article = { ...paper, pmid, trials: [id], doi: outcomes[0].source!.split("doi.org/")[1], reportedResults: rows };
     const evaluate = () => evaluateConsistency([{ id, outcomes, keyPapers: [], links: [] }], [article], { [pmid]: rows });
     const report = evaluate();
-    expect(report.counts.compared).toBe(selected.length);
-    expect(report.counts.differences).toBe(expected);
+    expect(report.counts).toMatchObject({ compared: selected.length, differences: 0, stale: 0, unreferenced: 0 });
+    expect(report.floors).toMatchObject({ compared: 184, fields: 613, differences: 0, stale: 0, unreferenced: 0 });
     expect(report.belowFloor).not.toContain("New trial differences");
-    for (const d of report.differences) {
-      const o = outcomes.find(o => o.endpoint === d.endpoint)!;
-      if (d.field === "pValue") o.p = String(d.verified);
-      else if (d.field === "n" || d.field === "value") o.arms.find(a => a.name === d.arm)![d.field] = d.verified;
+
+    if (id === "aaml1031") {
+      for (const { arms } of outcomes) [arms[0].value, arms[1].value] = [arms[1].value, arms[0].value];
+    } else if (id === "firefly-1") {
+      for (const { arms } of outcomes) arms[0].n = 77;
+    } else {
+      expect(outcomes[0].arms[0].note).toMatch(/indexed abstract.*0\.03.*Table 2.*0\.006/);
+      expect(report.counts.conflictRows).toBe(1);
+      outcomes[0].p = "0.03";
     }
-    expect(evaluate().counts).toMatchObject({ compared: selected.length, fields: report.counts.fields, differences: 0 });
-    outcomes[0].arms[0].value = 1;
-    expect(evaluate().belowFloor).toContain("New trial differences");
+    const regression = evaluate();
+    expect(regression.counts).toMatchObject({ compared: selected.length, fields: report.counts.fields, differences: expected });
+    expect(regression.belowFloor).toContain("New trial differences");
   });
 });

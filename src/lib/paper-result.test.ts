@@ -1432,6 +1432,14 @@ describe("figures printed with thousands commas", () => {
 });
 
 describe("bare flattened powers of ten and multiplicative words", () => {
+  it("recognises negative powers immediately after comparison signs without requiring a standalone p or q", () => {
+    for (const sign of ["<", "≤", "=", ">", "≥"]) {
+      expect(numericText("p-value" + sign + "10−16")).toContain("1e-16");
+    }
+    expect(numericText("P<10-8")).toContain("1e-8");
+    expect(numericText("10-12 months, age ≥ 10-12 years, x=10-8.5")).toBe("10-12 months, age ≥ 10-12 years, x=10-8.5");
+  });
+
   it("expands bare p/q powers of ten and explicit carets without touching hyphenated ranges", () => {
     expect(numericText("P < 10−3, p=10-8, q<10-16, and 10^-6")).toContain("0.001");
     expect(numericText("P < 10−3, p=10-8, q<10-16, and 10^-6")).toContain("1e-8");

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { brief, deal, duplicates, filterCandidates, preflight, openAssignments, report, resultDelta, summarizeRollout,
-  verificationYield, type LedgerEvent } from "./ingestion-ledger";
+  spanReceipt, verificationYield, type LedgerEvent } from "./ingestion-ledger";
 
 const assign = (pool: string, pmids: string[], wave = "w1"): LedgerEvent =>
   ({ event: "assign", at: "2026-12-12T00:00:00Z", wave, pool, pmids });
@@ -180,6 +180,17 @@ describe("verified yield", () => {
       expect(verificationYield(rows, a, checks).byPmid).toEqual({});
   });
 
+  it("credits a matched caption in both the receipt and the verified PMID count", () => {
+    const a = { event: "assign" as const, at: "", pool: "1", wave: "w", pmids: ["123"],
+      sources: { "123": { pmcid: "PMC1", sha256: "xml", provider: "cache", tables: 0, supplements: 0 } } };
+    const checks = ["matched-figure-caption", "in-figure", "matched-unknown"].map(status =>
+      ({ pmid: "123", pmcid: "PMC1", sha256: "xml", result: status, status, location: "Figure 1d caption", quoteHash: "quote" }));
+    const changes = checks.map(({ pmid, result, location, quoteHash }) => ({ pmid, id: result, location, quoteHash }));
+    expect(spanReceipt(checks)).toMatchObject({ matched: 1, supplements: 0,
+      statuses: { "matched-figure-caption": 1, "in-figure": 1, other: 1 } });
+    expect(verificationYield(changes, a, checks)).toEqual({ checked: 3, byPmid: { "123": 1 } });
+  });
+
   it("credits one result only when both its source and its current header have unique matching receipts", () => {
     const a = { event: "assign" as const, at: "", pool: "1", wave: "w", pmids: ["123"],
       sources: { "123": { pmcid: "PMC1", sha256: "xml", provider: "cache", tables: 1, supplements: 0 } } };
@@ -267,7 +278,7 @@ it("preserves worker spend after a coordinator rescue and keeps unresolved sibli
 });
 
 it("requires a paper disposition and keeps incomplete span receipts distinct from verified rows", async () => {
-  const { spanReceipt, unaccounted } = await import("./ingestion-ledger");
+  const { unaccounted } = await import("./ingestion-ledger");
   const merge = { event: "merge" as const, pool: "2", at: "", commit: "ab", dropped: ["2"] };
   expect(unaccounted([assign("2",["1","2"])],merge)).toEqual(["1"]);
   expect(unaccounted([assign("2",["1","2"])],{...merge,noCancerResults:["1"]})).toEqual([]);

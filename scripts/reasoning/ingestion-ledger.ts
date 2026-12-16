@@ -436,17 +436,22 @@ export type SpanCheck = { pmid: string; pmcid: string; result: string; status: s
 type Quote = { id: string; location?: string; quoteHash: string };
 type ChangedSpan = Quote & { pmid: string; header?: Quote };
 
+const matchedStatuses = new Set(["matched-body", "matched-table", "matched-footnote", "matched-figure-caption", "matched-supplement"]);
+const unmatchedStatuses = new Set(["mismatch", "xml-unavailable", "in-figure", "in-supplementary-appendix"]);
+
 export function spanReceipt(checks: SpanCheck[], options?: {strict?: boolean; supplements?: boolean}) {
   const statuses: Record<string,number> = {};
+  let matched = 0;
   for (const c of checks) {
-    const status = /^(matched-(body|table|footnote|supplement)|mismatch|xml-unavailable|in-figure|in-supplementary-appendix)$/.test(c.status) ? c.status : "other";
+    const verified = matchedStatuses.has(c.status);
+    if (verified) matched++;
+    const status = verified || unmatchedStatuses.has(c.status) ? c.status : "other";
     statuses[status] = (statuses[status] ?? 0) + 1;
   }
-  const matched = checks.filter(c => /^matched-(body|table|footnote|supplement)$/.test(c.status));
-  return { spans: checks.length, matched: matched.length, statuses,
+  return { spans: checks.length, matched, statuses,
     strict: typeof options?.strict === "boolean" ? options.strict : null,
     includeSupplements: typeof options?.supplements === "boolean" ? options.supplements : null,
-    supplements: matched.filter(c => c.status === "matched-supplement").length,
+    supplements: statuses["matched-supplement"] ?? 0,
     digest: createHash("sha256").update(JSON.stringify(checks)).digest("hex") };
 }
 
@@ -461,7 +466,7 @@ export function verificationYield(changes: ChangedSpan[], assignment: Assign, ch
       const c = matches[0];
       return matches.length === 1 && c.pmcid === source.pmcid && c.sha256 === source.sha256 &&
         c.location === quote.location && c.quoteHash === quote.quoteHash &&
-        (quote === row.header ? c.status === "matched-table" : /^matched-(body|table|footnote|supplement)$/.test(c.status));
+        (quote === row.header ? c.status === "matched-table" : matchedStatuses.has(c.status));
     };
     if (!verified(row) || (row.header && !verified(row.header))) continue;
     byPmid[row.pmid] = (byPmid[row.pmid] ?? 0) + 1;

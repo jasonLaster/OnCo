@@ -60,6 +60,49 @@ const NOT_OA = `<?xml version="1.0"?><ns4:errorBean xmlns:ns4="http://webservice
   "<errMsg>Article with id PMC456 is not open access one</errMsg></ns4:errorBean>";
 
 describe("supplement spans", () => {
+  it("uses the base caption only when a panel has no exact label in the same figure series", async () => {
+    const xml = article.replace("</body>", `
+      <fig><label>Figure 1</label><caption><p>Shared estimate 42%.</p></caption></fig>
+      <fig><label>Fig. 1a</label><caption><p>Panel estimate 36%.</p></caption></fig>
+      <fig><label>Figure 1b</label><graphic/></fig>
+      <fig><label>Extended Data Fig. 4</label><caption><p>Extended estimate 17%.</p></caption></fig></body>`);
+    const checks = await verifyPaper("123", spans([
+      ["Figure 1d caption", "Shared estimate 42%."],
+      ["Extended Data Fig. 4b caption", "Extended estimate 17%."],
+      ["Figure 1A caption", "Panel estimate 36%."],
+      ["Figure 1a caption", "Shared estimate 42%."],
+      ["Figure 1b caption", "Shared estimate 42%."],
+      ["Figure 1d caption", "Panel estimate 36%."],
+      ["Figure 4b caption", "Extended estimate 17%."],
+      ["Extended Data Fig. 1d caption", "Shared estimate 42%."],
+      ["Figure 1d caption", "12 vs 21"],
+    ]), async () => new Response(xml), false);
+    expect(checks.slice(0, 3).map(c => c.status)).toEqual(Array(3).fill("matched-figure-caption"));
+    for (const check of checks.slice(3)) expect(check.status, check.location).toBe("in-figure");
+  });
+
+  it("keeps literal pipes inside whole cells of one JATS row", async () => {
+    const xml = article.replace("</body>", `
+      <table-wrap><label>Extended Data Table 3</label><table>
+        <tr><td>Germ Cell Tumor | Mixed Germ Cell Tumor (142)</td><td>2.47</td><td>0.60</td>
+          <td>4.12</td><td>11.84</td><td>3.76E−05</td></tr>
+        <tr><td>Other</td><td>3.75</td></tr>
+      </table></table-wrap></body>`);
+    const label = "Germ Cell Tumor | Mixed Germ Cell Tumor (142)";
+    const row = label + " | 2.47 | 0.60 | 4.12 | 11.84 | 3.76E-05";
+    const checks = await verifyPaper("123", spans([
+      ["Extended Data Table 3", row],
+      ["Extended Data Table 3", label + " | 2.47"],
+      ["Extended Data Table 3", "Mixed Germ Cell Tumor (142) | 2.47"],
+      ["Extended Data Table 3", label + " | 2.4"],
+      ["Extended Data Table 3", label + " | 0.60 | 2.47"],
+      ["Extended Data Table 3", row + " | Other"],
+      ["Extended Data Table 4", row],
+    ]), async () => new Response(xml), false);
+    expect(checks.slice(0, 2).map(c => c.status)).toEqual(["matched-table", "matched-table"]);
+    for (const check of checks.slice(2)) expect(check.status, check.location).toBe("in-supplementary-appendix");
+  });
+
   it("checks the named inline Extended Data table before looking for an appendix", async () => {
     const xml = article.replace("</body>", `
       <table-wrap><label>Table 3</label><table><tr><td>Arm</td><td>10</td></tr></table></table-wrap>

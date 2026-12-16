@@ -1,5 +1,5 @@
 #!/bin/sh
 # Git remains authoritative. Queue the exact tree before returning, even when Convex is down.
 [ -n "${ONCO_MIRROR_SITE:-}" ] || [ -f packages/convex-mirror/.convex/onco-local.json ] || exit 0
-python3 packages/convex-mirror/mirror.py enqueue HEAD || echo >&2 'Convex mirror enqueue failed. Replay this commit with mirror:sync.'
+bun run packages/convex-mirror/src/mirror.ts enqueue HEAD || echo >&2 'Convex mirror enqueue failed. Replay this commit with mirror:sync.'
 exit 0

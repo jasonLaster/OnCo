@@ -20,6 +20,9 @@ worktrees running Node at once ran the host out of memory; `tsc` alone peaks nea
 validate,typecheck,lint` runs the three repository gates; `--pull <path>` copies an output into the trace at
 `~/.onco-modal/traces/<run>/`. The laptop keeps `git`, `rg`, `curl`, small `python3` scripts and file edits.
 
+For one route, use `--cmd "anchors=npx vitest run src/app/nested-anchors.test.ts -t 'countries/np/page.tsx'"` and replace the path with the route to check.
+For the full suite including all routes in `nested-anchors.test.ts`, use `--gates vitest`. Each shard requests four cores. A standalone `--cmd` requests one.
+
 ## The audit
 
 ```

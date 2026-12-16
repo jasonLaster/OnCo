@@ -91,7 +91,7 @@ CONVEX_AGENT_MODE=anonymous ./node_modules/.bin/convex dev --local-cloud-port 34
 
 # Two dumps, one a commit (Modal; 151 s and 3,685 MB for the newer one)
 onco_modal.py run --worktree "$PWD" \
-  --cmd "dump=npx tsx scripts/convex/phase3-dump.ts phase3-out && node scripts/convex/build-graph-schema.mjs --check" \
+  --cmd "dump=npx tsx scripts/convex/phase3-dump.ts phase3-out" \
   --pull phase3-out/dump.tsv.gz --pull phase3-out/git.json
 
 # One shadow integration
@@ -470,6 +470,10 @@ Nothing else was excluded or masked.
   The likeliest cause is that the entity corpus takes its copy of a paper's rows before pool 121 appends to
   them; that was not traced further. Whether the built pages show the shorter list was not checked, and nothing
   was changed. A loader that fills `reportedResults` from an edition would print the longer one.
+  **Since closed.** `2a4cc8b2f` assembles the pool readings before anything can read `paperResults`. At
+  `29e9ded65` the four records carry 30, 32, 24 and 15 rows, with 6, 7, 5 and 4 of pool 121 among them, byte for
+  byte what `paperResults` holds, and of the 2,115 paper records in `ALL_INPUTS` that carry `reportedResults`
+  none differs from `paperResults` for its PubMed id (`~/.onco-convex/decision-e-run1/pool121.json`).
 - **Memory.** The Ask job peaked at 10.6 GB, the payloads job at 7.5 GB and the decisions job at 5.6 GB, each
   holding four copies. They ran on Modal's default request and burst above it.
 
@@ -524,7 +528,8 @@ Nothing in this phase needed a decision, and none was taken. Cutover is blocked 
   form, as here.
 - **B.** Whether Convex keeps a raw-row copy. **C.** Whether staged rows are kept after promotion.
 - **D.** The order of applicability notes. Section 3 measures what it changes in what a reader is served.
-- **E.** Give the schemas a module of their own, so the generated bundle can go.
+- **E.** Give the schemas a module of their own, so the generated bundle can go. **Taken** since: see
+  [Decision E, taken](PHASE-3.md#decision-e-taken-the-bundle-is-gone).
 - **F.** Who holds which token.
 - **The loader**: reading `paperResults` and the argument graph from an edition's two files in place of
   `src/data`. It is a product-classified change and was not written. Section 3 is the evidence for what it would

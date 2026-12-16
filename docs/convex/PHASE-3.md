@@ -30,8 +30,9 @@ recorded conflict):
   open it, and the route refuses to load if one does not.
 - `convex/kinds.js` and `convex/graphSchema.js`: ten kinds, each with the Zod schema that decides whether a body
   is one. `convex/resultSchema.js` is gone; `kinds.js` replaces it.
-- `convex/lib/graphSchemaBundle.js`: **generated**. The argument-graph schemas of `src/lib/reasoning`, bundled
-  by `scripts/convex/build-graph-schema.mjs`. See [why](#why-the-schemas-are-pre-bundled).
+- `convex/lib/graphSchemaBundle.js`: **generated**, and since deleted. It held the argument-graph schemas of
+  `src/lib/reasoning`, bundled by `scripts/convex/build-graph-schema.mjs`. See
+  [why](#why-the-schemas-are-pre-bundled) and [what replaced it](#decision-e-taken-the-bundle-is-gone).
 - `evidence.py`: `plan-shadow`, `diff`, `publish`, `tokens`, `materialise-graph`, `compare-dump`, and `--as
   SCOPE` to run one command with one scope's token.
 - `phase3.py`: the measured run below, start to finish, against an empty deployment.
@@ -54,7 +55,7 @@ CONVEX_AGENT_MODE=anonymous ./node_modules/.bin/convex dev --local-cloud-port 34
 
 # Everything the pools build, a line a record, with git's fingerprints (Modal; 84 s, 3,469 MB)
 onco_modal.py run --worktree "$PWD" --gates typecheck,lint \
-  --cmd "dump=npx tsx scripts/convex/phase3-dump.ts phase3-out && node scripts/convex/build-graph-schema.mjs --check" \
+  --cmd "dump=npx tsx scripts/convex/phase3-dump.ts phase3-out" \
   --pull phase3-out/dump.tsv.gz --pull phase3-out/git.json
 
 # Import, edition, parity, resync, retirement, restore, scopes, storage (local; 5 minutes)
@@ -226,6 +227,9 @@ whose five exports throw if anything reads them, and writes one module of 195,87
 SHA-256 of each of the 13 source files it was built from. `build-graph-schema.mjs --check` fails when any has
 changed, the Modal dump runs that check, and `phase3.py` refuses to start on a stale bundle. The deployment does
 not check it for itself. See decision E.
+
+That was the code this phase measured. The bundle, its build script, the stub and the check have since been
+deleted: see [Decision E, taken](#decision-e-taken-the-bundle-is-gone).
 
 ### The measured run
 
@@ -411,7 +415,9 @@ The edit to that defeater was made by the test, in a copy of the dump, and was r
   today. If either drifts, the eight-line comparison fails, which is the right failure, and the mirror must then
   be brought back into step. The rebuild also takes the cancer hierarchy from git's entities, which are out of
   the proposal's scope.
-- **The deployed schema bundle is checked by the driver, not by the deployment.**
+- **The deployed schema bundle is checked by the driver, not by the deployment.** Since decision E there is no
+  bundle and no check. What is left of this limit is under
+  [Decision E, taken](#decision-e-taken-the-bundle-is-gone).
 - `history` returns at most 200 revisions of one record. Pool planning refuses a group of more than 4,000 live
   records; the largest today is 1,888.
 - The driver still writes to loopback only. Scopes are the precondition for a hosted run, not the run.
@@ -452,6 +458,68 @@ New from Phase 3A:
 - **E. Give the schemas a module of their own.** If `src/lib/reasoning` kept its Zod schemas apart from the
   analysis that reaches the corpus, Convex could import them as it imports `paper-result.ts`, and the generated
   bundle, its stub and its freshness check would all go. It is a product-classified change with no change in
-  behaviour, so it needs the owner's word.
+  behaviour, so it needs the owner's word. **Taken**: see below.
 - **F. Who holds which token.** The scopes exist. Which agent or person gets `stage`, which gets `promote`,
   and whether `promote` and `export` are ever the same holder, is policy and is not decided by the code.
+
+## Decision E, taken: the bundle is gone
+
+*15 December 2026, on `29e9ded65`, which holds [Phase 3B](PHASE-3B.md). Nothing was pushed or deployed, and the
+shared local Convex on ports 3210 and 3211 was not used.*
+
+`2a4cc8b2f` gave the Zod schemas modules of their own: `src/lib/reasoning/schemas.ts`, over `argument-schema.ts`
+and `decision-schema.ts`, with nothing of the analysis in them. `convex/graphSchema.js` now imports that file as
+`kinds.js` has imported `paper-result.ts` since Phase 0, so a field added to a schema reaches the deployment at
+its next push with nothing to rebuild.
+
+Deleted: `convex/lib/graphSchemaBundle.js` (196,595 bytes, checked in), `scripts/convex/build-graph-schema.mjs`,
+`scripts/convex/graph-schema-entry.ts`, and `schema_bundle_stale` in `evidence.py` with its four callers
+(`plan-shadow` in `evidence.py`, `sync` and `restore` in `shadow_sync.py`, and `phase3.py`).
+
+**What Convex's bundler does with the import.** It follows it out of `convex/` without complaint. The push holds
+eight files of `src/lib` (`paper-result.ts`, `effect-time.ts`, and `schemas.ts`, `argument-schema.ts`,
+`decision-schema.ts`, `inferences.ts`, `intervention.ts` and `situation.ts` of `reasoning`) and none of
+`src/data`. It is 891,563 bytes of JavaScript in 28 modules; with the generated bundle it was 977,960 in 30
+(`convex dev --once --debug-bundle-path`, both measured on this commit).
+
+**The one change under `src`.** `argument-schema.ts` and `schemas.ts` imported `@/lib/paper-result`. Convex's
+bundler resolves that alias, because it reads the `tsconfig.json` nearest each file. Convex's own typecheck does
+not: `tsc --noEmit -p packages/convex-mirror/convex/tsconfig.json` stopped on
+
+```
+src/lib/reasoning/argument-schema.ts(2,48): error TS2307: Cannot find module '@/lib/paper-result' or its corresponding type declarations.
+src/lib/reasoning/schemas.ts(8,76): error TS2307: Cannot find module '@/lib/paper-result' or its corresponding type declarations.
+```
+
+Both now import `../paper-result`, and that typecheck exits 0 with `convex/tsconfig.json` unchanged. Nothing else
+under `src` was touched. (`convex dev --typecheck enable` cannot run that check in this package, which does not
+install `tsc`: it stops on "No `tsc` binary found". The documented start disables it.)
+
+**What Node does with it.** Node does not load the import as it stands: the schema modules are TypeScript with
+extensionless imports. So `test/graph-schema.test.mjs` bundles `kinds.js` and `graphSchema.js` with esbuild, as
+Convex does, and reads what the bundle was made from before it runs it. It fails if any file of `src/data` or
+`src/components`, `patient-safety.ts`, `argument.ts` or `decision.ts` is among the inputs, if a `@/` import is,
+or if a kind's schema is not the very object `schemas.ts` exports. `src/lib/reasoning/schemas.test.ts` holds the
+same line from the other side. Still 15 Node tests, 3 of them these.
+
+**What is no longer checked.** The old check compared the bundle with the checkout, never with the deployment,
+so a deployment pushed from an older checkout passed it then and is unchecked now. `convex dev` pushes again
+when a schema file under `src` changes (observed: touching `decision-schema.ts` pushed once). A deployment left
+without `convex dev` running holds the schemas of its last push, and nothing reports that.
+
+**Measured.** An anonymous local deployment in a scratch project directory on ports 3610 and 3611, stopped and
+deleted afterwards.
+
+- `ONCO_EVIDENCE_TEST=1 python3 -m unittest discover -s packages/convex-mirror -p "test_evidence.py"`: 36 run,
+  35 pass, 1 skipped (the recovery drill, which needs a second deployment). 11.9 s.
+- The whole corpus of this commit through `shadow_sync.py sync`: 143,278 records staged, each checked inside
+  Convex by its kind's schema, none refused (61,694 `paper-result`, 25,162 `claim`, 24,771 `binding`, 24,444
+  `defeater`, 5,975 `cohort`, 919 `model-input`, 141 `consumer`, 77 `decision-model`, 72 `slice`, 23
+  `cohort-protocol`), and the 86 records the live tests had left were retired. The exported edition is the dump record
+  for record: 0 missing, 0 extra, 0 differing. 202 s, 906 calls. The eight fingerprints were not rebuilt.
+- Modal, one batch: `npm run typecheck` exit 0, `npm run lint` exit 0 (40 warnings, none in these files, no
+  errors), `schemas.test.ts` and `paper-results-import-order.test.ts` 2 of 2, the dump, and the 15 Node tests on
+  Linux.
+
+Traces on the machine that ran this: `~/.onco-convex/decision-e-run1/receipt.json` and the Modal run
+`~/.onco-modal/traces/20261215-225514-t3-convex-retire-graph-schema-bundle-modal-42ff`.

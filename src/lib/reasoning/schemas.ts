@@ -5,7 +5,7 @@ import { DecisionModelSchema } from "./decision-schema";
 
 export * from "./argument-schema";
 export * from "./decision-schema";
-export { PaperResultSchema, type PaperResult, type PaperResultInput } from "@/lib/paper-result";
+export { PaperResultSchema, type PaperResult, type PaperResultInput } from "../paper-result";
 export { INFERENCES } from "./inferences";
 export { InterventionItemSchema, InterventionSchema, PriorLineSchema } from "./intervention";
 export { SituationSchema, SituationOrUnionSchema } from "./situation";

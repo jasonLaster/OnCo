@@ -1,11 +1,11 @@
-// The argument graph's kinds. Their schemas are the ones in src/lib/reasoning, bundled by
-// scripts/convex/build-graph-schema.mjs because a direct import would carry the corpus with it.
+// The argument graph's kinds. Their schemas are the ones in src/lib/reasoning, imported as kinds.js imports
+// paper-result.ts: schemas.ts holds the validators apart from the analysis, so nothing of the corpus comes with it.
 import { z } from "zod";
 import { COLLECTIONS } from "./lib/collections.js";
 import {
   ClaimSchema, CohortSchema, ConsumerSchema, DecisionModelSchema, DefeaterSchema, EnrolmentEnvelopeSchema,
   ModelInputSchema, ResultBindingSchema,
-} from "./lib/graphSchemaBundle.js";
+} from "../../../src/lib/reasoning/schemas";
 
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "ids are kebab-case");
 

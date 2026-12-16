@@ -44,9 +44,6 @@ def main():
     client = Client(saved["site"], saved["token"])
     if client("tip")["seq"] or client("kinds"):
         raise SystemExit("The deployment is not empty")
-    stale = evidence.schema_bundle_stale(HERE.parent.parent)
-    if stale:
-        raise SystemExit("The graph schema bundle is stale: " + ", ".join(stale))
     schema = evidence.git("rev-parse", "HEAD")
     results = dict(commit=schema)
 

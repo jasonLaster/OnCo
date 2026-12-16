@@ -31,6 +31,17 @@ it("prints each repeated --field in order with the same JSON as a single request
     .toBe(fields.map(field => describeKind(kind, field) + "\n").join(""));
 });
 
+it("prints kinds in request order and applies every requested field to each kind", () => {
+  const run = (...args: string[]) => execFileSync(process.execPath,
+    ["--import", "tsx", "scripts/reasoning/pool-kit.ts", ...args], { encoding: "utf8" });
+  const kinds = ["relative-effect", "observed-proportion"];
+  const args = ["--kind", kinds[0], "--kind=" + kinds[1]];
+  expect(run("--kind", kinds[0])).toBe(describeKind(kinds[0]) + "\n");
+  expect(run(...args)).toBe(kinds.map(k => describeKind(k) + "\n").join(""));
+  expect(run(...args, "--field", "kind", "--field", "source"))
+    .toBe(kinds.map(k => describeKind(k, ["kind", "source"]) + "\n").join(""));
+});
+
 it("prints live enums, the lineage rule and both table shapes within eight examples", () => {
   const output = kit();
   expect(output).toContain("analysis (if stated): " + JSON.parse(describeKind("relative-effect", "analysis")).enum.join("|"));

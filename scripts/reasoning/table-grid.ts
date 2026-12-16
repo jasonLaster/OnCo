@@ -1,14 +1,15 @@
 /**
  * npx tsx scripts/reasoning/table-grid.ts --pmid 33507256 --pmcid PMC7844597 [--table "Table 1"] [--json]
- * Offline. Paths interpret geometry, never form quotations. Only rows in candidates have BOTH
- * quotes matched against the identified XML. The independent strict fetch is still required.
+ * Offline. Paths interpret geometry, never form quotations. Look up columns[].contextHeaderRow
+ * in headers by physical row. Candidate rows and footnotes match the identified XML locally.
+ * The independent strict fetch is still required.
  */
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { selectTable } from "./jats-text";
+import { selectTable, squash } from "./jats-text";
 import { checkedArticle, classify, tableText } from "./verify-fulltext-spans";
 
 const number = String.raw`[+-]?(?:\d+(?:\.\d+)?|\.\d+)`;
@@ -63,7 +64,8 @@ function readGeometry(wrap: Element) {
   const occupied: number[] = [];
   return [...wrap.querySelectorAll("tr")].map((tr, index) => {
     const nodes = [...tr.querySelectorAll(":scope > th, :scope > td")];
-    const header = !!tr.closest("thead") || (nodes.length > 0 && nodes.every(c => c.matches("th")));
+    const header = tr.closest("thead") ? "thead"
+      : nodes.length && nodes.every(c => c.matches("th")) ? "all-th" : undefined;
     const flags: string[] = [];
     let cursor = 0;
     const cells = nodes.map(node => {
@@ -99,13 +101,42 @@ type Geometry = ReturnType<typeof readGeometry>;
 type Article = ReturnType<typeof checkedArticle>["article"];
 type Cell = Omit<Geometry[number]["cells"][number], "input"> & { parsed: ReturnType<typeof parseCell> };
 
-function checkNumbers(cells: Cell[], paths: string[][], totals: Map<number, number>, flags: string[]) {
+const ci = /\b(?:CI|confidence interval)\b/i;
+
+function point(v: Cell["parsed"]) {
+  if ("value" in v && !v.bound && v.kind !== "p-value") return v.value;
+}
+
+function count(v: Cell["parsed"]) {
+  if (v.kind === "n-percent") return v.n;
+  if (v.kind === "number" && !v.bound && Number.isInteger(v.value)) return v.value;
+}
+
+function checkNumbers(cells: Cell[], paths: string[][], totals: Map<number, number>, flags: string[], caption: string) {
+  const byColumn = new Map(cells.filter(c => c.colspan === 1).map(c => [c.column, c.parsed]));
+  const valueAt = (column: number) => {
+    const v = byColumn.get(column);
+    return v && point(v);
+  };
   for (const cell of cells) {
     const { column, parsed: v } = cell;
     const path = paths[column - 1] ?? [], heading = path.join(" ");
     const flag = (name: string) => flags.push(`c${column}:${name}`);
     if (v.kind === "missing" && pColumn.test(heading)) flag(cell.text ? "missing-or-ns-p" : "blank-p");
     if ("low" in v && v.low !== undefined && v.high !== undefined && v.low > v.high) flag("reversed-bounds");
+    // Rounding can explain equality. Check only labelled CIs, never IQRs or ranges.
+    if (v.kind === "interval" && v.low <= v.high && ci.test(heading + " " + cell.text)) {
+      const estimate = v.estimate ?? valueAt(column - 1);
+      if (estimate !== undefined && (v.low >= estimate || v.high <= estimate)) flag("ci-bound");
+    }
+    // A merged CI heading often has two leaves. Require contiguous physical values
+    // so a missing or spanning cell cannot shift a bound onto another estimate.
+    const next = paths[column]?.join(" ") ?? "";
+    if (ci.test(heading + " " + next) && /\blower\b/i.test(heading) && /\bupper\b/i.test(next)) {
+      const estimate = valueAt(column - 1), low = valueAt(column), high = valueAt(column + 1);
+      if (estimate !== undefined && low !== undefined && low >= estimate) flag("ci-bound");
+      if (estimate !== undefined && high !== undefined && high <= estimate) flags.push("c" + (column + 1) + ":ci-bound");
+    }
     if (v.kind === "p-value" && (v.value < 0 || v.value > 1)) flag("invalid-p");
     if (v.kind === "p-value" && !v.value && !v.bound) flag("rounded-zero-p");
     if (v.kind === "n-percent") {
@@ -120,88 +151,147 @@ function checkNumbers(cells: Cell[], paths: string[][], totals: Map<number, numb
     // Only compare like siblings under the same merged heading. A mismatch is a review
     // prompt: categories may overlap. Never repair the published values automatically.
     if (/^total\b/i.test(path.at(-1) ?? "")) {
-      const siblings = cells.filter(c => c.column > 1 && c.column < column &&
-        paths[c.column - 1]?.slice(0, -1).join("|") === path.slice(0, -1).join("|"));
-      const count = (x: Cell["parsed"]) => x.kind === "n-percent" ? x.n :
-        x.kind === "number" && Number.isInteger(x.value) ? x.value : undefined;
-      const counts = siblings.map(c => count(c.parsed));
-      if (counts.length >= 2 && counts.every(n => n !== undefined) && count(v) !== undefined &&
-          counts.reduce((a, b) => a + b, 0) !== count(v)) flag("check-total");
+      if (cell.colspan !== 1) continue;
+      const siblings = cells.filter(c => {
+        const other = paths[c.column - 1] ?? [];
+        return c.column !== column && c.colspan === 1 && other.length === path.length &&
+          other.slice(0, -1).every((part, i) => part === path[i]) &&
+          !/\b(?:total|years?|age|id|code|CI|ratio)\b/i.test(other.at(-1) ?? "");
+      });
+      // A population rate can legitimately fall between subgroup rates.
+      // For rates only, flag a total below the entire reported range.
+      const rate = /\b(?:rates?\b|per\s+\d)/i.test(heading + " " + caption);
+      const measure = rate ? point : count;
+      const total = measure(v);
+      if (total === undefined) continue;
+      const values = siblings.map(c => measure(c.parsed)).filter(n => n !== undefined);
+      if (rate ? values.length >= 2 && values.every(n => n > total)
+        : values.some(n => n > total)) flag("total-below-subgroup");
+      const counts = siblings.filter(c => c.column > 1 && c.column < column).map(c => count(c.parsed));
+      if (!rate && counts.length >= 2 && counts.every(n => n !== undefined) &&
+          counts.reduce((a, b) => a + b, 0) !== total) flag("check-total");
     }
   }
 }
 
-function buildTable(article: Article, index: number, layout: Geometry, pmcid: string) {
+// Some publishers use one <fn> per note, others a single footer with marked
+// paragraphs. Split only at real paragraph boundaries and keep every marker.
+function readFootnotes(nodes: Element[]) {
+  return nodes.flatMap(node => {
+    const text = squash(node.textContent ?? "");
+    if (!text) return [];
+    const paragraphs = [...node.querySelectorAll(":scope > p")];
+    const parts = node.matches("table-wrap-foot") &&
+      squash(paragraphs.map(p => p.textContent).join(" ")) === text ? paragraphs : [node];
+    return parts.map(part => {
+      const marker = part.querySelector(":scope > label, :scope > sup:first-child")?.textContent?.trim();
+      return { text: squash(part.textContent ?? ""), marker };
+    });
+  });
+}
+
+function buildTable(article: Article, index: number, layout: Geometry, footnotes: ReturnType<typeof readFootnotes>, pmcid: string) {
   const table = article.tables[index], { label, caption, notes, number } = table;
   const location = number ? "Table " + number : label;
   const url = `https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/`;
   const paths: string[][] = [], totals = new Map<number, number>();
-  const headers: { location: string; text: string }[] = [];
+  const headers: { row: number; kind: string; location: string; text: string }[] = [];
   const problems: string[] = [];
   if (!layout.length) problems.push("no-xml-rows");
   const numbered = number && /^table\s*\d+[a-z]?\b/i.test(label);
   if (!numbered) problems.push("unnumbered-or-supplementary");
   if (number && article.tables.filter(t => t.number === number).length > 1) problems.push("duplicate-number");
+  const identifiable = numbered && !problems.includes("duplicate-number");
+  const footnoteCandidates = [], uncheckedFootnotes = [];
+  for (const { text, marker } of footnotes) {
+    const span = { location: location + " footnote" + (marker ? " " + marker : ""), text };
+    if (identifiable && text.length <= 4000 && classify({ section: "full-text", ...span }, article) === "matched-footnote")
+      footnoteCandidates.push(span);
+    else uncheckedFootnotes.push(text);
+  }
   const quote = (r: Geometry[number]) => r.cells.map((c, i) => {
     const original = table.rows[r.row - 1][i];
     return tableText(c.text) === tableText(original) ? c.text : original;
   }).join(" | ");
   // A later all-th divider must not retroactively become a heading for earlier values.
-  const firstBody = layout.findIndex(r => !r.header);
+  const firstBody = layout.findIndex(r => !r.header || (layout[0].header === "thead" && r.header !== "thead"));
   const head = layout.slice(0, firstBody < 0 ? layout.length : firstBody);
   const uncheckedHeaders: string[] = [];
   const width = Math.max(0, ...head.map(r => r.width));
+  const columns = Array.from({ length: width }, (_, i) => ({
+    column: i + 1, headerRows: [] as number[], contextHeaderRow: undefined as number | undefined,
+  }));
+  const priorities: number[] = [];
   for (const r of head) {
+    const text = quote(r);
+    if (r.flags.length || r.width !== width) problems.push(`r${r.row}:irregular-header`);
+    const checked = identifiable && text.length <= 700 && !r.cells.some(c => c.text.includes("|")) &&
+      classify({ section: "full-text", location, text }, article, true) === "matched-table";
+    if (checked && r.header) headers.push({ row: r.row, kind: r.header, location, text });
+    else uncheckedHeaders.push(text);
     for (const c of r.cells) {
+      const n = /\bn\s*=\s*(\d+)\b/i.exec(numeric(c.input));
+      const priority = n ? 3 : /\bper\s+\d/i.test(c.input) ? 2
+        : /\b(?:years?|months?|weeks?|days?|hours?)\b|%/i.test(c.input) ? 1 : 0;
       for (let i = c.column - 1; i < c.column - 1 + c.colspan; i++) {
         const path = paths[i] ??= [];
         if (c.text) path.push(c.text);
-        const n = /\bn\s*=\s*(\d+)\b/i.exec(numeric(c.input));
         if (n && c.colspan === 1) totals.set(i + 1, +n[1]);
+        if (!checked || !c.text) continue;
+        // Score this cell, not the whole row. A neighbouring arm's n does
+        // not apply here. On a tie prefer the more specific (lower) heading.
+        columns[i].headerRows.push(r.row);
+        if (priority >= (priorities[i] ?? 0)) {
+          columns[i].contextHeaderRow = r.row;
+          priorities[i] = priority;
+        }
       }
     }
-    const text = quote(r);
-    if (r.flags.length || r.width !== width) problems.push(`r${r.row}:irregular-header`);
-    if (numbered && text.length <= 700 && !r.cells.some(c => c.text.includes("|")) &&
-        classify({ section: "full-text", location, text }, article, true) === "matched-table")
-      headers.push({ location, text });
-    else uncheckedHeaders.push(text);
   }
   if (!headers.length) problems.push("no-verifiable-header");
-  // A contextHeader is a single physical row. Prefer the one carrying sample sizes,
-  // otherwise the leaf headings. Keep all other checked choices available separately.
-  const contextHeader = headers.findLast(h => /\bn\s*=/i.test(h.text)) ?? headers.at(-1);
+  // Preserve a plain, schema-ready default quote. For a particular result,
+  // use the physical row chosen for its column, never a concatenated path.
+  const best = headers.findLast(h => /\bn\s*=|\bper\s+\d/i.test(h.text)) ?? headers.at(-1);
+  const contextHeader = best && { location, text: best.text };
+  let laterHeading = false;
   const candidates = [], leads = [];
   for (const r of layout.slice(head.length)) {
     const flags = [...r.flags], text = quote(r);
-    if (r.header) flags.push("later-heading");
+    if (r.header) {
+      flags.push("later-heading");
+      laterHeading = true;
+    }
     if (width && r.width !== width) flags.push("width-mismatch");
     const stub = r.cells[0]?.column === 1 ? r.cells[0].input : "";
     const cells: Cell[] = r.cells.map(({ input, ...c }) => ({
-      ...c, parsed: parseCell(input, paths[c.column - 1]?.join(" "), c.column === 1 ? "" : stub),
+      ...c, parsed: parseCell(input, laterHeading ? "" : paths[c.column - 1]?.join(" "), c.column === 1 ? "" : stub),
     }));
     if (/^total\s*\(\s*n\s*\)$/i.test(stub)) for (const c of cells) {
       if (c.parsed.kind === "number" && Number.isInteger(c.parsed.value) && !totals.has(c.column))
         totals.set(c.column, c.parsed.value);
     }
-    checkNumbers(cells, paths, totals, flags);
+    // A body divider can switch outcomes (PFS to OS). Do not carry the first
+    // block's denominators, labels or checked header into the next block.
+    if (!laterHeading) checkNumbers(cells, paths, totals, flags, caption);
     const row = { row: r.row, cells, flags };
     const source = { section: "full-text" as const, url, location, text };
-    if (!r.header && contextHeader && !problems.includes("duplicate-number") && text.length <= 4000 &&
+    if (!laterHeading && contextHeader && text.length <= 4000 &&
         !r.cells.some(c => c.text.includes("|")) && classify(source, article) === "matched-table")
       candidates.push({ ...row, source, contextHeader });
     else leads.push({ ...row, text });
   }
-  return { index: index + 1, label, caption, notes, paths, headers, uncheckedHeaders, problems, candidates, leads };
+  return { index: index + 1, label, caption, notes, footnoteCandidates, uncheckedFootnotes,
+    paths, columns, headers, uncheckedHeaders, problems, candidates, leads };
 }
 
 export function tableGrid(xml: string, pmid: string, pmcid: string, selectors?: string[]) {
-  const layouts: Geometry[] = [];
-  const { article, sha256 } = checkedArticle(xml, { pmid, pmcid }, "cache", wrap => layouts.push(readGeometry(wrap)));
+  const layouts: { rows: Geometry; footnotes: ReturnType<typeof readFootnotes> }[] = [];
+  const { article, sha256 } = checkedArticle(xml, { pmid, pmcid }, "cache", (wrap, notes) =>
+    layouts.push({ rows: readGeometry(wrap), footnotes: readFootnotes(notes) }));
   const selected = selectors?.map(s => selectTable(article.tables, s)) ?? article.tables;
   const tables = selected.map(t => {
     const index = article.tables.indexOf(t);
-    return buildTable(article, index, layouts[index], pmcid);
+    return buildTable(article, index, layouts[index].rows, layouts[index].footnotes, pmcid);
   });
   return { pmid, pmcid, sha256, tables };
 }
@@ -212,13 +302,17 @@ export function formatGrid(grid: ReturnType<typeof tableGrid>) {
     lines.push(`${t.label} ${t.caption}`, ...t.problems.map(p => "! " + p));
     if (t.paths.some(p => p.length > 1)) lines.push("columns " + t.paths.map(p => p.join(" > ")).join(" | "));
     for (const h of t.uncheckedHeaders) lines.push("? heading " + h);
-    for (const h of t.headers) lines.push((h === t.candidates[0]?.contextHeader ? "header " : "alt ") + h.text);
+    for (const h of t.headers) {
+      const targets = t.columns.filter(c => c.contextHeaderRow === h.row).map(c => "c" + c.column);
+      lines.push(`contextHeader r${h.row} (${h.kind})${targets.length ? " " + targets.join(",") : ""}: ${h.text}`);
+    }
     for (const r of [...t.candidates, ...t.leads].sort((a, b) => a.row - b.row)) {
       lines.push("source" in r ? r.source.text : "? " + r.text);
       const spans = r.cells.filter(c => c.colspan > 1 || c.rowspan > 1).map(c => `c${c.column}:${c.rowspan}x${c.colspan}`);
       if (spans.length || r.flags.length) lines.push(`! r${r.row} ` + [...spans, ...r.flags].join(" "));
     }
-    for (const note of t.notes) lines.push("note " + note);
+    for (const note of t.footnoteCandidates) lines.push(note.location + ": " + note.text);
+    for (const note of t.uncheckedFootnotes) lines.push("? footnote " + note);
   }
   return lines.join("\n");
 }

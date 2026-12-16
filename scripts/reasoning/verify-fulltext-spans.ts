@@ -72,9 +72,11 @@ export function readTable(wrap: Element) {
   return { label, caption, number, notes, rows, headers, text: normalize(rows.flat().map(tableText).join(" ")) };
 }
 
+type InspectTable = (wrap: Element, footnotes: Element[]) => void;
+
 /** Parse once per article. Separate structures before searching so that a
  * row, footnote, figure caption or supplement title cannot count as prose. */
-function parseArticle(xml: string, expected?: DocumentId, inspectTable?: (wrap: Element) => void) {
+function parseArticle(xml: string, expected?: DocumentId, inspectTable?: InspectTable) {
   const dom = new JSDOM(xml, { contentType: "text/xml" });
   try {
     const doc = dom.window.document;
@@ -101,9 +103,12 @@ function parseArticle(xml: string, expected?: DocumentId, inspectTable?: (wrap: 
     const text = content(article);
     for (const el of article.querySelectorAll("fig, supplementary-material")) el.replaceWith("\0");
     const tables = [...article.querySelectorAll("table-wrap")].map(wrap => {
+      // Retain the detached nodes for the grid only. The verifier still matches the
+      // original whole notes, even when a footer contains several marked paragraphs.
+      const footnotes = inspectTable ? [...wrap.querySelectorAll("fn, table-wrap-foot")] : [];
       const table = readTable(wrap);
       // Allow the grid to inspect geometry after the same exclusions, spacing and footnote removal.
-      inspectTable?.(wrap);
+      inspectTable?.(wrap, footnotes);
       return table;
     });
     for (const wrap of article.querySelectorAll("table-wrap")) wrap.replaceWith("\0");
@@ -209,7 +214,7 @@ export function loadPapers(dir = resolve("src/data")) {
 }
 
 /** Only accept an identified, nonempty article. The verifier always refetches, independently of the digest cache. */
-export function checkedArticle(xml: string, id: DocumentId, provider: string, inspectTable?: (wrap: Element) => void) {
+export function checkedArticle(xml: string, id: DocumentId, provider: string, inspectTable?: InspectTable) {
   const article = parseArticle(xml, id, inspectTable);
   return { article, provider, xml, sha256: createHash("sha256").update(xml).digest("hex") };
 }

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   chartDays, count, dayCost, headline, loadOps, pct, shortDay, sortFeedback, STATUS_LABEL, STATUS_ORDER, tokens, tokensByModel, usd, usdSmall, whenUtc,
-  type Loaded, type ModalDay, type OpsDashboard as Ops,
+  type Loaded, type ModalDay, type OpsDashboard as Ops, type SinkTrend,
 } from "@/lib/ops-dashboard";
 
 /**
@@ -23,14 +23,22 @@ export function OpsDashboard() {
   const [state, setState] = useState<Loaded>({ data: null, source: "loading" });
   useEffect(() => {
     let live = true;
-    loadOps(CONVEX_URL).then((s) => { if (live) setState(s); });
-    return () => { live = false; };
+    const refresh = async () => {
+      const next = await loadOps(CONVEX_URL);
+      if (live) setState(next);
+    };
+    void refresh();
+    const timer = CONVEX_URL ? window.setInterval(() => {
+      if (!document.hidden) void refresh();
+    }, 60_000) : undefined;
+    return () => { live = false; window.clearInterval(timer); };
   }, []);
   return <OpsDashboardView state={state} />;
 }
 
 const VIZ_STYLE = `
 .ops-viz { --ops-est: #257de0; --ops-billed: #f47230; }
+.ops-viz table[aria-labelledby] th:first-child { position: sticky; left: 0; background: var(--background); }
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .ops-viz { --ops-est: #338ced; --ops-billed: #e76624; } }
 [data-theme="dark"] .ops-viz { --ops-est: #338ced; --ops-billed: #e76624; }
 [data-theme="contrast"] .ops-viz { --ops-est: #ffffff; --ops-billed: #ffd400; }
@@ -47,7 +55,15 @@ function SourceNote({ state }: { state: Loaded }) {
       </p>
     );
   }
-  if (state.source === "live") return <p className="text-xs text-muted">Read from the operations database when you opened this page; the data was written {whenUtc(d.generatedAt)}.</p>;
+  if (state.source === "live") {
+    const names = { effortBreakdown: "reasoning effort", sinkTrends: "worker context", evalScoreboard: "eval coverage" };
+    return (
+      <p className="text-xs text-muted">
+        The operations database returned these figures {whenUtc(d.generatedAt)}.
+        {state.supplement && <> The snapshot from {whenUtc(state.supplement.generatedAt)} supplies {state.supplement.sections.map(k => names[k]).join(", ")}.</>}
+      </p>
+    );
+  }
   return (
     <p className="card p-3 text-sm">
       {d.fixture ? (
@@ -76,6 +92,9 @@ export function OpsDashboardView({ state }: { state: Loaded }) {
           <Spend d={d} />
           <Kinds d={d} />
           <Tokens d={d} />
+          <Effort d={d} />
+          <Residency d={d} />
+          <Scoreboard d={d} />
           <Feedback d={d} />
         </>
       )}
@@ -284,7 +303,7 @@ function Tokens({ d }: { d: Ops }) {
       <h2 id="ops-tokens" className="text-xl font-semibold tracking-tight">Model tokens and what they bought</h2>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Tile label="Modal spend per verified result" value={usdSmall(d.yield.costPerVerifiedResultUsd)} note="a result whose quotation matched its source" />
-        <Tile label="Uncached input tokens per verified result" value={tokens(d.yield.tokensPerVerifiedResult)} note="cache reads are cheaper and not counted here" />
+        <Tile label="Total tokens per verified result" value={tokens(d.yield.tokensPerVerifiedResult)} note="includes cache reads and output across all tasks" />
       </div>
       {models.length > 0 && (
         <>
@@ -322,6 +341,169 @@ function Tokens({ d }: { d: Ops }) {
               </tbody>
             </table>
           </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+const numberOrGap = (n: number | null) => n === null ? "unavailable" : count(n);
+const price = (n: number | null) => n === null ? "unavailable" : "$" + n.toLocaleString("en-GB", { maximumFractionDigits: 7 });
+
+function Effort({ d }: { d: Ops }) {
+  const rows = d.effortBreakdown;
+  return (
+    <section aria-labelledby="ops-effort" className="mt-10">
+      <h2 id="ops-effort" className="text-xl font-semibold tracking-tight">Reasoning effort and model efficiency</h2>
+      {!rows?.length ? <p className="mt-1 text-sm text-muted">No pool measurements are available.</p> : (
+        <>
+          <p className="mt-1 text-sm text-muted">
+            {count(rows.reduce((n, r) => n + r.pools, 0))} pools of papers across all recorded waves, excluding rescues and pools with multiple revisions.
+            The papers differ between settings, so these figures cannot isolate the effect of effort.
+          </p>
+          <div className="mt-3 overflow-x-auto">
+            <table aria-labelledby="ops-effort" className="w-full text-right text-sm tabular-nums">
+              <thead className="text-xs text-muted">
+                <tr><th scope="col" className="text-left">Model and effort</th>
+                  {["Pools", "Verified", "Verified per pool", "Uncached", "Cached", "Output", "Modal", "First batch passed"].map(label =>
+                    <th key={label} scope="col" className="py-2 pl-3 font-medium">{label}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r, i) => (
+                  <tr key={i} className="border-t border-border">
+                    <th scope="row" className="py-2 pr-2 text-left font-medium whitespace-nowrap">{r.model}<span className="block text-muted sm:inline"><span className="hidden sm:inline"> · </span>{r.reasoningEffort}</span></th>
+                    <td className="pl-3">{count(r.pools)}</td>
+                    <td className="pl-3">{numberOrGap(r.verifiedResults)}
+                      {r.verifiedPools > 0 && r.verifiedPools < r.pools && <small> in {r.verifiedPools} pools</small>}
+                    </td>
+                    <td className="pl-3">{numberOrGap(r.verifiedPerPool)}</td>
+                    <td className="pl-3">{numberOrGap(r.uncachedPerVerified)}</td>
+                    <td className="pl-3">{numberOrGap(r.cachedPerVerified)}</td>
+                    <td className="pl-3">{numberOrGap(r.outputPerVerified)}</td>
+                    <td className="pl-3">{price(r.modalUsdPerVerified)}</td>
+                    <td className="pl-3">{r.firstBatchPct === null ? "unavailable" : <>{r.firstBatchPct}% <span className="text-xs whitespace-nowrap text-muted">({r.passed}/{r.assessed})</span></>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-muted">
+            Token counts and estimated Modal spend are per verified result. Traces cover {count(rows.reduce((n, r) => n + r.pricedPools, 0))} pools.
+            We show a price when traces cover the whole group and verification is complete.
+            First batch counts pools that passed their first set of checks out of those assessed.
+          </p>
+        </>
+      )}
+    </section>
+  );
+}
+
+const SINKS = [
+  ["readFile", "Read file", "var(--ops-est)"], ["digest", "Digest", "var(--ops-billed)"],
+  ["poolKit", "Pool kit", "#159684"], ["other", "Other", "#9096a0"],
+] as const;
+
+function Profile({ row }: { row: SinkTrend }) {
+  const shares = row.shares;
+  if (!shares) return <span className="text-xs text-muted">unavailable</span>;
+  const summary = SINKS.map(([k, label]) => `${label} ${shares[k]}%`).join(", ");
+  return (
+    <svg role="img" aria-label={`${row.wave} context residency. ${summary}.`} className="h-4 w-full min-w-44 rounded-sm">
+      {SINKS.map(([k, label, fill], i) => {
+        const start = SINKS.slice(0, i).reduce((n, [key]) => n + shares[key], 0);
+        return <rect key={k} x={`${start}%`} width={`${shares[k]}%`} height="100%" fill={fill}><title>{`${label} ${shares[k]}%`}</title></rect>;
+      })}
+    </svg>
+  );
+}
+
+function Residency({ d }: { d: Ops }) {
+  const rows = d.sinkTrends;
+  return (
+    <section aria-labelledby="ops-residency" className="mt-10">
+      <h2 id="ops-residency" className="text-xl font-semibold tracking-tight">Worker context by wave</h2>
+      {!rows?.length ? <p className="mt-1 text-sm text-muted">No wave measurements are available.</p> : (
+        <>
+          <p className="mt-1 text-sm text-muted">
+            Residency measures how much space each tool’s output occupied and how long it stayed in context.
+            Each bar averages the recorded pools equally. Other includes small shares the ledger omits.
+          </p>
+          <div aria-hidden className="mt-2 flex flex-wrap gap-3 text-xs text-muted lg:hidden">
+            {SINKS.map(([k, label, fill]) => <span key={k}><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm" style={{ background: fill }} />{label}</span>)}
+          </div>
+          <div className="mt-3 overflow-x-auto">
+            <table aria-labelledby="ops-residency" className="w-full text-right text-sm tabular-nums">
+              <thead className="text-xs text-muted">
+                <tr>
+                  <th scope="col" className="text-left">Wave</th>
+                  <th scope="col" className="w-1/3 px-3 text-left font-medium">Share of residency</th>
+                  {SINKS.map(([k, label, fill]) => (
+                    <th key={k} scope="col" className="py-2 pl-3 font-medium whitespace-nowrap">
+                      <span aria-hidden className="mr-1 hidden h-2.5 w-2.5 rounded-sm lg:inline-block" style={{ background: fill }} />{label}
+                    </th>
+                  ))}
+                  <th scope="col" className="pl-3 font-medium">Pools recorded</th>
+                  <th scope="col" className="pl-3 font-medium">Verified</th>
+                  <th scope="col" className="pl-3 font-medium">Uncached per verified</th>
+                  <th scope="col" className="pl-3 font-medium">Modal per verified</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map(r => (
+                  <tr key={r.wave} className="border-t border-border">
+                    <th scope="row" className="py-2 pr-1 text-left font-medium whitespace-nowrap">{r.wave}</th>
+                    <td className="px-3"><Profile row={r} /></td>
+                    {SINKS.map(([k]) => <td key={k} className="pl-3">{r.shares ? r.shares[k] + "%" : "unavailable"}</td>)}
+                    <td className="pl-3">{r.sinkPools}/{r.pools}</td>
+                    <td className="pl-3">{numberOrGap(r.verifiedResults)}</td>
+                    <td className="pl-3">{numberOrGap(r.uncachedPerVerified)}</td>
+                    <td className="pl-3">{price(r.modalUsdPerVerified)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+function Scoreboard({ d }: { d: Ops }) {
+  const board = d.evalScoreboard;
+  return (
+    <section aria-labelledby="ops-evals" className="mt-10">
+      <h2 id="ops-evals" className="text-xl font-semibold tracking-tight">Eval coverage and scoreboard</h2>
+      <p className="mt-1 text-sm text-muted">
+        {board?.gapCount == null ? "The ranked gap count is unavailable." :
+          `The coverage audit ranked ${board.gapCount} gaps, including areas now tested.`}
+      </p>
+      {!board?.suites?.length ? <p className="mt-2 text-sm text-muted">No eval results are available.</p> : (
+        <>
+          <div className="mt-3 overflow-x-auto">
+            <table aria-labelledby="ops-evals" className="w-full min-w-xl text-left text-sm tabular-nums">
+              <thead className="text-xs text-muted">
+                <tr>{["Suite", "What it measures", "Required", "Measured", "Status"].map(label =>
+                  <th key={label} scope="col" className="py-2 pr-3 font-medium">{label}</th>)}</tr>
+              </thead>
+              <tbody>
+                {board.suites.map(r => (
+                  <tr key={r.suite} className="border-t border-border align-top">
+                    <th scope="row" className="py-2 pr-3 font-medium">{r.suite}</th>
+                    <td className="py-2 pr-3">{r.measure}</td>
+                    <td className="py-2 pr-3">{r.floor ?? "unavailable"}</td>
+                    <td className="py-2 pr-3">{r.measured ?? "unavailable"}</td>
+                    <td className="py-2 whitespace-nowrap"><span className="rounded-full border border-border px-2 py-0.5 text-xs">{r.status}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs text-muted">
+            Passing means the measured score met the requirement. A baseline gap means it fell short.
+            Ratcheted suites show the minimum set in tests, with no fresh score.
+          </p>
         </>
       )}
     </section>

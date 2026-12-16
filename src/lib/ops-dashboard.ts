@@ -3,7 +3,7 @@
  * what that buys in verified results, and the queue of improvements they have filed against the process.
  *
  * The owner asked for it on 15 December 2026, after Modal billed $469.73 over four days against a $10 daily budget.
- * The numbers come from a public Convex query, `ops:dashboard`, read in the reader's browser when the page opens,
+ * The numbers come from a public Convex query, `ops:dashboard`, read in the browser while the page is open,
  * because a page built from a snapshot shows whatever was true at the last build (the lesson of /admin/ on
  * 2 October 2026, see src/components/ProductQueue.tsx). When that source is not configured or cannot be reached,
  * the page reads `public/ops-dashboard.json`, the snapshot `ops.py snapshot` writes, and says so with its time.
@@ -44,8 +44,44 @@ export type FeedbackItem = {
   measuredEffect: string | null;
 };
 
-export type OpsDashboard = {
-  /** Set only on the hand-built fixture that stands in until the live source is connected. */
+type PoolYield = {
+  pools: number;
+  pricedPools: number;
+  verifiedResults: number | null;
+  uncachedPerVerified: number | null;
+  modalUsdPerVerified: number | null;
+};
+export type EffortRow = PoolYield & {
+  model: string;
+  reasoningEffort: string;
+  verifiedPools: number;
+  verifiedPerPool: number | null;
+  cachedPerVerified: number | null;
+  outputPerVerified: number | null;
+  passed: number;
+  assessed: number;
+  firstBatchPct: number | null;
+};
+export type SinkTrend = PoolYield & {
+  wave: string;
+  sinkPools: number;
+  shares: { readFile: number; digest: number; poolKit: number; other: number } | null;
+};
+export type EvalRow = {
+  suite: string;
+  measure: string;
+  floor: string | null;
+  measured: string | null;
+  status: "passing" | "baseline gap" | "ratcheted" | "unavailable";
+};
+export type Learning = {
+  effortBreakdown: EffortRow[];
+  sinkTrends: SinkTrend[];
+  evalScoreboard: { gapCount: number | null; suites: EvalRow[] };
+};
+
+export type OpsDashboard = Partial<Learning> & {
+  /** True only on the illustrative test fixture. */
   fixture?: boolean;
   generatedAt: string;
   budget: { modalDailyUsd: number };
@@ -57,7 +93,10 @@ export type OpsDashboard = {
 
 /** Where the numbers on screen came from. */
 export type OpsSource = "loading" | "live" | "snapshot" | "failed";
-export type Loaded = { data: OpsDashboard | null; source: OpsSource; reason?: string };
+export type Loaded = {
+  data: OpsDashboard | null; source: OpsSource; reason?: string;
+  supplement?: { generatedAt: string; sections: (keyof Learning)[] };
+};
 
 export const SNAPSHOT_URL = "/ops-dashboard.json";
 export const QUERY_PATH = "ops:dashboard";
@@ -72,7 +111,10 @@ export function isDashboard(v: unknown): v is OpsDashboard {
   return !!d && typeof d === "object" && typeof d.generatedAt === "string" && !!d.budget && typeof d.budget.modalDailyUsd === "number" &&
     !!d.modal && Array.isArray(d.modal.days) && Array.isArray(d.modal.byKind) && Array.isArray(d.modal.byBranchClass) &&
     !!d.tokens && Array.isArray(d.tokens.days) && Array.isArray(d.tokens.byTaskKind) && !!d.yield &&
-    !!d.feedback && Array.isArray(d.feedback.items) && !!d.feedback.byStatus;
+    !!d.feedback && Array.isArray(d.feedback.items) && !!d.feedback.byStatus &&
+    (d.effortBreakdown == null || Array.isArray(d.effortBreakdown)) &&
+    (d.sinkTrends == null || Array.isArray(d.sinkTrends)) &&
+    (d.evalScoreboard == null || Array.isArray(d.evalScoreboard.suites));
 }
 
 type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
@@ -115,7 +157,19 @@ export async function loadOps(convexUrl: string | undefined, f: Fetch = fetch): 
   let reason = "the live source is not connected yet";
   if (convexUrl) {
     try {
-      return { data: await readLive(convexUrl, f), source: "live" };
+      const data = await readLive(convexUrl, f);
+      const loaded: Loaded = { data, source: "live" };
+      const keys: (keyof Learning)[] = ["effortBreakdown", "sinkTrends", "evalScoreboard"];
+      if (keys.some(k => data[k] == null)) {
+        // Never replace live feedback, spend or an explicitly empty live section.
+        const snapshot = await readSnapshot(f).catch(() => null);
+        if (snapshot && !snapshot.fixture) {
+          const sections = keys.filter(k => data[k] == null && snapshot[k] != null);
+          for (const k of sections) Object.assign(data, { [k]: snapshot[k] });
+          if (sections.length) loaded.supplement = { generatedAt: snapshot.generatedAt, sections };
+        }
+      }
+      return loaded;
     } catch {
       reason = "the live source could not be reached";
     }

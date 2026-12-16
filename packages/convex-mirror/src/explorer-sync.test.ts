@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { byteBatches, deriveConvexUrl, isLoopbackUrl, mapPool, sha256Hex } from "./client";
-import { diffShadow, type EvidenceRow, type LiveHead } from "./evidence";
+import { byteBatches, deriveConvexUrl, isLoopbackUrl, mapPool, sha256Hex, type RpcClient } from "./client";
+import { diffShadow, promoteChangeset, stageChangeset, type EvidenceRow, type LiveHead } from "./evidence";
 import { buildEdgesForEntity, buildEntityDoc, extractNctId } from "./explorer-sync";
 
 describe("client helpers", () => {
@@ -66,6 +66,31 @@ describe("evidence diffShadow", () => {
   test("rejects duplicate keys in desired rows", () => {
     const row: EvidenceRow = { kind: "slice", key: "melanoma-io", op: "put", ordinal: 0, rev: "r1", json: "{}" };
     expect(() => diffShadow(["slice"], { slice: new Map() }, [row, row])).toThrow(/Duplicate evidence key/);
+  });
+
+  test("stageChangeset strips rev, seals with { changeset, rows }, and promoteChangeset passes { changeset, chunk }", async () => {
+    const calls: Array<{ op: string; args: Record<string, unknown> }> = [];
+    const rev = sha256Hex("{}");
+    const client: RpcClient = async <T,>(op: string, args: Record<string, unknown> = {}): Promise<T> => {
+      calls.push({ op, args });
+      if (op === "open") return { created: true, state: "open" } as T;
+      if (op === "stage") {
+        const rows = args.rows as Array<Record<string, unknown>>;
+        expect(rows.every(r => !("rev" in r))).toBe(true);
+        return { ok: true, inserted: rows.length, existing: 0, bodies: rows.length, reported: 0, checkMs: 1, cpuMs: 2, revs: rows.map(() => rev) } as T;
+      }
+      if (op === "seal") return { state: "sealed" } as T;
+      if (op === "promote") return { ok: true, done: true, seq: 1, written: 1, ms: 5 } as T;
+      throw new Error(`Unexpected op ${op}`);
+    };
+    const row: EvidenceRow = { kind: "slice", key: "melanoma-io", op: "put", ordinal: 0, rev, json: "{}", expectedHeadRev: null };
+    const staged = await stageChangeset(client, "cs-test-1", [row], "abc1234");
+    expect(staged.state).toBe("sealed");
+    expect(calls.find(c => c.op === "seal")?.args).toEqual({ changeset: "cs-test-1", rows: 1 });
+
+    const promoted = await promoteChangeset(client, "cs-test-1", 500);
+    expect(promoted.seq).toBe(1);
+    expect(calls.find(c => c.op === "promote")?.args).toEqual({ changeset: "cs-test-1", chunk: 500 });
   });
 });
 

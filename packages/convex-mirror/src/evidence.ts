@@ -138,38 +138,23 @@ export async function stageChangeset(
   schemaGitSha: string,
   author = "explorer-sync-bun",
 ) {
-  await client("open", { key, author, schemaGitSha });
-  const batches = byteBatches(rows, 400, 1_024 * 1_024);
-  let inserted = 0;
-  let existing = 0;
-  let bodies = 0;
-  for (const batch of batches) {
-    const res = await client<{ inserted: number; existing: number; bodies: number }>("stage", {
-      changeset: key,
-      rows: batch,
-    });
-    inserted += res.inserted ?? 0;
-    existing += res.existing ?? 0;
-    bodies += res.bodies ?? 0;
+  const result = await stage(client, { key, author, schemaGitSha, rows: [...rows] });
+  if (!result.ok) {
+    const sample = JSON.stringify(result.refused.slice(0, 3));
+    throw new Error(`Changeset ${key} refused ${result.refusedCount} rows: ${sample}`);
   }
-  const sealed = await client<Record<string, unknown>>("seal", { key });
-  return { ...sealed, inserted, existing, bodies, calls: batches.length };
+  return result;
 }
 
 export async function promoteChangeset(client: RpcClient, key: string, chunk = 2000) {
-  let calls = 0;
-  let totalWritten = 0;
-  while (true) {
-    calls++;
-    const res = await client<{ done?: boolean; written?: number; state?: string; seq?: number }>("promote", {
-      key,
-      limit: chunk,
-    });
-    totalWritten += res.written ?? 0;
-    if (res.done || res.state === "promoted" || res.state === "conflicted") {
-      return { ...res, written: totalWritten, calls };
-    }
+  const result = await promote(client, key, chunk);
+  if (!result.ok) {
+    const detail = result.blockedBy
+      ? `blocked by ${result.blockedBy}`
+      : `conflicted (${result.conflictCount ?? 0} conflicts)`;
+    throw new Error(`Changeset ${key} failed to promote: ${detail}`);
   }
+  return result;
 }
 
 function compareEditionRows(a: LiveHead, b: LiveHead): number {

@@ -90,8 +90,8 @@ export async function answerQuestion(question: string, deps: AskDeps): Promise<A
   // topical papers, then require the actual first author before selecting a report.
   const safety = !deps.pin && asksForSafety(question);
   const figure = !deps.pin && asksForTrialFigure(question) &&
-    (["general", "results", "biomarkers", "trials", "compare", "define"].includes(a.intent) ||
-      (safety && ["side-effects", "prognosis"].includes(a.intent)));
+    (["general", "results", "biomarkers", "trials", "compare", "define", "prognosis"].includes(a.intent) ||
+      (safety && a.intent === "side-effects"));
   const author = figure && /\b([\p{L}-]+)['’]s? (?:[\w-]+ ){0,3}(?:study|trial|report|analysis)\b/iu.exec(question)?.[1].toLowerCase();
   if (author) a.entities = a.entities.filter(x => x.entry.kind !== "trial" || x.pattern.toLowerCase() !== author);
   const trials = a.entities.filter(x => x.strong && x.entry.kind === "trial");
@@ -106,7 +106,7 @@ export async function answerQuestion(question: string, deps: AskDeps): Promise<A
 
   // A joint protocol can be named by just one of its slash-separated study codes.
   const asWords = (s: string) => " " + s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
-  const codes = figure && safety && !trials.length ? retrieved.map(lookup).filter((e): e is AskIndexEntry =>
+  const codes = figure && !trials.length ? retrieved.map(lookup).filter((e): e is AskIndexEntry =>
     e?.kind === "trial" && e.name.includes("/") && e.name.split("/").some(code =>
       /[A-Z]/.test(code) && /\d/.test(code) && code.trim().length >= 5 &&
       asWords(question).includes(asWords(code)))) : [];

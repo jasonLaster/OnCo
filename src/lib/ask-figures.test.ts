@@ -1,5 +1,6 @@
+import { asksForSafety } from "./ask-safety";
 import { answerQuestion } from "./ask-pipeline";
-import type { AskEntityRecord } from "./ask-compose";
+import { composeTemplated, type AskEntityRecord } from "./ask-compose";
 import type { PaperResult } from "./paper-result";
 import { describe, expect, it } from "vitest";
 import { answerText, asksForFigure, composeAnswer, distinctiveFigures, figuresOf, measureWords, recordFromEntity, resultKindsAsked, type EntityLike } from "./ask";
@@ -191,6 +192,87 @@ describe("named trial results from a linked publication", () => {
     sourceConflict: { location: "Abstract", text: "Any grade", note: "The abstract includes mild events. The table separates grades." },
   };
 
+  it("recognises adverse outcomes with both spellings and respects word boundaries", () => {
+    for (const term of [
+      "anemia", "anaemia", "thrombocytopenia", "neutropenia", "cytopenia", "leukopenia", "lymphopenia",
+      "neuropathy", "cognitive", "neurotoxicity", "encephalopathy", "cardiotoxicity", "myocarditis", "heart failure",
+      "hypertension", "hepatotoxicity", "transaminitis", "nephrotoxicity", "pneumonitis", "colitis", "diarrhoea",
+      "diarrhea", "mucositis", "stomatitis", "rash", "fatigue", "bleeding", "haemorrhage", "hemorrhage",
+      "thrombosis", "embolism", "infection", "sepsis", "hypothyroidism", "hyperthyroidism", "hypophysitis",
+      "adrenal", "osteonecrosis", "fracture", "secondary malignancy", "secondary cancer", "infertility",
+      "lymphedema", "lymphoedema", "complication", "discontinuation", "dose reduction", "hospitalisation",
+      "hospitalization", "death", "fatal", "grade 3", "grade 4", "grade 5", "serious adverse", "toxicity",
+      "toxicities", "side effect", "adverse event",
+    ]) expect(asksForSafety(term), term).toBe(true);
+    expect(asksForSafety("What did the contrast and alternate schedules show in grade 2 disease?")).toBe(false);
+  });
+
+  it.each([
+    ["anemia", "Anaemia"], ["neuropathy", "Peripheral neuropathy"],
+    ["cognitive deterioration", "Cognitive deterioration"],
+    ["functional decline", "Functional decline"], ["dysphagia", "Dysphagia"],
+  ])("keeps %s counts, rates and notes even if the term is outside the intent vocabulary", async (term, endpoint) => {
+    const a = await ask("How common was " + term + " in SAMPLE-42?", [landmark, { ...safety, endpoint }]);
+    expect(answerText(a)).toContain(endpoint);
+    expect(answerText(a)).toContain("4 of 20 (20%) versus B, 3 of 30 (10%)");
+    expect(answerText(a)).toContain(safety.sourceConflict!.note);
+    expect(answerText(a)).not.toContain("62%");
+  });
+
+  it("retains an unrecognised table event and a count without a denominator", async () => {
+    const a = await ask("In SAMPLE-42, how many had dysphagia and how many had dysgeusia?", [{
+      kind: "adverse-event-table", population: "Treated participants", groupBasis: "single-group",
+      groups: [{ group: "A", denominator: 20 }],
+      events: [{ term: "Dysphagia", counts: [{ group: "A", n: 3 }] }, { term: "Rash", counts: [{ group: "A", n: 9 }] }],
+      source: { section: "full-text", text: "Dysphagia 3, rash 9." },
+    }, {
+      kind: "event-count", endpointType: "safety", endpoint: "Dysgeusia", groupBasis: "single-group",
+      population: "Safety cohort", groups: [{ group: "A", events: 2 }],
+      source: { section: "full-text", text: "Dysgeusia 2." },
+    }]);
+    expect(answerText(a)).toContain("Dysphagia: A, 3 of 20");
+    expect(answerText(a)).toContain("Dysgeusia: A, 2.");
+    expect(answerText(a)).not.toMatch(/Rash|2 of 20/);
+  });
+
+  it("keeps an unlisted event beside a known toxicity and a trial-card efficacy outcome", async () => {
+    const study = { ...trial, entity: { ...trial.entity,
+      outcomes: [{ endpoint: "Objective response", unit: "%", arms: [{ name: "A", value: 44 }] }] } };
+    const a = await ask("What were the response, neuropathy and dysphagia rates in SAMPLE-42?", [
+      { ...safety, endpoint: "Neuropathy" },
+      { ...safety, kind: "reported-percentage", endpoint: "Dysphagia", sourceConflict: undefined,
+        groups: [{ group: "A", percentRange: { lower: 5, upper: 7 } }],
+        source: { section: "full-text", text: "Dysphagia 5% to 7%." } },
+    ], study);
+    expect(answerText(a)).toContain("Neuropathy");
+    expect(answerText(a)).toContain("5% to 7%");
+    expect(answerText(a)).toContain("Objective response: A 44%");
+    expect(a.sources.map(s => s.id)).toEqual(["report", "sample"]);
+  });
+
+  it("answers the efficacy and toxicity parts with independent populations and disclosures", async () => {
+    const a = await ask("In SAMPLE-42, what were two-year OS and anemia rates?", [
+      landmark, { ...safety, endpoint: "Anemia" },
+    ]);
+    const text = answerText(a);
+    expect(text).toContain("Randomised participants");
+    expect(text).toContain("A 62% versus B 51%");
+    expect(text).toContain("Participants who received a dose");
+    expect(text).toContain("4 of 20 (20%)");
+    expect(a.sentences.filter(s => s.field === "source conflict").map(s => s.text))
+      .toEqual([landmark.sourceConflict!.note, safety.sourceConflict!.note]);
+  });
+
+  it("keeps time to cognitive deterioration even though it is outside the count selector", async () => {
+    const a = await ask("What was the median time to cognitive deterioration in SAMPLE-42?", [landmark, {
+      kind: "median-time-to-event", endpointType: "safety", endpoint: "Time to cognitive deterioration",
+      population: "Evaluable participants", groupBasis: "single-group", groups: [{ group: "A", median: 8.5 }],
+      unit: "months", source: { section: "full-text", text: "Median 8.5 months." },
+    }]);
+    expect(answerText(a)).toContain("A, median 8.5 months");
+    expect(answerText(a)).not.toContain("62%");
+  });
+
   it("keeps the safety denominators, printed rates and conflict away from the efficacy result", async () => {
     const a = await ask("What were the rates of grade 3–4 treatment-related adverse events in SAMPLE-42?", [landmark, safety]);
     const text = answerText(a);
@@ -245,8 +327,233 @@ describe("named trial results from a linked publication", () => {
     expect(answerText(a)).not.toContain("0 of");
   });
 
+  it("matches a month-based landmark and both requested strata without substituting the overall cohort", async () => {
+    const stratum = (definition: string, percent: number): PaperResult => ({
+      ...landmark, endpoint: "Invasive disease-free survival", sourceConflict: undefined,
+      landmark: { value: 60, unit: "months" }, subgroup: { definition, basis: "measured-characteristic" },
+      groups: [{ group: "A", percent }],
+    });
+    const a = await ask("In SAMPLE-42, what was 5-yr iDFS by menopausal status?", [
+      landmark, { ...landmark, endpoint: "Invasive disease-free survival", sourceConflict: undefined },
+      stratum("Premenopausal women", 76), stratum("Postmenopausal women", 81),
+    ]);
+    expect(answerText(a).replace(/\s+/g, " ")).toMatch(/Premenopausal women.*76%.*Postmenopausal women.*81%/);
+    expect(answerText(a)).not.toContain("62%");
+  });
+
+  it("keeps node-negative disease separate from the requested node-positive subgroup", async () => {
+    const a = await ask("In SAMPLE-42, what was 2-year OS in node-positive patients?", [
+      { ...landmark, subgroup: { definition: "Node negative", basis: "measured-characteristic" } },
+      { ...landmark, subgroup: { definition: "Positive lymph nodes", basis: "measured-characteristic" },
+        sourceConflict: undefined, groups: [{ group: "A", percent: 73 }] },
+    ]);
+    expect(answerText(a)).toContain("73%");
+    expect(answerText(a)).not.toContain("62%");
+  });
+
+  it("discloses an endpoint conflict on an unselected companion row", async () => {
+    const a = await ask("What was 2-year OS in SAMPLE-42?", [
+      { ...landmark, sourceConflict: undefined },
+      { ...landmark, kind: "median-time-to-event", unit: "months", groups: [{ group: "B", median: 32 }] },
+    ]);
+    expect(answerText(a)).toContain(landmark.sourceConflict!.note);
+    expect(answerText(a)).not.toContain("median 32");
+  });
+
+  it("keeps the original safety figures and both disclosures when a primary efficacy row competes", async () => {
+    const note = "The abstract and body attribute adverse events differently.";
+    const study = { ...trial, entity: { ...trial.entity, caveats: [note] } };
+    const a = await ask("What were the rates of grade 3–4 treatment-related adverse events in SAMPLE-42?",
+      [{ ...landmark, analysis: "primary" }, safety], study);
+    expect(answerText(a)).toContain("4 of 20 (20%) versus B, 3 of 30 (10%)");
+    expect(a.sentences.filter(s => s.field === "source conflict").map(s => s.text)).toEqual([safety.sourceConflict!.note, note]);
+    expect(answerText(a)).not.toMatch(/62%|51%|arm B first/);
+  });
+
+  it("discloses a primary conflict even when the trial card rounds the figures", async () => {
+    const study = { ...trial, entity: { ...trial.entity, result: "Overall survival was about three fifths." } };
+    const a = await ask("What did SAMPLE-42 show?", [{ ...landmark, analysis: "primary" }], study);
+    const conflict = a.sentences.find(s => s.field === "source conflict")!;
+    expect(conflict.text).toBe(landmark.sourceConflict!.note);
+    expect(a.sources[conflict.cite - 1].id).toBe("report");
+  });
+
   it("withholds the headline when only a different grade was reported", async () => {
     const a = await ask("How common were grade 5 adverse events in SAMPLE-42?", [landmark, safety]);
     expect(answerText(a)).not.toMatch(/62%|4 of 20/);
+  });
+});
+
+describe("reviewed results in retrieved papers", () => {
+  const registry = (rows: PaperResult[]): AskEntityRecord["entity"] => ({
+    id: "registry", name: "Regional screening registry", kind: "paper", tldr: "", summary: "", reportedResults: rows,
+  });
+  const rate: PaperResult = {
+    kind: "incidence-rate", endpoint: "Age-standardized cervical cancer incidence", groupBasis: "single-group",
+    population: "Residents in the registry", perPersonYears: 100000,
+    groups: [{ group: "Women", rate: 18.6, events: 45, confidenceInterval: { levelPercent: 95, lower: 12.4, upper: 25.1 } }],
+    source: { section: "full-text", text: "Women | 45 | 18.60 | 12.4–25.1" },
+  };
+  const screen: PaperResult = {
+    kind: "reported-percentage", endpoint: "HPV screening detection", groupBasis: "single-group",
+    population: "Participants screened", assessment: "First visit",
+    groups: [{ group: "HPV positive", percent: 7.5, numerator: 30, denominator: 400 }],
+    source: { section: "full-text", text: "30 of 400 (7.5%)" },
+  };
+
+  it("cites the retrieved paper for its exact scale, estimate, interval and count", () => {
+    const a = answer("What was cervical cancer ASR in the registry?", [other, registry([screen, rate])]);
+    expect(a).toContain("Women 18.60 per 100,000 person-years (95% CI 12.4 to 25.1) (45 events). [1]");
+    expect(a).toContain("[1] Regional screening registry");
+    expect(a).not.toContain("7.5%");
+  });
+
+  it("fills an omitted genomic figure even when the same numbers describe a different measure", () => {
+    const e = { ...registry([{ ...screen, endpoint: "Genomic testing uptake", groups: [{ group: "Referred", percent: 8 }] }]),
+      id: "country-records-example", tldr: "At the clinic, 8% had surgery. Genomic testing was also available." };
+    const a = answer("What was genomic testing uptake at the clinic?", [e]);
+    expect(a).toContain("Referred, 8%");
+  });
+
+  it("keeps the reference standard and counts for a retrieved screening test", () => {
+    const a = answer("What was the sensitivity of HPV screening?", [registry([{
+      kind: "diagnostic-accuracy", test: "HPV screening", referenceStandard: "Biopsy",
+      population: "Screened participants", measures: [{ measure: "sensitivity", percent: 80, numerator: 8, denominator: 10 }],
+      source: { section: "full-text", text: "Sensitivity 8 of 10 (80%)." },
+    }])]);
+    expect(a).toContain("HPV screening, against Biopsy: sensitivity 80% (8 of 10)");
+  });
+
+  it.each(["trial", "paper"] as const)("carries distinct non-primary disclosures alongside a %s summary figure", kind => {
+    const note = "The abstract and results disagree on the number screened.";
+    const otherNote = "The figure uses a different reference population.";
+    const e = { ...registry([
+      { ...screen, sourceConflict: { note, location: "Abstract", text: "Different number" } },
+      { ...rate, sourceConflict: { note: otherNote, location: "Figure", text: "Different population" } },
+    ]), kind, tldr: "The registry enrolled 7 participants at this site." };
+    const a = answer("Who enrolled in the registry?", [e]);
+    expect(a).toContain(note);
+    expect(a).toContain(otherNote);
+    expect(a).not.toContain("7.5%");
+  });
+
+  it("keeps the screening denominator and carries a primary table discrepancy from another row", () => {
+    const note = "The table and abstract disagree on the registry total.";
+    const a = answer("What proportion had HPV detected at screening?", [registry([screen, {
+      ...rate, analysis: "primary", sourceConflict: { location: "Abstract", text: "Different total", note },
+    }])]);
+    expect(a).toContain("30 of 400 (7.5%)");
+    expect(a).toContain(note);
+    expect(a).not.toContain("18.6");
+  });
+
+  it("keeps categories with their own denominator and leaves missing percentages unstated", () => {
+    const a = answer("What was the stage distribution at screening?", [registry([{
+      kind: "categorical-distribution", endpoint: "Stage at screening", groupBasis: "single-group",
+      population: "Screened participants", categories: ["I", "II"], ordered: true,
+      groups: [{ group: "Staged", denominator: 60, counts: [{ category: "I", n: 30, percent: 50 }, { category: "II", n: 18 }] }],
+      source: { section: "full-text", text: "Staged 60 | I 30 (50%) | II 18" },
+    }])]);
+    expect(a).toContain("Staged (n = 60), I 30 (50%), II 18");
+    expect(a).not.toContain("30%");
+  });
+
+  it("labels adjusted ratios and never swaps the reference group", () => {
+    const a = answer("What were the adjusted odds ratios for delayed access?", [registry([screen, {
+      kind: "relative-effect", endpoint: "Delayed access", population: "Survey respondents",
+      groupBasis: "measured-characteristic", group: "Rural", referenceGroup: "Urban",
+      measure: "odds-ratio", adjustment: "adjusted", estimate: 1.34,
+      confidenceInterval: { lower: 1.1, upper: 1.8 }, source: { section: "full-text", text: "1.34 (1.1–1.8)" },
+    }])]);
+    expect(a).toContain("Rural versus Urban, adjusted odds ratio 1.34 (CI 1.1 to 1.8)");
+    expect(a).not.toContain("7.5%");
+  });
+
+  it("supplements a rounded prose survival estimate only at the requested horizon", () => {
+    const survival: PaperResult = {
+      kind: "landmark-rate", endpoint: "Overall survival", groupBasis: "single-group",
+      population: "Registry participants", landmark: { value: 5, unit: "years" },
+      groups: [{ group: "All stages", percent: 61.2, n: 257, confidenceInterval: { levelPercent: 95, lower: 58, upper: 65.3 } }],
+      source: { section: "full-text", text: "61.20% (95% CI 58.0–65.3), N=257" },
+    };
+    const e = { ...registry([
+      { ...survival, landmark: { value: 1, unit: "years" }, groups: [{ group: "All stages", percent: 85 }] },
+      { ...survival, endpoint: "Progression-free survival", groups: [{ group: "All stages", percent: 31 }] },
+      survival,
+    ]), tldr: "Overall survival in the registry was about 60% after five years." };
+    const a = answer("What was five-year overall survival in the registry?", [e]);
+    expect(a).toContain("about 60%");
+    expect(a).toContain("All stages 61.20% (n = 257) (95% CI 58.0 to 65.3)");
+    expect(a).not.toMatch(/85%|31%/);
+  });
+
+  it("adds an exact denominator once, including a small numerator, without deriving a rate", () => {
+    const row: PaperResult = { ...screen, kind: "observed-proportion", endpoint: "Genomic testing uptake",
+      groups: [{ group: "Referred", numerator: 3, denominator: 80 }],
+      source: { section: "full-text", text: "Referred 3/80" } };
+    const question = "How many of those referred had genomic testing?";
+    const e = { ...registry([row]), tldr: "Genomic testing was offered to 80 participants." };
+    const a = answer(question, [e]);
+    expect(a).toContain("3 of 80");
+    expect(a).not.toContain("%");
+    const exact = answer(question, [{ ...e, tldr: "Genomic testing uptake was 3 of 80 referred." }]);
+    expect(exact.match(/3 of 80/g)).toHaveLength(1);
+  });
+
+  it("preserves the units and precision of a continuous measure", () => {
+    const a = answer("How far did patients travel for screening?", [registry([screen, {
+      kind: "continuous-summary", endpoint: "Distance to screening", measure: "Travel distance", measureUnit: "km",
+      groupBasis: "single-group", population: "Survey respondents",
+      groups: [{ group: "Rural", summary: { statistic: "median", value: 30.5 }, n: 38 }],
+      source: { section: "full-text", text: "Median distance 30.50 km (n = 38)" },
+    }])]);
+    expect(a).toContain("Rural, median 30.50 km (n = 38)");
+    expect(a).not.toContain("7.5%");
+  });
+
+  it("retains hazard direction, analysis set and printed confidence bounds", () => {
+    const a = answer("What was the adjusted HR for mortality?", [registry([{
+      kind: "relative-effect", endpoint: "Mortality", population: "Participants with known stage",
+      groupBasis: "measured-characteristic", group: "Late", referenceGroup: "Early",
+      measure: "hazard-ratio", adjustment: "adjusted", estimate: 1.4,
+      confidenceInterval: { levelPercent: 95, lower: 1.1, upper: 1.85 },
+      source: { section: "full-text", text: "1.40 (95% CI 1.10–1.85)" },
+    }])]);
+    expect(a).toContain("Participants with known stage");
+    expect(a).toContain("Late versus Early, adjusted hazard ratio 1.40 (95% CI 1.10 to 1.85)");
+  });
+
+  it("attaches a paper disclosure to prose even when no figure is repeated", () => {
+    const note = "The table and abstract give different eligibility cutoffs.";
+    const e = { ...registry([{ ...screen, sourceConflict: { note, text: "Different cutoff", location: "Table" } }]),
+      tldr: "The registry measured HPV screening detection among participants." };
+    const a = answer("What did the registry measure?", [e]);
+    expect(a).toContain(note);
+    expect(a).not.toContain("7.5%");
+  });
+
+  it("reaches a retrieved paper outside the template snippet pool and cites its own conflict", () => {
+    const note = "The registry table and the abstract use different denominators.";
+    const entity = { ...registry([]), reportedResults: [{
+      ...screen, sourceConflict: { note, text: "Different denominator", location: "Abstract" },
+    }] };
+    const a = composeTemplated({
+      question: "What fraction had HPV detected at screening?", intent: "define",
+      primary: { entity: { id: "screening", kind: "term", name: "Screening", tldr: "Screening can detect disease.", summary: "" },
+        route: "/terms/screening/", neighbours: {} },
+      retrieved: [{ entity, route: "/papers/registry/", neighbours: {} }],
+      primaryStrong: true, related: [], secondary: [], alternates: [], resolvedNotes: [], lookup: () => undefined,
+    });
+    expect(a.sentences.slice(-2).map(s => a.sources[s.cite - 1].id)).toEqual(["registry", "registry"]);
+    expect(a.sentences.at(-2)?.text).toContain("30 of 400 (7.5%)");
+    expect(a.sentences.at(-1)?.text).toBe(note);
+  });
+
+  it("leaves safety prose alone when an unrelated paper supplies a strong numeric match", () => {
+    const a = answer("How common were adverse events at HPV screening?", [
+      { ...registry([screen]), tldr: "Adverse events at HPV screening occurred in 4% of participants." },
+    ]);
+    expect(a).toContain("4%");
+    expect(a).not.toContain("7.5%");
   });
 });

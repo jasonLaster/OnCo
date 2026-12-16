@@ -101,8 +101,8 @@ describe("held out Ask", () => {
     const report = summarize(probes.map(p => score(p.id)));
     expect(report.summary).toMatchObject({ probes: 20, passed: 20, trapsChecked: 20, caveatsRequired: 5, caveatsStated: 5 });
     expect(strata.map(s => report.byStratum[s].probes)).toEqual([7, 7, 6]);
-    expect(file.floors).toEqual({ passed: 8, retrieved: 19, figuresStated: 8, trapsAvoided: 20, caveatsStated: 1 });
-    expect(strata.map(s => file.stratumFloors[s].passed)).toEqual([3, 4, 1]);
+    expect(file.floors).toEqual({ passed: 11, retrieved: 19, figuresStated: 12, trapsAvoided: 20, caveatsStated: 1 });
+    expect(strata.map(s => file.stratumFloors[s].passed)).toEqual([6, 4, 1]);
     for (const key of Object.keys(file.floors) as (keyof ProbeFile["floors"])[])
       expect(strata.reduce((n, s) => n + file.stratumFloors[s][key], 0)).toBe(file.floors[key]);
     expect(regressions(report, file)).toEqual([]);

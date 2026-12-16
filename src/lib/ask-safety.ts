@@ -1,8 +1,7 @@
 /** Safety endpoints in one reviewed report. Match on normalised concepts, but display the
  * paper's endpoint, attribution, population and arm values. Never infer counts or percentages. */
-import type { AskEntityRecord } from "./ask-compose";
 import type { PaperResult } from "./paper-result";
-import { tokenize } from "./semantic";
+import { GENERIC_WORDS, tokenize } from "./semantic";
 
 const eventTerms: Record<string, RegExp> = {
   ild: /\b(?:ild|interstitial lung disease|pneumonitis)\b/i,
@@ -10,10 +9,49 @@ const eventTerms: Record<string, RegExp> = {
   neurotoxicity: /\b(?:icans|neurotoxicity|neurologic(?:al)? toxicity)\b/i,
   lysis: /\b(?:tls|tumou?r lysis)\b/i,
   fever: /\b(?:febrile neutropenia|neutropenic fever)\b/i,
+  anemia: /\bana?emias?\b/i,
+  neutropenia: /\bneutropenia\b/i,
+  thrombocytopenia: /\bthrombocytopenia\b/i,
+  leukopenia: /\bleu[ck]openia\b/i,
+  lymphopenia: /\blympho(?:cyto)?penia\b/i,
+  cytopenia: /\b(?:pan)?cytopenias?\b/i,
+  neuropathy: /\bneuropath(?:y|ies)\b/i,
+  cognitive: /\b(?:neuro)?cogniti(?:ve|on)\b/i,
+  encephalopathy: /\bencephalopath(?:y|ies)\b/i,
+  cardiac: /\b(?:cardiotoxicity|cardiac toxicity)\b/i,
+  myocarditis: /\bmyocarditis\b/i,
+  heartFailure: /\b(?:heart|cardiac) failure\b/i,
+  hypertension: /\bhypertension\b/i,
+  hepatotoxicity: /\b(?:hepatotoxicity|hepatitis|hepatic toxicity)\b/i,
+  nephrotoxicity: /\b(?:nephrotoxicity|nephritis|renal toxicity|acute kidney injury)\b/i,
+  colitis: /\bcolitis\b/i,
+  diarrhea: /\bdiarrho?ea\b/i,
+  mucositis: /\bmucositis\b/i,
+  stomatitis: /\bstomatitis\b/i,
+  nausea: /\bnausea\b/i,
+  vomiting: /\bvomiting\b/i,
+  rash: /\brash(?:es)?\b/i,
+  dermatitis: /\bdermatitis\b/i,
+  fatigue: /\bfatigue\b/i,
+  bleeding: /\b(?:bleeding|ha?emorrhages?)\b/i,
+  thrombosis: /\bthrombos(?:is|es)\b/i,
+  embolism: /\b(?:thrombo)?embol(?:isms?|i)\b/i,
+  sepsis: /\bsepsis\b/i,
+  hypothyroidism: /\bhypothyroidism\b/i,
+  hyperthyroidism: /\bhyperthyroidism\b/i,
+  hypophysitis: /\bhypophysitis\b/i,
+  adrenal: /\badrenal\b/i,
+  osteonecrosis: /\bosteonecrosis\b/i,
+  fracture: /\bfractures?\b/i,
+  secondary: /\b(?:second|secondary) (?:primary )?(?:malignanc(?:y|ies)|cancers?)\b/i,
+  infertility: /\binfertility\b/i,
+  lymphedema: /\blympho?edema\b/i,
+  hospitalization: /\bhospitali[sz]ations?\b/i,
+  reduction: /\bdose[- ]reductions?\b/i,
   infection: /\binfections?\b/i,
-  transaminases: /\b(?:alt|ast|aminotransferases?)\b/i,
+  transaminases: /\b(?:alt|ast|aminotransferases?|transaminitis)\b/i,
 };
-export const adverse = /\b(?:adverse (?:events?|reactions?)|(?:tr|te)?aes?|side[- ]effects?|toxicit(?:y|ies)|toxic effects?)\b/i;
+export const adverse = /\b(?:serious adverse|adverse (?:events?|reactions?)|(?:tr|te)?aes?|side[- ]effects?|toxicit(?:y|ies)|toxic effects?)\b/i;
 export const stopped = /\b(?:discontinu(?:e[ds]?|ation[s]?|ing)|stop(?:s|ped|ping)?)\b/i;
 const related = /\b(?:(?:drug|treatment)[- ]related|traes?|(?:due to|from) (?:study )?(?:drug|treatment))\b/i;
 const allCause = /\b(?:any[- ]cause|all[- ]cause|regardless of (?:cause|attribution))\b/i;
@@ -24,8 +62,15 @@ function events(s: string) {
 }
 
 export function asksForSafety(q: string) {
-  return adverse.test(q) || events(q).length > 0 || /\b(?:safety|tolerability|discontinu\w*|fatal|grades?\s*≥?\s*[345]|neutropenia)\b/i.test(q)
-    || (fatal.test(q) && (related.test(q) || /\b(?:toxicity|attributed)\b/i.test(q)));
+  return adverse.test(q) || fatal.test(q) || events(q).length > 0 ||
+    /\b(?:safety|tolerability|discontinu\w*|complications?|grades?[- ]*≥?\s*[345]|radiation necrosis)\b/i.test(q);
+}
+
+// An unfamiliar endpoint can still match a reviewed row. Count and grade words,
+// treatment names and study design alone do not identify an event.
+export function specificEndpointHits(asked: Set<string>, endpoint: string) {
+  return tokenize(endpoint).filter(t => asked.has(t) && !GENERIC_WORDS.has(t) &&
+    !/^(?:\d.*|any|all|group|arm|overall|participant|people|rate|incidence|prevalence|count|number|percentage|proportion|fraction|grade|event|relat|treatment-related|adverse|plus|time|month|week|after|during|follow-up|cause|versus|vs|report|receiv|treat|dose|safety|analysis|result|outcome)$/.test(t));
 }
 
 type Grade = { minimum: number; maximum?: number };
@@ -41,7 +86,7 @@ function grades(s: string) {
   if (/\b(?:all|any)[- ]grade\b/i.test(s)) labels.add("1-5");
   if (/\blow[- ]grade\b(?! (?:glioma|tumou?r|cancer|lymphoma))/i.test(s)) labels.add("1-2");
   if (fatal.test(s)) labels.add("5-5");
-  for (const m of s.matchAll(/(≥\s*)?\bgrades?\s*(≥\s*)?([1-5])\b(?:\s*(?:[-–/]|or|and|to)\s*([1-5])\b|(\+| or (?:higher|above|worse)))?/gi)) {
+  for (const m of s.matchAll(/(≥\s*)?\bgrades?[- ]*(≥\s*)?([1-5])\b(?:\s*(?:[-–/]|or|and|to)\s*([1-5])\b|(\+| or (?:higher|above|worse)))?/gi)) {
     labels.add(m[3] + "-" + (m[1] || m[2] || m[5] ? "5" : m[4] ?? m[3]));
   }
   return labels;
@@ -71,15 +116,22 @@ function printedPercent(r: Extract<PaperResult, { kind: "observed-proportion" }>
 }
 
 type Safety = Extract<PaperResult, { kind: "observed-proportion" | "reported-percentage" | "event-count" | "adverse-event-table" }>;
-type Cell = { group: string; numerator?: number; denominator?: number; percent?: string | number };
+type Cell = { group: string; numerator?: number; denominator?: number; percent?: string | number; percentRange?: { lower: number; upper: number } };
 function format(endpoint: string, groups: Cell[]) {
-  const values = groups.map(({ group, numerator, denominator, percent }) => {
+  const values = groups.map(({ group, numerator, denominator, percent, percentRange }) => {
     const count = numerator === undefined ? "" : denominator === undefined ? String(numerator) : numerator + " of " + denominator;
-    const rate = percent === undefined ? "" : percent + "%";
+    const rate = percentRange ? percentRange.lower + "% to " + percentRange.upper + "%" : percent === undefined ? "" : percent + "%";
     const detail = count && rate ? " (" + rate + ")" : !count && denominator ? " (n = " + denominator + ")" : "";
     return group + ", " + (count || rate) + detail;
   });
   return endpoint + ": " + values.join(" versus ") + ".";
+}
+
+/** One routing rule for both selectors. An explicitly coded safety count and
+ * an unlabelled count naming a toxicity both need the grade-aware formatter. */
+export function isSafetyCount(row: PaperResult) {
+  return (row.kind === "observed-proportion" || row.kind === "reported-percentage" || row.kind === "event-count") &&
+    (row.endpointType === "safety" || row.analysisSet === "safety" || asksForSafety(row.endpoint));
 }
 
 function safetyRows(rows: readonly PaperResult[]) {
@@ -94,25 +146,33 @@ function safetyRows(rows: readonly PaperResult[]) {
       return { row, endpoint, grade, text: format(endpoint, cells) };
     });
     if (row.kind !== "observed-proportion" && row.kind !== "reported-percentage" && row.kind !== "event-count") return [];
-    if (row.endpointType !== "safety" && !(row.analysisSet === "safety" && asksForSafety(row.endpoint))) return [];
+    if (!isSafetyCount(row)) return [];
     const groups = row.kind === "event-count" ? row.groups.map(g => ({ group: g.group, numerator: g.events }))
       : row.kind === "observed-proportion" ? row.groups.map((g, i) => ({ ...g, percent: printedPercent(row, i) })) : row.groups;
-    if (groups.some(g => "percentRange" in g && g.percentRange)) return [];
-    return [{ row, endpoint: row.endpoint, grade: row.kind === "event-count" ? undefined : row.adverseEventGrade,
-      text: format(row.endpoint, groups) }];
+    const grade = row.kind === "event-count" ? undefined : row.adverseEventGrade;
+    const endpoint = grade && !grades(row.endpoint).size ? row.endpoint + ", " + gradeText(grade) : row.endpoint;
+    return [{ row, endpoint, grade, text: format(endpoint, groups) }];
   });
 }
 
 /** Prefer the exact event and grade. A second or third row must add a requested distinction
  * (for instance a fatal grade, a second toxicity or the clinical subset of a syndrome). */
-export function safetyFigures(question: string, report: AskEntityRecord) {
+export function safetyFigures(question: string, rows: readonly PaperResult[], trialName = "") {
   const requested = events(question), severity = grades(question), asked = new Set(tokenize(question));
-  const rows: readonly PaperResult[] = report.entity.reportedResults ?? [];
+  for (const t of tokenize(trialName)) asked.delete(t);
+  const safety = asksForSafety(question);
   const candidates = safetyRows(rows).flatMap(item => {
     const { endpoint, grade, row } = item;
     const terms = events(endpoint);
     const hits = terms.filter(t => requested.includes(t));
-    if (requested.length && !hits.length) return [];
+    const specific = specificEndpointHits(asked, endpoint);
+    if (!safety && !specific.length) return [];
+    // An unlisted event alongside a known one still counts. Ignore words that
+    // describe the population or arms, which can be shared by every event.
+    const contextWords = new Set(tokenize([row.population, ...row.groups.map(g => g.group)].join(" ")));
+    const named = specific.filter(w => !contextWords.has(w));
+    if (requested.length && !hits.length && !(adverse.test(question) && adverse.test(endpoint)) &&
+        (terms.length || !named.length)) return [];
     const range = grade ? grade.minimum + "-" + (grade.maximum ?? 5) : [...grades(endpoint)][0];
     // An explicit statement that none were fatal can answer a fatality question
     // even when the observed grade range is lower.
@@ -125,6 +185,8 @@ export function safetyFigures(question: string, report: AskEntityRecord) {
     if (related.test(question) && !allCause.test(question) && /\btreatment-emergent\b/i.test(endpoint)) return [];
     if (allCause.test(question) && related.test(endpoint) && !fatal.test(endpoint)) return [];
     const coverage = [...hits];
+    if (!safety) coverage.push(...specific);
+    else if (requested.length && !terms.length) coverage.push(...named);
     if (range && severity.has(range)) coverage.push(range);
     if (stopped.test(endpoint)) coverage.push("discontinuation");
     // A location-specific event does not cover a separate question about all events.
@@ -149,7 +211,7 @@ export function safetyFigures(question: string, report: AskEntityRecord) {
     if (location.test(endpoint) && !location.test(question)) score -= 6;
     if (/\b(?:clinical|laboratory) (?!or )/i.test(endpoint) && !/\b(?:clinical|laboratory)\b/i.test(question)) score -= 6;
     if (/\b(?:among|of) (?:the )?(?:\w+ )?cases\b/i.test(question) && /\b(?:among|of) patients with\b/i.test(endpoint)) score += 6;
-    return [{ ...item, report, score, coverage }];
+    return [{ ...item, score, coverage }];
   }).sort((a, b) => b.score - a.score);
   const covered = new Set<string>();
   return candidates.filter((c, i) => {

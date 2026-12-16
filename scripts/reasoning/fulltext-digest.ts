@@ -8,7 +8,7 @@ import { selectTable, squash } from "./jats-text";
 import { resultQuotes } from "./result-locator";
 import { inventory, digestOf } from "./region-inventory";
 import { JSDOM } from "jsdom";
-import { checkedArticle, classify, type Span, fetchArticle, findInSupplement, normalize } from "./verify-fulltext-spans";
+import { checkedArticle, classify, type Span, fetchArticle, findInSupplement, matchesFullTextSpan, normalize } from "./verify-fulltext-spans";
 import { headings, IMAGE_ONLY_CHARS, pdftotext, MissingToolError, OCR_HEADER, ocrPages, pagesOf, POPPLER, requireTool, squeeze,
   readZip, supplementFiles, textChars, type SupplementFile } from "./supplements";
 
@@ -340,13 +340,16 @@ export function checkSpan(text: string, article: ReturnType<typeof checkedArticl
 export function checkBatch(batch: Record<string, Span[]>, cache = CACHE) {
   const problems: string[] = [];
   let matched = 0, appendices = 0;
+  const pmcOf = (source: Span["source"]) => /\bPMC\d+\b/i.exec(source.url ?? "")?.[0].toUpperCase();
   for (const [pmid, rows] of Object.entries(batch)) {
-    const docs = new Map<string, ReturnType<typeof checkedArticle>>();
+    const docs = new Map<string, ReturnType<typeof checkedArticle> & { abstract?: string }>();
+    // Abstract rows may cite PubMed alone. Borrow only an unambiguous PMCID for this PMID.
+    const ids = new Set(rows.map(r => pmcOf(r.source)).filter(Boolean));
+    const soleId = ids.size === 1 ? [...ids][0] : undefined;
     for (const [index, row] of rows.entries()) {
       const { source } = row;
-      if (source.section === "abstract") continue;
       const id = row.id ?? `${pmid}[${index}]`;
-      const pmcid = /\bPMC\d+\b/i.exec(source.url ?? "")?.[0].toUpperCase();
+      const pmcid = pmcOf(source) ?? (source.section === "abstract" ? soleId : undefined);
       if (!pmcid) { problems.push(`${id}: missing PMCID`); continue; }
       let doc = docs.get(pmcid);
       if (!doc) {
@@ -354,6 +357,13 @@ export function checkBatch(batch: Record<string, Span[]>, cache = CACHE) {
         if (!existsSync(path)) throw new Error(`Read --pmid ${pmid} --pmcid ${pmcid} first to cache its XML`);
         doc = checkedArticle(readFileSync(path, "utf8"), { pmid, pmcid }, "cache");
         docs.set(pmcid, doc);
+      }
+      if (source.section === "abstract") {
+        // Use the same main abstract as --abstract. A body or teaser match is insufficient.
+        doc.abstract ??= normalize(digest(doc.xml, doc.article.tables).abstract ?? "");
+        if (matchesFullTextSpan(source.text, doc.abstract)) matched++;
+        else problems.push(`${id}: ${doc.abstract ? "mismatch at abstract" : "missing JATS abstract"}`);
+        continue;
       }
       for (const quote of resultQuotes(id, source, row.contextHeader)) {
         const status = classify({ ...source, text: quote.text, location: quote.location }, doc.article, quote.header);

@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, expect, it } from "vitest";
+import { checkBatch } from "./fulltext-digest";
 import { verifyPaper } from "./verify-fulltext-spans";
 
 const xml = `<article><front><article-meta><article-id pub-id-type="pmid">123</article-id>
@@ -68,6 +69,22 @@ it("prints only the main JATS abstract with headings, inline text and paragraph 
 it("reports a missing abstract without substituting teaser or body text", () => {
   const teaser = xml.replace("</article-meta>", '<abstract abstract-type="teaser"><p>Teaser</p></abstract></article-meta>');
   expect(cachedRun(teaser, "--abstract")).toMatchObject({ status: 1, stdout: "", stderr: "PMC456: no abstract in JATS XML\n" });
+});
+
+it("checks abstract quotes only against the main JATS abstract and respects number boundaries", () => {
+  const dir = mkdtempSync(join(home, "abstract-"));
+  const url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC456/";
+  const source = xml.replace("</article-meta>", `<abstract abstract-type="teaser"><p>Teaser</p></abstract>
+    <abstract><sec><title>Results</title><p>Of 120, <italic>n</italic> = 10.</p></sec></abstract></article-meta>`);
+  writeFileSync(join(dir, "PMC456.xml"), source);
+  const rows = ["Results Of 120, n = 10.", "Of 12", "Teaser", "Age 15 years."].map((text, i) => ({
+    id: "quote-" + i, source: { section: "abstract", text, url: i === 0 ? undefined : url },
+  }));
+  expect(checkBatch({ "123": rows }, dir)).toEqual({ matched: 1, appendices: 0, problems: [
+    "quote-1: mismatch at abstract", "quote-2: mismatch at abstract", "quote-3: mismatch at abstract",
+  ] });
+  expect(checkBatch({ "123": [rows[3]] }, cache).problems).toEqual(["quote-3: missing JATS abstract"]);
+  expect(checkBatch({ "123": [rows[0]] }, dir).problems).toEqual(["quote-0: missing PMCID"]);
 });
 
 it("skips supplement requests when JATS lists none and keeps inventory output valid JSON", () => {

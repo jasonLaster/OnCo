@@ -197,7 +197,8 @@ function checkNumbers(cells: Cell[], paths: string[][], totals: Map<number, numb
     }
     // Only compare like siblings under the same merged heading. A mismatch is a review
     // prompt: categories may overlap. Never repair the published values automatically.
-    if (/^total\b/i.test(path.at(-1) ?? "")) {
+    // A registry Total (%) can sit beside raw counts. Neither their size nor their sum is comparable.
+    if (/^total\b/i.test(path.at(-1) ?? "") && !heading.includes("%")) {
       if (cell.colspan !== 1) continue;
       const siblings = cells.filter(c => {
         const other = paths[c.column - 1] ?? [];

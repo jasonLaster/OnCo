@@ -20,7 +20,8 @@ const papers: PaperInput[] = [
     findings: [
       "1,232 self-sampled HPV tests were done; overall HPV prevalence was 28.0%.",
       "Triage attendance was 77.8% when the invitation came more than three months later, 82.7% within 24 to 48 hours and 95.0% when immediate.",
-      "CIN2 or worse was found in 9.8% of HPV-positive women in the delayed group and 6.8% in the prompt and immediate groups.",
+      "Of 135 women who tested positive for HPV in the delayed group (Group I), 102 had a biopsy and 10 of those 102 (9.8%) had CIN2 or worse.",
+      "In the prompt and immediate groups (Groups II and III), 210 women tested positive for HPV. The paper gives two different biopsy totals. The abstract reports 6.8%, consistent with 10 of 146 women in the detailed biopsy rows of Table 2. The Results and the CIN2+ row of Table 2 report 10 of 136 (7.3%).",
       "Non-attendance was higher among rural women, women without education and the delayed group.",
     ],
     whatItMeans: "Women invited for triage on the day of the test were the most likely to attend; the authors prefer a single-day test-and-triage strategy for low-resource settings.",

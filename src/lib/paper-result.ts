@@ -1564,7 +1564,7 @@ const noSafetyEvent = new RegExp([
   // "No treatment-related grade 3 adverse events occurred in more than 5%" is a threshold, not zero.
   /(?![^.;|]*\bin\s+(?:more than|over|at least|[>≥])\s*\d)/,
   /(?:(?:serious|severe|(?:treatment|drug)[- ]related|dose[- ]limiting|grade\s+(?:≥\s*)?[1-5](?:\s+or\s+(?:higher|[1-5]))?)\s+){0,2}/,
-  /(?:(?:adverse\s+)?events?|AEs?|infusion(?:[-\s]?site)?\s+reactions?|toxicit(?:y|ies)|deaths?)\b/,
+  /(?:(?:adverse\s+)?events?|AEs?|infusion(?:[-\s]?site)?\s+reactions?|toxicit(?:y|ies)|deaths?|(?:(?:post[- ]procedure\s+)?infectious\s+)?complications?|major\s+bleeding)\b/,
   /(?=\s*(?:$|[.,;:)|]|(?:(?:were|was)\s+)?(?:occurred|reported|observed|seen|recorded|noted|related|higher|in|among|during|due|attributed|attributable|considered|or|and)\b))/,
 ].map(part => part.source).join(""), "i");
 const noCount = /\bno\s+(?:(?:cases|patient)\b(?![-\s]reported\b|\s+data\b)|grade\s+[1-5](?:\s+or\s+[1-5])?\b(?=\s*(?:$|[.;|])))/i;

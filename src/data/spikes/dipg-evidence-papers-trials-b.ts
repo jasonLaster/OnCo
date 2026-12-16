@@ -32,7 +32,7 @@ export const dipgTrialPapersB: PaperInput[] = [
     whatItMeans: "Repeated dosing of these cells directly into the brain's fluid spaces can be given to children and young adults with diffuse intrinsic pontine glioma, in some cases over several years. The authors say it may have clinical efficacy and that this warrants a phase 2 trial at several sites; a phase 1 trial without a comparison group cannot show that the treatment lengthens life.",
     caveats: [
       "Single centre, single arm, 21 treated patients: the survival figures have no control group and cannot be compared directly with other trials.",
-      "The abstract describes the trial as first-in-human and completed; whether the cells shrink tumours is not reported in the abstract.",
+      "Of the 18 patients whose response could be assessed by MRI, one had a partial response. The authors could not tell whether the change was due to the CAR T cells or to the effects of earlier radiation wearing off.",
     ],
     links: [doi("10.1038/s41591-024-03451-3", "Nature Medicine 2025"), pubmed("39775044"), epmc("39775044")],
     cancers: [CX.dipg], technologies: ["car-t", "glioma-car-t"], terms: ["median-survival"],

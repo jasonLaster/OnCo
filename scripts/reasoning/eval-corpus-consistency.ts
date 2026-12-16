@@ -310,6 +310,7 @@ function endpointKey(s: string) {
 function stale(s: string) {
   return /^(?:abstract[ -]only|only (?:the )?abstract)[.!]?$/i.test(s.trim())
     || /\babstract does not\b/i.test(s)
+    || /\breported in the abstract\b/i.test(s)
     || /\bfrom (?:the )?(?:indexed )?abstract\b/i.test(s)
     || /\bread (?:the )?abstract,? (?:but )?not (?:the )?full[ -]text\b/i.test(s)
     || /(?<!not )\bonly (?:the |an )?(?:indexed )?abstract (?:was |is )?(?:read|available|accessed|reviewed)\b/i.test(s)
@@ -509,7 +510,7 @@ function compare(trial: string, o: Outcome, pmid: string, rows: PaperResult[], d
       if (field === "pValue") {
         if (/\bdifferent test\b/i.test(note)) return;
         // Disclosing a conflicting abstract should not hide the full-text P from comparison.
-        const abstractConflict = "sourceConflict" in r && /^abstract\b/i.test(r.sourceConflict?.location ?? "");
+        const abstractConflict = "sourceConflict" in r && /^(?:published )?abstract\b/i.test(r.sourceConflict?.location ?? "");
         if (!abstractConflict && /\babstract\b/i.test(note) && !/medians? not reported in the abstract/i.test(note)) return;
       }
     }
@@ -596,34 +597,6 @@ const floors = {
 };
 const limits = { differences: 0, stale: 0, unreferenced: 0 };
 
-// Temporary, exact JATS findings. Delete each entry with the corresponding
-// card correction. A second occurrence, changed value or different arm fails.
-const baseline: Difference[] = [
-  // PMC4075763, Results: residual nodal disease, not all patients with >=2 nodes.
-  { trial: "acosog-z1071", pmid: "24101169", row: "p98-z-misses",
-    endpoint: "False-negative rate of sentinel node surgery after chemotherapy (two or more sentinel nodes removed)",
-    arm: "Sentinel node surgery after chemotherapy", field: "n", card: 525, verified: 310 },
-  // PMC5313044, Primary Analysis: evaluable at 3 months, not allocation totals.
-  { trial: "alliance-n0574", pmid: "27458945", row: "p159-srs-cognition", endpoint: "Cognitive deterioration at 3 months",
-    arm: "Radiosurgery alone", field: "n", card: 111, verified: 63 },
-  { trial: "alliance-n0574", pmid: "27458945", row: "p159-srs-cognition", endpoint: "Cognitive deterioration at 3 months",
-    arm: "Radiosurgery plus whole-brain radiotherapy", field: "n", card: 102, verified: 48 },
-  // PMC10880046, Results accompanying Figure 2C. The published abstract differs.
-  { trial: "curb-oligoprogression", pmid: "38104577", row: "p100-curb-breast-hr",
-    endpoint: "Progression-free survival, prespecified breast subgroup", field: "pValue", card: 0.43, verified: 0.20 },
-];
-
-function outsideBaseline(differences: Difference[]) {
-  const remaining = [...baseline];
-  return differences.filter(d => {
-    const index = remaining.findIndex(b => b.trial === d.trial && b.pmid === d.pmid && b.row === d.row
-      && b.endpoint === d.endpoint && b.arm === d.arm && b.field === d.field && b.card === d.card && b.verified === d.verified);
-    if (index < 0) return true;
-    remaining.splice(index, 1);
-    return false;
-  });
-}
-
 export function evaluateConsistency(trials: Card[], papers: Article[], results: Results) {
   const differences: Difference[] = [];
   const skipped = Object.fromEntries(skipReasons.map(k => [k, 0])) as Record<Skip, number>;
@@ -700,14 +673,13 @@ export function evaluateConsistency(trials: Card[], papers: Article[], results: 
     }
     if (attached === conflicts.length) paperPmids++;
   }
-  const newDifferences = outsideBaseline(differences);
   const counts = { linkedTrials, outcomes, withFullText, compared, fields, fullTextPapers, conflictPmids, conflictRows, paperPmids, askPmids,
-    differences: differences.length, newDifferences: newDifferences.length, stale: stalePapers.length, unreferenced: unreferenced.length };
+    differences: differences.length, newDifferences: differences.length, stale: stalePapers.length, unreferenced: unreferenced.length };
   const belowFloor = Object.entries(floors).filter(([k, n]) => counts[k as keyof typeof floors] < n).map(([k, n]) => k + " below " + n);
-  if (counts.newDifferences > limits.differences) belowFloor.push("New trial differences");
+  if (counts.differences > limits.differences) belowFloor.push("New trial differences");
   if (counts.stale > limits.stale) belowFloor.push("New stale caveats");
   if (counts.unreferenced > limits.unreferenced) belowFloor.push("Unreferenced conflicts");
-  return { counts, skipped, floors: { ...floors, ...limits }, differences, newDifferences, stalePapers, unreferenced, withoutAsk, belowFloor };
+  return { counts, skipped, floors: { ...floors, ...limits }, differences, newDifferences: differences, stalePapers, unreferenced, withoutAsk, belowFloor };
 }
 export type ConsistencyReport = ReturnType<typeof evaluateConsistency>;
 

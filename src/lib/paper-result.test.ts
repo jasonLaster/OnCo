@@ -65,10 +65,17 @@ describe("publication results", () => {
       "No grade 3 toxicity was observed.",
       "No serious adverse events occurred.",
       "No treatment-related adverse events were reported.",
+      "There were no post-procedure infectious complications and no major bleeding.",
+      "No post-procedure infectious complications.",
+      "No infectious complications were observed.",
+      "No complications.",
+      "No major bleeding was reported.",
     ]) expect(check(text), text).toEqual([55]);
     for (const text of [
       "No patient-reported data were available.", "No casework was available.", "No grade 4 toxicity data.",
       "No treatment-related grade 3 adverse events occurred in more than 5% of patients.",
+      "No complications data were collected.", "No major bleeding rates were available.",
+      "No major bleeding occurred in more than 5% of patients.", "No complications-related data.",
     ]) expect(check(text), text).toContain(0);
   });
 

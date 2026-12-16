@@ -201,6 +201,14 @@ describe("JATS table geometry and independent quotation checks", () => {
     expect(last.tables[0].candidates[0].flags).toContain("c3:total-below-subgroup");
   });
 
+  it("keeps registry Total (%) columns separate from raw case counts", () => {
+    const head = "<tr><th>Site</th><th>Males</th><th>Females</th><th>Total (%)</th></tr>";
+    const body = "<tr><td>A</td><td>120</td><td>40</td><td>8</td></tr>";
+    expect(grid(table(head, body)).tables[0].candidates[0].flags).toEqual([]);
+    expect(grid(table(head.replace(" (%)", ""), body)).tables[0].candidates[0].flags)
+      .toEqual(["c4:total-below-subgroup", "c4:check-total"]);
+  });
+
   it("checks each marked footer paragraph as a footnote and refuses ambiguous locations", async () => {
     const markup = table("<tr><th>Events</th></tr>", "<tr><td>5</td></tr>", "Table 3")
       .replace("<fn><p>a Note</p></fn>", "<p><sup>b</sup>Pooled terms.</p><p><sup>c</sup>Events in 5 (8%) patients.</p>");

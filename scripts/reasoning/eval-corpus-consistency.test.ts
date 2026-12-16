@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { radiationTrials } from "@/data/radiation-wave2";
+import { breastTrialsAxilla } from "@/data/spikes/breast-treatment-trials-surgery";
+import z1071 from "@/data/paper-results-fulltext-pool98-floor-2026-12.json";
 import n0574 from "@/data/paper-results-fulltext-pool159-pre2018-rcts-2026-12.json";
 import curb from "@/data/paper-results-fulltext-pool100-unread-2026-12.json";
 import { trials } from "@/data/trials";
@@ -94,6 +96,7 @@ describe("corpus cross-surface consistency", () => {
   it.each([
     { caveats: ["OnCo read the abstract, not the full text."] },
     { caveats: ["The abstract does not say how cases were collected."] },
+    { caveats: ["No follow-up of treated women is reported in the abstract."] },
     { limitations: ["The indexed abstract does not report follow-up."] },
     { summary: "The figures were transcribed from the abstract." },
     { summary: "Only the abstract was available." },
@@ -368,18 +371,30 @@ describe("expanded trial-card comparisons", () => {
   });
 });
 
-describe("exact JATS baseline", () => {
-  it("pins each evaluable denominator only once, and still rejects any other value", () => {
+describe("JATS trial-card corrections", () => {
+  it("distinguishes residual nodal disease from all patients with at least two nodes removed", () => {
+    const id = "24101169", trial = breastTrialsAxilla.find(t => t.id === "acosog-z1071")!;
+    const outcomes = structuredClone(trial.outcomes!);
+    const rows = z1071[id].map(r => PaperResultSchema.parse(r));
+    const article = { ...paper, pmid: id, trials: [trial.id], doi: outcomes[0].source!.split("doi.org/")[1], reportedResults: rows };
+    const evaluate = () => evaluateConsistency([{ id: trial.id, outcomes, links: [], keyPapers: [] }], [article], { [id]: rows });
+    expect(outcomes.map(o => o.arms[0].n)).toEqual([310, 525]);
+    expect(evaluate().counts).toMatchObject({ compared: 2, differences: 0 });
+    outcomes[0].arms[0].n = 525;
+    expect(evaluate().differences).toMatchObject([{ field: "n", card: 525, verified: 310 }]);
+    expect(evaluate().belowFloor).toContain("New trial differences");
+  });
+
+  it("rejects both randomised arm sizes as three-month cognitive denominators", () => {
     const id = "27458945", trial = radiationTrials.find(t => t.id === "alliance-n0574")!;
     const outcomes = structuredClone(trial.outcomes!);
     const rows = n0574[id].map(r => PaperResultSchema.parse(r));
     const article = { ...paper, pmid: id, trials: [trial.id], reportedResults: rows };
     const run = (copy = outcomes) => evaluateConsistency([{ id: trial.id, outcomes: copy, links: [], keyPapers: [] }],
       [article], { [id]: rows });
-    expect(run().counts).toMatchObject({ fields: 4, differences: 2, newDifferences: 0 });
-    expect(run([...outcomes, ...outcomes]).newDifferences).toHaveLength(2);
-    outcomes[0].arms[0].n = 112;
-    expect(run().newDifferences).toMatchObject([{ field: "n", card: 112, verified: 63 }]);
+    expect(run().counts).toMatchObject({ fields: 4, differences: 0, newDifferences: 0 });
+    [outcomes[0].arms[0].n, outcomes[0].arms[1].n] = [111, 102];
+    expect(run().newDifferences).toMatchObject([{ field: "n", card: 111, verified: 63 }, { field: "n", card: 102, verified: 48 }]);
     expect(run().belowFloor).toContain("New trial differences");
     [outcomes[0].arms[0].n, outcomes[0].arms[1].n] = [63, 48];
     expect(run().differences).toEqual([]);
@@ -393,10 +408,11 @@ describe("exact JATS baseline", () => {
     const rows = curb[id].map(r => PaperResultSchema.parse(r));
     const run = (records = rows) => evaluateConsistency([{ id: trial.id, outcomes: [o], links: [], keyPapers: [] }],
       [{ ...paper, pmid: id, trials: [trial.id], reportedResults: records }], { [id]: records });
-    expect(run().counts).toMatchObject({ fields: 6, differences: 1, newDifferences: 0 });
+    expect(o.arms[0].note).toMatch(/published abstract.*0\.43/i);
+    expect(run().counts).toMatchObject({ fields: 6, differences: 0, newDifferences: 0 });
+    o.p = "0.43";
     expect(run().differences).toMatchObject([{ field: "pValue", card: 0.43, verified: 0.20 }]);
-    o.p = "0.21";
-    expect(run().newDifferences).toHaveLength(1);
+    expect(run().belowFloor).toContain("New trial differences");
     o.p = "0.20";
     expect(run().differences).toEqual([]);
     for (const patch of [{ cohort: "p100-curb-lung" }, { maturity: { final: true } }, { analysis: "interim" },

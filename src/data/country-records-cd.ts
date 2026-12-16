@@ -224,9 +224,10 @@ const papers: PaperInput[] = [
       "Of 644 women screened, 48 (7.45%) had suspicious lesions that were biopsied.",
       "Histology found cervical intraepithelial neoplasia in 15 (2.33%) and squamous cell carcinoma in 6 (0.93%).",
       "Abnormal bleeding was associated with precancer or cancer; age, region and prior pregnancy were not.",
+      "Three women had minor vaginal bleeding after loop excision (LEEP). The authors reported no infections after the procedure and no major bleeding.",
     ],
     whatItMeans: "Screen-and-treat campaigns are feasible in eastern DRC, but the authors say they need trained providers, referral and follow-up, and secure supplies to work at scale, alongside HPV vaccination.",
-    caveats: ["Campaign data from one region; no follow-up of treated women is reported in the abstract."],
+    caveats: ["Both campaigns took place at one hospital. The study did not report longer-term cancer outcomes after treatment."],
     cancers: ["cervical"],
     links: [doi("10.1186/s12905-019-0737-y", "BMC Womens Health 2019"), pubmed("30832697")] }),
 

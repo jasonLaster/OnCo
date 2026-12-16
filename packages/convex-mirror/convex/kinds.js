@@ -1,4 +1,6 @@
 // Every kind a changeset may carry, and the schema that decides whether a body is one.
+import { z } from "zod";
+import { EntitySchema } from "../../../src/lib/schema";
 import { PaperResultSchema } from "../../../src/lib/paper-result";
 import { GRAPH_SCHEMAS } from "./graphSchema.js";
 
@@ -17,10 +19,21 @@ const kind = (schema, enforce = true) => ({
   },
 });
 
+// The registry covers both the catalogue and the argument graph. Edition slices also
+// carry the order of object fields that canonical JSON would otherwise discard.
+const { slice, ...members } = GRAPH_SCHEMAS;
+const editionSchemas = {
+  entity: EntitySchema,
+  slice: slice.extend({ _editionOrder: z.string().optional() }),
+};
+Object.assign(GRAPH_SCHEMAS, editionSchemas);
+
 // `enforce: false` records failures without refusing the row: raw rows are a copy of what git holds, and some are
 // completed by code before the assembler parses them.
 export const KINDS = {
   "paper-result": kind(PaperResultSchema),
   "raw-result": kind(PaperResultSchema, false),
-  ...Object.fromEntries(Object.entries(GRAPH_SCHEMAS).map(([name, schema]) => [name, kind(schema)])),
+  entity: kind(EntitySchema),
+  slice: kind(editionSchemas.slice),
+  ...Object.fromEntries(Object.entries(members).map(([name, schema]) => [name, kind(schema)])),
 };

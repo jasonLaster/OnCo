@@ -1,3 +1,4 @@
+import { convexEdition } from "@/lib/convex-edition";
 import { wave25ThoracicGynaeBackfill } from "./ingestion-backfill-wave25-thoracic-gynae-2026-12";
 import { wave25GuMelBackfill } from "./ingestion-backfill-wave25-gu-mel-2026-12";
 import { wave26GuMelBackfill } from "./ingestion-backfill-wave26-gu-mel-2026-12";
@@ -280,10 +281,13 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
 }
 
 import { registerPool30 } from "./ingestion-backfill-pool30-thoracic-gynae-2026-12"; registerPool30(ingestionBackfill);
-export const namedSlices = rawSlices.map(([name, slice]) => [name, extend(name, slice)] as const) as unknown as typeof rawSlices;
+// A pinned slice already includes every pool. Keep the registration passes off
+// the restored objects and share the schema checks and graph assembly below.
+const edition = convexEdition();
+const namedSlices = (edition ? [] : rawSlices.map(([name, slice]) => [name, extend(name, slice)] as const)) as unknown as typeof rawSlices;
 import { appendPool28 } from "./ingestion-backfill-pool28-cns-rare-2026-12"; namedSlices.forEach(appendPool28);
 import { appendPool32Heme } from "./ingestion-backfill-pool32-heme-2026-12"; namedSlices.forEach(([name, slice]) => appendPool32Heme(name, slice));
-import { addPool27Gi } from "./ingestion-backfill-pool27-gi-2026-12"; addPool27Gi(namedSlices);
+import { addPool27Gi } from "./ingestion-backfill-pool27-gi-2026-12"; if (!edition) addPool27Gi(namedSlices);
 import { registerPool31 } from "./ingestion-backfill-pool31-unread-2026-12"; namedSlices.forEach(registerPool31);
 import { appendPool34Heme } from "./ingestion-backfill-pool34-heme-2026-12"; namedSlices.forEach(([name, slice]) => appendPool34Heme(name, slice));
 import { appendPool35Gi } from "./ingestion-backfill-pool35-gi-2026-12"; namedSlices.forEach(([name, slice]) => appendPool35Gi(name, slice));
@@ -364,7 +368,7 @@ import { appendPool111 } from "./ingestion-backfill-pool111-gu-mel-2026-12"; nam
 import { appendPool112 } from "./ingestion-backfill-pool112-breast-2026-12"; namedSlices.forEach(([name, slice]) => appendPool112(name, slice));
 import { appendPool113 } from "./ingestion-backfill-pool113-cns-rare-2026-12"; namedSlices.forEach(([name, slice]) => appendPool113(name, slice));
 import { appendPool115, pool115Results } from "./ingestion-backfill-pool115-thoracic-gynae-2026-12";
-for (const [pmid, rows] of Object.entries(pool115Results)) {
+if (!edition) for (const [pmid, rows] of Object.entries(pool115Results)) {
   const paper = ALL_INPUTS.find(p => p.kind === "paper" && p.pmid === pmid);
   if (paper?.kind !== "paper" || paper.reportedResults !== rows) {
     throw new Error(`Pool 115 expected the registered results for PMID ${pmid}`);
@@ -372,11 +376,11 @@ for (const [pmid, rows] of Object.entries(pool115Results)) {
 }
 namedSlices.forEach(([name, slice]) => appendPool115(name, slice));
 import { appendPool143, registerPool143Reports } from "./ingestion-backfill-pool143-floor-2026-12";
-registerPool143Reports(ALL_INPUTS);
+if (!edition) registerPool143Reports(ALL_INPUTS);
 import { appendPool187, registerPool187Reports } from "./ingestion-backfill-pool187-floor-2026-12";
-registerPool187Reports(ALL_INPUTS);
+if (!edition) registerPool187Reports(ALL_INPUTS);
 import { appendPool114, assertPool114Reports } from "./ingestion-backfill-pool114-paed-rt-surg-2026-12";
-assertPool114Reports(ALL_INPUTS);
+if (!edition) assertPool114Reports(ALL_INPUTS);
 namedSlices.forEach(([name, slice]) => appendPool114(name, slice));
 import { appendPool116 } from "./ingestion-backfill-pool116-heme-2026-12";
 namedSlices.forEach(([name, slice]) => appendPool116(name, slice));
@@ -450,9 +454,11 @@ for (const pool of ingestionPools) namedSlices.forEach(([name, slice]) => pool.a
 // Overall-survival and safety slots that existing treatment groups owed, filled from results already in the corpus.
 // Hand-wired after every pool because a fill anchors to a claim that a pool may have added.
 import { appendOsSafetyClosure, assertOsSafetyClosurePlaced } from "./os-safety-closure-2026-12";
-namedSlices.forEach(([name, slice]) => appendOsSafetyClosure(name, slice)); assertOsSafetyClosurePlaced();
+namedSlices.forEach(([name, slice]) => appendOsSafetyClosure(name, slice)); if (!edition) assertOsSafetyClosurePlaced();
 
-const slices = namedSlices.map(([, slice]) => slice);
+const selectedSlices = (edition?.graph.slices ?? namedSlices) as unknown as typeof rawSlices;
+export { selectedSlices as namedSlices };
+const slices = selectedSlices.map(([, slice]) => slice);
 
 const decisionsOf = (s: (typeof slices)[number]): DecisionModelInput[] =>
   "decisions" in s && Array.isArray(s.decisions) ? (s.decisions as DecisionModelInput[]) : [];
@@ -462,7 +468,7 @@ const decisionsOf = (s: (typeof slices)[number]): DecisionModelInput[] =>
  * per-slice probes from this and `decisionModels`, so a new slice is probed by being registered here.
  */
 export const reasoningSlices: readonly { slice: string; decisionIds: readonly string[] }[] =
-  namedSlices.map(([slice, s]) => ({ slice, decisionIds: decisionsOf(s).map(d => d.id) }));
+  selectedSlices.map(([slice, s]) => ({ slice, decisionIds: decisionsOf(s).map(d => d.id) }));
 
 /** Every publication result that carries an id, by id. */
 export function citableResults(): Map<string, CitedResult> {
@@ -481,7 +487,7 @@ export function citableResults(): Map<string, CitedResult> {
 function protocolCohorts() {
   const cohorts = z.array(CohortSchema).parse(slices.flatMap(s => s.cohorts));
   const byId = new Map(cohorts.map(c => [c.id, c]));
-  for (const row of cohortProtocols) for (const id of row.cohorts) {
+  for (const row of edition?.graph.cohortProtocols ?? cohortProtocols) for (const id of row.cohorts) {
     const cohort = byId.get(id);
     if (!cohort || cohort.trial !== row.trial || cohort.envelope) {
       throw new Error(`Missing, mismatched or already covered cohort: ${row.trial}/${id}`);

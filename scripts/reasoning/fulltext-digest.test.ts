@@ -1,0 +1,62 @@
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterAll, expect, it } from "vitest";
+import { verifyPaper } from "./verify-fulltext-spans";
+
+const xml = `<article><front><article-meta><article-id pub-id-type="pmid">123</article-id>
+  <article-id pub-id-type="pmc">456</article-id></article-meta></front><body>
+  <sec><title>Counts</title><p>Cases:   19&#x2009;346
+    of 600\u2009000.</p></sec>
+  <sec><title>Methods</title><p>Age   15\u2009years.</p></sec>
+  <table-wrap><label>Table 1</label><caption>Counts</caption><table>
+    <tr><td>Cases</td><td>55\u2009930</td><td>1\u2009600\u2009000</td></tr>
+  </table></table-wrap>
+  <table-wrap><label>Table 2</label><caption>Other</caption><table>
+    <tr><td>Age</td><td>19</td><td>346</td></tr>
+  </table></table-wrap></body></article>`;
+const home = mkdtempSync(join(tmpdir(), "onco-digest-"));
+const cache = join(home, ".cache", "onco-jats");
+mkdirSync(cache, { recursive: true });
+writeFileSync(join(cache, "PMC456.xml"), xml);
+afterAll(() => rmSync(home, { recursive: true, force: true }));
+
+function digest(...args: string[]) {
+  return execFileSync(process.execPath, ["--import", "tsx", "scripts/reasoning/fulltext-digest.ts",
+    "--pmid", "123", "--pmcid", "PMC456", ...args], { env: { ...process.env, HOME: home }, encoding: "utf8" });
+}
+
+it("keeps thousands in copied prose and cells through the result checker and independent span verification", async () => {
+  const prose = digest("--section", "Counts").split("\n")[1];
+  const cells = digest("--table", "1").split("\n")[1];
+  const rows = [prose, cells].map((text, index) => ({
+    id: "row-" + index, cohort: "series", kind: "observed-proportion", groupBasis: "single-group",
+    population: "Participants", endpoint: "Cases", assessment: "At follow-up",
+    groups: [{ group: "All", numerator: index ? 55930 : 19346, denominator: index ? 1600000 : 600000 }],
+    source: { section: "full-text", text, url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC456/", location: index ? "Table 1" : "Counts" },
+  }));
+  const file = join(home, "batch.json");
+  writeFileSync(file, JSON.stringify({ "123": rows }));
+  const checks = await verifyPaper("123", rows, async () => new Response(xml));
+  expect(checks.map(c => c.status)).toEqual(["matched-body", "matched-table"]);
+  expect(execFileSync(process.execPath, ["--import", "tsx", "scripts/reasoning/check-results.ts", file],
+    { encoding: "utf8" })).toContain("ok: 2 results");
+  expect(prose).toBe("Cases: 19\u2009346 of 600\u2009000.");
+  expect(cells).toBe("Cases | 55\u2009930 | 1\u2009600\u2009000");
+  expect(digest("--grep", "Cases")).toBe(`[Counts] ${prose}\n[Table 1] ${cells}\n`);
+  const { regions } = JSON.parse(digest("--inventory"));
+  expect(regions[0].text).toBe(prose);
+  expect(regions[2].text).toBe(cells);
+  expect(JSON.parse(digest("--region", "t1.r1")).regions[0].cells[1].text).toBe("55\u2009930");
+});
+
+it("preserves single output and prints repeated sections and tables in command-line order", () => {
+  const methods = "## Methods\nAge 15 years.\n\n";
+  const other = "Table 2 Other\nAge | 19 | 346\n";
+  expect(digest("--section", "Methods")).toBe(methods);
+  expect(digest("--table", "2")).toBe(other);
+  expect(digest("--table", "2", "--section", "Methods", "--table=1", "--section", "Counts"))
+    .toBe(other + "\n---\n\n" + methods + "\n---\n\nTable 1 Counts\nCases | 55\u2009930 | 1\u2009600\u2009000\n" +
+      "\n---\n\n## Counts\nCases: 19\u2009346 of 600\u2009000.\n\n");
+});

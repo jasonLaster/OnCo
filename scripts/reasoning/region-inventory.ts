@@ -3,10 +3,11 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
 import { z } from "zod";
+import { squash } from "./jats-text";
 
 const parser = "jats-1";
 export const digestOf = (data: string | Buffer) => createHash("sha256").update(data).digest("hex");
-const clean = (e: Element | null) => (e?.textContent ?? "").replace(/\s+/gu, " ").trim();
+const clean = (e: Element | null) => squash(e?.textContent ?? "");
 const href = (e: Element) => e.getAttribute("xlink:href") ?? e.getAttribute("href");
 type Region = {
   id: string; kind: "section" | "row" | "figure" | "supplement"; path: string[]; text: string;
@@ -71,7 +72,8 @@ function extract(xml: string) {
 
 // Only cache parsed candidates. No review status or new evidence crosses document versions.
 export function inventory(xml: string, cache?: string, region?: string) {
-  const file = cache && join(cache, parser + "-" + digestOf(xml) + ".json");
+  // Invalidate flattened quotes without changing the pinned region coordinates.
+  const file = cache && join(cache, parser + "-spacing2-" + digestOf(xml) + ".json");
   let out: ReturnType<typeof extract>;
   if (file && existsSync(file)) out = JSON.parse(readFileSync(file, "utf8"));
   else {

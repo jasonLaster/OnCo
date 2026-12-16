@@ -716,6 +716,21 @@ describe("Ask OnCo end to end", () => {
     // travels on the medicine's search document (search-index.ts), so nothing in the browser imports the graph.
     // Measured with scripts/ask-recall.ts: pipe-90 gains and no other benchmark question changes; rubric unchanged.
     { date: "2026-12-12", recall: 0.4294, note: "three missing papers files registered (no change) plus a named medicine's one typed target placed after the named records; extractive rubric 0.6865" },
+    // 15 December 2026, on 70c980c11: 0.4260 and 0.6840, under the floor (0.4227 and 0.6790 before 4960d02f8, as its
+    // message records). Against 7a25d605e (0.4294), measured question by question with the same path: three questions
+    // lost a record and two gained one, and no new record entered a top six by its own name. tech-58 lost
+    // vepdegestrant to the company Arvinas, tied with it at 0.152 in the concept list and ahead on the id; lung-17
+    // lost osimertinib to the LAURA trial, tied at 0.281 and ahead on the id, and then lost the sixth place on a fused
+    // tie, again by id; tnbc-01 lost ASCENT-04, whose own concept score fell from 0.304 to 0.290, so ASCENT took its
+    // place. gi-32 gained DYNAMIC and heme-45 gained revumenib. Fixed in the ranking (semantic.ts semanticSearch): a
+    // tie at the reported precision falls to the kind tier before the id, which is the tier's stated purpose. Measured
+    // 0.4310 and 0.6840 with it (scripts/ask-recall.ts); tech-58 gains, no question loses a record or a rubric point,
+    // and three others change their six without changing either score: io-39 puts TIL therapy above a person, tnbc-01
+    // puts the metastatic TNBC page above a trial tied with it at 0.358, and path-70 ("What is oncogene addiction?")
+    // takes as its sixth record an idea that now beats a person at 0.129 and so sits in both lists, in place of the
+    // proliferative-signalling hallmark.
+    // lung-17 is a tie between two tier-2 records and stands, as does tnbc-01. The floor is unchanged.
+    { date: "2026-12-15", recall: 0.4310, note: "paper result rows wired into Ask (0.4260) plus concept-search ties broken by kind tier before id; extractive rubric 0.6840" },
   ];
   /** Floors set since the ratchet began, in order. Each entry must be at least the one before it. */
   const EXTRACTIVE_FLOORS: ReadonlyArray<{ date: string; recall: number; rubric: number; change: string }> = [

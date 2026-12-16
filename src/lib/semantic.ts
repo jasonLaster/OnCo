@@ -13,6 +13,8 @@
  * semantic-docs.ts; scripts/embed.ts writes the index to public/api/v1/embeddings.{bin,json}.
  */
 
+import { tierOf } from "./search-rank";
+
 export type SemanticDoc = { id: string; kind: string; text: string; /** Optional score multiplier; thin registry-ingested records sit below 1. */ weight?: number };
 export type SemanticHit = { id: string; score: number; matched: string[] };
 export type SemanticMeta = { version: 1; ids: string[]; kinds: string[]; vocab: string[]; idf: number[]; weights?: number[]; built?: string; method?: string };
@@ -273,8 +275,12 @@ export function semanticSearch(index: SemanticIndex, query: string, k = 20, opts
   // tied at 0.243 (selpercatinib and a screening test, for "Which oncology drugs were approved in the US in July
   // 2026?"), which cost Ask a benchmark record. Ties at the reported precision now fall back to the record id, so
   // adding records that share none of the question's subject cannot reorder the ones that do.
+  // Before the id, a tie falls to the kind tier (search-rank.ts KIND_TIER), whose stated purpose is to break ties
+  // between records that matched equally well. By id alone, on 15 December 2026, the company Arvinas (0.152) took the
+  // place of the medicine vepdegestrant (0.152) for "How does a PROTAC differ from a conventional inhibitor?",
+  // because "a" sorts before "v".
   const shown = (x: number) => Math.round(x * 1000);
-  return [...scores].sort((a, b) => shown(b[1].s) - shown(a[1].s) || (index.ids[a[0]] < index.ids[b[0]] ? -1 : index.ids[a[0]] > index.ids[b[0]] ? 1 : 0)).slice(0, k)
+  return [...scores].sort((a, b) => shown(b[1].s) - shown(a[1].s) || tierOf(index.kinds[a[0]]) - tierOf(index.kinds[b[0]]) || (index.ids[a[0]] < index.ids[b[0]] ? -1 : index.ids[a[0]] > index.ids[b[0]] ? 1 : 0)).slice(0, k)
     .map(([di, { s, m }]) => ({ id: index.ids[di], score: Math.round(s * 1000) / 1000, matched: m.sort((a, b) => b[1] - a[1]).map(([t]) => t) }));
 }
 

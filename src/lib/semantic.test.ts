@@ -48,6 +48,22 @@ describe("semantic index", () => {
     expect(semanticSearch(index, query, 2, { filter: () => false })).toEqual([]);
     expect(semanticSearch(index, query, 2, { filter: () => true })).toEqual(semanticSearch(index, query, 2));
   });
+
+  it("breaks a tie at the reported precision by kind tier, then by record id", () => {
+    // Same text, so the same score: the id alone would put the company first. The kind tier (search-rank.ts) puts the
+    // medicine, which is what a reader can act on, ahead of the company that makes it and the person who studied it.
+    const text = "Degrader. Proteolysis-targeting chimera. Estrogen receptor. Breast cancer.";
+    const tied = buildSemanticIndex([
+      { id: "a-company", kind: "company", text },
+      { id: "b-person", kind: "person", text },
+      { id: "z-drug", kind: "drug", text },
+      { id: "y-trial", kind: "trial", text },
+      { id: "other", kind: "drug", text: "Osimertinib. EGFR kinase inhibitor. Lung cancer." },
+    ], { minDf: 1 });
+    const hits = semanticSearch(tied, "proteolysis-targeting chimera degrader");
+    expect(new Set(hits.slice(0, 4).map((h) => h.score)).size).toBe(1);
+    expect(hits.slice(0, 4).map((h) => h.id)).toEqual(["y-trial", "z-drug", "a-company", "b-person"]);
+  });
 });
 
 describe("fuseRanks", () => {

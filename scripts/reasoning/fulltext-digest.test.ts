@@ -147,6 +147,16 @@ it("accepts printed table labels in selection order and delegates cached grids",
   expect(grid.tables[0].leads[0].text).toBe("Cases | 55 930 | 1 600 000");
 });
 
+it("ignores trailing separators when selecting tables and keeps the printed labels", () => {
+  const source = xml.replace("Table 1", "Table 1 |").replace("Table 2", "Table 2 :").replace("Table 3", "Table 3 .");
+  const grid = cachedRun(source, "--table", "Table 1", "--grid", "--json");
+  expect(grid).toMatchObject({ status: 0, stderr: "" });
+  expect(JSON.parse(grid.stdout).tables).toMatchObject([{ label: "Table 1 |", index: 1 }]);
+  const plain = cachedRun(source, "--table", "Table 3", "--table", "Table 2", "--table", "Table 1");
+  expect(plain).toMatchObject({ status: 0, stderr: "" });
+  expect(plain.stdout.match(/^Table .+$/gm)).toEqual(["Table 3 . Estimates", "Table 2 : Other", "Table 1 | Counts"]);
+});
+
 it("shows both help forms without a PMID or cache", () => {
   const help = (flag: string) => execFileSync(process.execPath,
     ["--import", "tsx", "scripts/reasoning/fulltext-digest.ts", flag], { encoding: "utf8" });

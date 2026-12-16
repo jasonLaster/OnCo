@@ -1,0 +1,1397 @@
+{
+  "25680375": [
+    {
+      "id": "25680375-fgfr1-substitution",
+      "cohort": "p382-lungmap-fmi-tcga",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR1 substitution prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR1",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108) or TCGA (n=178)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Comparison of gene alteration prevalence in Lung-MAP substudy eligibility criteria between Foundation Medicine (FMI) and TCGA cBioPortal datasets",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 0.0, "denominator": 108 },
+        { "group": "TCGA", "percent": 0.6, "denominator": 178 }
+      ],
+      "hypothesisTest": { "pValue": 1, "relation": "equal", "test": "Fisher's exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, FGFR1, Substitution",
+        "text": "AZD4547 AstraZeneca Substudy D | FGFR1 | Substitution | 0.0% | 0.6% | 1",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-fgfr1-fusion",
+      "cohort": "p382-lungmap-fmi",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR1 fusion prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR1",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108)",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Gene alteration prevalence in Lung-MAP substudy eligibility criteria in the Foundation Medicine (FMI) dataset; TCGA data not available",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 0.0, "denominator": 108 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, FGFR1, Fusion",
+        "text": "Fusion | 0.0% | NA | NA",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-fgfr1-amplification",
+      "cohort": "p382-lungmap-fmi-tcga",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR1 amplification prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR1",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108) or TCGA (n=178)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Comparison of gene alteration prevalence in Lung-MAP substudy eligibility criteria between Foundation Medicine (FMI, amplification called at 6 or more copies adjusted for ploidy) and TCGA (GISTIC)",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 7.4, "denominator": 108 },
+        { "group": "TCGA", "percent": 16.9, "denominator": 178 }
+      ],
+      "hypothesisTest": { "pValue": 0.03, "relation": "equal", "test": "Fisher's exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, FGFR1, Amplification",
+        "text": "Amplification | 7.4% | 16.9% | 0.03",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-fgfr2-substitution",
+      "cohort": "p382-lungmap-fmi-tcga",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR2 substitution prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR2",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108) or TCGA (n=178)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Comparison of gene alteration prevalence in Lung-MAP substudy eligibility criteria between Foundation Medicine (FMI) and TCGA cBioPortal datasets",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 0.0, "denominator": 108 },
+        { "group": "TCGA", "percent": 2.2, "denominator": 178 }
+      ],
+      "hypothesisTest": { "pValue": 0.3, "relation": "equal", "test": "Fisher's exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, FGFR2, Substitution",
+        "text": "FGFR2 | Substitution | 0.0% | 2.2% | 0.30",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-fgfr2-fusion",
+      "cohort": "p382-lungmap-fmi",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR2 fusion prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR2",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108)",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Gene alteration prevalence in Lung-MAP substudy eligibility criteria in the Foundation Medicine (FMI) dataset; TCGA data not available",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 0.0, "denominator": 108 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, FGFR2, Fusion",
+        "text": "Fusion | 0.0% | NA | NA",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-fgfr2-amplification",
+      "cohort": "p382-lungmap-fmi-tcga",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR2 amplification prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR2",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108) or TCGA (n=178)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Comparison of gene alteration prevalence in Lung-MAP substudy eligibility criteria between Foundation Medicine (FMI) and TCGA cBioPortal datasets",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 0.0, "denominator": 108 },
+        { "group": "TCGA", "percent": 0.0, "denominator": 178 }
+      ],
+      "hypothesisTest": { "pValue": 1, "relation": "equal", "test": "Fisher's exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, FGFR2, Amplification",
+        "text": "Amplification | 0.0% | 0.0% | 1",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-fgfr3-substitution",
+      "cohort": "p382-lungmap-fmi-tcga",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR3 substitution prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR3",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108) or TCGA (n=178)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Comparison of gene alteration prevalence in Lung-MAP substudy eligibility criteria between Foundation Medicine (FMI) and TCGA cBioPortal datasets",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 3.7, "denominator": 108 },
+        { "group": "TCGA", "percent": 2.2, "denominator": 178 }
+      ],
+      "hypothesisTest": { "pValue": 0.48, "relation": "equal", "test": "Fisher's exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, FGFR3, Substitution",
+        "text": "FGFR3 | Substitution | 3.7% | 2.2% | 0.48",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-fgfr3-fusion",
+      "cohort": "p382-lungmap-fmi",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR3 fusion prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR3",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108)",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Gene alteration prevalence in Lung-MAP substudy eligibility criteria in the Foundation Medicine (FMI) dataset; TCGA data not available",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 0.0, "denominator": 108 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, FGFR3, Fusion",
+        "text": "Fusion | 0.0% | NA | NA",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-fgfr3-amplification",
+      "cohort": "p382-lungmap-fmi-tcga",
+      "kind": "reported-percentage",
+      "endpoint": "FGFR3 amplification prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR3",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108) or TCGA (n=178)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Comparison of gene alteration prevalence in Lung-MAP substudy eligibility criteria between Foundation Medicine (FMI) and TCGA cBioPortal datasets",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 0.0, "denominator": 108 },
+        { "group": "TCGA", "percent": 0.6, "denominator": 178 }
+      ],
+      "hypothesisTest": { "pValue": 1, "relation": "equal", "test": "Fisher's exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, FGFR3, Amplification",
+        "text": "Amplification | 0.0% | 0.6% | 1",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-cdk4-amplification",
+      "cohort": "p382-lungmap-fmi-tcga",
+      "kind": "reported-percentage",
+      "endpoint": "CDK4 amplification prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "CDK4",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108) or TCGA (n=178)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Comparison of gene alteration prevalence in Lung-MAP substudy eligibility criteria between Foundation Medicine (FMI) and TCGA cBioPortal datasets",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 0.9, "denominator": 108 },
+        { "group": "TCGA", "percent": 0.0, "denominator": 178 }
+      ],
+      "hypothesisTest": { "pValue": 0.38, "relation": "equal", "test": "Fisher's exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, CDK4, Amplification",
+        "text": "Palbociclib Pfizer Substudy C | CDK4 | Amplification | 0.9% | 0.0% | 0.38",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-ccnd1-amplification",
+      "cohort": "p382-lungmap-fmi-tcga",
+      "kind": "reported-percentage",
+      "endpoint": "CCND1 amplification prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "CCND1",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108) or TCGA (n=178)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Comparison of gene alteration prevalence in Lung-MAP substudy eligibility criteria between Foundation Medicine (FMI) and TCGA cBioPortal datasets",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 8.3, "denominator": 108 },
+        { "group": "TCGA", "percent": 12.4, "denominator": 178 }
+      ],
+      "hypothesisTest": { "pValue": 0.33, "relation": "equal", "test": "Fisher's exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, CCND1, Amplification",
+        "text": "CCND1 | Amplification | 8.3% | 12.4% | 0.33",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-ccnd2-amplification",
+      "cohort": "p382-lungmap-fmi-tcga",
+      "kind": "reported-percentage",
+      "endpoint": "CCND2 amplification prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "CCND2",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108) or TCGA (n=178)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Comparison of gene alteration prevalence in Lung-MAP substudy eligibility criteria between Foundation Medicine (FMI) and TCGA cBioPortal datasets",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 2.8, "denominator": 108 },
+        { "group": "TCGA", "percent": 2.2, "denominator": 178 }
+      ],
+      "hypothesisTest": { "pValue": 1, "relation": "equal", "test": "Fisher's exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, CCND2, Amplification",
+        "text": "CCND2 | Amplification | 2.8% | 2.2% | 1",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-ccnd3-amplification",
+      "cohort": "p382-lungmap-fmi-tcga",
+      "kind": "reported-percentage",
+      "endpoint": "CCND3 amplification prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "CCND3",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108) or TCGA (n=178)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Comparison of gene alteration prevalence in Lung-MAP substudy eligibility criteria between Foundation Medicine (FMI) and TCGA cBioPortal datasets",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 1.9, "denominator": 108 },
+        { "group": "TCGA", "percent": 0.6, "denominator": 178 }
+      ],
+      "hypothesisTest": { "pValue": 0.55, "relation": "equal", "test": "Fisher's exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, CCND3, Amplification",
+        "text": "CCND3 | Amplification | 1.9% | 0.6% | 0.55",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-pik3ca-substitution",
+      "cohort": "p382-lungmap-fmi-tcga",
+      "kind": "reported-percentage",
+      "endpoint": "PIK3CA substitution prevalence",
+      "endpointType": "biomarker",
+      "biomarker": "PIK3CA",
+      "population": "Lung squamous cell carcinoma tumour samples profiled by Foundation Medicine FoundationOne NGS (n=108) or TCGA (n=178)",
+      "analysisUnit": "specimens",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Comparison of gene alteration prevalence in Lung-MAP substudy eligibility criteria between Foundation Medicine (FMI) and TCGA cBioPortal datasets",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 9.3, "denominator": 108 },
+        { "group": "TCGA", "percent": 11.8, "denominator": 178 }
+      ],
+      "hypothesisTest": { "pValue": 0.56, "relation": "equal", "test": "Fisher's exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 3, PIK3CA, Substitution",
+        "text": "Rilotumumab [GDC-0032] Genentech Substudy B | PIK3CA | Substitution | 9.3% | 11.8% | 0.56",
+        "tableHeader": "Drug (TT, NMT) Manufacturer Substudy ID | Gene | Alteration type | FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "FMI prevalence (n=108 lung squamous cell carcinoma samples) | TCGA prevalence* (n=178 lung squamous cell carcinoma samples) | FMI vs. TCGA Difference p-value (Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "25680375-substudy-pik3ca-prevalence",
+      "cohort": "p382-lungmap-fmi",
+      "kind": "reported-percentage",
+      "endpoint": "Initial estimated prevalence of PIK3CA mutation eligibility biomarker for Lung-MAP",
+      "endpointType": "biomarker",
+      "biomarker": "PIK3CA",
+      "population": "Lung squamous cell carcinoma samples evaluated on the Foundation Medicine FoundationOne NGS platform (n=108)",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Initial Lung-MAP substudy biomarker prevalence range estimated using Foundation Medicine FoundationOne NGS in 108 lung squamous cell carcinoma samples",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percentRange": { "lower": 6, "upper": 8 }, "denominator": 108 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 2, Taselisib (GDC-0032), Initial Estimated Prevalence",
+        "text": "Taselisib (GDC-0032) Genentech | TT vs CT | P13K Inhibitor (β-Isoform Sparing) | PI3K PIK3CA Mutation | 6-8%",
+        "tableHeader": "Drug (TT, NMT) Manufacturer | Substudy Regimens | Mechanism of Action | Target/Biomarkers | Initial Estimated Prevalence | Initial Estimated Patients (Phase 2/Phase 3) Estimated Duration in Months (Phase 2/Phase 3) | Scientific Rationale"
+      },
+      "context": {
+        "location": "Table 2 note",
+        "text": "Column 5 shows the prevalence of the target/biomarkers in lung SCCA as estimated using Foundation Medicine (FMI)’s FoundationOne NGS platform in 108 lung SCCA samples for PIK3CA, CDK4/6, and FGFR (see Fig. 3)."
+      }
+    },
+    {
+      "id": "25680375-substudy-cdk46-prevalence",
+      "cohort": "p382-lungmap-fmi",
+      "kind": "reported-percentage",
+      "endpoint": "Initial estimated prevalence of CDK4/6 pathway eligibility biomarkers (CCND1, 2, 3 mutations or CDK4 amplification) for Lung-MAP",
+      "endpointType": "biomarker",
+      "biomarker": "CDK4/6 pathway (CCND1, CCND2, CCND3, CDK4)",
+      "population": "Lung squamous cell carcinoma samples evaluated on the Foundation Medicine FoundationOne NGS platform (n=108)",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Initial Lung-MAP substudy biomarker prevalence estimated using Foundation Medicine FoundationOne NGS in 108 lung squamous cell carcinoma samples",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 12, "denominator": 108 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 2, Palbociclib, Initial Estimated Prevalence",
+        "text": "Palbociclib Pfizer | TT vs CT | CDK4/6 Inhibitor (Highly Selective) | CDK4/6 CCND1, 2, 3 Mutations CDK4 Amplification | 12%",
+        "tableHeader": "Drug (TT, NMT) Manufacturer | Substudy Regimens | Mechanism of Action | Target/Biomarkers | Initial Estimated Prevalence | Initial Estimated Patients (Phase 2/Phase 3) Estimated Duration in Months (Phase 2/Phase 3) | Scientific Rationale"
+      },
+      "context": {
+        "location": "Table 2 note",
+        "text": "Column 5 shows the prevalence of the target/biomarkers in lung SCCA as estimated using Foundation Medicine (FMI)’s FoundationOne NGS platform in 108 lung SCCA samples for PIK3CA, CDK4/6, and FGFR (see Fig. 3)."
+      }
+    },
+    {
+      "id": "25680375-substudy-fgfr-prevalence",
+      "cohort": "p382-lungmap-fmi",
+      "kind": "reported-percentage",
+      "endpoint": "Initial estimated prevalence of FGFR eligibility biomarkers (amplification, mutation, or fusion) for Lung-MAP",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR",
+      "population": "Lung squamous cell carcinoma samples evaluated on the Foundation Medicine FoundationOne NGS platform (n=108)",
+      "analysisUnit": "specimens",
+      "groupBasis": "single-group",
+      "assessment": "Initial Lung-MAP substudy biomarker prevalence estimated using Foundation Medicine FoundationOne NGS in 108 lung squamous cell carcinoma samples",
+      "groups": [
+        { "group": "Foundation Medicine (FMI)", "percent": 9, "denominator": 108 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Table 2, AZD4547, Initial Estimated Prevalence",
+        "text": "AZD4547 AstraZeneca | TT vs CT | FGFR Kinase Inhibitor | FGFR FGFR Amplification, Mutation, Fusion | 9%",
+        "tableHeader": "Drug (TT, NMT) Manufacturer | Substudy Regimens | Mechanism of Action | Target/Biomarkers | Initial Estimated Prevalence | Initial Estimated Patients (Phase 2/Phase 3) Estimated Duration in Months (Phase 2/Phase 3) | Scientific Rationale"
+      },
+      "context": {
+        "location": "Table 2 note",
+        "text": "Column 5 shows the prevalence of the target/biomarkers in lung SCCA as estimated using Foundation Medicine (FMI)’s FoundationOne NGS platform in 108 lung SCCA samples for PIK3CA, CDK4/6, and FGFR (see Fig. 3)."
+      }
+    },
+    {
+      "id": "25680375-overlap-fgfr-cdk",
+      "cohort": "p382-lungmap-fmi",
+      "kind": "reported-percentage",
+      "endpoint": "Co-occurrence overlap between FGFR and CDK biomarkers",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR and CDK",
+      "population": "Lung squamous cell carcinoma tumours evaluated by Foundation Medicine FoundationOne NGS (n=108)",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "assessment": "Estimated pairwise biomarker overlap in lung squamous cell carcinoma tumours evaluated by NGS for the Lung-MAP substudy assignment algorithm",
+      "groups": [
+        { "group": "Foundation Medicine (FMI) lung SCCA series", "percent": 2.8, "denominator": 108 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Study Design",
+        "text": "In this analysis, overlaps of 2.8%, 0.9%, and 2.0% were estimated for the FGFR biomarker with the CDK, PIK3CA, and c-MET biomarkers, respectively; overlaps of 1.9% and 2.8% were estimated for the CDK biomarker with the PIK3CA and c-MET biomarkers, respectively; and overlap of 1.9% was estimated for the PIK3CA and c-MET biomarkers."
+      },
+      "context": {
+        "location": "Study Design",
+        "text": "Initially the algorithm will be based on observations in previous studies of lung SCCA relevant to the drugs on study, e.g., the evaluation of 108 tumors by NGS carried out on the Foundation Medicine (FMI) FoundationOne platform (Fig. 3)."
+      }
+    },
+    {
+      "id": "25680375-overlap-fgfr-pik3ca",
+      "cohort": "p382-lungmap-fmi",
+      "kind": "reported-percentage",
+      "endpoint": "Co-occurrence overlap between FGFR and PIK3CA biomarkers",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR and PIK3CA",
+      "population": "Lung squamous cell carcinoma tumours evaluated by Foundation Medicine FoundationOne NGS (n=108)",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "assessment": "Estimated pairwise biomarker overlap in lung squamous cell carcinoma tumours evaluated by NGS for the Lung-MAP substudy assignment algorithm",
+      "groups": [
+        { "group": "Foundation Medicine (FMI) lung SCCA series", "percent": 0.9, "denominator": 108 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Study Design",
+        "text": "In this analysis, overlaps of 2.8%, 0.9%, and 2.0% were estimated for the FGFR biomarker with the CDK, PIK3CA, and c-MET biomarkers, respectively; overlaps of 1.9% and 2.8% were estimated for the CDK biomarker with the PIK3CA and c-MET biomarkers, respectively; and overlap of 1.9% was estimated for the PIK3CA and c-MET biomarkers."
+      },
+      "context": {
+        "location": "Study Design",
+        "text": "Initially the algorithm will be based on observations in previous studies of lung SCCA relevant to the drugs on study, e.g., the evaluation of 108 tumors by NGS carried out on the Foundation Medicine (FMI) FoundationOne platform (Fig. 3)."
+      }
+    },
+    {
+      "id": "25680375-overlap-fgfr-cmet",
+      "cohort": "p382-lungmap-fmi",
+      "kind": "reported-percentage",
+      "endpoint": "Co-occurrence overlap between FGFR and c-MET biomarkers",
+      "endpointType": "biomarker",
+      "biomarker": "FGFR and c-MET",
+      "population": "Lung squamous cell carcinoma biomarker overlap model for Lung-MAP substudy assignment",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "assessment": "Estimated pairwise biomarker overlap based on prior lung squamous cell carcinoma studies for the Lung-MAP substudy assignment algorithm",
+      "groups": [
+        { "group": "Lung-MAP planning estimate", "percent": 2.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Study Design",
+        "text": "In this analysis, overlaps of 2.8%, 0.9%, and 2.0% were estimated for the FGFR biomarker with the CDK, PIK3CA, and c-MET biomarkers, respectively; overlaps of 1.9% and 2.8% were estimated for the CDK biomarker with the PIK3CA and c-MET biomarkers, respectively; and overlap of 1.9% was estimated for the PIK3CA and c-MET biomarkers."
+      },
+      "context": {
+        "location": "Study Design",
+        "text": "Initially the algorithm will be based on observations in previous studies of lung SCCA relevant to the drugs on study, e.g., the evaluation of 108 tumors by NGS carried out on the Foundation Medicine (FMI) FoundationOne platform (Fig. 3)."
+      }
+    },
+    {
+      "id": "25680375-overlap-cdk-pik3ca",
+      "cohort": "p382-lungmap-fmi",
+      "kind": "reported-percentage",
+      "endpoint": "Co-occurrence overlap between CDK and PIK3CA biomarkers",
+      "endpointType": "biomarker",
+      "biomarker": "CDK and PIK3CA",
+      "population": "Lung squamous cell carcinoma tumours evaluated by Foundation Medicine FoundationOne NGS (n=108)",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "assessment": "Estimated pairwise biomarker overlap in lung squamous cell carcinoma tumours evaluated by NGS for the Lung-MAP substudy assignment algorithm",
+      "groups": [
+        { "group": "Foundation Medicine (FMI) lung SCCA series", "percent": 1.9, "denominator": 108 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Study Design",
+        "text": "In this analysis, overlaps of 2.8%, 0.9%, and 2.0% were estimated for the FGFR biomarker with the CDK, PIK3CA, and c-MET biomarkers, respectively; overlaps of 1.9% and 2.8% were estimated for the CDK biomarker with the PIK3CA and c-MET biomarkers, respectively; and overlap of 1.9% was estimated for the PIK3CA and c-MET biomarkers."
+      },
+      "context": {
+        "location": "Study Design",
+        "text": "Initially the algorithm will be based on observations in previous studies of lung SCCA relevant to the drugs on study, e.g., the evaluation of 108 tumors by NGS carried out on the Foundation Medicine (FMI) FoundationOne platform (Fig. 3)."
+      }
+    },
+    {
+      "id": "25680375-overlap-cdk-cmet",
+      "cohort": "p382-lungmap-fmi",
+      "kind": "reported-percentage",
+      "endpoint": "Co-occurrence overlap between CDK and c-MET biomarkers",
+      "endpointType": "biomarker",
+      "biomarker": "CDK and c-MET",
+      "population": "Lung squamous cell carcinoma biomarker overlap model for Lung-MAP substudy assignment",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "assessment": "Estimated pairwise biomarker overlap based on prior lung squamous cell carcinoma studies for the Lung-MAP substudy assignment algorithm",
+      "groups": [
+        { "group": "Lung-MAP planning estimate", "percent": 2.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Study Design",
+        "text": "In this analysis, overlaps of 2.8%, 0.9%, and 2.0% were estimated for the FGFR biomarker with the CDK, PIK3CA, and c-MET biomarkers, respectively; overlaps of 1.9% and 2.8% were estimated for the CDK biomarker with the PIK3CA and c-MET biomarkers, respectively; and overlap of 1.9% was estimated for the PIK3CA and c-MET biomarkers."
+      },
+      "context": {
+        "location": "Study Design",
+        "text": "Initially the algorithm will be based on observations in previous studies of lung SCCA relevant to the drugs on study, e.g., the evaluation of 108 tumors by NGS carried out on the Foundation Medicine (FMI) FoundationOne platform (Fig. 3)."
+      }
+    },
+    {
+      "id": "25680375-overlap-pik3ca-cmet",
+      "cohort": "p382-lungmap-fmi",
+      "kind": "reported-percentage",
+      "endpoint": "Co-occurrence overlap between PIK3CA and c-MET biomarkers",
+      "endpointType": "biomarker",
+      "biomarker": "PIK3CA and c-MET",
+      "population": "Lung squamous cell carcinoma biomarker overlap model for Lung-MAP substudy assignment",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "assessment": "Estimated pairwise biomarker overlap based on prior lung squamous cell carcinoma studies for the Lung-MAP substudy assignment algorithm",
+      "groups": [
+        { "group": "Lung-MAP planning estimate", "percent": 1.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4654466/",
+        "location": "Study Design",
+        "text": "In this analysis, overlaps of 2.8%, 0.9%, and 2.0% were estimated for the FGFR biomarker with the CDK, PIK3CA, and c-MET biomarkers, respectively; overlaps of 1.9% and 2.8% were estimated for the CDK biomarker with the PIK3CA and c-MET biomarkers, respectively; and overlap of 1.9% was estimated for the PIK3CA and c-MET biomarkers."
+      },
+      "context": {
+        "location": "Study Design",
+        "text": "Initially the algorithm will be based on observations in previous studies of lung SCCA relevant to the drugs on study, e.g., the evaluation of 108 tumors by NGS carried out on the Foundation Medicine (FMI) FoundationOne platform (Fig. 3)."
+      }
+    }
+  ],
+  "34129289": [
+    {
+      "id": "34129289-all-cancer-incidence-rate",
+      "cohort": "p382-misurata-pop",
+      "kind": "incidence-rate",
+      "endpoint": "All cancers, crude annual incidence rate",
+      "endpointType": "clinical",
+      "population": "Residents of Misurata, Libya (estimated population 600,000), July 7, 2019 to June 30, 2020",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        { "group": "Misurata, all cancers", "rate": 71.7, "events": 430, "personYears": 600000 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Discussion",
+        "text": "This cancer epidemiological survey has identified a total of 430 new cancer cases in Misurata, a city with a population of 600\u2009000 over 12\u2009months, giving a cancer incidence rate of 71.7 per 100\u2009000 population."
+      },
+      "sourceConflict": {
+        "location": "Abstract, Conclusion",
+        "text": "Cancer incidence established in this study stands at 71.1, much lower than the worldwide reported incidence of 201.0.",
+        "note": "Abstract Conclusion prints 71.1, whereas Abstract Results, Discussion, and full-text Conclusion all report 71.7 per 100,000 (consistent with 430 cases per 600,000 population)."
+      }
+    },
+    {
+      "id": "34129289-ascertainment-study-only",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Incident cancer cases identified by the study only and not in the NCI Misurata cancer registry",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Case ascertainment source across 16 surveyed public and private centres and the NCI Misurata cancer registry over 12 months",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 208, "denominator": 430, "percent": 48.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Results",
+        "text": "Of the 430 cancer cases, 208 (48.4%) were identified by the current study but were not found in the NCI's cancer registry; 157 (36.5%) appeared only in the NCI's cancer registry but were missed by the study."
+      }
+    },
+    {
+      "id": "34129289-ascertainment-nci-only",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Incident cancer cases appearing only in the NCI Misurata cancer registry and missed by the study",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Case ascertainment source across 16 surveyed public and private centres and the NCI Misurata cancer registry over 12 months",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 157, "denominator": 430, "percent": 36.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Results",
+        "text": "Of the 430 cancer cases, 208 (48.4%) were identified by the current study but were not found in the NCI's cancer registry; 157 (36.5%) appeared only in the NCI's cancer registry but were missed by the study."
+      }
+    },
+    {
+      "id": "34129289-ascertainment-both",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Incident cancer cases captured by both the study and the NCI Misurata cancer registry",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Case ascertainment source across 16 surveyed public and private centres and the NCI Misurata cancer registry over 12 months",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 65, "denominator": 430, "percent": 15.1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Results",
+        "text": "Only 65 (15.1%) were covered by both the current study and NCI's cancer register (Figure 1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Initial readings survey resulted in 874 rows on the collection sheet, marrying names (e.g., CT and pathology report of the same person) and dismissing reports of no cancer and reports with no specific city address resulted in a final number of 430 cases of cancer over 12 months in Misurata."
+      }
+    },
+    {
+      "id": "34129289-sex-male",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Proportion of incident cancer cases in males",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Sex distribution among all incident cancer cases over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 192, "denominator": 430, "percent": 44.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Results",
+        "text": "There were 192 (44.7%) males with cancer and 238 (55.3%) females with cancer, giving a ratio of 1:1.24."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Initial readings survey resulted in 874 rows on the collection sheet, marrying names (e.g., CT and pathology report of the same person) and dismissing reports of no cancer and reports with no specific city address resulted in a final number of 430 cases of cancer over 12 months in Misurata."
+      }
+    },
+    {
+      "id": "34129289-sex-female",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Proportion of incident cancer cases in females",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Sex distribution among all incident cancer cases over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 238, "denominator": 430, "percent": 55.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Results",
+        "text": "There were 192 (44.7%) males with cancer and 238 (55.3%) females with cancer, giving a ratio of 1:1.24."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Initial readings survey resulted in 874 rows on the collection sheet, marrying names (e.g., CT and pathology report of the same person) and dismissing reports of no cancer and reports with no specific city address resulted in a final number of 430 cases of cancer over 12 months in Misurata."
+      }
+    },
+    {
+      "id": "34129289-age-sixth-decade",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Proportion of incident cancer cases in the sixth decade of life",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Age distribution among all incident cancer cases over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 88, "denominator": 430, "percent": 20.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Results",
+        "text": "Figure 2 shows the age distribution of cancer cases demonstrates the sixth decade having the highest number of cancers at 88 (20.5%), followed by the fifth decade at 84 (19.5%), as in Figure 2."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Initial readings survey resulted in 874 rows on the collection sheet, marrying names (e.g., CT and pathology report of the same person) and dismissing reports of no cancer and reports with no specific city address resulted in a final number of 430 cases of cancer over 12 months in Misurata."
+      }
+    },
+    {
+      "id": "34129289-age-fifth-decade",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Proportion of incident cancer cases in the fifth decade of life",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Age distribution among all incident cancer cases over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 84, "denominator": 430, "percent": 19.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Results",
+        "text": "Figure 2 shows the age distribution of cancer cases demonstrates the sixth decade having the highest number of cancers at 88 (20.5%), followed by the fifth decade at 84 (19.5%), as in Figure 2."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Initial readings survey resulted in 874 rows on the collection sheet, marrying names (e.g., CT and pathology report of the same person) and dismissing reports of no cancer and reports with no specific city address resulted in a final number of 430 cases of cancer over 12 months in Misurata."
+      }
+    },
+    {
+      "id": "34129289-top-four-cancers-share",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Combined share of the four most frequent cancers (breast, colorectal, lung, and prostate)",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Share of all incident cancers accounted for by the top four sites over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "denominator": 430, "percent": 51.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Discussion",
+        "text": "The present study and the world cancer report have the same four top cancers, albeit in different order of distribution, all accounting for 51.4% of all cancer incidence in the present study, but with 40.5% in the world cancer report."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Initial readings survey resulted in 874 rows on the collection sheet, marrying names (e.g., CT and pathology report of the same person) and dismissing reports of no cancer and reports with no specific city address resulted in a final number of 430 cases of cancer over 12 months in Misurata."
+      }
+    },
+    {
+      "id": "34129289-male-lung-cancer-share",
+      "cohort": "p382-misurata-male",
+      "kind": "reported-percentage",
+      "endpoint": "Lung cancer share among male incident cancer cases",
+      "endpointType": "clinical",
+      "population": "Male incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=192)",
+      "groupBasis": "single-group",
+      "assessment": "Site distribution among male incident cancer cases over the 12-month survey period",
+      "subgroup": {
+        "definition": "Males",
+        "basis": "measured-characteristic",
+        "containedIn": "p382-misurata-cases"
+      },
+      "groups": [
+        { "group": "Male incident cancer cases", "numerator": 27, "denominator": 192, "percent": 14.1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Discussion",
+        "text": "The total of 27 male lung cancers out of 192 overall male cancers represents a 14.1% distribution, comparable to 14.3% of the worldwide male cancers in 2020."
+      }
+    },
+    {
+      "id": "34129289-type-breast",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Breast cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 84, "denominator": 430, "percent": 19.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Breast",
+        "text": "Breast | 84 | 19.5%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-colorectal",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Colorectal cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 83, "denominator": 430, "percent": 19.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Colorectal",
+        "text": "Colorectal | 83 | 19.3%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-lung",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Lung cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 33, "denominator": 430, "percent": 7.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Lung",
+        "text": "Lung | 33 | 7.7%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-prostate",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Prostate cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 21, "denominator": 430, "percent": 4.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Prostate",
+        "text": "Prostate | 21 | 4.9%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-ovary",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Ovarian cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 17, "denominator": 430, "percent": 4.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Ovary",
+        "text": "Ovary | 17 | 4.0%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-thyroid",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Thyroid cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 17, "denominator": 430, "percent": 4.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Thyroid",
+        "text": "Thyroid | 17 | 4.0%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-kidney",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Kidney cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 14, "denominator": 430, "percent": 3.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Kidney",
+        "text": "Kidney | 14 | 3.3%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-nhl",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Non-Hodgkin lymphoma (NHL) share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period (listed separately from unspecified lymphoma in Table 1)",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 14, "denominator": 430, "percent": 3.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, NHL",
+        "text": "NHL | 14 | 3.3%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-endometrial",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Endometrial cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 13, "denominator": 430, "percent": 3.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Endometrial",
+        "text": "Endometrial | 13 | 3.0%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-head-and-neck",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Head and neck cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 12, "denominator": 430, "percent": 2.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Head and neck",
+        "text": "Head and neck | 12 | 2.8%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-brain-nervous-system",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Brain and nervous system cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 11, "denominator": 430, "percent": 2.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Brain and nervous system",
+        "text": "Brain and nervous system | 11 | 2.6%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-lymphoma",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Lymphoma share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period (listed separately from NHL in Table 1)",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 11, "denominator": 430, "percent": 2.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Lymphoma",
+        "text": "Lymphoma | 11 | 2.6%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-pancreas",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Pancreatic cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 11, "denominator": 430, "percent": 2.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Pancreas",
+        "text": "Pancreas | 11 | 2.6%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-stomach",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Stomach cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 10, "denominator": 430, "percent": 2.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Stomach",
+        "text": "Stomach | 10 | 2.3%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-bladder",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Bladder cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 9, "denominator": 430, "percent": 2.1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Bladder",
+        "text": "Bladder | 9 | 2.1%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-leukaemia",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Leukaemia share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 8, "denominator": 430, "percent": 1.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Leukaemia",
+        "text": "Leukaemia | 8 | 1.9%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-skin",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Skin cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 8, "denominator": 430, "percent": 1.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Skin",
+        "text": "Skin | 8 | 1.9%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-liver",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Liver cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 6, "denominator": 430, "percent": 1.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Liver",
+        "text": "Liver | 6 | 1.4%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-cervix",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Cervical cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 5, "denominator": 430, "percent": 1.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Cervix",
+        "text": "Cervix | 5 | 1.2%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-gallbladder",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Gallbladder cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 3, "denominator": 430, "percent": 0.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Gallbladder",
+        "text": "Gallbladder | 3 | 0.7%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-multiple-myeloma",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Multiple myeloma share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 2, "denominator": 430, "percent": 0.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Multiple myeloma",
+        "text": "Multiple myeloma | 2 | 0.5%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-oesophageal",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Oesophageal cancer share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 1, "denominator": 430, "percent": 0.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Oesophageal",
+        "text": "Oesophageal | 1 | 0.2%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    },
+    {
+      "id": "34129289-type-other-cancer",
+      "cohort": "p382-misurata-cases",
+      "kind": "reported-percentage",
+      "endpoint": "Other cancers share of incident cancers",
+      "endpointType": "clinical",
+      "population": "Incident cancer cases identified in Misurata, Libya, July 7, 2019 to June 30, 2020 (n=430)",
+      "groupBasis": "single-group",
+      "assessment": "Cancer distribution by type over the 12-month survey period",
+      "groups": [
+        { "group": "Misurata incident cancer cases", "numerator": 38, "denominator": 430, "percent": 8.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789607/",
+        "location": "Table 1, Study cancer cases, Other cancer",
+        "text": "Other cancer | 38 | 8.8%",
+        "tableHeader": "Study cancer cases | Worldwide"
+      },
+      "context": {
+        "location": "Table 1, All cancers",
+        "text": "All cancers | 430 | 100.0%"
+      }
+    }
+  ]
+}

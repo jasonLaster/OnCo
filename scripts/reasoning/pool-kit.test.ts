@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { expect, it } from "vitest";
 import { PaperResultSchema } from "../../src/lib/paper-result";
 import { EvidenceLineSchema } from "../../src/lib/reasoning/argument";
@@ -16,7 +17,18 @@ it("returns only the requested input shape and refuses invented fields", () => {
   expect(describeKind("relative-effect", "effectTime")).toContain('"until"');
   expect(() => describeKind("correlation", "id")).toThrow("no field");
   expect(() => describeKind("correlation", "constructor")).toThrow("no field");
+  expect(() => describeKind("continuous-summary", ["unknown", "groups"])).toThrow("no field unknown");
   expect(() => describeKind("survival")).toThrow("Choose a kind");
+});
+
+it("prints each repeated --field in order with the same JSON as a single request", () => {
+  const kind = "continuous-summary";
+  const run = (...args: string[]) => execFileSync(process.execPath,
+    ["--import", "tsx", "scripts/reasoning/pool-kit.ts", "--kind", kind, ...args], { encoding: "utf8" });
+  const fields = ["groups", "difference", "hypothesisTest"];
+  expect(run("--field", "groups")).toBe(describeKind(kind, "groups") + "\n");
+  expect(run("--field", "groups", "--field=difference", "--field", "hypothesisTest"))
+    .toBe(fields.map(field => describeKind(kind, field) + "\n").join(""));
 });
 
 it("prints live enums, the lineage rule and both table shapes within eight examples", () => {

@@ -1573,9 +1573,13 @@ export function reviewResultNumbers(result: PaperResult | PaperResultInput) {
   const missing: number[] = [], incompleteContext: number[] = [];
   visitNumbers(result, (n, key, parent, row) => {
     if (printed.has(n)) return;
-    // A written rate scale does not establish the event count or observed person-time.
-    if (result.kind === "incidence-rate" && key === "perPersonYears" && n === 1_000_000 &&
-      [result.source.text, result.context?.text, result.contextHeader?.text].some(s => s && /\bper\s+million\b/i.test(s))) return;
+    // Only an explicit rate scale can join ASCII-spaced thousands. Keep excerpts separate
+    // and never use the scale to establish an event count or observed person-time.
+    if (result.kind === "incidence-rate" && key === "perPersonYears") {
+      const quotes = [result.source.text, result.context?.text, result.contextHeader?.text];
+      if (n === 100_000 && quotes.some(s => s && /\bper\s+100 000\b(?![.,]\d| \d{3})/i.test(s))) return;
+      if (n === 1_000_000 && quotes.some(s => s && /\bper\s+(?:million\b|1 000 000\b(?![.,]\d| \d{3}))/i.test(s))) return;
+    }
     // A bare 1 (including "1 of 1") is also a count. A reported 100% needs its own printed figure.
     if (result.kind === "reported-percentage" && key === "percent" && n === 100) {
       missing.push(n);

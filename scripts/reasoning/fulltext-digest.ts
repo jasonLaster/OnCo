@@ -28,8 +28,8 @@
  * Pages are PDF page indexes from 1, not printed page numbers.
  *
  * The XML is cached under ~/.cache/onco-jats, so repeat calls cost nothing and do not hit Europe PMC again.
- * Table rows print in the verifier's own cell normalisation: a " | "-joined run of cells copied from here is
- * what `verify-fulltext-spans.ts` checks a table span against. Read-only: it writes nothing in the repository.
+ * Table rows keep the source punctuation. The span verifier normalises punctuation when comparing cells.
+ * Read-only: it writes nothing in the repository.
  */
 import { existsSync, mkdirSync, readdirSync, renameSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -461,7 +461,7 @@ async function main() {
     }
     for (const t of d.tables) for (const row of t.rows) {
       const line = row.join(" | ");
-      if (re.test(line) && n++ < max) console.log(`[${t.label || "table"}] ${clip(line, 400)}`);
+      if ((re.test(line) || re.test(normalize(line))) && n++ < max) console.log(`[${t.label || "table"}] ${clip(line, 400)}`);
     }
     if (n > max) console.log(`… ${n - max} more; narrow the pattern or raise --max`);
     return;

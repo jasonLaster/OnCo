@@ -15,6 +15,9 @@ const xml = `<article><front><article-meta><article-id pub-id-type="pmid">123</a
   </table></table-wrap>
   <table-wrap><label>Table 2</label><caption>Other</caption><table>
     <tr><td>Age</td><td>19</td><td>346</td></tr>
+  </table></table-wrap>
+  <table-wrap><label>Table 3</label><caption>Estimates</caption><table>
+    <tr><td>Pre‑treatment</td><td>1.03 (1.01&#x2013;1.06)</td><td>−0.5</td><td>—</td></tr>
   </table></table-wrap></body></article>`;
 const home = mkdtempSync(join(tmpdir(), "onco-digest-"));
 const cache = join(home, ".cache", "onco-jats");
@@ -49,6 +52,21 @@ it("keeps thousands in copied prose and cells through the result checker and ind
   expect(regions[0].text).toBe(prose);
   expect(regions[2].text).toBe(cells);
   expect(JSON.parse(digest("--region", "t1.r1")).regions[0].cells[1].text).toBe("55\u2009930");
+});
+
+it("prints the same dashes as the inventory and verifies verbatim and ASCII table quotes", async () => {
+  const row = digest("--table", "3").split("\n")[1];
+  const expected = "Pre‑treatment | 1.03 (1.01–1.06) | −0.5 | —";
+  const ascii = "Pre-treatment | 1.03 (1.01-1.06) | -0.5 | -";
+  const rows = [row, ascii, ascii.replace("-0.5", "0.5")].map((text, i) => ({
+    id: "estimate-" + i,
+    source: { section: "full-text", text, url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC456/", location: "Table 3" },
+  }));
+  const checks = await verifyPaper("123", rows, async () => new Response(xml));
+  expect(checks.map(c => c.status)).toEqual(["matched-table", "matched-table", "mismatch"]);
+  expect(JSON.parse(digest("--inventory")).regions.at(-1).text).toBe(expected);
+  expect(row).toBe(expected);
+  expect(digest("--grep", "1.01-1.06")).toBe(`[Table 3] ${expected}\n`);
 });
 
 it("preserves single output and prints repeated sections and tables in command-line order", () => {

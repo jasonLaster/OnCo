@@ -2,6 +2,7 @@
  * Everything a full-text pool needs to know about the code, in one read of about 5,000 tokens.
  *
  *   npx tsx scripts/reasoning/pool-kit.ts
+ *   npx tsx scripts/reasoning/pool-kit.ts --kind continuous-summary --field groups --field difference
  *
  * The ingestion ledger's diagnosis of pools 180 to 187 and of the generator worker found half of every worker's
  * context spent on reading source files, the same ones again and again: src/lib/paper-result.ts seven times in one
@@ -71,12 +72,14 @@ function inputFields(kind: string) {
 }
 
 /** Read the input schema on demand. Refinements and provenance checks still run in check-results. */
-export function describeKind(kind: string, field?: string) {
+export function describeKind(kind: string, requested?: string | string[]) {
   const variant = inputFields(kind);
   const fields = variant.properties;
-  if (field) {
-    if (!Object.hasOwn(fields, field)) throw Error(kind + " has no field " + field);
-    return JSON.stringify(fields[field]);
+  if (requested) {
+    return (Array.isArray(requested) ? requested : [requested]).map(field => {
+      if (!Object.hasOwn(fields, field)) throw Error(kind + " has no field " + field);
+      return JSON.stringify(fields[field]);
+    }).join("\n");
   }
   return [
     kind + " input fields (? optional in the schema)",
@@ -120,7 +123,7 @@ export function kit() {
 }
 
 if (process.argv[1]?.endsWith("pool-kit.ts")) {
-  const { values } = parseArgs({ options: { kind: { type: "string" }, field: { type: "string" } } });
+  const { values } = parseArgs({ options: { kind: { type: "string" }, field: { type: "string", multiple: true } } });
   if (values.field && !values.kind) throw Error("--field requires --kind");
   console.log(values.kind ? describeKind(values.kind, values.field) : kit());
 }

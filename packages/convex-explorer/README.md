@@ -2,6 +2,8 @@
 
 A standalone, read-only React + Vite client for the public Convex explorer queries (`packages/convex-mirror/convex/explorer.js`). It has zero `src/data` imports, no static corpus snapshot, no credentials, and no dependency on the Next.js static export.
 
+[Reader's guide](../../docs/EXPLORER-GUIDE.md) · [Queries and limits](../../docs/convex/EXPLORER.md) · [Sync and verification](../../docs/convex/OPERATIONS.md)
+
 ## Quick start (Bun)
 
 1. Populate Convex from the repository root (single-process in-memory Bun sync):

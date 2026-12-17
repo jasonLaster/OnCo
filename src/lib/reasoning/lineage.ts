@@ -86,6 +86,11 @@ export type LineageNodeData =
     premises: string[]; assumption?: string; summary?: string;
   }
   | { kind: "claim-ref"; claimId: string; role: ClaimRole; reason: "seen" | "cycle" }
+  | {
+    /** A typed assumption of a claim (`Claim.assumptions`): what it carries, from which premises, across what. */
+    kind: "assumption"; claimId: string; assumptionId: string; assumptionKind: string; statement: string; from: string[]; bridges: string[];
+    carries: string; failsTo: string; status: "contested" | "qualified" | "unchallenged"; untestedPer?: string; warrant?: string[];
+  }
   | { kind: "defeater"; defeaterId: string; defeaterKind: Defeater["kind"]; status: Defeater["status"]; statement: string; target: string; resolution?: string }
   | {
     kind: "evidence-line"; claimId: string; index: number; direction: EvidenceLine["direction"]; inference: EvidenceLine["inference"];
@@ -472,7 +477,9 @@ class Tracer {
   }
 
   defeater(d: Defeater, depth: number): LineageNode {
-    const target = "claim" in d.target && "result" in d.target ? `${d.target.claim}/${d.target.result}` : "claim" in d.target ? d.target.claim : d.target.result;
+    const target = "claim" in d.target && "result" in d.target ? `${d.target.claim}/${d.target.result}`
+      : "claim" in d.target && "assumption" in d.target ? `${d.target.claim}/assumption/${d.target.assumption}`
+        : "claim" in d.target ? d.target.claim : d.target.result;
     const n = this.node("argument", depth, {
       kind: "defeater", defeaterId: d.id, defeaterKind: d.kind, status: d.status, statement: d.statement, target,
       ...(d.resolution ? { resolution: d.resolution.statement } : {}),
@@ -518,11 +525,26 @@ class Tracer {
         ...(claim.outcome ? { outcome: { endpoint: claim.outcome.endpoint, ...(claim.outcome.timeOrigin ? { timeOrigin: claim.outcome.timeOrigin } : {}) } } : {}),
         tier: grade.tier, start: grade.start, gradeBasis: grade.basis,
         downgrades: grade.ledger.filter(e => e.steps > 0).map(e => ({ domain: e.domain, steps: e.steps, reason: e.reason, ...(e.status ? { status: e.status } : {}) })),
-        premises: claim.premises, ...(claim.assumption ? { assumption: claim.assumption } : {}), ...(summary ? { summary } : {}),
+        premises: claim.premises,
+        // A typed claim's assumptions read as one sentence here, as the legacy sentence did; each is its own node below.
+        ...(claim.assumption ? { assumption: claim.assumption } : claim.assumptions?.length ? { assumption: claim.assumptions.map(a => a.statement).join(" ") } : {}),
+        ...(summary ? { summary } : {}),
       }, claimId);
       claim.evidence.forEach((l, i) => n.children.push(this.line(claim, l, i, depth + 1)));
       for (const s of claim.searches) n.children.push(this.search(s, depth + 1));
       for (const p of claim.premises) n.children.push(this.claim(p, "premise", depth + 1));
+      for (const a of claim.assumptions ?? []) {
+        const an = this.node("argument", depth + 1, {
+          kind: "assumption", claimId, assumptionId: a.id, assumptionKind: a.kind, statement: a.statement, from: a.from, bridges: a.bridges,
+          carries: a.carries, failsTo: a.failsTo, status: this.g.assumptionStatus({ claim: claimId, assumption: a.id }),
+          ...(a.untestedPer ? { untestedPer: a.untestedPer } : {}), ...(a.warrant ? { warrant: a.warrant } : {}),
+        }, `${claimId}/assumption/${a.id}`);
+        for (const p of a.from) if (!this.g.claims.has(p)) this.issue(an, "missing-claim", `assumption ${a.id} carries from ${p}, which does not exist`);
+        for (const w of [...(a.warrant ?? []), ...(a.untestedPer ? [a.untestedPer] : [])]) {
+          if (!this.g.claims.has(w)) this.issue(an, "missing-claim", `assumption ${a.id} names ${w}, which does not exist`);
+        }
+        n.children.push(an);
+      }
       if (claim.assumption && !claim.evidence.length && !claim.premises.length && !claim.searches.length) {
         n.children.push(this.node("primary", depth + 1, { kind: "judgment", basis: "assumption", note: claim.assumption }, claimId));
       }
@@ -568,6 +590,12 @@ class Tracer {
       if (s.verdict === "missing-claim") this.issue(n, "missing-claim", `input ${inputId} names claim ${input.claim}, which does not exist`);
       if (s.verdict === "unsourced-value") this.issue(n, "unsourced-value", `values ${s.unsourcedValues.join(", ")} are not carried by ${input.claim}`);
       n.children.push(this.claim(input.claim!, "input", depth + 1));
+      // A composed figure also rests on the baseline's and each modifier's claim.
+      if (input.composition) {
+        for (const c of [input.composition.baseline.claim, ...input.composition.modifiers.map(m => m.claim)]) {
+          if (c !== input.claim) n.children.push(this.claim(c, "input", depth + 1));
+        }
+      }
     } else {
       this.issue(n, input.basis === "judgment" ? "judgment-input" : "declared-unsourced", input.note ?? input.basis);
       n.children.push(this.node("primary", depth + 1, { kind: "judgment", basis: input.basis, note: input.note ?? "" }, inputId));

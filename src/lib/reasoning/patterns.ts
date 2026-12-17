@@ -178,7 +178,8 @@ export function auditPatterns(g: ArgumentGraph, options: PatternOptions = {}): P
     }
     for (const inp of inputs) {
       const s = g.inputStanding(inp);
-      if (s.verdict !== "traceable" && s.verdict !== "judgment") {
+      // A composed figure that holds under its named, uncontested assumptions is as carried as a composed figure can be.
+      if (s.verdict !== "traceable" && s.verdict !== "judgment" && s.verdict !== "conditional") {
         gaps.push({
           pattern: "decision-card-integrity",
           subject: cardUse,

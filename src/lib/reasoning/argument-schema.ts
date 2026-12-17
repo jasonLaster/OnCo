@@ -233,6 +233,80 @@ export const SearchSchema = z.strictObject({
 
 export const CLAIM_KINDS = ["effect", "prognosis", "rate", "safety", "absence", "practice", "translation"] as const;
 
+export const INPUT_BASES = ["claim", "judgment", "unsourced"] as const;
+
+/**
+ * TRANSFERABILITY ASSUMPTIONS (docs/TRANSFERABILITY-ASSUMPTIONS.md). A claim that carries an estimate from the people
+ * its premises measured to other people names, typed, each assumption the carrying rests on: what kind of transfer it
+ * is, which premises it carries from, which dimensions of difference it bridges, what scale of the source survives the
+ * crossing, and what follows if it is false. The reasoner checks that every difference between the claim and a premise
+ * is bridged by one of them (`assumptionAudit`), grades each as an indirectness step of its own, lets a defeater be
+ * aimed at one, and can ask what a decision looks like with one of them removed (`whatIfFails`).
+ *
+ *   effect-homogeneity        the relative effect is the same in the claim's people as in the source's
+ *   baseline-exchangeability  the source's absolute risk stands for the claim's people
+ *   hazard-shape              the source's survival curve has the shape the claim needs (proportional hazards, a plateau)
+ *   clock-shift               moving the time origin does not change what is carried
+ *   endpoint-equivalence      one endpoint stands for another
+ *   constant-effect           an effect measured over one span holds over another
+ *   modifier-independence     two modifiers act independently, so their ratios multiply
+ *   effect-attenuation        the effect is carried, smaller
+ *   mechanism                 a shared mechanism, not a measured effect, carries it
+ *   exposure-equivalence      one dose, schedule, drug or assay stands for another
+ */
+export const TRANSFER_KINDS = [
+  "effect-homogeneity", "baseline-exchangeability", "hazard-shape", "clock-shift", "endpoint-equivalence",
+  "constant-effect", "modifier-independence", "effect-attenuation", "mechanism", "exposure-equivalence",
+] as const;
+export type TransferKind = (typeof TRANSFER_KINDS)[number];
+
+/**
+ * The scale of the source an assumption carries. Through `relative-effect` a claim may restate the source's ratios and
+ * nothing absolute: a landmark rate or a risk difference depends on the baseline risk, which needs a
+ * `baseline-exchangeability` assumption of its own.
+ */
+export const TRANSFER_SCALES = ["relative-effect", "absolute-risk", "hazard-shape", "null-effect", "direction-only"] as const;
+export type TransferScale = (typeof TRANSFER_SCALES)[number];
+
+/** What the claim falls back to if the assumption is false. */
+export const ASSUMPTION_FAILURES = ["no-effect", "smaller-effect", "source-does-not-apply", "unknown-direction"] as const;
+export type AssumptionFailure = (typeof ASSUMPTION_FAILURES)[number];
+
+export const AssumptionSchema = z.strictObject({
+  /** Unique within its claim; the assumption is addressed as `{ claim, assumption }`. */
+  id,
+  kind: z.enum(TRANSFER_KINDS),
+  /** The assumption in one sentence a reader can disagree with. */
+  statement: z.string().min(1),
+  /** The premises it carries from: each a premise of the claim that holds it. */
+  from: z.array(id).min(1),
+  /**
+   * The dimensions of difference it bridges: a situation dimension, or `endpoint`, `timeOrigin`, `intervention`,
+   * `comparator`, `regimen`. Every live difference between the claim and a premise in `from` must be named by some
+   * assumption, and no assumption may name a dimension on which nothing differs.
+   */
+  bridges: z.array(z.string().min(1)).min(1),
+  carries: z.enum(TRANSFER_SCALES),
+  failsTo: z.enum(ASSUMPTION_FAILURES),
+  /** Claims that argue the assumption holds (a mechanism, a consistent subgroup); never the claim that holds it. */
+  warrant: z.array(id).min(1).optional(),
+  /** The absence claim recording that nobody has tested it. */
+  untestedPer: id.optional(),
+  /** A number the assumption itself sets (an attenuation factor), with what it rests on. */
+  parameter: z.strictObject({
+    value: z.number(),
+    unit: z.string().min(1),
+    basis: z.enum(INPUT_BASES),
+    claim: id.optional(),
+    note: z.string().min(1).optional(),
+  }).optional(),
+});
+export type Assumption = z.infer<typeof AssumptionSchema>;
+
+/** One typed assumption, addressed by the claim that holds it. */
+export const AssumptionRefSchema = z.strictObject({ claim: id, assumption: id });
+export type AssumptionRef = z.infer<typeof AssumptionRefSchema>;
+
 export const ClaimSchema = z.strictObject({
   id,
   /** The proposition, in one sentence. Every number in it must come from a cited result or a premise. */
@@ -252,8 +326,15 @@ export const ClaimSchema = z.strictObject({
   premises: z.array(id).default([]),
   /** Why the claim is held without evidence of its own, when it is an assumption a model makes. */
   assumption: z.string().min(1).optional(),
+  /**
+   * The typed assumptions that carry the claim across from its premises (`AssumptionSchema`). Optional and without a
+   * default, so a claim that has none parses exactly as it did before they existed. A claim states its assumption
+   * either in the legacy `assumption` sentence or typed here, never both.
+   */
+  assumptions: z.array(AssumptionSchema).min(1).optional(),
   searches: z.array(SearchSchema).default([]),
-}).refine(c => c.kind !== "absence" || c.searches.length > 0, "A claim that something does not exist needs the search that looked for it");
+}).refine(c => c.kind !== "absence" || c.searches.length > 0, "A claim that something does not exist needs the search that looked for it")
+  .refine(c => c.assumption === undefined || c.assumptions === undefined, "A claim states its assumption as a sentence or typed, not both");
 export type Claim = z.infer<typeof ClaimSchema>;
 export type ClaimInput = z.input<typeof ClaimSchema>;
 
@@ -261,6 +342,8 @@ const Target = z.union([
   z.strictObject({ claim: id }),
   z.strictObject({ claim: id, result: id }),
   z.strictObject({ result: id }),
+  /** One typed assumption of a claim (`AssumptionRefSchema`): the doubt is about the carrying, not the evidence. */
+  z.strictObject({ claim: id, assumption: id }),
 ]);
 const Basis = z.union([z.strictObject({ result: id }), z.strictObject({ claim: id }), z.strictObject({ quote: Quote })]);
 
@@ -279,7 +362,38 @@ export type Defeater = z.infer<typeof DefeaterSchema>;
 /** A page element that rests on claims: a decision-tool card, today. Lets a changed result name the cards it moves. */
 export const ConsumerSchema = z.strictObject({ tool: id, card: id, claims: z.array(id).min(1) });
 
-export const INPUT_BASES = ["claim", "judgment", "unsourced"] as const;
+/**
+ * A COMPOSED ESTIMATE: one absolute figure for people no study measured, built from a measured landmark rate and hazard
+ * ratios carried to it, under named assumptions. `estimand` says what is estimated; `baseline` is the landmark rate of
+ * one group of one cited result; each modifier is a hazard ratio of one cited result, as a treatment's effect or as a
+ * prognostic factor; `via` names the typed assumptions that bridge each component to the estimand. The operator is
+ * proportional hazards: S = S0 ^ (HR1 x HR2 x ...). `composeEstimate` checks it and returns the central value with
+ * the value under each assumption's failure and each ratio's interval: a set of scenarios, not one probability.
+ */
+export const CompositionSchema = z.strictObject({
+  estimand: z.strictObject({
+    situation: SituationSchema,
+    endpoint: z.enum(ENDPOINTS),
+    timeOrigin: z.enum(TIME_ORIGINS),
+    landmark: z.strictObject({ value: z.number().positive(), unit: z.enum(["months", "years"]) }),
+  }),
+  baseline: z.strictObject({
+    claim: id,
+    result: id,
+    /** The group of the result whose rate is the baseline, as the result names it. */
+    group: z.string().min(1),
+    via: z.array(AssumptionRefSchema).default([]),
+  }),
+  modifiers: z.array(z.strictObject({
+    claim: id,
+    result: id,
+    role: z.enum(["treatment-effect", "prognostic-factor"]),
+    via: z.array(AssumptionRefSchema).default([]),
+  })).default([]),
+  operator: z.literal("proportional-hazards"),
+});
+export type Composition = z.infer<typeof CompositionSchema>;
+export type CompositionInput = z.input<typeof CompositionSchema>;
 
 /**
  * A MODEL INPUT: one number a decision card shows or a planning model needs, and what it rests on. `claim`: a claim
@@ -299,6 +413,8 @@ export const ModelInputSchema = z.strictObject({
   claim: id.optional(),
   derivation: z.string().min(1).optional(),
   note: z.string().min(1).optional(),
+  /** A figure composed from a landmark rate and carried hazard ratios (`CompositionSchema`). Optional, no default. */
+  composition: CompositionSchema.optional(),
 }).refine(i => i.basis !== "claim" || i.claim !== undefined, "An input resting on a claim names the claim")
   .refine(i => i.basis === "claim" || i.note !== undefined, "A judgment or an unsourced input says why in a note");
 export type ModelInput = z.infer<typeof ModelInputSchema>;

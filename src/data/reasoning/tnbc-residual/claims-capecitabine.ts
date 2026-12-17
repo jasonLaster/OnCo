@@ -154,7 +154,29 @@ export const capecitabineClaims: ClaimInput[] = [
     outcome: { endpoint: "overall-survival" },
     intervention: ["capecitabine"],
     premises: ["capecitabine-os-residual-tnbc-without-io", "capecitabine-dfs-residual-tnbc-without-io", "no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab"],
-    assumption: "Capecitabine's relative effect measured after chemotherapy alone holds after chemotherapy with pembrolizumab, and alongside or after adjuvant pembrolizumab. No randomized result tests this; the effect could be smaller, the same, or larger, and the slice holds nothing that decides which.",
+    // Typed (docs/TRANSFERABILITY-ASSUMPTIONS.md): the one difference from both premises is neoadjuvant immunotherapy,
+    // and the disease-free survival premise also measured another endpoint than the claim's.
+    assumptions: [
+      {
+        id: "ratio-holds-after-io",
+        kind: "effect-homogeneity",
+        statement: "Capecitabine's relative effect measured after chemotherapy alone holds after chemotherapy with pembrolizumab, and alongside or after adjuvant pembrolizumab. No randomized result tests this; the effect could be smaller, the same, or larger, and the slice holds nothing that decides which.",
+        from: ["capecitabine-os-residual-tnbc-without-io", "capecitabine-dfs-residual-tnbc-without-io"],
+        bridges: ["neoadjuvantImmunotherapy"],
+        carries: "relative-effect",
+        failsTo: "no-effect",
+        untestedPer: "no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab",
+      },
+      {
+        id: "dfs-benefit-points-to-survival",
+        kind: "endpoint-equivalence",
+        statement: "The disease-free survival premise is read for the direction of capecitabine's effect on survival only: a lower hazard of recurrence, second cancer or death is taken to point the same way as the overall survival ratio, not to give its size.",
+        from: ["capecitabine-dfs-residual-tnbc-without-io"],
+        bridges: ["endpoint"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+      },
+    ],
     evidence: [
       { result: "strahan-2025-os-hr-capecitabine", direction: "supports", inference: "observational-comparison",
         applicability: { neoadjuvantImmunotherapy: "Surgery from January 2016 to June 2019, before routine neoadjuvant pembrolizumab; the result does not record it.", clinicalStage: "Not restricted in the result." } },

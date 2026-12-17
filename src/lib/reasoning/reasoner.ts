@@ -47,7 +47,8 @@ export type GradeEntry = {
   /**
    * What caused the entry, by key, so a reader can find it: the doubt keys of `ArgumentGraph.doubts` (including the
    * computed gap doubts behind indirectness), stated defeater ids, `<claim>/<result>/disputes` for a disputing line,
-   * `<claim>/<result>/single-arm` for a design ceiling, premise claim ids, or `<claim>/assumption`.
+   * `<claim>/<result>/single-arm` for a design ceiling, premise claim ids, `<claim>/assumption` for a legacy
+   * assumption sentence, or `<claim>/assumption/<id>` for a typed assumption.
    * Every entry that lowers the claim names at least one.
    */
   keys: string[];
@@ -149,10 +150,10 @@ export function gradeClaim(g: ArgumentGraph, claimId: string): ClaimGrade {
 
 function untested(claim: Claim, independentCohorts: number): ClaimGrade {
   const basis: ClaimGrade["basis"] = claim.kind === "absence" || claim.searches.length ? "search"
-    : claim.evidence.some(l => l.quote) ? "quote" : claim.assumption ? "assumption" : "premises";
+    : claim.evidence.some(l => l.quote) ? "quote" : claim.assumption || claim.assumptions?.length ? "assumption" : "premises";
   const why = basis === "search" ? `nothing measured: ${claim.searches.map(s => `${s.registry} found ${s.found}`).join("; ") || "a claim that something does not exist"}`
     : basis === "quote" ? "rests on quoted guideline or label text; certainty of evidence is not graded"
-      : basis === "assumption" ? `held as a modelling assumption: ${claim.assumption}` : "rests on ungraded premises";
+      : basis === "assumption" ? `held as a modelling assumption: ${claim.assumption ?? claim.assumptions!.map(a => `${a.id} (${a.kind})`).join(", ")}` : "rests on ungraded premises";
   return { claim: claim.id, tier: "untested", start: "untested", basis, primaryLines: [], independentCohorts, ledger: [{ domain: "note", steps: 0, reason: why, basis: [], keys: [] }] };
 }
 
@@ -177,7 +178,7 @@ function computeGrade(g: ArgumentGraph, claim: Claim): ClaimGrade {
     if (comparisons.length) candidates.push(gradeBody(g, claim, comparisons, resultLines, s, independentCohorts, doubts));
     if (uncontrolled.length) candidates.push(capSingleArm(gradeBody(g, claim, uncontrolled, resultLines, s, independentCohorts, doubts), claim, uncontrolled));
   }
-  if (gradedPremises.length && (supporting.length === 0 || claim.kind === "translation" || claim.assumption !== undefined)) {
+  if (gradedPremises.length && (supporting.length === 0 || claim.kind === "translation" || claim.assumption !== undefined || claim.assumptions !== undefined)) {
     const route = premiseRoute(g, claim, gradedPremises);
     candidates.push(singles.size && singles.size === supporting.length ? capSingleArm(route, claim, supporting) : route);
   }
@@ -297,23 +298,81 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
   return { index: start + ledger.reduce((n, e) => n + e.steps, 0), start, basis, primary: primaryIds, ledger };
 }
 
-/** The route through premises: the weakest graded premise, lowered once for an assumption or a translation. */
+/** GRADE lowers indirectness by two tiers at most, however many assumptions a claim is carried by. */
+const INDIRECTNESS_CAP = 2;
+
+/**
+ * The route through premises: the weakest graded premise, lowered for what carries it across.
+ *
+ * A claim with typed assumptions (`Claim.assumptions`) takes one indirectness entry per assumption, keyed
+ * `<claim>/assumption/<id>`: two steps when a gap it bridges is serious (a population that differs, another
+ * intervention, comparator or regimen), else one; two, with status open, when an open defeater aims at it
+ * (`assumptionStatus`). The domain is lowered two steps at most. Defeaters aimed at an assumption are counted there and
+ * not again by `addDefeaterEntries`. The route is never more certain than citing the premises' supporting lines
+ * directly (`directCitationGrade`): wrapping a transfer in a translation must not be a way to grade it up. A claim with
+ * the legacy `assumption` sentence keeps its one step.
+ */
 function premiseRoute(g: ArgumentGraph, claim: Claim, gradedPremises: ClaimGrade[]): Candidate {
   const weakest = gradedPremises.reduce((a, b) => (tierIndex(b.tier) > tierIndex(a.tier) ? b : a));
   const ledger: GradeEntry[] = [{ domain: "premise", steps: 0, keys: [], reason: `rests on premises; the weakest, ${weakest.claim}, is ${weakest.tier}`, basis: gradedPremises.map(p => p.claim) }];
   const taken = new Set<GradeDomain>();
-  if (claim.assumption || claim.kind === "translation") {
+  if (claim.assumptions?.length) {
+    let budget = INDIRECTNESS_CAP;
+    for (const a of claim.assumptions) {
+      const ref = { claim: claim.id, assumption: a.id };
+      const gaps = a.from.flatMap(p => g.premiseTransferGaps(claim, p)).filter(x => a.bridges.includes(x.key));
+      const serious = gaps.some(x => x.serious);
+      const status = g.assumptionStatus(ref);
+      const defeaters = g.defeatersOn(claim.id).filter(d => "assumption" in d.target && d.target.assumption === a.id);
+      const want = status === "contested" ? 2 : serious ? 2 : 1;
+      const steps = Math.min(want, budget);
+      budget -= steps;
+      ledger.push({
+        domain: "indirectness", steps, basis: [claim.id, ...defeaters.filter(d => d.status !== "resolved").map(d => d.id)], keys: [`${claim.id}/assumption/${a.id}`],
+        reason: `${status === "contested" ? "contested" : "carried"} by ${a.kind} assumption ${a.id} across ${a.bridges.join(", ")}${serious ? " (other people or treatments)" : ""}: ${a.statement}${steps < want ? " (domain already lowered)" : ""}`,
+        status: status === "contested" ? "open" : "residual",
+      });
+      for (const d of defeaters.filter(x => x.status === "resolved")) {
+        ledger.push({ domain: "note", steps: 0, basis: [d.id], keys: [d.id], reason: `defeater ${d.id} on assumption ${a.id} resolved: ${d.resolution?.statement ?? ""}`.trim() });
+      }
+    }
+    taken.add("indirectness");
+  } else if (claim.assumption || claim.kind === "translation") {
     ledger.push({ domain: "indirectness", steps: 1, reason: claim.assumption ? `carried across settings by an assumption: ${claim.assumption}` : "borrowed from another setting", basis: [claim.id], keys: [`${claim.id}/assumption`], status: "residual" });
     taken.add("indirectness");
   }
   addDefeaterEntries(g, claim, ledger, taken);
   const start = tierIndex(weakest.tier);
-  return { index: start + ledger.reduce((n, e) => n + e.steps, 0), start, basis: "premises", primary: [], ledger };
+  let index = start + ledger.reduce((n, e) => n + e.steps, 0);
+  if (claim.assumptions?.length) {
+    const direct = directCitationGrade(g, claim);
+    if (direct && direct.tier !== "untested" && tierIndex(direct.tier) > index) {
+      const premises = claim.premises.filter(p => (g.claims.get(p)?.evidence ?? []).some(l => l.result && l.direction === "supports"));
+      ledger.push({ domain: "premise", steps: tierIndex(direct.tier) - index, basis: premises, keys: premises, reason: `no more certain than citing its premises' lines directly (${direct.tier})` });
+      index = tierIndex(direct.tier);
+    }
+  }
+  return { index, start, basis: "premises", primary: [], ledger };
 }
 
-/** Stated defeaters, open or accepted, lower the domain they bear on, once per domain. Resolved ones are recorded. */
+/**
+ * The grade a claim would have if it cited its premises' supporting result lines as its own, with no premises and no
+ * assumption: the floor under a typed translation (`premiseRoute`). Undefined when no premise has a result line.
+ */
+export function directCitationGrade(g: ArgumentGraph, claim: Claim): ClaimGrade | undefined {
+  const seen = new Set<string>();
+  const lines = claim.premises.flatMap(p => (g.claims.get(p)?.evidence ?? []).filter(l => l.result && l.direction === "supports" && g.results.has(l.result) && !seen.has(l.result) && seen.add(l.result)));
+  if (!lines.length) return undefined;
+  const hypothetical: Claim = { ...claim, evidence: lines, premises: [], assumption: undefined, assumptions: undefined };
+  return computeGrade(g, hypothetical);
+}
+
+/**
+ * Stated defeaters, open or accepted, lower the domain they bear on, once per domain. Resolved ones are recorded. A
+ * defeater aimed at a typed assumption is counted with that assumption (`premiseRoute`) and not here.
+ */
 function addDefeaterEntries(g: ArgumentGraph, claim: Claim, ledger: GradeEntry[], taken: Set<GradeDomain>) {
-  const defeaters = [...g.defeatersOn(claim.id)].sort((a, b) => a.id.localeCompare(b.id));
+  const defeaters = [...g.defeatersOn(claim.id)].filter(d => !("assumption" in d.target)).sort((a, b) => a.id.localeCompare(b.id));
   for (const d of defeaters) {
     const domain = DEFEATER_DOMAIN[d.kind];
     if (d.status === "resolved") {
@@ -1057,12 +1116,35 @@ export function covariateOverlaps(g: ArgumentGraph, claimIds: string[]): { profi
   return { profiles, overlaps };
 }
 
+/**
+ * `covariateOverlaps` for single results rather than claims: each result is read as a claim that cites it alone, so
+ * an overlap names the two results (`CovariateOverlap.claims` holds result ids). For composing figures
+ * (`composeEstimate`), where the numbers combined are the results', not everything their claims cite.
+ */
+export function resultCovariateOverlaps(g: ArgumentGraph, resultIds: string[]): CovariateOverlap[] {
+  const asClaim = (rid: string) => ({ id: rid, evidence: [{ result: rid, direction: "supports", inference: "prognostic-association", applicability: {} }] }) as unknown as Claim;
+  const profiles = resultIds.map(rid => covariateProfile(g, asClaim(rid)));
+  const overlaps: CovariateOverlap[] = [];
+  for (let i = 0; i < profiles.length; i++) {
+    for (let j = 0; j < profiles.length; j++) {
+      if (i === j) continue;
+      const [x, y] = [profiles[i], profiles[j]];
+      for (const adj of y.adjustedFor) {
+        const hit = [...new Set(x.factorsBy.filter(f => !sameModel(g, f.result, adj.result)).flatMap(f => f.concepts.filter(c => adj.concepts.includes(c))))];
+        if (hit.length) overlaps.push({ claims: [x.claim, y.claim], kind: "double-count", concepts: hit, detail: `${x.claim} is about ${hit.join(", ")}, which ${adj.result} already adjusts for in another model` });
+      }
+    }
+  }
+  return overlaps;
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // VALUE OF INFORMATION
 // ---------------------------------------------------------------------------------------------------------------------
 
 export type ResolutionTarget = {
-  kind: "defeater" | "ongoing-trial";
+  /** `assumption` (opt-in, `whatIfResolved(..., { assumptions: true })`): a contested typed assumption, `<claim>/assumption/<id>`. */
+  kind: "defeater" | "ongoing-trial" | "assumption";
   id: string;
   statement: string;
   /** Options, claims (with everything resting on them) and model inputs the item bears on. */
@@ -1079,7 +1161,7 @@ export type ResolutionTarget = {
  * premises, and every ongoing trial an option's unanswered questions name, ranked by what an answer would move. The
  * ranking counts; it does not guess which way an answer will go. Options that do not apply to the patient are left out.
  */
-export function whatIfResolved(g: ArgumentGraph, model: DecisionModel, patient: Situation): ResolutionTarget[] {
+export function whatIfResolved(g: ArgumentGraph, model: DecisionModel, patient: Situation, opts: { assumptions?: boolean } = {}): ResolutionTarget[] {
   const evaluated = evaluateDecision(g, model, patient);
   const relevant = evaluated.filter(o => o.applies);
   const options = relevant.length ? relevant : evaluated;
@@ -1126,6 +1208,35 @@ export function whatIfResolved(g: ArgumentGraph, model: DecisionModel, patient: 
       unblocksOptions: options.filter(o => t.options.has(o.id) && o.openDefeaters.length === 0 && o.uncertainties.every(u => t.claims.has(u.claim))).map(o => o.id),
       unblocksInputs: [],
     });
+  }
+
+  // Contested typed assumptions under the options' claims: testing one would settle the defeaters aimed at it.
+  if (opts.assumptions) {
+    const optionClaims = (id: string) => {
+      const o = model.options.find(x => x.id === id);
+      return o ? [...o.argumentsFor.map(a => a.claim), ...o.argumentsAgainst.map(a => a.claim), ...o.uncertainties] : [];
+    };
+    const seen = new Set<string>();
+    for (const o of options) {
+      for (const c of optionClaims(o.id)) {
+        if (!g.claims.has(c)) continue;
+        for (const held of g.assumptionsUnder(c)) {
+          const key = `${held.ref.claim}/assumption/${held.ref.assumption}`;
+          if (held.status !== "contested" || seen.has(key)) continue;
+          seen.add(key);
+          const claims = new Set(withDependents([held.ref.claim]));
+          const bearing = options.filter(x => optionClaims(x.id).some(id => claims.has(id) || (g.claims.has(id) && g.premisesOf(id).some(p => claims.has(p)))));
+          const defeaterIds = new Set(g.defeatersOn(held.ref.claim).filter(d => d.status === "open" && "assumption" in d.target && d.target.assumption === held.ref.assumption).map(d => d.id));
+          const composed = g.inputs.filter(i => i.composition && [...(i.composition.baseline.via ?? []), ...(i.composition.modifiers ?? []).flatMap(m => m.via ?? [])].some(r => r.claim === held.ref.claim && r.assumption === held.ref.assumption)).map(i => i.id);
+          out.push({
+            kind: "assumption", id: key, statement: held.assumption.statement,
+            options: bearing.map(x => x.id), claims: [...claims], inputs: [...new Set([...inputsOnClaims(claims), ...composed])],
+            unblocksOptions: bearing.filter(x => x.openDefeaters.length > 0 && x.openDefeaters.every(d => defeaterIds.has(d))).map(x => x.id),
+            unblocksInputs: standings.filter(x => x.s.verdict === "contested" && x.s.open.length > 0 && x.s.open.every(line => [...defeaterIds].some(d => line.endsWith(`defeater ${d}`)) || line.includes(`assumption ${held.ref.assumption} contested`))).map(x => x.input.id),
+          });
+        }
+      }
+    }
   }
 
   return out.sort((a, b) =>

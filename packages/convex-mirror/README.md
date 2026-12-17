@@ -29,3 +29,33 @@ is set. [Cutover status](../../docs/convex/CUTOVER.md) lists what has landed and
 | `src/*.test.ts`, `test/*.test.mjs` | Bun tests for the tools and JavaScript tests for authorisation, canonical JSON and graph schemas. |
 | `fingerprint.mjs` | Node helper for comparing JSON. |
 | `.convex/` | Ignored local state, including private configuration. Keep it out of Git. |
+
+## Backfill Explorer articles
+
+From the repository root, use the mirror configuration and token described in
+[Operations](../../docs/convex/OPERATIONS.md). The default target is the loopback configuration.
+Remote targets require both HTTPS and `--allow-remote`, including for status.
+
+```sh
+bun run packages/convex-mirror/src/article-backfill.ts --status
+bun run packages/convex-mirror/src/article-backfill.ts --limit 20
+bun run packages/convex-mirror/src/article-backfill.ts --only-missing --workers 4
+bun run packages/convex-mirror/src/article-backfill.ts --retry-pdf
+bun run packages/convex-mirror/src/article-backfill.ts --retry-fulltext
+```
+
+Pass `--config FILE` to select a configuration. Restrict writes with `--pmids PMID,PMID`.
+The CLI loads the reasoning pools, then selects only PMIDs with extracted results.
+The limit applies after filtering and resume checks. Progress goes to stderr and the final JSON to stdout.
+
+- `--status` reads coverage for the entire extraction set. `remaining` counts papers still eligible
+  for the default run. The separate file counts show how many raw originals are actually stored.
+- The default run skips rows with parsed content and a recorded PDF outcome. Rerun the same
+  command after interruption. Use `--retry-pdf` for unavailable or failed PDFs and
+  `--retry-fulltext` for rows missing parsed full text or raw XML. Each retry leaves the other file alone.
+- The tool uses Europe PMC and NCBI metadata, including the [PMC Cloud dataset](https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/).
+  Only OA sources qualify for raw downloads. A PMCID alone does not establish OA.
+  Keep the source attribution and check individual reuse terms before redistribution.
+- Uploads are separate from the database transaction. An interruption between a successful upload
+  and the upsert can leave an unattached object. Committed replacements delete superseded files.
+  Review `failed`, `xmlErrors` and `pdfErrors` in the summary for PMIDs that need attention.

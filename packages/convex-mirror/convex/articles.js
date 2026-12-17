@@ -2,7 +2,7 @@
 
 import { actionGeneric, makeFunctionReference } from "convex/server";
 import { v } from "convex/values";
-import { capArticle, parseAbstract, parseJats } from "./lib/jats.js";
+import { buildArticle, parseJats } from "./lib/jats.js";
 
 const base = "https://www.ebi.ac.uk/europepmc/webservices/rest";
 const read = makeFunctionReference("articleCache:read");
@@ -35,8 +35,18 @@ export const getArticle = actionGeneric({
     if (!key) return null;
     const entry = await ctx.runQuery(read, { key });
     const previous = entry && JSON.parse(entry.payloadJson);
+    // Resolve download URLs at read time, never serialize them into the cache.
+    const withPdf = async article =>
+      entry?.pdfStorageId
+        ? {
+            ...article,
+            pdfUrl: await ctx.storage.getUrl(entry.pdfStorageId),
+            pdfBytes: entry.pdfBytes,
+            pdfStatus: entry.pdfStatus,
+          }
+        : article;
     const ttl = previous?.sourceKind === "pmc-fulltext" ? 7 * 86400000 : 3600000;
-    if (previous && Date.now() - entry.fetchedAt < ttl) return previous;
+    if (previous && Date.now() - entry.fetchedAt < ttl) return withPdf(previous);
 
     const byPmc = key.startsWith("PMC");
     const query = byPmc ? "PMCID:" + key : "EXT_ID:" + key + "%20AND%20SRC:MED";
@@ -63,35 +73,14 @@ export const getArticle = actionGeneric({
         }
       }
     }
-    if (!record && !full?.title) return previous || null;
-    const pmid = record?.pmid || full?.pmid || "";
-    const confirmedPmc = record?.pmcid || (full ? pmcid : "");
-    const doi = record?.doi || full?.doi || "";
-    const sections = full?.sections ?? [];
-    const hasBody = sections.some(s => s.blocks.length);
-    if (!hasBody && previous?.sourceKind === "pmc-fulltext") return previous;
-    const article = capArticle({
-      pmid,
-      pmcid: confirmedPmc,
-      doi,
-      title: full?.title || parseAbstract(record?.title)[0]?.text || "",
-      authors: record?.authorString || full?.authors || "",
-      journal: record?.journalInfo?.journal?.title || full?.journal || "",
-      year: record?.pubYear || full?.year || "",
-      pubType: record?.pubTypeList?.pubType?.join(", ") || full?.pubType || "",
-      isOpenAccess: record ? record.isOpenAccess === "Y" : hasBody,
-      sourceKind: hasBody ? "pmc-fulltext" : "abstract-only",
-      externalUrls: {
-        ...(pmid && { pubmed: "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/" }),
-        ...(confirmedPmc && { pmc: "https://pmc.ncbi.nlm.nih.gov/articles/" + confirmedPmc + "/" }),
-        ...(doi && { doi: "https://doi.org/" + doi }),
-      },
-      abstract: full?.abstract.length ? full.abstract : parseAbstract(record?.abstractText),
-      sections,
-    });
+    if (!record && !full?.title) return withPdf(previous || null);
+    const article = buildArticle(record, full, pmcid);
+    const { pmid, pmcid: confirmedPmc } = article;
+    const hasBody = article.sourceKind === "pmc-fulltext";
+    if (!hasBody && previous?.sourceKind === "pmc-fulltext") return withPdf(previous);
     // An open record without its XML usually indicates a temporary failure.
     // Let a retry reach Europe PMC immediately rather than caching that outage.
-    if (confirmedPmc && article.isOpenAccess && !hasBody) return article;
+    if (confirmedPmc && article.isOpenAccess && !hasBody) return withPdf(article);
     try {
       await ctx.runMutation(write, {
         key: pmid || confirmedPmc,
@@ -101,6 +90,6 @@ export const getArticle = actionGeneric({
     } catch {
       console.warn("Could not cache Europe PMC article", key);
     }
-    return article;
+    return withPdf(article);
   },
 });

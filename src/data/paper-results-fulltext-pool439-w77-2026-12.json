@@ -1,0 +1,2289 @@
+{
+  "38689097": [
+    {
+      "id": "p439-nj-prevalence",
+      "cohort": "p439-nj-tnbc",
+      "kind": "observed-proportion",
+      "endpoint": "BRCA1/2 pathogenic variant carriers among unselected triple-negative breast cancer patients",
+      "endpointDefinition": "Patients with samples available for BRCA1/2 genetic testing by next-generation sequencing (103 who met Korean genetic screening criteria at the time had been examined by the Sanger method); unselected means not selected for age at diagnosis or a family history of breast or ovarian cancer.",
+      "endpointType": "biomarker",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "assessment": "BRCA1/2 testing on available biobank tissue, retrospective; patients with distant metastasis at presentation or under 12 months of follow-up were excluded",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "numerator": 122,
+          "denominator": 953
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "numerator": 831,
+          "denominator": 953
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 1, Number",
+        "text": "Number | 122 (12.8) | 831 (87.2)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | BRCA1/2(+), n (%) | BRCA1/2 (−), n (%) | P-value"
+      },
+      "context": {
+        "location": "Methods, Study population",
+        "text": "Overall, the remaining 953 patients were included in this study.…Next-generation DNA sequencing (NGS) method was used for genetic testing."
+      }
+    },
+    {
+      "id": "p439-nj-brca1-brca2-split",
+      "cohort": "p439-nj-tnbc",
+      "kind": "observed-proportion",
+      "endpoint": "BRCA1 and BRCA2 mutation carriers among unselected triple-negative breast cancer patients",
+      "endpointType": "biomarker",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "assessment": "One patient carried both a BRCA1 and a BRCA2 mutation and is counted in both groups, so the two counts overlap by one patient.",
+      "groups": [
+        {
+          "group": "BRCA1 mutation carriers",
+          "numerator": 91,
+          "denominator": 953
+        },
+        {
+          "group": "BRCA2 mutation carriers",
+          "numerator": 32,
+          "denominator": 953
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Methods, Study population",
+        "text": "Overall, the remaining 953 patients were included in this study. 91 patients (9.5%) were BRCA1 mutation carriers, 32 patients (3.4%) were BRCA2 mutation carriers, and one patient had both BRCA1/2 mutations."
+      }
+    },
+    {
+      "id": "p439-nj-baseline-family-history",
+      "cohort": "p439-nj-tnbc",
+      "kind": "observed-proportion",
+      "endpoint": "Family history of breast and/or ovarian cancer",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "assessment": "Recorded at diagnosis; Table 1 comparison of carriers and non-carriers",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "numerator": 49,
+          "denominator": 122
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "numerator": 78,
+          "denominator": 831
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 1, Family history of BC and/or OC, Yes",
+        "text": "Yes | 49 (40.2) | 78 (9.4)"
+      },
+      "context": {
+        "location": "Table 1 column headings; Results, Baseline characteristics",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Family history of BC and/or OC |  |  | <0.0001"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | BRCA1/2(+), n (%) | BRCA1/2 (−), n (%) | P-value"
+      }
+    },
+    {
+      "id": "p439-nj-baseline-age",
+      "cohort": "p439-nj-tnbc",
+      "kind": "continuous-summary",
+      "endpoint": "Age at diagnosis",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "measure": "Age at diagnosis",
+      "measureUnit": "years",
+      "timepoint": "Diagnosis",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "summary": {
+            "statistic": "mean",
+            "value": 45.5,
+            "spread": {
+              "type": "sd",
+              "value": 11
+            }
+          },
+          "n": 122
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "summary": {
+            "statistic": "mean",
+            "value": 50.1,
+            "spread": {
+              "type": "sd",
+              "value": 10.8
+            }
+          },
+          "n": 831
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Results, Baseline characteristics",
+        "text": "BRCA1/2 mutation carriers were significantly younger (mean age 45.5 ± 11.0 vs. 50.1 ± 10.8) and premenopausal (63.1% vs. 47.3%) at the time of diagnosis compared to non-carriers (P = 0.002 and P = 0.0011, respectively)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Number | 122 (12.8) | 831 (87.2)"
+      }
+    },
+    {
+      "id": "p439-nj-baseline-nuclear-grade",
+      "cohort": "p439-nj-tnbc",
+      "kind": "observed-proportion",
+      "endpoint": "High nuclear grade",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "assessment": "Pathologic nuclear grade; unknown grade in 5 carriers and 50 non-carriers",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "numerator": 105,
+          "denominator": 122
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "numerator": 610,
+          "denominator": 831
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 1, Nuclear grade, High",
+        "text": "High | 105 (86.0) | 610 (73.4)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | BRCA1/2(+), n (%) | BRCA1/2 (−), n (%) | P-value"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Nuclear grade |  |  | 0.014"
+      }
+    },
+    {
+      "id": "p439-nj-baseline-any-chemotherapy",
+      "cohort": "p439-nj-tnbc",
+      "kind": "reported-percentage",
+      "endpoint": "Any chemotherapy (adjuvant or neo-adjuvant)",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "assessment": "Treatment received in routine care over 2008 to 2016, not assigned; the total proportion of chemotherapy was comparable between the groups.",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "percent": 94.3
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "percent": 89.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.1314,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Results, Baseline characteristics",
+        "text": "Although differences in the proportion of adjuvant chemotherapy (81.2% vs. 70.2%, P = 0.0120) and neo-adjuvant chemotherapy (13.1% vs. 21.8%, P = 0.0273) were observed, the total proportion of chemotherapy treatment was comparable between the two groups (94.3% vs. 89.4%, P = 0.1314)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Number | 122 (12.8) | 831 (87.2)"
+      }
+    },
+    {
+      "id": "p439-nj-baseline-personal-ovarian",
+      "cohort": "p439-nj-tnbc",
+      "kind": "observed-proportion",
+      "endpoint": "Personal history of ovarian cancer",
+      "endpointDefinition": "Table 1 row, Personal history of OC. The Results separately count 15 ovarian cancer occurrences in the total population, 11 in carriers and 4 in non-carriers, the same counts as this row; the paper does not state when they arose relative to the breast cancer.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "assessment": "Recorded as a Table 1 baseline characteristic",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "numerator": 11,
+          "denominator": 122
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "numerator": 4,
+          "denominator": 831
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 1, Personal history of OC, Yes",
+        "text": "Yes | 11 (9.0) | 4 (0.5)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | BRCA1/2(+), n (%) | BRCA1/2 (−), n (%) | P-value"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Personal history of OC |  |  | <0.0001"
+      }
+    },
+    {
+      "id": "p439-nj-cbc-60",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Contralateral breast cancer cumulative incidence at 60 months",
+      "endpointDefinition": "Contralateral breast cancer-free survival (CBCFS) was the interval from diagnosis to contralateral breast cancer occurrence or censoring at last follow-up; incidence is the complement of the Kaplan-Meier estimate.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 6.7
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 1.1
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.025,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Results, Long-term oncologic outcomes",
+        "text": "60-, 120-, and 150-month CBC incidence rate estimates were 6.7%, 18.7%, and 25.5% for BRCA1/2 mutation carriers vs. 1.1%, 2.7%, and 5.2% for non-carriers, which showed statistically significant differences (P = 0.0250, 0.0063, and 0.0184, respectively)."
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-cbc-120",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Contralateral breast cancer cumulative incidence at 120 months",
+      "endpointDefinition": "Contralateral breast cancer-free survival (CBCFS) was the interval from diagnosis to contralateral breast cancer occurrence or censoring at last follow-up; incidence is the complement of the Kaplan-Meier estimate.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 120,
+        "unit": "months"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 18.7
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 2.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0063,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Results, Long-term oncologic outcomes",
+        "text": "60-, 120-, and 150-month CBC incidence rate estimates were 6.7%, 18.7%, and 25.5% for BRCA1/2 mutation carriers vs. 1.1%, 2.7%, and 5.2% for non-carriers, which showed statistically significant differences (P = 0.0250, 0.0063, and 0.0184, respectively)."
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-cbc-150",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Contralateral breast cancer cumulative incidence at 150 months",
+      "endpointDefinition": "Contralateral breast cancer-free survival (CBCFS) was the interval from diagnosis to contralateral breast cancer occurrence or censoring at last follow-up; incidence is the complement of the Kaplan-Meier estimate.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 150,
+        "unit": "months"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 25.5
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 5.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0184,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Results, Long-term oncologic outcomes",
+        "text": "60-, 120-, and 150-month CBC incidence rate estimates were 6.7%, 18.7%, and 25.5% for BRCA1/2 mutation carriers vs. 1.1%, 2.7%, and 5.2% for non-carriers, which showed statistically significant differences (P = 0.0250, 0.0063, and 0.0184, respectively)."
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-dfs-60",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival at 60 months",
+      "endpointDefinition": "Disease-free survival (DFS): interval from diagnosis to recurrence, distant metastasis, or death, or censored at last follow-up. Table 2 prints survival with the cumulative risk in parentheses.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 81.5
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 80.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.8346,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 2, DFS (cumulative risk), 60 months",
+        "text": "DFS (cumulative risk) | 60 | 81.5 (18.5) | 80.7 (19.3) | 0.8346"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Months | BRCA1/2 (+) (%) | BRCA1/2 (−) (%) | P-value*"
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-dfs-120",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival at 120 months",
+      "endpointDefinition": "Disease-free survival (DFS): interval from diagnosis to recurrence, distant metastasis, or death, or censored at last follow-up. Table 2 prints survival with the cumulative risk in parentheses.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 120,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 68.8
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 77.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.1359,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 2, DFS (cumulative risk), 120 months",
+        "text": "120 | 68.8 (31.2) | 77.3 (22.7) | 0.1359"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Months | BRCA1/2 (+) (%) | BRCA1/2 (−) (%) | P-value*"
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-dfs-150",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival at 150 months",
+      "endpointDefinition": "Disease-free survival (DFS): interval from diagnosis to recurrence, distant metastasis, or death, or censored at last follow-up. Table 2 prints survival with the cumulative risk in parentheses.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 150,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 63.8
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 76.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.08,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 2, DFS (cumulative risk), 150 months",
+        "text": "150 | 63.8 (36.2) | 76.5 (23.5) | 0.0800"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Months | BRCA1/2 (+) (%) | BRCA1/2 (−) (%) | P-value*"
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-dmfs-60",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Distant metastasis-free survival at 60 months",
+      "endpointDefinition": "Distant metastasis-free survival (DMFS): interval from diagnosis to distant metastasis or censored at last follow-up; death without metastasis is not an event. Table 2 prints survival with the cumulative risk in parentheses.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 90
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 86.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.2254,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 2, DMFS (cumulative risk), 60 months",
+        "text": "DMFS (cumulative risk) | 60 | 90 (10) | 86.4 (13.6) | 0.2254"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Months | BRCA1/2 (+) (%) | BRCA1/2 (−) (%) | P-value*"
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-dmfs-120",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Distant metastasis-free survival at 120 months",
+      "endpointDefinition": "Distant metastasis-free survival (DMFS): interval from diagnosis to distant metastasis or censored at last follow-up; death without metastasis is not an event. Table 2 prints survival with the cumulative risk in parentheses.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 120,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 88
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 84.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.3302,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 2, DMFS (cumulative risk), 120 months",
+        "text": "120 | 88 (12) | 84.5 (15.5) | 0.3302"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Months | BRCA1/2 (+) (%) | BRCA1/2 (−) (%) | P-value*"
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-dmfs-150",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Distant metastasis-free survival at 150 months",
+      "endpointDefinition": "Distant metastasis-free survival (DMFS): interval from diagnosis to distant metastasis or censored at last follow-up; death without metastasis is not an event. Table 2 prints survival with the cumulative risk in parentheses.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 150,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 88
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 84.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.3302,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 2, DMFS (cumulative risk), 150 months",
+        "text": "150 | 88 (12) | 84.5 (15.5) | 0.3302"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Months | BRCA1/2 (+) (%) | BRCA1/2 (−) (%) | P-value*"
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-os-60",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 60 months",
+      "endpointDefinition": "Overall survival (OS): interval from diagnosis to death from any cause or censored at last follow-up. Table 2 prints survival with the cumulative risk in parentheses.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 88.8
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 85.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.3192,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 2, OS (cumulative risk), 60 months",
+        "text": "OS (cumulative risk) | 60 | 88.8 (11.2) | 85.7 (14.3) | 0.3192"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Months | BRCA1/2 (+) (%) | BRCA1/2 (−) (%) | P-value*"
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-os-120",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 120 months",
+      "endpointDefinition": "Overall survival (OS): interval from diagnosis to death from any cause or censored at last follow-up. Table 2 prints survival with the cumulative risk in parentheses.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 120,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 84.4
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 79.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.202,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 2, OS (cumulative risk), 120 months",
+        "text": "120 | 84.4 (15.6) | 79.3 (20.7) | 0.2020"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Months | BRCA1/2 (+) (%) | BRCA1/2 (−) (%) | P-value*"
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-os-150",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 150 months",
+      "endpointDefinition": "Overall survival (OS): interval from diagnosis to death from any cause or censored at last follow-up. Table 2 prints survival with the cumulative risk in parentheses.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 150,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 72.3
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 79.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.549,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 2, OS (cumulative risk), 150 months",
+        "text": "150 | 72.3 (27.7) | 79.3 (20.7) | 0.5490"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Months | BRCA1/2 (+) (%) | BRCA1/2 (−) (%) | P-value*"
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-bcss-60",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Breast cancer-specific survival at 60 months",
+      "endpointDefinition": "Breast cancer-specific survival (BCSS): interval from diagnosis to death caused by breast cancer progression or censored at last follow-up. Table 2 prints survival with the cumulative risk in parentheses.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 91.4
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 87.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.1571,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 2, BCSS (cumulative risk), 60 months",
+        "text": "BCSS (cumulative risk) | 60 | 91.4 (8.6) | 87.4 (12.6) | 0.1571"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Months | BRCA1/2 (+) (%) | BRCA1/2 (−) (%) | P-value*"
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-bcss-120",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Breast cancer-specific survival at 120 months",
+      "endpointDefinition": "Breast cancer-specific survival (BCSS): interval from diagnosis to death caused by breast cancer progression or censored at last follow-up. Table 2 prints survival with the cumulative risk in parentheses.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 120,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 88.8
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 82.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0724,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 2, BCSS (cumulative risk), 120 months",
+        "text": "120 | 88.8 (11.2) | 82.4 (17.6) | 0.0724"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Months | BRCA1/2 (+) (%) | BRCA1/2 (−) (%) | P-value*"
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-bcss-150",
+      "cohort": "p439-nj-tnbc",
+      "kind": "landmark-rate",
+      "endpoint": "Breast cancer-specific survival at 150 months",
+      "endpointDefinition": "Breast cancer-specific survival (BCSS): interval from diagnosis to death caused by breast cancer progression or censored at last follow-up. Table 2 prints survival with the cumulative risk in parentheses.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "landmark": {
+        "value": 150,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "n": 122,
+          "percent": 88.8
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "n": 831,
+          "percent": 82.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0724,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 2, BCSS (cumulative risk), 150 months",
+        "text": "150 | 88.8 (11.2) | 82.4 (17.6) | 0.0724"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Months | BRCA1/2 (+) (%) | BRCA1/2 (−) (%) | P-value*"
+      },
+      "context": {
+        "location": "Table 1; Methods, Study population; Results, Long-term oncologic outcomes; Table 2 footnote",
+        "text": "Number | 122 (12.8) | 831 (87.2)…Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…P-values of the log-rank test were used."
+      }
+    },
+    {
+      "id": "p439-nj-cbc-hr-brca-univariate",
+      "cohort": "p439-nj-tnbc",
+      "kind": "relative-effect",
+      "endpoint": "Contralateral breast cancer occurrence, BRCA1/2 mutation carriers against non-carriers",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "nEvents": 29,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "missingData": "Supplemental Table S1 does not state how many patients entered the Cox model; 953 is the cohort in which the paper analysed all long-term outcomes, and 29 is the number of patients with contralateral breast cancer recurrence it reports.",
+      "measure": "hazard-ratio",
+      "group": "BRCA1/2 mutation carriers",
+      "referenceGroup": "BRCA1/2 non-carriers",
+      "estimate": 6.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.169,
+        "upper": 13.664
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Cox regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Data Supplement, Supplemental Table S1 (PDF page 1)",
+        "text": "BRCA1/2(+) vs BRCA1/2(-) 6.580(3.169-13.664) <0.0001"
+      },
+      "context": {
+        "location": "Methods, Study population; Results, Long-term oncologic outcomes; Results, Recurrence patterns according to BRCA1/2 mutation status; Results, Risk factors of CBC occurrence",
+        "text": "Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…Among 29 patients with CBC recurrence…we performed univariate and multivariate analyses using the Cox regression model (supplementary Table S1)"
+      }
+    },
+    {
+      "id": "p439-nj-cbc-hr-brca-multivariate",
+      "cohort": "p439-nj-tnbc",
+      "kind": "relative-effect",
+      "endpoint": "Contralateral breast cancer occurrence, BRCA1/2 mutation carriers against non-carriers",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "nEvents": 29,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "missingData": "Supplemental Table S1 does not state how many patients entered the Cox model; 953 is the cohort in which the paper analysed all long-term outcomes, and 29 is the number of patients with contralateral breast cancer recurrence it reports.",
+      "measure": "hazard-ratio",
+      "group": "BRCA1/2 mutation carriers",
+      "referenceGroup": "BRCA1/2 non-carriers",
+      "estimate": 6.242,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.985,
+        "upper": 13.055
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "age at diagnosis (under 40 versus 40 or older)",
+          "pTNM stage"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Cox regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Data Supplement, Supplemental Table S1 (PDF page 1)",
+        "text": "BRCA1/2(+) vs BRCA1/2(-) 6.580(3.169-13.664) <0.0001 6.242(2.985-13.055) <0.0001"
+      },
+      "context": {
+        "location": "Methods, Study population; Results, Long-term oncologic outcomes; Results, Recurrence patterns according to BRCA1/2 mutation status; Results, Risk factors of CBC occurrence",
+        "text": "Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…Among 29 patients with CBC recurrence…we performed univariate and multivariate analyses using the Cox regression model (supplementary Table S1)"
+      }
+    },
+    {
+      "id": "p439-nj-cbc-hr-age-univariate",
+      "cohort": "p439-nj-tnbc",
+      "kind": "relative-effect",
+      "endpoint": "Contralateral breast cancer occurrence, age under 40 against 40 or older",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "nEvents": 29,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "missingData": "Supplemental Table S1 does not state how many patients entered the Cox model; 953 is the cohort in which the paper analysed all long-term outcomes, and 29 is the number of patients with contralateral breast cancer recurrence it reports.",
+      "measure": "hazard-ratio",
+      "group": "Age under 40 years at diagnosis",
+      "referenceGroup": "Age 40 years or older at diagnosis",
+      "estimate": 2.011,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.934,
+        "upper": 4.327
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "hypothesisTest": {
+        "pValue": 0.074,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Data Supplement, Supplemental Table S1 (PDF page 1)",
+        "text": "Age<40 vs Age≥40 2.011(0.934-4.327) 0.074"
+      },
+      "context": {
+        "location": "Methods, Study population; Results, Long-term oncologic outcomes; Results, Recurrence patterns according to BRCA1/2 mutation status; Results, Risk factors of CBC occurrence",
+        "text": "Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…Among 29 patients with CBC recurrence…Age at diagnosis was classified into 2 groups with a cutoff value of 40 years."
+      }
+    },
+    {
+      "id": "p439-nj-cbc-hr-age-multivariate",
+      "cohort": "p439-nj-tnbc",
+      "kind": "relative-effect",
+      "endpoint": "Contralateral breast cancer occurrence, age under 40 against 40 or older",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 953,
+      "nEvents": 29,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "missingData": "Supplemental Table S1 does not state how many patients entered the Cox model; 953 is the cohort in which the paper analysed all long-term outcomes, and 29 is the number of patients with contralateral breast cancer recurrence it reports.",
+      "measure": "hazard-ratio",
+      "group": "Age under 40 years at diagnosis",
+      "referenceGroup": "Age 40 years or older at diagnosis",
+      "estimate": 1.663,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.764,
+        "upper": 3.621
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "BRCA1/2 mutation status",
+          "pTNM stage"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Data Supplement, Supplemental Table S1 (PDF page 1)",
+        "text": "Age<40 vs Age≥40 2.011(0.934-4.327) 0.074 1.663(0.764-3.621) 0.200"
+      },
+      "context": {
+        "location": "Methods, Study population; Results, Long-term oncologic outcomes; Results, Recurrence patterns according to BRCA1/2 mutation status; Results, Risk factors of CBC occurrence",
+        "text": "Overall, the remaining 953 patients were included in this study.…With a median follow-up duration of 80.9 months (range, 3–152 months)…Among 29 patients with CBC recurrence…Age at diagnosis was classified into 2 groups with a cutoff value of 40 years."
+      }
+    },
+    {
+      "id": "p439-nj-carrier-age-40",
+      "cohort": "p439-nj-carriers",
+      "kind": "comparison-test",
+      "endpoint": "Contralateral breast cancer incidence within BRCA1/2 mutation carriers by age 40 cut-off",
+      "endpointType": "clinical",
+      "population": "BRCA1/2 mutation carriers (122) among 953 unselected Korean women with triple-negative breast cancer, retrospective single-institution cohort",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 122,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "groups": [
+        "Carriers diagnosed younger than the age-40 cut-off",
+        "Carriers diagnosed at or above the age-40 cut-off"
+      ],
+      "adjustment": "unadjusted",
+      "direction": "No significant difference in contralateral breast cancer incidence between the two age groups at the 40-year cut-off",
+      "hypothesisTest": {
+        "pValue": 0.9023,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "BRCA1/2 mutation carriers",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p439-nj-tnbc"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Discussion",
+        "text": "We analyzed BRCA1/2 mutation carriers with a cut-off age of 40 and 50 years to investigate the differences in CBC incidence. Both age cut-offs revealed no significant difference in CBC incidence (P = 0.9023 and 0.6199, respectively)."
+      },
+      "context": {
+        "location": "Table 1; Results, Long-term oncologic outcomes",
+        "text": "Number | 122 (12.8) | 831 (87.2)…With a median follow-up duration of 80.9 months (range, 3–152 months)"
+      }
+    },
+    {
+      "id": "p439-nj-carrier-age-50",
+      "cohort": "p439-nj-carriers",
+      "kind": "comparison-test",
+      "endpoint": "Contralateral breast cancer incidence within BRCA1/2 mutation carriers by age 50 cut-off",
+      "endpointType": "clinical",
+      "population": "BRCA1/2 mutation carriers (122) among 953 unselected Korean women with triple-negative breast cancer, retrospective single-institution cohort",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 122,
+      "followUp": {
+        "statistic": "median",
+        "value": 80.9,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 3,
+          "upper": 152
+        }
+      },
+      "groups": [
+        "Carriers diagnosed younger than the age-50 cut-off",
+        "Carriers diagnosed at or above the age-50 cut-off"
+      ],
+      "adjustment": "unadjusted",
+      "direction": "No significant difference in contralateral breast cancer incidence between the two age groups at the 50-year cut-off",
+      "hypothesisTest": {
+        "pValue": 0.6199,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "BRCA1/2 mutation carriers",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p439-nj-tnbc"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Discussion",
+        "text": "We analyzed BRCA1/2 mutation carriers with a cut-off age of 40 and 50 years to investigate the differences in CBC incidence. Both age cut-offs revealed no significant difference in CBC incidence (P = 0.9023 and 0.6199, respectively)."
+      },
+      "context": {
+        "location": "Table 1; Results, Long-term oncologic outcomes",
+        "text": "Number | 122 (12.8) | 831 (87.2)…With a median follow-up duration of 80.9 months (range, 3–152 months)"
+      }
+    },
+    {
+      "id": "p439-nj-early-locoregional",
+      "cohort": "p439-nj-tnbc",
+      "kind": "event-count",
+      "endpoint": "Locoregional recurrence, within 5 years of primary treatment",
+      "endpointDefinition": "Table 3 lists patients with recurrence within 5 years of primary treatment: its percentages use the Yes plus No totals printed in the table (22 carriers and 156 non-carriers) as denominators, not the 122 and 831 in the cohort, and the paper does not describe how that table population was formed.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "events": 6
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "events": 73
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.1409,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 3, Locoregional recurrence",
+        "text": "Locoregional recurrence | Yes | 6 (27.27) | 73 (46.79) | 0.1409"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Early recurrence |  | BRCA1/2 (+) | BRCA1/2 (−) | P-value*"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "P-values of the log-rank test were used for locoregional recurrence, distant metastasis, and contralateral breast cancer recurrence."
+      }
+    },
+    {
+      "id": "p439-nj-early-distant",
+      "cohort": "p439-nj-tnbc",
+      "kind": "event-count",
+      "endpoint": "Distant metastasis, within 5 years of primary treatment",
+      "endpointDefinition": "Table 3 lists patients with recurrence within 5 years of primary treatment: its percentages use the Yes plus No totals printed in the table (22 carriers and 156 non-carriers) as denominators, not the 122 and 831 in the cohort, and the paper does not describe how that table population was formed.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "events": 12
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "events": 111
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.2754,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 3, Distant metastasis",
+        "text": "Distant metastasis | Yes | 12 (54.55) | 111 (71.15) | 0.2754"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Early recurrence |  | BRCA1/2 (+) | BRCA1/2 (−) | P-value*"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "P-values of the log-rank test were used for locoregional recurrence, distant metastasis, and contralateral breast cancer recurrence."
+      }
+    },
+    {
+      "id": "p439-nj-early-cbc",
+      "cohort": "p439-nj-tnbc",
+      "kind": "event-count",
+      "endpoint": "Contralateral breast cancer recurrence, within 5 years of primary treatment",
+      "endpointDefinition": "Table 3 lists patients with recurrence within 5 years of primary treatment: its percentages use the Yes plus No totals printed in the table (22 carriers and 156 non-carriers) as denominators, not the 122 and 831 in the cohort, and the paper does not describe how that table population was formed.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "events": 7
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "events": 8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0002,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 3, Contralateral breast cancer recurrence",
+        "text": "Contralateral breast cancer recurrence | Yes | 7 (31.82) | 8 (5.13) | 0.0002"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Early recurrence |  | BRCA1/2 (+) | BRCA1/2 (−) | P-value*"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "P-values of the log-rank test were used for locoregional recurrence, distant metastasis, and contralateral breast cancer recurrence."
+      }
+    },
+    {
+      "id": "p439-nj-late-locoregional",
+      "cohort": "p439-nj-tnbc",
+      "kind": "event-count",
+      "endpoint": "Locoregional recurrence, after 5 years of primary treatment",
+      "endpointDefinition": "Table 4 lists patients with recurrence after 5 years from primary treatment: its percentages use the Yes plus No totals printed in the table (9 carriers and 17 non-carriers) as denominators, not the 122 and 831 in the cohort, and the paper does not describe how that table population was formed.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "events": 1
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "events": 3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.4878,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 4, Locoregional recurrence",
+        "text": "Locoregional recurrence | Yes | 1 (11.11) | 3 (17.65) | 0.4878"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Late recurrence |  | BRCA1/2 (+) | BRCA1/2 (−) | P-value*"
+      },
+      "context": {
+        "location": "Table 4 footnote",
+        "text": "P-values of the log-rank test were used for locoregional recurrence, distant metastasis, and contralateral breast cancer recurrence."
+      }
+    },
+    {
+      "id": "p439-nj-late-distant",
+      "cohort": "p439-nj-tnbc",
+      "kind": "event-count",
+      "endpoint": "Distant metastasis, after 5 years of primary treatment",
+      "endpointDefinition": "Table 4 lists patients with recurrence after 5 years from primary treatment: its percentages use the Yes plus No totals printed in the table (9 carriers and 17 non-carriers) as denominators, not the 122 and 831 in the cohort, and the paper does not describe how that table population was formed.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "events": 1
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "events": 8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.8327,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 4, Distant metastasis",
+        "text": "Distant metastasis | Yes | 1 (11.11) | 8 (47.06) | 0.8327"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Late recurrence |  | BRCA1/2 (+) | BRCA1/2 (−) | P-value*"
+      },
+      "context": {
+        "location": "Table 4 footnote",
+        "text": "P-values of the log-rank test were used for locoregional recurrence, distant metastasis, and contralateral breast cancer recurrence."
+      }
+    },
+    {
+      "id": "p439-nj-late-cbc",
+      "cohort": "p439-nj-tnbc",
+      "kind": "event-count",
+      "endpoint": "Contralateral breast cancer recurrence, after 5 years of primary treatment",
+      "endpointDefinition": "Table 4 lists patients with recurrence after 5 years from primary treatment: its percentages use the Yes plus No totals printed in the table (9 carriers and 17 non-carriers) as denominators, not the 122 and 831 in the cohort, and the paper does not describe how that table population was formed.",
+      "endpointType": "clinical",
+      "population": "Unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery and BRCA1/2 testing, retrospective single-institution cohort (953 patients: 122 BRCA1/2 mutation carriers and 831 non-carriers)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "groups": [
+        {
+          "group": "BRCA1/2 mutation carriers",
+          "events": 7
+        },
+        {
+          "group": "BRCA1/2 non-carriers",
+          "events": 7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Table 4, Contralateral breast cancer recurrence",
+        "text": "Contralateral breast cancer recurrence | Yes | 7 (77.78) | 7 (41.18) | 0.0001"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Late recurrence |  | BRCA1/2 (+) | BRCA1/2 (−) | P-value*"
+      },
+      "context": {
+        "location": "Table 4 footnote",
+        "text": "P-values of the log-rank test were used for locoregional recurrence, distant metastasis, and contralateral breast cancer recurrence."
+      }
+    },
+    {
+      "id": "p439-nj-cbc-recurrence-tnbc-all",
+      "cohort": "p439-nj-cbc-recurrence",
+      "kind": "observed-proportion",
+      "endpoint": "Recurring triple-negative subtype among contralateral breast cancer recurrences",
+      "endpointType": "clinical",
+      "population": "Patients with contralateral breast cancer recurrence (29: 14 BRCA1/2 mutation carriers and 15 non-carriers) among 953 unselected Korean women with triple-negative breast cancer",
+      "groupBasis": "observed-outcome",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Patients with contralateral breast cancer recurrence",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "p439-nj-tnbc"
+      },
+      "assessment": "Subtype of the contralateral recurrence; defined after the event, so the denominator is the patients who had the recurrence, not the cohort",
+      "groups": [
+        {
+          "group": "All patients with contralateral breast cancer recurrence",
+          "numerator": 24,
+          "denominator": 29
+        },
+        {
+          "group": "BRCA1/2 mutation carriers with contralateral breast cancer recurrence",
+          "numerator": 11,
+          "denominator": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Results, Recurrence patterns according to BRCA1/2 mutation status",
+        "text": "Among 29 patients with CBC recurrence, 24 patients (82.8%) had TNBC breast cancer again and among recurred patients, 19 patients (65.5%) resumed chemotherapy. Overall, 14 patients were BRCA1/2 mutation carriers, and 15 patients were non-carriers. Among 14 BRCA1/2 mutation carriers with CBC recurrence, 11 patients (78.6%) had recurred triple-negative type breast cancer and 10 patients (71.4%) resumed chemotherapy."
+      }
+    },
+    {
+      "id": "p439-nj-cbc-recurrence-chemotherapy",
+      "cohort": "p439-nj-cbc-recurrence",
+      "kind": "observed-proportion",
+      "endpoint": "Chemotherapy resumed after contralateral breast cancer recurrence",
+      "endpointType": "clinical",
+      "population": "Patients with contralateral breast cancer recurrence (29: 14 BRCA1/2 mutation carriers and 15 non-carriers) among 953 unselected Korean women with triple-negative breast cancer",
+      "groupBasis": "observed-outcome",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Patients with contralateral breast cancer recurrence",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "p439-nj-tnbc"
+      },
+      "assessment": "Treatment after the contralateral recurrence, in routine care; regimens and timing are not described",
+      "groups": [
+        {
+          "group": "All patients with contralateral breast cancer recurrence",
+          "numerator": 19,
+          "denominator": 29
+        },
+        {
+          "group": "BRCA1/2 mutation carriers with contralateral breast cancer recurrence",
+          "numerator": 10,
+          "denominator": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11061194/",
+        "location": "Results, Recurrence patterns according to BRCA1/2 mutation status",
+        "text": "Among 29 patients with CBC recurrence, 24 patients (82.8%) had TNBC breast cancer again and among recurred patients, 19 patients (65.5%) resumed chemotherapy. Overall, 14 patients were BRCA1/2 mutation carriers, and 15 patients were non-carriers. Among 14 BRCA1/2 mutation carriers with CBC recurrence, 11 patients (78.6%) had recurred triple-negative type breast cancer and 10 patients (71.4%) resumed chemotherapy."
+      }
+    }
+  ],
+  "41464754": [
+    {
+      "id": "p439-it-prevalence",
+      "cohort": "p439-it-all",
+      "kind": "observed-proportion",
+      "endpoint": "Germline BRCA1/2 pathogenic or likely pathogenic variant carriers",
+      "endpointDefinition": "Germline BRCA1 and BRCA2 analysis on peripheral blood DNA by next-generation sequencing hereditary cancer panels; only pathogenic or likely pathogenic variants (ACMG/AMP 2015) counted as BRCA-mutated, with variants of uncertain significance and benign variants counted as wild-type.",
+      "endpointType": "biomarker",
+      "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "assessment": "Germline testing performed in all 184 patients",
+      "groups": [
+        {
+          "group": "BRCA1-mutated",
+          "numerator": 25,
+          "denominator": 184
+        },
+        {
+          "group": "BRCA2-mutated",
+          "numerator": 12,
+          "denominator": 184
+        },
+        {
+          "group": "BRCA wild-type",
+          "numerator": 147,
+          "denominator": 184
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733564/",
+        "location": "Results",
+        "text": "Germline BRCA testing was performed in all patients. Overall, 37 patients (20.1%) carried a pathogenic BRCA1/2 variant, including 25 BRCA1 (13.6%) and 12 BRCA2 (6.5%), while 147 patients (79.9%) were wild-type."
+      },
+      "context": {
+        "location": "Results; Methods, Study population",
+        "text": "A total of 184 patients with stage II–III TNBC treated with pembrolizumab-based neoadjuvant chemotherapy were included in this analysis.…Only pathogenic or likely pathogenic variants were considered BRCA-mutated, whereas variants of uncertain significance (VUS) or benign variants were categorized as wild-type"
+      }
+    },
+    {
+      "id": "p439-it-pcr-overall",
+      "cohort": "p439-it-all",
+      "kind": "observed-proportion",
+      "endpoint": "Pathologic complete response (ypT0/is ypN0) after neoadjuvant pembrolizumab with chemotherapy",
+      "endpointDefinition": "ypT0/is ypN0: no residual invasive carcinoma in breast or axillary lymph nodes, irrespective of residual in situ disease.",
+      "endpointType": "surrogate",
+      "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
+      "groupBasis": "single-group",
+      "analysisUnit": "patients",
+      "assessment": "At surgery, 3 to 6 weeks after completing neoadjuvant therapy; institutional pathologists, no central review stated",
+      "groups": [
+        {
+          "group": "All analysed patients",
+          "numerator": 117,
+          "denominator": 184
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733564/",
+        "location": "Results",
+        "text": "The overall pathologic complete response (pCR) rate in the study cohort was 63.6% (117 of 184 patients). Pathologic response data were available for all patients."
+      },
+      "context": {
+        "location": "Methods, Study endpoints",
+        "text": "Pathologic complete response (pCR) was defined as ypT0/is ypN0, indicating the absence of residual invasive carcinoma in both breast and axillary lymph nodes, irrespective of residual in situ disease."
+      }
+    },
+    {
+      "id": "p439-it-pcr-by-brca-status",
+      "cohort": "p439-it-all",
+      "kind": "observed-proportion",
+      "endpoint": "Pathologic complete response (ypT0/is ypN0) by germline BRCA status: BRCA1-mutated, BRCA2-mutated and wild-type",
+      "endpointDefinition": "ypT0/is ypN0: no residual invasive carcinoma in breast or axillary lymph nodes, irrespective of residual in situ disease.",
+      "endpointType": "surrogate",
+      "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "analysis": "primary",
+      "subgroup": {
+        "definition": "Germline BRCA1-mutated, BRCA2-mutated and BRCA wild-type",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true,
+        "containedIn": "p439-it-all"
+      },
+      "assessment": "At surgery, 3 to 6 weeks after completing neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "BRCA1-mutated",
+          "numerator": 20,
+          "denominator": 25,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 60.9,
+            "upper": 91.1
+          }
+        },
+        {
+          "group": "BRCA2-mutated",
+          "numerator": 9,
+          "denominator": 12,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 46.8,
+            "upper": 91.1
+          }
+        },
+        {
+          "group": "BRCA wild-type",
+          "numerator": 88,
+          "denominator": 144,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 53,
+            "upper": 68.7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733564/",
+        "location": "Results",
+        "text": "By subgroup, pCR was achieved in 20 of 25 BRCA1-mutated cases (80.0%; 95% CI 60.9–91.1), 9 of 12 BRCA2-mutated cases (75.0%; 95% CI 46.8–91.1), and 88 of 144 BRCA wild-type cases (61.1%; 95% CI 53.0–68.7)."
+      },
+      "context": {
+        "location": "Methods, Study endpoints; Results",
+        "text": "The primary endpoint was the rate of pCR according to BRCA1/2 mutational status.…A total of 184 patients with stage II–III TNBC treated with pembrolizumab-based neoadjuvant chemotherapy were included in this analysis.…Pathologic response data were available for all patients."
+      },
+      "sourceConflict": {
+        "location": "Table 1, Table 2 and Results, BRCA wild-type count",
+        "text": "BRCA wild-type | 147 (79.9%)",
+        "note": "Table 1, Table 2 and the abstract count 147 wild-type patients (79.9% of 184), while Table 3 and the Results report pCR in 88 of 144 wild-type cases (61.1%). 25 + 12 + 144 is 181, three fewer than the 184 analysed, and the paper does not explain the difference. With 147 as the denominator the same 88 responders would be 59.9%."
+      }
+    },
+    {
+      "id": "p439-it-pcr-brca-pooled",
+      "cohort": "p439-it-all",
+      "kind": "observed-proportion",
+      "endpoint": "Pathologic complete response (ypT0/is ypN0), BRCA1/2-mutated combined against BRCA wild-type",
+      "endpointDefinition": "ypT0/is ypN0: no residual invasive carcinoma in breast or axillary lymph nodes, irrespective of residual in situ disease.",
+      "endpointType": "surrogate",
+      "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Germline BRCA1 or BRCA2 pathogenic variant combined, against BRCA wild-type",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p439-it-all"
+      },
+      "assessment": "At surgery, 3 to 6 weeks after completing neoadjuvant therapy; the combined BRCA-mutated group was an added analysis to improve interpretability.",
+      "groups": [
+        {
+          "group": "BRCA1/2-mutated",
+          "numerator": 29,
+          "denominator": 37,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 62.8,
+            "upper": 88.6
+          }
+        },
+        {
+          "group": "BRCA wild-type",
+          "numerator": 88,
+          "denominator": 144,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 53,
+            "upper": 68.7
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.056,
+        "relation": "equal",
+        "test": "Fisher’s exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733564/",
+        "location": "Results",
+        "text": "When BRCA1 and BRCA2 carriers were considered together, the combined BRCA1/2-mutated group achieved a pCR rate of 78.4% (95% CI 62.8–88.6), compared with 61.1% (95% CI 53.0–68.7) in the wild-type population. The difference approached statistical significance (p = 0.056, Fisher’s exact test)."
+      },
+      "context": {
+        "location": "Results; Table 3",
+        "text": "A total of 184 patients with stage II–III TNBC treated with pembrolizumab-based neoadjuvant chemotherapy were included in this analysis.…Wild-type | 144 | 88 (61.1%) | 53.0–68.7…BRCA1/2 (combined) | 37 | 29 (78.4%) | 62.8–88.6"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Group | n | pCR n (%) | 95% Confidence Interval"
+      },
+      "sourceConflict": {
+        "location": "Table 1, Table 2 and Results, BRCA wild-type count",
+        "text": "BRCA wild-type | 147 (79.9%)",
+        "note": "Table 1, Table 2 and the abstract count 147 wild-type patients (79.9% of 184), while Table 3 and the Results report pCR in 88 of 144 wild-type cases (61.1%). 25 + 12 + 144 is 181, three fewer than the 184 analysed, and the paper does not explain the difference. With 147 as the denominator the same 88 responders would be 59.9%."
+      }
+    },
+    {
+      "id": "p439-it-pcr-or-brca-univariate",
+      "cohort": "p439-it-all",
+      "kind": "relative-effect",
+      "endpoint": "Pathologic complete response (ypT0/is ypN0), BRCA-mutated against wild-type, univariate",
+      "endpointDefinition": "ypT0/is ypN0: no residual invasive carcinoma in breast or axillary lymph nodes, irrespective of residual in situ disease.",
+      "endpointType": "surrogate",
+      "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "nAnalysed": 184,
+      "measure": "odds-ratio",
+      "group": "BRCA1/2-mutated",
+      "referenceGroup": "BRCA wild-type",
+      "estimate": 2.26,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1,
+        "upper": 5.12
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.049,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733564/",
+        "location": "Table 4",
+        "text": "BRCA mutation (mut vs. wt) | 2.26 (1.00–5.12) | 0.049 | 2.17 (1.01–4.97) | 0.048"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Variable | Univariate OR (95% CI) | p-Value | Multivariate OR (95% CI) | p-Value"
+      },
+      "context": {
+        "location": "Results; Methods, Statistical analysis",
+        "text": "A total of 184 patients with stage II–III TNBC treated with pembrolizumab-based neoadjuvant chemotherapy were included in this analysis.…Pathologic response data were available for all patients."
+      },
+      "subgroup": {
+        "definition": "Germline BRCA1 or BRCA2 pathogenic variant (mutated) against BRCA wild-type",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p439-it-all"
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "In the univariate Cox model, BRCA mutations (OR 2.26; 95% CI, 1.00–5.12; p = 0.049) and high TILs (OR 1.98; 95% CI, 1.05–3.75; p = 0.034) were significantly associated with pCR",
+        "note": "The Results call this a univariate Cox model, while the Methods and Table 4 describe logistic regression for an odds ratio of a binary response; the odds ratio was recorded as logistic. A crude odds ratio from Table 3 counts (29 of 37 against 88 of 144) is 2.31, not 2.26."
+      }
+    },
+    {
+      "id": "p439-it-pcr-or-brca-multivariate",
+      "cohort": "p439-it-all",
+      "kind": "relative-effect",
+      "endpoint": "Pathologic complete response (ypT0/is ypN0), BRCA-mutated against wild-type, multivariate",
+      "endpointDefinition": "ypT0/is ypN0: no residual invasive carcinoma in breast or axillary lymph nodes, irrespective of residual in situ disease.",
+      "endpointType": "surrogate",
+      "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "nAnalysed": 184,
+      "measure": "odds-ratio",
+      "group": "BRCA1/2-mutated",
+      "referenceGroup": "BRCA wild-type",
+      "estimate": 2.17,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.01,
+        "upper": 4.97
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.048,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733564/",
+        "location": "Table 4",
+        "text": "BRCA mutation (mut vs. wt) | 2.26 (1.00–5.12) | 0.049 | 2.17 (1.01–4.97) | 0.048"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Variable | Univariate OR (95% CI) | p-Value | Multivariate OR (95% CI) | p-Value"
+      },
+      "context": {
+        "location": "Results; Methods, Statistical analysis",
+        "text": "A total of 184 patients with stage II–III TNBC treated with pembrolizumab-based neoadjuvant chemotherapy were included in this analysis.…Pathologic response data were available for all patients."
+      },
+      "subgroup": {
+        "definition": "Germline BRCA1 or BRCA2 pathogenic variant (mutated) against BRCA wild-type",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p439-it-all"
+      },
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "high tumour-infiltrating lymphocytes (30% or more)",
+          "clinical stage II against III"
+        ]
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "When pooled, BRCA1/2-mutated cases showed a higher likelihood of achieving pCR (78.4% vs. 61.1%; odds ratio [OR] = 2.17; 95% CI 1.01–4.97; p = 0.056)",
+        "note": "The abstract attaches the Fisher p-value of 0.056 to the odds ratio of 2.17, which Table 4 and the Results give as the multivariate estimate with p = 0.048. Fisher's p-value for 29 of 37 against 88 of 144 reproduces as 0.056; the 0.056 is not a p-value for the odds ratio."
+      }
+    },
+    {
+      "id": "p439-it-pcr-or-tils-univariate",
+      "cohort": "p439-it-all",
+      "kind": "relative-effect",
+      "endpoint": "Pathologic complete response (ypT0/is ypN0), high tumour-infiltrating lymphocytes (30% or more) against low, univariate",
+      "endpointDefinition": "ypT0/is ypN0: no residual invasive carcinoma in breast or axillary lymph nodes, irrespective of residual in situ disease.",
+      "endpointType": "surrogate",
+      "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "nAnalysed": 184,
+      "measure": "odds-ratio",
+      "group": "TILs 30% or more",
+      "referenceGroup": "TILs under 30%",
+      "estimate": 1.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.05,
+        "upper": 3.75
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.034,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733564/",
+        "location": "Table 4",
+        "text": "High TILs (≥30%) | 1.98 (1.05–3.75) | 0.034 | 1.75 (0.91–3.41) | 0.09"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Variable | Univariate OR (95% CI) | p-Value | Multivariate OR (95% CI) | p-Value"
+      },
+      "context": {
+        "location": "Results; Methods, Statistical analysis",
+        "text": "A total of 184 patients with stage II–III TNBC treated with pembrolizumab-based neoadjuvant chemotherapy were included in this analysis.…Pathologic response data were available for all patients."
+      },
+      "model": {
+        "type": "logistic"
+      }
+    },
+    {
+      "id": "p439-it-pcr-or-tils-multivariate",
+      "cohort": "p439-it-all",
+      "kind": "relative-effect",
+      "endpoint": "Pathologic complete response (ypT0/is ypN0), high tumour-infiltrating lymphocytes (30% or more) against low, multivariate",
+      "endpointDefinition": "ypT0/is ypN0: no residual invasive carcinoma in breast or axillary lymph nodes, irrespective of residual in situ disease.",
+      "endpointType": "surrogate",
+      "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "nAnalysed": 184,
+      "measure": "odds-ratio",
+      "group": "TILs 30% or more",
+      "referenceGroup": "TILs under 30%",
+      "estimate": 1.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.91,
+        "upper": 3.41
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.09,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733564/",
+        "location": "Table 4",
+        "text": "High TILs (≥30%) | 1.98 (1.05–3.75) | 0.034 | 1.75 (0.91–3.41) | 0.09"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Variable | Univariate OR (95% CI) | p-Value | Multivariate OR (95% CI) | p-Value"
+      },
+      "context": {
+        "location": "Results; Methods, Statistical analysis",
+        "text": "A total of 184 patients with stage II–III TNBC treated with pembrolizumab-based neoadjuvant chemotherapy were included in this analysis.…Pathologic response data were available for all patients."
+      },
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "BRCA mutation status",
+          "clinical stage II against III"
+        ]
+      }
+    },
+    {
+      "id": "p439-it-baseline-high-tils",
+      "cohort": "p439-it-all",
+      "kind": "observed-proportion",
+      "endpoint": "High tumour-infiltrating lymphocytes (30% or more) by BRCA status",
+      "endpointType": "biomarker",
+      "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "assessment": "Baseline comparison of BRCA-mutated and wild-type groups (Table 2)",
+      "groups": [
+        {
+          "group": "BRCA1/2-mutated",
+          "numerator": 20,
+          "denominator": 37
+        },
+        {
+          "group": "BRCA wild-type",
+          "numerator": 62,
+          "denominator": 147
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.22,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733564/",
+        "location": "Table 2, High TILs (≥30%), n (%)",
+        "text": "High TILs (≥30%), n (%) | 20 (54.1%) | 62 (42.2%) | 0.22"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Variable | BRCA-Mutated (n = 37) | BRCA Wild-Type (n = 147) | p-Value"
+      }
+    },
+    {
+      "id": "p439-it-baseline-stage-iii",
+      "cohort": "p439-it-all",
+      "kind": "observed-proportion",
+      "endpoint": "Stage III disease by BRCA status",
+      "endpointType": "clinical",
+      "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "patients",
+      "assessment": "Baseline comparison of BRCA-mutated and wild-type groups (Table 2)",
+      "groups": [
+        {
+          "group": "BRCA1/2-mutated",
+          "numerator": 11,
+          "denominator": 37
+        },
+        {
+          "group": "BRCA wild-type",
+          "numerator": 54,
+          "denominator": 147
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.45,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733564/",
+        "location": "Table 2, Stage III, n (%)",
+        "text": "Stage III, n (%) | 11 (29.7%) | 54 (36.7%) | 0.45"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Variable | BRCA-Mutated (n = 37) | BRCA Wild-Type (n = 147) | p-Value"
+      }
+    },
+    {
+      "id": "p439-it-residual-pattern",
+      "cohort": "p439-it-all",
+      "kind": "observed-proportion",
+      "endpoint": "Residual invasive disease confined to the breast among patients without pathologic complete response",
+      "endpointType": "clinical",
+      "population": "Women with stage II to III triple-negative breast cancer treated with the KEYNOTE-522 regimen (pembrolizumab with carboplatin and paclitaxel, then doxorubicin or epirubicin with cyclophosphamide) as neoadjuvant therapy at eleven Italian centres, retrospective consecutive cohort (184 patients: 37 with a germline BRCA1/2 pathogenic variant, 147 wild-type)",
+      "groupBasis": "observed-outcome",
+      "analysisUnit": "patients",
+      "subgroup": {
+        "definition": "Patients without pathologic complete response",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "p439-it-all"
+      },
+      "assessment": "Pattern of residual disease at surgery; the paper states it did not differ substantially between BRCA-mutated and wild-type patients but prints no counts by group",
+      "groups": [
+        {
+          "group": "Patients without pathologic complete response",
+          "numerator": 47,
+          "denominator": 67
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733564/",
+        "location": "Results",
+        "text": "Among the 67 patients (36.4%) who did not achieve pCR, 47 (25.5%) had residual invasive disease confined to the breast, while 20 (10.9%) presented with residual involvement of both breast and axillary lymph nodes."
+      }
+    }
+  ]
+}

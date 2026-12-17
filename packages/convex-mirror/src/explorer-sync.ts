@@ -10,6 +10,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { parseArgs } from "node:util";
+import { STRATEGY_COMPONENTS } from "../../../src/lib/reasoning/intervention";
 import { canonical } from "../convex/lib/canonical.js";
 import { COLLECTIONS } from "../convex/lib/collections.js";
 import {
@@ -83,7 +84,12 @@ export type ExplorerEntityDoc = {
   payload: string;
 };
 
-export type EvidenceIndexDoc = {
+type ConflictFields = {
+  conflictKind?: "estimate" | "p-value" | "definition" | "analysis-set" | "rounding" | "other";
+  conflictAffectsEstimate?: boolean;
+};
+
+export type EvidenceIndexDoc = ConflictFields & {
   kind: string;
   key: string;
   group?: string;
@@ -124,7 +130,7 @@ export type ClaimDecisionRef = {
   title: string;
 };
 
-export type ClaimEvidenceRef = {
+export type ClaimEvidenceRef = ConflictFields & {
   resultId: string;
   key: string;
   rev: string;
@@ -143,7 +149,7 @@ export type ClaimEvidenceRef = {
   quoteText?: string;
 };
 
-export type ExplorerClaimDoc = {
+export type ExplorerClaimDoc = ConflictFields & {
   claimKey: string;
   sliceId: string;
   claimId: string;
@@ -154,9 +160,12 @@ export type ExplorerClaimDoc = {
   cancer: string;
   subtypes: string[];
   settings: string[];
+  settingAliases?: string[];
   stages: string[];
   rcb: string[];
   drugs: string[];
+  interventionDrugs?: string[];
+  comparatorDrugs?: string[];
   strategies: string[];
   targets: string[];
   payloads: string[];
@@ -177,6 +186,8 @@ export type ExplorerClaimDoc = {
   paperTitle?: string;
   paperYear?: number;
   openDefeatersCount: number;
+  isSingleArmDesign?: boolean;
+  substantiveOpenDefeatersCount?: number;
   defeatersJson?: string;
   evidenceRefsJson?: string;
   premisesJson?: string;
@@ -351,23 +362,202 @@ function asStrings(value: unknown): string[] {
   return [];
 }
 
-function extractStrategies(value: unknown): string[] {
-  const list = Array.isArray(value) ? value : value ? [value] : [];
-  const out: string[] = [];
-  for (const item of list) {
+function extractArm(value: unknown, drugInfo: (id: string) => unknown, strategies: Set<string>): string[] {
+  const drugs = new Set<string>();
+  const addDrug = (id: string) => {
+    if (drugInfo(id)) drugs.add(id);
+  };
+  for (const item of Array.isArray(value) ? value : [value]) {
+    if (typeof item === "string") {
+      addDrug(item.trim());
+      continue;
+    }
     if (!item || typeof item !== "object") continue;
     const obj = item as Record<string, unknown>;
-    const id = typeof obj.id === "string" ? humanizeSlug(obj.id) : "";
-    const qual = typeof obj.qualifier === "string" ? obj.qualifier.trim() : "";
-    const label = [id, qual].filter(Boolean).join(" · ");
-    if (label) out.push(label);
+    for (const id of asStrings(obj.drug ?? obj.drugs)) addDrug(id);
+    const id = typeof obj.id === "string" ? obj.id.trim() : "";
+    if (obj.kind === "drug" || (!obj.kind && drugInfo(id))) {
+      addDrug(id);
+      continue; // Qualifiers describe administration, not another treatment.
+    }
+    if (obj.kind === "strategy") {
+      for (const component of STRATEGY_COMPONENTS[id] ?? []) addDrug(component);
+    }
+    // Study registration isn't a therapeutic strategy.
+    if (!id || id.endsWith("-registration")) continue;
+    const qualifier = typeof obj.qualifier === "string" ? obj.qualifier.trim() : "";
+    const label = /^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(qualifier) ? humanizeSlug(qualifier) : qualifier;
+    strategies.add([humanizeSlug(id), label].filter(Boolean).join(" · "));
   }
-  return out;
+  return [...drugs];
+}
+
+const SETTING_ALIASES: Record<string, string[]> = {
+  "metastatic-first-line": ["metastatic", "first-line"],
+  "metastatic-later-line": ["metastatic", "later-line"],
+  "metastatic-maintenance": ["metastatic", "maintenance"],
+  "metastatic-progressive": ["metastatic"],
+  "metastatic-at-diagnosis": ["metastatic"],
+  "adjuvant-after-primary-surgery": ["adjuvant"],
+  "extended-adjuvant": ["adjuvant"],
+  "post-neoadjuvant": ["adjuvant"],
+  "maintenance-without-progression": ["maintenance"],
+  "unresectable-first-line": ["first-line"],
+  "advanced-first-line": ["first-line"],
+  "symptomatic-first-line": ["first-line"],
+};
+
+function settingFilters(doc: Pick<ExplorerClaimDoc, "settings" | "settingAliases">) {
+  return doc.settingAliases ? [...doc.settings, ...doc.settingAliases] : doc.settings;
+}
+
+// A slice is a fallback context. Some treatment slices also host screening, prevention and basket studies.
+function sliceSetting(sliceId: string, cancer: string): string | undefined {
+  if (["early-detection", "prevention", "basket-trial", "supportive-care"].includes(cancer)) return;
+  if (sliceId.startsWith("metastatic-")) return "metastatic";
+  if (sliceId.endsWith("-first")) return "first-line";
+  if (sliceId.endsWith("-residual")) return "post-neoadjuvant";
+  if (sliceId === "ovarian-recurrent" && !cancer.includes("ovarian")) return;
+  return /-(adjuvant|neoadjuvant|resected|maintenance|recurrent|survivorship|localised)$/.exec(sliceId)?.[1];
+}
+
+function clinicalFacets(sliceId: string, cancer: string, sit: Record<string, unknown>) {
+  const settings = new Set<string>();
+  const stages = new Set<string>();
+  for (const [key, raw] of Object.entries(sit)) {
+    const figo = /^cervicalFigo(\d+)$/.exec(key);
+    const isStage = key === "stage" || key.endsWith("Stage") || figo;
+    const isSetting = key === "phase" || key === "setting" || key.endsWith("Setting") ||
+      ["resectability", "mclLine", "cllLine", "dlbclLine", "sclcTreatmentPoint", "analExtent", "ksExtent"].includes(key);
+    if (!isStage && !isSetting) continue;
+    for (const value of asStrings(raw)) {
+      if (value === "other" || value === "unknown") continue;
+      if (isStage || (key === "tgctSetting" && value.startsWith("stage-"))) {
+        const stage = value.replace(/^stage[- ]/i, "").replace(/-node-positive$/, "").toUpperCase();
+        stages.add(figo ? `FIGO ${figo[1]} ${stage}` : stage);
+      } else if (value === "resected-ii-iii") {
+        stages.add("II-III");
+        settings.add("resected");
+      } else {
+        settings.add(value);
+      }
+    }
+  }
+  const sclc = /^(limited|extensive)-stage-sclc$/.exec(cancer);
+  if (sclc) stages.add(sclc[1]);
+  if (cancer.startsWith("stage-iii-") || (sliceId === "nsclc-stage3" && !stages.size)) stages.add("III");
+  // Never infer initial clinical stage IV from treatment for a metastatic recurrence.
+  const state = asStrings(sit.prostateDiseaseState);
+  if (state.includes("mcrpc") || state.includes("mhspc") || cancer.startsWith("metastatic-") || cancer.endsWith("-metastatic")) {
+    settings.add("metastatic");
+  }
+  if (state.includes("nmcrpc")) settings.add("non-metastatic");
+  if (!settings.size) {
+    const fallback = sliceSetting(sliceId, cancer);
+    if (fallback) settings.add(fallback);
+  }
+  const aliases = new Set([...settings].flatMap(s => SETTING_ALIASES[s] ?? []));
+  for (const alias of aliases) settings.delete(alias);
+  return { settings: [...settings].sort(), settingAliases: [...aliases].sort(), stages: [...stages].sort() };
+}
+
+// Use explicit indication language only for erdafitinib. Its graph target is FGFR2 even for FGFR3-only labels.
+function indicationTargets(id: string, targets: string[], sit: Record<string, unknown>, statement: string) {
+  if (id !== "erdafitinib") return targets;
+  const terms = [statement, ...asStrings(sit.driverAlteration), ...asStrings(sit.biomarker), ...asStrings(sit.target)];
+  const specifies = (gene: string) => terms.some(t => new RegExp(`\\b${gene}\\b`, "i").test(t)) ||
+    asStrings(sit[gene + "Alteration"]).some(v => !["none", "other", "unknown"].includes(v));
+  if (!specifies("fgfr3")) return targets;
+  return [...targets.filter(t => t !== "fgfr2" || specifies("fgfr2")), "fgfr3"];
+}
+
+// Classify the curator's description of the discrepancy. The conflicting quotation
+// often contains several unrelated numbers. Only a disputed result or its interval
+// directly flags the estimate. A false flag does not adjudicate either source.
+export function classifySourceConflict(note: string): Required<ConflictFields> {
+  const n = note.toLowerCase();
+  let conflictKind: Required<ConflictFields>["conflictKind"] = "other";
+  const disputedEstimate = /\bdifferent (?:adjusted |unadjusted )?(?:hazard ratio|estimate|median|hr|confidence interval)\b/.test(n);
+  const rounding = /\b(?:rounds?|rounding|rounded|decimal places?|precision)\b/.test(n) &&
+    !/\b(?:not|cannot|beyond|more than) (?:be explained by )?rounding\b/.test(n);
+  const pValue = /\bp[- ]?values?\b|\bp\s*[<=>≤≥]|\b(?:significance|significant|log[- ]rank test|probability bound)\b/.test(n);
+  const definition = /\b(?:definitions?|defines?|defined|thresholds?|cut[- ]?offs?|boundary|covariates?|event type|units?|increment|standardised|standardized|crude rates?|pearson|spearman|unadjusted|reciprocal|time origin|time point|response-confirmation)\b/.test(n) ||
+    /\b(?:days or more|at or below|prose describes grade|count of tests|screening events|tests cannot be interchanged)\b/.test(n) ||
+    (/\brecurrence\b/.test(n) && /\bdeath\b/.test(n));
+  const analysisSet = /\b(?:denominators?|analysis[- ](?:sets?|populations?)|analy[sz]ed population|intention[- ]to[- ]treat|itt|evaluable|per[- ]protocol|eligible|eligibility|baseline data|sample sizes?|group sizes?|cohort sizes?|same patients|matched subset|full cohort|randomi[sz]ed participants|those who started treatment)\b/.test(n) ||
+    /\bgroup has \d+ here and \d+\b/.test(n);
+  const numericResult = /\b(?:estimates?|hazard ratios?|odds ratios?|risk ratios?|hr|ci|intervals?|confidence limits?|(?:lower|upper) (?:limits?|bounds?)|medians?|means?|percentages?|rates?|counts?|totals?|fractions?|survival|responses?|standard deviations?|minimum|maximum)\b/.test(n) ||
+    /\d%|\b\d+ events\b/.test(n);
+
+  // A mixed discrepancy can change the estimate even when the note also mentions a P value.
+  if (disputedEstimate && !rounding) conflictKind = "estimate";
+  else if (rounding) conflictKind = "rounding";
+  else if (pValue && !/\balso (?:differ|disagree)\b/.test(n)) conflictKind = "p-value";
+  else if (definition) conflictKind = "definition";
+  else if (analysisSet) conflictKind = "analysis-set";
+  else if (numericResult) conflictKind = "estimate";
+  return { conflictKind, conflictAffectsEstimate: conflictKind === "estimate" };
+}
+
+function designWarning(d: ClaimDefeaterSummary) {
+  if (d.kind === "uncontrolled" || d.kind === "single-arm") return true;
+  if (d.kind !== "undercutting") return false;
+  if (/^(?:there (?:is|was) )?no (?:concurrent )?(?:control|comparison) (?:group|arm)[.!]?$/i.test(d.statement.trim())) return true;
+  // ingestion-pool appends -no-control to uncontrolled rows. A few older rows
+  // use that ID for unrelated limitations, so require a design cue too.
+  return d.id.endsWith("-no-control") &&
+    /\b(?:no|without|lacks?) (?:a |an )?(?:(?:concurrent|randomi[sz]ed|treatment|untreated|separate|parallel|matched|direct) )*(?:controls?|comparison|comparator)\b|\b(?:single[- ]arm|one group|uncontrolled|everyone received)\b/i.test(d.statement);
+}
+
+function uniqueApplicability(raw: unknown) {
+  const notes = new Map<string, string>();
+  if (raw && typeof raw === "object") {
+    for (const [key, value] of Object.entries(raw)) {
+      if (typeof value !== "string" || !value.trim()) continue;
+      const text = value.trim();
+      // Cancer carries extrapolation semantics even when another dimension repeats the note.
+      if (key === "cancer" || !notes.has(text)) notes.set(text, key);
+    }
+  }
+  return Object.fromEntries([...notes].map(([text, key]) => [key, text])) as Record<string, string>;
+}
+
+type RawEvidence = Record<string, unknown> & { applicability: Record<string, string> };
+
+// Do this before clipping, without modifying the canonical claim body or its revision.
+// Separate excerpts of a single numbered guideline recommendation share a source card.
+// Preserve every distinct passage and never combine different directions or contexts.
+function claimEvidence(raw: unknown): RawEvidence[] {
+  if (!Array.isArray(raw)) return [];
+  const rows: RawEvidence[] = [];
+  const seen = new Set<string>();
+  const recommendations = new Map<string, { text: string }>();
+  for (const ev of raw) {
+    if (!ev || typeof ev !== "object") continue;
+    const row = { ...ev, applicability: uniqueApplicability(ev.applicability) };
+    const identity = canonical(row);
+    if (seen.has(identity)) continue;
+    seen.add(identity);
+    const quote = row.quote;
+    if (row.inference === "guideline" && quote?.url && typeof quote.text === "string" &&
+        /\brecommendation \d+\b/i.test(quote.label)) {
+      const key = canonical({ ...row, quote: { ...quote, text: "" } });
+      const prior = recommendations.get(key);
+      if (prior) {
+        prior.text += "\n\n" + quote.text;
+        continue;
+      }
+      row.quote = { ...quote };
+      recommendations.set(key, row.quote);
+    }
+    rows.push(row);
+  }
+  return rows;
 }
 
 const CONDUCT_ENDPOINTS = new Set(["treatment-received", "treatment-discontinuation"]);
 
-export type ClaimEvidenceMeta = {
+export type ClaimEvidenceMeta = ConflictFields & {
   key: string;
   rev: string;
   pmid: string;
@@ -395,7 +585,10 @@ export function buildClaimFacetDoc(
   },
 ): ExplorerClaimDoc {
   const sit = (claim.situation && typeof claim.situation === "object" ? claim.situation : {}) as Record<string, unknown>;
-  const cancer = typeof sit.cancer === "string" ? sit.cancer.trim() : "";
+  const cancerId = asStrings(sit.cancer)[0] ?? "";
+  const polyp = sliceId === "gallbladder-polyp" ||
+    (["gallbladder", "gallbladder-cancer"].includes(cancerId) && Object.keys(sit).some(k => k.startsWith("polyp")));
+  const cancer = polyp ? "gallbladder-polyp" : cancerId;
   const statement = clip(String(claim.statement ?? claim.title ?? claimId), 1000);
   const claimKind = typeof claim.kind === "string" ? claim.kind : "other";
   const outcome = (claim.outcome && typeof claim.outcome === "object" ? claim.outcome : {}) as Record<string, unknown>;
@@ -419,30 +612,7 @@ export function buildClaimFacetDoc(
     subtypeSet.add(v === "wild-type" ? "ras-wild-type" : v === "other-mutant" ? "ras-other-mutant" : v);
   }
 
-  const settingSet = new Set<string>();
-  for (const ph of asStrings(sit.phase)) {
-    settingSet.add(ph);
-    if (ph === "metastatic-first-line") {
-      settingSet.add("metastatic");
-      settingSet.add("first-line");
-    } else if (ph === "metastatic-later-line") {
-      settingSet.add("metastatic");
-      settingSet.add("later-line");
-    } else if (ph === "metastatic-maintenance") {
-      settingSet.add("metastatic");
-      settingSet.add("maintenance");
-    } else if (ph === "adjuvant-after-primary-surgery" || ph === "extended-adjuvant" || ph === "post-neoadjuvant") {
-      settingSet.add("adjuvant");
-    }
-  }
-  for (const res of asStrings(sit.resectability)) settingSet.add(res);
-  for (const field of ["mclLine", "cllLine", "dlbclLine", "myelomaSetting", "allSetting", "amlSetting"] as const) {
-    for (const v of asStrings(sit[field])) settingSet.add(v);
-  }
-  if (subtypeSet.has("mcrpc") || subtypeSet.has("mhspc")) settingSet.add("metastatic");
-
-  const stageSet = new Set<string>();
-  for (const st of asStrings(sit.clinicalStage)) stageSet.add(st);
+  const { settings, settingAliases, stages } = clinicalFacets(sliceId, cancer, sit);
 
   const rcbSet = new Set<string>();
   for (const pr of asStrings(sit.pathologicResponse)) {
@@ -451,17 +621,20 @@ export function buildClaimFacetDoc(
   }
   if (endpoint === "pathologic-complete-response") rcbSet.add("pcr");
 
-  const drugSet = new Set<string>();
+  const strategySet = new Set<string>();
+  const interventionDrugs = extractArm(claim.intervention, lookups.drugInfo, strategySet);
+  const comparatorDrugs = extractArm(claim.comparator, lookups.drugInfo, strategySet);
+  const drugs = [...new Set([...interventionDrugs, ...comparatorDrugs])];
+  const strategies = [...strategySet];
   const targetSet = new Set<string>();
   const payloadSet = new Set<string>();
   const extraSearchTerms: string[] = [];
 
-  for (const id of [...asStrings(claim.intervention), ...asStrings(claim.comparator)]) {
-    drugSet.add(id);
+  for (const id of drugs) {
     const info = lookups.drugInfo(id);
     if (info) {
       extraSearchTerms.push(info.name);
-      for (const t of info.targets) {
+      for (const t of indicationTargets(id, info.targets, sit, statement)) {
         targetSet.add(t);
         const tName = lookups.entityName(t);
         if (tName) extraSearchTerms.push(tName);
@@ -477,30 +650,20 @@ export function buildClaimFacetDoc(
   }
 
   const subtypes = [...subtypeSet].sort();
-  const settings = [...settingSet].sort();
-  const stages = [...stageSet].sort();
   const rcb = [...rcbSet].sort();
-  const drugs = [...drugSet].sort();
-  const strategies = [...new Set([...extractStrategies(claim.intervention), ...extractStrategies(claim.comparator)])].sort();
   const targets = [...targetSet].sort();
   const payloads = [...payloadSet].sort();
 
-  const evList = Array.isArray(claim.evidence) ? (claim.evidence as Array<Record<string, unknown>>) : [];
+  const evList = claimEvidence(claim.evidence);
   let primaryEv: ClaimEvidenceMeta | undefined;
-  let anyConflict = false;
+  let conflict: ConflictFields | undefined;
   let isExtrapolated = false;
   let extrapolatedFrom: string | undefined;
   const resultEvMetas: ClaimEvidenceMeta[] = [];
   const evidenceRefs: ClaimEvidenceRef[] = [];
   for (const ev of evList) {
-    const appRaw =
-      ev?.applicability && typeof ev.applicability === "object"
-        ? (ev.applicability as Record<string, unknown>)
-        : undefined;
-    const appEntries = appRaw
-      ? Object.entries(appRaw).filter(([, v]) => typeof v === "string" && v.trim())
-      : [];
-    const applicability = appEntries.length > 0 ? (Object.fromEntries(appEntries) as Record<string, string>) : undefined;
+    const notes = ev.applicability;
+    const applicability = Object.keys(notes).length ? notes : undefined;
     if (applicability?.cancer && !isExtrapolated) {
       isExtrapolated = true;
       extrapolatedFrom = clip(applicability.cancer.trim(), 120);
@@ -513,7 +676,14 @@ export function buildClaimFacetDoc(
       const meta = lookups.evidenceMeta?.(rid);
       if (meta) {
         if (!primaryEv) primaryEv = meta;
-        if (meta.hasConflict) anyConflict = true;
+        const classification = meta.hasConflict ? {
+          conflictKind: meta.conflictKind ?? "other",
+          conflictAffectsEstimate: meta.conflictAffectsEstimate ?? false,
+        } : undefined;
+        // Prefer a direct estimate discrepancy over a secondary conflict on another result.
+        if (classification && (!conflict || (!conflict.conflictAffectsEstimate && classification.conflictAffectsEstimate))) {
+          conflict = classification;
+        }
         resultEvMetas.push(meta);
         evidenceRefs.push({
           resultId: rid,
@@ -524,6 +694,7 @@ export function buildClaimFacetDoc(
           ...(meta.paperTitle ? { paperTitle: meta.paperTitle } : {}),
           ...(meta.paperYear ? { paperYear: meta.paperYear } : {}),
           hasConflict: meta.hasConflict,
+          ...classification,
           ...(typeof ev.direction === "string" ? { direction: ev.direction } : {}),
           ...(typeof ev.inference === "string" ? { inference: ev.inference } : {}),
           ...(applicability ? { applicability } : {}),
@@ -542,7 +713,7 @@ export function buildClaimFacetDoc(
         quoteLabel: typeof qObj.label === "string" ? clip(qObj.label.trim(), 180) : "Quoted source",
         ...(typeof qObj.url === "string" && qObj.url.trim() ? { quoteUrl: qObj.url.trim() } : {}),
         ...(typeof qObj.checkedOn === "string" && qObj.checkedOn.trim() ? { quoteCheckedOn: qObj.checkedOn.trim() } : {}),
-        quoteText: clip(qObj.text.trim(), 1200),
+        quoteText: qObj.text,
         ...(typeof ev.direction === "string" ? { direction: ev.direction } : {}),
         ...(typeof ev.inference === "string" ? { inference: ev.inference } : {}),
         ...(applicability ? { applicability } : {}),
@@ -583,7 +754,13 @@ export function buildClaimFacetDoc(
 
   const citedResultIds = evidenceRefs.map(r => r.resultId).filter(Boolean);
   const defeaters = lookups.defeatersForClaim?.(claimId, citedResultIds) ?? [];
-  const openDefeatersCount = defeaters.filter(d => d.status === "open").length;
+  const open = defeaters.filter(d => d.status === "open");
+  const openDefeatersCount = open.length;
+  const substantiveOpenDefeatersCount = open.filter(d => !designWarning(d)).length;
+  const hasComparison = evList.some(ev =>
+    ["randomized-comparison", "randomized-subgroup", "observational-comparison", "cross-trial", "guideline"].includes(String(ev.inference)),
+  );
+  const isSingleArmDesign = !hasComparison && (evList.some(ev => ev.inference === "single-arm") || defeaters.some(designWarning));
   const nonAbsencePremises = premises.filter(p => p.kind !== "absence");
   const isSafetyTranslation =
     claimKind === "translation" &&
@@ -612,7 +789,7 @@ export function buildClaimFacetDoc(
   const priorityScore = computeClaimPriority({
     inDecision,
     claimKind,
-    hasConflict: anyConflict,
+    hasConflict: Boolean(conflict),
     premiseHasConflict,
     signal,
     isZeroCount,
@@ -621,7 +798,7 @@ export function buildClaimFacetDoc(
 
   const facetTokens = [
     ...subtypes.map(v => facetToken("subtype", v)),
-    ...settings.map(v => facetToken("setting", v)),
+    ...settingFilters({ settings, settingAliases }).map(v => facetToken("setting", v)),
     ...stages.map(v => facetToken("stage", v)),
     ...rcb.map(v => facetToken("rcb", v)),
     ...drugs.map(v => facetToken("drug", v)),
@@ -668,16 +845,20 @@ export function buildClaimFacetDoc(
     cancer,
     subtypes,
     settings,
+    ...(settingAliases.length ? { settingAliases } : {}),
     stages,
     rcb,
     drugs,
+    interventionDrugs,
+    comparatorDrugs,
     strategies,
     targets,
     payloads,
     ...(endpoint ? { endpoint } : {}),
     signal,
     isZeroCount,
-    hasConflict: anyConflict,
+    hasConflict: Boolean(conflict),
+    ...conflict,
     premiseHasConflict,
     isExtrapolated,
     ...(extrapolatedFrom ? { extrapolatedFrom } : {}),
@@ -695,6 +876,8 @@ export function buildClaimFacetDoc(
         }
       : {}),
     openDefeatersCount,
+    isSingleArmDesign,
+    substantiveOpenDefeatersCount,
     ...(defeaters.length > 0 ? { defeatersJson: JSON.stringify(defeaters.slice(0, 20)) } : {}),
     ...(evidenceRefs.length > 0 ? { evidenceRefsJson: JSON.stringify(evidenceRefs) } : {}),
     ...(premises.length > 0 ? { premisesJson: JSON.stringify(premises.slice(0, 12)) } : {}),
@@ -849,7 +1032,7 @@ export function buildEdgesForEntity(
 }
 
 /** Load the full OnCo corpus once in memory and build canonical evidence rows + catalog + edges + evidence index + stats. */
-async function buildCorpusInMemory() {
+export async function buildCorpusInMemory() {
   const t0 = performance.now();
   // Load argument graph first so pool-registered papers attach to paperResults.
   const reasoning = await import("../../../src/data/reasoning/index");
@@ -995,7 +1178,8 @@ async function buildCorpusInMemory() {
       evidenceRows.push(evRow);
 
       const conflict = row.sourceConflict as { note?: string; text?: string } | undefined;
-      const hasConflict = Boolean(conflict && conflict.note);
+      const classification = conflict?.note ? classifySourceConflict(conflict.note) : undefined;
+      const hasConflict = Boolean(classification);
       if (hasConflict) {
         totalConflicts++;
         conflictPaperSet.add(pmid);
@@ -1014,6 +1198,7 @@ async function buildCorpusInMemory() {
           paperTitle,
           paperYear,
           hasConflict,
+          ...classification,
           isZeroCount,
           isSafetyResult,
         });
@@ -1033,6 +1218,7 @@ async function buildCorpusInMemory() {
           2200,
         ),
         hasConflict,
+        ...classification,
       };
       const subtitle = clip([population, srcLoc, rKind].filter(Boolean).join(" · "), 260);
       if (subtitle) entry.subtitle = subtitle;
@@ -1134,8 +1320,8 @@ async function buildCorpusInMemory() {
         const c = rawC as Record<string, unknown>;
         const cid = typeof c.id === "string" ? c.id : "";
         if (!cid) continue;
-        const evArr = Array.isArray(c.evidence) ? (c.evidence as Array<Record<string, unknown>>) : [];
-        const noteSet = new Set<string>();
+        const evArr = claimEvidence(c.evidence);
+        const noteSet = new Map<string, string>();
         let premiseConflict = false;
         let premiseExtrapolated = false;
         let premiseExtrapolatedFrom: string | undefined;
@@ -1155,15 +1341,14 @@ async function buildCorpusInMemory() {
             premiseExtrapolated = true;
             premiseExtrapolatedFrom = "Cross-trial extrapolation";
           }
-          const app = ev.applicability && typeof ev.applicability === "object" ? (ev.applicability as Record<string, unknown>) : null;
-          if (!app) continue;
-          if (typeof app.cancer === "string" && app.cancer.trim() && !premiseExtrapolated) {
+          const app = ev.applicability;
+          if (app.cancer && !premiseExtrapolated) {
             premiseExtrapolated = true;
             premiseExtrapolatedFrom = clip(app.cancer.trim(), 120);
           }
           for (const [ak, av] of Object.entries(app)) {
-            if (typeof av === "string" && av.trim() && noteSet.size < 12) {
-              noteSet.add(`${humanizeSlug(ak)}: ${clip(av.trim(), 220)}`);
+            if (noteSet.size < 12 && !noteSet.has(av)) {
+              noteSet.set(av, `${humanizeSlug(ak)}: ${clip(av, 220)}`);
             }
           }
         }
@@ -1177,7 +1362,7 @@ async function buildCorpusInMemory() {
           openDefeatersCount: (openByClaim.get(cid) ?? 0) + resultOpenDefs,
           hasConflict: premiseConflict,
           ...(premiseExtrapolated ? { isExtrapolated: true, extrapolatedFrom: premiseExtrapolatedFrom } : {}),
-          applicabilityNotes: [...noteSet],
+          applicabilityNotes: [...noteSet.values()],
         });
       }
     }
@@ -1297,7 +1482,7 @@ async function buildCorpusInMemory() {
           bump(facetCounts.claimKinds, cdoc.claimKind);
           if (cdoc.endpoint) bump(facetCounts.endpoints, cdoc.endpoint);
           for (const v of cdoc.subtypes) bump(facetCounts.subtypes, v);
-          for (const v of cdoc.settings) bump(facetCounts.settings, v);
+          for (const v of settingFilters(cdoc)) bump(facetCounts.settings, v);
           for (const v of cdoc.stages) bump(facetCounts.stages, v);
           for (const v of cdoc.rcb) bump(facetCounts.rcb, v);
           for (const v of cdoc.drugs) {
@@ -1419,7 +1604,7 @@ async function buildCorpusInMemory() {
   const claimFacets: ClaimFacets = {
     cancers: toOptions(facetCounts.cancers, v => g.get(v)?.name ?? humanizeSlug(v), 250),
     subtypes: toOptions(facetCounts.subtypes, v => SUBTYPE_LABELS[v] ?? humanizeSlug(v), 120),
-    settings: toOptions(facetCounts.settings, v => SETTING_LABELS[v] ?? humanizeSlug(v), 40, [
+    settings: toOptions(facetCounts.settings, v => SETTING_LABELS[v] ?? humanizeSlug(v), facetCounts.settings.size, [
       "metastatic",
       "metastatic-first-line",
       "metastatic-later-line",
@@ -1435,7 +1620,10 @@ async function buildCorpusInMemory() {
       "later-line",
       "maintenance",
     ]),
-    stages: toOptions(facetCounts.stages, v => `Stage ${v}`, 10, ["I", "II", "III", "IV"]),
+    stages: toOptions(facetCounts.stages, v => {
+      if (v === "limited" || v === "extensive") return `${humanizeSlug(v)} stage`;
+      return v.startsWith("FIGO ") ? v : `Stage ${v}`;
+    }, facetCounts.stages.size, ["I", "II", "III", "IV"]),
     rcb: toOptions(facetCounts.rcb, v => RCB_LABELS[v] ?? humanizeSlug(v), 15, [
       "rcb-any",
       "rcb-i",
@@ -1460,14 +1648,14 @@ async function buildCorpusInMemory() {
     b.paperYearSort - a.paperYearSort ||
     b.priorityScore - a.priorityScore ||
     (a.claimKey < b.claimKey ? 1 : a.claimKey > b.claimKey ? -1 : 0);
-  const pickPrioCps = (list: ExplorerClaimDoc[]) => {
+  const pickPrioCps = (list: ExplorerClaimDoc[], step = CP_STEP) => {
     const out: Array<[number, string]> = [];
-    for (let i = 0; i < list.length; i += CP_STEP) out.push([list[i].priorityScore, list[i].claimKey]);
+    for (let i = 0; i < list.length; i += step) out.push([list[i].priorityScore, list[i].claimKey]);
     return out;
   };
-  const pickNewestCps = (list: ExplorerClaimDoc[]) => {
+  const pickNewestCps = (list: ExplorerClaimDoc[], step = CP_STEP) => {
     const out: Array<[number, number, string]> = [];
-    for (let i = 0; i < list.length; i += CP_STEP) {
+    for (let i = 0; i < list.length; i += step) {
       out.push([list[i].paperYearSort, list[i].priorityScore, list[i].claimKey]);
     }
     return out;
@@ -1648,12 +1836,21 @@ async function buildCorpusInMemory() {
     if (s.size === 1) kindEndpointPureSignal[ke] = [...s][0];
   }
 
-  // Setting checkpoints for broad settings (> 3,600 rows, e.g. metastatic: 6,214) so unfiltered browse paginates completely.
-  const metastaticPrio = byPrioAll.filter(c => c.settings.includes("metastatic"));
-  const metastaticNewest = byNewestAll.filter(c => c.settings.includes("metastatic"));
-  const settingTotals: Record<string, number> = { metastatic: metastaticPrio.length };
-  const settingPriority: Record<string, Array<[number, string]>> = { metastatic: pickPrioCps(metastaticPrio) };
-  const settingNewest: Record<string, Array<[number, number, string]>> = { metastatic: pickNewestCps(metastaticNewest) };
+  // Broad settings exceed the partitioned search limit. First-line is sparser than
+  // metastatic, so a 400-match seek can exceed the query's 3,500-document scan cap.
+  const settingTotals: Record<string, number> = {};
+  const settingSteps: Record<string, number> = {};
+  const settingPriority: Record<string, Array<[number, string]>> = {};
+  const settingNewest: Record<string, Array<[number, number, string]>> = {};
+  for (const [value, count] of facetCounts.settings) {
+    if (value !== "metastatic" && count <= 3600) continue;
+    const step = value === "metastatic" ? CP_STEP : 80;
+    const matches = (c: ExplorerClaimDoc) => settingFilters(c).includes(value);
+    settingTotals[value] = count;
+    settingSteps[value] = step;
+    settingPriority[value] = pickPrioCps(byPrioAll.filter(matches), step);
+    settingNewest[value] = pickNewestCps(byNewestAll.filter(matches), step);
+  }
 
   // Non-zero (hideZero=true) checkpoints for high-volume (> 3,000 rows) single and 2-filter indexed populations.
   const nonZeroTotals: Record<string, number> = {};
@@ -1684,7 +1881,7 @@ async function buildCorpusInMemory() {
     ["target", c => c.targets],
     ["payload", c => c.payloads],
     ["stage", c => c.stages],
-    ["setting", c => c.settings],
+    ["setting", settingFilters],
   ];
   const singleCancer: Record<string, Record<string, string>> = {};
   const facetCountsMap: Record<string, Record<string, number>> = {};
@@ -1776,6 +1973,7 @@ async function buildCorpusInMemory() {
     endpointSignalNewest,
     signalDecFalsePriority,
     signalDecFalseNewest: signalDecFalseNewestMap,
+    settingSteps,
     settingPriority,
     settingNewest,
     nonZeroPrioMap,
@@ -1920,14 +2118,19 @@ async function cmdSync(opts: {
 
   // 4. Searchable Evidence Index (incremental by rev)
   const tIdx = performance.now();
-  const existingIdxRows = await fetchAllPages<{ kind: string; key: string; rev: string }>(
+  const existingIdxRows = await fetchAllPages<Pick<EvidenceIndexDoc, "kind" | "key" | "rev"> & ConflictFields>(
     mirror,
     "explorerEvidenceRevs",
     2500,
   );
-  const existingIdx = new Map(existingIdxRows.map(r => [`${r.kind}\0${r.key}`, r.rev]));
+  const existingIdx = new Map(existingIdxRows.map(r => [`${r.kind}\0${r.key}`, r]));
   const desiredIdxKeys = new Set(corpus.evidenceIndex.map(r => `${r.kind}\0${r.key}`));
-  const idxToUpsert = corpus.evidenceIndex.filter(r => existingIdx.get(`${r.kind}\0${r.key}`) !== r.rev);
+  // Derived classification can change independently of the canonical evidence body.
+  const idxToUpsert = corpus.evidenceIndex.filter(r => {
+    const old = existingIdx.get(`${r.kind}\0${r.key}`);
+    return !old || old.rev !== r.rev || old.conflictKind !== r.conflictKind ||
+      old.conflictAffectsEstimate !== r.conflictAffectsEstimate;
+  });
   const idxStale = [...existingIdx.keys()]
     .filter(k => !desiredIdxKeys.has(k))
     .sort()

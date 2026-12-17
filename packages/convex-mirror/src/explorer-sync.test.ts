@@ -1,8 +1,11 @@
 import { describe, expect, test } from "bun:test";
+import schema from "../convex/schema.js";
+import { searchClaims, searchEvidence, upsertClaims, upsertEvidenceIndex } from "../convex/explorer.js";
 import { byteBatches, deriveConvexUrl, isLoopbackUrl, mapPool, sha256Hex, type RpcClient } from "./client";
 import { diffShadow, promoteChangeset, stageChangeset, type EvidenceRow, type LiveHead } from "./evidence";
 import {
   buildClaimFacetDoc,
+  classifySourceConflict,
   buildEdgesForEntity,
   buildEntityDoc,
   extractNctId,
@@ -200,7 +203,8 @@ describe("explorer catalog builders", () => {
 
     expect(doc.cancer).toBe("breast-cancer");
     expect(doc.subtypes).toEqual(["triple-negative"]);
-    expect(doc.settings).toEqual(["adjuvant", "post-neoadjuvant"]);
+    expect(doc.settings).toEqual(["post-neoadjuvant"]);
+    expect(doc.searchText).toContain(facetToken("setting", "adjuvant"));
     expect(doc.stages).toEqual(["II", "III"]);
     expect(doc.rcb).toEqual(["rcb-any", "rcb-i", "rcb-ii"]);
     expect(doc.drugs).toEqual(["sacituzumab-govitecan", "trastuzumab-deruxtecan"]);
@@ -400,5 +404,238 @@ describe("explorer catalog builders", () => {
         endpointType: "safety",
       }),
     ).toBe(true);
+  });
+});
+
+describe("Explorer claim facets and read model", () => {
+  const drugs = new Map<string, string[]>([
+    ["durvalumab", ["pdl1"]], ["nivolumab", ["pd1"]], ["ipilimumab", ["ctla4"]],
+    ["erdafitinib", ["fgfr2"]], ["carboplatin", []], ["cisplatin", []],
+    ["cabozantinib", []], ["vandetanib", []],
+  ]);
+  const lookups = {
+    entityName: (id: string) => id,
+    drugInfo: (id: string) => {
+      const targets = drugs.get(id);
+      return targets && { name: id, targets: [...targets] };
+    },
+    evidenceMeta: (id: string) => ({
+      key: "paper/" + id, rev: id, pmid: "paper", isZeroCount: false,
+      hasConflict: id !== "clean", ...(id !== "clean" ? classifySourceConflict(id) : {}),
+    }),
+  };
+  const build = (claim: Record<string, unknown>, slice = "sample") =>
+    buildClaimFacetDoc(slice, "claim", "rev", claim, lookups);
+
+  test("PACIFIC-5 indexes qualified and alternate object drug forms without leaking slugs", () => {
+    const doc = build({
+      intervention: [{ kind: "drug", id: "durvalumab", qualifier: "consolidation-after-chemoradiotherapy" }],
+      comparator: [{ kind: "strategy", id: "focus4-registration" }, "consolidation-after-chemoradiotherapy"],
+    }, "nsclc-stage3");
+    expect(doc.drugs).toEqual(["durvalumab"]);
+    expect(doc.interventionDrugs).toEqual(["durvalumab"]);
+    expect(doc.comparatorDrugs).toEqual([]);
+    expect(doc.strategies).toEqual([]);
+    expect(doc.targets).toEqual(["pdl1"]);
+    expect(doc.searchText).toContain(facetToken("drug", "durvalumab"));
+    const alt = build({
+      intervention: { drug: "durvalumab", strategy: "consolidation-after-chemoradiotherapy" },
+      comparator: [{ kind: "procedure", id: "lung-resection" }, { kind: "drug", id: "cisplatin" }],
+    });
+    expect(alt.drugs).toEqual(["durvalumab", "cisplatin"]);
+    expect(alt.strategies).toEqual(["Lung resection"]);
+    expect(build({ intervention: { kind: "strategy", id: "physician-choice-cabozantinib-or-vandetanib" } }).drugs)
+      .toEqual(["cabozantinib", "vandetanib"]);
+  });
+
+  test("CheckMate 227 preserves arm order, shared drugs and comparator search", () => {
+    const doc = build({
+      intervention: ["nivolumab", "ipilimumab", "nivolumab"],
+      comparator: ["carboplatin", "cisplatin", "nivolumab"],
+    });
+    expect(doc.interventionDrugs).toEqual(["nivolumab", "ipilimumab"]);
+    expect(doc.comparatorDrugs).toEqual(["carboplatin", "cisplatin", "nivolumab"]);
+    expect(doc.drugs).toEqual(["nivolumab", "ipilimumab", "carboplatin", "cisplatin"]);
+    expect(doc.searchText).toContain(facetToken("drug", "carboplatin"));
+  });
+
+  test("normalizes stages without turning risk, prior treatment or metastatic recurrence into a stage", () => {
+    const doc = build({ situation: {
+      clinicalStage: ["II"], lungStage: ["ii", "IIIA"], stage: "stage-ib", rectalStageIIIPreop: ["none"],
+    } });
+    expect(doc.stages).toEqual(["IB", "II", "IIIA"]);
+    expect(doc.searchText).toContain(facetToken("stage", "IIIA"));
+    expect(build({ situation: { accStage: ["i-ii"], tclSkinStage: "ivb", ksStage: "t1" } }).stages)
+      .toEqual(["I-II", "IVB", "T1"]);
+    expect(build({ situation: { cervicalFigo2008: "iiib", cervicalFigo2014: ["other", "iii-iva"] } }).stages)
+      .toEqual(["FIGO 2008 IIIB", "FIGO 2014 III-IVA"]);
+    expect(build({ situation: { phase: "metastatic-first-line" } }).stages).toEqual([]);
+    expect(build({ situation: { cancer: "limited-stage-sclc" } }).stages).toEqual(["limited"]);
+  });
+
+  test("uses specific settings once, keeps broad search tokens and falls back to slice context", () => {
+    const doc = build({ situation: { phase: ["metastatic-first-line"], resectability: "metastatic" } });
+    expect(doc.settings).toEqual(["metastatic-first-line"]);
+    for (const value of ["metastatic", "first-line", "metastatic-first-line"]) {
+      expect(doc.searchText).toContain(facetToken("setting", value));
+    }
+    expect(build({ situation: { gbmSetting: "initial" } }).settings).toEqual(["initial"]);
+    expect(build({ situation: { hccSetting: ["unresectable-first-line", "other"] } }).settings)
+      .toEqual(["unresectable-first-line"]);
+    for (const [slice, setting] of Object.entries({
+      "metastatic-nsclc": "metastatic", "colon-adjuvant": "adjuvant", "rectal-neoadjuvant": "neoadjuvant",
+      "pancreatic-first": "first-line", "nsclc-resected": "resected", "tnbc-residual": "post-neoadjuvant",
+    })) expect(build({}, slice).settings).toEqual([setting]);
+    expect(build({ situation: { cancer: "early-detection" } }, "colon-adjuvant").settings).toEqual([]);
+    expect(build({ situation: { prostateDiseaseState: "nmcrpc" } }, "metastatic-prostate").settings)
+      .toEqual(["non-metastatic"]);
+  });
+
+  test("erdafitinib uses indication-specific FGFR targets, with gene boundaries", () => {
+    const drug = { intervention: ["erdafitinib"] };
+    expect(build({ ...drug, statement: "A susceptible FGFR3 alteration." }).targets).toEqual(["fgfr3"]);
+    expect(build({ ...drug, situation: { biomarker: ["fgfr3-fusion"] } }).targets).toEqual(["fgfr3"]);
+    expect(build({ ...drug, statement: "FGFR2 or FGFR3" }).targets).toEqual(["fgfr2", "fgfr3"]);
+    expect(build({ ...drug, statement: "FGFR30" }).targets).toEqual(["fgfr2"]);
+  });
+
+  test("gallbladder polyp keeps distinct excerpts under one recommendation and leaves the original untouched", () => {
+    const quote = { label: "Foley et al., recommendation 8", url: "https://example.org", text: "First passage." };
+    const evidence = ["First passage.", "Second passage.", "Third passage."].map(text => ({
+      quote: { ...quote, text }, inference: "guideline", direction: "supports",
+    }));
+    const doc = build({ situation: { cancer: "gallbladder", polypGrowth: ["gone"] }, evidence }, "gallbladder-polyp");
+    expect(doc.cancer).toBe("gallbladder-polyp");
+    expect(build({ situation: { cancer: "gallbladder" } }, "incidental-gallbladder").cancer).toBe("gallbladder");
+    const refs = JSON.parse(doc.evidenceRefsJson!);
+    expect(refs).toHaveLength(1);
+    expect(refs[0].quoteText).toBe("First passage.\n\nSecond passage.\n\nThird passage.");
+    expect(evidence[0].quote.text).toBe("First passage.");
+  });
+
+  test("deduplicates repeated results, quotes and applicability without losing disagreements or cancer semantics", () => {
+    const result = { result: "clean", direction: "supports", applicability: { phase: "Same", cancer: "Same", age: "Age" } };
+    const quote = { quote: { label: "Source", text: "Words." } };
+    const doc = build({ evidence: [result, result, { ...result, direction: "disputes" }, quote, quote,
+      { quote: { ...quote.quote, text: "Different." } }] });
+    const refs = JSON.parse(doc.evidenceRefsJson!);
+    expect(refs).toHaveLength(4);
+    expect(refs[0].applicability).toEqual({ cancer: "Same", age: "Age" });
+    expect(refs[1].direction).toBe("disputes");
+    expect(doc.extrapolatedFrom).toBe("Same");
+    expect(doc.conflictKind).toBeUndefined();
+  });
+
+  test("separates design from unresolved challenges, including ingestion-pool IDs", () => {
+    const warning = { kind: "undercutting", status: "open", id: "rate-no-control", statement: "There was no control group. Follow-up varied." };
+    const doc = buildClaimFacetDoc("sample", "id", "r", { evidence: [{ result: "clean", inference: "single-arm" }] }, {
+      ...lookups,
+      defeatersForClaim: () => [
+        warning, { ...warning, kind: "uncontrolled", id: "typed" }, { ...warning, id: "closed", status: "resolved" },
+        { ...warning, id: "tox-no-control", statement: "Counting interruptions overstates the risk." },
+        { ...warning, id: "bias", kind: "undermining", statement: "Outcome ascertainment differs." },
+      ],
+    });
+    expect(doc.isSingleArmDesign).toBe(true);
+    expect(doc.openDefeatersCount).toBe(4);
+    expect(doc.substantiveOpenDefeatersCount).toBe(2);
+    expect(JSON.parse(doc.defeatersJson!)).toHaveLength(5);
+    expect(build({ evidence: [{ inference: "single-arm" }] }).isSingleArmDesign).toBe(true);
+    expect(build({ evidence: [{ inference: "single-arm" }, { inference: "randomized-comparison" }] }).isSingleArmDesign).toBe(false);
+  });
+
+  test("distinguishes conflict kinds and rolls up the estimate conflict even when it is secondary", () => {
+    for (const [kind, note] of Object.entries({
+      estimate: "The combination arm median differs between the prose and Table 2.",
+      "p-value": "The published abstract gives a different p-value with the same hazard ratio and interval.",
+      definition: "The event type is uncertain.",
+      "analysis-set": "The abstract and Results use different subgroup denominators.",
+      rounding: "The abstract gives one decimal place and the full text rounds to whole percentages.",
+      other: "The explanation is unclear.",
+    })) expect(classifySourceConflict(note)).toEqual({ conflictKind: kind, conflictAffectsEstimate: kind === "estimate" });
+    expect(classifySourceConflict("The table gives a different adjusted estimate, interval and P value."))
+      .toEqual({ conflictKind: "estimate", conflictAffectsEstimate: true });
+    const doc = build({ evidence: [{ result: "Different P value" }, { result: "Different estimate" }] });
+    expect(doc).toMatchObject({ hasConflict: true, conflictKind: "estimate", conflictAffectsEstimate: true });
+    expect(JSON.parse(doc.evidenceRefsJson!).map((r: { conflictKind: string }) => r.conflictKind)).toEqual(["p-value", "estimate"]);
+  });
+
+  test("schema and mutation validators agree and accept pre-upgrade rows", () => {
+    const tables = JSON.parse(schema.export()).tables;
+    for (const [name, mutation] of [["explorerClaims", upsertClaims], ["explorerEvidenceIndex", upsertEvidenceIndex]] as const) {
+      const fields = tables.find((t: { tableName: string }) => t.tableName === name).documentType.value;
+      expect(JSON.parse(mutation.exportArgs()).value.entries.fieldType.value.value).toEqual(fields);
+      const added = ["conflictKind", "conflictAffectsEstimate"];
+      if (name === "explorerClaims") added.push("interventionDrugs", "comparatorDrugs", "settingAliases",
+        "isSingleArmDesign", "substantiveOpenDefeatersCount");
+      for (const field of added) expect(fields[field].optional).toBe(true);
+    }
+  });
+
+  test("searchClaims matches broad settings and comparator drugs, hydrates both generations of rows", async () => {
+    const doc = build({
+      intervention: ["nivolumab"], comparator: ["carboplatin"], situation: { phase: "metastatic-first-line" },
+      evidence: [{ result: "different p-value" }],
+    });
+    const from = (row: object) => ({
+      db: { query: (table: string) => ({ withIndex: () => ({ unique: () => table === "explorerClaims" ? row : null }) }) },
+    });
+    const page = await searchClaims._handler(from(doc), { claimKey: doc.claimKey, setting: "first-line", drug: "carboplatin" });
+    expect(page.items[0]).toMatchObject({
+      interventionDrugs: ["nivolumab"], comparatorDrugs: ["carboplatin"], settings: ["metastatic-first-line"],
+      isSingleArmDesign: false, substantiveOpenDefeatersCount: 0, conflictKind: "p-value", conflictAffectsEstimate: false,
+    });
+    expect(page.items[0].evidenceItems[0].conflictKind).toBe("p-value");
+    const legacy = { ...doc, settings: ["metastatic"] };
+    delete legacy.settingAliases;
+    delete legacy.interventionDrugs;
+    const old = await searchClaims._handler(from(legacy), { claimKey: doc.claimKey, setting: "metastatic" });
+    expect(old.items[0].interventionDrugs).toBeUndefined();
+    expect(old.items[0].drugs).toEqual(doc.drugs);
+  });
+
+  test("seeks deep first-line pages with the setting-specific stride in either sort order", async () => {
+    const doc = build({ situation: { phase: "metastatic-first-line" } });
+    const cp = {
+      step: 400, settingSteps: { "first-line": 80 }, totals: { setting: { "first-line": 81 } },
+      settingPriority: { "first-line": [[2, "first"], [1, "last"]] },
+      settingNewest: { "first-line": [[2025, 2, "first"], [2024, 1, "last"]] },
+    };
+    for (const sort of ["priority", "newest"]) {
+      const sought: string[] = [];
+      const bounds = {
+        eq: () => bounds, lt: () => bounds,
+        lte: (_field: string, key: string) => { sought.push(key); return bounds; },
+      };
+      const db = {
+        query: (table: string) => ({
+          withIndex: (_index: string, apply: (b: typeof bounds) => void) => {
+            apply(bounds);
+            return {
+              unique: () => table === "explorerStats" ? { claimCheckpointsJson: JSON.stringify(cp) } : null,
+              order: () => [doc],
+            };
+          },
+        }),
+      };
+      const page = await searchClaims._handler({ db }, { setting: "first-line", sort, offset: 80, limit: 1 });
+      expect(sought).toEqual(["last"]);
+      expect(page.items[0].key).toBe(doc.claimKey);
+      expect(page.totalMatched).toBe(81);
+      expect(page.hasMore).toBe(false);
+    }
+  });
+
+  test("backfills the evidence index at unchanged body revision, then skips it", async () => {
+    let row = { kind: "paper-result", key: "key", rev: "rev", hasConflict: true };
+    const ctx = { db: {
+      query: (table: string) => ({ withIndex: () => ({ unique: () => table === "bodies" ? null : row, take: () => [row] }) }),
+      replace: (_id: string, entry: typeof row) => { row = entry; },
+    } };
+    const entries = [{ ...row, ...classifySourceConflict("Different p-value") }];
+    expect((await upsertEvidenceIndex._handler(ctx, { entries })).updated).toBe(1);
+    expect((await upsertEvidenceIndex._handler(ctx, { entries })).unchanged).toBe(1);
+    const result = await searchEvidence._handler(ctx, { hasConflict: true });
+    expect(result.items[0]).toMatchObject({ rev: "rev", conflictKind: "p-value", conflictAffectsEstimate: false });
   });
 });

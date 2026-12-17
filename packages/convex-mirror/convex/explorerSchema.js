@@ -15,6 +15,23 @@ export const articleFiles = {
   xmlBytes: v.optional(v.number()),
 };
 
+export const conflictFields = {
+  conflictKind: v.optional(v.union(
+    v.literal("estimate"), v.literal("p-value"), v.literal("definition"),
+    v.literal("analysis-set"), v.literal("rounding"), v.literal("other"),
+  )),
+  conflictAffectsEstimate: v.optional(v.boolean()),
+};
+
+export const claimFacetFields = {
+  ...conflictFields,
+  interventionDrugs: v.optional(v.array(v.string())),
+  comparatorDrugs: v.optional(v.array(v.string())),
+  settingAliases: v.optional(v.array(v.string())),
+  isSingleArmDesign: v.optional(v.boolean()),
+  substantiveOpenDefeatersCount: v.optional(v.number()),
+};
+
 export const explorerTables = {
   explorerArticles: defineTable({
     key: v.string(),
@@ -73,6 +90,7 @@ export const explorerTables = {
     .index("by_from_only", ["fromId"]),
 
   explorerEvidenceIndex: defineTable({
+    ...conflictFields,
     kind: v.string(),
     key: v.string(),
     group: v.optional(v.string()),
@@ -94,6 +112,7 @@ export const explorerTables = {
     }),
 
   explorerClaims: defineTable({
+    ...claimFacetFields,
     claimKey: v.string(),
     sliceId: v.string(),
     claimId: v.string(),

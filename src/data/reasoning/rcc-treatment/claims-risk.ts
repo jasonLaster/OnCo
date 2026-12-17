@@ -50,6 +50,12 @@ export const riskClaims: ClaimInput[] = [
       "rcc-1l-nivolumab-ipilimumab-os-intermediate-poor", "rcc-1l-nivolumab-cabozantinib-os-intermediate-poor",
       "rcc-1l-lenvatinib-pembrolizumab-os-intermediate-poor", "rcc-no-checkpoint-tki-versus-checkpoint-pair-head-to-head",
     ],
-    assumption: "Setting the three hazard ratios side by side assumes each carries over to the same person despite differing eras, lengths of follow-up (44.0 months to 9.3 years), subgroup definitions and sunitinib control-arm outcomes; pembrolizumab plus axitinib is left out because its intermediate- and poor-risk estimate is not printed in the abstracts and open full texts checked here.",
+    assumptions: [{
+      id: "each-ratio-carries-to-same-person", kind: "effect-homogeneity",
+      statement: "Setting the three hazard ratios side by side assumes each carries over to the same person despite differing eras, lengths of follow-up (44.0 months to 9.3 years), subgroup definitions and sunitinib control-arm outcomes; pembrolizumab plus axitinib is left out because its intermediate- and poor-risk estimate is not printed in the abstracts and open full texts checked here.",
+      from: ["rcc-1l-nivolumab-ipilimumab-os-intermediate-poor", "rcc-1l-nivolumab-cabozantinib-os-intermediate-poor", "rcc-1l-lenvatinib-pembrolizumab-os-intermediate-poor"],
+      bridges: ["intervention", "comparator"], carries: "relative-effect", failsTo: "unknown-direction",
+      untestedPer: "rcc-no-checkpoint-tki-versus-checkpoint-pair-head-to-head",
+    }],
   },
 ];

@@ -55,6 +55,12 @@ export const translationClaims: ClaimInput[] = [
     id: "mprost-lu-or-cabazitaxel", kind: "translation", situation: PSMA_AFTER_TAXANE,
     statement: "After docetaxel, the survival case for Lu-PSMA-617 rests on VISION, whose standard care excluded chemotherapy, and on a phase 2 comparison with cabazitaxel that was not powered for survival.",
     premises: ["mprost-vision-os", "mprost-therap-os", "mprost-no-lu-vs-cabazitaxel-os-rct"],
-    assumption: "Reading TheraP's similar survival as equivalence assumes a phase 2 trial with crossover after progression can rule out a difference.",
+    assumptions: [{
+      id: "similar-survival-reads-as-equivalence", kind: "effect-homogeneity",
+      statement: "Reading TheraP's similar survival as equivalence assumes a phase 2 trial with crossover after progression can rule out a difference.",
+      from: ["mprost-therap-os"],
+      bridges: ["priorArpi", "priorTaxane"], carries: "null-effect", failsTo: "unknown-direction",
+      untestedPer: "mprost-no-lu-vs-cabazitaxel-os-rct",
+    }],
   },
 ];

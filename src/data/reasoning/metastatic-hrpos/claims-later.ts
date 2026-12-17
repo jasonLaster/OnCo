@@ -51,6 +51,12 @@ export const laterClaims: ClaimInput[] = [
     id: "mhrpos-dual-translation", kind: "translation", situation: dual,
     statement: "When ESR1 and PIK3CA mutations coexist, separate endocrine trials cannot tell us which treatment gives the longest time without progression.",
     premises: ["mhrpos-elacestrant-pfs", "mhrpos-capivasertib-pfs", "mhrpos-alpelisib-pfs", "mhrpos-no-dual-comparison"],
-    assumption: "Applying each estimate to a tumour with both mutations assumes the other mutation and previous CDK4/6 exposure do not change the effect. The trials used different controls.",
+    assumptions: [{
+      id: "effect-independent-of-other-mutation", kind: "modifier-independence",
+      statement: "Applying each estimate to a tumour with both mutations assumes the other mutation and previous CDK4/6 exposure do not change the effect. The trials used different controls.",
+      from: ["mhrpos-elacestrant-pfs", "mhrpos-capivasertib-pfs", "mhrpos-alpelisib-pfs"],
+      bridges: ["esr1Mutation", "pi3kAktPten"], carries: "relative-effect", failsTo: "unknown-direction",
+      untestedPer: "mhrpos-no-dual-comparison",
+    }],
   },
 ];

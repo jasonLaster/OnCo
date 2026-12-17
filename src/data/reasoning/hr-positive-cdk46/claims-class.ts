@@ -53,7 +53,13 @@ export const classClaims: ClaimInput[] = [
     situation: NODE_POSITIVE,
     intervention: ["abemaciclib", "ribociclib"],
     premises: ["hrpos-no-cdk46-head-to-head", "hrpos-abemaciclib-idfs-node-positive", "hrpos-ribociclib-idfs-stage-ii-iii"],
-    assumption: "Applying both trials to the same person assumes each effect carries over to the overlapping population despite differences in risk, endocrine therapy and treatment duration.",
+    assumptions: [{
+      id: "each-effect-carries-to-overlap", kind: "effect-homogeneity",
+      statement: "Applying both trials to the same person assumes each effect carries over to the overlapping population despite differences in risk, endocrine therapy and treatment duration.",
+      from: ["hrpos-abemaciclib-idfs-node-positive", "hrpos-ribociclib-idfs-stage-ii-iii"],
+      bridges: ["intervention", "axillaryNodes"], carries: "relative-effect", failsTo: "unknown-direction",
+      untestedPer: "hrpos-no-cdk46-head-to-head",
+    }],
   },
   {
     id: "hrpos-cdk46-after-olaparib-gbrca",
@@ -62,6 +68,12 @@ export const classClaims: ClaimInput[] = [
     situation: RESIDUAL_GBRCA,
     intervention: ["abemaciclib", "olaparib"],
     premises: ["hrpos-abemaciclib-idfs-residual-after-nac", "olaparib-idfs-gbrca-residual-without-io", "hrpos-no-cdk46-after-olaparib-gbrca"],
-    assumption: "The effects of olaparib (OlympiA) and of abemaciclib (monarchE) add when given in sequence or together. No randomized trial has tested the sequence or the combination in early breast cancer; ROYAL (NCT07151911) is an observational study of patients given abemaciclib, olaparib and endocrine therapy.",
+    assumptions: [{
+      id: "olaparib-and-cdk46-effects-add", kind: "modifier-independence",
+      statement: "The effects of olaparib (OlympiA) and of abemaciclib (monarchE) add when given in sequence or together. No randomized trial has tested the sequence or the combination in early breast cancer; ROYAL (NCT07151911) is an observational study of patients given abemaciclib, olaparib and endocrine therapy.",
+      from: ["hrpos-abemaciclib-idfs-residual-after-nac", "olaparib-idfs-gbrca-residual-without-io"],
+      bridges: ["germlineBrca", "receptorStatus", "intervention"], carries: "relative-effect", failsTo: "smaller-effect",
+      untestedPer: "hrpos-no-cdk46-after-olaparib-gbrca",
+    }],
   },
 ];

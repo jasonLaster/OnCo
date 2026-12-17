@@ -67,7 +67,12 @@ export const claims: ClaimInput[] = [
   {
     id: "axrt-b51-application", kind: "translation", situation: responder, premises: ["axrt-b51"],
     statement: "B-51 supports discussing omission after a complete nodal response within the trial criteria. The pooled result cannot establish equal outcomes for each operation, breast cancer subtype or group with isolated tumour cells.",
-    assumption: "Applying the average effect to a person assumes that the operation, subtype and residual isolated tumour cells do not materially change that effect.",
+    assumptions: [{
+      id: "average-effect-holds-across-operation-and-subtype", kind: "modifier-independence",
+      statement: "Applying the average effect to a person assumes that the operation, subtype and residual isolated tumour cells do not materially change that effect.",
+      from: ["axrt-b51"],
+      bridges: ["postNeoadjuvantPathNodes"], carries: "relative-effect", failsTo: "unknown-direction",
+    }],
   },
   finding("tnbc", "effect", "randomized-subgroup",
     "In the exploratory triple-negative subgroup of B-51 (invasive breast cancer recurrence-free interval with versus without regional nodal irradiation after nodal response), the estimate was imprecise (hazard ratio 2.30, 95% CI 1.00 to 5.25) and cannot establish harm from irradiation.",

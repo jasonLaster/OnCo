@@ -112,7 +112,13 @@ export const claims: ClaimInput[] = [
     id: "mst-close", kind: "translation", situation: { ...clear, tumourToNippleDistance: ["up-to-1cm"] },
     statement: "A short distance alone leaves room to discuss nipple preservation if examination and imaging show no involvement and the margin behind the nipple is clear.",
     premises: ["mst-no-direct-trial", "mst-distance-local", "mst-distance-nipple", "mst-mri-distance", "mst-distance-letter", "mst-nipple-margin"],
-    assumption: "Without direct randomised evidence, the discussion relies on selection and pathology assessment comparable to the matched cohort. The studies cannot establish a universal safe distance.",
+    assumptions: [{
+      id: "selection-comparable-to-matched-cohort", kind: "baseline-exchangeability",
+      statement: "Without direct randomised evidence, the discussion relies on selection and pathology assessment comparable to the matched cohort. The studies cannot establish a universal safe distance.",
+      from: ["mst-distance-local", "mst-distance-nipple", "mst-mri-distance", "mst-distance-letter", "mst-nipple-margin"],
+      bridges: ["tumourToNippleDistance", "nippleMargin"], carries: "absolute-risk", failsTo: "source-does-not-apply",
+      untestedPer: "mst-no-direct-trial",
+    }],
   },
   {
     id: "mst-prevention-indirect", kind: "translation", situation: { ...brca },

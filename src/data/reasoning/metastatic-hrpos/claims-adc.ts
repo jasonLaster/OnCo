@@ -61,6 +61,12 @@ export const adcClaims: ClaimInput[] = [
     id: "mhrpos-adc-translation", kind: "translation", situation: low,
     statement: "The separate survival gains against chemotherapy do not establish the benefit of giving these two antibody-drug conjugates in either order.",
     premises: ["mhrpos-tdxd-low-os", "mhrpos-sg-os", "mhrpos-no-adc-order"],
-    assumption: "Using a trial estimate for the second conjugate assumes that exposure to the first leaves sensitivity unchanged despite both payloads inhibiting topoisomerase I.",
+    assumptions: [{
+      id: "sensitivity-unchanged-after-first-conjugate", kind: "effect-homogeneity",
+      statement: "Using a trial estimate for the second conjugate assumes that exposure to the first leaves sensitivity unchanged despite both payloads inhibiting topoisomerase I.",
+      from: ["mhrpos-tdxd-low-os", "mhrpos-sg-os"],
+      bridges: ["her2LowStatus"], carries: "relative-effect", failsTo: "smaller-effect",
+      untestedPer: "mhrpos-no-adc-order",
+    }],
   },
 ];

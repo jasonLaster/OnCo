@@ -55,7 +55,13 @@ export const neratinibClaims: ClaimInput[] = [
     situation: RESIDUAL_HER2_HR_POSITIVE_AFTER_TDM1,
     intervention: ["neratinib"],
     premises: ["her2-neratinib-after-trastuzumab", "her2-no-rct-neratinib-after-adc"],
-    assumption: "ExteNET's relative effect holds when the adjuvant HER2 treatment before neratinib was T-DM1 rather than trastuzumab. ExteNET enrolled from July 2009 to October 2011, before KATHERINE reported, so no patient had T-DM1.",
+    assumptions: [{
+      id: "ratio-holds-after-tdm1", kind: "effect-homogeneity",
+      statement: "ExteNET's relative effect holds when the adjuvant HER2 treatment before neratinib was T-DM1 rather than trastuzumab. ExteNET enrolled from July 2009 to October 2011, before KATHERINE reported, so no patient had T-DM1.",
+      from: ["her2-neratinib-after-trastuzumab"],
+      bridges: ["adjuvantHer2Therapy"], carries: "relative-effect", failsTo: "no-effect",
+      untestedPer: "her2-no-rct-neratinib-after-adc",
+    }],
   },
   {
     id: "her2-neratinib-diarrhoea",

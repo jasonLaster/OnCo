@@ -203,7 +203,13 @@ export const claims: ClaimInput[] = [
     id: "ovrec-indirect-resistant-folate", kind: "translation", situation: frHighAfterBev,
     statement: "Both mirvetuximab soravtansine and relacorilant with nab-paclitaxel prolonged survival against chemotherapy in platinum-resistant disease. The trials do not establish which is better for a person who could receive either.",
     premises: ["ovrec-mirasol-os", "ovrec-rosella-os", "ovrec-no-mirv-vs-relacorilant"],
-    assumption: "The trials differed in the chemotherapy control, the folate receptor alpha requirement and earlier treatment, so their estimates are not directly comparable.",
+    assumptions: [{
+      id: "trial-estimates-comparable", kind: "effect-homogeneity",
+      statement: "The trials differed in the chemotherapy control, the folate receptor alpha requirement and earlier treatment, so their estimates are not directly comparable.",
+      from: ["ovrec-mirasol-os", "ovrec-rosella-os"],
+      bridges: ["priorBevacizumab", "ovarianGrade", "folateReceptorAlpha"], carries: "relative-effect", failsTo: "unknown-direction",
+      untestedPer: "ovrec-no-mirv-vs-relacorilant",
+    }],
   },
   {
     id: "ovrec-surgery-conflict", kind: "translation", situation: sensitive,

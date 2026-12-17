@@ -89,6 +89,12 @@ export const timingClaims: ClaimInput[] = [
     situation: RESIDUAL_AFTER_IO,
     intervention: ["sacituzumab-govitecan"],
     premises: ["sacituzumab-metastatic-effect", "no-reported-rct-adjuvant-adc-in-residual-tnbc"],
-    assumption: "Shrinking measurable metastatic disease and preventing recurrence from micrometastases are different effects; a planner that converts a metastatic progression-free survival hazard ratio into an adjuvant one assumes they are the same size.",
+    assumptions: [{
+      id: "metastatic-effect-predicts-adjuvant-effect", kind: "mechanism",
+      statement: "Shrinking measurable metastatic disease and preventing recurrence from micrometastases are different effects; a planner that converts a metastatic progression-free survival hazard ratio into an adjuvant one assumes they are the same size.",
+      from: ["sacituzumab-metastatic-effect"],
+      bridges: ["clinicalStage", "phase", "pathologicResponse", "neoadjuvantImmunotherapy"], carries: "relative-effect", failsTo: "source-does-not-apply",
+      untestedPer: "no-reported-rct-adjuvant-adc-in-residual-tnbc",
+    }],
   },
 ];

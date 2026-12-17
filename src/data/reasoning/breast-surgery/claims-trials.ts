@@ -89,7 +89,12 @@ export const trialClaims: ClaimInput[] = [
   {
     id: "bsurg-needle-context", kind: "translation", situation: NEEDLE, premises: ["bsurg-arm"],
     statement: "For a node already positive on preoperative needle biopsy, AMAROS gives context for discussing arm morbidity but cannot supply the absolute risk in this group.",
-    assumption: "The direction of the difference in arm morbidity may carry across detection routes. The size of the difference may change with disease burden and other treatment.",
+    assumptions: [{
+      id: "direction-carries-across-detection-routes", kind: "effect-homogeneity",
+      statement: "The direction of the difference in arm morbidity may carry across detection routes. The size of the difference may change with disease burden and other treatment.",
+      from: ["bsurg-arm"],
+      bridges: ["breastProcedure", "axillaryFinding"], carries: "direction-only", failsTo: "unknown-direction",
+    }],
     evidence: [{ ...randomized, result: "bsurg-amaros-arm", applicability: {
       breastProcedure: "This is a later morbidity assessment in the trial, not an estimate made at surgical planning.",
       axillaryFinding: "AMAROS concerned clinically node-negative disease found positive at sentinel biopsy. The card is triggered by a positive needle biopsy before surgery.",

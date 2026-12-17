@@ -124,6 +124,12 @@ export const claims: ClaimInput[] = [
     id: "uro-indirect-choice", kind: "translation", situation: cis,
     statement: "Separate chemotherapy-controlled trials support discussing both first-line combinations in cisplatin-eligible disease without establishing which extends life more.",
     premises: ["uro-ev-os", "uro-cm901-os", "uro-no-head-to-head"],
-    assumption: "Applying the overall enfortumab estimate assumes it carries to the cisplatin-eligible subgroup. The control regimens and subsequent treatments can differ.",
+    assumptions: [{
+      id: "overall-estimate-carries-to-cisplatin-eligible", kind: "effect-homogeneity",
+      statement: "Applying the overall enfortumab estimate assumes it carries to the cisplatin-eligible subgroup. The control regimens and subsequent treatments can differ.",
+      from: ["uro-ev-os"],
+      bridges: ["platinumFitness"], carries: "relative-effect", failsTo: "unknown-direction",
+      untestedPer: "uro-no-head-to-head",
+    }],
   },
 ];

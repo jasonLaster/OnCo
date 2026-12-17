@@ -83,7 +83,7 @@ export const defeaters: Defeater[] = [
   },
   {
     id: "olaparib-after-io-extrapolation-untested",
-    target: { claim: "olaparib-effect-carries-over-after-io" },
+    target: { claim: "olaparib-effect-carries-over-after-io", assumption: "ratio-holds-after-io" },
     kind: "undercutting",
     statement: "OlympiA enrolled before neoadjuvant pembrolizumab was licensed so no participant received it; whether adjuvant olaparib's relative effect holds after neoadjuvant pembrolizumab or alongside adjuvant pembrolizumab has not been tested in a randomized trial.",
     basis: { claim: "no-rct-olaparib-after-neoadjuvant-io" },

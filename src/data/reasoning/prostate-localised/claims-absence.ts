@@ -34,12 +34,24 @@ export const absenceClaims: ClaimInput[] = [
     id: "prostate-guidance-bridge", kind: "translation", situation: INTERMEDIATE,
     statement: "Applying the general short-course recommendation to a genomically favourable subgroup assumes the distant spread benefit persists there.",
     premises: ["prostate-adt", "prostate-short-adt-spread", "prostate-guidance-pending"],
-    assumption: "The effect in RTOG 0815 carries over to the subgroup selected by GUIDANCE despite different clinical and genomic entry criteria.",
+    assumptions: [{
+      id: "effect-carries-to-guidance-subgroup", kind: "effect-homogeneity",
+      statement: "The effect in RTOG 0815 carries over to the subgroup selected by GUIDANCE despite different clinical and genomic entry criteria.",
+      from: ["prostate-adt", "prostate-short-adt-spread"],
+      bridges: ["prostateCpg"], carries: "relative-effect", failsTo: "no-effect",
+      untestedPer: "prostate-guidance-pending",
+    }],
   },
   {
     id: "prostate-duration-bridge", kind: "translation", situation: HIGH,
     statement: "The case for discussing longer suppression in high-risk disease draws on a trial of locally advanced disease with a different duration comparison from PREDICT-RT.",
     premises: ["prostate-extension", "prostate-long-adt", "prostate-predict-rt-pending"],
-    assumption: "The direction of the duration effect extends to high-risk localised disease. The size of the effect and the shortest effective course remain uncertain.",
+    assumptions: [{
+      id: "duration-direction-extends-to-high-risk", kind: "effect-homogeneity",
+      statement: "The direction of the duration effect extends to high-risk localised disease. The size of the effect and the shortest effective course remain uncertain.",
+      from: ["prostate-long-adt"],
+      bridges: ["prostateCpg"], carries: "direction-only", failsTo: "unknown-direction",
+      untestedPer: "prostate-predict-rt-pending",
+    }],
   },
 ];

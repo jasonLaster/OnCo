@@ -28,12 +28,12 @@ export const defeaters: Defeater[] = [
   },
   {
     id: "mhrpos-co-mutation-ranking", kind: "undercutting", status: "open",
-    target: { claim: "mhrpos-dual-translation" }, basis: { claim: "mhrpos-no-dual-comparison" },
+    target: { claim: "mhrpos-dual-translation", assumption: "effect-independent-of-other-mutation" }, basis: { claim: "mhrpos-no-dual-comparison" },
     statement: "The ESR1 and pathway-defined groups can overlap. The hazard ratios against different endocrine controls do not rank options for the overlap.",
   },
   {
     id: "mhrpos-shared-payload-class", kind: "undercutting", status: "open",
-    target: { claim: "mhrpos-adc-translation" },
+    target: { claim: "mhrpos-adc-translation", assumption: "sensitivity-unchanged-after-first-conjugate" },
     statement: "Different payloads inhibit the same enzyme. Cross-resistance is plausible, but observational outcomes on a later line cannot identify its cause or establish that the second drug will fail.",
     basis: { quote: { label: "Mai et al., sequential conjugates, abstract", url: "https://pubmed.ncbi.nlm.nih.gov/40440568/", checkedOn,
       text: "Both carry topoisomerase-1-inhibiting payloads, and it is unknown whether these drugs retain activity when used sequentially." } },

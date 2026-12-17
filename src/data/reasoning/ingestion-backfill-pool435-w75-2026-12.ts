@@ -8,7 +8,12 @@ import { definePool, DEFAULT_RULES, type PoolDesign, type PoolRules } from "./in
 //   pembrolizumab in malignant pleural disease (27 infused: 25 MPM, 1 metastatic NSCLC, 1 metastatic breast
 //   cancer). MPM-specific outcomes cohorts (N=23 cyclophosphamide + CAR T, N=18 combination with ≥3 doses
 //   pembrolizumab, N=5 without combination pembrolizumab threshold, N=16 mRECIST measurable) are bound to
-//   pleural-mesothelioma; mixed-histology N=27 safety/manufacturing and biomarker rows stay unbound at paper level.
+//   pleural-mesothelioma. The N=27 primary safety rows (dose-limiting toxicity, grade 3 clinical events) are bound to
+//   pleural-mesothelioma through a union population that keeps the breast and lung participants in the denominator.
+//   Time to next treatment, the six-month disease-control proportion and the PET complete metabolic response count
+//   stay unbound at paper level: no endpoint family means those things (`time-to-treatment` is the wait from
+//   leukapheresis to infusion), and the PET count has no printed denominator.
+//   Manufacturing, reinfusion and biomarker rows also stay unbound at paper level.
 // - PMID 29288237 (PMC5968824; Aung et al., Clin Cancer Res 2018; NCT02750657): COMPASS prospective genomic
 //   and transcriptomic profiling trial in advanced pancreatic cancer prior to first-line m-FOLFIRINOX or
 //   gemcitabine/nab-paclitaxel (71 enrolled, 63 biopsied, 61 in survival analysis). Clinical survival, subtype
@@ -20,6 +25,19 @@ const MPM_PRETREATED: Situation = {
   cancer: "pleural-mesothelioma",
   performanceStatus: ["0-1"],
 };
+
+// A union on the binding keeps the one lung and one breast participant in the safety denominator of 27.
+const SAFETY_POPULATION: Situation[] = [
+  MPM_PRETREATED,
+  { cancer: "nsclc", performanceStatus: ["0-1"] },
+  { cancer: "breast-cancer", performanceStatus: ["0-1"] },
+];
+const CART = [{ kind: "strategy", id: "intrapleural-mesothelin-car-t" }] as const;
+const safetyApplicability = {
+  cancer: "This count includes 1 patient with metastatic lung cancer and 1 with metastatic breast cancer as well as 25 with mesothelioma.",
+};
+const safetyLimit =
+  "Single-centre phase I dose-escalation series of 27 patients with mixed histology (25 mesothelioma, 1 lung, 1 breast) and no control group; the first dose cohort received no cyclophosphamide, doses varied across eight cohorts, and the safety follow-up was short, so it cannot give a mesothelioma-specific risk at any one dose.";
 
 const PDAC_ADV: Situation = {
   cancer: "pancreatic",
@@ -136,20 +154,12 @@ const designs = {
 const limits = {
   aduMpmOs:
     "Small single-centre phase I dose-escalation cohort selected for fitness to await CAR T-cell manufacturing; outcomes analyses were not prespecified, doses and subsequent pembrolizumab varied across patients, and the upper confidence bound was not estimable.",
-  aduMpmTtnt:
-    "Exploratory time-to-next-treatment estimate from a small single-centre phase I cohort; starting a subsequent treatment depends on clinician and patient judgement as well as disease progression.",
   aduComboOs:
     "Exploratory post-treatment subset requiring survival and clinical stability to start pembrolizumab, receive at least three doses, and complete at least three months of follow-up thereafter, creating immortal-time and selection bias; initiation timing of pembrolizumab was not uniform and the upper confidence bound was not estimable.",
-  aduComboTtnt:
-    "Exploratory post-treatment subset selected for receiving at least three doses of pembrolizumab with subsequent follow-up; time to next treatment reflects clinician treatment decisions and median was not reached at cutoff.",
   aduNoPembro:
     "Very small non-randomised subset of patients who did not meet the combination pembrolizumab threshold (including patients who received fewer than three doses or none); survival differences reflect post-treatment selection and early progression rather than randomised comparison.",
   aduComboResp:
     "Post-hoc modified RECIST radiological assessment was not predefined in the phase I protocol and was limited to combination-immunotherapy patients with measurable disease; pleural rind measurements in mesothelioma carry high interobserver difficulty.",
-  aduComboSd6m:
-    "Post-hoc modified RECIST disease-control assessment (stable disease or partial response sustained for at least six months) rather than objective response alone, in a small post-treatment selected subset without a comparator.",
-  aduComboPet:
-    "Post-hoc PET metabolic response rather than CT RECIST complete response, observed in a small post-treatment selected phase I subset without a concurrent control group.",
   compassOverall:
     "Early interim results from a single-centre prospective non-randomised feasibility study combining locally advanced and metastatic patients (including one acinar cell carcinoma) receiving physician-choice chemotherapy; overall survival was measured from baseline biopsy while progression-free survival started at first chemotherapy dose.",
   compassSubtype:
@@ -161,7 +171,7 @@ const limits = {
   compassMffxSub:
     "Exploratory non-prespecified subgroup analysis by regimen and RNA subtype without printed subgroup arm counts, hazard ratio, or formal treatment-by-subtype interaction test; chemotherapy choice was made by treating physicians rather than randomised.",
   compassPr:
-    "Observational comparison among response-evaluable patients excluding early clinical progressors without imaging; treatment was not randomised by subtype, and the abstract attributes a different P value to objective response than Results assigns to binary partial response.",
+    "Observational comparison among response-evaluable patients excluding early clinical progressors without imaging; treatment was not randomised by subtype, and the abstract attributes a different P value to objective response than Results assigns to binary partial response, and a two-sided Fisher's exact test recomputed on the printed counts (13 of 38 versus 1 of 12) gives P = 0.14 rather than the printed 0.0002, so the printed P value could not be reproduced.",
   compassSecondLine:
     "Descriptive care-delivery proportion among progressed patients at a single academic centre; availability of matched targeted therapy depended on open biomarker-directed trials, and four of five matched patients did not respond.",
   compassBiopsySafety:
@@ -230,9 +240,30 @@ export const pool435 = definePool({
           description: "Adusumilli et al. phase I trial (NCT02414269): combination-immunotherapy MPM patients with measurable disease by modified RECIST (mRECIST)",
         },
       ],
-      bindings: [],
-      claims: [],
-      defeaters: [],
+      bindings: [
+        { result: "34266984-dlt-rate", population: SAFETY_POPULATION, endpoint: "adverse-event", comparatorKind: "none", intervention: [...CART] },
+        { result: "34266984-ae-grade3-clinical", population: SAFETY_POPULATION, endpoint: "adverse-event", comparatorKind: "none", intervention: [...CART] },
+      ],
+      claims: [
+        {
+          id: "34266984-dlt-rate-claim", kind: "safety", situation: MPM_PRETREATED, intervention: [...CART],
+          outcome: { endpoint: "adverse-event" },
+          statement: "In the Adusumilli et al. phase I trial (NCT02414269), none of 27 patients infused with intrapleural mesothelin-targeted CAR T cells had a dose-limiting toxicity across eight dose levels; most of the 27 had malignant pleural mesothelioma, one had metastatic lung cancer and one had metastatic breast cancer.",
+          evidence: [{ result: "34266984-dlt-rate", direction: "supports", applicability: safetyApplicability, inference: "rate-description" }],
+        },
+        {
+          id: "34266984-ae-grade3-clinical-claim", kind: "safety", situation: MPM_PRETREATED, intervention: [...CART],
+          outcome: { endpoint: "adverse-event" },
+          statement: "In the Adusumilli et al. phase I trial (NCT02414269), 6 of 27 patients infused with intrapleural mesothelin-targeted CAR T cells had a grade 3 clinical adverse event (constipation in 2; dysphagia, dyspnea following reinfusion, a thromboembolic event and febrile neutropenia in 1 each); most of the 27 had malignant pleural mesothelioma, one had metastatic lung cancer and one had metastatic breast cancer.",
+          evidence: [{ result: "34266984-ae-grade3-clinical", direction: "supports", applicability: safetyApplicability, inference: "rate-description" }],
+        },
+      ],
+      defeaters: [
+        { id: "34266984-dlt-rate-claim-no-control", target: { claim: "34266984-dlt-rate-claim" }, basis: { result: "34266984-dlt-rate" }, kind: "undercutting", status: "open",
+          statement: "This cohort had no concurrent control arm. " + safetyLimit },
+        { id: "34266984-ae-grade3-clinical-claim-no-control", target: { claim: "34266984-ae-grade3-clinical-claim" }, basis: { result: "34266984-ae-grade3-clinical" }, kind: "undercutting", status: "open",
+          statement: "This cohort had no concurrent control arm. " + safetyLimit },
+      ],
     },
     "pancreatic-first": {
       cohorts: [
@@ -339,13 +370,6 @@ export const pool435 = definePool({
       "In the Adusumilli et al. phase I trial (NCT02414269), 1-year overall survival from first CAR T-cell infusion was 74% (95% CI 58% to 94%) among 23 previously treated patients with malignant pleural mesothelioma receiving cyclophosphamide plus intrapleural mesothelin-targeted CAR T cells.",
     ],
     [
-      "34266984-mpm-ttnt-median",
-      "aduMpmCyclo",
-      "time-to-treatment",
-      "aduMpmTtnt",
-      "In the Adusumilli et al. phase I trial (NCT02414269), median time to next treatment from first CAR T-cell infusion was 15.3 months (95% CI 8.1 to not estimable) among 23 previously treated patients with malignant pleural mesothelioma receiving cyclophosphamide plus intrapleural mesothelin-targeted CAR T cells.",
-    ],
-    [
       "34266984-mpm-combo-os-median",
       "aduMpmCombo",
       "overall-survival",
@@ -358,13 +382,6 @@ export const pool435 = definePool({
       "overall-survival",
       "aduComboOs",
       "In the Adusumilli et al. phase I trial (NCT02414269), 1-year overall survival from first CAR T-cell infusion was 83% (95% CI 68% to 100%) among 18 previously treated patients with malignant pleural mesothelioma who received cyclophosphamide, intrapleural mesothelin-targeted CAR T cells, and at least three doses of pembrolizumab.",
-    ],
-    [
-      "34266984-mpm-combo-ttnt-median",
-      "aduMpmCombo",
-      "time-to-treatment",
-      "aduComboTtnt",
-      "In the Adusumilli et al. phase I trial (NCT02414269), median time to next treatment from first CAR T-cell infusion was not reached among 18 previously treated patients with malignant pleural mesothelioma who received cyclophosphamide, intrapleural mesothelin-targeted CAR T cells, and at least three doses of pembrolizumab.",
     ],
     [
       "34266984-mpm-no-pembro-os-median",
@@ -380,20 +397,6 @@ export const pool435 = definePool({
       "aduComboResp",
       "In the Adusumilli et al. phase I trial (NCT02414269), independent post-hoc modified RECIST assessment showed a partial response in 2 of 16 evaluable patients (12.5%) with previously treated malignant pleural mesothelioma receiving cyclophosphamide, intrapleural mesothelin-targeted CAR T cells, and pembrolizumab.",
     ],
-    [
-      "34266984-mpm-combo-sd-6m",
-      "aduMpmCombo",
-      "objective-response",
-      "aduComboSd6m",
-      "In the Adusumilli et al. phase I trial (NCT02414269), stable disease or better on modified RECIST was sustained for at least six months in 8 of 16 evaluable patients with previously treated malignant pleural mesothelioma receiving cyclophosphamide, intrapleural mesothelin-targeted CAR T cells, and pembrolizumab.",
-    ],
-    [
-      "34266984-mpm-combo-pet-cmr",
-      "aduMpmCombo",
-      "complete-response",
-      "aduComboPet",
-      "In the Adusumilli et al. phase I trial (NCT02414269), a complete metabolic response on PET scan occurred in 2 of 18 previously treated patients with malignant pleural mesothelioma who received cyclophosphamide, intrapleural mesothelin-targeted CAR T cells, and pembrolizumab.",
-    ],
 
     // ---------- 29288237 (COMPASS, Aung et al., Clin Cancer Res 2018; pancreatic-first) ----------
     [
@@ -401,14 +404,14 @@ export const pool435 = definePool({
       "compassAdvSingle",
       "progression-free-survival",
       "compassOverall",
-      "In the COMPASS trial (NCT02750657), median progression-free survival from first chemotherapy dose was 5.8 months (95% CI 3.6 to 6.5) among 61 patients with advanced pancreatic cancer receiving first-line chemotherapy, with 45 progression events at a median follow-up of 13.9 months.",
+      "In the COMPASS trial (NCT02750657), median progression-free survival from first chemotherapy dose was 5.8 months (95% CI 3.6 to 6.5) among 61 patients with advanced pancreatic cancer in the survival analysis (60 pancreatic ductal adenocarcinoma plus 1 acinar cell carcinoma), with 45 progression events at a median follow-up of 13.9 months; the paper separately reports that four of 61 ductal adenocarcinoma patients never started planned chemotherapy, so not every analysed patient received first-line treatment.",
     ],
     [
       "29288237-os-overall",
       "compassAdvSingle",
       "overall-survival",
       "compassOverall",
-      "In the COMPASS trial (NCT02750657), median overall survival from baseline tumor biopsy was 8.4 months (95% CI 7.5 to 11.6) among 61 patients with advanced pancreatic cancer receiving first-line chemotherapy, with 36 deaths at a median follow-up of 13.9 months.",
+      "In the COMPASS trial (NCT02750657), median overall survival from baseline tumor biopsy was 8.4 months (95% CI 7.5 to 11.6) among 61 patients with advanced pancreatic cancer in the survival analysis (60 pancreatic ductal adenocarcinoma plus 1 acinar cell carcinoma), with 36 deaths at a median follow-up of 13.9 months; the paper separately reports that four of 61 ductal adenocarcinoma patients never started planned chemotherapy, so not every analysed patient received first-line treatment.",
     ],
     [
       "29288237-pfs-subtype-median",
@@ -485,7 +488,7 @@ export const pool435 = definePool({
       "compassMffxSubtype",
       "progression-free-survival",
       "compassMffxSub",
-      "In an exploratory subgroup analysis of 55 treated patients with advanced pancreatic cancer in the COMPASS trial (NCT02750657), median progression-free survival on first-line modified FOLFIRINOX was 8.5 months (95% CI 6.5 to not reached) in the classical RNA subtype versus 2.7 months (95% CI 2.1 to not reached) in the basal-like RNA subtype.",
+      "In an exploratory subgroup analysis in the COMPASS trial (NCT02750657) of 55 patients with advanced pancreatic cancer who had at least one cycle of first-line chemotherapy (the whole subgroup pool, not only those given modified FOLFIRINOX; the arm sizes are not printed), median progression-free survival on first-line modified FOLFIRINOX was 8.5 months (95% CI 6.5 to not reached) in the classical RNA subtype versus 2.7 months (95% CI 2.1 to not reached) in the basal-like RNA subtype.",
     ],
     [
       "29288237-pr-subtype",

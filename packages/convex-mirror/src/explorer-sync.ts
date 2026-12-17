@@ -1442,10 +1442,10 @@ async function buildCorpusInMemory() {
       "residual-class-not-stated",
       "pcr",
     ]),
-    drugs: toOptions(facetCounts.drugs, v => g.get(v)?.name ?? humanizeSlug(v), 200),
-    targets: toOptions(facetCounts.targets, v => g.get(v)?.name ?? humanizeSlug(v), 150),
+    drugs: toOptions(facetCounts.drugs, v => g.get(v)?.name ?? humanizeSlug(v), 500),
+    targets: toOptions(facetCounts.targets, v => g.get(v)?.name ?? humanizeSlug(v), 250),
     payloads: toOptions(facetCounts.payloads, v => payloadLabelMap.get(v) ?? humanizeSlug(v), 30),
-    endpoints: toOptions(facetCounts.endpoints, v => ENDPOINT_LABELS[v] ?? humanizeSlug(v), 80),
+    endpoints: toOptions(facetCounts.endpoints, v => ENDPOINT_LABELS[v] ?? humanizeSlug(v), 150),
     claimKinds: toOptions(facetCounts.claimKinds, v => humanizeSlug(v), 20),
   };
 
@@ -1540,61 +1540,72 @@ async function buildCorpusInMemory() {
     endpointNewest[ep] = pickNewestCps(endpointGroupsNewest.get(ep) ?? []);
   }
 
-  // Compound checkpoints for high-volume 2-filter global combinations (kind+endpoint, kind+signal, signal+inDecision=false)
-  const kindEndpointGroups = new Map<string, ExplorerClaimDoc[]>();
-  const kindSignalGroups = new Map<string, ExplorerClaimDoc[]>();
+  // Compound checkpoints (both priority & newest) for high-volume 2-filter global combinations
+  // (kind+endpoint, kind+signal, endpoint+signal, signal+inDecision=false)
+  const kindEndpointPrio = new Map<string, ExplorerClaimDoc[]>();
+  const kindEndpointNew = new Map<string, ExplorerClaimDoc[]>();
+  const kindSignalPrio = new Map<string, ExplorerClaimDoc[]>();
+  const kindSignalNew = new Map<string, ExplorerClaimDoc[]>();
+  const endpointSignalPrio = new Map<string, ExplorerClaimDoc[]>();
+  const endpointSignalNew = new Map<string, ExplorerClaimDoc[]>();
   const signalDecFalsePrio = new Map<string, ExplorerClaimDoc[]>();
   const signalDecFalseNewest = new Map<string, ExplorerClaimDoc[]>();
+  const pushMap = (m: Map<string, ExplorerClaimDoc[]>, k: string, c: ExplorerClaimDoc) => {
+    let list = m.get(k);
+    if (!list) {
+      list = [];
+      m.set(k, list);
+    }
+    list.push(c);
+  };
   for (const c of byPrioAll) {
     if (c.endpoint) {
-      const ke = `${c.claimKind}|${c.endpoint}`;
-      let list = kindEndpointGroups.get(ke);
-      if (!list) {
-        list = [];
-        kindEndpointGroups.set(ke, list);
-      }
-      list.push(c);
+      pushMap(kindEndpointPrio, `${c.claimKind}|${c.endpoint}`, c);
+      pushMap(endpointSignalPrio, `${c.endpoint}|${c.signal}`, c);
     }
-    const ks = `${c.claimKind}|${c.signal}`;
-    let ksList = kindSignalGroups.get(ks);
-    if (!ksList) {
-      ksList = [];
-      kindSignalGroups.set(ks, ksList);
-    }
-    ksList.push(c);
+    pushMap(kindSignalPrio, `${c.claimKind}|${c.signal}`, c);
     if (!c.inDecision && (c.signal === "safety" || c.signal === "efficacy")) {
-      let sdList = signalDecFalsePrio.get(c.signal);
-      if (!sdList) {
-        sdList = [];
-        signalDecFalsePrio.set(c.signal, sdList);
-      }
-      sdList.push(c);
+      pushMap(signalDecFalsePrio, c.signal, c);
     }
   }
   for (const c of byNewestAll) {
+    if (c.endpoint) {
+      pushMap(kindEndpointNew, `${c.claimKind}|${c.endpoint}`, c);
+      pushMap(endpointSignalNew, `${c.endpoint}|${c.signal}`, c);
+    }
+    pushMap(kindSignalNew, `${c.claimKind}|${c.signal}`, c);
     if (!c.inDecision && (c.signal === "safety" || c.signal === "efficacy")) {
-      let sdList = signalDecFalseNewest.get(c.signal);
-      if (!sdList) {
-        sdList = [];
-        signalDecFalseNewest.set(c.signal, sdList);
-      }
-      sdList.push(c);
+      pushMap(signalDecFalseNewest, c.signal, c);
     }
   }
   const kindEndpointTotals: Record<string, number> = {};
   const kindEndpointPriority: Record<string, Array<[number, string]>> = {};
-  for (const [k, list] of kindEndpointGroups) {
+  const kindEndpointNewest: Record<string, Array<[number, number, string]>> = {};
+  for (const [k, list] of kindEndpointPrio) {
     if (list.length > 400) {
       kindEndpointTotals[k] = list.length;
       kindEndpointPriority[k] = pickPrioCps(list);
+      kindEndpointNewest[k] = pickNewestCps(kindEndpointNew.get(k) ?? []);
     }
   }
   const kindSignalTotals: Record<string, number> = {};
   const kindSignalPriority: Record<string, Array<[number, string]>> = {};
-  for (const [k, list] of kindSignalGroups) {
+  const kindSignalNewest: Record<string, Array<[number, number, string]>> = {};
+  for (const [k, list] of kindSignalPrio) {
     if (list.length > 400) {
       kindSignalTotals[k] = list.length;
       kindSignalPriority[k] = pickPrioCps(list);
+      kindSignalNewest[k] = pickNewestCps(kindSignalNew.get(k) ?? []);
+    }
+  }
+  const endpointSignalTotals: Record<string, number> = {};
+  const endpointSignalPriority: Record<string, Array<[number, string]>> = {};
+  const endpointSignalNewest: Record<string, Array<[number, number, string]>> = {};
+  for (const [k, list] of endpointSignalPrio) {
+    if (list.length > 400) {
+      endpointSignalTotals[k] = list.length;
+      endpointSignalPriority[k] = pickPrioCps(list);
+      endpointSignalNewest[k] = pickNewestCps(endpointSignalNew.get(k) ?? []);
     }
   }
   const signalDecFalseTotals: Record<string, number> = {};
@@ -1669,6 +1680,7 @@ async function buildCorpusInMemory() {
       endpoint: endpointTotals,
       kindEndpoint: kindEndpointTotals,
       kindSignal: kindSignalTotals,
+      endpointSignal: endpointSignalTotals,
       signalDecFalse: signalDecFalseTotals,
     },
     subtypeToCancer: singleCancer.subtype ?? {},
@@ -1694,7 +1706,11 @@ async function buildCorpusInMemory() {
     endpointPriority,
     endpointNewest,
     kindEndpointPriority,
+    kindEndpointNewest,
     kindSignalPriority,
+    kindSignalNewest,
+    endpointSignalPriority,
+    endpointSignalNewest,
     signalDecFalsePriority,
     signalDecFalseNewest: signalDecFalseNewestMap,
   };

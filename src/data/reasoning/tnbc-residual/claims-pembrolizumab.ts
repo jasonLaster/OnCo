@@ -123,7 +123,7 @@ export const pembrolizumabClaims: ClaimInput[] = [
   },
   {
     id: "checkpoint-instead-of-capecitabine-residual-without-io",
-    statement: "Before neoadjuvant immunotherapy was standard, replacing capecitabine with nivolumab plus ipilimumab did not improve disease-free survival (BREASTIMMUNE-03 hazard ratio 0.84, 95% CI 0.45 to 1.59) and caused more grade 3 or higher immune-related adverse events (21 of 45 against 0 of 50).",
+    statement: "Before neoadjuvant immunotherapy was standard, replacing capecitabine with nivolumab plus ipilimumab did not demonstrate an improvement in disease-free survival before early termination (BREASTIMMUNE-03 hazard ratio 0.84, 95% CI 0.45 to 1.59) and caused more grade 3 or higher immune-related adverse events (21 of 45 against 0 of 50).",
     kind: "effect",
     situation: { ...RESIDUAL_AFTER_IO, neoadjuvantImmunotherapy: ["not-given"], pathologicResponse: ["rcb-ii", "rcb-iii"] },
     outcome: { endpoint: "disease-free-survival" },

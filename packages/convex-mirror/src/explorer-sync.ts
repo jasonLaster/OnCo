@@ -10,7 +10,9 @@
  */
 import { execFileSync } from "node:child_process";
 import { parseArgs } from "node:util";
+import type { ArgumentGraph, AssumptionRef, AssumptionStatus, Claim, ModelInput } from "../../../src/lib/reasoning/argument";
 import { STRATEGY_COMPONENTS } from "../../../src/lib/reasoning/intervention";
+import { dimensionLabel, dimensionValueLabel } from "../../../src/lib/reasoning/reasoning-labels";
 import { canonical } from "../convex/lib/canonical.js";
 import { COLLECTIONS } from "../convex/lib/collections.js";
 import {
@@ -130,6 +132,44 @@ export type ClaimDecisionRef = {
   title: string;
 };
 
+export type ClaimAssumptionSummary = {
+  id: string;
+  kind: string;
+  statement: string;
+  from: string[];
+  bridges: string[];
+  carries: string;
+  failsTo: string;
+  status: AssumptionStatus;
+  untestedPer?: string | null;
+  warrant?: string[];
+  parameter?: { value: number; unit: string; basis: string; claim?: string; note?: string } | null;
+  sourceSummary?: string | null;
+  targetSummary?: string | null;
+};
+
+export type ClaimCompositionScenario = {
+  label: string;
+  valuePercent: number;
+  kind: "central" | "assumption-fails" | "ci-lower" | "ci-upper";
+  assumption?: AssumptionRef | null;
+};
+
+export type ClaimCompositionSummary = {
+  inputId: string;
+  label: string;
+  endpoint: string;
+  timeOrigin: string;
+  landmarkValue: number;
+  landmarkUnit: string;
+  baselineClaimId: string;
+  baselineGroup: string;
+  baselinePercent: number;
+  centralPercent: number;
+  standing: string;
+  scenarios: ClaimCompositionScenario[];
+};
+
 export type ClaimEvidenceRef = ConflictFields & {
   resultId: string;
   key: string;
@@ -176,6 +216,9 @@ export type ExplorerClaimDoc = ConflictFields & {
   premiseHasConflict: boolean;
   isExtrapolated: boolean;
   extrapolatedFrom?: string;
+  hasTypedAssumptions?: boolean;
+  assumptionsJson?: string;
+  compositionsJson?: string;
   rcbDirect: boolean;
   priorityScore: number;
   paperYearSort: number;
@@ -569,6 +612,95 @@ export type ClaimEvidenceMeta = ConflictFields & {
   isSafetyResult?: boolean;
 };
 
+const summaryLabels: Record<string, Record<string, string>> = {
+  receptorStatus: SUBTYPE_LABELS, phase: SETTING_LABELS, pathologicResponse: RCB_LABELS, endpoint: ENDPOINT_LABELS,
+};
+
+function situationSummary(claim: Claim, bridges: string[]): string {
+  const { cancer, ...situation } = claim.situation;
+  // Put the differences first so they remain visible even on a long, tightly restricted population.
+  const fields: Record<string, unknown> = { ...situation, ...claim.outcome };
+  let summary = humanizeSlug(cancer);
+  for (const key of new Set([...bridges, ...Object.keys(situation)])) {
+    const values = asStrings(fields[key]).map(v => summaryLabels[key]?.[v] ?? dimensionValueLabel(key, v));
+    if (!values.length) continue;
+    const part = ` · ${dimensionLabel(key)} — ${values.join(" / ")}`;
+    if (bridges.includes(key) || summary.length + part.length <= 180) summary += part;
+  }
+  return clip(summary, 240);
+}
+
+const percent = (value: number) => Number(value.toFixed(1));
+
+function compositionSummary(g: ArgumentGraph, input: ModelInput): ClaimCompositionSummary | undefined {
+  if (!input.composition) return;
+  const { baseline, estimand } = input.composition;
+  const estimate = g.composeEstimate(input);
+  // The Explorer contract requires point estimates. Never turn a refusal, range or unknown into a number.
+  if (!estimate.valid || estimate.baseline === undefined || estimate.central === undefined) return;
+  const centralPercent = percent(estimate.central);
+  const scenarios: ClaimCompositionScenario[] = [{ label: "Central estimate", kind: "central", valuePercent: centralPercent }];
+  for (const s of estimate.scenarios) {
+    if (s.value === undefined) continue;
+    scenarios.push({
+      label: s.note,
+      kind: s.kind === "fails-to" ? "assumption-fails" : s.kind,
+      valuePercent: percent(s.value),
+      ...(s.assumption ? { assumption: s.assumption } : {}),
+    });
+  }
+  return {
+    inputId: input.id, label: input.label, endpoint: estimand.endpoint, timeOrigin: estimand.timeOrigin,
+    landmarkValue: estimand.landmark.value, landmarkUnit: estimand.landmark.unit,
+    baselineClaimId: baseline.claim, baselineGroup: baseline.group, baselinePercent: percent(estimate.baseline),
+    centralPercent, standing: g.inputStanding(input).verdict, scenarios,
+  };
+}
+
+/** Keep the worked examples out of the live decision models and canonical evidence rows. */
+export async function buildTransferabilityIndex() {
+  const { argumentGraph, argumentData } = await import("../../../src/data/reasoning/index");
+  const { composedInputs, compositionClaims } = await import("../../../src/data/reasoning/tnbc-residual/compositions");
+  const { ClaimSchema, ModelInputSchema } = await import("../../../src/lib/reasoning/argument");
+  const live = argumentGraph();
+  const g = live.derive({
+    ...argumentData,
+    claims: [...argumentData.claims, ...compositionClaims.filter(c => !live.claims.has(c.id)).map(c => ClaimSchema.parse(c))],
+    inputs: [...argumentData.inputs, ...composedInputs.filter(i => !live.inputs.some(x => x.id === i.id)).map(i => ModelInputSchema.parse(i))],
+  });
+  const assumptions = new Map<string, ClaimAssumptionSummary[]>();
+  for (const c of g.claims.values()) {
+    if (!c.assumptions?.length) continue;
+    assumptions.set(c.id, c.assumptions.map(a => {
+      const sources = a.from.flatMap(id => {
+        const premise = g.claims.get(id);
+        return premise ? [situationSummary(premise, a.bridges)] : [];
+      });
+      return {
+        ...a,
+        status: g.assumptionStatus({ claim: c.id, assumption: a.id }),
+        sourceSummary: clip([...new Set(sources)].join(" | "), 360) || null,
+        targetSummary: situationSummary(c, a.bridges),
+        untestedPer: a.untestedPer ?? null, warrant: a.warrant ?? [], parameter: a.parameter ?? null,
+      };
+    }));
+  }
+  const compositions = new Map<string, ClaimCompositionSummary[]>();
+  for (const input of g.inputs) {
+    if (!input.composition) continue;
+    const summary = compositionSummary(g, input);
+    if (!summary) continue;
+    const { baseline, modifiers } = input.composition;
+    const owners = new Set([input.claim, baseline.claim, ...[baseline, ...modifiers].flatMap(m => m.via.map(ref => ref.claim))]);
+    for (const id of owners) if (id) compositions.set(id, [...(compositions.get(id) ?? []), summary]);
+  }
+  return { assumptions, compositions };
+}
+
+function bridgeLabel(assumptions: ClaimAssumptionSummary[] | undefined) {
+  if (assumptions?.length) return "Bridges " + [...new Set(assumptions.flatMap(a => a.bridges))].join(", ");
+}
+
 /** Pure helper: extract all structured clinical, therapeutic & proof-chain facets from a claim record. */
 export function buildClaimFacetDoc(
   sliceId: string,
@@ -582,6 +714,7 @@ export function buildClaimFacetDoc(
     defeatersForClaim?: (claimId: string, resultIds: readonly string[]) => ClaimDefeaterSummary[];
     premiseSummary?: (premiseId: string) => ClaimPremiseSummary | undefined;
     decisionsForClaim?: (claimId: string) => ClaimDecisionRef[];
+    transferability?: Awaited<ReturnType<typeof buildTransferabilityIndex>>;
   },
 ): ExplorerClaimDoc {
   const sit = (claim.situation && typeof claim.situation === "object" ? claim.situation : {}) as Record<string, unknown>;
@@ -657,8 +790,13 @@ export function buildClaimFacetDoc(
   const evList = claimEvidence(claim.evidence);
   let primaryEv: ClaimEvidenceMeta | undefined;
   let conflict: ConflictFields | undefined;
-  let isExtrapolated = false;
-  let extrapolatedFrom: string | undefined;
+  const assumptions = lookups.transferability?.assumptions.get(claimId);
+  if (Array.isArray(claim.assumptions) && claim.assumptions.length && !assumptions?.length) {
+    throw new Error(`Missing transferability summaries for typed claim ${claimId}`);
+  }
+  const compositions = lookups.transferability?.compositions.get(claimId);
+  let extrapolatedFrom = bridgeLabel(assumptions);
+  let isExtrapolated = Boolean(extrapolatedFrom);
   const resultEvMetas: ClaimEvidenceMeta[] = [];
   const evidenceRefs: ClaimEvidenceRef[] = [];
   for (const ev of evList) {
@@ -862,6 +1000,8 @@ export function buildClaimFacetDoc(
     premiseHasConflict,
     isExtrapolated,
     ...(extrapolatedFrom ? { extrapolatedFrom } : {}),
+    ...(assumptions?.length ? { hasTypedAssumptions: true, assumptionsJson: JSON.stringify(assumptions) } : {}),
+    ...(compositions?.length ? { compositionsJson: JSON.stringify(compositions) } : {}),
     rcbDirect,
     priorityScore,
     paperYearSort,
@@ -1246,6 +1386,7 @@ export async function buildCorpusInMemory() {
   const claimLookups = {
     drugInfo: (id: string) => drugLookupMap.get(id),
     entityName: (id: string) => g.get(id)?.name,
+    transferability: await buildTransferabilityIndex(),
   };
 
   const facetCounts = {
@@ -1323,8 +1464,8 @@ export async function buildCorpusInMemory() {
         const evArr = claimEvidence(c.evidence);
         const noteSet = new Map<string, string>();
         let premiseConflict = false;
-        let premiseExtrapolated = false;
-        let premiseExtrapolatedFrom: string | undefined;
+        let premiseExtrapolatedFrom = bridgeLabel(claimLookups.transferability.assumptions.get(cid));
+        let premiseExtrapolated = Boolean(premiseExtrapolatedFrom);
         let resultOpenDefs = 0;
         const seenResDefIds = new Set<string>();
         for (const ev of evArr) {

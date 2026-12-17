@@ -10,6 +10,16 @@ import { pick } from "./lib/canonical.js";
 
 const conflictSummary = doc => pick(doc, ["conflictKind", "conflictAffectsEstimate"]);
 
+function summaryArray(json) {
+  if (!json) return [];
+  try {
+    const rows = JSON.parse(json);
+    return Array.isArray(rows) ? rows : [];
+  } catch {
+    return [];
+  }
+}
+
 const entityFields = {
   entityId: v.string(),
   kind: v.string(),
@@ -1480,6 +1490,9 @@ export const searchClaims = query({
           premiseHasConflict: Boolean(d.premiseHasConflict),
           isExtrapolated: Boolean(d.isExtrapolated),
           extrapolatedFrom: d.extrapolatedFrom ?? null,
+          hasTypedAssumptions: Boolean(d.hasTypedAssumptions),
+          assumptions: summaryArray(d.assumptionsJson),
+          compositions: summaryArray(d.compositionsJson),
           rcbDirect: Boolean(d.rcbDirect),
           inDecision: Boolean(d.inDecision),
           decisions: d.decisionsJson ? JSON.parse(d.decisionsJson) : [],

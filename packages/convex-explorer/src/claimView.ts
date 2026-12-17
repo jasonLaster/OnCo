@@ -1,4 +1,11 @@
-import type { ClaimDefeater, ClaimEvidenceItem, ClaimRow } from "./api";
+import type {
+  ClaimAssumptionSummary,
+  ClaimCompositionScenario,
+  ClaimCompositionSummary,
+  ClaimDefeater,
+  ClaimEvidenceItem,
+  ClaimRow,
+} from "./api";
 import { label, object, text } from "./format";
 
 /** Compare note text the way a reader would: case, spacing and a final full stop do not make two notes different. */
@@ -177,4 +184,141 @@ export function groupEvidence(items: ClaimEvidenceItem[]): StudyGroup[] {
     groups.set(id, group);
   });
   return [...groups.values()];
+}
+
+/* Typed transferability (docs/TRANSFERABILITY-ASSUMPTIONS.md). Every field is optional on older editions. */
+
+const ACRONYMS: Record<string, string> = {
+  brca: "BRCA",
+  her2: "HER2",
+  egfr: "EGFR",
+  pdl1: "PD-L1",
+  ild: "ILD",
+  rcb: "RCB",
+  ecog: "ECOG",
+  msi: "MSI",
+  hrd: "HRD",
+  alk: "ALK",
+  kras: "KRAS",
+};
+
+/** "neoadjuvantImmunotherapy", "time-origin" or "germlineBrca" as words: "neoadjuvant immunotherapy", "germline BRCA". */
+export function humanize(raw: string, capital = true) {
+  const words = raw
+    .trim()
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map(w => ACRONYMS[w.toLowerCase()] ?? w.toLowerCase());
+  const out = words.join(" ");
+  return capital && out ? out[0]!.toUpperCase() + out.slice(1) : out;
+}
+
+const TRANSFER_KIND: Record<string, string> = {
+  "effect-homogeneity": "Effect homogeneity",
+  "baseline-exchangeability": "Baseline exchangeability",
+  "hazard-shape": "Hazard shape",
+  "clock-shift": "Clock shift",
+  "endpoint-equivalence": "Endpoint equivalence",
+  "constant-effect": "Constant effect",
+  "modifier-independence": "Modifier independence",
+  "effect-attenuation": "Effect attenuation",
+  mechanism: "Mechanism",
+  "exposure-equivalence": "Exposure equivalence",
+};
+export const transferKindLabel = (kind: string) => TRANSFER_KIND[kind] ?? humanize(kind);
+
+const CARRIES: Record<string, string> = {
+  "relative-effect": "relative effect",
+  "absolute-risk": "absolute risk",
+  "hazard-shape": "hazard shape",
+  "null-effect": "null effect",
+  "direction-only": "direction only",
+};
+export const carriesLabel = (scale: string) => "Carries " + (CARRIES[scale] ?? humanize(scale, false));
+
+const FAILS_TO: Record<string, string> = {
+  "no-effect": "no effect",
+  "smaller-effect": "smaller effect",
+  "source-does-not-apply": "source does not apply",
+  "unknown-direction": "direction unknown",
+};
+export const failsToLabel = (failsTo: string) => "If wrong: " + (FAILS_TO[failsTo] ?? humanize(failsTo, false));
+
+/** The differences an assumption crosses, as one phrase: "Bridges: pathologic response, phase, time origin". */
+export const bridgesLabel = (bridges: string[]) =>
+  bridges.length ? "Bridges: " + bridges.map(b => humanize(b, false)).join(", ") : "";
+
+export type AssumptionStatus = ClaimAssumptionSummary["status"];
+const ASSUMPTION_STATUS: Record<AssumptionStatus, string> = {
+  contested: "Contested",
+  qualified: "Qualified",
+  unchallenged: "Unchallenged",
+};
+/** A status this client does not know is shown as qualified, never as unchallenged. */
+export const assumptionStatus = (status: string): AssumptionStatus =>
+  status in ASSUMPTION_STATUS ? (status as AssumptionStatus) : "qualified";
+export const assumptionStatusLabel = (status: string) => ASSUMPTION_STATUS[assumptionStatus(status)];
+
+/** The bridge's status is its weakest assumption's; the detail counts each status in order of concern. */
+export function bridgeSummary(assumptions: Pick<ClaimAssumptionSummary, "status">[]) {
+  const counts: Record<AssumptionStatus, number> = { contested: 0, qualified: 0, unchallenged: 0 };
+  for (const a of assumptions) counts[assumptionStatus(a.status)]++;
+  const status: AssumptionStatus = counts.contested ? "contested" : counts.qualified ? "qualified" : "unchallenged";
+  const detail = (Object.keys(counts) as AssumptionStatus[])
+    .filter(k => counts[k])
+    .map(k => `${counts[k]} ${k}`)
+    .join(" · ");
+  return { status, counts, detail, total: assumptions.length };
+}
+
+/** "event-free-survival" keeps its compound: "event-free survival". */
+export const endpointPhrase = (endpoint: string) => humanize(endpoint, false).replace(/ free\b/g, "-free");
+
+/** "36-month event-free survival": the landmark and endpoint a composed figure estimates. */
+export function estimandLabel(c: Pick<ClaimCompositionSummary, "landmarkValue" | "landmarkUnit" | "endpoint">) {
+  const unit = humanize(c.landmarkUnit ?? "", false).replace(/s$/, "");
+  const landmark = Number.isFinite(c.landmarkValue) && unit ? `${c.landmarkValue}-${unit}` : "";
+  return [landmark, endpointPhrase(c.endpoint ?? "")].filter(Boolean).join(" ");
+}
+
+export const percent = (value: number) => (Number.isFinite(value) ? value.toFixed(1) + "%" : "Not given");
+
+const STANDING: Record<string, string> = { contested: "Contested", conditional: "Conditional" };
+export const standingLabel = (standing: string) => STANDING[standing] ?? humanize(standing);
+/** Tone for a standing: contested is a warning; anything else composed is still only conditional. */
+export const standingTone = (standing: string) => (standing === "contested" ? "contested" : "qualified");
+
+const SCENARIO_KIND: Record<ClaimCompositionScenario["kind"], string> = {
+  central: "Central",
+  "assumption-fails": "If an assumption fails",
+  "ci-lower": "95% CI bound",
+  "ci-upper": "95% CI bound",
+};
+export const scenarioKindLabel = (kind: string) => SCENARIO_KIND[kind as ClaimCompositionScenario["kind"]] ?? humanize(kind);
+const SCENARIO_ORDER: Record<string, number> = { central: 0, "assumption-fails": 1, "ci-lower": 2, "ci-upper": 2 };
+
+/**
+ * A composed estimate as a reader needs it: what it estimates, every scenario with the central one first, and the
+ * span of the interval scenarios. The span is taken from the figures, not from which bound is called lower, because
+ * a lower hazard ratio gives a higher survival rate.
+ */
+export function compositionView(c: ClaimCompositionSummary) {
+  const scenarios = (c.scenarios ?? [])
+    .map((s, i) => ({ s, i }))
+    .sort((a, b) => (SCENARIO_ORDER[a.s.kind] ?? 3) - (SCENARIO_ORDER[b.s.kind] ?? 3) || a.i - b.i)
+    .map(({ s }) => s);
+  const bounds = scenarios
+    .filter(s => s.kind === "ci-lower" || s.kind === "ci-upper")
+    .map(s => s.valuePercent)
+    .filter(Number.isFinite);
+  const ciRange = bounds.length >= 2 ? ([Math.min(...bounds), Math.max(...bounds)] as const) : null;
+  return {
+    estimand: estimandLabel(c),
+    timeOrigin: c.timeOrigin ? humanize(c.timeOrigin, false) : "",
+    scenarios,
+    ciRange,
+    standing: standingLabel(c.standing),
+    tone: standingTone(c.standing),
+  };
 }

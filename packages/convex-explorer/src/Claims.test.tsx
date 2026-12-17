@@ -1,8 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { annotationsFor, preferred } from "./annotations";
-import { ClaimCard } from "./Claims";
-import type { ClaimFacets, ClaimRow } from "./api";
+import { ClaimCard, COMPOSED_NOTE, bridgeAnchor } from "./Claims";
+import type { ClaimCompositionSummary, ClaimFacets, ClaimRow } from "./api";
 
 const facets: ClaimFacets = {
   cancers: [{ value: "breast-cancer", label: "Breast cancer", count: 4304 }],
@@ -395,5 +395,210 @@ describe("scannable claim cards", () => {
     expect(out).toContain("Source quote (abstract)");
     expect(out).toContain("All 58/297 (19.5%)");
     expect(out).not.toContain("Verbatim");
+  });
+});
+
+const carryOver: ClaimRow = {
+  ...synthesisRow,
+  key: "tnbc-residual/capecitabine-effect-carries-over-after-io",
+  group: "tnbc-residual",
+  sliceId: "tnbc-residual",
+  claimId: "capecitabine-effect-carries-over-after-io",
+  statement: "Capecitabine's survival benefit in residual TNBC is carried over to people who had neoadjuvant pembrolizumab.",
+  isExtrapolated: true,
+  extrapolatedFrom: "Cross-trial extrapolation",
+  inDecision: false,
+  decisions: [],
+  premises: [
+    {
+      id: "capecitabine-dfs-residual-tnbc-without-io",
+      sliceId: "tnbc-residual",
+      kind: "effect",
+      statement: "In CREATE-X, capecitabine lowered the hazard of disease-free survival events in residual TNBC.",
+      evidenceCount: 1,
+      searchesCount: 0,
+      openDefeatersCount: 0,
+      applicabilityNotes: [],
+    },
+  ],
+  body: { id: "capecitabine-effect-carries-over-after-io", kind: "translation" },
+  hasTypedAssumptions: true,
+  assumptions: [
+    {
+      id: "ratio-holds-after-io",
+      kind: "effect-homogeneity",
+      statement: "Capecitabine's relative effect measured after chemotherapy alone holds after chemotherapy with pembrolizumab.",
+      from: ["capecitabine-os-residual-tnbc-without-io", "capecitabine-dfs-residual-tnbc-without-io"],
+      bridges: ["neoadjuvantImmunotherapy"],
+      carries: "relative-effect",
+      failsTo: "no-effect",
+      status: "contested",
+      untestedPer: "no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab",
+      sourceSummary: "Residual TNBC after neoadjuvant chemotherapy alone",
+      targetSummary: "Residual TNBC after neoadjuvant chemotherapy with pembrolizumab",
+    },
+    {
+      id: "dfs-benefit-points-to-survival",
+      kind: "endpoint-equivalence",
+      statement: "The disease-free survival premise is read for the direction of capecitabine's effect on survival only.",
+      from: ["capecitabine-dfs-residual-tnbc-without-io"],
+      bridges: ["endpoint"],
+      carries: "direction-only",
+      failsTo: "source-does-not-apply",
+      status: "unchallenged",
+      warrant: ["dfs-os-surrogacy-tnbc"],
+      parameter: { value: 0.8, unit: "ratio", basis: "expert-judgement", note: "Illustrative parameter for the test." },
+    },
+  ],
+};
+
+const composition: ClaimCompositionSummary = {
+  inputId: "capecitabine-rcb2-efs-36m-composed",
+  label: "KEYNOTE-522 75.7% × CREATE-X 0.58 → 85.1%",
+  endpoint: "event-free-survival",
+  timeOrigin: "randomization",
+  landmarkValue: 36,
+  landmarkUnit: "months",
+  baselineClaimId: "residual-after-io-prognosis",
+  baselineGroup: "KEYNOTE-522 pembrolizumab arm, RCB-II",
+  baselinePercent: 75.7,
+  centralPercent: 85.1,
+  standing: "contested",
+  scenarios: [
+    { label: "Central", valuePercent: 85.1, kind: "central" },
+    {
+      label: "Capecitabine has no effect after immunotherapy",
+      valuePercent: 75.7,
+      kind: "assumption-fails",
+      assumption: { claim: "capecitabine-effect-carries-over-after-io", assumption: "ratio-holds-after-io" },
+    },
+    { label: "Hazard ratio at its upper limit (0.87)", valuePercent: 78.5, kind: "ci-upper" },
+    { label: "Hazard ratio at its lower limit (0.39)", valuePercent: 89.7, kind: "ci-lower" },
+  ],
+};
+
+const strip = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+
+describe("transferability bridge", () => {
+  const html = renderToStaticMarkup(<ClaimCard row={carryOver} facets={facets} onFilter={() => {}} />);
+  const plain = strip(html);
+  it("summarises the bridge by its weakest assumption and labels each one", () => {
+    expect(html).toContain('aria-label="Transferability bridge"');
+    expect(html).toContain('class="transfer-bridge is-contested"');
+    expect(plain).toContain("Transferability bridge Contested 2 typed assumptions · 1 contested · 1 unchallenged");
+    expect(html).toContain('<span class="badge transfer-status is-contested">Contested</span>');
+    expect(html).toContain('<span class="badge transfer-status is-unchallenged">Unchallenged</span>');
+  });
+  it("draws the source and target of the carried estimate", () => {
+    expect(html).toContain(
+      'title="Residual TNBC after neoadjuvant chemotherapy alone → Residual TNBC after neoadjuvant chemotherapy with pembrolizumab"',
+    );
+    expect(plain).toMatch(
+      /From Residual TNBC after neoadjuvant chemotherapy alone → carried to To Residual TNBC after neoadjuvant chemotherapy with pembrolizumab/,
+    );
+    // An assumption without summaries draws no line.
+    expect(html.match(/class="transfer-line"/g)).toHaveLength(1);
+  });
+  it("shows kind, scale, bridged differences and failure in words", () => {
+    for (const chip of [
+      "Effect homogeneity",
+      "Carries relative effect",
+      "Bridges: neoadjuvant immunotherapy",
+      "If wrong: no effect",
+      "Endpoint equivalence",
+      "Carries direction only",
+      "Bridges: endpoint",
+      "If wrong: source does not apply",
+    ])
+      expect(html).toContain(">" + chip + "</span>");
+    expect(html).not.toContain("effect-homogeneity<");
+    expect(html).toContain("Capecitabine&#x27;s relative effect measured after chemotherapy alone holds");
+  });
+  it("links the absence claim, premises and warrants to the claims list", () => {
+    expect(html).toContain(
+      'href="/claims?claimId=no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab"',
+    );
+    expect(plain).toContain("Untested: no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab →");
+    expect(html).toContain('href="/claims?claimId=capecitabine-os-residual-tnbc-without-io"');
+    expect(html).toContain('href="/claims?claimId=dfs-os-surrogacy-tnbc"');
+    // A premise on the card lends its statement as the link's tooltip.
+    expect(html).toContain(
+      'title="In CREATE-X, capecitabine lowered the hazard of disease-free survival events in residual TNBC."',
+    );
+    expect(plain).toContain("Sets 0.8 ratio · Expert judgement");
+  });
+  it("replaces the generic extrapolation pill with one that points at the bridge", () => {
+    expect(html).not.toContain("Extrapolated · Cross-trial extrapolation");
+    expect(html).toContain(">Typed transfer (2)</button>");
+    expect(html).toContain('class="badge badge-button badge-transfer is-contested"');
+    expect(html).toContain('id="' + bridgeAnchor(carryOver) + '"');
+    expect(bridgeAnchor(carryOver)).toBe("transfer-tnbc-residual-capecitabine-effect-carries-over-after-io");
+  });
+  it("shows a single assumption's status once, in the header", () => {
+    const one = renderToStaticMarkup(
+      <ClaimCard
+        row={{ ...carryOver, assumptions: [{ ...carryOver.assumptions![0]!, status: "qualified" }] }}
+        facets={facets}
+        onFilter={() => {}}
+      />,
+    );
+    expect(one).toContain('class="transfer-bridge is-qualified"');
+    expect(one.match(/>Qualified</g)).toHaveLength(1);
+    expect(strip(one)).toContain("1 typed assumption ");
+    expect(one).toContain(">Typed transfer (1)</button>");
+  });
+});
+
+describe("composed estimate", () => {
+  const row: ClaimRow = { ...carryOver, compositions: [composition] };
+  const html = renderToStaticMarkup(<ClaimCard row={row} facets={facets} onFilter={() => {}} />);
+  const plain = strip(html);
+  it("names what it estimates and how it stands", () => {
+    expect(html).toContain('aria-label="Composed estimate: KEYNOTE-522 75.7% × CREATE-X 0.58 → 85.1%"');
+    expect(html).toContain('<span class="badge composed-estimand">36-month event-free survival</span>');
+    expect(html).toContain('<span class="badge transfer-status is-contested">Contested</span>');
+    expect(plain).toContain("KEYNOTE-522 75.7% × CREATE-X 0.58 → 85.1%");
+  });
+  it("leads with the baseline and the central figure, then every scenario", () => {
+    expect(plain).toContain("Baseline 75.7% KEYNOTE-522 pembrolizumab arm, RCB-II");
+    expect(plain).toContain("Central scenario 85.1% if every assumption holds · clock from randomization");
+    expect(html).toContain('href="/claims?claimId=residual-after-io-prognosis"');
+    expect(plain).toContain(" Central 85.1% ");
+    expect(plain).not.toContain("Central Central");
+    expect(plain).toContain("If an assumption fails Capecitabine has no effect after immunotherapy ratio-holds-after-io 75.7%");
+    expect(plain).toContain("Hazard ratio at its upper limit (0.87) 78.5%");
+    expect(plain).toContain("Hazard ratio at its lower limit (0.39) 89.7%");
+    expect(plain).toContain("Across the ratio&#x27;s 95% confidence interval 78.5%–89.7%");
+  });
+  it("says it is a conditional scenario, not a measured rate", () => {
+    expect(html).toContain(COMPOSED_NOTE);
+    expect(COMPOSED_NOTE).toContain("not a directly measured trial rate");
+  });
+  it("marks a conditional standing in the qualified tone", () => {
+    const conditional = renderToStaticMarkup(
+      <ClaimCard row={{ ...row, compositions: [{ ...composition, standing: "conditional" }] }} facets={facets} onFilter={() => {}} />,
+    );
+    expect(conditional).toContain('class="composed-estimate is-qualified"');
+    expect(conditional).toContain(">Conditional</span>");
+  });
+});
+
+describe("editions without typed transferability", () => {
+  it("render exactly as before when assumptions and compositions are absent or empty", () => {
+    const legacy: ClaimRow = { ...synthesisRow, isExtrapolated: true, extrapolatedFrom: "Cross-trial extrapolation" };
+    const before = renderToStaticMarkup(<ClaimCard row={legacy} facets={facets} onFilter={() => {}} />);
+    const empty = renderToStaticMarkup(
+      <ClaimCard
+        row={{ ...legacy, hasTypedAssumptions: false, assumptions: [], compositions: [] }}
+        facets={facets}
+        onFilter={() => {}}
+      />,
+    );
+    expect(empty).toBe(before);
+    expect(before).toContain("Extrapolated · Cross-trial extrapolation");
+    expect(before).toContain("Key assumption");
+    expect(before).not.toContain("Transferability bridge");
+    expect(before).not.toContain("Typed transfer");
+    expect(before).not.toContain("Composed estimate");
   });
 });

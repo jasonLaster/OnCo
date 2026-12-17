@@ -72,6 +72,50 @@ export type ClaimEvidenceItem = {
   conflictAffectsEstimate?: boolean | null;
   body: Fields | null;
 };
+/** A typed transferability assumption on a claim (docs/TRANSFERABILITY-ASSUMPTIONS.md). Newer editions only. */
+export type ClaimAssumptionSummary = {
+  id: string;
+  /** TRANSFER_KINDS, e.g. "effect-homogeneity", "baseline-exchangeability", "endpoint-equivalence". */
+  kind: string;
+  statement: string;
+  /** Premise claim ids the estimate is carried from. */
+  from: string[];
+  /** The differences it crosses, as situation dimensions or "endpoint", "timeOrigin" and the like. */
+  bridges: string[];
+  /** "relative-effect" | "absolute-risk" | "hazard-shape" | "null-effect" | "direction-only". */
+  carries: string;
+  /** "no-effect" | "smaller-effect" | "source-does-not-apply" | "unknown-direction". */
+  failsTo: string;
+  status: "contested" | "qualified" | "unchallenged";
+  /** The absence claim whose searches found no direct test. */
+  untestedPer?: string | null;
+  /** Claims that argue the assumption holds. */
+  warrant?: string[];
+  parameter?: { value: number; unit: string; basis: string; claim?: string; note?: string } | null;
+  sourceSummary?: string | null;
+  targetSummary?: string | null;
+};
+export type ClaimCompositionScenario = {
+  label: string;
+  valuePercent: number;
+  kind: "central" | "assumption-fails" | "ci-lower" | "ci-upper";
+  assumption?: { claim: string; assumption: string } | null;
+};
+/** A model input composed from a baseline rate and carried ratios. Conditional: never a measured trial rate. */
+export type ClaimCompositionSummary = {
+  inputId: string;
+  label: string;
+  endpoint: string;
+  timeOrigin: string;
+  landmarkValue: number;
+  landmarkUnit: string;
+  baselineClaimId: string;
+  baselineGroup: string;
+  baselinePercent: number;
+  centralPercent: number;
+  standing: string;
+  scenarios: ClaimCompositionScenario[];
+};
 export type ClaimRow = Row & {
   sliceId: string;
   claimId: string;
@@ -117,6 +161,10 @@ export type ClaimRow = Row & {
   comparatorDrugs?: string[] | null;
   conflictKind?: string | null;
   conflictAffectsEstimate?: boolean | null;
+  /** Optional (newer editions): typed transferability assumptions and the composed estimates the claim holds. */
+  hasTypedAssumptions?: boolean | null;
+  assumptions?: ClaimAssumptionSummary[];
+  compositions?: ClaimCompositionSummary[];
 };
 export type ClaimSort = "priority" | "relevance" | "newest";
 export type ClaimSearchArgs = {

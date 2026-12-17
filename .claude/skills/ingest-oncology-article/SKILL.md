@@ -93,7 +93,16 @@ workflow stage 3 for model, test and timing details, especially time-specific ha
 - Use dated `src/data/paper-results-fulltext-pool<N>-<area>-<date>.json` and
   `src/data/reasoning/ingestion-backfill-pool<N>-<area>-<date>.ts`. Append only the kit's registry line.
   Never read `paperResults` at import, copy a loop or edit `paper-results.ts` or `reasoning/index.ts` for a pool.
-- Bind each citable result to the exact situation and endpoint. Leave unrepresentable populations unbound.
+- Bind each citable result to the exact situation and endpoint. Read the endpoint's comment in
+  `src/lib/reasoning/argument-schema.ts` before binding; if no exact endpoint matches (e.g. time to next
+  treatment is not `time-to-treatment` and stable disease/disease control is not `objective-response`),
+  leave the result unbound at paper level. Leave unrepresentable populations unbound.
+  Give the declared primary endpoint (including phase 1 safety) a claim even when the enrolled population
+  is mixed, using a union binding with an explicit population note.
+  Make `nAnalysed` specific to the exact model or contrast rather than copying a larger parent cohort `n`.
+  Recompute any 2×2 Fisher/chi-square p-value from printed counts and record a `sourceConflict` when it
+  does not reproduce. For simulation or modelling papers, encode one row per table row, attach an `open`
+  defeater, and explicitly label any restated model input.
   Cite from a claim and give a plain-language defeater for each limitation, including post hoc, no alpha,
   interim, small adaptive arms and nested populations. Override default randomised-effect rules for descriptive,
   single-arm, prognostic and modifier readings. Mark uncontrolled comparisons with `uncontrolled` (stage 4).

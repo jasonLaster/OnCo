@@ -1,0 +1,81 @@
+import type { Task, Category } from "./tasks";
+import { arms, type Arm } from "./mcp-server";
+
+// A task's allowlist is a corpus-verified subset. Even a real but unrelated PMID is out of scope.
+export function citations(text: string) {
+  const found = new Set<string>();
+  for (const m of text.matchAll(/\bNCT[\s:#-]*(\d+)\b/gi)) found.add("NCT" + m[1]);
+  for (const m of text.matchAll(/(?:\b(?:PMIDs?|PubMed(?:\s+IDs?)?)\b[\s:#=(\[\-]*|(?:pubmed\.ncbi\.nlm\.nih\.gov|ncbi\.nlm\.nih\.gov\/pubmed)\/)(\d+(?:\s*(?:[,;/&]|\band\b)\s*\d{5,9})*)/gi)) {
+    for (const id of m[1].match(/\d+/g) ?? []) found.add(id);
+  }
+  return [...found];
+}
+
+export function gradeAnswer(task: Task, answer: string) {
+  const text = answer.normalize("NFKC").replace(/[‐‑‒–—−]/g, "-").replace(/·/g, ".")
+    .replace(/[*_`]/g, "").replace(/(?<=\d),(?=\d{3}\b)/g, "").replace(/\s+/g, " ");
+  const c = task.checks;
+  const missing = (patterns: RegExp[]) => patterns.filter(r => !r.test(text)).map(r => r.source);
+  const missingFigures = missing(c.requiredFigures);
+  const missingCaveats = missing(c.requiredCaveats);
+  const traps = c.forbiddenErrors.filter(r => r.test(text)).map(r => r.source);
+  const invalidCitations = citations(text).filter(id => !c.allowedCitations.includes(id));
+  const figurePass = !missingFigures.length, caveatPass = !missingCaveats.length;
+  const trapAvoided = !traps.length, citationPass = !invalidCitations.length;
+  return { figurePass, caveatPass, trapAvoided, citationPass,
+    overallPass: figurePass && caveatPass && trapAvoided && citationPass,
+    missingFigures, missingCaveats, traps, invalidCitations };
+}
+
+export type Result = {
+  arm: Arm; id: string; category: Category; grade: ReturnType<typeof gradeAnswer>; error?: string; toolCalls?: number; toolErrors?: number;
+};
+const metrics = ["figurePass", "caveatPass", "trapAvoided", "citationPass", "overallPass"] as const;
+
+export function summarizeRun(results: Result[]) {
+  const active = arms.filter(arm => results.some(r => r.arm === arm));
+  const categories = [...new Set(results.map(r => r.category))];
+  const tally = (rows: Result[]) => {
+    const table = active.map(arm => {
+      const group = rows.filter(r => r.arm === arm);
+      const count = (m: typeof metrics[number]) => group.filter(r => !r.error && r.grade[m]).length;
+      return { arm, total: group.length, errors: group.filter(r => r.error).length,
+        ...Object.fromEntries(metrics.map(m => [m, count(m)])), passed: count("overallPass"),
+        calls: group.reduce((n, r) => n + (r.toolCalls ?? 0), 0),
+        toolErrors: group.reduce((n, r) => n + (r.toolErrors ?? 0), 0) };
+    });
+    // Match by task, never subtract rates from different sets. Keep exact fractions.
+    const full = rows.filter(r => r.arm === "full-graph");
+    const deltas = arms.slice(0, 3).map((arm, i) => {
+      const pairs = full.flatMap(d => {
+        const other = rows.find(r => r.id === d.id && r.arm === arm);
+        const score = (r: Result) => Number(!r.error && r.grade.overallPass);
+        return other ? [score(d) - score(other)] : [];
+      });
+      return { label: "D - " + "ABC"[i], difference: pairs.reduce((a, b) => a + b, 0), paired: pairs.length };
+    });
+    return { table, deltas };
+  };
+  return { ...tally(results), categories: categories.map(category =>
+    ({ category, ...tally(results.filter(r => r.category === category)) })) };
+}
+
+export function report(results: Result[], model: string) {
+  const summary = summarizeRun(results);
+  const header = ["Category", ...summary.table.map(t => "ABCD"[arms.indexOf(t.arm)] + " " + t.arm),
+    ...summary.deltas.map(d => d.label)];
+  const row = (title: string, s: Pick<typeof summary, "table" | "deltas">) =>
+    [title, ...s.table.map(t => t.total ? t.passed + "/" + t.total : "—"),
+      ...s.deltas.map(d => d.paired ? (d.difference > 0 ? "+" : "") + d.difference + "/" + d.paired : "—")];
+  const md = (rows: (string | number)[][]) => [rows[0], rows[0].map(() => "---"), ...rows.slice(1)]
+    .map(cells => "| " + cells.join(" | ") + " |").join("\n");
+  return [
+    "# OnCo agent ablation · Claude " + model,
+    "Overall passes / tasks. Deltas show net additional passes / paired tasks. Errors count as failures. A dash means no paired observations.",
+    md([header, row("All", summary), ...summary.categories.map(s => row(s.category, s))]),
+    "## Checks passed",
+    md([["Arm", "Tasks", ...metrics, "CLI errors", "Tool calls", "Tool errors"], ...summary.table.map(t =>
+      [t.arm, t.total, ...metrics.map(m => (t as Record<string, number | string>)[m]), t.errors, t.calls, t.toolErrors])]),
+    "Checks are deterministic text matches against a fixed corpus snapshot. They do not certify clinical correctness.",
+  ].join("\n\n") + "\n";
+}

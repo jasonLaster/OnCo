@@ -1,0 +1,96 @@
+import { argumentGraph, decisionModels } from "../../src/data/reasoning";
+import { interventionKey } from "../../src/lib/reasoning/argument";
+import { compareOptionsForBoard, envelopeGraph } from "../../src/lib/reasoning/tumor-board";
+import { resolveCohortEnvelope } from "../../src/lib/reasoning/enrolment-envelope";
+import { validatePlan } from "../../src/lib/reasoning/reasoner";
+import { SituationSchema } from "../../src/lib/reasoning/situation";
+import { rank, type Args } from "./corpus";
+
+function search(a: Args) {
+  const g = argumentGraph();
+  const hits: { id: string; kind: string; statement: string; keywords: string }[] = [];
+  for (const c of g.claims.values()) {
+    if ((a.kind && a.kind !== c.kind) || (a.cancer && c.situation.cancer !== a.cancer)) continue;
+    const drugs = [...c.intervention, ...c.comparator].map(interventionKey);
+    if (a.drug && !drugs.includes(a.drug)) continue;
+    const refs = c.evidence.flatMap(e => e.result ? [e.result, g.results.get(e.result)?.pmid] : []);
+    hits.push({ id: c.id, kind: c.kind, statement: c.statement,
+      keywords: [c.situation.cancer, ...drugs, ...refs, ...c.searches.flatMap(s => s.ongoingTrials)].join(" ") });
+  }
+  if ((!a.kind || a.kind === "cohort") && !a.drug && !a.cancer) {
+    for (const c of g.cohorts.values()) hits.push({ id: c.id, kind: "cohort", statement: c.description, keywords: c.trial ?? "" });
+  }
+  if (!a.kind || a.kind === "model") {
+    for (const m of decisionModels) {
+      if (a.cancer && m.situation.cancer !== a.cancer) continue;
+      const drugs = m.options.flatMap(o => o.intervention.map(interventionKey));
+      if (a.drug && !drugs.includes(a.drug)) continue;
+      hits.push({ id: m.id, kind: "model", statement: m.situation.cancer,
+        keywords: [...drugs, ...m.options.map(o => o.label)].join(" ") });
+    }
+  }
+  return rank(hits, a, h => [h.id, h.statement, h.keywords].join(" "))
+    .map(({ id, kind, statement }) => ({ id, kind, statement }));
+}
+
+function trace(key: string) {
+  const g = argumentGraph();
+  const queue = g.results.has(key) ? [key] : [...g.results].filter(([, r]) => r.pmid === key).map(([id]) => id);
+  const seen = new Set<string>();
+  const chain = [];
+  for (const id of queue) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const row = g.results.get(id);
+    if (!row) continue;
+    const { pmid, result } = row;
+    const supersedes = "supersedes" in result ? result.supersedes : undefined;
+    const supersededBy = g.supersededBy(id);
+    chain.push({ id, pmid, supersedes, supersededBy,
+      endpoint: "endpoint" in result ? result.endpoint : undefined,
+      estimate: "estimate" in result ? result.estimate : undefined,
+      cohort: "cohort" in result ? result.cohort : undefined });
+    if (supersedes) queue.push(supersedes);
+    if (supersededBy) queue.push(supersededBy);
+  }
+  return chain;
+}
+
+export function reason(name: string, a: Args) {
+  const g = argumentGraph();
+  const id = a.id ?? "";
+  switch (name) {
+    case "search_claims": return search(a);
+    case "get_claim": {
+      const c = g.claims.get(id);
+      if (!c) return null;
+      return { ...c, defeaters: g.defeatersOn(c), doubts: g.doubts(c),
+        ongoingTrials: c.searches.flatMap(s => s.ongoingTrials ?? []),
+        evidence: c.evidence.map(e => ({ ...e, gaps: g.lineGaps(c, e),
+          cited: e.result ? g.results.get(e.result) : undefined })) };
+    }
+    case "get_cohort": {
+      const eg = envelopeGraph(g);
+      const cohort = eg.cohorts.get(id);
+      return cohort ? { ...cohort, envelope: resolveCohortEnvelope(eg, id).envelope } : null;
+    }
+    case "get_supersession": return trace(a.resultIdOrPmid!);
+    case "evaluate_decision": {
+      const model = decisionModels.find(m => m.id === a.modelId);
+      if (!model) return null;
+      if (!a.patientSituation) return model;
+      const parsed = SituationSchema.safeParse(a.patientSituation);
+      if (!parsed.success) return { invalidSituation: parsed.error.issues };
+      const patient = parsed.data;
+      const options = { priorDrugs: a.priorDrugs, atoms: a.atoms };
+      const board = compareOptionsForBoard(g, model, patient, options);
+      const selections = a.selectedOptionIds ? [a.selectedOptionIds] : model.options.map(o => [o.id]);
+      const plans = selections.map(ids => ({
+        ids, ...validatePlan(g, model, patient, ids, a.priorDrugs ?? [], options),
+      }));
+      return { board: { ...board, options: board.options.map(({ id, verdict, safety, enrolment, caveats }) =>
+        ({ id, verdict, safety, enrolment, caveats })) }, plans };
+    }
+    default: throw new Error("Tool unavailable");
+  }
+}

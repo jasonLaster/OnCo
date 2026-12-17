@@ -858,10 +858,10 @@ async function buildCorpusInMemory() {
   const viaJson = <T>(value: T): T => JSON.parse(JSON.stringify(value));
   const g = graph();
   const rawPaperResults = viaJson(paperResults) as Record<string, Array<Record<string, unknown>>>;
-  const paperIdsRaw = (await import("../../../src/data/paper-ids.json")).default as Record<
-    string,
-    { title?: string; year?: number }
-  >;
+  const paperIdsRaw =
+    ((await import("../../../src/data/paper-ids.json")).default as {
+      ids?: Record<string, { title?: string; year?: number }>;
+    }).ids ?? {};
   const slices = viaJson(reasoning.namedSlices) as Array<[string, Record<string, unknown[]>]>;
   const protocols = viaJson(envelopes.cohortProtocols) as Array<Record<string, unknown>>;
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO_ROOT, encoding: "utf8" }).trim();

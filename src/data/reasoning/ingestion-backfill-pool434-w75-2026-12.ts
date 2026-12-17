@@ -31,7 +31,8 @@ const designs = {
     population: survivorship,
     intervention: [{ kind: "strategy", id: "anthracycline-chemotherapy" }],
     comparator: [{ kind: "strategy", id: "nonanthracycline-chemotherapy" }],
-    comparatorKind: "active",
+    // Both arms are modelled scenarios in one simulated population, not a concurrent active control group.
+    comparatorKind: "none",
   },
 } satisfies Record<string, PoolDesign>;
 
@@ -41,10 +42,13 @@ const limits = {
   progression: "The investigators assessed progression in a small exploratory analysis. Patients received different doses and there was no independent scan review.",
   survival: "Few deaths had occurred by the data cut. The main report does not specify when the survival clock started.",
   model: "The model assumed a lifelong change in a single marker of ageing. Its projections cannot predict an individual survivor’s lifespan.",
+  modelInput: "The model assumed a lifelong change in a single marker of ageing. This statement restates a treatment-specific model input, not an independent finding: the authors write that “we applied the treatment-specific hazards of breast cancer and non–breast cancer death” in each scenario. Its projections cannot predict an individual survivor’s lifespan.",
   gap: "Each regimen had its own baseline life expectancy. The difference in years attributed to ageing cannot be read as the difference in survival between treatments.",
   validation: "The model reproduced a pattern in the ABC trials over limited follow-up. That comparison cannot validate what happens over a lifetime.",
+  validationInput: "The model reproduced a pattern in the ABC trials over limited follow-up. Higher breast cancer survival with anthracycline restates a treatment-specific model input, not an independent finding: the authors write that “we applied the treatment-specific hazards of breast cancer and non–breast cancer death” in each scenario. That comparison cannot validate what happens over a lifetime.",
 } as const;
 
+let modelled = false;
 const rules: PoolRules = {
   kind: (_, { design }) => design.slice === "breast-survivorship" ? "prognosis" : "rate",
   inference: (_, { design }) => design.slice === "breast-survivorship" ? "rate-description" : "single-arm",
@@ -60,9 +64,18 @@ const rules: PoolRules = {
     }
     return notes;
   },
+  // Every reading here lacks a concurrent control, so every defeater is open. The note differs by slice: `note` is read
+  // straight after `when` for the same row, so `when` records which slice that row belongs to.
   uncontrolled: {
-    when: (_, { design }) => design.slice === "ovarian-recurrent",
-    note: "Everyone received the combination, so the study cannot isolate the effect of either drug. ",
+    when: (_, { design }) => {
+      modelled = design.slice === "breast-survivorship";
+      return true;
+    },
+    get note() {
+      return modelled
+        ? "These are modelled counterfactual scenarios, not observed outcomes: no group was treated and followed alongside another, so the comparison cannot show what the treatments did to real survivors. "
+        : "Everyone received the combination, so the study cannot isolate the effect of either drug. ";
+    },
   },
 };
 
@@ -164,9 +177,9 @@ export const pool434 = definePool({
       "In Sarkar’s simulation of 400 million US women, projected all-cause mortality after 20 years was 10% to 25% higher with anthracycline chemotherapy than with nonanthracycline chemotherapy for primary breast cancer."],
     ["43007671-lifetime-overall", "model", "overall-survival", "model",
       "Sarkar’s model projected similar overall survival across a lifetime for women who received chemotherapy with or without anthracyclines for primary breast cancer."],
-    ["43007671-lifetime-cancer", "model", "breast-cancer-mortality", "model",
+    ["43007671-lifetime-cancer", "model", "breast-cancer-mortality", "modelInput",
       "Sarkar’s model projected higher breast cancer survival with anthracycline chemotherapy than with nonanthracycline chemotherapy for primary breast cancer."],
-    ["43007671-validation-breast", "model", "breast-cancer-mortality", "validation",
+    ["43007671-validation-breast", "model", "breast-cancer-mortality", "validationInput",
       "In Sarkar’s simulation of 40,166 breast cancer survivors matched to the ABC trials, projected breast cancer survival over 8 years was higher with anthracycline plus taxane than with cyclophosphamide plus taxane."],
     ["43007671-validation-all", "model", "overall-survival", "validation",
       "In Sarkar’s simulation of 40,166 breast cancer survivors matched to the ABC trials, projected all-cause mortality over 8 years did not differ between anthracycline plus taxane and cyclophosphamide plus taxane."],

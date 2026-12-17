@@ -66,7 +66,7 @@ const limits = {
   multifocal:
     "This retrospective single-centre analysis had few relapses, so the interval is wide and few predictors could be fitted. Multifocality was judged on imaging before surgery and may travel with other features of the cancer, so it cannot show that multifocality itself causes relapse.",
   rcb:
-    "This retrospective single-centre analysis had few relapses and compared only two residual cancer burden classes, so the interval is wide. Some printed rows for this variable in the paper's own table disagree with each other, and the figure here is the multivariable row that matches the text.",
+    "This retrospective single-centre analysis had few relapses and compared only two residual cancer burden classes, so the interval is wide. The paper's own table prints inconsistent rows for this variable (recorded as a source conflict), and the figure here is the multivariable row that matches the text; the number of women in the class II versus III contrast is at most 73 and is not printed.",
   null:
     "This univariate comparison in a small retrospective series cannot rule out a real association. The interval allows both lower and higher risk, and it was not adjusted for other predictors.",
 } as const;
@@ -79,11 +79,11 @@ export const pool433 = definePool({
   readings: [
     [
       "modena-efs-5y", "response", efs, "response",
-      "In the Toss retrospective Modena cohort of women with triple-negative breast cancer given neoadjuvant chemotherapy, estimated 5-year event-free survival was 90% for women with a pathological complete response and 70% for women without (p=0.008).",
+      "In the Toss retrospective Modena cohort of women with triple-negative breast cancer given neoadjuvant chemotherapy, estimated 5-year event-free survival was 90% for 62 women with a pathological complete response and 70% for 79 women without (p=0.008).",
     ],
     [
       "modena-os-5y", "response", os, "response",
-      "In the Toss retrospective Modena cohort of women with triple-negative breast cancer given neoadjuvant chemotherapy, estimated 5-year overall survival was 95% for women with a pathological complete response and 69% for women without (p=0.003).",
+      "In the Toss retrospective Modena cohort of women with triple-negative breast cancer given neoadjuvant chemotherapy, estimated 5-year overall survival was 95% for 62 women with a pathological complete response and 69% for 79 women without (p=0.003).",
     ],
     [
       "modena-multifocal-hr", "multifocal", efs, "multifocal",

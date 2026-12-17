@@ -183,25 +183,49 @@
         {
           "term": "IL-6 blockade (tocilizumab) required",
           "counts": [{ "group": "Intrapleural mesothelin-targeted CAR T cells (all cohorts)", "n": 2 }]
-        },
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563385/",
+        "location": "RESULTS › Safety",
+        "text": "Two patients required IL-6 blockade (tocilizumab, maximum of 2 doses), 1 each after infusion and reinfusion. Eleven patients (41%) were readmitted for monitoring, mostly within 2 weeks for fever, fatigue, and malaise. Serum IL-6 levels >50 pg/mL during the first week of treatment were associated with readmission for fever (Figure S2D)."
+      },
+      "context": {
+        "location": "RESULTS › Patients and Treatment",
+        "text": "In total, 27 patients were infused: 25 with MPM, 1 with metastatic lung cancer, and 1 with metastatic breast cancer (Figure 1B)."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Patients who received a second intrapleural CAR T-cell infusion at progression (4 patients reinfused); the paper reports these events 'following reinfusion' and does not print the number of patients at risk",
+      "groupBasis": "single-group",
+      "gradingSystem": "NCI CTCAE v4.0",
+      "attribution": "any-cause",
+      "groups": [
         {
-          "term": "Precautionary ICU admission for monitoring after reinfusion",
-          "counts": [{ "group": "Intrapleural mesothelin-targeted CAR T cells (all cohorts)", "n": 1 }]
+          "group": "Events following reinfusion (4 patients received a second infusion; denominator not stated)"
+        }
+      ],
+      "events": [
+        {
+          "term": "Precautionary ICU admission for monitoring following reinfusion",
+          "counts": [{ "group": "Events following reinfusion (4 patients received a second infusion; denominator not stated)", "n": 1 }]
         },
         {
           "term": "Pleuritic pain following reinfusion",
           "adverseEventGrade": { "minimum": 1, "maximum": 1 },
-          "counts": [{ "group": "Intrapleural mesothelin-targeted CAR T cells (all cohorts)", "n": 2 }]
+          "counts": [{ "group": "Events following reinfusion (4 patients received a second infusion; denominator not stated)", "n": 2 }]
         },
         {
           "term": "Pleural effusion following reinfusion",
           "adverseEventGrade": { "minimum": 1, "maximum": 2 },
-          "counts": [{ "group": "Intrapleural mesothelin-targeted CAR T cells (all cohorts)", "n": 3 }]
+          "counts": [{ "group": "Events following reinfusion (4 patients received a second infusion; denominator not stated)", "n": 3 }]
         },
         {
           "term": "Pericardial effusion following reinfusion",
           "adverseEventGrade": { "minimum": 2, "maximum": 2 },
-          "counts": [{ "group": "Intrapleural mesothelin-targeted CAR T cells (all cohorts)", "n": 1 }]
+          "counts": [{ "group": "Events following reinfusion (4 patients received a second infusion; denominator not stated)", "n": 1 }]
         }
       ],
       "source": {
@@ -212,7 +236,7 @@
       },
       "context": {
         "location": "RESULTS › Patients and Treatment",
-        "text": "In total, 27 patients were infused: 25 with MPM, 1 with metastatic lung cancer, and 1 with metastatic breast cancer (Figure 1B)."
+        "text": "Four patients (15%) received a second intrapleural infusion at the time of disease progression, 7 to 24 months after demonstration of safety and clinical benefit from the first dose."
       }
     },
     {
@@ -761,22 +785,19 @@
     {
       "id": "34266984-mpm-combo-pet-cmr",
       "cohort": "p435-adu-mpm-combo",
-      "kind": "observed-proportion",
+      "kind": "event-count",
       "endpoint": "Complete metabolic response on PET scan",
-      "endpointDefinition": "Sustained complete metabolic response on PET scan among MPM patients who received intrapleural mesothelin-targeted CAR T cells and pembrolizumab.",
+      "endpointDefinition": "Sustained complete metabolic response on PET scan in 2 patients who received intrapleural mesothelin-targeted CAR T cells and pembrolizumab; both also had partial response on CT by mRECIST. The Discussion prints the count without a denominator, so no proportion is given.",
       "endpointType": "surrogate",
       "population": "Previously treated malignant pleural mesothelioma patients who received cyclophosphamide, intrapleural mesothelin-targeted CAR T cells, and pembrolizumab (≥3 doses)",
       "analysisUnit": "patients",
       "groupBasis": "single-group",
       "analysis": "post-hoc",
       "analysisSet": "as-treated",
-      "nAnalysed": 18,
-      "assessment": "Complete metabolic response on PET scan (both patients also had partial response on CT by mRECIST); non-prespecified post-hoc radiological assessment.",
       "groups": [
         {
-          "group": "Combination immunotherapy MPM cohort",
-          "numerator": 2,
-          "denominator": 18
+          "group": "Patients who received CAR T cells and pembrolizumab with a PR by mRECIST and complete metabolic response on PET (denominator not stated)",
+          "events": 2
         }
       ],
       "source": {
@@ -931,7 +952,7 @@
       "endpoint": "Progression-free survival (overall survival-analysis cohort)",
       "endpointDefinition": "Time from first dose of chemotherapy to first date of disease progression or death; Kaplan-Meier estimate at data cutoff November 28, 2017.",
       "endpointType": "clinical",
-      "population": "COMPASS patients with advanced pancreatic cancer and WGS data included in survival analysis (60 PDAC plus 1 acinar cell carcinoma; 1 pancreaticoblastoma excluded)",
+      "population": "COMPASS patients with advanced pancreatic cancer and WGS data included in survival analysis (60 PDAC plus 1 acinar cell carcinoma; 1 pancreaticoblastoma excluded). The Treatments section separately reports that 4 of 61 PDAC patients never started planned therapy (rapid deterioration, N=3; death from stroke, N=1), so not every analysed patient received first-line chemotherapy",
       "analysisUnit": "patients",
       "groupBasis": "single-group",
       "analysis": "secondary",
@@ -976,7 +997,7 @@
       "endpoint": "Overall survival (overall survival-analysis cohort)",
       "endpointDefinition": "Time from date of baseline tumor biopsy to death for any reason; Kaplan-Meier estimate at data cutoff November 28, 2017.",
       "endpointType": "clinical",
-      "population": "COMPASS patients with advanced pancreatic cancer and WGS data included in survival analysis (60 PDAC plus 1 acinar cell carcinoma; 1 pancreaticoblastoma excluded)",
+      "population": "COMPASS patients with advanced pancreatic cancer and WGS data included in survival analysis (60 PDAC plus 1 acinar cell carcinoma; 1 pancreaticoblastoma excluded). The Treatments section separately reports that 4 of 61 PDAC patients never started planned therapy (rapid deterioration, N=3; death from stroke, N=1), so not every analysed patient received first-line chemotherapy",
       "analysisUnit": "patients",
       "groupBasis": "single-group",
       "analysis": "secondary",
@@ -1443,18 +1464,17 @@
       "endpoint": "Progression-free survival on modified FOLFIRINOX by Moffitt RNA subtype",
       "endpointDefinition": "Time from first dose of modified FOLFIRINOX to progression or death by Moffitt RNA subtype within the subgroup analysis of patients who received at least one cycle of chemotherapy (N=55).",
       "endpointType": "clinical",
-      "population": "COMPASS patients with advanced pancreatic cancer who received at least one cycle of first-line chemotherapy (subgroup treated with modified FOLFIRINOX; N=55 overall in subgroup analysis, subgroup arm sizes not stated)",
+      "population": "COMPASS patients with advanced pancreatic cancer who received at least one cycle of first-line chemotherapy (N=55 is the whole subgroup pool, with RNA subtype data and at least one cycle of any first-line chemotherapy; the modified FOLFIRINOX classical and basal-like arm sizes are not printed)",
       "analysisUnit": "patients",
       "groupBasis": "measured-characteristic",
       "subgroup": {
-        "definition": "Patients who received at least one cycle of first-line modified FOLFIRINOX, stratified by Moffitt classical versus basal-like RNA subtype",
+        "definition": "Patients with RNA subtype data who received at least one cycle of first-line chemotherapy (N=55), reported by regimen and Moffitt classical versus basal-like RNA subtype; the modified FOLFIRINOX arms are subsets of this pool whose sizes are not printed",
         "basis": "measured-characteristic",
         "prespecified": false,
         "containedIn": "p435-comp-surv-rna"
       },
       "analysis": "exploratory",
       "timeOrigin": "start-of-treatment",
-      "nAnalysed": 55,
       "followUp": {
         "statistic": "median",
         "value": 13.9,
@@ -1527,7 +1547,7 @@
       "sourceConflict": {
         "location": "Abstract",
         "text": "Objective responses to first-line chemotherapy were significantly better in patients with the classical PDAC RNA subtype compared with those with the basal-like subtype (P = 0.004).",
-        "note": "Abstract attributes P = 0.004 to objective response, whereas Results assigns P = 0.0002 (Fisher's exact test) to binary partial response (13/38 vs 1/12) and P = 0.004 (Welch two-sample t test) to mean percent change in tumor size (-19.5% vs +17%)."
+        "note": "Abstract attributes P = 0.004 to objective response, whereas Results assigns P = 0.0002 (Fisher's exact test) to binary partial response (13/38 vs 1/12) and P = 0.004 (Welch two-sample t test) to mean percent change in tumor size (-19.5% vs +17%). Separately, a two-sided Fisher's exact test recomputed on the printed counts (13/38 vs 1/12) gives P = 0.14, not the printed 0.0002, so the printed P value is not reproducible from the printed counts and should not be relied on."
       }
     },
     {

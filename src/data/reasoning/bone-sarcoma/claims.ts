@@ -53,6 +53,16 @@ export const claims: ClaimInput[] = [
   {
     id: id("interval-choice"), kind: "translation", situation: s.local, premises: ["interval-efs", "euro-efs", "euro-fever", "vtc-efs", "vtc-os"].map(id),
     statement: "For newly diagnosed localised Ewing sarcoma, favour interval-compressed VDC/IE when blood counts recover sufficiently between cycles.",
-    assumption: "The interval trial used growth factor support and local treatment. The European trial compared complete strategies, including different consolidation treatments.",
+    assumptions: [
+      {
+        id: "euro-ewing-all-stage-applies-to-localised",
+        kind: "effect-homogeneity",
+        statement: "The event-free survival and febrile neutropenia advantage of the VDC/IE strategy over VIDE measured across localised and metastatic Ewing sarcoma holds in newly diagnosed localised disease, alongside growth factor support, local treatment and differing consolidation strategies.",
+        from: ["euro-efs", "euro-fever"].map(id),
+        bridges: ["boneSarcomaSetting"],
+        carries: "direction-only",
+        failsTo: "smaller-effect",
+      },
+    ],
   },
 ];

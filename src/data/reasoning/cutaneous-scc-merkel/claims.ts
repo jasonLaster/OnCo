@@ -82,6 +82,17 @@ export const claims: ClaimInput[] = [
     id: csccm("merkel-choice"), kind: "translation", situation: { cancer: "merkel-cell-carcinoma", mccSetting: ["metastatic"], mccPriorSystemic: ["none"] },
     premises: [csccm("jav-b-orr"), csccm("kn17-orr"), merkelGap.id],
     statement: "Avelumab and pembrolizumab each have response data from single-group studies, and no trial compared them, so their separate figures do not rank them.",
-    assumption: "The two studies enrolled different people and followed them for different lengths of time.",
+    assumptions: [
+      {
+        id: "kn17-mixed-setting-applies-to-metastatic",
+        kind: "baseline-exchangeability",
+        statement: "KEYNOTE-017's single-group response rate, measured across recurrent locally advanced and metastatic Merkel cell carcinoma, applies to metastatic disease alone despite different study populations and follow-up lengths.",
+        from: [csccm("kn17-orr")],
+        bridges: ["mccSetting"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+        untestedPer: merkelGap.id,
+      },
+    ],
   },
 ];

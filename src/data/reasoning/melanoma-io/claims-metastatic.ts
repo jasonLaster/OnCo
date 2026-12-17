@@ -117,6 +117,27 @@ export const metastaticClaims: ClaimInput[] = [
     intervention: ["relatlimab-nivolumab"],
     comparator: ["ipilimumab", "nivolumab"],
     premises: ["mel-relatlimab-os", "mel-nivo-ipi-vs-nivo", "mel-no-rct-relatlimab-vs-ipi-nivo"],
-    assumption: "That nivolumab alone did the same in CheckMate 067 and RELATIVITY-047, so each trial's difference from it can be set beside the other's. The trials enrolled years apart, RELATIVITY-047 gave nivolumab at a fixed dose every 4 weeks, and only RELATIVITY-047 excluded uveal melanoma explicitly in the sources read.",
+    assumptions: [
+      {
+        id: "nivolumab-anchor-exchangeable",
+        kind: "exposure-equivalence",
+        statement: "Nivolumab alone performed equivalently as a common comparator in CheckMate 067 and RELATIVITY-047 despite enrolment years apart and fixed four-weekly dosing in RELATIVITY-047, so each trial's relative survival difference from nivolumab can be set beside the other's.",
+        from: ["mel-relatlimab-os", "mel-nivo-ipi-vs-nivo"],
+        bridges: ["intervention", "comparator"],
+        carries: "relative-effect",
+        failsTo: "unknown-direction",
+        untestedPer: "mel-no-rct-relatlimab-vs-ipi-nivo",
+      },
+      {
+        id: "primary-site-eligibility-consistent",
+        kind: "effect-homogeneity",
+        statement: "Differences in primary-site eligibility across CheckMate 067 and RELATIVITY-047 (including mucosal melanoma eligibility and whether uveal melanoma was explicitly excluded) do not alter the relative survival comparison for cutaneous or unknown-primary melanoma.",
+        from: ["mel-relatlimab-os", "mel-nivo-ipi-vs-nivo"],
+        bridges: ["melanomaPrimary"],
+        carries: "relative-effect",
+        failsTo: "unknown-direction",
+        untestedPer: "mel-no-rct-relatlimab-vs-ipi-nivo",
+      },
+    ],
   },
 ];

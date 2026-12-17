@@ -89,6 +89,27 @@ export const perioperativeClaims: ClaimInput[] = [
     intervention: ["ipilimumab", "nivolumab"],
     comparator: ["pembrolizumab"],
     premises: ["mel-nadina-efs", "mel-s1801-efs", "mel-no-rct-nadina-vs-s1801"],
-    assumption: "That two trials whose control arms were both adjuvant PD-1 antibodies can be compared through those arms: NADINA's control was a year of nivolumab after surgery and S1801's a year of pembrolizumab after surgery, in populations that were not the same.",
+    assumptions: [
+      {
+        id: "adjuvant-pd1-arms-exchangeable",
+        kind: "exposure-equivalence",
+        statement: "Two trials whose control arms were both a year of adjuvant PD-1 antibody (nivolumab in NADINA and pembrolizumab in S1801) can be compared indirectly through those arms despite different neoadjuvant drugs, schedules, and response-adapted adjuvant rules.",
+        from: ["mel-nadina-efs", "mel-s1801-efs"],
+        bridges: ["comparator", "intervention"],
+        carries: "relative-effect",
+        failsTo: "unknown-direction",
+        untestedPer: "mel-no-rct-nadina-vs-s1801",
+      },
+      {
+        id: "s1801-broader-population-matches-stage-iii",
+        kind: "effect-homogeneity",
+        statement: "S1801's event-free survival effect across resectable stage IIIB to IVC and mucosal or acral melanoma holds in cutaneous or unknown-primary stage III disease.",
+        from: ["mel-s1801-efs"],
+        bridges: ["clinicalStage", "melanomaPrimary"],
+        carries: "relative-effect",
+        failsTo: "unknown-direction",
+        untestedPer: "mel-no-rct-nadina-vs-s1801",
+      },
+    ],
   },
 ];

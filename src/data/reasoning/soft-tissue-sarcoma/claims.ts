@@ -76,12 +76,34 @@ export const claims: ClaimInput[] = [
     id: id("lms-first-line-choice"), kind: "translation", situation: s.lms,
     premises: ["lms-os", "lms-fever", "geddis-landmark", "geddis-stop", "eortc-response", "eortc-os", "no-lms-doublets"].map(id),
     statement: "Discuss the survival and toxicity trade-off for trabectedin in leiomyosarcoma separately from the shrinkage seen with ifosfamide and the early disease control measured with gemcitabine plus docetaxel.",
-    assumption: "Each trial used doxorubicin as a control. Different populations, maintenance treatment and outcomes prevent ranking the combinations from those comparisons alone.",
+    assumptions: [
+      {
+        id: "mixed-histology-doublets-apply-to-lms",
+        kind: "effect-homogeneity",
+        statement: "The efficacy and toxicity of gemcitabine plus docetaxel (GeDDiS) and doxorubicin plus ifosfamide (EORTC 62012) against doxorubicin across mixed soft-tissue sarcoma histologies apply to leiomyosarcoma; different populations, maintenance treatment and outcomes prevent ranking the combinations from those comparisons alone.",
+        from: ["geddis-landmark", "geddis-stop", "eortc-response", "eortc-os"].map(id),
+        bridges: ["stsHistology"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+        untestedPer: id("no-lms-doublets"),
+      },
+    ],
   },
   {
     id: id("afami-discussion"), kind: "translation", situation: s.synovial,
     premises: ["spear-response", "spear-os", "spear-crs", "spear-icans", "no-afami-comparison"].map(id),
     statement: "For an eligible person, discuss the chance of tumour shrinkage after infusion alongside cytokine release syndrome and neurological toxicity. A survival advantage over chemotherapy remains unknown.",
-    assumption: "The response estimate describes infused patients with synovial sarcoma. The survival and safety data include another histology, and neither group had a randomised control.",
+    assumptions: [
+      {
+        id: "mixed-histology-survival-safety-apply-to-synovial",
+        kind: "baseline-exchangeability",
+        statement: "Overall survival, cytokine release syndrome and ICANS observed across the mixed SPEARHEAD-1 cohort (synovial sarcoma and high-grade myxoid liposarcoma) apply to synovial sarcoma alone, though neither group had a randomised control.",
+        from: ["spear-os", "spear-crs", "spear-icans"].map(id),
+        bridges: ["stsHistology"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+        untestedPer: id("no-afami-comparison"),
+      },
+    ],
   },
 ];

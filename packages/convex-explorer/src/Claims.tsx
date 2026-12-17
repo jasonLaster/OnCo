@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { useQuery } from "convex/react";
 import {
+  BookOpen,
   ChevronDown,
   ChevronRight,
   FileText,
@@ -16,7 +17,6 @@ import {
 } from "lucide-react";
 import {
   api,
-  type ClaimEvidenceItem,
   type ClaimFacets,
   type ClaimRow,
   type ClaimSort,
@@ -25,6 +25,8 @@ import {
   type Stats,
 } from "./api";
 import { count, formatPaperResultEstimate, label, object, text } from "./format";
+import { annotation, annotationsFor, closedReader, evidenceFor, openAnnotation, preferred, type Annotation } from "./annotations";
+import { ArticlePane } from "./ArticlePane";
 import { buildHash, setParams } from "./router";
 import { Empty, Heading, HistoryButton, Raw, SearchBox, Skeleton, Tag } from "./ui";
 
@@ -126,15 +128,24 @@ function ClaimPassage({ source, title }: { source: Fields; title: string }) {
   );
 }
 
+function Jump({ target }: { target: Annotation }) {
+  return <button type="button" className="subtle jump-passage" onClick={() => openAnnotation(target)}>
+    <BookOpen size={13} /> Jump to passage
+  </button>;
+}
+
 function EvidenceBlock({
-  item,
+  target,
+  conflicting,
   showStudyHeader,
   seenApplicability,
 }: {
-  item: ClaimEvidenceItem;
+  target: Annotation;
+  conflicting: Annotation;
   showStudyHeader: boolean;
   seenApplicability?: Set<string>;
 }) {
+  const { item } = target;
   const ev = item.body;
   const estimate = ev ? formatPaperResultEstimate(ev) : "";
   const evSource = ev ? object(ev.source) : {};
@@ -212,6 +223,8 @@ function EvidenceBlock({
         </div>
       )}
 
+      <Jump target={target} />
+
       {isQuoteOnly && item.quoteText && (
         <details className="claim-quote">
           <summary>Verbatim source quote · {item.quoteLabel || "Quoted passage"}</summary>
@@ -245,7 +258,10 @@ function EvidenceBlock({
           </strong>
           {text(evConflict.note) && <p>{text(evConflict.note)}</p>}
           {hasQuote && <ClaimPassage source={evSource} title="Kept source" />}
-          {text(evConflict.text) && <ClaimPassage source={evConflict} title="Conflicting source" />}
+          {text(evConflict.text) && <>
+            <ClaimPassage source={evConflict} title="Conflicting source" />
+            <Jump target={conflicting} />
+          </>}
         </div>
       )}
 
@@ -273,24 +289,9 @@ export function ClaimCard({
   compactStudy?: boolean;
 }) {
   const b = row.body;
-  const evItems: ClaimEvidenceItem[] =
-    row.evidenceItems && row.evidenceItems.length > 0
-      ? row.evidenceItems
-      : row.evidenceBody
-        ? [
-            {
-              resultId: row.evidenceKey ?? "",
-              key: row.evidenceKey ?? "",
-              rev: row.rev,
-              pmid: row.pmid,
-              paperId: row.paperId,
-              paperTitle: row.paperTitle,
-              paperYear: row.paperYear,
-              hasConflict: row.hasConflict,
-              body: row.evidenceBody,
-            },
-          ]
-        : [];
+  const evItems = evidenceFor(row);
+  const targets = evItems.map((item, i) => annotation(row, item, i));
+  const primary = preferred(targets);
   const primaryItem = evItems[0];
   const hasConflict = Boolean(row.hasConflict || evItems.some(i => i.hasConflict));
   const assumption = text(b?.assumption);
@@ -309,7 +310,7 @@ export function ClaimCard({
   const seenApplicability = new Set<string>();
 
   return (
-    <article className="panel pad evidence claim-card">
+    <article className="panel pad evidence claim-card" data-claim={row.key}>
       <div className="spread">
         <div className="line">
           <Tag>{label(row.claimKind)}</Tag>
@@ -385,6 +386,11 @@ export function ClaimCard({
       )}
 
       <h3>{row.statement}</h3>
+      <button type="button" className="primary read-article" disabled={!primary}
+        title={primary ? primary.item.paperTitle || primary.item.quoteLabel : "No direct source for this claim"}
+        onClick={() => primary && openAnnotation(primary)}>
+        <BookOpen size={15} /> Read in article
+      </button>
 
       {assumption && (
         <div className="claim-assumption">
@@ -450,7 +456,8 @@ export function ClaimCard({
           {evItems.map((item, idx) => (
             <EvidenceBlock
               key={item.key || item.resultId || idx}
-              item={item}
+              target={targets[idx]!}
+              conflicting={annotation(row, item, idx, true)}
               showStudyHeader={evItems.length > 1}
               seenApplicability={seenApplicability}
             />
@@ -702,8 +709,9 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     limit: PAGE_SIZE,
   });
 
+  const changeFilters = (changes: Record<string, string | undefined>) => setParams({ ...closedReader, ...changes });
   const applyFilter = (key: FilterKey, value: string) =>
-    setParams({ [key]: value || undefined, offset: undefined, claimId: undefined, claimKey: undefined });
+    changeFilters({ [key]: value || undefined, offset: undefined, claimId: undefined, claimKey: undefined });
   const clearAll = () => {
     const reset: Record<string, undefined> = {
       q: undefined,
@@ -718,7 +726,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
       offset: undefined,
     };
     for (const k of FILTER_KEYS) reset[k] = undefined;
-    setParams(reset);
+    changeFilters(reset);
   };
   const applyPreset = (preset: Partial<Record<FilterKey | "q" | "signal" | "inDecision", string>>) => {
     const next: Record<string, string | undefined> = {
@@ -734,7 +742,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     };
     for (const k of FILTER_KEYS) next[k] = undefined;
     for (const [k, v] of Object.entries(preset)) next[k] = v;
-    setParams(next);
+    changeFilters(next);
   };
 
   const activeEntries = FILTER_KEYS.filter(k => Boolean(active[k])).map(k => {
@@ -766,6 +774,20 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
     Boolean(q.trim()) || Boolean(claimId.trim()) || Boolean(claimKey.trim()) || activeFilterCount > 0;
 
   const items = data?.items ?? [];
+  const article = params.get("article");
+  const passage = params.get("passage");
+  const selected = params.get("annotation");
+  const annotations = useMemo(() => article ? (data?.items ?? []).flatMap(annotationsFor) : [], [data?.items, article]);
+  const current = annotations.find(a => a.article === article && (!passage || a.passage === passage)
+    && (!selected || a.claim.key === selected));
+  const related = current && annotations.filter(a => a.claim === current.claim ||
+    (a.article === current.article && a.article !== "quote") || (a.pmcid && a.pmcid === current.pmcid));
+  useLayoutEffect(() => {
+    if (!selected || !current || matchMedia("(max-width: 960px)").matches) return;
+    const card = document.querySelector('[data-claim="' + CSS.escape(selected) + '"]');
+    const box = card?.getBoundingClientRect();
+    if (box && (box.top > innerHeight - 100 || box.bottom < 0)) card?.scrollIntoView({ block: "start" });
+  }, [selected, current]);
   const totalMatched = data?.totalMatched ?? items.length;
   const pageStart = items.length > 0 ? offset + 1 : 0;
   const pageEnd = offset + items.length;
@@ -808,8 +830,8 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
   const openDefeaterClaims = items.filter(i => i.openDefeatersCount > 0).length;
   const decisionClaimCount = items.filter(i => i.inDecision).length;
 
-  return (
-    <>
+  const list = (
+    <div className="claims-list">
       <Heading aside={count(stats.totalClaims) + " structured claims"}>Claims viewer</Heading>
 
       {(claimId || claimKey) && (
@@ -820,7 +842,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
           <button
             type="button"
             className="subtle"
-            onClick={() => setParams({ claimId: undefined, claimKey: undefined, offset: undefined })}
+            onClick={() => changeFilters({ claimId: undefined, claimKey: undefined, offset: undefined })}
           >
             <X size={14} /> Show all claims
           </button>
@@ -832,12 +854,12 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
           <SearchBox
             placeholder="Search claims, trials, papers, drugs, targets, payloads or biomarkers"
             value={q}
-            onChange={next => setParams({ q: next, offset: undefined, claimId: undefined, claimKey: undefined })}
+            onChange={next => changeFilters({ q: next, offset: undefined, claimId: undefined, claimKey: undefined })}
           />
           <select
             aria-label="Sort claims"
             value={sort ?? (q.trim() ? "relevance" : "priority")}
-            onChange={e => setParams({ sort: e.target.value, offset: undefined })}
+            onChange={e => changeFilters({ sort: e.target.value, offset: undefined })}
           >
             <option value="priority">Sort: Decision-cited first</option>
             <option value="relevance">Sort: Search relevance</option>
@@ -951,7 +973,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
                   key={val || "all"}
                   type="button"
                   aria-pressed={signal === val}
-                  onClick={() => setParams({ signal: val || undefined, offset: undefined })}
+                  onClick={() => changeFilters({ signal: val || undefined, offset: undefined })}
                 >
                   {title}
                 </button>
@@ -962,7 +984,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
                 <input
                   type="checkbox"
                   checked={inDecision}
-                  onChange={e => setParams({ inDecision: e.target.checked ? "1" : undefined, offset: undefined })}
+                  onChange={e => changeFilters({ inDecision: e.target.checked ? "1" : undefined, offset: undefined })}
                 />
                 In decision models only
               </label>
@@ -971,7 +993,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
                   type="checkbox"
                   checked={hasConflict}
                   onChange={e =>
-                    setParams({ conflict: e.target.checked ? "1" : undefined, hasConflict: undefined, offset: undefined })
+                    changeFilters({ conflict: e.target.checked ? "1" : undefined, hasConflict: undefined, offset: undefined })
                   }
                 />
                 Source conflicts only
@@ -980,7 +1002,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
                 <input
                   type="checkbox"
                   checked={hideZero}
-                  onChange={e => setParams({ hideZero: e.target.checked ? "1" : undefined, offset: undefined })}
+                  onChange={e => changeFilters({ hideZero: e.target.checked ? "1" : undefined, offset: undefined })}
                 />
                 Hide 0-event rows
               </label>
@@ -1005,7 +1027,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
               <button
                 type="button"
                 className="active-chip"
-                onClick={() => setParams({ inDecision: undefined, offset: undefined })}
+                onClick={() => changeFilters({ inDecision: undefined, offset: undefined })}
                 title="Remove Decision models exclusion filter"
               >
                 <span>Decision models:</span> Excluded <X size={12} />
@@ -1015,7 +1037,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
               <button
                 type="button"
                 className="active-chip"
-                onClick={() => setParams({ conflict: undefined, hasConflict: undefined, offset: undefined })}
+                onClick={() => changeFilters({ conflict: undefined, hasConflict: undefined, offset: undefined })}
                 title="Remove Source conflicts exclusion filter"
               >
                 <span>Source conflicts:</span> Excluded <X size={12} />
@@ -1038,7 +1060,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
               : "No claims match this filter combination. "}
           {offset > 0 && (
             <>
-              <button type="button" className="text" onClick={() => setParams({ offset: undefined })}>
+              <button type="button" className="text" onClick={() => changeFilters({ offset: undefined })}>
                 Back to page 1
               </button>{" "}
             </>
@@ -1104,7 +1126,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
                 disabled={offset <= 0}
                 onClick={() => {
                   const nextOffset = Math.max(0, offset - PAGE_SIZE);
-                  setParams({ offset: nextOffset > 0 ? String(nextOffset) : undefined });
+                  changeFilters({ offset: nextOffset > 0 ? String(nextOffset) : undefined });
                   window.scrollTo?.({ top: 0, behavior: "smooth" });
                 }}
               >
@@ -1121,7 +1143,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
                 className="subtle"
                 disabled={!data.hasMore}
                 onClick={() => {
-                  setParams({ offset: String(offset + PAGE_SIZE) });
+                  changeFilters({ offset: String(offset + PAGE_SIZE) });
                   window.scrollTo?.({ top: 0, behavior: "smooth" });
                 }}
               >
@@ -1131,6 +1153,12 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
           )}
         </>
       )}
-    </>
+    </div>
+  );
+  return (
+    <div className={current ? "claims-split" : undefined}>
+      {list}
+      {current && related && <ArticlePane key={current.article} active={current} annotations={related} />}
+    </div>
   );
 }

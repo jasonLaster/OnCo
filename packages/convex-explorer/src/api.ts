@@ -235,7 +235,42 @@ export type HistoryData = Identity & {
 export type Sort = "name" | "results" | "conflicts";
 type SearchArgs = { q?: string; kind?: string; limit?: number };
 
+export type ArticleTable = {
+  type: "table";
+  id: string;
+  label?: string;
+  caption?: string;
+  headers: string[][];
+  rows: string[][];
+  spans?: Record<string, { colSpan: number; rowSpan: number }>;
+  foot?: string;
+};
+export type Article = {
+  pmid: string;
+  pmcid: string;
+  doi: string;
+  title: string;
+  journal: string;
+  authors: string;
+  year: string;
+  pubType: string;
+  isOpenAccess: boolean;
+  sourceKind: "pmc-fulltext" | "abstract-only";
+  truncated?: boolean;
+  externalUrls: { pubmed?: string; pmc?: string; doi?: string };
+  abstract: { id: string; heading?: string; text: string }[];
+  sections: {
+    id: string;
+    heading: string;
+    level: number;
+    blocks: (ArticleTable | { type: "paragraph"; id: string; text: string })[];
+  }[];
+};
+
 export const api = {
+  getArticle: makeFunctionReference<"action", { pmid?: string; pmcid?: string; url?: string }, Article | null>(
+    "articles:getArticle",
+  ),
   overview: makeFunctionReference<"query", Record<string, never>, OverviewData>("explorer:overview"),
   searchEntities: makeFunctionReference<
     "query",

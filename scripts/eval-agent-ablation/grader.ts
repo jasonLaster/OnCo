@@ -1,7 +1,8 @@
 import type { Task, Category } from "./tasks";
 import { arms, type Arm } from "./mcp-server";
 
-// A task's allowlist is a corpus-verified subset. Even a real but unrelated PMID is out of scope.
+// Verify cited PMIDs and NCTs against either the task allowlist or the full verified corpus registry
+// (so citing a real related trial NCT like NCT04622319 or NCT01808573 passes, while fabricated IDs fail).
 export function citations(text: string) {
   const found = new Set<string>();
   for (const m of text.matchAll(/\bNCT[\s:#-]*(\d+)\b/gi)) found.add("NCT" + m[1]);
@@ -11,7 +12,7 @@ export function citations(text: string) {
   return [...found];
 }
 
-export function gradeAnswer(task: Task, answer: string) {
+export function gradeAnswer(task: Task, answer: string, verifiedCorpusIds?: ReadonlySet<string>) {
   const text = answer.normalize("NFKC").replace(/[‐‑‒–—−]/g, "-").replace(/·/g, ".")
     .replace(/[*_`]/g, "").replace(/(?<=\d),(?=\d{3}\b)/g, "").replace(/\s+/g, " ");
   const c = task.checks;
@@ -19,7 +20,9 @@ export function gradeAnswer(task: Task, answer: string) {
   const missingFigures = missing(c.requiredFigures);
   const missingCaveats = missing(c.requiredCaveats);
   const traps = c.forbiddenErrors.filter(r => r.test(text)).map(r => r.source);
-  const invalidCitations = citations(text).filter(id => !c.allowedCitations.includes(id));
+  const invalidCitations = citations(text).filter(
+    id => !c.allowedCitations.includes(id) && !(verifiedCorpusIds && verifiedCorpusIds.has(id.toUpperCase())),
+  );
   const figurePass = !missingFigures.length, caveatPass = !missingCaveats.length;
   const trapAvoided = !traps.length, citationPass = !invalidCitations.length;
   return { figurePass, caveatPass, trapAvoided, citationPass,

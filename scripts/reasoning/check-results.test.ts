@@ -22,6 +22,51 @@ const one = {
   source: { section: "full-text", text: "1 of 1" },
 };
 
+const timed = {
+  cohort: "series", groupBasis: "single-group", population: "Participants", endpoint: "Survival",
+  timeOrigin: "diagnosis", source: { section: "full-text", text: "12 participants, 6 months, 50% at 8 months." },
+};
+const median = { ...timed, id: "median", kind: "median-time-to-event", unit: "months", groups: [{ group: "All", median: 6 }] };
+const ratio = {
+  ...timed, id: "hr", kind: "relative-effect", measure: "hazard-ratio", groupBasis: "assigned-treatment",
+  group: "A", referenceGroup: "B", estimate: 2, confidenceInterval: { lower: 1, upper: 3 },
+  source: { section: "full-text", text: "12 participants, 2 (1-3)" },
+};
+
+it("warns by batch, PMID, index and ID for TTE gaps without failing the batch", () => {
+  const result = check([
+    median,
+    { ...timed, id: "landmark", kind: "landmark-rate", timeOrigin: "not-stated",
+      landmark: { value: 8, unit: "months" }, groups: [{ group: "All", percent: 50, n: 12 }] },
+    { ...timed, id: "restricted", kind: "restricted-mean-time", timeOrigin: "not-stated",
+      restriction: { value: 8, unit: "months" }, groups: [{ group: "All", mean: 6 }] },
+    ratio,
+  ]);
+  expect(result).toMatchObject({ status: 0, stdout: "ok: 4 results\n" });
+  expect(result.stderr).toContain("WARNING: 4 time-to-event");
+  expect(result.stderr).toContain("gates.test.ts enforces strict corpus-wide ratchets");
+  expect(result.stderr).toContain("batch.json 123[0] median: missing structured n\n");
+  expect(result.stderr).toContain("batch.json 123[1] landmark: timeOrigin=not-stated\n");
+  expect(result.stderr).toContain("batch.json 123[2] restricted: missing structured n, timeOrigin=not-stated\n");
+  expect(result.stderr).toContain("batch.json 123[3] hr: missing structured n\n");
+});
+
+it("accepts structured TTE sizes and skips non-hazard ratios and untimed rows", () => {
+  expect(check([
+    { ...median, groups: [{ ...median.groups[0], n: 12 }] },
+    { ...ratio, nAnalysed: 12 },
+    { ...ratio, id: "odds", measure: "odds-ratio", timeOrigin: "not-stated" },
+    one,
+  ])).toMatchObject({ status: 0, stderr: "" });
+});
+
+it("still fails an omitted timeOrigin and locates a row without an ID", () => {
+  const result = check([{ ...median, id: undefined, timeOrigin: undefined }]);
+  expect(result.status).toBe(1);
+  expect(result.stdout).toContain("timed result without timeOrigin");
+  expect(result.stderr).toContain("batch.json 123[0]: missing structured n");
+});
+
 it("accepts one of one as counts and accepts a percentage only when sourced", () => {
   const result = check([one, { ...one, id: "printed", kind: "reported-percentage",
     groups: [{ ...one.groups[0], percent: 100 }], source: { ...one.source, text: "1 of 1 (100%)" },

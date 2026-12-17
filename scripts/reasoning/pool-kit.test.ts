@@ -4,7 +4,7 @@ import { definePool, type PoolDesign, type SliceAdditions } from "../../src/data
 import { namedSlices, type SliceAdditions as PublicAdditions } from "../../src/data/reasoning";
 import { PaperResultSchema } from "../../src/lib/paper-result";
 import { EvidenceLineSchema } from "../../src/lib/reasoning/argument";
-import { DefeaterSchema, GAP_KEYS } from "../../src/lib/reasoning/argument-schema";
+import { DefeaterSchema, ENDPOINTS, GAP_KEYS } from "../../src/lib/reasoning/argument-schema";
 import { SituationSchema, type Situation } from "../../src/lib/reasoning/situation";
 import { resultProblems } from "./result-problems";
 import { describeKind, describeSlice, exampleRows, kit, sliceGuide } from "./pool-kit";
@@ -53,7 +53,23 @@ it("prints the same usage for --help and -h", () => {
     ["--import", "tsx", "scripts/reasoning/pool-kit.ts", flag], { encoding: "utf8" });
   const usage = help("--help");
   expect(help("-h")).toBe(usage);
-  for (const option of ["Usage:", "--kind", "--field", "--slice", "--match"]) expect(usage).toContain(option);
+  for (const option of ["Usage:", "--kind", "--field", "--slice", "--slices", "--match"]) expect(usage).toContain(option);
+});
+
+it("lists exactly the registered slice IDs in sorted order", () => {
+  const output = execFileSync(process.execPath, ["--import", "tsx", "scripts/reasoning/pool-kit.ts", "--slices"], { encoding: "utf8" });
+  expect(output).toBe(namedSlices.map(([name]) => name).sort().join("\n") + "\n");
+});
+
+it("keeps cohorts and interventions visible alongside long preset lists and expands a named preset", async () => {
+  const name = "urothelial-treatment";
+  const slice = namedSlices.find(([key]) => key === name)![1] as Parameters<typeof sliceGuide>[1];
+  const sheet = await sliceGuide(name, slice);
+  expect(Buffer.byteLength(sheet)).toBeLessThan(6000);
+  expect(sheet).toMatch(/Use --match NAME to expand: .*highRisk/);
+  expect(sheet).toMatch(/cohort IDs \([1-9]/);
+  expect(sheet).toMatch(/intervention\/comparator \([1-9]/);
+  expect(await sliceGuide(name, slice, "highRisk")).toMatch(/^highRisk: urothelial; .* OR .*urothelialNac=none/m);
 });
 
 it("warns about stale situation keys on one line even in a filtered slice", () => {
@@ -82,6 +98,9 @@ it("prints compact sheets for wired slices, including earlier pools and live not
   for (const sheet of sheets) {
     expect(Buffer.byteLength(sheet)).toBeLessThan(4000);
     expect(sheet).toContain(GAP_KEYS.join(" "));
+    expect(sheet).toContain(ENDPOINTS.join(" "));
+    expect(sheet).toContain("PaperResult.endpoint is free-form");
+    expect(sheet).toContain("observation for comparatorKind");
     expect(sheet).toContain(DefeaterSchema.shape.kind.options.join(" "));
     expect(sheet).toMatch(/applicability .*\bconfounded\b/);
     expect(sheet).not.toMatch(/\b(confounding|interaction-untested)\b/);
@@ -139,6 +158,9 @@ it("prints kinds in request order and applies every requested field to each kind
   const args = ["--kind", kinds[0], "--kind=" + kinds[1]];
   expect(run("--kind", kinds[0])).toBe(describeKind(kinds[0]) + "\n");
   expect(run(...args)).toBe(kinds.map(k => describeKind(k) + "\n").join(""));
+  expect(run("--kind", kinds.join(","))).toBe(kinds.map(k => describeKind(k) + "\n").join(""));
+  expect(run("--kind", kinds.join(", "), "--kind", "correlation", "--field", "kind"))
+    .toBe([...kinds, "correlation"].map(k => describeKind(k, "kind") + "\n").join(""));
   expect(run(...args, "--field", "kind", "--field", "source"))
     .toBe(kinds.map(k => describeKind(k, ["kind", "source"]) + "\n").join(""));
 });

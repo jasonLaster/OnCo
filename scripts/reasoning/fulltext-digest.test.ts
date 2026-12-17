@@ -141,6 +141,24 @@ it("keeps thousands in copied prose and cells through the result checker and ind
   expect(JSON.parse(digest("--region", "t1.r1")).regions[0].cells[1].text).toBe("55\u2009930");
 });
 
+it("prints all figure labels and unabridged captions in order while keeping the outline short", () => {
+  const long = "Distribution by age. ".repeat(10);
+  const source = xml.replace("<p>Distribution by age.</p>", `<title>Age.</title><p>${long}</p><p>Final <italic>panel</italic>.</p>`);
+  const figures = `[f1] Fig. 1 Age. ${long}Final panel.\n[f2] Extended Data Fig. 1 Histogram of counts.\n`;
+  expect(cachedRun(source, "--figures")).toMatchObject({ status: 0, stderr: "", stdout: figures });
+  expect(cachedRun(source).stdout).not.toContain("Final panel.");
+  expect(cachedRun(source, "--section", "Methods", "--figures").stdout)
+    .toBe("## Methods\nAge 15 years.\n\n\n---\n\n" + figures);
+});
+
+it("reads figures by cached PMCID alone and reports an empty figure list", () => {
+  const output = execFileSync(process.execPath, ["--import", "tsx", "scripts/reasoning/fulltext-digest.ts",
+    "--pmcid", "PMC456", "--figures"], { env: { ...process.env, HOME: home }, encoding: "utf8" });
+  expect(output).toBe("[f1] Fig. 1 Distribution by age.\n[f2] Extended Data Fig. 1 Histogram of counts.\n");
+  expect(cachedRun(xml.replace(/<fig>.*?<\/fig>/g, ""), "--figures"))
+    .toMatchObject({ status: 0, stderr: "", stdout: "PMC456: no figures in JATS XML\n" });
+});
+
 it("distinguishes verifiable captions from plot-only leads without changing inventory text", () => {
   const { regions } = JSON.parse(digest("--inventory"));
   const warning = "Verbatim <fig><caption> text can be matched-figure-caption. Plot-only values remain in-figure.";
@@ -242,6 +260,6 @@ it("shows both help forms without a PMID or cache", () => {
     ["--import", "tsx", "scripts/reasoning/fulltext-digest.ts", flag], { encoding: "utf8" });
   const usage = help("--help");
   expect(help("-h")).toBe(usage);
-  for (const option of ["Usage:", "--pmid", "--pmcid", "--abstract", "--grid", "--max-rows", "--json", "--check-batch", "--supplement", "--force-supplement"])
+  for (const option of ["Usage:", "--pmid", "--pmcid", "--abstract", "--figures", "--grid", "--max-rows", "--json", "--check-batch", "--supplement", "--force-supplement"])
     expect(usage).toContain(option);
 });

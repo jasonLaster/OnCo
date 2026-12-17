@@ -185,7 +185,8 @@
     "definition": "Received adjuvant chemotherapy before randomization (physician and patient choice)",
     "basis": "received-treatment",
     "prespecified": true,
-    "containedIn": "ADAURA overall population"
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
    },
    "group": "Osimertinib",
    "referenceGroup": "Placebo",
@@ -217,7 +218,8 @@
     "definition": "No adjuvant chemotherapy before randomization (physician and patient choice)",
     "basis": "received-treatment",
     "prespecified": true,
-    "containedIn": "ADAURA overall population"
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
    },
    "group": "Osimertinib",
    "referenceGroup": "Placebo",
@@ -430,7 +432,8 @@
    "subgroup": {
     "definition": "Stage IB (AJCC/UICC seventh edition)",
     "basis": "measured-characteristic",
-    "containedIn": "ADAURA overall population"
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
    },
    "analysis": "exploratory",
    "group": "Osimertinib",
@@ -460,7 +463,8 @@
    "subgroup": {
     "definition": "Stage IB (AJCC/UICC seventh edition)",
     "basis": "measured-characteristic",
-    "containedIn": "ADAURA overall population"
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
    },
    "analysis": "exploratory",
    "landmark": {
@@ -507,7 +511,8 @@
    "subgroup": {
     "definition": "Stage II (AJCC/UICC seventh edition)",
     "basis": "measured-characteristic",
-    "containedIn": "ADAURA overall population"
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
    },
    "analysis": "exploratory",
    "group": "Osimertinib",
@@ -537,7 +542,8 @@
    "subgroup": {
     "definition": "Stage II (AJCC/UICC seventh edition)",
     "basis": "measured-characteristic",
-    "containedIn": "ADAURA overall population"
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
    },
    "analysis": "exploratory",
    "landmark": {
@@ -584,7 +590,8 @@
    "subgroup": {
     "definition": "Stage IIIA (AJCC/UICC seventh edition)",
     "basis": "measured-characteristic",
-    "containedIn": "ADAURA overall population"
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
    },
    "analysis": "exploratory",
    "group": "Osimertinib",
@@ -614,7 +621,8 @@
    "subgroup": {
     "definition": "Stage IIIA (AJCC/UICC seventh edition)",
     "basis": "measured-characteristic",
-    "containedIn": "ADAURA overall population"
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
    },
    "analysis": "exploratory",
    "landmark": {
@@ -927,7 +935,8 @@
    "subgroup": {
     "definition": "EGFR Ex19del",
     "basis": "measured-characteristic",
-    "containedIn": "ADAURA overall population"
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
    },
    "analysis": "post-hoc",
    "group": "Osimertinib",
@@ -959,7 +968,8 @@
    "subgroup": {
     "definition": "EGFR L858R",
     "basis": "measured-characteristic",
-    "containedIn": "ADAURA overall population"
+    "containedIn": "ADAURA overall population",
+    "formedAt": "before-randomization"
    },
    "analysis": "post-hoc",
    "group": "Osimertinib",
@@ -1117,7 +1127,8 @@
     "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 1% or more",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "IMpower010 stage II-IIIA"
+    "containedIn": "IMpower010 stage II-IIIA",
+    "formedAt": "before-randomization"
    },
    "analysis": "interim",
    "group": "Atezolizumab",
@@ -1154,7 +1165,8 @@
     "definition": "Stage II-IIIA",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "IMpower010 intention-to-treat population"
+    "containedIn": "IMpower010 intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "analysis": "interim",
    "group": "Atezolizumab",
@@ -1434,7 +1446,8 @@
     "definition": "Stage II-IIIA",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "IMpower010 intention-to-treat population"
+    "containedIn": "IMpower010 intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "analysis": "primary",
    "supersedes": "impower010-dfs-hr-stage-ii-iiia-2021",
@@ -1469,7 +1482,8 @@
     "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 1% or more",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "IMpower010 stage II-IIIA"
+    "containedIn": "IMpower010 stage II-IIIA",
+    "formedAt": "before-randomization"
    },
    "analysis": "primary",
    "supersedes": "impower010-dfs-hr-stage-ii-iiia-pdl1-1-2021",
@@ -1537,7 +1551,8 @@
     "definition": "Stage II-IIIA",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "IMpower010 intention-to-treat population"
+    "containedIn": "IMpower010 intention-to-treat population",
+    "formedAt": "before-randomization"
    },
    "analysis": "interim",
    "supersedes": "impower010-os-hr-stage-ii-iiia-2023",
@@ -1576,7 +1591,8 @@
     "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 1% or more",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "IMpower010 stage II-IIIA"
+    "containedIn": "IMpower010 stage II-IIIA",
+    "formedAt": "before-randomization"
    },
    "analysis": "interim",
    "supersedes": "impower010-os-hr-stage-ii-iiia-pdl1-1-2023",
@@ -1614,7 +1630,8 @@
    "subgroup": {
     "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 50% or more",
     "basis": "measured-characteristic",
-    "containedIn": "IMpower010 stage II-IIIA, PD-L1 1% or more"
+    "containedIn": "IMpower010 stage II-IIIA, PD-L1 1% or more",
+    "formedAt": "before-randomization"
    },
    "group": "Atezolizumab",
    "referenceGroup": "Best supportive care",
@@ -1646,7 +1663,8 @@
    "subgroup": {
     "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 50% or more",
     "basis": "measured-characteristic",
-    "containedIn": "IMpower010 stage II-IIIA, PD-L1 1% or more"
+    "containedIn": "IMpower010 stage II-IIIA, PD-L1 1% or more",
+    "formedAt": "before-randomization"
    },
    "supersedes": "impower010-os-hr-stage-ii-iiia-pdl1-50-2023",
    "maturity": {
@@ -1683,7 +1701,8 @@
    "subgroup": {
     "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 50% or more and no EGFR or ALK alteration",
     "basis": "measured-characteristic",
-    "containedIn": "IMpower010 stage II-IIIA, PD-L1 50% or more"
+    "containedIn": "IMpower010 stage II-IIIA, PD-L1 50% or more",
+    "formedAt": "before-randomization"
    },
    "group": "Atezolizumab",
    "referenceGroup": "Best supportive care",
@@ -1715,7 +1734,8 @@
    "subgroup": {
     "definition": "Stage II-IIIA with PD-L1 SP263 tumour cells 50% or more and no EGFR or ALK alteration",
     "basis": "measured-characteristic",
-    "containedIn": "IMpower010 stage II-IIIA, PD-L1 50% or more"
+    "containedIn": "IMpower010 stage II-IIIA, PD-L1 50% or more",
+    "formedAt": "before-randomization"
    },
    "maturity": {
     "final": false,
@@ -1826,7 +1846,8 @@
     "definition": "PD-L1 TPS 50% or greater (dual primary population)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "PEARLS/KEYNOTE-091 intention to treat"
+    "containedIn": "PEARLS/KEYNOTE-091 intention to treat",
+    "formedAt": "before-randomization"
    },
    "analysis": "interim",
    "maturity": {
@@ -2754,7 +2775,8 @@
     "definition": "Tumour PD-L1 at least 50% (co-primary population)",
     "basis": "measured-characteristic",
     "prespecified": true,
-    "containedIn": "ANVIL intention to treat"
+    "containedIn": "ANVIL intention to treat",
+    "formedAt": "before-randomization"
    },
    "group": "Nivolumab",
    "referenceGroup": "Standard care observation",
@@ -2822,7 +2844,8 @@
    "subgroup": {
     "definition": "Stage IA",
     "basis": "measured-characteristic",
-    "containedIn": "LACE pooled population"
+    "containedIn": "LACE pooled population",
+    "formedAt": "before-randomization"
    },
    "group": "Cisplatin-based chemotherapy",
    "referenceGroup": "No chemotherapy (observation)",
@@ -2850,7 +2873,8 @@
    "subgroup": {
     "definition": "Stage IB",
     "basis": "measured-characteristic",
-    "containedIn": "LACE pooled population"
+    "containedIn": "LACE pooled population",
+    "formedAt": "before-randomization"
    },
    "group": "Cisplatin-based chemotherapy",
    "referenceGroup": "No chemotherapy (observation)",
@@ -2878,7 +2902,8 @@
    "subgroup": {
     "definition": "Stage II",
     "basis": "measured-characteristic",
-    "containedIn": "LACE pooled population"
+    "containedIn": "LACE pooled population",
+    "formedAt": "before-randomization"
    },
    "group": "Cisplatin-based chemotherapy",
    "referenceGroup": "No chemotherapy (observation)",
@@ -2906,7 +2931,8 @@
    "subgroup": {
     "definition": "Stage III",
     "basis": "measured-characteristic",
-    "containedIn": "LACE pooled population"
+    "containedIn": "LACE pooled population",
+    "formedAt": "before-randomization"
    },
    "group": "Cisplatin-based chemotherapy",
    "referenceGroup": "No chemotherapy (observation)",

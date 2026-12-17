@@ -68,8 +68,10 @@ describe("Convex isolation", () => {
             checkImport(node.arguments[0]!);
           if (!name.includes(".test.")) {
             if (fn === "useAction") {
-              expect(name).toBe("ArticlePane.tsx");
-              expect(node.arguments[0]?.getText(file)).toBe("api.getArticle");
+              expect(["ArticlePane.tsx", "SmartClaimSearch.tsx"]).toContain(name);
+              expect(node.arguments[0]?.getText(file)).toBe(
+                name === "ArticlePane.tsx" ? "api.getArticle" : "parseClaimQueryRef",
+              );
             } else expect(fn, name).not.toMatch(
               /(?:^|\.)(?:fetch|query|action|mutation|useMutation|useAction|glob|readFileSync)$/,
             );

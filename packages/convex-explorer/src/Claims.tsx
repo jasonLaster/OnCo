@@ -32,6 +32,7 @@ import {
 import { annotation, annotationsFor, closedReader, evidenceFor, openAnnotation, preferred, type Annotation } from "./annotations";
 import { ArticlePane } from "./ArticlePane";
 import { FilterMenu, type FacetFilterKey, type FilterCategoryId } from "./FilterMenu";
+import { SmartClaimSearch } from "./SmartClaimSearch";
 import { buildHash, setParams } from "./router";
 import { HistoryButton, Raw, Skeleton } from "./ui";
 import {
@@ -1285,6 +1286,7 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
       )}
 
       <section className="controls-bar" aria-label="Search and filter controls">
+        <SmartClaimSearch onApplyFilters={next => changeFilters(next)} />
         <div className="search-row">
           <FilterMenu
             open={filterMenuOpen}
